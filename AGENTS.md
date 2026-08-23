@@ -6,6 +6,12 @@ This repository manages a Minecraft modpack, not Minecraft mod source code. The 
 
 The intended technology pillars are Create, Immersive Engineering, Mekanism, and Immersive Railroading. Magic should remain optional and must not bypass or trivialize the technology progression. Quests should provide clear staged goals and may gate major systems.
 
+## Recovery principle
+
+- Optimize for practical recovery with minimal complexity, not bit-for-bit reproduction or proof that a restored environment is identical.
+- Keep the packwiz definition and intentionally managed configuration in Git; keep worlds and runtime backups outside Git. A normal recovery is checking out the pack, downloading it with existing tools, restoring the world, and continuing play.
+- Verify only what protects the existing world from material data loss, such as missing required mods or destructive registry removal. Do not add provenance systems, duplicate lock data, or bespoke reproducibility checks unless the user explicitly requests them.
+
 ## Source of truth
 
 - Treat each `packs/<minecraft-version>/` directory as an independent packwiz root. Read its `pack.toml` for the Minecraft version, mod loader, and pack metadata; the directory label is an organizational key, not metadata authority.
