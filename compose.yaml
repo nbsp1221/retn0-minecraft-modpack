@@ -15,6 +15,8 @@ services:
   minecraft-server:
     image: itzg/minecraft-server@sha256:3527decf11fbdeb77acd1b035ad65dd1fc83a288c2891a68b31e98b7330a610f
     init: true
+    stdin_open: true
+    tty: true
     environment:
       EULA: "TRUE"
       TYPE: NEOFORGE
