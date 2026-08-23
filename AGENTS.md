@@ -70,6 +70,7 @@ After any pack change, run:
 packwiz refresh
 packwiz list
 python scripts/validate-pack.py
+python scripts/validate-content.py
 git diff --check
 ```
 
