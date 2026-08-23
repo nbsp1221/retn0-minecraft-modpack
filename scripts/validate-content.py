@@ -3,6 +3,7 @@
 
 from __future__ import annotations
 
+import argparse
 import json
 import re
 import subprocess
@@ -13,11 +14,9 @@ from pathlib import Path
 sys.dont_write_bytecode = True
 
 from client_defaults import validate_client_defaults
+from pack_paths import pack_root
 
 
-ROOT = Path(__file__).resolve().parents[1]
-KUBEJS = ROOT / "kubejs"
-QUESTS = ROOT / "config" / "ftbquests" / "quests"
 CUSTOM_ITEM_PATTERN = re.compile(r"event\.create\(['\"]([a-z0-9_./-]+)['\"]")
 SNBT_ID_PATTERN = re.compile(r'\bid:\s*"([0-9A-F]{16})"')
 SNBT_DEPENDENCIES_PATTERN = re.compile(r'\bdependencies:\s*\[([^]]*)\]')
@@ -25,20 +24,20 @@ SNBT_REFERENCE_PATTERN = re.compile(r'"([0-9A-F]{16})"')
 LANG_KEY_PATTERN = re.compile(r'^\s*([^\s].*?):', re.MULTILINE)
 
 
-def load_json(path: Path, errors: list[str]) -> dict:
+def load_json(root: Path, path: Path, errors: list[str]) -> dict:
     try:
         value = json.loads(path.read_text(encoding="utf-8"))
     except (OSError, json.JSONDecodeError) as exc:
-        errors.append(f"{path.relative_to(ROOT)}: {exc}")
+        errors.append(f"{path.relative_to(root)}: {exc}")
         return {}
     if not isinstance(value, dict):
-        errors.append(f"{path.relative_to(ROOT)}: root must be an object")
+        errors.append(f"{path.relative_to(root)}: root must be an object")
         return {}
     return value
 
 
-def validate_javascript(errors: list[str]) -> list[Path]:
-    scripts = sorted(KUBEJS.glob("*_scripts/**/*.js"))
+def validate_javascript(root: Path, errors: list[str]) -> list[Path]:
+    scripts = sorted((root / "kubejs").glob("*_scripts/**/*.js"))
     for path in scripts:
         result = subprocess.run(
             ["node", "--check", str(path)],
@@ -47,14 +46,14 @@ def validate_javascript(errors: list[str]) -> list[Path]:
             check=False,
         )
         if result.returncode:
-            errors.append(f"{path.relative_to(ROOT)}: {result.stderr.strip()}")
+            errors.append(f"{path.relative_to(root)}: {result.stderr.strip()}")
     return scripts
 
 
-def validate_kubejs_languages(scripts: list[Path], errors: list[str]) -> int:
-    lang_dir = KUBEJS / "assets" / "kubejs" / "lang"
-    english = load_json(lang_dir / "en_us.json", errors)
-    korean = load_json(lang_dir / "ko_kr.json", errors)
+def validate_kubejs_languages(root: Path, scripts: list[Path], errors: list[str]) -> int:
+    lang_dir = root / "kubejs" / "assets" / "kubejs" / "lang"
+    english = load_json(root, lang_dir / "en_us.json", errors)
+    korean = load_json(root, lang_dir / "ko_kr.json", errors)
     if set(english) != set(korean):
         for key in sorted(set(english) - set(korean)):
             errors.append(f"Korean KubeJS translation missing: {key}")
@@ -70,8 +69,8 @@ def validate_kubejs_languages(scripts: list[Path], errors: list[str]) -> int:
     return len(custom_items)
 
 
-def validate_quest_languages(quest_ids: set[str], errors: list[str]) -> None:
-    lang_root = QUESTS / "lang"
+def validate_quest_languages(quests: Path, quest_ids: set[str], errors: list[str]) -> None:
+    lang_root = quests / "lang"
     en_root = lang_root / "en_us"
     ko_root = lang_root / "ko_kr"
     en_files = {path.relative_to(en_root) for path in en_root.rglob("*.snbt")}
@@ -103,11 +102,12 @@ def validate_quest_languages(quest_ids: set[str], errors: list[str]) -> None:
                 errors.append(f"Korean quest translation missing: {key}")
 
 
-def validate_quests(errors: list[str]) -> tuple[int, int]:
-    if not QUESTS.is_dir():
+def validate_quests(root: Path, errors: list[str]) -> tuple[int, int]:
+    quests = root / "config" / "ftbquests" / "quests"
+    if not quests.is_dir():
         return 0, 0
 
-    content_files = sorted(QUESTS.glob("chapters/*.snbt"))
+    content_files = sorted(quests.glob("chapters/*.snbt"))
     all_text = "\n".join(path.read_text(encoding="utf-8") for path in content_files)
     ids = SNBT_ID_PATTERN.findall(all_text)
     for value, count in sorted(Counter(ids).items()):
@@ -152,17 +152,21 @@ def validate_quests(errors: list[str]) -> tuple[int, int]:
     for quest_id in sorted(quest_ids):
         visit(quest_id, [])
 
-    validate_quest_languages(quest_ids, errors)
+    validate_quest_languages(quests, quest_ids, errors)
 
     return len(content_files), len(ids)
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    args = parser.parse_args()
+
     errors: list[str] = []
-    client_defaults = validate_client_defaults(errors)
-    scripts = validate_javascript(errors)
-    custom_items = validate_kubejs_languages(scripts, errors)
-    chapters, quest_ids = validate_quests(errors)
+    client_defaults = validate_client_defaults(args.pack, errors)
+    scripts = validate_javascript(args.pack, errors)
+    custom_items = validate_kubejs_languages(args.pack, scripts, errors)
+    chapters, quest_ids = validate_quests(args.pack, errors)
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)

@@ -5,7 +5,7 @@ services:
     image: nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
     init: true
     volumes:
-      - ./:/usr/share/nginx/html:ro
+      - ./packs/1.21.1:/usr/share/nginx/html:ro
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/pack.toml"]
       interval: 5s

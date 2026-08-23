@@ -8,9 +8,9 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 
 ## Source of truth
 
-- Read `pack.toml` for the current Minecraft version, mod loader, and pack metadata. Do not duplicate those changing values in documentation.
-- Treat each `mods/*.pw.toml` file as the exact source of truth for one downloadable artifact. The metadata filename is not authoritative; inspect its `name`, `filename`, source project, version/file identifier, hash, and `side`.
-- Treat `index.toml` as generated output. Never edit it manually.
+- Treat each `packs/<minecraft-version>/` directory as an independent packwiz root. Read its `pack.toml` for the Minecraft version, mod loader, and pack metadata; the directory label is an organizational key, not metadata authority.
+- Treat each pack's `mods/*.pw.toml` file as the exact source of truth for one downloadable artifact. The metadata filename is not authoritative; inspect its `name`, `filename`, source project, version/file identifier, hash, and `side`.
+- Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
 - Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
 
@@ -39,7 +39,7 @@ Prefer official project pages, official documentation, and upstream repositories
 - Treat world-generation choices as long-term commitments because removing them from an existing world can create seams or inaccessible content.
 - Treat cross-dimensional wireless item, fluid, and energy transfer as a possible bypass of railways, Create logistics, and Immersive Engineering infrastructure.
 - Keep `docs/mod-knowledge/` stable: update identities, relationships, aliases, and official links, but resolve versions and loader support at decision time.
-- Run `python scripts/validate-mod-knowledge.py` after changing the identity registry.
+- Run `python scripts/validate-mod-knowledge.py <pack-root>` after changing the identity registry.
 - Run the verification commands below after changing pack files.
 
 ## Don't
@@ -60,23 +60,24 @@ Prefer official project pages, official documentation, and upstream repositories
 Add projects with an exact official URL or project identifier when possible:
 
 ```bash
-packwiz curseforge add <project-or-url>
-packwiz modrinth add <project-or-url>
+PACK_ROOT=packs/1.21.1
+(cd "$PACK_ROOT" && packwiz curseforge add <project-or-url>)
+(cd "$PACK_ROOT" && packwiz modrinth add <project-or-url>)
 ```
 
 After any pack change, run:
 
 ```bash
-packwiz refresh
-packwiz list
-python scripts/validate-pack.py
-python scripts/validate-content.py
+PACK_ROOT=packs/1.21.1
+(cd "$PACK_ROOT" && packwiz refresh && packwiz list)
+python scripts/validate-pack.py "$PACK_ROOT"
+python scripts/validate-content.py "$PACK_ROOT"
 git diff --check
 ```
 
 Also verify:
 
-- every `mods/*.pw.toml` appears exactly once in `index.toml`;
+- every selected pack's `mods/*.pw.toml` appears exactly once in that pack's `index.toml`;
 - no two metadata files install the same output filename;
 - excluded or superseded project identifiers have not returned;
 - client-only artifacts are not installed on the server;
@@ -86,6 +87,7 @@ Also verify:
 ## Documentation maintenance
 
 - `AGENTS.md` contains repository-wide operating policy only.
+- `packs/` contains independently installable packwiz roots; do not make one pack depend on files from another pack.
 - `docs/mod-knowledge/` contains normalized Minecraft project identities and relationships. Its `README.md` defines the lookup and evidence rules.
 - Add a nested `AGENTS.md` only if a future subdirectory needs genuinely different rules.
 - Keep instructions concise and state each rule once. Put lengthy explanations and catalogs in `docs/`.

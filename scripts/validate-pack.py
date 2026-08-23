@@ -3,17 +3,17 @@
 
 from __future__ import annotations
 
+import argparse
 import hashlib
 import sys
 import tomllib
 from collections import Counter
 from pathlib import Path
 
+sys.dont_write_bytecode = True
 
-ROOT = Path(__file__).resolve().parents[1]
-MODS_DIR = ROOT / "mods"
-INDEX_PATH = ROOT / "index.toml"
-BCC_CONFIG_PATH = ROOT / "config" / "bcc-common.toml"
+from pack_paths import pack_root
+
 VALID_SIDES = {"both", "client", "server"}
 RUNTIME_DIRS = ("mods", "kubejs", "config", "defaultconfigs")
 RUNTIME_FILES = ("options.txt", "servers.dat")
@@ -34,10 +34,18 @@ def project_key(metadata: dict) -> str | None:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    args = parser.parse_args()
+
+    root = args.pack
+    mods_dir = root / "mods"
+    index_path = root / "index.toml"
+    bcc_config_path = root / "config" / "bcc-common.toml"
     errors: list[str] = []
-    pack = load_toml(ROOT / "pack.toml")
-    metadata_paths = sorted(MODS_DIR.glob("*.pw.toml"))
-    index = load_toml(INDEX_PATH)
+    pack = load_toml(root / "pack.toml")
+    metadata_paths = sorted(mods_dir.glob("*.pw.toml"))
+    index = load_toml(index_path)
     all_records = {record["file"]: record for record in index.get("files", [])}
     index_records = {
         path: record
@@ -45,7 +53,7 @@ def main() -> int:
         if record.get("metafile") is True and record.get("file", "").startswith("mods/")
     }
 
-    expected_paths = {path.relative_to(ROOT).as_posix() for path in metadata_paths}
+    expected_paths = {path.relative_to(root).as_posix() for path in metadata_paths}
     actual_paths = set(index_records)
     for missing in sorted(expected_paths - actual_paths):
         errors.append(f"metadata missing from index: {missing}")
@@ -53,14 +61,14 @@ def main() -> int:
         errors.append(f"index references missing metadata: {stale}")
 
     expected_runtime_paths = {
-        path.relative_to(ROOT).as_posix()
+        path.relative_to(root).as_posix()
         for directory in RUNTIME_DIRS
-        if (ROOT / directory).is_dir()
-        for path in (ROOT / directory).rglob("*")
+        if (root / directory).is_dir()
+        for path in (root / directory).rglob("*")
         if path.is_file()
     }
     expected_runtime_paths.update(
-        relative for relative in RUNTIME_FILES if (ROOT / relative).is_file()
+        relative for relative in RUNTIME_FILES if (root / relative).is_file()
     )
     indexed_runtime_paths = {
         path
@@ -74,7 +82,7 @@ def main() -> int:
 
     hash_name = index.get("hash-format")
     for relative, record in sorted(all_records.items()):
-        path = ROOT / relative
+        path = root / relative
         if not path.is_file():
             continue
         try:
@@ -90,7 +98,7 @@ def main() -> int:
     sides: Counter[str] = Counter()
 
     for path in metadata_paths:
-        relative = path.relative_to(ROOT).as_posix()
+        relative = path.relative_to(root).as_posix()
         metadata = load_toml(path)
         name = metadata.get("name")
         filename = metadata.get("filename")
@@ -124,8 +132,8 @@ def main() -> int:
         if count > 1:
             errors.append(f"duplicate provider project ({count}): {project}")
 
-    if BCC_CONFIG_PATH.is_file():
-        bcc_general = load_toml(BCC_CONFIG_PATH).get("general", {})
+    if bcc_config_path.is_file():
+        bcc_general = load_toml(bcc_config_path).get("general", {})
         expected_bcc = {
             "modpackName": pack.get("name"),
             "modpackVersion": pack.get("version"),
@@ -133,7 +141,7 @@ def main() -> int:
         for key, expected in expected_bcc.items():
             if bcc_general.get(key) != expected:
                 errors.append(
-                    f"{BCC_CONFIG_PATH.relative_to(ROOT)}: {key} must match pack.toml "
+                    f"{bcc_config_path.relative_to(root)}: {key} must match pack.toml "
                     f"({bcc_general.get(key)!r} != {expected!r})"
                 )
 

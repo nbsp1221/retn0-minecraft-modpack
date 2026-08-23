@@ -4,7 +4,7 @@ This directory identifies Minecraft projects without relying on a model's memory
 
 ## Lookup workflow
 
-1. Inspect the relevant `mods/*.pw.toml` file when the project is part of this pack.
+1. Inspect the relevant `packs/<minecraft-version>/mods/*.pw.toml` file when the project is part of a managed pack.
 2. Look up the exact provider project ID in `entities/*.jsonl`; use names and aliases only when no ID is available.
 3. Read the matching entity's stable identity, kind, ecosystems, disambiguation notes, review state, and evidence.
 4. Read matching project-level relationships from `relations/*.jsonl` when relationships matter.
@@ -25,7 +25,7 @@ rg -F '"to":"cf:project:242818"' docs/mod-knowledge/relations
 - `entities/*.jsonl` contains one resolved project entity per line. Files are alphabetic write shards, not ecosystem boundaries.
 - `relations/*.jsonl` contains stable project-level relationships. A relation belongs to the shard containing its `from` entity.
 - `unresolved.jsonl`, when present, records observations that cannot yet be mapped safely to one official project.
-- `../../mods/*.pw.toml` remains the source of truth for artifacts installed by this pack.
+- `../../packs/<minecraft-version>/mods/*.pw.toml` remains the source of truth for artifacts installed by a managed pack.
 
 An entity may belong to any number of ecosystems. Ecosystem names are discovered from the projects and are not limited to a predetermined taxonomy.
 
@@ -55,7 +55,7 @@ A research wave ends when its reviewed high-signal frontier is exhausted. It doe
 Run:
 
 ```bash
-python scripts/validate-mod-knowledge.py
+python scripts/validate-mod-knowledge.py packs/1.21.1
 ```
 
 The validator checks JSONL syntax, IDs, controlled values, duplicate provider IDs, relation targets, evidence requirements, volatile identity text, deterministic ordering, and coverage of the current packwiz project IDs.

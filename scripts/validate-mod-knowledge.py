@@ -1,5 +1,6 @@
 #!/usr/bin/env python3
 
+import argparse
 import json
 import re
 import sys
@@ -9,6 +10,9 @@ from itertools import combinations
 from pathlib import Path
 from urllib.parse import urlparse
 
+sys.dont_write_bytecode = True
+
+from pack_paths import pack_root
 
 ROOT = Path(__file__).resolve().parents[1]
 KNOWLEDGE = ROOT / "docs" / "mod-knowledge"
@@ -239,9 +243,9 @@ def validate_relations(records: list[tuple[Path, int, dict]], entities: dict[str
     return disambiguated_pairs
 
 
-def current_pack_projects() -> dict[tuple[str, str], tuple[Path, str | None]]:
+def current_pack_projects(pack: Path) -> dict[tuple[str, str], tuple[Path, str | None]]:
     result = {}
-    for path in sorted((ROOT / "mods").glob("*.pw.toml")):
+    for path in sorted((pack / "mods").glob("*.pw.toml")):
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         update = data.get("update", {})
         if "curseforge" in update:
@@ -258,6 +262,10 @@ def current_pack_projects() -> dict[tuple[str, str], tuple[Path, str | None]]:
 
 
 def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    args = parser.parse_args()
+
     entity_records = read_jsonl(list((KNOWLEDGE / "entities").glob("*.jsonl")))
     relation_records = read_jsonl(list((KNOWLEDGE / "relations").glob("*.jsonl")))
     unresolved_path = KNOWLEDGE / "unresolved.jsonl"
@@ -278,7 +286,7 @@ def main() -> int:
     for path, line_number, record in unresolved_records:
         require_fields(path, line_number, record, unresolved_schema["required"])
 
-    pack_projects = current_pack_projects()
+    pack_projects = current_pack_projects(args.pack)
     missing = sorted(set(pack_projects) - set(provider_ids))
     for provider_key in missing:
         path, _ = pack_projects[provider_key]

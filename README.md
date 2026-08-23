@@ -1,7 +1,8 @@
 # retn0 Minecraft Modpack
 
-Minecraft 1.21.1 NeoForge 기반의 2~4인 권장 산업 진행 모드팩이다.
-Create에서 시작해 Immersive Engineering, Mekanism, 원자력과 우주 개발로 이어지는 고정 레시피 진행과 한국어 우선 FTB Quests를 제공한다.
+2~4인 권장 산업 진행 모드팩이다. Create에서 시작해 Immersive Engineering, Mekanism, 원자력과 우주 개발로 이어지는 고정 레시피 진행과 한국어 우선 FTB Quests를 제공한다.
+
+각 Minecraft 호환 라인은 `packs/<minecraft-version>/` 아래의 독립적인 packwiz 팩으로 관리한다. 버전, mod loader와 팩 메타데이터의 진실은 각 디렉터리의 `pack.toml`에 있다. 구조와 재현성의 경계는 [팩 재현성 정책](docs/pack-reproducibility.md)을 먼저 읽는다.
 
 ## 설치
 
@@ -11,13 +12,12 @@ Java 21과 메모리 8~12 GiB를 권장하며, 클라이언트와 서버는 같�
 개발 체크아웃에서는 먼저 `packwiz`를 설치한 뒤 다음 명령으로 내보낸다.
 
 ```bash
-packwiz refresh
-packwiz modrinth export -o /tmp/retn0-minecraft-modpack.mrpack
-python scripts/validate-export.py /tmp/retn0-minecraft-modpack.mrpack
+(cd packs/1.21.1 && packwiz refresh)
+(cd packs/1.21.1 && packwiz modrinth export -o /tmp/retn0-minecraft-modpack.mrpack)
+python scripts/validate-export.py packs/1.21.1 /tmp/retn0-minecraft-modpack.mrpack
 ```
 
-팩 버전, Minecraft 버전과 NeoForge 버전의 진실은 `pack.toml`에 있다.
-다운로드 아티팩트의 진실은 `mods/*.pw.toml`이며 `index.toml`은 직접 수정하지 않는다.
+다운로드 아티팩트의 진실은 해당 팩의 `mods/*.pw.toml`이며 `index.toml`은 직접 수정하지 않는다.
 
 ## 전용 서버
 
@@ -36,11 +36,12 @@ RCON과 내부 packwiz 배포 서버는 호스트 포트로 게시하지 않는�
 ## 검증
 
 ```bash
-packwiz refresh
-packwiz list
-python scripts/validate-pack.py
-python scripts/validate-content.py
-python scripts/validate-mod-knowledge.py
+(cd packs/1.21.1 && packwiz refresh && packwiz list)
+python scripts/validate-pack.py packs/1.21.1
+python scripts/validate-content.py packs/1.21.1
+python scripts/validate-mod-knowledge.py packs/1.21.1
+pnpm lint
+docker compose config --quiet
 git diff --check
 python scripts/server-smoke-test.py --fresh-volume --destroy-fresh-volume
 ```

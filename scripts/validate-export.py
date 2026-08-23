@@ -13,20 +13,17 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from client_defaults import expected_client_defaults
+from pack_paths import pack_root
 
 
-ROOT = Path(__file__).resolve().parents[1]
-
-
-def expected_artifacts() -> dict[str, str]:
+def expected_artifacts(root: Path) -> dict[str, str]:
     artifacts: dict[str, str] = {}
-    for path in sorted((ROOT / "mods").glob("*.pw.toml")):
+    for path in sorted((root / "mods").glob("*.pw.toml")):
         data = tomllib.loads(path.read_text(encoding="utf-8"))
         filename = data.get("filename")
         side = data.get("side")
         if not isinstance(filename, str) or side not in {"both", "client", "server"}:
-            raise ValueError(f"invalid artifact record: {path.relative_to(ROOT)}")
+            raise ValueError(f"invalid artifact record: {path.relative_to(root)}")
         if filename in artifacts:
             raise ValueError(f"duplicate artifact output: {filename}")
         artifacts[filename] = side
@@ -46,19 +43,18 @@ def manifest_side(entry: dict) -> str:
     raise ValueError(f"unsupported manifest environment: {environment}")
 
 
-def exported_artifacts(archive: zipfile.ZipFile, errors: list[str]) -> dict[str, str]:
+def exported_artifacts(root: Path, archive: zipfile.ZipFile, errors: list[str]) -> dict[str, str]:
     try:
         manifest = json.loads(archive.read("modrinth.index.json"))
     except (KeyError, json.JSONDecodeError) as exc:
         errors.append(f"invalid modrinth.index.json: {exc}")
         return {}
 
-    pack = tomllib.loads((ROOT / "pack.toml").read_text(encoding="utf-8"))
+    pack = tomllib.loads((root / "pack.toml").read_text(encoding="utf-8"))
     dependencies = manifest.get("dependencies", {})
-    if dependencies.get("minecraft") != pack["versions"]["minecraft"]:
-        errors.append("Minecraft version differs from pack.toml")
-    if dependencies.get("neoforge") != pack["versions"]["neoforge"]:
-        errors.append("NeoForge version differs from pack.toml")
+    for component, version in pack.get("versions", {}).items():
+        if dependencies.get(component) != version:
+            errors.append(f"{component} version differs from pack.toml")
 
     exported: dict[str, str] = {}
 
@@ -96,25 +92,29 @@ def exported_artifacts(archive: zipfile.ZipFile, errors: list[str]) -> dict[str,
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
     parser.add_argument("archive", type=Path, help="path to a .mrpack file")
     args = parser.parse_args()
 
     errors: list[str] = []
     try:
-        expected = expected_artifacts()
+        expected = expected_artifacts(args.pack)
         with zipfile.ZipFile(args.archive) as archive:
             bad_member = archive.testzip()
             if bad_member is not None:
                 errors.append(f"corrupt archive member: {bad_member}")
-            exported = exported_artifacts(archive, errors)
-            for relative, content in expected_client_defaults().items():
+            exported = exported_artifacts(args.pack, archive, errors)
+            for relative in ("options.txt", "servers.dat"):
+                source = args.pack / relative
+                if not source.is_file():
+                    continue
                 archive_path = f"overrides/{relative}"
                 try:
                     exported_content = archive.read(archive_path)
                 except KeyError:
                     errors.append(f"client default missing from export: {archive_path}")
                     continue
-                if exported_content != content:
+                if exported_content != source.read_bytes():
                     errors.append(f"client default differs in export: {archive_path}")
     except (OSError, ValueError, zipfile.BadZipFile, tomllib.TOMLDecodeError) as exc:
         errors.append(str(exc))
