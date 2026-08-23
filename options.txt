@@ -1,0 +1,2 @@
+version:3955
+key_key.chat:key.keyboard.enter

@@ -1416,3 +1416,11 @@ metafile = true
 file = "mods/zeta.pw.toml"
 hash = "d1baffd370868590fcb2785146c278df5781d20994022749c53c0f9b2bffc7fc"
 metafile = true
+
+[[files]]
+file = "options.txt"
+hash = "f69bb459675da625d66f3ed396b88c95cf1d8ff6a5e6d6088026df9adff5f835"
+
+[[files]]
+file = "servers.dat"
+hash = "2e09d7f41cf8659faca87898f1d9a5d03e8aadb5b7d1c7d8dfd98e1c56a02393"

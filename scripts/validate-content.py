@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate authored KubeJS and FTB Quests content before runtime loading."""
+"""Validate authored client defaults, KubeJS, and FTB Quests content."""
 
 from __future__ import annotations
 
@@ -9,6 +9,10 @@ import subprocess
 import sys
 from collections import Counter
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+from client_defaults import validate_client_defaults
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -155,6 +159,7 @@ def validate_quests(errors: list[str]) -> tuple[int, int]:
 
 def main() -> int:
     errors: list[str] = []
+    client_defaults = validate_client_defaults(errors)
     scripts = validate_javascript(errors)
     custom_items = validate_kubejs_languages(scripts, errors)
     chapters, quest_ids = validate_quests(errors)
@@ -162,7 +167,7 @@ def main() -> int:
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
-        f"scripts={len(scripts)} custom_items={custom_items} "
+        f"client_defaults={client_defaults} scripts={len(scripts)} custom_items={custom_items} "
         f"chapters={chapters} quest_ids={quest_ids} errors={len(errors)}"
     )
     return 1 if errors else 0

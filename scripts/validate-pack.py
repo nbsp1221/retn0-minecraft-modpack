@@ -16,6 +16,7 @@ INDEX_PATH = ROOT / "index.toml"
 BCC_CONFIG_PATH = ROOT / "config" / "bcc-common.toml"
 VALID_SIDES = {"both", "client", "server"}
 RUNTIME_DIRS = ("mods", "kubejs", "config", "defaultconfigs")
+RUNTIME_FILES = ("options.txt", "servers.dat")
 
 
 def load_toml(path: Path) -> dict:
@@ -58,10 +59,13 @@ def main() -> int:
         for path in (ROOT / directory).rglob("*")
         if path.is_file()
     }
+    expected_runtime_paths.update(
+        relative for relative in RUNTIME_FILES if (ROOT / relative).is_file()
+    )
     indexed_runtime_paths = {
         path
         for path in all_records
-        if path.partition("/")[0] in RUNTIME_DIRS
+        if path.partition("/")[0] in RUNTIME_DIRS or path in RUNTIME_FILES
     }
     for missing in sorted(expected_runtime_paths - indexed_runtime_paths):
         errors.append(f"runtime file missing from index: {missing}")

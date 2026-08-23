@@ -7,3 +7,5 @@
 !/kubejs/**
 !/mods/
 !/mods/**
+!/options.txt
+!/servers.dat

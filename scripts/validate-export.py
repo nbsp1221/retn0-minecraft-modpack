@@ -11,6 +11,10 @@ import zipfile
 from collections import Counter
 from pathlib import Path
 
+sys.dont_write_bytecode = True
+
+from client_defaults import expected_client_defaults
+
 
 ROOT = Path(__file__).resolve().parents[1]
 
@@ -103,6 +107,15 @@ def main() -> int:
             if bad_member is not None:
                 errors.append(f"corrupt archive member: {bad_member}")
             exported = exported_artifacts(archive, errors)
+            for relative, content in expected_client_defaults().items():
+                archive_path = f"overrides/{relative}"
+                try:
+                    exported_content = archive.read(archive_path)
+                except KeyError:
+                    errors.append(f"client default missing from export: {archive_path}")
+                    continue
+                if exported_content != content:
+                    errors.append(f"client default differs in export: {archive_path}")
     except (OSError, ValueError, zipfile.BadZipFile, tomllib.TOMLDecodeError) as exc:
         errors.append(str(exc))
         expected = {}
