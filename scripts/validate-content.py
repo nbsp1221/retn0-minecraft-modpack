@@ -4,24 +4,30 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
 import re
 import subprocess
 import sys
-from collections import Counter
+import tempfile
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from client_defaults import validate_client_defaults
-from pack_paths import pack_root
+from client_defaults import validate_client_defaults  # noqa: E402
+from pack_paths import pack_root  # noqa: E402
 
 
 CUSTOM_ITEM_PATTERN = re.compile(r"event\.create\(['\"]([a-z0-9_./-]+)['\"]")
-SNBT_ID_PATTERN = re.compile(r'\bid:\s*"([0-9A-F]{16})"')
-SNBT_DEPENDENCIES_PATTERN = re.compile(r'\bdependencies:\s*\[([^]]*)\]')
-SNBT_REFERENCE_PATTERN = re.compile(r'"([0-9A-F]{16})"')
-LANG_KEY_PATTERN = re.compile(r'^\s*([^\s].*?):', re.MULTILINE)
+REPOSITORY = Path(__file__).resolve().parents[1]
+QUEST_TOOL = (
+    REPOSITORY
+    / ".agents"
+    / "skills"
+    / "manage-ftb-quests"
+    / "scripts"
+    / "quest_tool.py"
+)
 
 
 def load_json(root: Path, path: Path, errors: list[str]) -> dict:
@@ -50,7 +56,9 @@ def validate_javascript(root: Path, errors: list[str]) -> list[Path]:
     return scripts
 
 
-def validate_kubejs_languages(root: Path, scripts: list[Path], errors: list[str]) -> int:
+def validate_kubejs_languages(
+    root: Path, scripts: list[Path], errors: list[str]
+) -> int:
     lang_dir = root / "kubejs" / "assets" / "kubejs" / "lang"
     english = load_json(root, lang_dir / "en_us.json", errors)
     korean = load_json(root, lang_dir / "ko_kr.json", errors)
@@ -69,92 +77,99 @@ def validate_kubejs_languages(root: Path, scripts: list[Path], errors: list[str]
     return len(custom_items)
 
 
-def validate_quest_languages(quests: Path, quest_ids: set[str], errors: list[str]) -> None:
-    lang_root = quests / "lang"
-    en_root = lang_root / "en_us"
-    ko_root = lang_root / "ko_kr"
-    en_files = {path.relative_to(en_root) for path in en_root.rglob("*.snbt")}
-    ko_files = {path.relative_to(ko_root) for path in ko_root.rglob("*.snbt")}
-
-    for relative in sorted(en_files - ko_files):
-        errors.append(f"Korean quest language file missing: {relative}")
-    for relative in sorted(ko_files - en_files):
-        errors.append(f"English quest language file missing: {relative}")
-
-    english_keys: set[str] = set()
-    korean_keys: set[str] = set()
-    for relative in sorted(en_files & ko_files):
-        en_keys = set(LANG_KEY_PATTERN.findall((en_root / relative).read_text(encoding="utf-8")))
-        ko_keys = set(LANG_KEY_PATTERN.findall((ko_root / relative).read_text(encoding="utf-8")))
-        english_keys.update(en_keys)
-        korean_keys.update(ko_keys)
-        for key in sorted(en_keys - ko_keys):
-            errors.append(f"Korean quest translation missing in {relative}: {key}")
-        for key in sorted(ko_keys - en_keys):
-            errors.append(f"English quest translation missing in {relative}: {key}")
-
-    for quest_id in sorted(quest_ids):
-        for suffix in ("title", "quest_desc"):
-            key = f"quest.{quest_id}.{suffix}"
-            if key not in english_keys:
-                errors.append(f"English quest translation missing: {key}")
-            if key not in korean_keys:
-                errors.append(f"Korean quest translation missing: {key}")
+def quest_tool(*arguments: str) -> subprocess.CompletedProcess[str]:
+    return subprocess.run(
+        ["uv", "run", str(QUEST_TOOL), *arguments],
+        cwd=REPOSITORY,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
 
 
-def validate_quests(root: Path, errors: list[str]) -> tuple[int, int]:
+def record_quest_tool_failure(
+    label: str, result: subprocess.CompletedProcess[str], errors: list[str]
+) -> None:
+    if result.returncode == 0:
+        return
+    detail = (
+        result.stderr.strip() or result.stdout.strip() or f"exit {result.returncode}"
+    )
+    errors.append(f"{label}: {detail}")
+
+
+def tree_hashes(root: Path) -> dict[str, str]:
+    return {
+        path.relative_to(root).as_posix(): hashlib.sha256(path.read_bytes()).hexdigest()
+        for path in sorted(root.rglob("*"))
+        if path.is_file()
+    }
+
+
+def validate_quest_sources(root: Path, quests: Path, errors: list[str]) -> int:
+    sources = sorted((root / "sources" / "ftbquests" / "chapters").glob("*.yaml"))
+    current = tree_hashes(quests)
+    for source in sources:
+        with tempfile.TemporaryDirectory(prefix="retn0-ftbq-source-") as parent:
+            output = Path(parent) / "quests"
+            result = quest_tool(
+                "compile",
+                str(source),
+                "--base",
+                str(quests),
+                "--output",
+                str(output),
+            )
+            if result.returncode:
+                record_quest_tool_failure(
+                    f"quest source compile failed ({source.relative_to(root)})",
+                    result,
+                    errors,
+                )
+                continue
+            staged = tree_hashes(output)
+            changed = sorted(
+                relative
+                for relative in set(current) | set(staged)
+                if current.get(relative) != staged.get(relative)
+            )
+            if changed:
+                errors.append(
+                    f"quest source differs from installed SNBT ({source.relative_to(root)}): "
+                    + ", ".join(changed)
+                )
+    return len(sources)
+
+
+def validate_quests(root: Path, errors: list[str]) -> tuple[int, int, int]:
     quests = root / "config" / "ftbquests" / "quests"
     if not quests.is_dir():
-        return 0, 0
+        return 0, 0, 0
+    if not QUEST_TOOL.is_file():
+        errors.append(f"FTB Quests tool missing: {QUEST_TOOL.relative_to(REPOSITORY)}")
+        return 0, 0, 0
 
-    content_files = sorted(quests.glob("chapters/*.snbt"))
-    all_text = "\n".join(path.read_text(encoding="utf-8") for path in content_files)
-    ids = SNBT_ID_PATTERN.findall(all_text)
-    for value, count in sorted(Counter(ids).items()):
-        if count > 1:
-            errors.append(f"duplicate FTB Quests ID ({count}): {value}")
+    validation = quest_tool(
+        "validate",
+        str(quests),
+        "--require-locale",
+        "en_us",
+        "--require-locale",
+        "ko_kr",
+        "--localization-layout",
+        "flat",
+    )
+    record_quest_tool_failure("FTB Quests validation failed", validation, errors)
+    try:
+        summary = json.loads(validation.stdout)
+    except json.JSONDecodeError:
+        summary = {}
+        errors.append("FTB Quests validator did not emit a JSON summary")
 
-    quest_ids = {value for value in ids if value.startswith("C")}
-    dependency_graph: dict[str, set[str]] = {value: set() for value in quest_ids}
-    for path in content_files:
-        text = path.read_text(encoding="utf-8")
-        quest_blocks = re.split(r"(?=\n\s*\{\n\s*x:)", text)
-        for block in quest_blocks:
-            block_ids = SNBT_ID_PATTERN.findall(block)
-            if not block_ids or not block_ids[0].startswith("C"):
-                continue
-            quest_id = block_ids[0]
-            for dependency_block in SNBT_DEPENDENCIES_PATTERN.findall(block):
-                for target in SNBT_REFERENCE_PATTERN.findall(dependency_block):
-                    if target not in quest_ids:
-                        errors.append(f"unknown FTB Quests dependency: {quest_id} -> {target}")
-                    else:
-                        dependency_graph[quest_id].add(target)
-
-    visiting: set[str] = set()
-    visited: set[str] = set()
-
-    def visit(quest_id: str, path: list[str]) -> None:
-        if quest_id in visiting:
-            cycle_start = path.index(quest_id)
-            errors.append(f"cyclic FTB Quests dependency: {' -> '.join(path[cycle_start:] + [quest_id])}")
-            return
-        if quest_id in visited:
-            return
-        visiting.add(quest_id)
-        path.append(quest_id)
-        for dependency in sorted(dependency_graph[quest_id]):
-            visit(dependency, path)
-        path.pop()
-        visiting.remove(quest_id)
-        visited.add(quest_id)
-
-    for quest_id in sorted(quest_ids):
-        visit(quest_id, [])
-
-    validate_quest_languages(quests, quest_ids, errors)
-
-    return len(content_files), len(ids)
+    roundtrip = quest_tool("roundtrip", str(quests))
+    record_quest_tool_failure("FTB Quests typed round-trip failed", roundtrip, errors)
+    source_count = validate_quest_sources(root, quests, errors)
+    return int(summary.get("chapters", 0)), int(summary.get("quests", 0)), source_count
 
 
 def main() -> int:
@@ -175,13 +190,13 @@ def main() -> int:
         if (args.pack / "kubejs").is_dir()
         else 0
     )
-    chapters, quest_ids = validate_quests(args.pack, errors)
+    chapters, quests, quest_sources = validate_quests(args.pack, errors)
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
         f"client_defaults={client_defaults} scripts={len(scripts)} custom_items={custom_items} "
-        f"chapters={chapters} quest_ids={quest_ids} errors={len(errors)}"
+        f"chapters={chapters} quests={quests} quest_sources={quest_sources} errors={len(errors)}"
     )
     return 1 if errors else 0
 

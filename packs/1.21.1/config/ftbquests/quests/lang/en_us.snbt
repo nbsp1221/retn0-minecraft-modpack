@@ -1,0 +1,291 @@
+{
+	chapter.B100000000000001.title: "Foundations of Industry"
+	chapter.B100000000000002.title: "The Kinetic Workshop"
+	chapter.B100000000000003.title: "Steel, Power, and Rail"
+	chapter.B100000000000004.title: "The Chemical Age"
+	chapter.B100000000000005.title: "Networks and Nuclear Power"
+	chapter.B100000000000006.title: "Preparing for Orbit"
+	chapter.B100000000000007.title: "Into Space"
+	chapter.B200000000000001.title: "The Twilight Forest"
+	chapter.B200000000000002.title: "Railway Operations"
+	chapter_group.A000000000000001.title: "Industrial History"
+	chapter_group.A000000000000002.title: "Optional Expeditions"
+	quest.C101000000000001.title: "Find a Timberline"
+	quest.C101000000000001.quest_desc: ["Collect a log. Every machine starts with a workable material."]
+	quest.C101000000000002.title: "A Place to Work"
+	quest.C101000000000002.quest_desc: ["Craft a crafting table. Keep a dependable work surface near camp."]
+	quest.C101000000000003.title: "Controlled Heat"
+	quest.C101000000000003.quest_desc: ["Craft a furnace. Reliable heat is the first industrial process."]
+	quest.C101000000000004.title: "First Iron"
+	quest.C101000000000004.quest_desc: ["Smelt an iron ingot. Iron carries the first transition from survival to industry."]
+	quest.C101000000000005.title: "The First Alloy"
+	quest.C101000000000005.quest_desc: ["Obtain an andesite alloy. This is the first material that opens Create's kinetic workshop."]
+	quest.C101000000000006.title: "A Mining Edge"
+	quest.C101000000000006.quest_desc: ["Craft an iron pickaxe. Better tools make the first resource runs practical."]
+	quest.C101000000000007.title: "Carry the Process"
+	quest.C101000000000007.quest_desc: ["Craft a bucket. Reliable water and lava handling will support the workshop."]
+	quest.C101000000000008.title: "A Kinetic Casing"
+	quest.C101000000000008.quest_desc: ["Apply andesite alloy to stripped wood to make an andesite casing, the frame for Create machinery."]
+	quest.C102000000000001.title: "A Rotating Beginning"
+	quest.C102000000000001.quest_desc: ["Craft a shaft. Rotation is the language shared by the first machines."]
+	quest.C102000000000002.title: "Harness Water"
+	quest.C102000000000002.quest_desc: ["Craft a water wheel. Turn a renewable flow into usable rotational power."]
+	quest.C102000000000006.title: "A Mechanism by Hand"
+	quest.C102000000000006.quest_desc: ["Handcraft a kinetic mechanism for the first processing machine. Automate its sequenced assembly before demand grows."]
+	quest.C102000000000003.title: "Apply Pressure"
+	quest.C102000000000003.quest_desc: ["Craft a mechanical press. Pressing will turn raw materials into useful forms."]
+	quest.C102000000000004.title: "Precision by Sequence"
+	quest.C102000000000004.quest_desc: ["Obtain a precision mechanism. Sequenced assembly rewards a machine that repeats the work."]
+	quest.C102000000000005.title: "Steam on the Line"
+	quest.C102000000000005.quest_desc: ["Craft a steam engine. Kinetic power can now scale beyond the first wheel."]
+	quest.C102000000000007.title: "Repeat the Work"
+	quest.C102000000000007.quest_desc: ["Craft a deployer. It is the practical tool for repeating the kinetic mechanism sequence."]
+	quest.C102000000000008.title: "Mix at Scale"
+	quest.C102000000000008.quest_desc: ["Craft a mechanical mixer. Create processing begins when ingredients move through a powered machine."]
+	quest.C102000000000009.title: "Crush the Feedstock"
+	quest.C102000000000009.quest_desc: ["Craft a crushing wheel. Bulk processing is the reason to move from handwork to a kinetic line."]
+	quest.C103000000000001.title: "An Engineer's Foundation"
+	quest.C103000000000001.quest_desc: ["Craft basic engineering components. The next era needs a workshop built for steel and wiring."]
+	quest.C103000000000002.title: "Forging Steel"
+	quest.C103000000000002.quest_desc: ["Obtain an Immersive Engineering steel ingot. Stronger infrastructure needs a hotter process."]
+	quest.C103000000000006.title: "Industrial Assembly"
+	quest.C103000000000006.quest_desc: ["Assemble an industrial mechanism from steel, treated wood, copper wiring, and earlier kinetic work."]
+	quest.C103000000000003.title: "Light Engineering"
+	quest.C103000000000003.quest_desc: ["Craft a light engineering block. It is an obtainable foundation for Immersive Engineering multiblocks."]
+	quest.C103000000000004.title: "Store the Current"
+	quest.C103000000000004.quest_desc: ["Craft a low-voltage capacitor. Electricity needs somewhere to wait between production and use."]
+	quest.C103000000000007.title: "Electrical Assembly"
+	quest.C103000000000007.quest_desc: ["Assemble an electrical mechanism. It connects Immersive Engineering power to motors, generators, and the next age."]
+	quest.C103000000000005.title: "Lay the First Station"
+	quest.C103000000000005.quest_desc: ["Craft a track station. A growing industry needs routes for people and materials."]
+	quest.C103000000000008.title: "Coke for the Furnace"
+	quest.C103000000000008.quest_desc: ["Obtain coal coke from an Immersive Engineering coke oven. Coke is the fuel that supports the steel route."]
+	quest.C104000000000001.title: "A Steel Casing"
+	quest.C104000000000001.quest_desc: ["Craft a steel casing. Mekanism begins where robust machines can contain pressure and heat."]
+	quest.C104000000000002.title: "Infuse the Material"
+	quest.C104000000000002.quest_desc: ["Craft a metallurgic infuser. Add controlled chemical inputs to the material chain."]
+	quest.C104000000000003.title: "Enrich the Ore"
+	quest.C104000000000003.quest_desc: ["Craft an enrichment chamber. Process more from each mined resource before building more machines."]
+	quest.C104000000000004.title: "The First Circuit"
+	quest.C104000000000004.quest_desc: ["Obtain a basic control circuit. Automation now depends on repeatable chemical components."]
+	quest.C104000000000006.title: "Chemical Assembly"
+	quest.C104000000000006.quest_desc: ["Assemble a chemical mechanism. Advanced circuits now consume the complete work of the previous ages."]
+	quest.C104000000000005.title: "Join the Gases"
+	quest.C104000000000005.quest_desc: ["Craft a chemical infuser. Chemistry is now a machine process rather than a single crafting step."]
+	quest.C104000000000007.title: "Crush the Ore"
+	quest.C104000000000007.quest_desc: ["Craft a crusher. Mekanism's processing line starts by turning mined material into a better feedstock."]
+	quest.C104000000000008.title: "Purify with Gas"
+	quest.C104000000000008.quest_desc: ["Craft a purification chamber. Chemical inputs can now extend ore processing beyond simple enrichment."]
+	quest.C105000000000001.title: "The Inscriber"
+	quest.C105000000000001.quest_desc: ["Craft an inscriber. A network begins with processors that can be made deliberately."]
+	quest.C105000000000002.title: "A Calculation Core"
+	quest.C105000000000002.quest_desc: ["Obtain a calculation processor. It is one of the signals that turns parts into a network."]
+	quest.C105000000000003.title: "A Network Controller"
+	quest.C105000000000003.quest_desc: ["Craft an AE2 controller. Make storage and logistics a system you can inspect and extend."]
+	quest.C105000000000004.title: "Pressurized Reaction"
+	quest.C105000000000004.quest_desc: ["Craft a pressurized reaction chamber. Chemical infrastructure can now support high-energy production."]
+	quest.C105000000000005.title: "Ultimate Control"
+	quest.C105000000000005.quest_desc: ["Craft an ultimate control circuit. Nuclear systems require the complete Mekanism circuit chain."]
+	quest.C105000000000006.title: "Nuclear Assembly"
+	quest.C105000000000006.quest_desc: ["Assemble a nuclear mechanism. It is the controlled component that opens reactor construction."]
+	quest.C105000000000007.title: "Fission Structure"
+	quest.C105000000000007.quest_desc: ["Craft fission reactor casing. Build and operate the reactor with Mekanism's safety rules in mind."]
+	quest.C105000000000008.title: "A Product of Fission"
+	quest.C105000000000008.quest_desc: ["Produce a polonium pellet. This proves the nuclear process is operating rather than merely assembled."]
+	quest.C105000000000009.title: "Molecular Assembly"
+	quest.C105000000000009.quest_desc: ["Craft a molecular assembler. A network becomes a factory when it can execute encoded work repeatedly."]
+	quest.C10500000000000A.title: "Pattern Provider"
+	quest.C10500000000000A.quest_desc: ["Craft a pattern provider. Give the network a deliberate handoff point for automated production."]
+	quest.C10500000000000B.title: "Storage Drive"
+	quest.C10500000000000B.quest_desc: ["Craft an ME drive. Keep factory inputs and outputs organized inside the network infrastructure."]
+	quest.C10500000000000C.title: "Crafting Terminal"
+	quest.C10500000000000C.quest_desc: ["Craft a crafting terminal. A logistics network is most useful when its work can be inspected and directed."]
+	quest.C10500000000000D.title: "Dissolution Chamber"
+	quest.C10500000000000D.quest_desc: ["Craft a chemical dissolution chamber. Advanced chemistry begins by turning ore into a controlled chemical feed."]
+	quest.C10500000000000E.title: "Fission Fuel Assembly"
+	quest.C10500000000000E.quest_desc: ["Craft a fission fuel assembly. Reactor construction needs a defined place for fuel, control, and coolant to meet."]
+	quest.C106000000000006.title: "Orbital Assembly"
+	quest.C106000000000006.quest_desc: ["Assemble an orbital mechanism from polonium, an engineering processor, and a Monel sheet. This closes the industrial chain."]
+	quest.C106000000000001.title: "The Rocket Workshop"
+	quest.C106000000000001.quest_desc: ["Craft the rocket engineer's table. Orbital work needs a dedicated assembly space."]
+	quest.C106000000000002.title: "Build the Frame"
+	quest.C106000000000002.quest_desc: ["Craft rocket casing. A vehicle starts as a structure before it becomes a machine."]
+	quest.C106000000000003.title: "A Working Engine"
+	quest.C106000000000003.quest_desc: ["Craft a rocket engine. Propulsion is the first practical proof of orbital engineering."]
+	quest.C106000000000004.title: "Protect the Pilot"
+	quest.C106000000000004.quest_desc: ["Craft a basic spacesuit helmet. The destination changes the requirements of survival."]
+	quest.C106000000000005.title: "Flight Controls"
+	quest.C106000000000005.quest_desc: ["Craft rocket controls. A launch is a planned operation, not only a large machine."]
+	quest.C106000000000007.title: "Flight Recorder"
+	quest.C106000000000007.quest_desc: ["Craft a flight recorder. Measure the vehicle and its propellant before trusting a flight plan."]
+	quest.C106000000000008.title: "Oxygen Sealing"
+	quest.C106000000000008.quest_desc: ["Craft an oxygen sealer. A livable space depends on maintaining an atmosphere around the crew."]
+	quest.C106000000000009.title: "Cryogenic Storage"
+	quest.C106000000000009.quest_desc: ["Craft a cryogenic tank. Propellant handling is part of rocket engineering, not an afterthought."]
+	quest.C10600000000000A.title: "Mechanical Electrolysis"
+	quest.C10600000000000A.quest_desc: ["Craft a mechanical electrolyzer. Separate useful rocket gases through a dedicated process before flight."]
+	quest.C107000000000001.title: "A Better Suit"
+	quest.C107000000000001.quest_desc: ["Craft an advanced spacesuit helmet. The final journey deserves a stronger margin of safety."]
+	quest.C107000000000002.title: "Heavy Propulsion"
+	quest.C107000000000002.quest_desc: ["Craft a big rocket engine. Reach beyond the first test vehicle with a larger propulsion system."]
+	quest.C107000000000003.title: "Food for the Journey"
+	quest.C107000000000003.quest_desc: ["Obtain space food. A long expedition needs supplies designed for the destination."]
+	quest.C107000000000004.title: "Advanced Suit Fabric"
+	quest.C107000000000004.quest_desc: ["Produce advanced spacesuit fabric. The final suit is a material system, not a single helmet recipe."]
+	quest.C107000000000005.title: "Advanced Boots"
+	quest.C107000000000005.quest_desc: ["Craft advanced spacesuit boots. Complete the suit for movement and protection beyond the workshop."]
+	quest.C107000000000006.title: "Advanced Leggings"
+	quest.C107000000000006.quest_desc: ["Craft advanced spacesuit leggings. The suit must protect the whole crew, not only the pilot's head."]
+	quest.C107000000000007.title: "Netherite Oxygen Backtank"
+	quest.C107000000000007.quest_desc: ["Craft a netherite oxygen backtank. Carry a reliable breathing supply as part of the flight infrastructure."]
+	quest.C201000000000001.title: "The Naga's Boundary"
+	quest.C201000000000001.quest_desc: ["Bring back a Naga trophy. The Twilight Forest is an optional expedition with its own progression."]
+	quest.C201000000000002.title: "A Tower's Keeper"
+	quest.C201000000000002.quest_desc: ["Bring back a Lich trophy. Observe the dimension's landmarks before pushing deeper."]
+	quest.C201000000000003.title: "The Hydra's Fire"
+	quest.C201000000000003.quest_desc: ["Bring back a Hydra trophy. This side route tests the expedition team without changing the industrial line."]
+	quest.C201000000000004.title: "The Labyrinth's Minoshroom"
+	quest.C201000000000004.quest_desc: ["Bring back a Minoshroom trophy. The labyrinth route is part of the Forest's progression after the Lich."]
+	quest.C201000000000005.title: "Phantoms of the Stronghold"
+	quest.C201000000000005.quest_desc: ["Bring back a Knight Phantom trophy. The dark forest is one of three routes that open after the Lich."]
+	quest.C201000000000006.title: "Tears of the Ur-Ghast"
+	quest.C201000000000006.quest_desc: ["Bring back an Ur-Ghast trophy. The high tower is the next step after the stronghold."]
+	quest.C201000000000007.title: "Cinders of the Troll Caves"
+	quest.C201000000000007.quest_desc: ["After the Hydra, Ur-Ghast, and Snow Queen routes converge, obtain the Lamp of Cinders from the troll caves. It is a field tool, not an industrial-chain gate."]
+	quest.C201000000000008.title: "Alpha Fur"
+	quest.C201000000000008.quest_desc: ["Bring back an Alpha Yeti trophy from the frozen highlands."]
+	quest.C201000000000009.title: "The Snow Queen"
+	quest.C201000000000009.quest_desc: ["Bring back a Snow Queen trophy. This completes the frozen-highlands branch."]
+	quest.C201000000000010.title: "The Questing Ram"
+	quest.C201000000000010.quest_desc: ["Bring back a Questing Ram trophy. This independent challenge is optional and does not gate the boss route."]
+	quest.C202000000000001.title: "Lay the Track"
+	quest.C202000000000001.quest_desc: ["Obtain a track. A railway begins with a route that can be extended."]
+	quest.C202000000000002.title: "Signal the Junction"
+	quest.C202000000000002.quest_desc: ["Craft a track signal. Signals make a shared route readable to the people operating it."]
+	quest.C202000000000003.title: "A Railway Crew"
+	quest.C202000000000003.quest_desc: ["Obtain a conductor cap. Give the railway a visible operating role without adding server rules."]
+	quest.C202000000000004.title: "Heavy Railway Tools"
+	quest.C202000000000004.quest_desc: ["Craft an Immersive Railroading large wrench. Full-scale rolling stock needs its own tools and machinery."]
+	quest.C202000000000005.title: "Full-Scale Rail"
+	quest.C202000000000005.quest_desc: ["Produce an Immersive Railroading rail. This branch supports full-scale trains alongside Create logistics."]
+	quest.C202000000000006.title: "Watch the Line"
+	quest.C202000000000006.quest_desc: ["Obtain a Create train observer. Use a track marker to detect trains passing through a shared route."]
+	quest.C202000000000007.title: "Write the Timetable"
+	quest.C202000000000007.quest_desc: ["Obtain a Create train schedule. A schedule lets a crew operate a route without adding server rules."]
+	quest.C202000000000008.title: "First Steam Run"
+	quest.C202000000000008.quest_desc: ["Obtain a Steam 'n' Rails handcar. Start with a small, survival-crafted railway vehicle."]
+	quest.C202000000000009.title: "Couple the Cars"
+	quest.C202000000000009.quest_desc: ["Obtain a Steam 'n' Rails track coupler. Prepare the railway for connected rolling stock."]
+	quest.C202000000000010.title: "Fuel the Platform"
+	quest.C202000000000010.quest_desc: ["Obtain a Steam 'n' Rails portable fuel interface. Extend the railway's practical fueling equipment."]
+	quest.C202000000000011.title: "Cast the Rail"
+	quest.C202000000000011.quest_desc: ["Obtain an Immersive Railroading rail segment from the full-scale rail process."]
+	quest.C202000000000012.title: "Finish the Rail"
+	quest.C202000000000012.quest_desc: ["Obtain an Immersive Railroading cast rail. This is a concrete milestone in the full-scale rail workflow."]
+	quest.C202000000000013.title: "Set the Switch"
+	quest.C202000000000013.quest_desc: ["Obtain an Immersive Railroading switch key for operating a full-scale junction."]
+	chapter.B200000000000001.chapter_subtitle: ["An optional expedition that follows the dimension's real progression without bypassing the industrial campaign."]
+	quest.927A598565142485.title: "Welcome to the Twilight Forest"
+	quest.927A598565142485.quest_subtitle: "Enter the dimension"
+	quest.927A598565142485.quest_desc: ["Make a 2x2 pool of water, surround it with natural flowers or plants, and throw in the configured portal catalyst. Entering the portal begins this self-contained expedition."]
+	quest.E616FAF1904A7F8F.title: "Evening the Scales"
+	quest.E616FAF1904A7F8F.quest_desc: ["Find the hedge-walled Naga Courtyard and defeat the Naga. Its scales and trophy prove that you can pass the barrier around the Lich Tower."]
+	quest.E2287B9AC3061DFA.title: "Bring Out Your Dead"
+	quest.E2287B9AC3061DFA.quest_desc: ["Climb the Lich Tower. Reflect the first phase's projectiles to break the shields, survive the summoned undead, and finish the final melee phase. A recovered scepter opens the three regional routes ahead."]
+	quest.E3ACB78B339C5F28.title: "Mighty Stroganoff"
+	quest.E3ACB78B339C5F28.quest_desc: ["Search the swamp labyrinth, defeat the Minoshroom, and eat its Meef Stroganoff. The meal acclimates you to the Fire Swamp's heat; merely holding the trophy is not enough."]
+	quest.D29F6A1732996D94.title: "Hydra Slayer"
+	quest.D29F6A1732996D94.quest_desc: ["Enter the Fire Swamp only after eating the stroganoff. Close-range attacks are most reliable against the multi-headed Hydra; defeat it to complete the southern progression branch."]
+	quest.8FA3647EE04F9C13.title: "Trophied Champion"
+	quest.8FA3647EE04F9C13.quest_desc: ["In the Dark Forest ruins, place any earned boss trophy on the pedestal. The trophy is not consumed; the ritual proves your eligibility and opens the Knight Stronghold."]
+	quest.BC05AF69F2ECA6B6.title: "Carminite Acclimation"
+	quest.BC05AF69F2ECA6B6.quest_desc: ["Descend through the Knight Stronghold and defeat every Knight Phantom in the tomb. Completing the entire encounter makes the Dark Tower's carminite machinery respond to you."]
+	quest.AF33F63F61073547.title: "Something Strange in Towerwood"
+	quest.AF33F63F61073547.quest_desc: ["Charge a ghast trap by defeating the nearby Carminite Ghastlings, then activate it with redstone. Learning the trap is the intended preparation for pulling the Ur-Ghast down into range."]
+	quest.C5C84952749282D5.title: "Tears of Fire"
+	quest.C5C84952749282D5.quest_desc: ["Reach the roof of the Dark Tower and defeat the Ur-Ghast. Ranged weapons work, but charged ghast traps are the intended way to interrupt and damage it."]
+	quest.77D94D8490EAE545.title: "Alpha Fur"
+	quest.77D94D8490EAE545.quest_desc: ["Find the Alpha Yeti in its cavern and defeat it. Keeping its fur in your inventory protects you from the Glacier's freezing aura and opens the northern route."]
+	quest.D66067F308A8330D.title: "Clear Skies"
+	quest.D66067F308A8330D.quest_desc: ["Climb the Aurora Palace and defeat the Snow Queen. Her ice shield protects her lower body, so attack the exposed upper half while avoiding the floor-breaking ice slam."]
+	quest.697C753A3510FE67.title: "Ultimate Showdown"
+	quest.697C753A3510FE67.quest_desc: ["The Highlands open only after the Hydra, Ur-Ghast, and Snow Queen have all fallen. This quest mirrors that real three-way requirement instead of treating any single branch as sufficient."]
+	quest.0FDA94712A37DA6F.title: "A Little Trolling"
+	quest.0FDA94712A37DA6F.quest_desc: ["Enter the rain-cleared Highlands and hunt a troll in the caves. Trolls can supply the Magic Beans needed for the route into the clouds."]
+	quest.4A51DF1CA04633C0.title: "Jack and the Beanstalk"
+	quest.4A51DF1CA04633C0.quest_desc: ["Plant Magic Beans on Uberous Soil beneath a giant cloud. Leave clear vertical space: the resulting beanstalk is your intended path to the giants above."]
+	quest.A163F7B9E39D108E.title: "Cloud Nine"
+	quest.A163F7B9E39D108E.quest_desc: ["Defeat the Miner Giant in the cloud cottage and take the Giant's Pickaxe. Return to the troll caves; the oversized tool is required for the giant obsidian vault."]
+	quest.32A0C31A0C318CDF.title: "Lamp of Cinders"
+	quest.32A0C31A0C318CDF.quest_desc: ["Use the Giant's Pickaxe on giant obsidian in the troll caves and recover the Lamp of Cinders. The lamp burns away the thorn barriers surrounding the Final Plateau."]
+	quest.2AC8C7686010AE1D.title: "End of Progression"
+	quest.2AC8C7686010AE1D.quest_desc: ["Reach the Final Plateau beyond the thornlands. Twilight Forest 4.8.3345 explicitly marks content past this point as unfinished, so this chapter does not invent a final boss or a fake completion condition."]
+	quest.2784A44F0B4F9C4E.title: "The Silence of the Forest"
+	quest.2784A44F0B4F9C4E.quest_desc: ["Hunt the dimension's wildlife. This naturally leads to raven feathers, which are the first ingredient in the map-making branch."]
+	quest.82F6EAD3CE589FF6.title: "With Fire It Writes"
+	quest.82F6EAD3CE589FF6.quest_desc: ["Combine a raven feather, torchberries, and glowstone dust into a Magic Map Focus. It is the reusable foundation for the dimension's specialized maps."]
+	quest.E8720953E93A9026.title: "I Can See Forever"
+	quest.E8720953E93A9026.quest_desc: ["Craft and open a Magic Map. Its landmark icons make it the safest way to plan boss routes and avoid wandering through protected biomes."]
+	quest.B1B4CC8E61D4A44D.title: "Find the Exit"
+	quest.B1B4CC8E61D4A44D.quest_desc: ["Recover a Maze Map Focus from the labyrinth and craft a Maze Map. It charts enclosed structures where ordinary surface maps are of little help."]
+	quest.8B9DAA02F5B9D89E.title: "Ore Map"
+	quest.8B9DAA02F5B9D89E.quest_desc: ["Upgrade the mapping branch into an Ore Map. This is an exploration convenience, not a source of free ore, and remains separate from industrial resource processing."]
+	quest.B0BC19E600F3CC1C.title: "Breaking the Maze"
+	quest.B0BC19E600F3CC1C.quest_desc: ["Find the Mazebreaker Pick in the labyrinth's secret vault. It is rare by design; this quest records the discovery but does not require it for boss progression."]
+	quest.9B96AC6F6E16FF27.title: "Bug Stomper"
+	quest.9B96AC6F6E16FF27.quest_desc: ["Explore a Hedge Maze and defeat one of its spiders. Hedge mazes are an early, optional source of supplies and do not gate the boss route."]
+	quest.EAE6C90A5DA37E14.title: "The Boots Are Mine"
+	quest.EAE6C90A5DA37E14.quest_desc: ["Clear a Small Hollow Hill and defeat a redcap. The hill series increases in size, enemy pressure, and exposed resources."]
+	quest.3DD7987B4F10D8B3.title: "What Was That Noise?"
+	quest.3DD7987B4F10D8B3.quest_desc: ["Clear a Medium Hollow Hill and defeat a redcap sapper. Bring light and expect explosives in the tighter passages."]
+	quest.5EE866F0990252FB.title: "I See Right Through You"
+	quest.5EE866F0990252FB.quest_desc: ["Enter a Large Hollow Hill and defeat a Twilight Wraith. This is the most dangerous hill tier and should be approached as a full cave expedition."]
+	quest.B4DF6BFA7AF1B31E.title: "Consummate Baaahs"
+	quest.B4DF6BFA7AF1B31E.quest_desc: ["Find the Questing Ram in its grove and give it all sixteen colors of wool. This long collection challenge is independent from the boss chain."]
+	quest.BBD8A7444EC9D456.title: "Dinner at Eternal Sundown"
+	quest.BBD8A7444EC9D456.quest_desc: ["Eat every edible item type exclusive to the Twilight Forest. Progress is tracked by the mod's advancement, so repeated copies of the same food do not count as new discoveries."]
+	quest.C9D7D5B0F2680562.title: "Please Be Quiet"
+	quest.C9D7D5B0F2680562.quest_desc: ["Break a cicada from a tree. This small discovery mirrors the mod's own optional advancement and has no progression consequence."]
+	quest.E3560A018541A59E.title: "A Step Too Far"
+	quest.E3560A018541A59E.quest_desc: ["Use an Uncrafting Table to uncraft another Uncrafting Table. The quest follows the exact built-in challenge and grants no material reward that could multiply resources."]
+	quest.FFCE879029D8A138.title: "Naga Armorer"
+	quest.FFCE879029D8A138.quest_desc: ["Craft both pieces of Naga Scale armor. This uses the mod's own advancement so alternate recipe paths cannot accidentally complete only half of the set."]
+	quest.56A1DA5399021A80.title: "By Our Powers Combined"
+	quest.56A1DA5399021A80.quest_desc: ["Acquire all four scepters: Twilight, Zombie, Life Draining, and Fortification. The collection is optional because repeated Lich encounters may be required."]
+	quest.3BF6819A51A5B2E0.title: "Full Mettle Alchemist"
+	quest.3BF6819A51A5B2E0.quest_desc: ["Drink three doses of Harming II from a potion flask within six seconds and survive. Prepare health and mitigation first; this is a challenge, not a progression gate."]
+	quest.3DBC485D24F174FD.title: "Hydra Chop, Baby"
+	quest.3DBC485D24F174FD.quest_desc: ["Let your hunger bar run low, then eat a Hydra Chop. The built-in advancement verifies the intended condition rather than merely checking possession."]
+	quest.49B596446668D277.title: "Blood and Tears"
+	quest.49B596446668D277.quest_desc: ["Carry a fiery tool or weapon together with at least one piece of Fiery armor. No duplicate fiery material is rewarded, so the boss-drop economy remains intact."]
+	quest.AA468DBFBA99147D.title: "Mystery Meat?"
+	quest.AA468DBFBA99147D.quest_desc: ["Eat Experiment 115 found in the Dark Tower. It looks like cake, but belongs to a separate optional challenge chain."]
+	quest.8F1A0C485CE29316.title: "A Huge Success"
+	quest.8F1A0C485CE29316.quest_desc: ["Place Experiment 115 on a Dark Tower boss spawner to create its self-replenishing form. This is a discovery task and does not feed the main route."]
+	quest.46DA9CA484EEEE02.title: "115 Times 115"
+	quest.46DA9CA484EEEE02.quest_desc: ["Complete the mod's deliberately excessive Experiment 115 challenge. It is placed at the edge of the layout so no player mistakes it for required progression."]
+	quest.64DA224E89EE278F.title: "Getting in Fashion"
+	quest.64DA224E89EE278F.quest_desc: ["Dye four different pieces of Arctic armor. The advancement checks four unique slots, preventing one repeatedly dyed piece from satisfying the collection."]
+	quest.79A70F71B7E5FC58.title: "One Hit Wonder"
+	quest.79A70F71B7E5FC58.quest_desc: ["Break a Glass Sword by using its single point of durability. Its extreme damage is balanced by fragility, so this quest grants no replacement."]
+	quest.86A305A9DE76C4A1.title: "Traveller's Gear"
+	quest.86A305A9DE76C4A1.quest_desc: ["Craft a piece of Traveller's Gear. This utility equipment is surfaced as an optional system rather than silently folded into the boss route."]
+	quest.6B24A757714A92EB.title: "Tailored for Travel"
+	quest.6B24A757714A92EB.quest_desc: ["Add a modifier to Traveller's Gear. The mod's advancement verifies the modification action, not just ownership of a finished item."]
+	quest.223653D38877A9AF.title: "Maniacal Dendrologist"
+	quest.223653D38877A9AF.quest_desc: ["Collect the complete set of Twilight Forest tree products tracked by the built-in challenge. This is a large completionist objective and never gates another quest."]
+	quest.EC1A5BB6B986ABBD.title: "Ironwood Armory"
+	quest.EC1A5BB6B986ABBD.quest_desc: ["Collect the four Ironwood armor pieces. This showcase records a useful early set without handing out ingots or skipping its material process."]
+	quest.CD50DC8418312DCD.title: "Steeleaf Armory"
+	quest.CD50DC8418312DCD.quest_desc: ["Collect the four Steeleaf armor pieces. The quest is informational and returns only experience, preserving the value of hollow-hill and structure loot."]
+	quest.873F3074D03C6BEA.title: "Knightmetal Armory"
+	quest.873F3074D03C6BEA.quest_desc: ["Collect a complete Knightmetal armor set after clearing the stronghold. Requiring all four pieces makes the collection legible without altering the main route."]
+	quest.6EB406E355217012.title: "Wardrobes of Winter"
+	quest.6EB406E355217012.quest_desc: ["Collect complete Arctic and Yeti armor sets. Combining both closely related collections into one node keeps the winter branch readable instead of creating two parallel four-item bubbles."]
+	quest.3BB31A932495C6C8.title: "Bows of the Palace"
+	quest.3BB31A932495C6C8.quest_desc: ["Collect the Ender, Ice, Seeker, and Triple bows. These rare weapons come from different loot and boss sources, so the quest is a late collection rather than a gate."]
+	quest.9675833857E0D243.title: "Life and Keeping"
+	quest.9675833857E0D243.quest_desc: ["Collect both Charms of Life and all three Charms of Keeping. Their death protection is already powerful, so the quest awards no extra charms."]
+	quest.C6F4594B6FA5E885.title: "Trees Beyond Time"
+	quest.C6F4594B6FA5E885.quest_desc: ["Collect the Time, Transformation, Mining, and Sorting saplings from rare forest loot. Their automation-like effects make them valuable enough that the quest must not duplicate them as rewards."]
+}

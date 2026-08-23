@@ -15,6 +15,7 @@ import importlib.util
 import sys
 import tempfile
 import unittest
+import zipfile
 from pathlib import Path
 
 import yaml
@@ -183,6 +184,19 @@ class QuestToolTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.model(document)
 
+    def test_allows_task_keys_to_repeat_across_quests(self):
+        document = valid_document()
+        document["chapter"]["quests"][1]["tasks"][0]["key"] = "check"
+        self.model(document)
+
+    def test_rejects_duplicate_task_keys_within_one_quest(self):
+        document = valid_document()
+        document["chapter"]["quests"][0]["tasks"].append(
+            {"key": "check", "type": "checkmark"}
+        )
+        with self.assertRaisesRegex(ValueError, "task key in quest root"):
+            self.model(document)
+
     def test_rejects_unknown_schema_field(self):
         document = valid_document()
         document["chapter"]["quests"][0]["typo_shape"] = "circle"
@@ -254,6 +268,40 @@ class QuestToolTest(unittest.TestCase):
             target, {"amount": {"$long": 2}}, "task", "addon:custom", "task"
         )
         self.assertIsInstance(target["amount"], quest_tool.snbt.Long)
+
+    def test_verifies_advancement_and_item_resources_in_exact_jar(self):
+        document = valid_document()
+        document["chapter"]["icon"] = "example:chapter_icon"
+        document["chapter"]["quests"][0]["tasks"][0] = {
+            "key": "advancement",
+            "type": "advancement",
+            "fields": {"advancement": "example:start", "criterion": ""},
+        }
+        with tempfile.TemporaryDirectory() as parent:
+            jar = Path(parent) / "content.jar"
+            with zipfile.ZipFile(jar, "w") as archive:
+                archive.writestr("data/example/advancement/start.json", "{}")
+                archive.writestr("assets/example/models/item/chapter_icon.json", "{}")
+                archive.writestr("assets/minecraft/models/item/iron_ingot.json", "{}")
+
+            summary = quest_tool.verify_spec_resources(self.model(document), jar)
+
+            self.assertEqual(summary, {"advancements": 1, "items": 2})
+
+    def test_rejects_missing_authored_resources(self):
+        document = valid_document()
+        document["chapter"]["quests"][0]["tasks"][0] = {
+            "key": "advancement",
+            "type": "advancement",
+            "fields": {"advancement": "example:missing", "criterion": ""},
+        }
+        with tempfile.TemporaryDirectory() as parent:
+            jar = Path(parent) / "content.jar"
+            with zipfile.ZipFile(jar, "w"):
+                pass
+
+            with self.assertRaisesRegex(ValueError, "example:missing"):
+                quest_tool.verify_spec_resources(self.model(document), jar)
 
     def test_yaml_template_loads(self):
         template = SCRIPT.parent.parent / "assets" / "chapter.example.yaml"

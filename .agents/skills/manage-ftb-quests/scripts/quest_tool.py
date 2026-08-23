@@ -21,6 +21,7 @@ import shutil
 import sys
 import tempfile
 import tomllib
+import zipfile
 from collections import Counter, defaultdict, deque
 from dataclasses import dataclass, field
 from pathlib import Path
@@ -364,16 +365,17 @@ class AuthoringSpec(StrictModel):
     def validate_semantics(self) -> "AuthoringSpec":
         quests = self.chapter.quests
         assert_unique([quest.key for quest in quests], "quest key")
-        assert_unique(
-            [task.key for quest in quests for task in quest.tasks], "task key"
-        )
-        assert_unique(
-            [reward.key for quest in quests for reward in quest.rewards], "reward key"
-        )
         assert_unique([image.key for image in self.chapter.images], "image key")
 
         quest_keys = {quest.key for quest in quests}
         for quest in quests:
+            assert_unique(
+                [task.key for task in quest.tasks], f"task key in quest {quest.key}"
+            )
+            assert_unique(
+                [reward.key for reward in quest.rewards],
+                f"reward key in quest {quest.key}",
+            )
             require_locales(quest.title, self.locales, f"quest {quest.key} title")
             require_locales(
                 quest.subtitle,
@@ -814,6 +816,74 @@ def load_spec(path: Path) -> AuthoringSpec:
         raise ValueError(str(exc)) from exc
 
 
+def verify_spec_resources(spec: AuthoringSpec, jar: Path) -> dict[str, int]:
+    if not jar.is_file():
+        raise ValueError(f"JAR does not exist: {jar}")
+    advancements: set[str] = set()
+    items: set[str] = set()
+
+    def collect_icon(value: dict[str, Any] | str | None) -> None:
+        if isinstance(value, str):
+            items.add(value)
+        elif isinstance(value, dict) and isinstance(value.get("id"), str):
+            items.add(value["id"])
+
+    collect_icon(spec.chapter.icon)
+    for quest in spec.chapter.quests:
+        collect_icon(quest.icon)
+        for task in quest.tasks:
+            normalized = task.type.removeprefix("ftbquests:")
+            if normalized == "advancement" and isinstance(
+                task.fields.get("advancement"), str
+            ):
+                advancements.add(task.fields["advancement"])
+            if normalized == "item":
+                item = task.fields.get("item")
+                if isinstance(item, dict) and isinstance(item.get("id"), str):
+                    items.add(item["id"])
+        for reward in quest.rewards:
+            normalized = reward.type.removeprefix("ftbquests:")
+            if normalized == "item":
+                item = reward.fields.get("item")
+                if isinstance(item, dict) and isinstance(item.get("id"), str):
+                    items.add(item["id"])
+
+    missing: list[str] = []
+    try:
+        with zipfile.ZipFile(jar) as archive:
+            names = set(archive.namelist())
+    except (OSError, zipfile.BadZipFile) as exc:
+        raise ValueError(f"cannot read JAR {jar}: {exc}") from exc
+
+    for resource in sorted(advancements):
+        namespace, separator, path = resource.partition(":")
+        if not separator or not path:
+            missing.append(f"invalid advancement resource ID: {resource}")
+            continue
+        candidates = {
+            f"data/{namespace}/advancement/{path}.json",
+            f"data/{namespace}/advancements/{path}.json",
+        }
+        if not candidates & names:
+            missing.append(f"advancement missing from JAR: {resource}")
+
+    for resource in sorted(items):
+        namespace, separator, path = resource.partition(":")
+        if not separator or not path:
+            missing.append(f"invalid item resource ID: {resource}")
+            continue
+        candidates = {
+            f"assets/{namespace}/models/item/{path}.json",
+            f"assets/{namespace}/items/{path}.json",
+        }
+        if not candidates & names:
+            missing.append(f"item model missing from JAR: {resource}")
+
+    if missing:
+        raise ValueError("resource verification failed:\n" + "\n".join(missing))
+    return {"advancements": len(advancements), "items": len(items)}
+
+
 def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -> None:
     if output.exists():
         raise ValueError(f"output already exists: {output}")
@@ -823,7 +893,7 @@ def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -
         for relative, tag in files.items():
             target = temporary / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            text = snbt.dumps(tag, comma_sep=False)
+            text = snbt.dumps(tag, comma_sep=False).rstrip("\n")
             reparsed = snbt.loads(text)
             if typed_value(reparsed) != typed_value(tag):
                 raise ValueError(
@@ -837,7 +907,7 @@ def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -
 
 
 def write_tag(path: Path, tag: snbt.Compound) -> None:
-    text = snbt.dumps(tag, comma_sep=False)
+    text = snbt.dumps(tag, comma_sep=False).rstrip("\n")
     reparsed = snbt.loads(text)
     if typed_value(reparsed) != typed_value(tag):
         raise ValueError(f"generated SNBT failed semantic round-trip: {path}")
@@ -1071,6 +1141,7 @@ class QuestRecord:
     shape: str
     size: float
     dependencies: list[str]
+    hide_dependency_lines: bool
     tasks: list[dict[str, Any]]
     rewards: list[dict[str, Any]]
     titles: dict[str, str] = field(default_factory=dict)
@@ -1152,6 +1223,12 @@ def extract_records(
                     shape=str(raw.get("shape", tag.get("default_quest_shape", ""))),
                     size=float(raw.get("size", tag.get("default_quest_size", 1.0))),
                     dependencies=[str(value) for value in raw.get("dependencies", [])],
+                    hide_dependency_lines=bool(
+                        raw.get(
+                            "hide_dependency_lines",
+                            tag.get("default_hide_dependency_lines", False),
+                        )
+                    ),
                     tasks=tasks,
                     rewards=rewards,
                     titles=titles,
@@ -1192,6 +1269,8 @@ def graph_depths(quests: list[QuestRecord]) -> dict[str, int]:
     children: dict[str, list[str]] = defaultdict(list)
     indegree = {quest.id: 0 for quest in quests}
     for quest in quests:
+        if quest.hide_dependency_lines:
+            continue
         for dependency in quest.dependencies:
             if dependency in ids:
                 children[dependency].append(quest.id)
@@ -1439,6 +1518,7 @@ def inspect_target(
                 "shape": quest.shape,
                 "size": quest.size,
                 "dependencies": quest.dependencies,
+                "hide_dependency_lines": quest.hide_dependency_lines,
                 "depth": depths.get(quest.id),
                 "tasks": quest.tasks,
                 "rewards": quest.rewards,
@@ -1476,6 +1556,8 @@ def render_chapter(path: Path, output: Path, locale: str) -> None:
 
     edges = []
     for quest in quests:
+        if quest.hide_dependency_lines:
+            continue
         x2, y2 = point(quest.x, quest.y)
         for dependency in quest.dependencies:
             parent = quest_by_id.get(dependency)
@@ -1708,6 +1790,12 @@ def command_migrate_localization(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_verify_resources(args: argparse.Namespace) -> int:
+    summary = verify_spec_resources(load_spec(args.spec), args.jar)
+    print(json.dumps({"jar": str(args.jar), **summary}, indent=2))
+    return 0
+
+
 def parser() -> argparse.ArgumentParser:
     result = argparse.ArgumentParser(description=__doc__)
     subparsers = result.add_subparsers(dest="command", required=True)
@@ -1773,6 +1861,14 @@ def parser() -> argparse.ArgumentParser:
     migrate_parser.add_argument("--output", type=Path, required=True)
     migrate_parser.add_argument("--require-locale", action="append", default=[])
     migrate_parser.set_defaults(func=command_migrate_localization)
+
+    resource_parser = subparsers.add_parser(
+        "verify-resources",
+        help="verify authored advancement and item references against an exact JAR",
+    )
+    resource_parser.add_argument("spec", type=Path)
+    resource_parser.add_argument("--jar", type=Path, required=True)
+    resource_parser.set_defaults(func=command_verify_resources)
     return result
 
 

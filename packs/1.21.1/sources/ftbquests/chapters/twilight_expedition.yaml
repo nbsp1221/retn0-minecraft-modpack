@@ -1,0 +1,1072 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales: [en_us, ko_kr]
+
+chapter:
+  key: twilight_expedition
+  id: B200000000000001
+  filename: 08_twilight_expedition
+  group: A000000000000002
+  order_index: 0
+  icon: twilightforest:naga_trophy
+  title:
+    en_us: The Twilight Forest
+    ko_kr: 황혼의 숲
+  description:
+    en_us: An optional expedition that follows the dimension's real progression without bypassing the industrial campaign.
+    ko_kr: 산업 진행을 우회하지 않으면서 차원의 실제 진행을 따라가는 선택형 탐험입니다.
+  default_quest_shape: ""
+  default_hide_dependency_lines: false
+  fields:
+    progression_mode: flexible
+  quests:
+    - key: enter_twilight
+      position: [0, 0]
+      shape: octagon
+      size: 1.5
+      title:
+        en_us: Welcome to the Twilight Forest
+        ko_kr: 황혼의 숲에 오신 것을 환영합니다
+      subtitle:
+        en_us: Enter the dimension
+        ko_kr: 차원에 진입하세요
+      description:
+        en_us: "Make a 2x2 pool of water, surround it with natural flowers or plants, and throw in the configured portal catalyst. Entering the portal begins this self-contained expedition."
+        ko_kr: "2x2 물웅덩이를 만들고 주변을 자연 꽃이나 식물로 둘러싼 뒤 설정된 차원문 촉매를 던지세요. 차원문에 들어가면 독립적인 황혼 탐험이 시작됩니다."
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:root", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: defeat_naga
+      position: [2, 0]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Evening the Scales
+        ko_kr: 비늘을 평정하다
+      description:
+        en_us: "Find the hedge-walled Naga Courtyard and defeat the Naga. Its scales and trophy prove that you can pass the barrier around the Lich Tower."
+        ko_kr: "울타리로 둘러싸인 나가 안뜰을 찾아 나가를 처치하세요. 나가의 비늘과 트로피는 리치 탑의 결계를 통과할 자격을 증명합니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_naga", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: defeat_lich
+      position: [4, 0]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Bring Out Your Dead
+        ko_kr: 리치 사냥꾼
+      description:
+        en_us: "Climb the Lich Tower. Reflect the first phase's projectiles to break the shields, survive the summoned undead, and finish the final melee phase. A recovered scepter opens the three regional routes ahead."
+        ko_kr: "리치 탑을 오르세요. 첫 단계의 투사체를 반사해 방패를 깨고, 소환된 언데드를 버틴 뒤 마지막 근접전 단계를 끝내세요. 회수한 지팡이는 이후 세 지역 경로를 엽니다."
+      dependencies: [{ quest: defeat_naga }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_lich", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: mighty_stroganoff
+      position: [7, -4]
+      shape: rsquare
+      title:
+        en_us: Mighty Stroganoff
+        ko_kr: 강력한 스트로가노프
+      description:
+        en_us: "Search the swamp labyrinth, defeat the Minoshroom, and eat its Meef Stroganoff. The meal acclimates you to the Fire Swamp's heat; merely holding the trophy is not enough."
+        ko_kr: "늪지 미궁을 탐색해 미노쉬룸을 처치하고 미프 스트로가노프를 먹으세요. 이 음식이 불타는 늪의 열기에 몸을 적응시키므로 트로피만 들고 있어서는 부족합니다."
+      dependencies: [{ quest: defeat_lich }]
+      tasks:
+        - key: trophy
+          type: item
+          fields: { item: { id: "twilightforest:minoshroom_trophy" } }
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_labyrinth", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 60 }
+
+    - key: defeat_hydra
+      position: [11, -4]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Hydra Slayer
+        ko_kr: 히드라 사냥꾼
+      description:
+        en_us: "Enter the Fire Swamp only after eating the stroganoff. Close-range attacks are most reliable against the multi-headed Hydra; defeat it to complete the southern progression branch."
+        ko_kr: "스트로가노프를 먹은 뒤 불타는 늪으로 들어가세요. 머리가 여럿인 히드라에게는 근거리 공격이 가장 확실합니다. 처치하면 남쪽 진행 경로가 완성됩니다."
+      dependencies: [{ quest: mighty_stroganoff }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_hydra", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: trophy_pedestal
+      position: [7, 0]
+      shape: rsquare
+      title:
+        en_us: Trophied Champion
+        ko_kr: 트로피를 든 챔피언
+      description:
+        en_us: "In the Dark Forest ruins, place any earned boss trophy on the pedestal. The trophy is not consumed; the ritual proves your eligibility and opens the Knight Stronghold."
+        ko_kr: "어둠의 숲 폐허에서 획득한 보스 트로피 하나를 받침대에 올리세요. 트로피는 소모되지 않으며, 이 의식으로 자격을 증명해 기사 요새를 엽니다."
+      dependencies: [{ quest: defeat_lich }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_trophy_pedestal", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: defeat_knight_phantoms
+      position: [9, 0]
+      shape: hexagon
+      title:
+        en_us: Carminite Acclimation
+        ko_kr: 카미나이트 적응
+      description:
+        en_us: "Descend through the Knight Stronghold and defeat every Knight Phantom in the tomb. Completing the entire encounter makes the Dark Tower's carminite machinery respond to you."
+        ko_kr: "기사 요새 아래로 내려가 무덤의 기사 팬텀을 모두 처치하세요. 전투 전체를 끝내야 어둠의 탑에 있는 카미나이트 장치가 반응합니다."
+      dependencies: [{ quest: trophy_pedestal }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_knights", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 60 }
+
+    - key: activate_ghast_trap
+      position: [11, 0]
+      shape: rsquare
+      title:
+        en_us: Something Strange in Towerwood
+        ko_kr: 탑나무의 기묘한 장치
+      description:
+        en_us: "Charge a ghast trap by defeating the nearby Carminite Ghastlings, then activate it with redstone. Learning the trap is the intended preparation for pulling the Ur-Ghast down into range."
+        ko_kr: "주변의 카미나이트 가스트링을 처치해 가스트 덫을 충전한 뒤 레드스톤으로 작동시키세요. 이 장치를 익히는 것이 우르-가스트를 공격 범위로 끌어내리는 정식 준비 과정입니다."
+      dependencies: [{ quest: defeat_knight_phantoms }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:ghast_trap", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: defeat_ur_ghast
+      position: [13, 0]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Tears of Fire
+        ko_kr: 불의 눈물
+      description:
+        en_us: "Reach the roof of the Dark Tower and defeat the Ur-Ghast. Ranged weapons work, but charged ghast traps are the intended way to interrupt and damage it."
+        ko_kr: "어둠의 탑 옥상에 올라 우르-가스트를 처치하세요. 원거리 무기도 통하지만 충전된 가스트 덫으로 행동을 끊고 피해를 주는 것이 의도된 공략입니다."
+      dependencies: [{ quest: activate_ghast_trap }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_ur_ghast", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: defeat_alpha_yeti
+      position: [8, 4]
+      shape: hexagon
+      title:
+        en_us: Alpha Fur
+        ko_kr: 우두머리 예티의 모피
+      description:
+        en_us: "Find the Alpha Yeti in its cavern and defeat it. Keeping its fur in your inventory protects you from the Glacier's freezing aura and opens the northern route."
+        ko_kr: "예티 동굴에서 우두머리 예티를 찾아 처치하세요. 모피를 소지하면 빙하의 냉기에서 보호받으며 북쪽 경로가 열립니다."
+      dependencies: [{ quest: defeat_lich }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_yeti", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 60 }
+
+    - key: defeat_snow_queen
+      position: [11, 4]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Clear Skies
+        ko_kr: 맑은 하늘
+      description:
+        en_us: "Climb the Aurora Palace and defeat the Snow Queen. Her ice shield protects her lower body, so attack the exposed upper half while avoiding the floor-breaking ice slam."
+        ko_kr: "오로라 궁전 꼭대기에 올라 눈의 여왕을 처치하세요. 얼음 방패가 하반신을 보호하므로 바닥을 부수는 내려찍기를 피하면서 노출된 상반신을 공격하세요."
+      dependencies: [{ quest: defeat_alpha_yeti }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_glacier", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: three_crowns
+      position: [15, 0]
+      shape: octagon
+      size: 1.5
+      title:
+        en_us: Ultimate Showdown
+        ko_kr: 세 갈래 원정의 합류
+      description:
+        en_us: "The Highlands open only after the Hydra, Ur-Ghast, and Snow Queen have all fallen. This quest mirrors that real three-way requirement instead of treating any single branch as sufficient."
+        ko_kr: "히드라, 우르-가스트, 눈의 여왕을 모두 쓰러뜨려야 고원이 열립니다. 어느 한 경로만으로 충분하다고 처리하지 않고 실제 세 갈래 조건을 그대로 반영합니다."
+      dependencies:
+        - quest: defeat_hydra
+          control_points: [[12, -4], [14, -2]]
+        - quest: defeat_ur_ghast
+        - quest: defeat_snow_queen
+          control_points: [[12, 4], [14, 2]]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_merge", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 100 }
+
+    - key: hunt_troll
+      position: [17, 0]
+      shape: rsquare
+      title:
+        en_us: A Little Trolling
+        ko_kr: 트롤 사냥
+      description:
+        en_us: "Enter the rain-cleared Highlands and hunt a troll in the caves. Trolls can supply the Magic Beans needed for the route into the clouds."
+        ko_kr: "산성비가 걷힌 고원에 들어가 동굴의 트롤을 사냥하세요. 트롤은 구름 위 경로에 필요한 마법의 콩을 얻을 수 있는 대상입니다."
+      dependencies: [{ quest: three_crowns }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:troll", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: grow_beanstalk
+      position: [19, 0]
+      shape: rsquare
+      title:
+        en_us: Jack and the Beanstalk
+        ko_kr: 잭과 콩나무
+      description:
+        en_us: "Plant Magic Beans on Uberous Soil beneath a giant cloud. Leave clear vertical space: the resulting beanstalk is your intended path to the giants above."
+        ko_kr: "거대한 구름 아래의 비옥한 흙에 마법의 콩을 심으세요. 자라난 콩나무가 구름 위 거인에게 가는 정식 경로이므로 위쪽 공간을 충분히 비워 두세요."
+      dependencies: [{ quest: hunt_troll }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:beanstalk", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: defeat_giants
+      position: [21, 0]
+      shape: hexagon
+      title:
+        en_us: Cloud Nine
+        ko_kr: 구름 위의 거인
+      description:
+        en_us: "Defeat the Miner Giant in the cloud cottage and take the Giant's Pickaxe. Return to the troll caves; the oversized tool is required for the giant obsidian vault."
+        ko_kr: "구름 위 오두막에서 광부 거인을 처치하고 거인의 곡괭이를 얻으세요. 이 거대한 도구가 트롤 동굴의 거대 흑요석 금고를 여는 데 필요합니다."
+      dependencies: [{ quest: grow_beanstalk }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:giants", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 60 }
+
+    - key: lamp_of_cinders
+      position: [23, 0]
+      shape: hexagon
+      size: 1.25
+      title:
+        en_us: Lamp of Cinders
+        ko_kr: 불씨의 램프
+      description:
+        en_us: "Use the Giant's Pickaxe on giant obsidian in the troll caves and recover the Lamp of Cinders. The lamp burns away the thorn barriers surrounding the Final Plateau."
+        ko_kr: "트롤 동굴의 거대 흑요석을 거인의 곡괭이로 부수고 불씨의 램프를 회수하세요. 램프는 최종 고원을 둘러싼 가시 장벽을 태워 없앱니다."
+      dependencies: [{ quest: defeat_giants }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progress_troll", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: progression_end
+      position: [25, 0]
+      shape: gear
+      size: 1.75
+      title:
+        en_us: End of Progression
+        ko_kr: 현재 진행의 끝
+      description:
+        en_us: "Reach the Final Plateau beyond the thornlands. Twilight Forest 4.8.3345 explicitly marks content past this point as unfinished, so this chapter does not invent a final boss or a fake completion condition."
+        ko_kr: "가시 지대를 넘어 최종 고원에 도달하세요. Twilight Forest 4.8.3345는 이 지점 이후를 미완성으로 명시하므로 존재하지 않는 최종 보스나 가짜 완료 조건을 만들지 않습니다."
+      dependencies: [{ quest: lamp_of_cinders }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:progression_end", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 150 }
+
+    - key: twilight_hunter
+      position: [0, -7]
+      shape: diamond
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: The Silence of the Forest
+        ko_kr: 숲의 고요함
+      description:
+        en_us: "Hunt the dimension's wildlife. This naturally leads to raven feathers, which are the first ingredient in the map-making branch."
+        ko_kr: "차원의 야생 생물을 사냥하세요. 이 과정은 지도 제작 경로의 첫 재료인 까마귀 깃털로 자연스럽게 이어집니다."
+      dependencies:
+        - quest: enter_twilight
+          control_points: [[-1, -2], [-1, -5]]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:twilight_hunter", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: magic_map_focus
+      position: [2, -7]
+      shape: diamond
+      optional: true
+      title:
+        en_us: With Fire It Writes
+        ko_kr: 불로 그리는 지도
+      description:
+        en_us: "Combine a raven feather, torchberries, and glowstone dust into a Magic Map Focus. It is the reusable foundation for the dimension's specialized maps."
+        ko_kr: "까마귀 깃털, 횃불열매, 발광석 가루를 조합해 마법 지도 렌즈를 만드세요. 황혼 차원의 특수 지도를 만드는 기본 재료입니다."
+      dependencies: [{ quest: twilight_hunter }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:magic_map_focus", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: magic_map
+      position: [4, -7]
+      shape: diamond
+      optional: true
+      title:
+        en_us: I Can See Forever
+        ko_kr: 숲을 한눈에
+      description:
+        en_us: "Craft and open a Magic Map. Its landmark icons make it the safest way to plan boss routes and avoid wandering through protected biomes."
+        ko_kr: "마법 지도를 제작해 펼치세요. 랜드마크 아이콘이 표시되므로 보스 경로를 계획하고 잠긴 생물 군계를 헤매지 않는 가장 안전한 방법입니다."
+      dependencies: [{ quest: magic_map_focus }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:magic_map", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: maze_map
+      position: [6, -7]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Find the Exit
+        ko_kr: 미로의 출구를 찾아서
+      description:
+        en_us: "Recover a Maze Map Focus from the labyrinth and craft a Maze Map. It charts enclosed structures where ordinary surface maps are of little help."
+        ko_kr: "미궁에서 미로 지도 렌즈를 회수해 미로 지도를 제작하세요. 일반 지도로는 도움이 되지 않는 폐쇄형 구조 내부를 기록합니다."
+      dependencies: [{ quest: magic_map }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:maze_map", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: ore_map
+      position: [8, -7]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Ore Map
+        ko_kr: 광맥 지도
+      description:
+        en_us: "Upgrade the mapping branch into an Ore Map. This is an exploration convenience, not a source of free ore, and remains separate from industrial resource processing."
+        ko_kr: "지도 제작 경로를 광맥 지도로 확장하세요. 무료 광석을 주는 보상이 아니라 탐험 편의 도구이며 산업 자원 처리와는 분리됩니다."
+      dependencies: [{ quest: maze_map }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:ore_map", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: mazebreaker
+      position: [10, -7]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: Breaking the Maze
+        ko_kr: 미로를 부수는 자
+      description:
+        en_us: "Find the Mazebreaker Pick in the labyrinth's secret vault. It is rare by design; this quest records the discovery but does not require it for boss progression."
+        ko_kr: "미궁의 비밀 금고에서 미로파괴자 곡괭이를 찾으세요. 의도적으로 희귀한 수집품이므로 보스 진행에는 요구하지 않습니다."
+      dependencies:
+        - quest: mighty_stroganoff
+          control_points: [[8, -5], [9, -6]]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:mazebreaker", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 40 }
+
+    - key: hedge_maze
+      position: [0, 4]
+      shape: diamond
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Bug Stomper
+        ko_kr: 울타리 미로의 벌레
+      description:
+        en_us: "Explore a Hedge Maze and defeat one of its spiders. Hedge mazes are an early, optional source of supplies and do not gate the boss route."
+        ko_kr: "울타리 미로를 탐험해 거미를 처치하세요. 초반 보급품을 얻는 선택 구조물이며 보스 경로를 잠그지 않습니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:hedge", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: hollow_hill_small
+      position: [0, 8]
+      shape: diamond
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: The Boots Are Mine
+        ko_kr: 작은 빈 언덕
+      description:
+        en_us: "Clear a Small Hollow Hill and defeat a redcap. The hill series increases in size, enemy pressure, and exposed resources."
+        ko_kr: "작은 빈 언덕을 탐험해 레드캡을 처치하세요. 빈 언덕은 크기가 커질수록 적의 압박과 노출된 자원이 함께 증가합니다."
+      dependencies:
+        - quest: enter_twilight
+          control_points: [[-2, 2], [-2, 6]]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:hill1", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: hollow_hill_medium
+      position: [2, 8]
+      shape: diamond
+      optional: true
+      title:
+        en_us: What Was That Noise?
+        ko_kr: 중형 빈 언덕
+      description:
+        en_us: "Clear a Medium Hollow Hill and defeat a redcap sapper. Bring light and expect explosives in the tighter passages."
+        ko_kr: "중형 빈 언덕을 탐험해 레드캡 공병을 처치하세요. 좁은 통로에서 폭발물이 등장하므로 광원을 충분히 준비하세요."
+      dependencies: [{ quest: hollow_hill_small }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:hill2", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: hollow_hill_large
+      position: [4, 8]
+      shape: diamond
+      optional: true
+      title:
+        en_us: I See Right Through You
+        ko_kr: 거대한 빈 언덕
+      description:
+        en_us: "Enter a Large Hollow Hill and defeat a Twilight Wraith. This is the most dangerous hill tier and should be approached as a full cave expedition."
+        ko_kr: "거대한 빈 언덕에 들어가 황혼의 망령을 처치하세요. 가장 위험한 등급이므로 완전한 동굴 원정으로 준비해야 합니다."
+      dependencies: [{ quest: hollow_hill_medium }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:hill3", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: quest_ram
+      position: [2, 4]
+      shape: heart
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Consummate Baaahs
+        ko_kr: 완벽한 양의 울음소리
+      description:
+        en_us: "Find the Questing Ram in its grove and give it all sixteen colors of wool. This long collection challenge is independent from the boss chain."
+        ko_kr: "퀘스트 램의 숲을 찾아 열여섯 색상의 양털을 모두 건네세요. 긴 수집 도전이지만 보스 진행과는 독립적입니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:quest_ram", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: twilight_dinner
+      position: [4, 4]
+      shape: heart
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Dinner at Eternal Sundown
+        ko_kr: 영원한 일몰에서의 식사
+      description:
+        en_us: "Eat every edible item type exclusive to the Twilight Forest. Progress is tracked by the mod's advancement, so repeated copies of the same food do not count as new discoveries."
+        ko_kr: "황혼의 숲에서만 얻는 모든 종류의 음식을 먹으세요. 모드의 발전 과제가 종류별 진행을 추적하므로 같은 음식의 반복 섭취는 새 발견으로 계산되지 않습니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:twilight_dinner", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: silence_cicada
+      position: [-2, 4]
+      shape: pentagon
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Please Be Quiet
+        ko_kr: 매미야, 조용히 해
+      description:
+        en_us: "Break a cicada from a tree. This small discovery mirrors the mod's own optional advancement and has no progression consequence."
+        ko_kr: "나무에 붙은 매미를 떼어내세요. 모드 자체의 가벼운 선택 발전 과제를 반영하며 진행에는 영향을 주지 않습니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:kill_cicada", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 10 }
+
+    - key: uncrafting_table
+      position: [-4, -4]
+      shape: pentagon
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: A Step Too Far
+        ko_kr: 역제작대를 역제작하다
+      description:
+        en_us: "Use an Uncrafting Table to uncraft another Uncrafting Table. The quest follows the exact built-in challenge and grants no material reward that could multiply resources."
+        ko_kr: "역제작대로 다른 역제작대를 역제작하세요. 모드에 내장된 도전을 그대로 따르며 자원을 증식시킬 수 있는 아이템 보상은 주지 않습니다."
+      dependencies:
+        - quest: enter_twilight
+          control_points: [[-2, -1], [-4, -2]]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:uncraft_uncrafting_table", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 30 }
+
+    - key: naga_armorer
+      position: [2, -2]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Naga Armorer
+        ko_kr: 나가 방어구 제작자
+      description:
+        en_us: "Craft both pieces of Naga Scale armor. This uses the mod's own advancement so alternate recipe paths cannot accidentally complete only half of the set."
+        ko_kr: "나가 비늘 방어구 두 부위를 모두 제작하세요. 모드 자체 발전 과제를 사용하므로 대체 조합 경로가 세트의 절반만 잘못 완료시키지 않습니다."
+      dependencies: [{ quest: defeat_naga }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:naga_armors", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 30 }
+
+    - key: lich_scepters
+      position: [4, -2]
+      shape: diamond
+      optional: true
+      title:
+        en_us: By Our Powers Combined
+        ko_kr: 네 지팡이의 힘
+      description:
+        en_us: "Acquire all four scepters: Twilight, Zombie, Life Draining, and Fortification. The collection is optional because repeated Lich encounters may be required."
+        ko_kr: "황혼, 좀비, 생명력 흡수, 요새화 지팡이 네 종류를 모두 모으세요. 여러 번의 리치 전투가 필요할 수 있으므로 선택 수집 과제입니다."
+      dependencies: [{ quest: defeat_lich }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:lich_scepters", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: full_mettle_alchemist
+      position: [6, -2]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: Full Mettle Alchemist
+        ko_kr: 강철심장의 연금술사
+      description:
+        en_us: "Drink three doses of Harming II from a potion flask within six seconds and survive. Prepare health and mitigation first; this is a challenge, not a progression gate."
+        ko_kr: "6초 안에 물약 플라스크의 즉시 피해 II를 세 번 마시고 살아남으세요. 체력과 피해 완화 수단을 먼저 준비해야 하는 선택 도전입니다."
+      dependencies: [{ quest: defeat_lich }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:full_mettle_alchemist", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: hydra_chop
+      position: [11, -2]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: Hydra Chop, Baby
+        ko_kr: 히드라 고기 한입
+      description:
+        en_us: "Let your hunger bar run low, then eat a Hydra Chop. The built-in advancement verifies the intended condition rather than merely checking possession."
+        ko_kr: "허기를 충분히 낮춘 뒤 히드라 고기를 먹으세요. 단순 소지가 아니라 모드의 발전 과제가 의도된 섭취 조건을 직접 확인합니다."
+      dependencies: [{ quest: defeat_hydra }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:hydra_chop", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: fiery_set
+      position: [13, -6]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Blood and Tears
+        ko_kr: 피와 눈물로 만든 장비
+      description:
+        en_us: "Carry a fiery tool or weapon together with at least one piece of Fiery armor. No duplicate fiery material is rewarded, so the boss-drop economy remains intact."
+        ko_kr: "파이어리 도구나 무기 하나와 파이어리 방어구 한 부위 이상을 함께 소지하세요. 파이어리 재료를 보상으로 복제하지 않아 보스 전리품 경제를 유지합니다."
+      dependencies: [{ quest: defeat_hydra }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:fiery_set", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 40 }
+
+    - key: experiment_115
+      position: [9, 2]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: Mystery Meat?
+        ko_kr: 수상한 고기?
+      description:
+        en_us: "Eat Experiment 115 found in the Dark Tower. It looks like cake, but belongs to a separate optional challenge chain."
+        ko_kr: "어둠의 탑에서 발견한 115번 실험체를 먹으세요. 케이크처럼 보이지만 별도의 선택 도전 경로에 속합니다."
+      dependencies: [{ quest: defeat_knight_phantoms }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:experiment_115", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 15 }
+
+    - key: experiment_115_replenishing
+      position: [11, 2]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: A Huge Success
+        ko_kr: 촉촉한 대성공
+      description:
+        en_us: "Place Experiment 115 on a Dark Tower boss spawner to create its self-replenishing form. This is a discovery task and does not feed the main route."
+        ko_kr: "115번 실험체를 어둠의 탑 보스 생성기에 사용해 스스로 보충되는 형태로 만드세요. 발견형 과제이며 메인 진행에는 필요하지 않습니다."
+      dependencies: [{ quest: experiment_115 }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:experiment_115_self_replenishing", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: experiment_115_marathon
+      position: [13, 2]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: 115 Times 115
+        ko_kr: 115를 115번
+      description:
+        en_us: "Complete the mod's deliberately excessive Experiment 115 challenge. It is placed at the edge of the layout so no player mistakes it for required progression."
+        ko_kr: "모드가 의도적으로 과장해 만든 115번 실험체 도전을 완료하세요. 필수 진행으로 오해하지 않도록 화면 가장자리에 배치한 선택 과제입니다."
+      dependencies: [{ quest: experiment_115_replenishing }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:experiment_115_115", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: dyed_arctic_armor
+      position: [8, 6]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Getting in Fashion
+        ko_kr: 극지 패션의 완성
+      description:
+        en_us: "Dye four different pieces of Arctic armor. The advancement checks four unique slots, preventing one repeatedly dyed piece from satisfying the collection."
+        ko_kr: "서로 다른 네 부위의 극지 방어구를 염색하세요. 모드 발전 과제가 고유 부위를 확인하므로 한 부위를 반복 염색해 완료할 수 없습니다."
+      dependencies: [{ quest: defeat_alpha_yeti }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:arctic_armor_dyed", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 30 }
+
+    - key: break_glass_sword
+      position: [11, 6]
+      shape: pentagon
+      optional: true
+      title:
+        en_us: One Hit Wonder
+        ko_kr: 단 한 번의 일격
+      description:
+        en_us: "Break a Glass Sword by using its single point of durability. Its extreme damage is balanced by fragility, so this quest grants no replacement."
+        ko_kr: "내구도가 단 1인 유리 검을 실제로 사용해 부수세요. 높은 피해량의 대가가 취약함이므로 대체 검을 보상으로 주지 않습니다."
+      dependencies: [{ quest: defeat_snow_queen }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:break_glass_sword", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 30 }
+
+    - key: travellers_gear
+      position: [-4, 0]
+      shape: diamond
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Traveller's Gear
+        ko_kr: 여행자의 장비
+      description:
+        en_us: "Craft a piece of Traveller's Gear. This utility equipment is surfaced as an optional system rather than silently folded into the boss route."
+        ko_kr: "여행자의 장비를 제작하세요. 탐험 편의 장비이므로 보스 경로에 억지로 포함하지 않고 선택 시스템으로 안내합니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:craft_travellers_gear", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 20 }
+
+    - key: modify_travellers_gear
+      position: [-4, 2]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Tailored for Travel
+        ko_kr: 여행 장비 개조
+      description:
+        en_us: "Add a modifier to Traveller's Gear. The mod's advancement verifies the modification action, not just ownership of a finished item."
+        ko_kr: "여행자의 장비에 개조를 추가하세요. 완성품 소지만 확인하지 않고 모드 발전 과제가 실제 개조 동작을 검증합니다."
+      dependencies: [{ quest: travellers_gear }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:modify_travellers_gear", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 25 }
+
+    - key: arborist
+      position: [-4, 6]
+      shape: gear
+      optional: true
+      fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
+      title:
+        en_us: Maniacal Dendrologist
+        ko_kr: 미친 듯한 수목학자
+      description:
+        en_us: "Collect the complete set of Twilight Forest tree products tracked by the built-in challenge. This is a large completionist objective and never gates another quest."
+        ko_kr: "모드의 도전 과제가 추적하는 황혼의 숲 나무 부산물을 전부 수집하세요. 규모가 큰 완벽주의 목표이며 다른 퀘스트를 잠그지 않습니다."
+      dependencies: [{ quest: enter_twilight }]
+      tasks:
+        - key: advancement
+          type: advancement
+          fields: { advancement: "twilightforest:arborist", criterion: "" }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }
+
+    - key: ironwood_armory
+      position: [6, 10]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Ironwood Armory
+        ko_kr: 철나무 무장
+      description:
+        en_us: "Collect the four Ironwood armor pieces. This showcase records a useful early set without handing out ingots or skipping its material process."
+        ko_kr: "철나무 방어구 네 부위를 모으세요. 유용한 초반 장비를 안내하지만 주괴를 지급하거나 재료 과정을 건너뛰게 하지는 않습니다."
+      dependencies: [{ quest: hollow_hill_large }]
+      tasks:
+        - { key: helmet, type: item, fields: { item: { id: "twilightforest:ironwood_helmet" } } }
+        - { key: chestplate, type: item, fields: { item: { id: "twilightforest:ironwood_chestplate" } } }
+        - { key: leggings, type: item, fields: { item: { id: "twilightforest:ironwood_leggings" } } }
+        - { key: boots, type: item, fields: { item: { id: "twilightforest:ironwood_boots" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 35 }
+
+    - key: steeleaf_armory
+      position: [8, 10]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Steeleaf Armory
+        ko_kr: 강철잎 무장
+      description:
+        en_us: "Collect the four Steeleaf armor pieces. The quest is informational and returns only experience, preserving the value of hollow-hill and structure loot."
+        ko_kr: "강철잎 방어구 네 부위를 모으세요. 안내형 수집 과제이며 경험치만 돌려주므로 빈 언덕과 구조물 전리품의 가치를 보존합니다."
+      dependencies: [{ quest: ironwood_armory }]
+      tasks:
+        - { key: helmet, type: item, fields: { item: { id: "twilightforest:steeleaf_helmet" } } }
+        - { key: chestplate, type: item, fields: { item: { id: "twilightforest:steeleaf_chestplate" } } }
+        - { key: leggings, type: item, fields: { item: { id: "twilightforest:steeleaf_leggings" } } }
+        - { key: boots, type: item, fields: { item: { id: "twilightforest:steeleaf_boots" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 40 }
+
+    - key: knightmetal_armory
+      position: [9, -2]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Knightmetal Armory
+        ko_kr: 나이트메탈 무장
+      description:
+        en_us: "Collect a complete Knightmetal armor set after clearing the stronghold. Requiring all four pieces makes the collection legible without altering the main route."
+        ko_kr: "기사 요새를 정리한 뒤 나이트메탈 방어구 네 부위를 모으세요. 전체 세트를 요구해 수집 목표를 분명히 하되 메인 경로는 바꾸지 않습니다."
+      dependencies: [{ quest: defeat_knight_phantoms }]
+      tasks:
+        - { key: helmet, type: item, fields: { item: { id: "twilightforest:knightmetal_helmet" } } }
+        - { key: chestplate, type: item, fields: { item: { id: "twilightforest:knightmetal_chestplate" } } }
+        - { key: leggings, type: item, fields: { item: { id: "twilightforest:knightmetal_leggings" } } }
+        - { key: boots, type: item, fields: { item: { id: "twilightforest:knightmetal_boots" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 40 }
+
+    - key: winter_armories
+      position: [10, 8]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Wardrobes of Winter
+        ko_kr: 겨울의 두 방어구
+      description:
+        en_us: "Collect complete Arctic and Yeti armor sets. Combining both closely related collections into one node keeps the winter branch readable instead of creating two parallel four-item bubbles."
+        ko_kr: "극지 방어구와 예티 방어구의 전체 세트를 모으세요. 밀접한 두 수집 목표를 한 노드로 묶어 겨울 경로가 네 칸짜리 거품 두 개로 흐트러지지 않게 했습니다."
+      dependencies: [{ quest: defeat_alpha_yeti }]
+      tasks:
+        - { key: arctic_helmet, type: item, fields: { item: { id: "twilightforest:arctic_helmet" } } }
+        - { key: arctic_chestplate, type: item, fields: { item: { id: "twilightforest:arctic_chestplate" } } }
+        - { key: arctic_leggings, type: item, fields: { item: { id: "twilightforest:arctic_leggings" } } }
+        - { key: arctic_boots, type: item, fields: { item: { id: "twilightforest:arctic_boots" } } }
+        - { key: yeti_helmet, type: item, fields: { item: { id: "twilightforest:yeti_helmet" } } }
+        - { key: yeti_chestplate, type: item, fields: { item: { id: "twilightforest:yeti_chestplate" } } }
+        - { key: yeti_leggings, type: item, fields: { item: { id: "twilightforest:yeti_leggings" } } }
+        - { key: yeti_boots, type: item, fields: { item: { id: "twilightforest:yeti_boots" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 60 }
+
+    - key: palace_bows
+      position: [14, 6]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Bows of the Palace
+        ko_kr: 궁전과 숲의 희귀 활
+      description:
+        en_us: "Collect the Ender, Ice, Seeker, and Triple bows. These rare weapons come from different loot and boss sources, so the quest is a late collection rather than a gate."
+        ko_kr: "엔더 활, 얼음 활, 추적 활, 삼중 활을 모으세요. 서로 다른 전리품과 보스 출처에서 나오는 희귀 무기이므로 진행 조건이 아닌 후반 수집 과제입니다."
+      dependencies: [{ quest: defeat_snow_queen }]
+      tasks:
+        - { key: ender_bow, type: item, fields: { item: { id: "twilightforest:ender_bow" } } }
+        - { key: ice_bow, type: item, fields: { item: { id: "twilightforest:ice_bow" } } }
+        - { key: seeker_bow, type: item, fields: { item: { id: "twilightforest:seeker_bow" } } }
+        - { key: triple_bow, type: item, fields: { item: { id: "twilightforest:triple_bow" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: forest_charms
+      position: [6, 8]
+      shape: diamond
+      optional: true
+      title:
+        en_us: Life and Keeping
+        ko_kr: 생명과 보존의 부적
+      description:
+        en_us: "Collect both Charms of Life and all three Charms of Keeping. Their death protection is already powerful, so the quest awards no extra charms."
+        ko_kr: "생명의 부적 두 단계와 보존의 부적 세 단계를 모두 모으세요. 사망 보호 효과 자체가 강력하므로 추가 부적은 보상하지 않습니다."
+      dependencies: [{ quest: hollow_hill_large }]
+      tasks:
+        - { key: life_1, type: item, fields: { item: { id: "twilightforest:charm_of_life_1" } } }
+        - { key: life_2, type: item, fields: { item: { id: "twilightforest:charm_of_life_2" } } }
+        - { key: keeping_1, type: item, fields: { item: { id: "twilightforest:charm_of_keeping_1" } } }
+        - { key: keeping_2, type: item, fields: { item: { id: "twilightforest:charm_of_keeping_2" } } }
+        - { key: keeping_3, type: item, fields: { item: { id: "twilightforest:charm_of_keeping_3" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 50 }
+
+    - key: magic_saplings
+      position: [25, 4]
+      shape: gear
+      optional: true
+      title:
+        en_us: Trees Beyond Time
+        ko_kr: 시간을 넘는 네 묘목
+      description:
+        en_us: "Collect the Time, Transformation, Mining, and Sorting saplings from rare forest loot. Their automation-like effects make them valuable enough that the quest must not duplicate them as rewards."
+        ko_kr: "희귀 숲 전리품에서 시간, 변환, 채굴, 분류 묘목을 모으세요. 자동화에 가까운 효과가 있어 가치가 높으므로 보상으로 복제하지 않습니다."
+      dependencies: [{ quest: progression_end }]
+      tasks:
+        - { key: time, type: item, fields: { item: { id: "twilightforest:time_sapling" } } }
+        - { key: transformation, type: item, fields: { item: { id: "twilightforest:transformation_sapling" } } }
+        - { key: mining, type: item, fields: { item: { id: "twilightforest:mining_sapling" } } }
+        - { key: sorting, type: item, fields: { item: { id: "twilightforest:sorting_sapling" } } }
+      rewards:
+        - key: experience
+          type: xp
+          fields: { xp: 75 }

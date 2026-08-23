@@ -41,6 +41,12 @@ Use `--json-output <path>` with `inspect` when machine-readable graph data is ne
 
 Read [schema.md](references/schema.md) when interpreting fields or adding a field not shown in the template. Read [quality-gates.md](references/quality-gates.md) before installing generated output.
 
+Verify authored advancement and item references against the exact installed content JAR:
+
+```bash
+uv run .agents/skills/manage-ftb-quests/scripts/quest_tool.py verify-resources <chapter.yaml> --jar <exact-content-jar>
+```
+
 ## Author and compile
 
 Copy [chapter.example.yaml](assets/chapter.example.yaml) outside the skill directory and edit the copy. Keep stable semantic `key` values forever; they determine stable FTB IDs when explicit IDs are absent.
