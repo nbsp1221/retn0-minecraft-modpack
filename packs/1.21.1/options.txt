@@ -1,2 +1,4 @@
 version:3955
+lang:ko_kr
+guiScale:2
 key_key.chat:key.keyboard.enter

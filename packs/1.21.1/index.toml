@@ -1339,7 +1339,7 @@ metafile = true
 
 [[files]]
 file = "options.txt"
-hash = "f69bb459675da625d66f3ed396b88c95cf1d8ff6a5e6d6088026df9adff5f835"
+hash = "eacb1485d179c1f057defb427b18664778fc46c197dc7ed1db3882b777162d13"
 
 [[files]]
 file = "servers.dat"

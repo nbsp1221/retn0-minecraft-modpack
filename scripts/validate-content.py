@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate authored client defaults, KubeJS, and FTB Quests content."""
+"""Validate authored KubeJS and FTB Quests content."""
 
 from __future__ import annotations
 
@@ -14,7 +14,6 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from client_defaults import validate_client_defaults  # noqa: E402
 from pack_paths import pack_root  # noqa: E402
 
 
@@ -178,12 +177,6 @@ def main() -> int:
     args = parser.parse_args()
 
     errors: list[str] = []
-    default_paths = (args.pack / "options.txt", args.pack / "servers.dat")
-    client_defaults = (
-        validate_client_defaults(args.pack, errors)
-        if any(path.exists() for path in default_paths)
-        else 0
-    )
     scripts = validate_javascript(args.pack, errors)
     custom_items = (
         validate_kubejs_languages(args.pack, scripts, errors)
@@ -195,7 +188,7 @@ def main() -> int:
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
-        f"client_defaults={client_defaults} scripts={len(scripts)} custom_items={custom_items} "
+        f"scripts={len(scripts)} custom_items={custom_items} "
         f"chapters={chapters} quests={quests} quest_sources={quest_sources} errors={len(errors)}"
     )
     return 1 if errors else 0

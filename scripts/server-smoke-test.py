@@ -34,8 +34,6 @@ from pack_paths import pack_root  # noqa: E402
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = ROOT / "compose.yaml"
 AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
-DEFAULT_PROJECT = "retn0-minecraft-modpack"
-DEFAULT_PACK = (ROOT / "packs" / "1.21.1").resolve()
 LEGACY_JAVA8_IMAGE = (
     "itzg/minecraft-server@"
     "sha256:a92f37d19458ee70b47094e8847036a7ceddc5116225765af5430e94abd21db9"
@@ -70,11 +68,12 @@ def run(
     return result
 
 
-def compose_args(project: str, override: Path | None = None) -> list[str]:
+def compose_args(project: str | None, override: Path | None = None) -> list[str]:
     args = ["docker", "compose", "-f", str(COMPOSE_FILE)]
     if override is not None:
         args += ["-f", str(override)]
-    args += ["-p", project]
+    if project is not None:
+        args += ["-p", project]
     return args
 
 
@@ -160,8 +159,9 @@ def rcon_smoke(compose: list[str], pack: Path) -> None:
             re.compile(r"There are \d+ of a max of \d+ players online:"),
         ),
     }
-    if pack == DEFAULT_PACK:
+    if (pack / "mods" / "chunky.pw.toml").is_file():
         checks["Chunky availability"] = ("help chunky", re.compile(r"/chunky\b"))
+    if (pack / "mods" / "spark.pw.toml").is_file():
         checks["spark availability"] = ("help spark", re.compile(r"/spark\b"))
     for label, (command, expected) in checks.items():
         output = rcon(compose, command)
@@ -220,7 +220,7 @@ def fresh_override(pack: Path) -> Path:
     handle = tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
-        prefix="retn0-minecraft-modpack-check-",
+        prefix="minecraft-server-check-",
         suffix=".compose.yaml",
         delete=False,
     )
@@ -237,6 +237,14 @@ def fresh_override(pack: Path) -> Path:
     for key, value in environment.items():
         rendered = "null" if value is None else json.dumps(value)
         lines.append(f"      {key}: {rendered}")
+    lines.extend(
+        (
+            "    volumes: !override",
+            "      - qa-server-data:/data",
+            "volumes:",
+            "  qa-server-data:",
+        )
+    )
     handle.write("\n".join(lines) + "\n")
     handle.close()
     return Path(handle.name)
@@ -247,8 +255,8 @@ def parse_args() -> argparse.Namespace:
     parser.add_argument(
         "--pack",
         type=pack_root,
-        default=DEFAULT_PACK,
-        help="pack root under packs/ (default: packs/1.21.1)",
+        required=True,
+        help="pack root under packs/",
     )
     parser.add_argument(
         "--fresh-volume",
@@ -275,14 +283,11 @@ def main() -> int:
         raise SystemExit("--timeout must be positive")
     if args.destroy_fresh_volume and not args.fresh_volume:
         raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
-    if args.pack != DEFAULT_PACK and not args.fresh_volume:
-        raise SystemExit("a non-default --pack requires --fresh-volume")
-
-    project = DEFAULT_PROJECT
+    project: str | None = None
     override: Path | None = None
     destroy_project = False
     if args.fresh_volume:
-        project = f"retn0-minecraft-modpack-check-{os.getpid()}"
+        project = f"minecraft-server-check-{os.getpid()}"
         override = fresh_override(args.pack)
         destroy_project = args.destroy_fresh_volume
         print(f"fresh_project={project}")
