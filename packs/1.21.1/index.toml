@@ -14,43 +14,43 @@ hash = "99f8941222dcee2824fecf2c5ed09da459baf8cb3928b0f0b9f1f8d7eba646ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "9926221c6d150c454412a114806dc2e1ad9d029cdf5ed1094276f795eb44e840"
+hash = "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_foundation.snbt"
-hash = "ed923a15496b8f913745645ab1a6dd99c042321f629c3e3c8c331196c87ce038"
+hash = "a94275a5b7b99e15a0af820cbd1a7f645d091ead4800c643ef0711947b497798"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_kinetic_industry.snbt"
-hash = "36882594e3f3a7a0f389b3a3293bd4f1c63fb68cd34f7b27939502bc3af635ef"
+hash = "6b05d3d14ef2ea4e39e2e2150e22dc698ba007445fe6058a77500501a2723cb9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_steel_electric_rail.snbt"
-hash = "6260836b6a386c7e1cd8ebb5b0e3b407fc45ae4f53178c21086fbafa1e19b3ee"
+hash = "1726cd39f699d1c1a029dc1f9e87457733d528ac22f240a69b957aacfde82adb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_chemical_age.snbt"
-hash = "aa2a0c1b8e305afbef5feec2b85c08b74d06b7eac9a897220e577b80ed4ecc07"
+hash = "8a32db9e74d0ac2bf27c0b42ee6bc5066d962936ff696e0ef48563ada7a5aa46"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_network_nuclear.snbt"
-hash = "d581965154c03309ebfc4f588ea8c60c1bea57e56782d5b3301eddc98d530e6e"
+hash = "a891ee4dbab188cd3ac06f36a1edd2f97eb0b6ddb856da39770c2d8a329f32d8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_orbital_preparation.snbt"
-hash = "0af7cfab1e3e89c912bb4d365cf4faba99cfb252266d3ee0a9e04f523e68fa4f"
+hash = "274bb8267bb47f0eb42575b5e3e1fd47ca38d31658bc63e95226486b0d972413"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/07_spaceflight.snbt"
-hash = "ebc826806be891583962040cb6c1ea3e90bb264eefb286eb20729d325b6e5a3e"
+hash = "526ed59af870bcc316062731a3ed242e132da7c0937c6dbd79d18ac86b7e47bf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
-hash = "fdab1717980793c674d041e9772a276737dc712673b4f529af34eefe51e3249f"
+hash = "59c5c085ce277e8b235c1705a638f4277d54d745d79b4562447776a81f7763f2"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
-hash = "7e794f3b628d1fffef64a74603aa84968f5a46a288e016738f6c8b5171967c60"
+hash = "d5e55e4fb6e75b39aebfd4e9f069af34fb974691d09d3d73afacb72c2933aebd"
 
 [[files]]
 file = "config/ftbquests/quests/data.snbt"
@@ -58,11 +58,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7ff4a8fbade61273c77c743632cdfc54b03099f0dddad89d97a1cb539cb03bff"
+hash = "5bcfad20f3cab305cdfb609f3758833e13c8e0e085176245cd6c1cf4b9c7ec38"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "3d16868390718eb846980fb6ab23539005d6a442a20de747f91371b19dac5bbd"
+hash = "bef24643f7aee3c6e2b5e895abf772a7567d69def85a1aea0a81d98cd3352b2e"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"

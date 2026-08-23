@@ -1,83 +1,148 @@
 {
-	id: "B100000000000002"
-	group: "A000000000000001"
+	id: "3100000000000002"
+	group: "2000000000000001"
 	order_index: 1
 	filename: "02_kinetic_industry"
-	icon: { id: "create:precision_mechanism" }
+	icon: {
+		id: "create:precision_mechanism"
+	}
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			x: 0.0d
 			y: 0.0d
-			id: "C102000000000001"
-			dependencies: ["C101000000000005"]
-			tasks: [{ id: "D102000000000001" type: "item" item: { id: "create:shaft", count: 1 } }]
-			rewards: []
+			id: "4102000000000001"
+			dependencies: ["4101000000000005"]
+			tasks: [{
+				id: "5102000000000001"
+				type: "item"
+				item: {
+					id: "create:shaft"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 3.0d
 			y: 0.0d
-			id: "C102000000000002"
-			dependencies: ["C102000000000001"]
-			tasks: [{ id: "D102000000000002" type: "item" item: { id: "create:water_wheel", count: 1 } }]
-			rewards: []
+			id: "4102000000000002"
+			dependencies: ["4102000000000001"]
+			tasks: [{
+				id: "5102000000000002"
+				type: "item"
+				item: {
+					id: "create:water_wheel"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 6.0d
 			y: 0.0d
-			id: "C102000000000006"
-			dependencies: ["C102000000000002"]
-			tasks: [{ id: "D102000000000006" type: "item" item: { id: "kubejs:kinetic_mechanism", count: 1 } }]
-			rewards: []
+			id: "4102000000000006"
+			dependencies: ["4102000000000002"]
+			tasks: [{
+				id: "5102000000000006"
+				type: "item"
+				item: {
+					id: "kubejs:kinetic_mechanism"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: 0.0d
-			id: "C102000000000003"
-			dependencies: ["C102000000000006"]
-			tasks: [{ id: "D102000000000003" type: "item" item: { id: "create:mechanical_press", count: 1 } }]
-			rewards: []
+			id: "4102000000000003"
+			dependencies: ["4102000000000006"]
+			tasks: [{
+				id: "5102000000000003"
+				type: "item"
+				item: {
+					id: "create:mechanical_press"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 12.0d
 			y: 0.0d
-			id: "C102000000000004"
-			dependencies: ["C102000000000003"]
-			tasks: [{ id: "D102000000000004" type: "item" item: { id: "create:precision_mechanism", count: 1 } }]
-			rewards: []
+			id: "4102000000000004"
+			dependencies: ["4102000000000003"]
+			tasks: [{
+				id: "5102000000000004"
+				type: "item"
+				item: {
+					id: "create:precision_mechanism"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 15.0d
 			y: 0.0d
-			id: "C102000000000005"
-			dependencies: ["C102000000000004"]
-			tasks: [{ id: "D102000000000005" type: "item" item: { id: "create:steam_engine", count: 1 } }]
-			rewards: []
+			id: "4102000000000005"
+			dependencies: ["4102000000000004"]
+			tasks: [{
+				id: "5102000000000005"
+				type: "item"
+				item: {
+					id: "create:steam_engine"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: 3.0d
-			id: "C102000000000007"
-			dependencies: ["C102000000000006"]
-			tasks: [{ id: "D102000000000007" type: "item" item: { id: "create:deployer", count: 1 } }]
-			rewards: []
+			id: "4102000000000007"
+			dependencies: ["4102000000000006"]
+			tasks: [{
+				id: "5102000000000007"
+				type: "item"
+				item: {
+					id: "create:deployer"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 12.0d
 			y: 3.0d
-			id: "C102000000000008"
-			dependencies: ["C102000000000003"]
-			tasks: [{ id: "D102000000000008" type: "item" item: { id: "create:mechanical_mixer", count: 1 } }]
-			rewards: []
+			id: "4102000000000008"
+			dependencies: ["4102000000000003"]
+			tasks: [{
+				id: "5102000000000008"
+				type: "item"
+				item: {
+					id: "create:mechanical_mixer"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 18.0d
 			y: 0.0d
-			id: "C102000000000009"
-			dependencies: ["C102000000000005"]
-			tasks: [{ id: "D102000000000009" type: "item" item: { id: "create:crushing_wheel", count: 1 } }]
-			rewards: []
+			id: "4102000000000009"
+			dependencies: ["4102000000000005"]
+			tasks: [{
+				id: "5102000000000009"
+				type: "item"
+				item: {
+					id: "create:crushing_wheel"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 	]
 }

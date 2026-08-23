@@ -193,6 +193,78 @@ class QuestToolTest(unittest.TestCase):
                 quest_tool.migrate_localization(base, output, ["en_us", "ko_kr"])
             self.assertFalse(output.exists())
 
+    def test_migrate_runtime_ids_updates_objects_references_and_localization(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            parent_path = Path(parent)
+            base = parent_path / "base"
+            output = parent_path / "output"
+            quest_tool.atomic_write_new_directory(result.files, base)
+
+            chapter_path = base / "chapters" / "test.snbt"
+            chapter = quest_tool.load_snbt(chapter_path)
+            original_ids = [str(quest["id"]) for quest in chapter["quests"]]
+            legacy_ids = [
+                f"{int(object_id, 16) | 0x8000_0000_0000_0000:016X}"
+                for object_id in original_ids
+            ]
+            for quest, old, legacy in zip(chapter["quests"], original_ids, legacy_ids):
+                quest["id"] = quest_tool.snbt.String(legacy)
+                for child in quest.get("tasks", []):
+                    child_id = str(child["id"])
+                    child["id"] = quest_tool.snbt.String(
+                        f"{int(child_id, 16) | 0x8000_0000_0000_0000:016X}"
+                    )
+            chapter["quests"][1]["dependencies"] = quest_tool.snbt.List(
+                [quest_tool.snbt.String(legacy_ids[0])]
+            )
+            chapter["unrelated"] = quest_tool.snbt.String("F000000000000099")
+            quest_tool.write_tag(chapter_path, chapter)
+
+            for locale in ("en_us", "ko_kr"):
+                lang_path = base / "lang" / f"{locale}.snbt"
+                lang = quest_tool.load_snbt(lang_path)
+                for old, legacy in zip(original_ids, legacy_ids):
+                    old_key = f"quest.{old}.title"
+                    lang[f"quest.{legacy}.title"] = lang.pop(old_key)
+                quest_tool.write_tag(lang_path, lang)
+
+            migration = quest_tool.migrate_runtime_ids(base, output)
+
+            self.assertGreaterEqual(migration["migrated_ids"], 4)
+            migrated = quest_tool.load_snbt(output / "chapters" / "test.snbt")
+            migrated_ids = [str(quest["id"]) for quest in migrated["quests"]]
+            self.assertEqual(migrated_ids, original_ids)
+            self.assertEqual(
+                str(migrated["quests"][1]["dependencies"][0]), original_ids[0]
+            )
+            self.assertEqual(str(migrated["unrelated"]), "F000000000000099")
+            english = quest_tool.load_snbt(output / "lang" / "en_us.snbt")
+            self.assertIn(f"quest.{original_ids[0]}.title", english)
+            errors, _, _ = quest_tool.validate_target(
+                output, ["en_us", "ko_kr"], "flat"
+            )
+            self.assertEqual(errors, [])
+
+    def test_migrate_runtime_ids_rejects_collisions(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            parent_path = Path(parent)
+            base = parent_path / "base"
+            output = parent_path / "output"
+            quest_tool.atomic_write_new_directory(result.files, base)
+            chapter_path = base / "chapters" / "test.snbt"
+            chapter = quest_tool.load_snbt(chapter_path)
+            first_id = str(chapter["quests"][0]["id"])
+            chapter["quests"][1]["id"] = quest_tool.snbt.String(
+                f"{int(first_id, 16) | 0x8000_0000_0000_0000:016X}"
+            )
+            quest_tool.write_tag(chapter_path, chapter)
+
+            with self.assertRaisesRegex(ValueError, "collide"):
+                quest_tool.migrate_runtime_ids(base, output)
+            self.assertFalse(output.exists())
+
     def test_rejects_cycle(self):
         document = valid_document()
         document["chapter"]["quests"][0]["dependencies"] = [{"quest": "child"}]

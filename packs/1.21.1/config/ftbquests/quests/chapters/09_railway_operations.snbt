@@ -1,115 +1,208 @@
 {
-	id: "B200000000000002"
-	group: "A000000000000002"
+	id: "3200000000000002"
+	group: "2000000000000002"
 	order_index: 1
 	filename: "09_railway_operations"
-	icon: { id: "railways:white_conductor_cap" }
+	icon: {
+		id: "railways:white_conductor_cap"
+	}
 	default_quest_shape: ""
 	default_hide_dependency_lines: false
 	quests: [
 		{
 			x: 0.0d
 			y: 0.0d
-			id: "C202000000000001"
-			dependencies: ["C103000000000005"]
-			tasks: [{ id: "D202000000000001" type: "item" item: { id: "create:track", count: 1 } }]
-			rewards: []
+			id: "4202000000000001"
+			dependencies: ["4103000000000005"]
+			tasks: [{
+				id: "5202000000000001"
+				type: "item"
+				item: {
+					id: "create:track"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 3.0d
 			y: 0.0d
-			id: "C202000000000002"
-			dependencies: ["C202000000000001"]
-			tasks: [{ id: "D202000000000002" type: "item" item: { id: "create:track_signal", count: 1 } }]
-			rewards: []
+			id: "4202000000000002"
+			dependencies: ["4202000000000001"]
+			tasks: [{
+				id: "5202000000000002"
+				type: "item"
+				item: {
+					id: "create:track_signal"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 6.0d
 			y: 0.0d
-			id: "C202000000000003"
-			dependencies: ["C202000000000002"]
-			tasks: [{ id: "D202000000000003" type: "item" item: { id: "railways:white_conductor_cap", count: 1 } }]
-			rewards: []
+			id: "4202000000000003"
+			dependencies: ["4202000000000002"]
+			tasks: [{
+				id: "5202000000000003"
+				type: "item"
+				item: {
+					id: "railways:white_conductor_cap"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 3.0d
 			y: 3.0d
-			id: "C202000000000004"
-			dependencies: ["C202000000000001"]
-			tasks: [{ id: "D202000000000004" type: "item" item: { id: "immersiverailroading:item_large_wrench", count: 1 } }]
-			rewards: []
+			id: "4202000000000004"
+			dependencies: ["4202000000000001"]
+			tasks: [{
+				id: "5202000000000004"
+				type: "item"
+				item: {
+					id: "immersiverailroading:item_large_wrench"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 6.0d
 			y: 3.0d
-			id: "C202000000000005"
-			dependencies: ["C202000000000004"]
-			tasks: [{ id: "D202000000000005" type: "item" item: { id: "immersiverailroading:item_rail", count: 1 } }]
-			rewards: []
+			id: "4202000000000005"
+			dependencies: ["4202000000000004"]
+			tasks: [{
+				id: "5202000000000005"
+				type: "item"
+				item: {
+					id: "immersiverailroading:item_rail"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: 0.0d
-			id: "C202000000000006"
-			dependencies: ["C202000000000002"]
-			tasks: [{ id: "D202000000000006" type: "item" item: { id: "create:track_observer", count: 1 } }]
-			rewards: []
+			id: "4202000000000006"
+			dependencies: ["4202000000000002"]
+			tasks: [{
+				id: "5202000000000006"
+				type: "item"
+				item: {
+					id: "create:track_observer"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: -2.0d
-			id: "C202000000000007"
-			dependencies: ["C202000000000003"]
-			tasks: [{ id: "D202000000000007" type: "item" item: { id: "create:schedule", count: 1 } }]
-			rewards: []
+			id: "4202000000000007"
+			dependencies: ["4202000000000003"]
+			tasks: [{
+				id: "5202000000000007"
+				type: "item"
+				item: {
+					id: "create:schedule"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: 2.0d
-			id: "C202000000000008"
-			dependencies: ["C202000000000003"]
-			tasks: [{ id: "D202000000000008" type: "item" item: { id: "railways:handcar", count: 1 } }]
-			rewards: []
+			id: "4202000000000008"
+			dependencies: ["4202000000000003"]
+			tasks: [{
+				id: "5202000000000008"
+				type: "item"
+				item: {
+					id: "railways:handcar"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 12.0d
 			y: 2.0d
-			id: "C202000000000009"
-			dependencies: ["C202000000000008"]
-			tasks: [{ id: "D202000000000009" type: "item" item: { id: "railways:track_coupler", count: 1 } }]
-			rewards: []
+			id: "4202000000000009"
+			dependencies: ["4202000000000008"]
+			tasks: [{
+				id: "5202000000000009"
+				type: "item"
+				item: {
+					id: "railways:track_coupler"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 12.0d
 			y: 0.0d
-			id: "C202000000000010"
-			dependencies: ["C202000000000003"]
-			tasks: [{ id: "D202000000000010" type: "item" item: { id: "railways:portable_fuel_interface", count: 1 } }]
-			rewards: []
+			id: "4202000000000010"
+			dependencies: ["4202000000000003"]
+			tasks: [{
+				id: "5202000000000010"
+				type: "item"
+				item: {
+					id: "railways:portable_fuel_interface"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 9.0d
 			y: 4.5d
-			id: "C202000000000011"
-			dependencies: ["C202000000000005"]
-			tasks: [{ id: "D202000000000011" type: "item" item: { id: "immersiverailroading:item_rail_part", count: 1 } }]
-			rewards: []
+			id: "4202000000000011"
+			dependencies: ["4202000000000005"]
+			tasks: [{
+				id: "5202000000000011"
+				type: "item"
+				item: {
+					id: "immersiverailroading:item_rail_part"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 12.0d
 			y: 4.5d
-			id: "C202000000000012"
-			dependencies: ["C202000000000011"]
-			tasks: [{ id: "D202000000000012" type: "item" item: { id: "immersiverailroading:item_cast_rail", count: 1 } }]
-			rewards: []
+			id: "4202000000000012"
+			dependencies: ["4202000000000011"]
+			tasks: [{
+				id: "5202000000000012"
+				type: "item"
+				item: {
+					id: "immersiverailroading:item_cast_rail"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 		{
 			x: 15.0d
 			y: 4.5d
-			id: "C202000000000013"
-			dependencies: ["C202000000000012"]
-			tasks: [{ id: "D202000000000013" type: "item" item: { id: "immersiverailroading:item_switch_key", count: 1 } }]
-			rewards: []
+			id: "4202000000000013"
+			dependencies: ["4202000000000012"]
+			tasks: [{
+				id: "5202000000000013"
+				type: "item"
+				item: {
+					id: "immersiverailroading:item_switch_key"
+					count: 1
+				}
+			}]
+			rewards: [ ]
 		}
 	]
 }

@@ -4,9 +4,9 @@ locales: [en_us, ko_kr]
 
 chapter:
   key: twilight_expedition
-  id: B200000000000001
+  id: "3200000000000001"
   filename: 08_twilight_expedition
-  group: A000000000000002
+  group: "2000000000000002"
   order_index: 0
   icon: twilightforest:naga_trophy
   title:
@@ -15,7 +15,7 @@ chapter:
   description:
     en_us: An optional expedition that follows the dimension's real progression without bypassing the industrial campaign.
     ko_kr: 산업 진행을 우회하지 않으면서 차원의 실제 진행을 따라가는 선택형 탐험입니다.
-  default_quest_shape: ""
+  default_quest_shape: circle
   default_hide_dependency_lines: false
   fields:
     progression_mode: flexible
@@ -43,7 +43,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: defeat_naga
-      position: [2, 0]
+      position: [1.5, 0]
       shape: hexagon
       size: 1.25
       title:
@@ -63,7 +63,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: defeat_lich
-      position: [4, 0]
+      position: [3, 0]
       shape: hexagon
       size: 1.25
       title:
@@ -83,7 +83,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: mighty_stroganoff
-      position: [7, -4]
+      position: [5.5, 2.5]
       shape: rsquare
       title:
         en_us: Mighty Stroganoff
@@ -105,7 +105,7 @@ chapter:
           fields: { xp: 60 }
 
     - key: defeat_hydra
-      position: [11, -4]
+      position: [8, 2.5]
       shape: hexagon
       size: 1.25
       title:
@@ -125,7 +125,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: trophy_pedestal
-      position: [7, 0]
+      position: [5, 0]
       shape: rsquare
       title:
         en_us: Trophied Champion
@@ -144,7 +144,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: defeat_knight_phantoms
-      position: [9, 0]
+      position: [7, 0]
       shape: hexagon
       title:
         en_us: Carminite Acclimation
@@ -163,7 +163,7 @@ chapter:
           fields: { xp: 60 }
 
     - key: activate_ghast_trap
-      position: [11, 0]
+      position: [9, 0]
       shape: rsquare
       title:
         en_us: Something Strange in Towerwood
@@ -182,7 +182,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: defeat_ur_ghast
-      position: [13, 0]
+      position: [11, 0]
       shape: hexagon
       size: 1.25
       title:
@@ -202,7 +202,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: defeat_alpha_yeti
-      position: [8, 4]
+      position: [6, -1.5]
       shape: hexagon
       title:
         en_us: Alpha Fur
@@ -221,7 +221,7 @@ chapter:
           fields: { xp: 60 }
 
     - key: defeat_snow_queen
-      position: [11, 4]
+      position: [9, -1.5]
       shape: hexagon
       size: 1.25
       title:
@@ -241,7 +241,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: three_crowns
-      position: [15, 0]
+      position: [12, 0]
       shape: octagon
       size: 1.5
       title:
@@ -252,10 +252,10 @@ chapter:
         ko_kr: "히드라, 우르-가스트, 눈의 여왕을 모두 쓰러뜨려야 고원이 열립니다. 어느 한 경로만으로 충분하다고 처리하지 않고 실제 세 갈래 조건을 그대로 반영합니다."
       dependencies:
         - quest: defeat_hydra
-          control_points: [[12, -4], [14, -2]]
+          control_points: [[9.5, 2.5], [10.75, 1.25]]
         - quest: defeat_ur_ghast
         - quest: defeat_snow_queen
-          control_points: [[12, 4], [14, 2]]
+          control_points: [[10.25, -1.5], [11, -0.75]]
       tasks:
         - key: advancement
           type: advancement
@@ -266,7 +266,7 @@ chapter:
           fields: { xp: 100 }
 
     - key: hunt_troll
-      position: [17, 0]
+      position: [13.5, 0]
       shape: rsquare
       title:
         en_us: A Little Trolling
@@ -285,7 +285,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: grow_beanstalk
-      position: [19, 0]
+      position: [15, 0]
       shape: rsquare
       title:
         en_us: Jack and the Beanstalk
@@ -304,7 +304,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: defeat_giants
-      position: [21, 0]
+      position: [16.5, 0]
       shape: hexagon
       title:
         en_us: Cloud Nine
@@ -323,7 +323,7 @@ chapter:
           fields: { xp: 60 }
 
     - key: lamp_of_cinders
-      position: [23, 0]
+      position: [18, 1.5]
       shape: hexagon
       size: 1.25
       title:
@@ -343,7 +343,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: progression_end
-      position: [25, 0]
+      position: [16.5, 3]
       shape: gear
       size: 1.75
       title:
@@ -363,7 +363,7 @@ chapter:
           fields: { xp: 150 }
 
     - key: twilight_hunter
-      position: [0, -7]
+      position: [0, -1.5]
       shape: diamond
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -375,7 +375,7 @@ chapter:
         ko_kr: "차원의 야생 생물을 사냥하세요. 이 과정은 지도 제작 경로의 첫 재료인 까마귀 깃털로 자연스럽게 이어집니다."
       dependencies:
         - quest: enter_twilight
-          control_points: [[-1, -2], [-1, -5]]
+          control_points: [[-0.5, -0.5], [-0.5, -1]]
       tasks:
         - key: advancement
           type: advancement
@@ -386,7 +386,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: magic_map_focus
-      position: [2, -7]
+      position: [1.5, -2.5]
       shape: diamond
       optional: true
       title:
@@ -406,7 +406,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: magic_map
-      position: [4, -7]
+      position: [3, -1.5]
       shape: diamond
       optional: true
       title:
@@ -426,7 +426,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: maze_map
-      position: [6, -7]
+      position: [4.5, -2.5]
       shape: diamond
       optional: true
       title:
@@ -446,7 +446,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: ore_map
-      position: [8, -7]
+      position: [6, -2.5]
       shape: diamond
       optional: true
       title:
@@ -466,7 +466,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: mazebreaker
-      position: [10, -7]
+      position: [5.5, 3.75]
       shape: pentagon
       optional: true
       title:
@@ -488,7 +488,7 @@ chapter:
           fields: { xp: 40 }
 
     - key: hedge_maze
-      position: [0, 4]
+      position: [-1.5, 0]
       shape: diamond
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -509,7 +509,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: hollow_hill_small
-      position: [0, 8]
+      position: [0, 3]
       shape: diamond
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -532,7 +532,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: hollow_hill_medium
-      position: [2, 8]
+      position: [1.5, 3]
       shape: diamond
       optional: true
       title:
@@ -552,7 +552,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: hollow_hill_large
-      position: [4, 8]
+      position: [3, 3]
       shape: diamond
       optional: true
       title:
@@ -572,7 +572,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: quest_ram
-      position: [2, 4]
+      position: [0, 1.5]
       shape: heart
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -593,7 +593,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: twilight_dinner
-      position: [4, 4]
+      position: [1.5, 1.5]
       shape: heart
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -614,7 +614,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: silence_cicada
-      position: [-2, 4]
+      position: [-1.5, -1.5]
       shape: pentagon
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -635,7 +635,7 @@ chapter:
           fields: { xp: 10 }
 
     - key: uncrafting_table
-      position: [-4, -4]
+      position: [-1.5, 1.5]
       shape: pentagon
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -658,7 +658,7 @@ chapter:
           fields: { xp: 30 }
 
     - key: naga_armorer
-      position: [2, -2]
+      position: [1.5, -1]
       shape: diamond
       optional: true
       title:
@@ -678,7 +678,7 @@ chapter:
           fields: { xp: 30 }
 
     - key: lich_scepters
-      position: [4, -2]
+      position: [3, 1.5]
       shape: diamond
       optional: true
       title:
@@ -698,7 +698,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: full_mettle_alchemist
-      position: [6, -2]
+      position: [4.5, 1.5]
       shape: pentagon
       optional: true
       title:
@@ -718,7 +718,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: hydra_chop
-      position: [11, -2]
+      position: [8, 3.75]
       shape: pentagon
       optional: true
       title:
@@ -738,7 +738,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: fiery_set
-      position: [13, -6]
+      position: [9.5, 3.5]
       shape: diamond
       optional: true
       title:
@@ -758,7 +758,7 @@ chapter:
           fields: { xp: 40 }
 
     - key: experiment_115
-      position: [9, 2]
+      position: [9, 1.25]
       shape: pentagon
       optional: true
       title:
@@ -778,7 +778,7 @@ chapter:
           fields: { xp: 15 }
 
     - key: experiment_115_replenishing
-      position: [11, 2]
+      position: [10, 2.25]
       shape: pentagon
       optional: true
       title:
@@ -798,7 +798,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: experiment_115_marathon
-      position: [13, 2]
+      position: [11, 1.25]
       shape: pentagon
       optional: true
       title:
@@ -818,7 +818,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: dyed_arctic_armor
-      position: [8, 6]
+      position: [6.5, -3.75]
       shape: diamond
       optional: true
       title:
@@ -838,7 +838,7 @@ chapter:
           fields: { xp: 30 }
 
     - key: break_glass_sword
-      position: [11, 6]
+      position: [9.5, -3.75]
       shape: pentagon
       optional: true
       title:
@@ -858,7 +858,7 @@ chapter:
           fields: { xp: 30 }
 
     - key: travellers_gear
-      position: [-4, 0]
+      position: [-2.75, 0]
       shape: diamond
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -879,7 +879,7 @@ chapter:
           fields: { xp: 20 }
 
     - key: modify_travellers_gear
-      position: [-4, 2]
+      position: [-2.75, 1.5]
       shape: diamond
       optional: true
       title:
@@ -899,7 +899,7 @@ chapter:
           fields: { xp: 25 }
 
     - key: arborist
-      position: [-4, 6]
+      position: [-2.75, -1.5]
       shape: gear
       optional: true
       fields: { hide_dependency_lines: true, hide_until_deps_visible: true }
@@ -920,7 +920,7 @@ chapter:
           fields: { xp: 75 }
 
     - key: ironwood_armory
-      position: [6, 10]
+      position: [4, 4.5]
       shape: diamond
       optional: true
       title:
@@ -941,7 +941,7 @@ chapter:
           fields: { xp: 35 }
 
     - key: steeleaf_armory
-      position: [8, 10]
+      position: [5.5, 5]
       shape: diamond
       optional: true
       title:
@@ -962,7 +962,7 @@ chapter:
           fields: { xp: 40 }
 
     - key: knightmetal_armory
-      position: [9, -2]
+      position: [7, 1.25]
       shape: diamond
       optional: true
       title:
@@ -983,7 +983,7 @@ chapter:
           fields: { xp: 40 }
 
     - key: winter_armories
-      position: [10, 8]
+      position: [8, -3.75]
       shape: diamond
       optional: true
       title:
@@ -1008,7 +1008,7 @@ chapter:
           fields: { xp: 60 }
 
     - key: palace_bows
-      position: [14, 6]
+      position: [11, -3.25]
       shape: diamond
       optional: true
       title:
@@ -1029,7 +1029,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: forest_charms
-      position: [6, 8]
+      position: [3, 4.5]
       shape: diamond
       optional: true
       title:
@@ -1051,7 +1051,7 @@ chapter:
           fields: { xp: 50 }
 
     - key: magic_saplings
-      position: [25, 4]
+      position: [18, 3.5]
       shape: gear
       optional: true
       title:

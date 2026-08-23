@@ -1076,6 +1076,99 @@ def migrate_localization(
         raise
 
 
+def collect_object_ids(value: Any) -> set[str]:
+    """Collect persistent object IDs, including legacy unsigned-long values."""
+    result: set[str] = set()
+    if isinstance(value, snbt.Compound):
+        object_id = value.get("id")
+        if isinstance(object_id, snbt.String) and HEX_ID_PATTERN.fullmatch(
+            str(object_id)
+        ):
+            result.add(str(object_id))
+        for child in value.values():
+            result.update(collect_object_ids(child))
+    elif isinstance(value, (snbt.List, snbt.Array)):
+        for child in value:
+            result.update(collect_object_ids(child))
+    return result
+
+
+def migrate_id_references(value: snbt.Base, replacements: dict[str, str]) -> snbt.Base:
+    """Replace known object IDs without changing unrelated SNBT values or types."""
+    if isinstance(value, snbt.Compound):
+        migrated = snbt.Compound()
+        for key, child in value.items():
+            migrated_key = key
+            for old, new in replacements.items():
+                if old in migrated_key:
+                    migrated_key = migrated_key.replace(old, new)
+            if migrated_key in migrated:
+                raise ValueError(f"ID migration creates duplicate compound key: {migrated_key}")
+            migrated[migrated_key] = migrate_id_references(child, replacements)
+        return migrated
+    if isinstance(value, snbt.Array):
+        return snbt.Array(
+            value.array_prefix,
+            [migrate_id_references(child, replacements) for child in value],
+        )
+    if isinstance(value, snbt.List):
+        return snbt.List(
+            [migrate_id_references(child, replacements) for child in value]
+        )
+    if isinstance(value, snbt.String):
+        text = str(value)
+        return snbt.String(replacements.get(text, text))
+    return value
+
+
+def migrate_runtime_ids(base: Path, output: Path) -> dict[str, int]:
+    """Map legacy unsigned-long IDs to positive signed-long IDs in a staged copy."""
+    if output.exists():
+        raise ValueError(f"output already exists: {output}")
+    if not base.is_dir():
+        raise ValueError(f"base quest root does not exist: {base}")
+
+    files = collect_snbt_files(base)
+    tags = {path: load_snbt(path) for path in files}
+    object_ids: set[str] = set()
+    for tag in tags.values():
+        object_ids.update(collect_object_ids(tag))
+
+    replacements = {
+        object_id: f"{int(object_id, 16) & 0x7FFF_FFFF_FFFF_FFFF:016X}"
+        for object_id in object_ids
+        if not is_runtime_loadable_id(object_id)
+    }
+    migrated_ids = (object_ids - set(replacements)) | set(replacements.values())
+    if len(migrated_ids) != len(object_ids):
+        raise ValueError("ID migration would collide with an existing persistent object ID")
+    for old, new in replacements.items():
+        if new in {"0000000000000000", "0000000000000001"}:
+            raise ValueError(f"ID migration would create reserved ID: {old} -> {new}")
+
+    output.parent.mkdir(parents=True, exist_ok=True)
+    temporary = Path(tempfile.mkdtemp(prefix=f".{output.name}.", dir=output.parent))
+    try:
+        shutil.rmtree(temporary)
+        shutil.copytree(base, temporary)
+        changed_files = 0
+        for source, tag in tags.items():
+            migrated = migrate_id_references(tag, replacements)
+            if typed_value(migrated) != typed_value(tag):
+                changed_files += 1
+                write_tag(temporary / source.relative_to(base), migrated)
+        make_tree_pack_readable(temporary)
+        temporary.rename(output)
+        return {
+            "object_ids": len(object_ids),
+            "migrated_ids": len(replacements),
+            "changed_files": changed_files,
+        }
+    except Exception:
+        shutil.rmtree(temporary, ignore_errors=True)
+        raise
+
+
 def typed_value(value: Any) -> Any:
     if isinstance(value, snbt.Compound):
         return ["compound", [[key, typed_value(item)] for key, item in value.items()]]
@@ -2216,6 +2309,20 @@ def command_migrate_localization(args: argparse.Namespace) -> int:
     return 0
 
 
+def command_migrate_ids(args: argparse.Namespace) -> int:
+    migration = migrate_runtime_ids(args.quest_root, args.output)
+    errors, warnings, summary = validate_target(
+        args.output, args.require_locale, "flat"
+    )
+    if errors:
+        shutil.rmtree(args.output)
+        raise ValueError("migrated output failed validation:\n" + "\n".join(errors))
+    for warning in warnings:
+        print(f"warning: {warning}", file=sys.stderr)
+    print(json.dumps({"output": str(args.output), **migration, **summary}, indent=2))
+    return 0
+
+
 def command_verify_resources(args: argparse.Namespace) -> int:
     summary = verify_spec_resources(load_spec(args.spec), args.jar)
     print(json.dumps({"jar": str(args.jar), **summary}, indent=2))
@@ -2320,6 +2427,15 @@ def parser() -> argparse.ArgumentParser:
     migrate_parser.add_argument("--output", type=Path, required=True)
     migrate_parser.add_argument("--require-locale", action="append", default=[])
     migrate_parser.set_defaults(func=command_migrate_localization)
+
+    migrate_ids_parser = subparsers.add_parser(
+        "migrate-ids",
+        help="map legacy unsigned-long object IDs into the runtime-loadable range",
+    )
+    migrate_ids_parser.add_argument("quest_root", type=Path)
+    migrate_ids_parser.add_argument("--output", type=Path, required=True)
+    migrate_ids_parser.add_argument("--require-locale", action="append", default=[])
+    migrate_ids_parser.set_defaults(func=command_migrate_ids)
 
     resource_parser = subparsers.add_parser(
         "verify-resources",
