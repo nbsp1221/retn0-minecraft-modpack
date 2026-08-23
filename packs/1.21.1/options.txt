@@ -2,3 +2,6 @@ version:3955
 lang:ko_kr
 guiScale:2
 key_key.chat:key.keyboard.enter
+soundCategory_master:0.75
+soundCategory_music:0.25
+soundCategory_ambient:0.5
