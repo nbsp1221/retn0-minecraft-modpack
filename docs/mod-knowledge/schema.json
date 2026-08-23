@@ -1,0 +1,91 @@
+{
+  "$schema": "https://json-schema.org/draft/2020-12/schema",
+  "title": "Minecraft mod identity knowledge base record shapes",
+  "version": 1,
+  "entity": {
+    "required": [
+      "entity_id",
+      "source_ids",
+      "canonical_name",
+      "observed_names",
+      "aliases",
+      "official_urls",
+      "kinds",
+      "identity",
+      "ecosystems",
+      "disambiguation",
+      "identity_state",
+      "confidence",
+      "review_state",
+      "evidence"
+    ],
+    "kinds": [
+      "addon",
+      "api",
+      "authoring_tool",
+      "client_utility",
+      "content",
+      "framework",
+      "integration",
+      "library",
+      "modpack",
+      "pack_infrastructure",
+      "performance",
+      "server_utility",
+      "unknown"
+    ],
+    "identity_states": ["resolved"],
+    "confidence": ["high", "medium", "low"],
+    "review_states": ["indexed", "verified", "needs_review", "rejected"],
+    "providers": ["curseforge", "modrinth"],
+    "url_roles": ["project", "source", "documentation", "issues", "wiki"]
+  },
+  "relation": {
+    "required": [
+      "relation_id",
+      "from",
+      "type",
+      "to",
+      "scope",
+      "confidence",
+      "review_state",
+      "evidence"
+    ],
+    "types": [
+      "addon_of",
+      "alternative_to",
+      "family_member_of",
+      "fork_of",
+      "integrates_with",
+      "often_confused_with",
+      "overlaps_with",
+      "port_of",
+      "requires",
+      "same_project_as",
+      "successor_of"
+    ],
+    "symmetric_types": [
+      "alternative_to",
+      "integrates_with",
+      "often_confused_with",
+      "overlaps_with",
+      "same_project_as"
+    ],
+    "scopes": ["project"],
+    "confidence": ["high", "medium", "low"],
+    "review_states": ["verified", "needs_review", "rejected"]
+  },
+  "unresolved": {
+    "required": [
+      "unresolved_id",
+      "observed_names",
+      "candidate_source_ids",
+      "reason",
+      "confidence",
+      "review_state",
+      "evidence"
+    ],
+    "confidence": ["medium", "low"],
+    "review_states": ["needs_review", "rejected"]
+  }
+}

@@ -1,0 +1,13 @@
+name = "retn0 Minecraft Modpack"
+author = "retn0"
+version = "0.1.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "d1c598a66ae7792ad23c24b76c1be5c5f0d00d1ebdc9599ad0d8476db7c87091"
+
+[versions]
+minecraft = "1.21.1"
+neoforge = "21.1.248"

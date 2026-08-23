@@ -1,0 +1,13 @@
+name = "Project Red - Transmission"
+filename = "ProjectRed-1.21.1-4.23.0-beta+8-transmission.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "a334e74daa15db8f66e5d251a2cb46fea2d87271"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8438009
+project-id = 478939

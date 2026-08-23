@@ -1,0 +1,13 @@
+name = "Project Red - Integration"
+filename = "ProjectRed-1.21.1-4.23.0-beta+8-integration.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "123aab43f96738dcfda562c3f910d897008d150a"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8438008
+project-id = 229045

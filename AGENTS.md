@@ -1,0 +1,90 @@
+# AGENTS.md
+
+## Project purpose
+
+This repository manages a Minecraft modpack, not Minecraft mod source code. The goal is a long-lived multiplayer pack where technology and automation drive progression, while exploration, building, atmosphere, and daily-life content support that core.
+
+The intended technology pillars are Create, Immersive Engineering, Mekanism, and Immersive Railroading. Magic should remain optional and must not bypass or trivialize the technology progression. Quests should provide clear staged goals and may gate major systems.
+
+## Source of truth
+
+- Read `pack.toml` for the current Minecraft version, mod loader, and pack metadata. Do not duplicate those changing values in documentation.
+- Treat each `mods/*.pw.toml` file as the exact source of truth for one downloadable artifact. The metadata filename is not authoritative; inspect its `name`, `filename`, source project, version/file identifier, hash, and `side`.
+- Treat `index.toml` as generated output. Never edit it manually.
+- Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
+- Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
+
+## Required domain workflow
+
+Before evaluating, adding, removing, replacing, or balancing a mod:
+
+1. Inspect the exact current `.pw.toml` records involved.
+2. Search `docs/mod-knowledge/entities/*.jsonl` by exact provider project ID. Fall back to canonical name, observed name, and aliases only when no ID is available.
+3. Read matching records in `docs/mod-knowledge/relations/*.jsonl` and preserve their confidence and review state.
+4. Verify current loader and Minecraft compatibility on the official project page. Stable documentation intentionally omits version availability.
+5. Verify required and optional dependencies from the exact selected file or release, not only from the project description.
+6. Check side requirements for a dedicated multiplayer server.
+7. Evaluate overlap, progression bypasses, world-generation impact, multiplayer behavior, and removal consequences.
+8. Separate facts, inferences, recommendations, and user-approved decisions in the report.
+
+Prefer official project pages, official documentation, and upstream repositories. CurseForge and Modrinth project pages are acceptable primary distribution sources. Use third-party summaries only to discover leads, never as the sole basis for a compatibility or dependency decision.
+
+## Do
+
+- Use packwiz commands to manage downloadable artifacts.
+- Keep one `.pw.toml` per downloaded JAR or external file.
+- Preserve exact project and file/version identifiers so a recommendation maps to a concrete artifact.
+- Explain what a mod adds, why it matters to this pack, what it overlaps, and what depends on it.
+- Distinguish an intentional alternative from accidental duplication. For example, two storage networks compete for progression, while a storage network and bulk drawers may complement each other.
+- Treat world-generation choices as long-term commitments because removing them from an existing world can create seams or inaccessible content.
+- Treat cross-dimensional wireless item, fluid, and energy transfer as a possible bypass of railways, Create logistics, and Immersive Engineering infrastructure.
+- Keep `docs/mod-knowledge/` stable: update identities, relationships, aliases, and official links, but resolve versions and loader support at decision time.
+- Run `python scripts/validate-mod-knowledge.py` after changing the identity registry.
+- Run the verification commands below after changing pack files.
+
+## Don't
+
+- Do not infer a mod's function from its name, filename, category tag, popularity, or an older version.
+- Do not confuse Forge, NeoForge, Fabric, or separate loader-specific projects.
+- Do not assume that a similarly named fork, port, continuation, or addon is the same project.
+- Do not remove a library because it has no visible gameplay. First prove that no retained client or server artifact requires it.
+- Do not describe an addon as standalone content or silently count transitive libraries as user-selected features.
+- Do not treat successful startup as proof of balanced progression, client compatibility, world-generation quality, or multiplayer stability.
+- Do not add old configs, quests, scripts, resource packs, or options from another Minecraft version as defaults.
+- Do not run bulk updates or accept packwiz's first search result without checking the exact artifact.
+- Do not use download counts as a substitute for technical or design evaluation.
+- Do not put volatile release numbers, file IDs, loader availability, or current compatibility tables in the stable knowledge document.
+
+## Pack editing
+
+Add projects with an exact official URL or project identifier when possible:
+
+```bash
+packwiz curseforge add <project-or-url>
+packwiz modrinth add <project-or-url>
+```
+
+After any pack change, run:
+
+```bash
+packwiz refresh
+packwiz list
+git diff --check
+```
+
+Also verify:
+
+- every `mods/*.pw.toml` appears exactly once in `index.toml`;
+- no two metadata files install the same output filename;
+- excluded or superseded project identifiers have not returned;
+- client-only artifacts are not installed on the server;
+- all required dependencies are represented or embedded as declared by upstream;
+- the resulting client and a clean dedicated server can start before calling a release usable.
+
+## Documentation maintenance
+
+- `AGENTS.md` contains repository-wide operating policy only.
+- `docs/mod-knowledge/` contains normalized Minecraft project identities and relationships. Its `README.md` defines the lookup and evidence rules.
+- Add a nested `AGENTS.md` only if a future subdirectory needs genuinely different rules.
+- Keep instructions concise and state each rule once. Put lengthy explanations and catalogs in `docs/`.
+- When a factual error is found in the knowledge map, correct it and cite the official project page. Do not record temporary compatibility findings as permanent identity.

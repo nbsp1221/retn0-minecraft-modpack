@@ -1,0 +1,13 @@
+name = "Project Red - Illumination"
+filename = "ProjectRed-1.21.1-4.23.0-beta+8-illumination.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "8ee664f4c13396fb849735d56dbf038a792f3607"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 8438007
+project-id = 229046
