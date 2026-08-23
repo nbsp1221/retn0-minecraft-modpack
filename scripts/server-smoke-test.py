@@ -1,11 +1,11 @@
 #!/usr/bin/env python3
-"""Run safe Docker Compose server smoke checks for the modpack.
+"""Run safe Docker Compose server smoke tests for the modpack.
 
-The default mode reuses the configured QA project and never removes its
-container, network, or named volume.  ``--fresh-volume`` starts an isolated
+The default mode checks the configured modpack server and never removes its
+container, network, or named volume. ``--fresh-volume`` starts an isolated
 Compose project with a new volume while leaving it available for inspection.
 Only ``--destroy-fresh-volume`` removes that isolated project and volume after
-the run; it is intentionally rejected for the normal QA project.
+the run; it is intentionally rejected for the normal server project.
 
 The script requires a healthy pack server and Minecraft server, audits the log
 from the current container start, and checks RCON ``list``, ``help chunky``,
@@ -28,7 +28,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = ROOT / "compose.yaml"
 AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
-DEFAULT_PROJECT = "retn0-modpack-qa"
+DEFAULT_PROJECT = "retn0-minecraft-modpack"
 ANSI_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\))")
 
 
@@ -157,7 +157,7 @@ def fresh_override() -> Path:
     handle = tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
-        prefix="retn0-modpack-qa-",
+        prefix="retn0-minecraft-modpack-check-",
         suffix=".compose.yaml",
         delete=False,
     )
@@ -202,7 +202,7 @@ def main() -> int:
     override: Path | None = None
     destroy_project = False
     if args.fresh_volume:
-        project = f"retn0-modpack-qa-fresh-{os.getpid()}"
+        project = f"retn0-minecraft-modpack-check-{os.getpid()}"
         override = fresh_override()
         destroy_project = args.destroy_fresh_volume
         print(f"fresh_project={project}")
@@ -228,10 +228,10 @@ def main() -> int:
             failures.append(str(error))
         if failures:
             raise SmokeFailure("\n".join(failures))
-        print("qa-smoke=passed")
+        print("server-smoke-test=passed")
         return 0
     except SmokeFailure as error:
-        print(f"qa-smoke=failed: {error}", file=sys.stderr)
+        print(f"server-smoke-test=failed: {error}", file=sys.stderr)
         return 1
     finally:
         if destroy_project:

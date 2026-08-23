@@ -12,8 +12,8 @@ Java 21과 메모리 8~12 GiB를 권장하며, 클라이언트와 서버는 같�
 
 ```bash
 packwiz refresh
-packwiz modrinth export -o /tmp/retn0-industrial-progression.mrpack
-python scripts/validate-export.py /tmp/retn0-industrial-progression.mrpack
+packwiz modrinth export -o /tmp/retn0-minecraft-modpack.mrpack
+python scripts/validate-export.py /tmp/retn0-minecraft-modpack.mrpack
 ```
 
 팩 버전, Minecraft 버전과 NeoForge 버전의 진실은 `pack.toml`에 있다.
@@ -21,17 +21,17 @@ python scripts/validate-export.py /tmp/retn0-industrial-progression.mrpack
 
 ## 전용 서버
 
-`compose.yaml`은 QA와 초대한 플레이어를 위한 소규모 전용 서버 설치 경로를 재현한다.
+`compose.yaml`은 개발 중 검증과 초대한 플레이어의 실제 플레이에 공통으로 사용하는 소규모 전용 서버를 정의한다.
 
 ```bash
 docker compose up -d
-python scripts/qa-smoke.py
+python scripts/server-smoke-test.py
 ```
 
 Minecraft Java 기본 TCP 포트 `25565`는 호스트의 모든 인터페이스에 바인딩된다.
 서버는 온라인 계정 인증, 보안 프로필과 화이트리스트를 강제하므로 공개 전에 허용할 Java 프로필 이름을 등록해야 한다.
 RCON과 내부 packwiz 배포 서버는 호스트 포트로 게시하지 않는다.
-공유기 포트포워딩, DNS, 백업 보존과 호스트 방화벽은 운영 환경에서 별도로 구성한다.
+공유기 포트포워딩, DNS, 백업 보존과 호스트 방화벽은 이 Compose 밖의 호스트·네트워크 계층에서 구성한다.
 
 ## 검증
 
@@ -42,10 +42,10 @@ python scripts/validate-pack.py
 python scripts/validate-content.py
 python scripts/validate-mod-knowledge.py
 git diff --check
-python scripts/qa-smoke.py --fresh-volume --destroy-fresh-volume
+python scripts/server-smoke-test.py --fresh-volume --destroy-fresh-volume
 ```
 
-`qa-smoke.py`는 기본적으로 현재 서버와 월드를 재사용하므로 팩 변경 후에는 서버를 재시작하거나 새 볼륨 검사를 사용한다.
-이미 healthy인 서버에서 장시간 월드 생성 부하와 재시작 검사는 `python scripts/qa-soak.py`로 수행하며 기본 실행 시간은 30분이다.
-이 검사는 기존 Chunky 작업을 교체하고 마지막에 서버를 재시작하므로 QA 전용 월드에서만 실행한다.
+`server-smoke-test.py`는 기본적으로 현재 서버와 월드를 재사용한다. 팩 변경 후 완전한 최초 설치를 확인하려면 `--fresh-volume`으로 격리된 일회성 서버를 사용한다.
+이미 healthy인 서버에서 장시간 월드 생성 부하와 재시작 검사는 `python scripts/server-soak-test.py`로 수행하며 기본 실행 시간은 30분이다.
+soak test는 기존 Chunky 작업을 교체하고 마지막에 서버를 재시작하므로 실제 플레이 월드에서는 실행하지 않는다.
 실제 플레이로 확인해야 하는 항목은 [플레이테스트 체크리스트](docs/playtest-checklist.md)에 분리되어 있다.

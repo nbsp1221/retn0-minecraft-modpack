@@ -136,13 +136,13 @@ def main() -> int:
     print(f"rcon[save-all flush]={rcon('save-all flush') or 'ok'}", flush=True)
     print(f"final_stats={stats(identifier)}", flush=True)
     compose("restart", SERVICE)
-    smoke = run([sys.executable, str(ROOT / "scripts" / "qa-smoke.py"), "--timeout", "900"], check=False)
+    smoke = run([sys.executable, str(ROOT / "scripts" / "server-smoke-test.py"), "--timeout", "900"], check=False)
     print(smoke.stdout, end="")
     if smoke.returncode:
         print(smoke.stderr, end="", file=sys.stderr)
         return smoke.returncode
 
-    print("qa-soak=passed")
+    print("server-soak-test=passed")
     return 0
 
 

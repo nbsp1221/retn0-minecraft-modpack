@@ -1,4 +1,4 @@
-name: retn0-modpack-qa
+name: retn0-minecraft-modpack
 
 services:
   packwiz-server:
@@ -14,9 +14,12 @@ services:
 
   minecraft-server:
     image: itzg/minecraft-server@sha256:3527decf11fbdeb77acd1b035ad65dd1fc83a288c2891a68b31e98b7330a610f
+    depends_on:
+      packwiz-server:
+        condition: service_healthy
     init: true
-    stdin_open: true
     tty: true
+    stdin_open: true
     environment:
       EULA: "TRUE"
       TYPE: NEOFORGE
@@ -33,10 +36,7 @@ services:
     ports:
       - "25565:25565"
     volumes:
-      - qa-server-data:/data
-    depends_on:
-      packwiz-server:
-        condition: service_healthy
+      - server-data:/data
     healthcheck:
       test: ["CMD", "mc-health"]
       start_period: 10m
@@ -45,4 +45,4 @@ services:
       retries: 30
 
 volumes:
-  qa-server-data:
+  server-data:
