@@ -12,6 +12,7 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 - Treat each pack's `mods/*.pw.toml` file as the exact source of truth for one downloadable artifact. The metadata filename is not authoritative; inspect its `name`, `filename`, source project, version/file identifier, hash, and `side`.
 - Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
+- Treat `.agents/skills/manage-ftb-quests/` as the required workflow and deterministic tooling for inspecting, validating, rendering, or authoring FTB Quests. Do not hand-write or regex-edit generated quest SNBT.
 - Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
 
 ## Required domain workflow
@@ -74,6 +75,8 @@ python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
 git diff --check
 ```
+
+For FTB Quests changes, build YAML intent into a new staging quest root with the repository skill, then run its validation, typed round-trip, and HTML rendering gates before installing generated files. Preserve released IDs and verify the localization layout against the matching official FTB Quests source.
 
 Also verify:
 

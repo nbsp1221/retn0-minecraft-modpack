@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage FTB Quests"
+  short_description: "Safely inspect, validate, render, and compile FTB Quests"
+  default_prompt: "Use $manage-ftb-quests to inspect and safely modify this modpack quest graph."

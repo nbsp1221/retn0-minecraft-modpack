@@ -1,0 +1,97 @@
+# FTB Quests authoring schema
+
+## Authority
+
+Use the exact installed FTB Quests artifact and its matching official source as the schema authority. Distribution descriptions and old examples are not sufficient. FTB Quests serializes one SNBT file per chapter plus shared data, group, reward-table, and localization files.
+
+The bundled compiler targets chapter authoring. It deliberately does not rewrite arbitrary shared files or losslessly decompile third-party chapters.
+
+## Identity
+
+FTB object IDs are uppercase 16-digit hexadecimal strings. Quest IDs and task/reward IDs are persistent player-progress identities. The compiler derives IDs from `namespace`, object kind, and stable semantic `key` using BLAKE2b unless an explicit ID is supplied.
+
+Never change a semantic key after release merely to rename visible text. Visible titles belong in localization.
+
+## Chapter fields
+
+Required authoring fields:
+
+- `schema_version`: must be `1`.
+- `namespace`: stable pack-level ID namespace.
+- `chapter.key`: stable semantic key.
+- `chapter.filename`: safe output basename.
+- `chapter.group`: existing FTB chapter-group ID.
+- `chapter.order_index`: integer chapter order.
+- `chapter.title`: locale-to-string map.
+- `chapter.quests`: non-empty list.
+
+Optional chapter fields include `id`, `icon`, `default_quest_shape`, `default_hide_dependency_lines`, `description`, and `images`.
+
+## Quest fields
+
+Every quest requires `key`, `position: [x, y]`, localized `title`, and at least one task. Optional fields include explicit `id`, localized `subtitle` and `description`, `shape`, `size`, `icon`, `optional`, `hide`, `visibility`, `tasks`, `rewards`, and `dependencies`.
+
+`position`, `size`, image geometry, and Bézier control points compile as NBT doubles. Booleans compile as NBT booleans. Ordering and count values inferred from YAML integers compile as NBT integers unless an explicit typed wrapper is used.
+
+## Dependencies and lines
+
+Write each dependency as an object with `quest`, referring to another semantic quest key. Optional line fields are:
+
+- `control_points`: exactly two `[x, y]` points. FTB stores these as four doubles under `dep_control_pts`, keyed by the resolved dependency quest ID.
+
+The installed release stores dependency-line visibility at quest scope through `hide_dependency_lines`; it does not provide a per-edge hide flag. Put the verified quest-level field under quest `fields` when needed.
+
+The graph must be acyclic and all references must resolve within the compiled chapter. Cross-chapter authoring is intentionally rejected until an explicit external-ID contract is added.
+
+## Tasks and rewards
+
+Every task or reward requires a stable `key`, a `type`, and optional localized `title` and `fields`. The compiler supplies its stable `id` and `type`, then converts `fields` mechanically to SNBT.
+
+Use ordinary YAML values for common data:
+
+```yaml
+fields:
+  item:
+    id: twilightforest:naga_trophy
+    count: 1
+```
+
+Use an explicit wrapper when the exact NBT numeric type matters:
+
+```yaml
+fields:
+  value: { $long: 1000 }
+  chance: { $float: 0.5 }
+  exact: { $double: 0.5 }
+  enabled: { $bool: true }
+```
+
+Supported wrappers are `$byte`, `$short`, `$int`, `$long`, `$float`, `$double`, `$bool`, and `$string`. A wrapper object must contain exactly one key.
+
+The compiler contains an exact `2101.1.33` scalar-type profile for built-in tasks and rewards. For example, an item task's top-level `count` becomes an NBT long while an item reward's `count` becomes an NBT integer. Unknown numeric fields on built-in types fail as likely typos. Numeric fields on addon-defined types require an explicit wrapper.
+
+Task and reward `fields` remain version-sensitive. Verify addon fields and future built-in changes against the installed mod's Java implementation or a same-version in-game editor export. Never infer a field solely from an older modpack.
+
+## Localization
+
+For the installed FTB Quests `2101.1.33`, the compiler emits one flat file per locale:
+
+- `lang/<locale>.snbt` containing chapter and quest translations.
+
+Do not use `lang/<locale>/...` directories for this release. `TranslationManager` scans only direct `lang/*.snbt` files, so nested files parse successfully but are ignored at runtime and produce `Unnamed` UI entries. Other FTB Quests versions may use a different layout; inspect their matching official source before migrating.
+
+Use the bundled `migrate-localization` command to flatten legacy shards. It copies the entire quest root into a new staging directory, preserves equal duplicate keys, rejects conflicting duplicate values, writes one file per locale, removes nested shards only in staging, and runs strict flat-layout validation.
+
+Quest keys follow FTB Quests conventions:
+
+- `quest.<quest-id>.title`
+- `quest.<quest-id>.quest_subtitle`
+- `quest.<quest-id>.quest_desc`
+
+Require every locale listed in top-level `locales`. Missing or blank titles are build errors; descriptions may be omitted.
+
+## Chapter images
+
+Images require `key`, `position`, `size`, and `image`. Optional fields include explicit `id`, localized `title`, `rotation`, `color`, `alpha`, `order`, `dependency`, `position_locked`, and `text` settings. Dependency references use semantic quest keys and compile to FTB IDs.
+
+Use chapter images as visual structure, labels, or decoration. Keep them separate from quest graph semantics.
