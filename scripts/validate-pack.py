@@ -13,6 +13,7 @@ from pathlib import Path
 ROOT = Path(__file__).resolve().parents[1]
 MODS_DIR = ROOT / "mods"
 INDEX_PATH = ROOT / "index.toml"
+BCC_CONFIG_PATH = ROOT / "config" / "bcc-common.toml"
 VALID_SIDES = {"both", "client", "server"}
 RUNTIME_DIRS = ("mods", "kubejs", "config", "defaultconfigs")
 
@@ -33,6 +34,7 @@ def project_key(metadata: dict) -> str | None:
 
 def main() -> int:
     errors: list[str] = []
+    pack = load_toml(ROOT / "pack.toml")
     metadata_paths = sorted(MODS_DIR.glob("*.pw.toml"))
     index = load_toml(INDEX_PATH)
     all_records = {record["file"]: record for record in index.get("files", [])}
@@ -117,6 +119,19 @@ def main() -> int:
     for project, count in sorted(Counter(projects).items()):
         if count > 1:
             errors.append(f"duplicate provider project ({count}): {project}")
+
+    if BCC_CONFIG_PATH.is_file():
+        bcc_general = load_toml(BCC_CONFIG_PATH).get("general", {})
+        expected_bcc = {
+            "modpackName": pack.get("name"),
+            "modpackVersion": pack.get("version"),
+        }
+        for key, expected in expected_bcc.items():
+            if bcc_general.get(key) != expected:
+                errors.append(
+                    f"{BCC_CONFIG_PATH.relative_to(ROOT)}: {key} must match pack.toml "
+                    f"({bcc_general.get(key)!r} != {expected!r})"
+                )
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)

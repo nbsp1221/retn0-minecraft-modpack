@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/bcc-common.toml"
+hash = "2a4db960867a28ce3ecb5d1fdf481528507eb4c7415e8f88c3dbbc55b0c83b1c"
+
+[[files]]
 file = "config/everycomp-hazardous.toml"
 hash = "1ec9aac6c119a9752f3c6408641a87718f3ba90e6c14f7495298df97c76e3dfa"
 
@@ -884,11 +888,6 @@ hash = "ebb3df18070c94169933965dc6ef11ea68adb2b362623417e6b129f0af9a1bbe"
 metafile = true
 
 [[files]]
-file = "mods/dynamiclights-reforged.pw.toml"
-hash = "03c4f9a926fc9bd90fc98c6dac2a39e70b28303e4f3519756a7b246444548654"
-metafile = true
-
-[[files]]
 file = "mods/ecologics.pw.toml"
 hash = "b5162861a3d393aafb2b02d91ab04b5732f82e3bafbbc3b3ec4e336337f2d7bf"
 metafile = true
@@ -1175,7 +1174,7 @@ metafile = true
 
 [[files]]
 file = "mods/oh-the-trees-youll-grow.pw.toml"
-hash = "3a5bb6f75e51c125d737272bcc621df262cdf5108692799466232802eb6d8fa6"
+hash = "966dde29551f96d0cdec76c659bdec9b5a16c4a102ed053cb5a6e1e36860c75a"
 metafile = true
 
 [[files]]
@@ -1266,11 +1265,6 @@ metafile = true
 [[files]]
 file = "mods/smartbrainlib.pw.toml"
 hash = "1a610a4a75169fbebeece88a8e611fa0ad432b8661754a519166b23a6d643e36"
-metafile = true
-
-[[files]]
-file = "mods/sodium-options-api.pw.toml"
-hash = "40e1fdc8c58f72bb947b978a773cf963b2d28bb49832500c2bd886f7ac6629bb"
 metafile = true
 
 [[files]]
