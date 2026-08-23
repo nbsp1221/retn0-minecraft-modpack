@@ -14,6 +14,7 @@ ROOT = Path(__file__).resolve().parents[1]
 MODS_DIR = ROOT / "mods"
 INDEX_PATH = ROOT / "index.toml"
 VALID_SIDES = {"both", "client", "server"}
+RUNTIME_DIRS = ("mods", "kubejs", "config", "defaultconfigs")
 
 
 def load_toml(path: Path) -> dict:
@@ -34,9 +35,10 @@ def main() -> int:
     errors: list[str] = []
     metadata_paths = sorted(MODS_DIR.glob("*.pw.toml"))
     index = load_toml(INDEX_PATH)
+    all_records = {record["file"]: record for record in index.get("files", [])}
     index_records = {
-        record["file"]: record
-        for record in index.get("files", [])
+        path: record
+        for path, record in all_records.items()
         if record.get("metafile") is True and record.get("file", "").startswith("mods/")
     }
 
@@ -46,6 +48,36 @@ def main() -> int:
         errors.append(f"metadata missing from index: {missing}")
     for stale in sorted(actual_paths - expected_paths):
         errors.append(f"index references missing metadata: {stale}")
+
+    expected_runtime_paths = {
+        path.relative_to(ROOT).as_posix()
+        for directory in RUNTIME_DIRS
+        if (ROOT / directory).is_dir()
+        for path in (ROOT / directory).rglob("*")
+        if path.is_file()
+    }
+    indexed_runtime_paths = {
+        path
+        for path in all_records
+        if path.partition("/")[0] in RUNTIME_DIRS
+    }
+    for missing in sorted(expected_runtime_paths - indexed_runtime_paths):
+        errors.append(f"runtime file missing from index: {missing}")
+    for stale in sorted(indexed_runtime_paths - expected_runtime_paths):
+        errors.append(f"index references missing runtime file: {stale}")
+
+    hash_name = index.get("hash-format")
+    for relative, record in sorted(all_records.items()):
+        path = ROOT / relative
+        if not path.is_file():
+            continue
+        try:
+            digest = hashlib.new(hash_name, path.read_bytes()).hexdigest()
+        except (TypeError, ValueError):
+            errors.append(f"index uses unsupported hash format: {hash_name!r}")
+            break
+        if record.get("hash") != digest:
+            errors.append(f"{relative}: stale index hash; run packwiz refresh")
 
     filenames: list[str] = []
     projects: list[str] = []
@@ -79,12 +111,6 @@ def main() -> int:
         else:
             projects.append(key)
 
-        record = index_records.get(relative)
-        if record is not None:
-            actual_hash = hashlib.sha256(path.read_bytes()).hexdigest()
-            if record.get("hash") != actual_hash:
-                errors.append(f"{relative}: stale index hash; run packwiz refresh")
-
     for filename, count in sorted(Counter(filenames).items()):
         if count > 1:
             errors.append(f"duplicate output filename ({count}): {filename}")
@@ -96,7 +122,7 @@ def main() -> int:
         print(f"error: {error}", file=sys.stderr)
 
     print(
-        f"metadata={len(metadata_paths)} index={len(actual_paths)} "
+        f"metadata={len(metadata_paths)} indexed_runtime={len(indexed_runtime_paths)} "
         f"projects={len(projects)} sides={dict(sorted(sides.items()))} errors={len(errors)}"
     )
     return 1 if errors else 0

@@ -1,0 +1,8 @@
+{
+  "item.kubejs.chemical_mechanism": "화학 메커니즘",
+  "item.kubejs.electrical_mechanism": "전기 메커니즘",
+  "item.kubejs.industrial_mechanism": "산업 메커니즘",
+  "item.kubejs.kinetic_mechanism": "동력 메커니즘",
+  "item.kubejs.nuclear_mechanism": "원자력 메커니즘",
+  "item.kubejs.orbital_mechanism": "궤도 메커니즘"
+}

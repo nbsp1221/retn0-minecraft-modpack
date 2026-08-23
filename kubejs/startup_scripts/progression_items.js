@@ -1,0 +1,19 @@
+StartupEvents.registry('item', event => {
+  event.create('kinetic_mechanism')
+    .texture('create:item/precision_mechanism')
+
+  event.create('industrial_mechanism')
+    .texture('immersiveengineering:item/material_component_steel')
+
+  event.create('electrical_mechanism')
+    .texture('immersiveengineering:item/material_component_electronic_adv')
+
+  event.create('chemical_mechanism')
+    .texture('mekanism:item/advanced_control_circuit')
+
+  event.create('nuclear_mechanism')
+    .texture('mekanism:item/ultimate_control_circuit')
+
+  event.create('orbital_mechanism')
+    .texture('creatingspace:item/engine_blueprint')
+})

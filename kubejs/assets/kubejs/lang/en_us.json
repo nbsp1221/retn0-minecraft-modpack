@@ -1,0 +1,8 @@
+{
+  "item.kubejs.chemical_mechanism": "Chemical Mechanism",
+  "item.kubejs.electrical_mechanism": "Electrical Mechanism",
+  "item.kubejs.industrial_mechanism": "Industrial Mechanism",
+  "item.kubejs.kinetic_mechanism": "Kinetic Mechanism",
+  "item.kubejs.nuclear_mechanism": "Nuclear Mechanism",
+  "item.kubejs.orbital_mechanism": "Orbital Mechanism"
+}
