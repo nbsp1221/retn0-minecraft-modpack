@@ -7,7 +7,8 @@
 ## 설치
 
 Prism Launcher에서 릴리스로 배포된 `.mrpack`을 가져온다.
-Java 21과 메모리 8~12 GiB를 권장하며, 클라이언트와 서버는 같은 팩 버전을 사용해야 한다.
+현재 1.21.1 팩에는 Java 21과 메모리 8~12 GiB를 권장하며, 클라이언트와 서버는 같은 팩 버전을 사용해야 한다.
+복구한 1.16.5 팩은 Java 8이 필요하며 [별도의 복구 기록과 한계](packs/1.16.5/README.md)를 먼저 확인한다.
 
 개발 체크아웃에서는 먼저 `packwiz`를 설치한 뒤 다음 명령으로 내보낸다.
 
@@ -46,7 +47,7 @@ git diff --check
 python scripts/server-smoke-test.py --fresh-volume --destroy-fresh-volume
 ```
 
-`server-smoke-test.py`는 기본적으로 현재 서버와 월드를 재사용한다. 팩 변경 후 완전한 최초 설치를 확인하려면 `--fresh-volume`으로 격리된 일회성 서버를 사용한다.
+`server-smoke-test.py`는 기본적으로 1.21.1 팩과 현재 서버·월드를 재사용한다. 다른 팩은 `--pack packs/<minecraft-version> --fresh-volume`으로 격리된 서버에서만 검사할 수 있다. 팩 변경 후 완전한 최초 설치를 확인하려면 `--fresh-volume`으로 격리된 일회성 서버를 사용한다.
 이미 healthy인 서버에서 장시간 월드 생성 부하와 재시작 검사는 `python scripts/server-soak-test.py`로 수행하며 기본 실행 시간은 30분이다.
 soak test는 기존 Chunky 작업을 교체하고 마지막에 서버를 재시작하므로 실제 플레이 월드에서는 실행하지 않는다.
 실제 플레이로 확인해야 하는 항목은 [플레이테스트 체크리스트](docs/playtest-checklist.md)에 분리되어 있다.

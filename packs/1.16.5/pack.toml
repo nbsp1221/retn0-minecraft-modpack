@@ -1,0 +1,13 @@
+name = "1.16.5"
+author = "retn0"
+version = "1.0.0"
+pack-format = "packwiz:1.1.0"
+
+[index]
+file = "index.toml"
+hash-format = "sha256"
+hash = "3a5e19ce58187a5dd876fa6307915b4ef523969e09738033e27197d7980087b8"
+
+[versions]
+forge = "36.2.34"
+minecraft = "1.16.5"

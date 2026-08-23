@@ -1,0 +1,13 @@
+name = "Traffic control + Roads(City) & Signs mod by Teerth"
+filename = "Traffic Control+Ps+Roads 3.0.0 _1.16.5.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "3dc67cb9d04dc2e869f80d01239eae23960eac30"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 3600961
+project-id = 486840

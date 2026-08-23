@@ -253,7 +253,12 @@ def current_pack_projects(pack: Path) -> dict[tuple[str, str], tuple[Path, str |
         elif "modrinth" in update:
             key = ("modrinth", str(update["modrinth"]["mod-id"]))
         else:
-            fail(path, 1, "packwiz metadata has no supported provider project ID")
+            # Direct URL artifacts are pinned and validated by validate-pack.py,
+            # but this registry currently indexes distribution-platform projects.
+            url = data.get("download", {}).get("url")
+            if isinstance(url, str) and url:
+                continue
+            fail(path, 1, "packwiz metadata has no supported provider project ID or pinned URL")
             continue
         if key in result:
             fail(path, 1, f"duplicate pack provider project ID also used by {result[key].relative_to(ROOT)}")

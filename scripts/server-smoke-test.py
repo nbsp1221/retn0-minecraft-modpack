@@ -8,8 +8,9 @@ Only ``--destroy-fresh-volume`` removes that isolated project and volume after
 the run; it is intentionally rejected for the normal server project.
 
 The script requires a healthy pack server and Minecraft server, audits the log
-from the current container start, and checks RCON ``list``, ``help chunky``,
-and ``help spark``.  It does not generate chunks or alter server rules.
+from the current container start, and checks RCON ``list``. The default pack
+also requires its supported diagnostic commands. It does not generate chunks
+or alter server rules.
 """
 
 from __future__ import annotations
@@ -22,13 +23,23 @@ import subprocess
 import sys
 import tempfile
 import time
+import tomllib
 from pathlib import Path
+
+sys.dont_write_bytecode = True
+
+from pack_paths import pack_root
 
 
 ROOT = Path(__file__).resolve().parents[1]
 COMPOSE_FILE = ROOT / "compose.yaml"
 AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
 DEFAULT_PROJECT = "retn0-minecraft-modpack"
+DEFAULT_PACK = (ROOT / "packs" / "1.21.1").resolve()
+LEGACY_JAVA8_IMAGE = (
+    "itzg/minecraft-server@"
+    "sha256:a92f37d19458ee70b47094e8847036a7ceddc5116225765af5430e94abd21db9"
+)
 ANSI_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\))")
 
 
@@ -122,12 +133,13 @@ def rcon(compose: list[str], command: str) -> str:
     return output
 
 
-def rcon_smoke(compose: list[str]) -> None:
+def rcon_smoke(compose: list[str], pack: Path) -> None:
     checks = {
         "status": ("list", re.compile(r"There are \d+ of a max of \d+ players online:")),
-        "Chunky availability": ("help chunky", re.compile(r"/chunky\b")),
-        "spark availability": ("help spark", re.compile(r"/spark\b")),
     }
+    if pack == DEFAULT_PACK:
+        checks["Chunky availability"] = ("help chunky", re.compile(r"/chunky\b"))
+        checks["spark availability"] = ("help spark", re.compile(r"/spark\b"))
     for label, (command, expected) in checks.items():
         output = rcon(compose, command)
         if not expected.search(output):
@@ -153,7 +165,33 @@ def audit(compose: list[str], service: str, since: str) -> None:
         raise SmokeFailure("server log audit failed")
 
 
-def fresh_override() -> Path:
+def pack_environment(pack: Path) -> tuple[dict[str, str | None], str | None]:
+    with (pack / "pack.toml").open("rb") as handle:
+        versions = tomllib.load(handle).get("versions", {})
+    minecraft = versions.get("minecraft")
+    if not isinstance(minecraft, str):
+        raise SmokeFailure("pack.toml does not define versions.minecraft")
+    if isinstance(versions.get("forge"), str):
+        environment = {
+            "TYPE": "FORGE",
+            "VERSION": minecraft,
+            "FORGE_VERSION": versions["forge"],
+            "NEOFORGE_VERSION": None,
+        }
+        java_image = LEGACY_JAVA8_IMAGE if minecraft.startswith("1.16.") else None
+        return environment, java_image
+    if isinstance(versions.get("neoforge"), str):
+        return {
+            "TYPE": "NEOFORGE",
+            "VERSION": minecraft,
+            "FORGE_VERSION": None,
+            "NEOFORGE_VERSION": versions["neoforge"],
+        }, None
+    raise SmokeFailure("server smoke test supports Forge and NeoForge packs")
+
+
+def fresh_override(pack: Path) -> Path:
+    environment, image = pack_environment(pack)
     handle = tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
@@ -161,17 +199,32 @@ def fresh_override() -> Path:
         suffix=".compose.yaml",
         delete=False,
     )
-    handle.write(
-        "services:\n"
-        "  minecraft-server:\n"
-        "    ports: !reset []\n"
-    )
+    lines = [
+        "services:",
+        "  packwiz-server:",
+        "    volumes: !override",
+        f"      - {pack}:/usr/share/nginx/html:ro",
+        "  minecraft-server:",
+    ]
+    if image is not None:
+        lines.append(f"    image: {image}")
+    lines.extend(("    ports: !reset []", "    environment:"))
+    for key, value in environment.items():
+        rendered = "null" if value is None else json.dumps(value)
+        lines.append(f"      {key}: {rendered}")
+    handle.write("\n".join(lines) + "\n")
     handle.close()
     return Path(handle.name)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--pack",
+        type=pack_root,
+        default=DEFAULT_PACK,
+        help="pack root under packs/ (default: packs/1.21.1)",
+    )
     parser.add_argument(
         "--fresh-volume",
         action="store_true",
@@ -197,13 +250,15 @@ def main() -> int:
         raise SystemExit("--timeout must be positive")
     if args.destroy_fresh_volume and not args.fresh_volume:
         raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
+    if args.pack != DEFAULT_PACK and not args.fresh_volume:
+        raise SystemExit("a non-default --pack requires --fresh-volume")
 
     project = DEFAULT_PROJECT
     override: Path | None = None
     destroy_project = False
     if args.fresh_volume:
         project = f"retn0-minecraft-modpack-check-{os.getpid()}"
-        override = fresh_override()
+        override = fresh_override(args.pack)
         destroy_project = args.destroy_fresh_volume
         print(f"fresh_project={project}")
         print(f"fresh_volume_policy={'destroy-after-run' if destroy_project else 'preserve-after-run'}")
@@ -223,7 +278,7 @@ def main() -> int:
         except SmokeFailure as error:
             failures.append(str(error))
         try:
-            rcon_smoke(compose)
+            rcon_smoke(compose, args.pack)
         except SmokeFailure as error:
             failures.append(str(error))
         if failures:

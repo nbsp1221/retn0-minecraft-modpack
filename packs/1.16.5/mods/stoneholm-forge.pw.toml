@@ -1,0 +1,13 @@
+name = "Stoneholm, Underground Villages (NeoForge)"
+filename = "stoneholm-1.2.2.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "2b86c716cfa807fe4f9404edcd439a24efecbf82"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 3337788
+project-id = 461822

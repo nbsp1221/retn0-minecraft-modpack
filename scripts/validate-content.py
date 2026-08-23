@@ -163,9 +163,18 @@ def main() -> int:
     args = parser.parse_args()
 
     errors: list[str] = []
-    client_defaults = validate_client_defaults(args.pack, errors)
+    default_paths = (args.pack / "options.txt", args.pack / "servers.dat")
+    client_defaults = (
+        validate_client_defaults(args.pack, errors)
+        if any(path.exists() for path in default_paths)
+        else 0
+    )
     scripts = validate_javascript(args.pack, errors)
-    custom_items = validate_kubejs_languages(args.pack, scripts, errors)
+    custom_items = (
+        validate_kubejs_languages(args.pack, scripts, errors)
+        if (args.pack / "kubejs").is_dir()
+        else 0
+    )
     chapters, quest_ids = validate_quests(args.pack, errors)
 
     for error in errors:

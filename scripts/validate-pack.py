@@ -15,7 +15,8 @@ sys.dont_write_bytecode = True
 from pack_paths import pack_root
 
 VALID_SIDES = {"both", "client", "server"}
-RUNTIME_DIRS = ("mods", "kubejs", "config", "defaultconfigs")
+ARTIFACT_DIRS = ("mods", "resourcepacks", "shaderpacks")
+RUNTIME_DIRS = (*ARTIFACT_DIRS, "kubejs", "config", "defaultconfigs")
 RUNTIME_FILES = ("options.txt", "servers.dat")
 
 
@@ -30,6 +31,9 @@ def project_key(metadata: dict) -> str | None:
         return f"curseforge:{update['curseforge'].get('project-id')}"
     if "modrinth" in update:
         return f"modrinth:{update['modrinth'].get('mod-id')}"
+    url = metadata.get("download", {}).get("url")
+    if isinstance(url, str) and url:
+        return f"url:{url}"
     return None
 
 
@@ -39,18 +43,22 @@ def main() -> int:
     args = parser.parse_args()
 
     root = args.pack
-    mods_dir = root / "mods"
     index_path = root / "index.toml"
     bcc_config_path = root / "config" / "bcc-common.toml"
     errors: list[str] = []
     pack = load_toml(root / "pack.toml")
-    metadata_paths = sorted(mods_dir.glob("*.pw.toml"))
+    metadata_paths = sorted(
+        path
+        for directory in ARTIFACT_DIRS
+        for path in (root / directory).glob("*.pw.toml")
+    )
     index = load_toml(index_path)
     all_records = {record["file"]: record for record in index.get("files", [])}
     index_records = {
         path: record
         for path, record in all_records.items()
-        if record.get("metafile") is True and record.get("file", "").startswith("mods/")
+        if record.get("metafile") is True
+        and record.get("file", "").partition("/")[0] in ARTIFACT_DIRS
     }
 
     expected_paths = {path.relative_to(root).as_posix() for path in metadata_paths}
@@ -121,7 +129,7 @@ def main() -> int:
 
         key = project_key(metadata)
         if key is None or key.endswith(":None"):
-            errors.append(f"{relative}: missing supported update provider project ID")
+            errors.append(f"{relative}: missing update provider ID or pinned download URL")
         else:
             projects.append(key)
 
