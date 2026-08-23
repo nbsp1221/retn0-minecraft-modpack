@@ -9,6 +9,18 @@ file = "kubejs/assets/kubejs/lang/ko_kr.json"
 hash = "2cefdd8907508eb01c5a11f6d5171ebf78c393855b7e6a02fdd3c89d651a0322"
 
 [[files]]
+file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
+hash = "9507e1270960f3db00204c2bb09c0fff123f2fdeda2d3f23c54faa08e808e98f"
+
+[[files]]
+file = "kubejs/data/c/tags/item/ores/nickel.json"
+hash = "9a34754e614c150b93f905518aa4f630ca27fd63c88281736cda1cdd12c5f27f"
+
+[[files]]
+file = "kubejs/data/creatingspace/worldgen/biome/moon_plains.json"
+hash = "ea3fcc2afe3e1470ee842b7a7e73d539587db905d59a47427a0df5144f10097f"
+
+[[files]]
 file = "kubejs/startup_scripts/progression_items.js"
 hash = "daacefdcaa209ce93c6354aa108532d46c9cb38582b8916b334121a0cbd4e6ee"
 
