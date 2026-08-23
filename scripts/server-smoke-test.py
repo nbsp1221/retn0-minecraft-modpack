@@ -28,7 +28,7 @@ from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from pack_paths import pack_root
+from pack_paths import pack_root  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -51,7 +51,9 @@ def clean_output(value: str) -> str:
     return ANSI_ESCAPE.sub("", value).strip()
 
 
-def run(command: list[str], *, check: bool = True, input_text: str | None = None) -> subprocess.CompletedProcess[str]:
+def run(
+    command: list[str], *, check: bool = True, input_text: str | None = None
+) -> subprocess.CompletedProcess[str]:
     result = subprocess.run(
         command,
         cwd=ROOT,
@@ -62,7 +64,9 @@ def run(command: list[str], *, check: bool = True, input_text: str | None = None
     )
     if check and result.returncode:
         detail = clean_output(result.stderr or result.stdout)
-        raise SmokeFailure(f"command failed ({result.returncode}): {' '.join(command)}\n{detail}")
+        raise SmokeFailure(
+            f"command failed ({result.returncode}): {' '.join(command)}\n{detail}"
+        )
     return result
 
 
@@ -87,24 +91,37 @@ def inspect_value(identifier: str, template: str) -> str:
     return result.stdout.strip()
 
 
-def wait_for_health(compose: list[str], service: str, timeout: float, started: float) -> str:
+def wait_for_health(
+    compose: list[str], service: str, timeout: float, started: float
+) -> str:
     last = "not-created"
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
         try:
             identifier = container_id(compose, service)
-            health = inspect_value(identifier, "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}")
+            state = inspect_value(identifier, "{{.State.Status}}")
+            if state in {"dead", "exited"}:
+                logs = run(
+                    [*compose, "logs", "--no-color", "--tail", "80", service],
+                    check=False,
+                )
+                raise SmokeFailure(
+                    f"{service} became {state}; recent logs:\n"
+                    f"{clean_output(logs.stdout)}"
+                )
+            health = inspect_value(
+                identifier,
+                "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}",
+            )
             last = health or "unknown"
             if health == "healthy":
                 return identifier
-            if health in {"dead", "exited"}:
-                logs = run([*compose, "logs", "--no-color", "--tail", "80", service], check=False)
-                raise SmokeFailure(
-                    f"{service} became {health}; recent logs:\n{clean_output(logs.stdout)}"
-                )
         except SmokeFailure:
             raise
-        if time.monotonic() - started >= 10 and int(time.monotonic() - started) % 10 < 1:
+        if (
+            time.monotonic() - started >= 10
+            and int(time.monotonic() - started) % 10 < 1
+        ):
             print(f"waiting for {service}: {last}", file=sys.stderr, flush=True)
         time.sleep(1)
     raise SmokeFailure(f"timed out waiting for {service} health (last={last})")
@@ -126,7 +143,10 @@ def current_log(compose: list[str], service: str, since: str) -> str:
 
 
 def rcon(compose: list[str], command: str) -> str:
-    result = run([*compose, "exec", "-T", "minecraft-server", "rcon-cli", *command.split()], check=False)
+    result = run(
+        [*compose, "exec", "-T", "minecraft-server", "rcon-cli", *command.split()],
+        check=False,
+    )
     output = clean_output(f"{result.stdout}\n{result.stderr}")
     if result.returncode:
         raise SmokeFailure(f"RCON command failed: {command}\n{output}")
@@ -135,7 +155,10 @@ def rcon(compose: list[str], command: str) -> str:
 
 def rcon_smoke(compose: list[str], pack: Path) -> None:
     checks = {
-        "status": ("list", re.compile(r"There are \d+ of a max of \d+ players online:")),
+        "status": (
+            "list",
+            re.compile(r"There are \d+ of a max of \d+ players online:"),
+        ),
     }
     if pack == DEFAULT_PACK:
         checks["Chunky availability"] = ("help chunky", re.compile(r"/chunky\b"))
@@ -143,7 +166,9 @@ def rcon_smoke(compose: list[str], pack: Path) -> None:
     for label, (command, expected) in checks.items():
         output = rcon(compose, command)
         if not expected.search(output):
-            raise SmokeFailure(f"RCON {label} check did not match expected output: {output!r}")
+            raise SmokeFailure(
+                f"RCON {label} check did not match expected output: {output!r}"
+            )
         print(f"rcon[{label}]=ok")
 
 
@@ -261,14 +286,18 @@ def main() -> int:
         override = fresh_override(args.pack)
         destroy_project = args.destroy_fresh_volume
         print(f"fresh_project={project}")
-        print(f"fresh_volume_policy={'destroy-after-run' if destroy_project else 'preserve-after-run'}")
+        print(
+            f"fresh_volume_policy={'destroy-after-run' if destroy_project else 'preserve-after-run'}"
+        )
 
     compose = compose_args(project, override)
     started = time.monotonic()
     try:
         run([*compose, "up", "-d", "packwiz-server", "minecraft-server"])
         wait_for_health(compose, "packwiz-server", args.timeout, started)
-        minecraft_id = wait_for_health(compose, "minecraft-server", args.timeout, started)
+        minecraft_id = wait_for_health(
+            compose, "minecraft-server", args.timeout, started
+        )
         since = started_at(minecraft_id)
         print("health[packwiz-server]=healthy")
         print("health[minecraft-server]=healthy")

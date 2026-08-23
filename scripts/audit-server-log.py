@@ -28,7 +28,9 @@ ANSI_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\))
 COMPOSE_PREFIX = re.compile(r"^.*?\s\|\s?")
 TIMESTAMP_LINE = re.compile(r"^\[[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?\]")
 MESSAGE_TIMESTAMP = re.compile(r"^\[[0-9]{2}:[0-9]{2}:[0-9]{2}(?:\.[0-9]+)?\]\s*")
-DONE = re.compile(r"\[minecraft/DedicatedServer\]: Done \([^)]*\)! For help, type \"help\"")
+DONE = re.compile(
+    r"\[minecraft/DedicatedServer\]: Done \([^)]*\)! For help, type \"help\""
+)
 WARNING = re.compile(r"\[(?:[^]]+/)?WARN\]")
 ERROR = re.compile(r"\[(?:[^]]+/)?(?:ERROR|FATAL)\]")
 VERSION_CHECK_CONTINUATION = re.compile(
@@ -97,7 +99,9 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "container LAN broadcast unavailable",
-        re.compile(r"\[minecraft/LanServerPinger\]: LanServerPinger: Network is unreachable"),
+        re.compile(
+            r"\[minecraft/LanServerPinger\]: LanServerPinger: Network is unreachable"
+        ),
     ),
     (
         "ModernFix startup timing",
@@ -134,15 +138,21 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "server-side client plugin skip",
-        re.compile(r"\[KubeJS/\]: Plugin .+BuiltinKubeJSClientPlugin does not load on server side, skipping"),
+        re.compile(
+            r"\[KubeJS/\]: Plugin .+BuiltinKubeJSClientPlugin does not load on server side, skipping"
+        ),
     ),
     (
         "NeoForge union resource URL",
-        re.compile(r"\[minecraft/VanillaPackResourcesBuilder\]: Assets URL 'union:.+' uses unexpected schema"),
+        re.compile(
+            r"\[minecraft/VanillaPackResourcesBuilder\]: Assets URL 'union:.+' uses unexpected schema"
+        ),
     ),
     (
         "Supplementaries white dye diagnostic",
-        re.compile(r"\[Supplementaries/\]: Dye color white produced diffuse color -1 \(white\), this should never happen"),
+        re.compile(
+            r"\[Supplementaries/\]: Dye color white produced diffuse color -1 \(white\), this should never happen"
+        ),
     ),
     (
         "Every Compat conditional registration notice",
@@ -150,7 +160,9 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
     ),
     (
         "Every Compat no-op salvaging recipe",
-        re.compile(r"\[Every Compat/\]: SalvagingRecipe - Skipping due to no ingredients being modified for (?:architects_palette:twisted|cataclysm:chorus)"),
+        re.compile(
+            r"\[Every Compat/\]: SalvagingRecipe - Skipping due to no ingredients being modified for (?:architects_palette:twisted|cataclysm:chorus)"
+        ),
     ),
     (
         "Almost Unified initial reconstruction",
@@ -194,13 +206,23 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"BlockStateRandomizer exceeds max probabiltiy of 1!"
         ),
     ),
+    (
+        "Immersive Railroading sub-100ms physics diagnostic",
+        re.compile(
+            r"\[ca\.mo\.ModCore/\]: Calculating Immersive Railroading Physics "
+            r"Iteration took (?:[0-9]|[1-9][0-9])ms \(-?\d+, -?\d+, -?\d+\)"
+        ),
+    ),
 )
 
 
 DATA_PARSE_PATTERNS: tuple[re.Pattern[str], ...] = (
     re.compile(r"Couldn't parse element", re.IGNORECASE),
     re.compile(r"Failed to parse", re.IGNORECASE),
-    re.compile(r"(?:failed|unable|error).*(?:load|read).*(?:data|datapack|registry)", re.IGNORECASE),
+    re.compile(
+        r"(?:failed|unable|error).*(?:load|read).*(?:data|datapack|registry)",
+        re.IGNORECASE,
+    ),
     re.compile(r"Unknown registry key", re.IGNORECASE),
     re.compile(r"DataPackException", re.IGNORECASE),
 )
@@ -289,17 +311,24 @@ def read_input(path: str) -> TextIO:
     return Path(path).open("r", encoding="utf-8", errors="replace")
 
 
-def print_findings(findings: list[Finding], location_limit: int, group_limit: int) -> None:
+def print_findings(
+    findings: list[Finding], location_limit: int, group_limit: int
+) -> None:
     grouped: dict[tuple[str, str], list[int]] = {}
     for finding in findings:
         stable_text = MESSAGE_TIMESTAMP.sub("", finding.text)
-        grouped.setdefault((finding.category, stable_text), []).append(finding.line_number)
+        grouped.setdefault((finding.category, stable_text), []).append(
+            finding.line_number
+        )
 
     ordered = sorted(grouped.items())
     for (category, text), line_numbers in ordered[:group_limit]:
         locations = ",".join(str(value) for value in line_numbers[:location_limit])
         suffix = "..." if len(line_numbers) > location_limit else ""
-        print(f"{category}: count={len(line_numbers)} lines={locations}{suffix}: {text}", file=sys.stderr)
+        print(
+            f"{category}: count={len(line_numbers)} lines={locations}{suffix}: {text}",
+            file=sys.stderr,
+        )
     if len(ordered) > group_limit:
         print(
             f"... omitted {len(ordered) - group_limit} additional finding groups; "
