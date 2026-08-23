@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/everycomp-hazardous.toml"
+hash = "4dcb5ee5b5c9fd8fe184054efb723c11483ee1928432c085bce26fdd11c50dbd"
+
+[[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
 hash = "d7ebcb7831dbd8db561e179fc9979f703458bb1bbad0f8a2352f8974fbed9b03"
 

@@ -1,0 +1,22 @@
+[woodtype]
+	blacklist = []
+
+[leavestype]
+	# BYG exposes these as leaves without a matching wood type. Every Compat's
+	# hedge module cannot generate a valid block for either entry.
+	blacklist = [
+		"biomeswevegone:flowering_palo_verde",
+		"biomeswevegone:palo_verde"
+	]
+
+[block]
+	blacklist = []
+
+[entryset]
+	blacklist = []
+
+[module]
+	blacklist = []
+
+[other]
+	include_all_wood_modules = true
