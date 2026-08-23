@@ -1,0 +1,246 @@
+#!/usr/bin/env python3
+"""Run safe Docker Compose server smoke checks for the modpack.
+
+The default mode reuses the configured QA project and never removes its
+container, network, or named volume.  ``--fresh-volume`` starts an isolated
+Compose project with a new volume while leaving it available for inspection.
+Only ``--destroy-fresh-volume`` removes that isolated project and volume after
+the run; it is intentionally rejected for the normal QA project.
+
+The script requires a healthy pack server and Minecraft server, audits the log
+from the current container start, and checks RCON ``list``, ``help chunky``,
+and ``help spark``.  It does not generate chunks or alter server rules.
+"""
+
+from __future__ import annotations
+
+import argparse
+import json
+import os
+import re
+import subprocess
+import sys
+import tempfile
+import time
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+COMPOSE_FILE = ROOT / "compose.yaml"
+AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
+DEFAULT_PROJECT = "retn0-modpack-qa"
+ANSI_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\))")
+
+
+class SmokeFailure(RuntimeError):
+    pass
+
+
+def clean_output(value: str) -> str:
+    return ANSI_ESCAPE.sub("", value).strip()
+
+
+def run(command: list[str], *, check: bool = True, input_text: str | None = None) -> subprocess.CompletedProcess[str]:
+    result = subprocess.run(
+        command,
+        cwd=ROOT,
+        input=input_text,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if check and result.returncode:
+        detail = clean_output(result.stderr or result.stdout)
+        raise SmokeFailure(f"command failed ({result.returncode}): {' '.join(command)}\n{detail}")
+    return result
+
+
+def compose_args(project: str, override: Path | None = None) -> list[str]:
+    args = ["docker", "compose", "-f", str(COMPOSE_FILE)]
+    if override is not None:
+        args += ["-f", str(override)]
+    args += ["-p", project]
+    return args
+
+
+def container_id(compose: list[str], service: str) -> str:
+    result = run([*compose, "ps", "-q", service], check=False)
+    identifier = result.stdout.strip().splitlines()
+    if result.returncode or not identifier or not identifier[0]:
+        raise SmokeFailure(f"Compose did not create service {service!r}")
+    return identifier[0]
+
+
+def inspect_value(identifier: str, template: str) -> str:
+    result = run(["docker", "inspect", "--format", template, identifier])
+    return result.stdout.strip()
+
+
+def wait_for_health(compose: list[str], service: str, timeout: float, started: float) -> str:
+    last = "not-created"
+    deadline = time.monotonic() + timeout
+    while time.monotonic() < deadline:
+        try:
+            identifier = container_id(compose, service)
+            health = inspect_value(identifier, "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}")
+            last = health or "unknown"
+            if health == "healthy":
+                return identifier
+            if health in {"dead", "exited"}:
+                logs = run([*compose, "logs", "--no-color", "--tail", "80", service], check=False)
+                raise SmokeFailure(
+                    f"{service} became {health}; recent logs:\n{clean_output(logs.stdout)}"
+                )
+        except SmokeFailure:
+            raise
+        if time.monotonic() - started >= 10 and int(time.monotonic() - started) % 10 < 1:
+            print(f"waiting for {service}: {last}", file=sys.stderr, flush=True)
+        time.sleep(1)
+    raise SmokeFailure(f"timed out waiting for {service} health (last={last})")
+
+
+def started_at(identifier: str) -> str:
+    value = inspect_value(identifier, "{{.State.StartedAt}}")
+    if not value or value.startswith("0001-"):
+        raise SmokeFailure(f"could not determine container start time for {identifier}")
+    return value
+
+
+def current_log(compose: list[str], service: str, since: str) -> str:
+    # The Minecraft logger's own timestamp is part of the audit grammar.  Do
+    # not add Compose's transport timestamp, which would obscure the Done and
+    # warning markers after the prefix is stripped.
+    result = run([*compose, "logs", "--no-color", "--since", since, service])
+    return result.stdout
+
+
+def rcon(compose: list[str], command: str) -> str:
+    result = run([*compose, "exec", "-T", "minecraft-server", "rcon-cli", *command.split()], check=False)
+    output = clean_output(f"{result.stdout}\n{result.stderr}")
+    if result.returncode:
+        raise SmokeFailure(f"RCON command failed: {command}\n{output}")
+    return output
+
+
+def rcon_smoke(compose: list[str]) -> None:
+    checks = {
+        "status": ("list", re.compile(r"There are \d+ of a max of \d+ players online:")),
+        "Chunky availability": ("help chunky", re.compile(r"/chunky\b")),
+        "spark availability": ("help spark", re.compile(r"/spark\b")),
+    }
+    for label, (command, expected) in checks.items():
+        output = rcon(compose, command)
+        if not expected.search(output):
+            raise SmokeFailure(f"RCON {label} check did not match expected output: {output!r}")
+        print(f"rcon[{label}]=ok")
+
+
+def audit(compose: list[str], service: str, since: str) -> None:
+    log = current_log(compose, service, since)
+    result = subprocess.run(
+        [sys.executable, str(AUDIT_SCRIPT), "-"],
+        cwd=ROOT,
+        input=log,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.stdout:
+        print(result.stdout, end="")
+    if result.stderr:
+        print(result.stderr, end="", file=sys.stderr)
+    if result.returncode:
+        raise SmokeFailure("server log audit failed")
+
+
+def fresh_override() -> Path:
+    handle = tempfile.NamedTemporaryFile(
+        mode="w",
+        encoding="utf-8",
+        prefix="retn0-modpack-qa-",
+        suffix=".compose.yaml",
+        delete=False,
+    )
+    handle.write(
+        "services:\n"
+        "  minecraft-server:\n"
+        "    ports: []\n"
+    )
+    handle.close()
+    return Path(handle.name)
+
+
+def parse_args() -> argparse.Namespace:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument(
+        "--fresh-volume",
+        action="store_true",
+        help="use an isolated Compose project and a new named volume; preserve it afterward",
+    )
+    parser.add_argument(
+        "--destroy-fresh-volume",
+        action="store_true",
+        help="explicitly remove only the isolated fresh-volume project after the run",
+    )
+    parser.add_argument(
+        "--timeout",
+        type=float,
+        default=900,
+        help="healthcheck timeout in seconds (default: 900)",
+    )
+    return parser.parse_args()
+
+
+def main() -> int:
+    args = parse_args()
+    if args.timeout <= 0:
+        raise SystemExit("--timeout must be positive")
+    if args.destroy_fresh_volume and not args.fresh_volume:
+        raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
+
+    project = DEFAULT_PROJECT
+    override: Path | None = None
+    destroy_project = False
+    if args.fresh_volume:
+        project = f"retn0-modpack-qa-fresh-{os.getpid()}"
+        override = fresh_override()
+        destroy_project = args.destroy_fresh_volume
+        print(f"fresh_project={project}")
+        print(f"fresh_volume_policy={'destroy-after-run' if destroy_project else 'preserve-after-run'}")
+
+    compose = compose_args(project, override)
+    started = time.monotonic()
+    try:
+        run([*compose, "up", "-d", "packwiz-server", "minecraft-server"])
+        wait_for_health(compose, "packwiz-server", args.timeout, started)
+        minecraft_id = wait_for_health(compose, "minecraft-server", args.timeout, started)
+        since = started_at(minecraft_id)
+        print("health[packwiz-server]=healthy")
+        print("health[minecraft-server]=healthy")
+        failures: list[str] = []
+        try:
+            audit(compose, "minecraft-server", since)
+        except SmokeFailure as error:
+            failures.append(str(error))
+        try:
+            rcon_smoke(compose)
+        except SmokeFailure as error:
+            failures.append(str(error))
+        if failures:
+            raise SmokeFailure("\n".join(failures))
+        print("qa-smoke=passed")
+        return 0
+    except SmokeFailure as error:
+        print(f"qa-smoke=failed: {error}", file=sys.stderr)
+        return 1
+    finally:
+        if destroy_project:
+            cleanup = run([*compose, "down", "--volumes"], check=False)
+            if cleanup.returncode:
+                print(clean_output(cleanup.stderr or cleanup.stdout), file=sys.stderr)
+        if override is not None:
+            override.unlink(missing_ok=True)
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())
