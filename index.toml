@@ -141,6 +141,11 @@ hash = "13481b387ddbf461b1da0ff317df17beafeda05291a586ee717bac23c86a0e74"
 metafile = true
 
 [[files]]
+file = "mods/create-creating-space.pw.toml"
+hash = "ca9d946f1f3e0d6f0b5ac435886fc94c3a4c2ae1d30f9116dfc68bbc1267dbeb"
+metafile = true
+
+[[files]]
 file = "mods/create.pw.toml"
 hash = "4b0ca63279620ec9ba4c63820a9d4f9ceea9b717227137ea19e5c420c820f858"
 metafile = true
