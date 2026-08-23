@@ -1,13 +1,13 @@
 name = "JourneyMap"
-filename = "journeymap-1.16.5-5.8.6.jar"
-side = "both"
+filename = "journeymap-1.16.5-5.8.5p6.jar"
+side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "3d0a7e8c17a51d6e92f5ff6a8ec7da5e36bea513"
+hash = "5245221653a0113713a7261898b49f71b779b6c8"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 5546771
+file-id = 4012858
 project-id = 32274

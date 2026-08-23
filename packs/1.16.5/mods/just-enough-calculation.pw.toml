@@ -1,6 +1,6 @@
 name = "Just Enough Calculation"
 filename = "JustEnoughCalculation-1.16.5-3.9.2.jar"
-side = "both"
+side = "client"
 
 [download]
 hash-format = "sha1"

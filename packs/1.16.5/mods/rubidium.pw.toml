@@ -1,13 +1,13 @@
 name = "Rubidium"
-filename = "rubidium-mc1.16.5-0.2.13.jar"
+filename = "rubidium-0.2.10.jar"
 side = "client"
 
 [download]
 hash-format = "sha1"
-hash = "b3f1d3460e40e7efc60f503a8d4ba4d551451857"
+hash = "42b1dd26a20e12c680228b8a03dfbf88e7fbd0b3"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 4743730
+file-id = 3949659
 project-id = 574856

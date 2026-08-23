@@ -1,13 +1,13 @@
 name = "Tiny Redstone"
-filename = "tinyredstone-1.16.5-1.13.9.jar"
+filename = "tinyredstone-1.16.5-1.13.7.jar"
 side = "both"
 
 [download]
 hash-format = "sha1"
-hash = "926d599b5998b6b5a838b74a1a16ec93a10d8a0a"
+hash = "aa4e102fc6410d2f13b8d39b9d7dc0e1a76e9e93"
 mode = "metadata:curseforge"
 
 [update]
 [update.curseforge]
-file-id = 4410855
+file-id = 4346494
 project-id = 453746

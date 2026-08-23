@@ -20,7 +20,7 @@ metafile = true
 
 [[files]]
 file = "mods/appleskin.pw.toml"
-hash = "1e7d9b9a774ad5979818555362dbdf8b2600317c036a0995024ee24d719e34e0"
+hash = "0d210e83c7140eafbbd0366b257a256b9ce42eab8d9d729efa3a41bf1ba9723b"
 metafile = true
 
 [[files]]
@@ -40,12 +40,12 @@ metafile = true
 
 [[files]]
 file = "mods/biomes-o-plenty.pw.toml"
-hash = "f06255716712432059cdbfef6618fd7f33b8d9521563d8c0705f138a422b5030"
+hash = "bcd164fe57415a47285a55247368cfa08c6f9d49368539a4ce1e3897001d5d17"
 metafile = true
 
 [[files]]
 file = "mods/bookshelf.pw.toml"
-hash = "47b90fdea54bb7b8b04680eddcddd2aec88603b0db1832356b54b1484e6df1f3"
+hash = "efeb48bf46104c4a7b7be583ecf810e2484abe15b613be18265c1e4abf008b89"
 metafile = true
 
 [[files]]
@@ -55,12 +55,12 @@ metafile = true
 
 [[files]]
 file = "mods/catalogue.pw.toml"
-hash = "c672f28f4e820ba7b1cb81d8ac7583c5c7f9fcf5118c39884405ed84ad3518b7"
+hash = "9402051f83ba09f407d5c3803a614c47dfb9609ea86667bd9aaa59e76cfbe50a"
 metafile = true
 
 [[files]]
 file = "mods/cc-tweaked.pw.toml"
-hash = "3617ee70637d248772600c6fa302ea80fcdda8f3ff48b36837773ef7af6b4928"
+hash = "aa15177c0ebb689e4a2c8fa62c2a5c1580e80832c75eae167d608e3522101293"
 metafile = true
 
 [[files]]
@@ -70,7 +70,7 @@ metafile = true
 
 [[files]]
 file = "mods/chunk-loaders.pw.toml"
-hash = "2d6f2e782c8aab9a6e3974375ac186bee6f67081fe66770c2e4f265270ef437f"
+hash = "b2df87c73a03412aa27677976e96957aa38904647b98d8d56e0adc6415e54041"
 metafile = true
 
 [[files]]
@@ -80,7 +80,7 @@ metafile = true
 
 [[files]]
 file = "mods/cloth-config.pw.toml"
-hash = "4c6b115d52556855e391af8664796754d9313e805be51b2d63cda52922630c61"
+hash = "c30ea958777bdf718f5d7dca96c36d745c2d5fb5ec4535a493513569b6a12b6a"
 metafile = true
 
 [[files]]
@@ -90,7 +90,7 @@ metafile = true
 
 [[files]]
 file = "mods/collective.pw.toml"
-hash = "a5af19c3b7903d7891f6afb804d923e3bd699b49c102580ea60c996b11977ee7"
+hash = "720720514fc8a79c206ad1d46abbefbd1b0bc6ab23fd153feb7d519ac040b1f4"
 metafile = true
 
 [[files]]
@@ -100,22 +100,17 @@ metafile = true
 
 [[files]]
 file = "mods/configured.pw.toml"
-hash = "27417ae86edc6705a8b7903ec0e09268fdb860a4ce83155141b0d08316b1abcd"
+hash = "6c2501fc3fbba4836e10b61cfb9b0ec6fdccd2bf36dd3458b684a7c41bc459f5"
 metafile = true
 
 [[files]]
 file = "mods/controlling.pw.toml"
-hash = "28b0489dd6e5f05c5f8e49d18acbec41ae8d239e617e6a038a3d72666a8e7011"
+hash = "24d958e2892df16bf19ae4457ba2147df9354ef1520e58636ac17981c2422fc5"
 metafile = true
 
 [[files]]
 file = "mods/corail-tombstone.pw.toml"
-hash = "19699946fe495f41c647d9bd94d432b41aba49057514bd3165cc8e97a7fd50ff"
-metafile = true
-
-[[files]]
-file = "mods/crafting-tweaks.pw.toml"
-hash = "586883e0e232116f6804de5bb29f28f8a0c30a19087f4b16804a32f6672b89fd"
+hash = "d725c0cff01d85f3f61d23acd67888691029176cc8c6892e1935f1f069fd6664"
 metafile = true
 
 [[files]]
@@ -135,12 +130,12 @@ metafile = true
 
 [[files]]
 file = "mods/curios.pw.toml"
-hash = "73c59300f3470cde0d43a9d3128a0bad361b6f11761be56bb311a0aa3af4012b"
+hash = "a5507c0c5b53740dcfe9c8a22534a2ab68a6ad6ed3e260994c3695401767f7e5"
 metafile = true
 
 [[files]]
 file = "mods/enchantment-descriptions.pw.toml"
-hash = "71e70b253f74ada7c51b855858f041aac28f1b74efade6c04334105a3e6b3c80"
+hash = "1c93cc3196b2de9f7a31d1acb1e025f592549f14d5d24cbf15a7df76eadde966"
 metafile = true
 
 [[files]]
@@ -165,12 +160,12 @@ metafile = true
 
 [[files]]
 file = "mods/immersive-railroading.pw.toml"
-hash = "fb3dd27698839f00fcae1bb211058aa70dab90768df610fd049f32d6259392f1"
+hash = "424f5f98c5634c9ac37e359faca417ad55296c24f4a7961823798749f9809bd0"
 metafile = true
 
 [[files]]
 file = "mods/industrial-foregoing.pw.toml"
-hash = "5952265c8a3da43c28654ca5e92cf56575f705547a33f706c39d84ab4c057570"
+hash = "efffce730832a843b4848bbf5da14a3f49cd5fe9cbc17ae073a367e886de7b4f"
 metafile = true
 
 [[files]]
@@ -195,32 +190,32 @@ metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "c7ec1444792e09cced117d3ad2d27f2c4d952dd1989b3110ef98c4970f228ab4"
+hash = "12798abbbbc5c5588fbc0de030a3fbf5c029f369a3f3a0260a0b0064bd2d9dd2"
 metafile = true
 
 [[files]]
 file = "mods/jei.pw.toml"
-hash = "cb9c644ae91e677ab7c72a344f026d1cda396388cef0e75f6ff24d17eea8aa66"
+hash = "8683b197ce3d55ec135df70bee02764a95e6173da2f713c9414019bc30f65e27"
 metafile = true
 
 [[files]]
 file = "mods/journeymap.pw.toml"
-hash = "08ca57fdd24147b50e3010ad885831c3dab918f1bcb77807d79d80d403dbf16c"
+hash = "187076e12aaa79f65fbf314ac64a7f6af49db341a1d79093be3282837b590f36"
 metafile = true
 
 [[files]]
 file = "mods/just-enough-calculation.pw.toml"
-hash = "28fb0ef0d6b7b30a583a1c3f3489f183fbd9600d339d08074fd750be83444174"
+hash = "f357a3d72de60930d1a7a78b6c1ded6e0570e6750bbfe04919d8e95260602da1"
 metafile = true
 
 [[files]]
 file = "mods/just-enough-resources-jer.pw.toml"
-hash = "f1f854dce58393408adda84a3acbaa006fb357f8c055387ef23294ab336e6c6f"
+hash = "178026fd1cad674c1c5ec0b79a1960e01a895f59ada34c09e77e85c2556611a3"
 metafile = true
 
 [[files]]
 file = "mods/legendary-tooltips.pw.toml"
-hash = "3b0fb2bbff46f4abc6102ce9b01e5cc705d5a503fdb55636c0b6f8c59ccdd310"
+hash = "7e352432bfd821e4310e5a6f880e64301485f5ca29bd721c31cfd26179b61f1d"
 metafile = true
 
 [[files]]
@@ -255,12 +250,17 @@ metafile = true
 
 [[files]]
 file = "mods/mob-grinding-utils.pw.toml"
-hash = "ea834d311e2334c3edac2fc0f2e8b455579d16adc97f014e73b336c0e26d6bb3"
+hash = "07d59c7900c7dcdcffac12a86d1201e01f8e4489ce437158079db7d5a9f4d49a"
 metafile = true
 
 [[files]]
 file = "mods/more-red.pw.toml"
 hash = "2db9c860fc28840d8a60e99dbd1fa58b788952ff7560275cf632ddbd15e805fc"
+metafile = true
+
+[[files]]
+file = "mods/morpheus.pw.toml"
+hash = "4f920ac705d43d86a0a63d7b2267288c8abc7b8a7237a7fbaf87c00b4cf47d71"
 metafile = true
 
 [[files]]
@@ -290,7 +290,7 @@ metafile = true
 
 [[files]]
 file = "mods/prism-lib.pw.toml"
-hash = "7710aee4a0c3b32a20c4579a5b968858a4d9f3df86c4b2ab72274a669048fdde"
+hash = "e739f1c9a7eb66446affad256da98590167900078332f3ad8345fc27521d1e72"
 metafile = true
 
 [[files]]
@@ -345,12 +345,7 @@ metafile = true
 
 [[files]]
 file = "mods/rubidium.pw.toml"
-hash = "f159477ead8ba9bbb5b33e8b4d85b50bbbca859ea15ae0e8ba2b237978dec08a"
-metafile = true
-
-[[files]]
-file = "mods/searchables.pw.toml"
-hash = "c29a99b8a0d73930d7db458cf979eaa3c29efc50843d6d4e630a7c6fced7b5af"
+hash = "a94e230282512fdd6c9d3dc174f74418b6558eaab31c427cafe17eed286a5b8f"
 metafile = true
 
 [[files]]
@@ -360,12 +355,12 @@ metafile = true
 
 [[files]]
 file = "mods/shutup-experimental-settings.pw.toml"
-hash = "bdbf0e89c6bdfcac33f44921835b4a7e7b909214d99badb1d8e15200f836bb90"
+hash = "e031fdc8c128699aba2bc0b71adeb148150574a9a7a3cd7a5e6f9650acc879e2"
 metafile = true
 
 [[files]]
 file = "mods/sophisticated-backpacks.pw.toml"
-hash = "3f7bdf144b09082021c01cce53753e045f7d2077912057c4f547f3cfe5854e81"
+hash = "d7ea1da218193b2645074d137f64370e2bc4275fd8cb87ab7ff704cdc7ee6d28"
 metafile = true
 
 [[files]]
@@ -385,17 +380,17 @@ metafile = true
 
 [[files]]
 file = "mods/supermartijn642s-config-lib.pw.toml"
-hash = "c4f0f9a5c8b0d53f2cde0befb4d96a1af804f2eba849b20b4bf2df71f747e97c"
+hash = "0e06e76388505e02e24407418d757d752578c680a14a4903f7e9e7f7bfad3ea0"
 metafile = true
 
 [[files]]
 file = "mods/supermartijn642s-core-lib.pw.toml"
-hash = "ae07b312094fd79fdf1a5be6fc0840a0f0a4ff39c388f6ca9db1f6e99a613a51"
+hash = "05ca11056173ea2ecdf7aee79220732e4bd83a386b04fe12b008163f2942cfab"
 metafile = true
 
 [[files]]
 file = "mods/supplementaries.pw.toml"
-hash = "af943c32267017924d10eeff788a5ac66b5292db554599f5e8e797390dcab6c9"
+hash = "1e367d1acd88458cd32396c39a33540a3c8bfa56672d96a533726435fa30d1fc"
 metafile = true
 
 [[files]]
@@ -435,12 +430,12 @@ metafile = true
 
 [[files]]
 file = "mods/tiny-redstone.pw.toml"
-hash = "db78ddfe01f385be4fbab5c2218d54213c1b05914db1be66035c863a77290a1b"
+hash = "6dc5e44b778cff72de93ceaa20e025243a159f689991451f355e543be96622cd"
 metafile = true
 
 [[files]]
 file = "mods/titanium.pw.toml"
-hash = "04ebb9519eb196229abf407abe35567f8dd42241abf16e3c185480d71912b1da"
+hash = "a8c84f018947941a548bff71509c65eaa901dd6d34ebcde19e49b6ef6c90e564"
 metafile = true
 
 [[files]]
@@ -455,7 +450,7 @@ metafile = true
 
 [[files]]
 file = "mods/universal-mod-core.pw.toml"
-hash = "2890dc4a4cd27a0107ba72e2a7a7276bfae82220154d1b217ab3911d464b08d0"
+hash = "2c89cab520abbad38a5e0ba0f52bb010600ea63730cac8b6ce04c80a5f7051c5"
 metafile = true
 
 [[files]]
