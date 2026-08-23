@@ -69,6 +69,7 @@ After any pack change, run:
 ```bash
 packwiz refresh
 packwiz list
+python scripts/validate-pack.py
 git diff --check
 ```
 

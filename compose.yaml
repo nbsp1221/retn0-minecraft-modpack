@@ -1,0 +1,40 @@
+name: retn0-modpack-qa
+
+services:
+  packwiz-server:
+    image: nginx@sha256:5616878291a2eed594aee8db4dade5878cf7edcb475e59193904b198d9b830de
+    init: true
+    volumes:
+      - ./:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/pack.toml"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minecraft-server:
+    image: itzg/minecraft-server@sha256:3527decf11fbdeb77acd1b035ad65dd1fc83a288c2891a68b31e98b7330a610f
+    init: true
+    environment:
+      EULA: "TRUE"
+      TYPE: NEOFORGE
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.248"
+      PACKWIZ_URL: http://packwiz-server/pack.toml
+      MEMORY: 12G
+    ports:
+      - "127.0.0.1:25565:25565"
+    volumes:
+      - qa-server-data:/data
+    depends_on:
+      packwiz-server:
+        condition: service_healthy
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      start_period: 10m
+      interval: 10s
+      timeout: 5s
+      retries: 30
+
+volumes:
+  qa-server-data:
