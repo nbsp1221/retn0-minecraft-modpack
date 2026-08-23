@@ -1,4 +1,22 @@
 StartupEvents.registry('item', event => {
+  event.create('incomplete_kinetic_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
+  event.create('incomplete_industrial_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
+  event.create('incomplete_electrical_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
+  event.create('incomplete_chemical_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
+  event.create('incomplete_nuclear_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
+  event.create('incomplete_orbital_mechanism', 'create:sequenced_assembly')
+    .texture('create:item/incomplete_precision_mechanism')
+
   event.create('kinetic_mechanism')
     .texture('create:item/precision_mechanism')
 

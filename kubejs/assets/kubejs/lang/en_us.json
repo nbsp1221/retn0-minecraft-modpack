@@ -2,6 +2,12 @@
   "item.kubejs.chemical_mechanism": "Chemical Mechanism",
   "item.kubejs.electrical_mechanism": "Electrical Mechanism",
   "item.kubejs.industrial_mechanism": "Industrial Mechanism",
+  "item.kubejs.incomplete_chemical_mechanism": "Incomplete Chemical Mechanism",
+  "item.kubejs.incomplete_electrical_mechanism": "Incomplete Electrical Mechanism",
+  "item.kubejs.incomplete_industrial_mechanism": "Incomplete Industrial Mechanism",
+  "item.kubejs.incomplete_kinetic_mechanism": "Incomplete Kinetic Mechanism",
+  "item.kubejs.incomplete_nuclear_mechanism": "Incomplete Nuclear Mechanism",
+  "item.kubejs.incomplete_orbital_mechanism": "Incomplete Orbital Mechanism",
   "item.kubejs.kinetic_mechanism": "Kinetic Mechanism",
   "item.kubejs.nuclear_mechanism": "Nuclear Mechanism",
   "item.kubejs.orbital_mechanism": "Orbital Mechanism"

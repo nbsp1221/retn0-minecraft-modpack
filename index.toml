@@ -6,11 +6,11 @@ hash = "4dcb5ee5b5c9fd8fe184054efb723c11483ee1928432c085bce26fdd11c50dbd"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "d7ebcb7831dbd8db561e179fc9979f703458bb1bbad0f8a2352f8974fbed9b03"
+hash = "99d53650aa4fe6879b6471d80913c1a953ae71a0e7255fdfd94b5afe1af5df89"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ko_kr.json"
-hash = "2cefdd8907508eb01c5a11f6d5171ebf78c393855b7e6a02fdd3c89d651a0322"
+hash = "cdae4be3868214ba00698e32aac9aa11a40ef237e3c3c4087cfbc2b112a8f4b3"
 
 [[files]]
 file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
@@ -541,8 +541,16 @@ file = "kubejs/data/railways/loot_table/blocks/track_tfc_willow_wide.json"
 hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
+file = "kubejs/server_scripts/main.js"
+hash = "27f03308d1c43903eaecd462e30e39cd8f97be1582a9508ed0aa6588e2ba3a67"
+
+[[files]]
+file = "kubejs/server_scripts/progression/01_kinetic.js"
+hash = "2173603f81e78ea4a190ea8edf69db2a70df75b8de6de8ed6e849a892f1766cc"
+
+[[files]]
 file = "kubejs/startup_scripts/progression_items.js"
-hash = "daacefdcaa209ce93c6354aa108532d46c9cb38582b8916b334121a0cbd4e6ee"
+hash = "ab6e4081a9fef90ac63c80465240eb25648edda3485599f0eb29b51229e8b521"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"
