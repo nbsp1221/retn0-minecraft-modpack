@@ -64,7 +64,7 @@ def compose_args(project: str, override: Path | None = None) -> list[str]:
 
 
 def container_id(compose: list[str], service: str) -> str:
-    result = run([*compose, "ps", "-q", service], check=False)
+    result = run([*compose, "ps", "--all", "-q", service], check=False)
     identifier = result.stdout.strip().splitlines()
     if result.returncode or not identifier or not identifier[0]:
         raise SmokeFailure(f"Compose did not create service {service!r}")
@@ -164,7 +164,7 @@ def fresh_override() -> Path:
     handle.write(
         "services:\n"
         "  minecraft-server:\n"
-        "    ports: []\n"
+        "    ports: !reset []\n"
     )
     handle.close()
     return Path(handle.name)

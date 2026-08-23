@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
-hash = "4dcb5ee5b5c9fd8fe184054efb723c11483ee1928432c085bce26fdd11c50dbd"
+hash = "1ec9aac6c119a9752f3c6408641a87718f3ba90e6c14f7495298df97c76e3dfa"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"

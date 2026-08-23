@@ -166,6 +166,34 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"oc:datacard1, oc:materialtransistor)"
         ),
     ),
+    (
+        "Almost Unified first-run config generation",
+        re.compile(
+            r"\[AlmostUnified/\]: Config '(?:startup|debug|materials|placeholders|tags|duplicates)\.json' "
+            r"not found\. Creating default config\."
+        ),
+    ),
+    (
+        "NeoForge legacy entity attribute data",
+        re.compile(
+            r"\[minecraft/AttributeMap\]: Ignoring unknown attribute "
+            r"'forge:(?:entity_gravity|step_height_addition)'"
+        ),
+    ),
+    (
+        "Every Compat first-run config normalization",
+        re.compile(
+            r"\[ne\.ne\.fm\.co\.ConfigTracker/CONFIG\]: Configuration file "
+            r"/data/config/everycomp-hazardous\.toml is not correct\. Correcting"
+        ),
+    ),
+    (
+        "YUNG cave-biome coal randomizer",
+        re.compile(
+            r"\[yungsapi/\]: WARNING: block Block\{minecraft:coal_ore\} added to "
+            r"BlockStateRandomizer exceeds max probabiltiy of 1!"
+        ),
+    ),
 )
 
 
