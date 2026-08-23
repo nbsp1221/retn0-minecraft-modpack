@@ -110,7 +110,7 @@ metafile = true
 
 [[files]]
 file = "mods/corail-tombstone.pw.toml"
-hash = "d725c0cff01d85f3f61d23acd67888691029176cc8c6892e1935f1f069fd6664"
+hash = "820ff9a3e279045f25bfb7b870d7d60997573fefef45ad6b581d1c01da6c9ba1"
 metafile = true
 
 [[files]]
