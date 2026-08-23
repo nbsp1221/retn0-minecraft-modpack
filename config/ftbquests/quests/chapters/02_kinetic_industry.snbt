@@ -55,5 +55,29 @@
 			tasks: [{ id: "D102000000000005" type: "item" item: { id: "create:steam_engine", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 9.0d
+			y: 3.0d
+			id: "C102000000000007"
+			dependencies: ["C102000000000006"]
+			tasks: [{ id: "D102000000000007" type: "item" item: { id: "create:deployer", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 3.0d
+			id: "C102000000000008"
+			dependencies: ["C102000000000003"]
+			tasks: [{ id: "D102000000000008" type: "item" item: { id: "create:mechanical_mixer", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C102000000000009"
+			dependencies: ["C102000000000005"]
+			tasks: [{ id: "D102000000000009" type: "item" item: { id: "create:crushing_wheel", count: 1 } }]
+			rewards: []
+		}
 	]
 }

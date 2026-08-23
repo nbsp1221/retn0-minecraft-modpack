@@ -15,4 +15,16 @@
 	quest.C105000000000007.quest_desc: ["Craft fission reactor casing. Build and operate the reactor with Mekanism's safety rules in mind."]
 	quest.C105000000000008.title: "A Product of Fission"
 	quest.C105000000000008.quest_desc: ["Produce a polonium pellet. This proves the nuclear process is operating rather than merely assembled."]
+	quest.C105000000000009.title: "Molecular Assembly"
+	quest.C105000000000009.quest_desc: ["Craft a molecular assembler. A network becomes a factory when it can execute encoded work repeatedly."]
+	quest.C10500000000000A.title: "Pattern Provider"
+	quest.C10500000000000A.quest_desc: ["Craft a pattern provider. Give the network a deliberate handoff point for automated production."]
+	quest.C10500000000000B.title: "Storage Drive"
+	quest.C10500000000000B.quest_desc: ["Craft an ME drive. Keep factory inputs and outputs organized inside the network infrastructure."]
+	quest.C10500000000000C.title: "Crafting Terminal"
+	quest.C10500000000000C.quest_desc: ["Craft a crafting terminal. A logistics network is most useful when its work can be inspected and directed."]
+	quest.C10500000000000D.title: "Dissolution Chamber"
+	quest.C10500000000000D.quest_desc: ["Craft a chemical dissolution chamber. Advanced chemistry begins by turning ore into a controlled chemical feed."]
+	quest.C10500000000000E.title: "Fission Fuel Assembly"
+	quest.C10500000000000E.quest_desc: ["Craft a fission fuel assembly. Reactor construction needs a defined place for fuel, control, and coolant to meet."]
 }

@@ -71,5 +71,53 @@
 			tasks: [{ id: "D105000000000008" type: "item" item: { id: "mekanism:pellet_polonium", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 0.0d
+			y: 3.0d
+			id: "C105000000000009"
+			dependencies: ["C105000000000003"]
+			tasks: [{ id: "D105000000000009" type: "item" item: { id: "ae2:molecular_assembler", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 3.0d
+			id: "C10500000000000A"
+			dependencies: ["C105000000000009"]
+			tasks: [{ id: "D10500000000000A" type: "item" item: { id: "ae2:pattern_provider", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 3.0d
+			id: "C10500000000000B"
+			dependencies: ["C10500000000000A"]
+			tasks: [{ id: "D10500000000000B" type: "item" item: { id: "ae2:drive", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 3.0d
+			id: "C10500000000000C"
+			dependencies: ["C10500000000000B", "C105000000000004"]
+			tasks: [{ id: "D10500000000000C" type: "item" item: { id: "ae2:crafting_terminal", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 3.0d
+			id: "C10500000000000D"
+			dependencies: ["C105000000000005"]
+			tasks: [{ id: "D10500000000000D" type: "item" item: { id: "mekanism:chemical_dissolution_chamber", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 3.0d
+			id: "C10500000000000E"
+			dependencies: ["C105000000000007"]
+			tasks: [{ id: "D10500000000000E" type: "item" item: { id: "mekanismgenerators:fission_fuel_assembly", count: 1 } }]
+			rewards: []
+		}
 	]
 }

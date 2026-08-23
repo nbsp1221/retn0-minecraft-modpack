@@ -55,5 +55,21 @@
 			tasks: [{ id: "D104000000000005" type: "item" item: { id: "mekanism:chemical_infuser", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 12.0d
+			y: 3.0d
+			id: "C104000000000007"
+			dependencies: ["C104000000000003"]
+			tasks: [{ id: "D104000000000007" type: "item" item: { id: "mekanism:crusher", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C104000000000008"
+			dependencies: ["C104000000000005"]
+			tasks: [{ id: "D104000000000008" type: "item" item: { id: "mekanism:purification_chamber", count: 1 } }]
+			rewards: []
+		}
 	]
 }

@@ -1,6 +1,6 @@
 {
 	quest.C106000000000006.title: "Orbital Assembly"
-	quest.C106000000000006.quest_desc: ["Assemble an orbital mechanism from polonium, a network processor, and a superalloy sheet. This closes the industrial chain."]
+	quest.C106000000000006.quest_desc: ["Assemble an orbital mechanism from polonium, an engineering processor, and a Monel sheet. This closes the industrial chain."]
 	quest.C106000000000001.title: "The Rocket Workshop"
 	quest.C106000000000001.quest_desc: ["Craft the rocket engineer's table. Orbital work needs a dedicated assembly space."]
 	quest.C106000000000002.title: "Build the Frame"
@@ -11,4 +11,12 @@
 	quest.C106000000000004.quest_desc: ["Craft a basic spacesuit helmet. The destination changes the requirements of survival."]
 	quest.C106000000000005.title: "Flight Controls"
 	quest.C106000000000005.quest_desc: ["Craft rocket controls. A launch is a planned operation, not only a large machine."]
+	quest.C106000000000007.title: "Flight Recorder"
+	quest.C106000000000007.quest_desc: ["Craft a flight recorder. Measure the vehicle and its propellant before trusting a flight plan."]
+	quest.C106000000000008.title: "Oxygen Sealing"
+	quest.C106000000000008.quest_desc: ["Craft an oxygen sealer. A livable space depends on maintaining an atmosphere around the crew."]
+	quest.C106000000000009.title: "Cryogenic Storage"
+	quest.C106000000000009.quest_desc: ["Craft a cryogenic tank. Propellant handling is part of rocket engineering, not an afterthought."]
+	quest.C10600000000000A.title: "Mechanical Electrolysis"
+	quest.C10600000000000A.quest_desc: ["Craft a mechanical electrolyzer. Separate useful rocket gases through a dedicated process before flight."]
 }

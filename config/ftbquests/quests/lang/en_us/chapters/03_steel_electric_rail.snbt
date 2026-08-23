@@ -13,4 +13,6 @@
 	quest.C103000000000007.quest_desc: ["Assemble an electrical mechanism. It connects Immersive Engineering power to motors, generators, and the next age."]
 	quest.C103000000000005.title: "Lay the First Station"
 	quest.C103000000000005.quest_desc: ["Craft a track station. A growing industry needs routes for people and materials."]
+	quest.C103000000000008.title: "Coke for the Furnace"
+	quest.C103000000000008.quest_desc: ["Obtain coal coke from an Immersive Engineering coke oven. Coke is the fuel that supports the steel route."]
 }

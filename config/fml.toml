@@ -1,0 +1,19 @@
+# Keep early mod initialization deterministic. Twilight Forest 4.8.3345 can
+# otherwise race while registering game rules and corrupt Minecraft's TreeMap.
+maxThreads = 1
+
+# Preserve the remaining NeoForge defaults explicitly so the same file works
+# for clean client and dedicated-server installs without first-run rewrites.
+disableConfigWatcher = false
+earlyWindowControl = true
+versionCheck = true
+defaultConfigPath = "defaultconfigs"
+disableOptimizedDFU = true
+earlyWindowProvider = "fmlearlywindow"
+earlyWindowWidth = 854
+earlyWindowHeight = 480
+earlyWindowFBScale = 1
+earlyWindowMaximized = false
+earlyWindowSkipGLVersions = []
+earlyWindowSquir = false
+dependencyOverrides = {}

@@ -110,13 +110,45 @@ def validate_quests(errors: list[str]) -> tuple[int, int]:
         if count > 1:
             errors.append(f"duplicate FTB Quests ID ({count}): {value}")
 
-    known_ids = set(ids)
-    for block in SNBT_DEPENDENCIES_PATTERN.findall(all_text):
-        for target in SNBT_REFERENCE_PATTERN.findall(block):
-            if target not in known_ids:
-                errors.append(f"unknown FTB Quests dependency: {target}")
+    quest_ids = {value for value in ids if value.startswith("C")}
+    dependency_graph: dict[str, set[str]] = {value: set() for value in quest_ids}
+    for path in content_files:
+        text = path.read_text(encoding="utf-8")
+        quest_blocks = re.split(r"(?=\n\s*\{\n\s*x:)", text)
+        for block in quest_blocks:
+            block_ids = SNBT_ID_PATTERN.findall(block)
+            if not block_ids or not block_ids[0].startswith("C"):
+                continue
+            quest_id = block_ids[0]
+            for dependency_block in SNBT_DEPENDENCIES_PATTERN.findall(block):
+                for target in SNBT_REFERENCE_PATTERN.findall(dependency_block):
+                    if target not in quest_ids:
+                        errors.append(f"unknown FTB Quests dependency: {quest_id} -> {target}")
+                    else:
+                        dependency_graph[quest_id].add(target)
 
-    validate_quest_languages({value for value in ids if value.startswith("C")}, errors)
+    visiting: set[str] = set()
+    visited: set[str] = set()
+
+    def visit(quest_id: str, path: list[str]) -> None:
+        if quest_id in visiting:
+            cycle_start = path.index(quest_id)
+            errors.append(f"cyclic FTB Quests dependency: {' -> '.join(path[cycle_start:] + [quest_id])}")
+            return
+        if quest_id in visited:
+            return
+        visiting.add(quest_id)
+        path.append(quest_id)
+        for dependency in sorted(dependency_graph[quest_id]):
+            visit(dependency, path)
+        path.pop()
+        visiting.remove(quest_id)
+        visited.add(quest_id)
+
+    for quest_id in sorted(quest_ids):
+        visit(quest_id, [])
+
+    validate_quest_languages(quest_ids, errors)
 
     return len(content_files), len(ids)
 

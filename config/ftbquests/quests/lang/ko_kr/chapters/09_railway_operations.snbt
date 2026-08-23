@@ -9,4 +9,20 @@
 	quest.C202000000000004.quest_desc: ["Immersive Railroading의 대형 렌치를 만드세요. 실물 규모 철도 차량에는 전용 공구와 장비가 필요합니다."]
 	quest.C202000000000005.title: "실물 규모 레일"
 	quest.C202000000000005.quest_desc: ["Immersive Railroading 레일을 생산하세요. 이 갈래는 Create 물류와 함께 실물 규모 열차를 지원합니다."]
+	quest.C202000000000006.title: "노선을 감시하기"
+	quest.C202000000000006.quest_desc: ["Create 열차 관측기를 획득하세요. 공유 노선을 지나는 열차를 감지할 수 있습니다."]
+	quest.C202000000000007.title: "시간표 작성"
+	quest.C202000000000007.quest_desc: ["Create 열차 운행표를 획득하세요. 서버 규칙을 추가하지 않고 승무원이 노선을 운용할 수 있습니다."]
+	quest.C202000000000008.title: "첫 증기 운행"
+	quest.C202000000000008.quest_desc: ["Steam 'n' Rails 손수레를 획득하세요. 생존 제작 철도의 작은 차량에서 시작합니다."]
+	quest.C202000000000009.title: "차량 연결"
+	quest.C202000000000009.quest_desc: ["Steam 'n' Rails 선로 연결기를 획득하세요. 연결된 철도 차량을 준비합니다."]
+	quest.C202000000000010.title: "플랫폼에 연료 공급"
+	quest.C202000000000010.quest_desc: ["Steam 'n' Rails 휴대용 연료 인터페이스를 획득하세요. 철도의 실제 연료 설비를 확장합니다."]
+	quest.C202000000000011.title: "레일 주조"
+	quest.C202000000000011.quest_desc: ["실물 규모 철도 공정에서 Immersive Railroading 레일 부품을 획득하세요."]
+	quest.C202000000000012.title: "레일 완성"
+	quest.C202000000000012.quest_desc: ["Immersive Railroading 주조 레일을 획득하세요. 실물 규모 레일 작업의 구체적인 이정표입니다."]
+	quest.C202000000000013.title: "선로 전환"
+	quest.C202000000000013.quest_desc: ["실물 규모 분기점을 운용할 Immersive Railroading 스위치 키를 획득하세요."]
 }

@@ -11,7 +11,7 @@
 			x: 0.0d
 			y: 0.0d
 			id: "C107000000000001"
-			dependencies: ["C106000000000005"]
+			dependencies: ["C107000000000004"]
 			tasks: [{ id: "D107000000000001" type: "item" item: { id: "creatingspace:advanced_spacesuit_helmet", count: 1 } }]
 			rewards: []
 		}
@@ -29,6 +29,38 @@
 			id: "C107000000000003"
 			dependencies: ["C107000000000002"]
 			tasks: [{ id: "D107000000000003" type: "item" item: { id: "creatingspace:space_food", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C107000000000004"
+			dependencies: ["C10600000000000A"]
+			tasks: [{ id: "D107000000000004" type: "item" item: { id: "creatingspace:advanced_spacesuit_fabric", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C107000000000005"
+			dependencies: ["C107000000000004"]
+			tasks: [{ id: "D107000000000005" type: "item" item: { id: "creatingspace:advanced_spacesuit_boots", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C107000000000006"
+			dependencies: ["C107000000000005"]
+			tasks: [{ id: "D107000000000006" type: "item" item: { id: "creatingspace:advanced_spacesuit_leggings", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C107000000000007"
+			dependencies: ["C107000000000006"]
+			tasks: [{ id: "D107000000000007" type: "item" item: { id: "creatingspace:netherite_oxygen_backtank", count: 1 } }]
 			rewards: []
 		}
 	]

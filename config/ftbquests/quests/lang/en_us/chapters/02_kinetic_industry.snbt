@@ -11,4 +11,10 @@
 	quest.C102000000000004.quest_desc: ["Obtain a precision mechanism. Sequenced assembly rewards a machine that repeats the work."]
 	quest.C102000000000005.title: "Steam on the Line"
 	quest.C102000000000005.quest_desc: ["Craft a steam engine. Kinetic power can now scale beyond the first wheel."]
+	quest.C102000000000007.title: "Repeat the Work"
+	quest.C102000000000007.quest_desc: ["Craft a deployer. It is the practical tool for repeating the kinetic mechanism sequence."]
+	quest.C102000000000008.title: "Mix at Scale"
+	quest.C102000000000008.quest_desc: ["Craft a mechanical mixer. Create processing begins when ingredients move through a powered machine."]
+	quest.C102000000000009.title: "Crush the Feedstock"
+	quest.C102000000000009.quest_desc: ["Craft a crushing wheel. Bulk processing is the reason to move from handwork to a kinetic line."]
 }

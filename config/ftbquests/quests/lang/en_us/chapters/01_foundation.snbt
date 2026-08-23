@@ -9,4 +9,10 @@
 	quest.C101000000000004.quest_desc: ["Smelt an iron ingot. Iron carries the first transition from survival to industry."]
 	quest.C101000000000005.title: "The First Alloy"
 	quest.C101000000000005.quest_desc: ["Obtain an andesite alloy. This is the first material that opens Create's kinetic workshop."]
+	quest.C101000000000006.title: "A Mining Edge"
+	quest.C101000000000006.quest_desc: ["Craft an iron pickaxe. Better tools make the first resource runs practical."]
+	quest.C101000000000007.title: "Carry the Process"
+	quest.C101000000000007.quest_desc: ["Craft a bucket. Reliable water and lava handling will support the workshop."]
+	quest.C101000000000008.title: "A Kinetic Casing"
+	quest.C101000000000008.quest_desc: ["Apply andesite alloy to stripped wood to make an andesite casing, the frame for Create machinery."]
 }

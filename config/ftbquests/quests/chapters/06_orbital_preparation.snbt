@@ -55,5 +55,37 @@
 			tasks: [{ id: "D106000000000005" type: "item" item: { id: "creatingspace:rocket_controls", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C106000000000007"
+			dependencies: ["C106000000000005"]
+			tasks: [{ id: "D106000000000007" type: "item" item: { id: "creatingspace:flight_recorder", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 21.0d
+			y: 0.0d
+			id: "C106000000000008"
+			dependencies: ["C106000000000007"]
+			tasks: [{ id: "D106000000000008" type: "item" item: { id: "creatingspace:oxygen_sealer", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 24.0d
+			y: 0.0d
+			id: "C106000000000009"
+			dependencies: ["C106000000000008"]
+			tasks: [{ id: "D106000000000009" type: "item" item: { id: "creatingspace:cryogenic_tank", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 27.0d
+			y: 0.0d
+			id: "C10600000000000A"
+			dependencies: ["C106000000000009"]
+			tasks: [{ id: "D10600000000000A" type: "item" item: { id: "creatingspace:mechanical_electrolyzer", count: 1 } }]
+			rewards: []
+		}
 	]
 }

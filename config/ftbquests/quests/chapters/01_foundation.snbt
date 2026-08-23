@@ -46,5 +46,29 @@
 			tasks: [{ id: "D101000000000005" type: "item" item: { id: "create:andesite_alloy", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 6.0d
+			y: 3.0d
+			id: "C101000000000006"
+			dependencies: ["C101000000000004"]
+			tasks: [{ id: "D101000000000006" type: "item" item: { id: "minecraft:iron_pickaxe", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 3.0d
+			id: "C101000000000007"
+			dependencies: ["C101000000000004"]
+			tasks: [{ id: "D101000000000007" type: "item" item: { id: "minecraft:bucket", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C101000000000008"
+			dependencies: ["C101000000000005"]
+			tasks: [{ id: "D101000000000008" type: "item" item: { id: "create:andesite_casing", count: 1 } }]
+			rewards: []
+		}
 	]
 }

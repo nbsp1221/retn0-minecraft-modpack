@@ -23,11 +23,66 @@
 			rewards: []
 		}
 		{
+			x: 9.0d
+			y: -3.0d
+			id: "C201000000000003"
+			dependencies: ["C201000000000004"]
+			tasks: [{ id: "D201000000000003" type: "item" item: { id: "twilightforest:hydra_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: -3.0d
+			id: "C201000000000004"
+			dependencies: ["C201000000000002"]
+			tasks: [{ id: "D201000000000004" type: "item" item: { id: "twilightforest:minoshroom_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
 			x: 6.0d
 			y: 0.0d
-			id: "C201000000000003"
+			id: "C201000000000005"
 			dependencies: ["C201000000000002"]
-			tasks: [{ id: "D201000000000003" type: "item" item: { id: "twilightforest:hydra_trophy", count: 1 } }]
+			tasks: [{ id: "D201000000000005" type: "item" item: { id: "twilightforest:knight_phantom_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C201000000000006"
+			dependencies: ["C201000000000005"]
+			tasks: [{ id: "D201000000000006" type: "item" item: { id: "twilightforest:ur_ghast_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C201000000000007"
+			dependencies: ["C201000000000003", "C201000000000006", "C201000000000009"]
+			tasks: [{ id: "D201000000000007" type: "item" item: { id: "twilightforest:lamp_of_cinders", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 3.0d
+			id: "C201000000000008"
+			dependencies: ["C201000000000002"]
+			tasks: [{ id: "D201000000000008" type: "item" item: { id: "twilightforest:alpha_yeti_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 3.0d
+			id: "C201000000000009"
+			dependencies: ["C201000000000008"]
+			tasks: [{ id: "D201000000000009" type: "item" item: { id: "twilightforest:snow_queen_trophy", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: -6.0d
+			id: "C201000000000010"
+			tasks: [{ id: "D201000000000010" type: "item" item: { id: "twilightforest:quest_ram_trophy", count: 1 } }]
 			rewards: []
 		}
 	]

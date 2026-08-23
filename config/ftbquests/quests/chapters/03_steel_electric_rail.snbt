@@ -63,5 +63,13 @@
 			tasks: [{ id: "D103000000000005" type: "item" item: { id: "create:track_station", count: 1 } }]
 			rewards: []
 		}
+		{
+			x: 3.0d
+			y: 3.0d
+			id: "C103000000000008"
+			dependencies: ["C103000000000001"]
+			tasks: [{ id: "D103000000000008" type: "item" item: { id: "immersiveengineering:coal_coke", count: 1 } }]
+			rewards: []
+		}
 	]
 }
