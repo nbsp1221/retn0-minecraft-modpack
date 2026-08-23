@@ -1,12 +1,8 @@
 hash-format = "sha256"
 
 [[files]]
-file = "config/immersiveengineering-server.toml"
-hash = "e62c16bcabd60e40fc3fc4d953803291bb18ce9be178d970bc19dbd45166ffcf"
-
-[[files]]
 file = "mods/advancement-plaques.pw.toml"
-hash = "3a76ec1e5b17e7b7e13202d23194b2fea94c3ef000b92cf9e4c5e9e92025b8ae"
+hash = "4aca9f4d91b1e4d53a61a65939e0613230f95c8d9804b28aa274e35331c75ebe"
 metafile = true
 
 [[files]]
@@ -16,7 +12,7 @@ metafile = true
 
 [[files]]
 file = "mods/appleskin.pw.toml"
-hash = "edd7a938ef161ce5f729118dfb161bc09723fcb1ca2a19f86cd181a49371e694"
+hash = "1e7d9b9a774ad5979818555362dbdf8b2600317c036a0995024ee24d719e34e0"
 metafile = true
 
 [[files]]
@@ -51,7 +47,7 @@ metafile = true
 
 [[files]]
 file = "mods/catalogue.pw.toml"
-hash = "9402051f83ba09f407d5c3803a614c47dfb9609ea86667bd9aaa59e76cfbe50a"
+hash = "c672f28f4e820ba7b1cb81d8ac7583c5c7f9fcf5118c39884405ed84ad3518b7"
 metafile = true
 
 [[files]]
@@ -111,12 +107,12 @@ metafile = true
 
 [[files]]
 file = "mods/crafting-tweaks.pw.toml"
-hash = "229291d3573d9db0920cd48b57eac2236126c45bb0386c7f007fab8004f7cbc8"
+hash = "586883e0e232116f6804de5bb29f28f8a0c30a19087f4b16804a32f6672b89fd"
 metafile = true
 
 [[files]]
 file = "mods/ctm.pw.toml"
-hash = "5f6f63a89f7ce3204188df5c2d07036ae59514fc72ebd832a447fbb73f6ebfcb"
+hash = "32bc341222ba6a765aef06acdf659068d3998fecfefe12c3a0a6aa9a26671cd4"
 metafile = true
 
 [[files]]
@@ -166,7 +162,7 @@ metafile = true
 
 [[files]]
 file = "mods/inventory-sorter.pw.toml"
-hash = "2c19612ce6c46cb2c7d6a156b62089e9451d39167c4a76c5caa661d0513db9fd"
+hash = "a5b21098863b296078f411aabe8699376f969c067375ffb2a254ee660f30f330"
 metafile = true
 
 [[files]]
@@ -186,22 +182,22 @@ metafile = true
 
 [[files]]
 file = "mods/jade.pw.toml"
-hash = "12798abbbbc5c5588fbc0de030a3fbf5c029f369a3f3a0260a0b0064bd2d9dd2"
+hash = "c7ec1444792e09cced117d3ad2d27f2c4d952dd1989b3110ef98c4970f228ab4"
 metafile = true
 
 [[files]]
 file = "mods/jei.pw.toml"
-hash = "40fb92dcd66fab7b9578fffee8be4c584ec3cf379cf98bfbd44b7997d0414a18"
+hash = "cb9c644ae91e677ab7c72a344f026d1cda396388cef0e75f6ff24d17eea8aa66"
 metafile = true
 
 [[files]]
 file = "mods/journeymap.pw.toml"
-hash = "988ca04811576903ba136763db3082836e1fa4a80cd3669369a20ca06bee2713"
+hash = "08ca57fdd24147b50e3010ad885831c3dab918f1bcb77807d79d80d403dbf16c"
 metafile = true
 
 [[files]]
 file = "mods/just-enough-calculation.pw.toml"
-hash = "f357a3d72de60930d1a7a78b6c1ded6e0570e6750bbfe04919d8e95260602da1"
+hash = "28fb0ef0d6b7b30a583a1c3f3489f183fbd9600d339d08074fd750be83444174"
 metafile = true
 
 [[files]]
@@ -351,7 +347,7 @@ metafile = true
 
 [[files]]
 file = "mods/shutup-experimental-settings.pw.toml"
-hash = "e031fdc8c128699aba2bc0b71adeb148150574a9a7a3cd7a5e6f9650acc879e2"
+hash = "bdbf0e89c6bdfcac33f44921835b4a7e7b909214d99badb1d8e15200f836bb90"
 metafile = true
 
 [[files]]

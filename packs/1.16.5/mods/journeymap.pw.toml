@@ -1,6 +1,6 @@
 name = "JourneyMap"
 filename = "journeymap-1.16.5-5.8.6.jar"
-side = "client"
+side = "both"
 
 [download]
 hash-format = "sha1"

@@ -1,6 +1,6 @@
 name = "Inventory Sorter"
 filename = "inventorysorter-1.16.1-18.1.0.jar"
-side = "client"
+side = "both"
 
 [download]
 hash-format = "sha1"

@@ -1,6 +1,6 @@
 name = "Crafting Tweaks"
 filename = "CraftingTweaks_1.16.5-12.2.1.jar"
-side = "client"
+side = "both"
 
 [download]
 hash-format = "sha1"
