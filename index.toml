@@ -216,11 +216,6 @@ hash = "dff824171060c79b327a4880c2f0546c727a041a489ef3af643ec2dcd9cd0c48"
 metafile = true
 
 [[files]]
-file = "mods/flux-networks.pw.toml"
-hash = "ad8209e472d463c9fcd19ca708fcd9c1a4a1bc69c9f0ca22efeacb414e9ab7a8"
-metafile = true
-
-[[files]]
 file = "mods/fps-reducer.pw.toml"
 hash = "f1714d97a7a853601c3409fb94928dda999dabed2766fd21a18ab6b067b171d7"
 metafile = true
@@ -461,16 +456,6 @@ hash = "78cf82fda4c8a7ea9556cf4481b43f38762151bcac0a09fd412f82d5f0883cc7"
 metafile = true
 
 [[files]]
-file = "mods/occultism-kubejs.pw.toml"
-hash = "e84b54bb330381a35f847ad837f6e6adf6a60e19546b7f4654520a416fbf3c29"
-metafile = true
-
-[[files]]
-file = "mods/occultism.pw.toml"
-hash = "0cfe9d50d1061be7563c197a9129639b80638ddf3a324bb2d0c7d9586711edb7"
-metafile = true
-
-[[files]]
 file = "mods/oh-the-biomes-weve-gone.pw.toml"
 hash = "a1d2f413c7810edc5d7df5cba9c6893b5c7c17887012c4a264f8cee8be40bed6"
 metafile = true
@@ -538,16 +523,6 @@ metafile = true
 [[files]]
 file = "mods/quark.pw.toml"
 hash = "719c1b11d3c9f3204f85a36815b298e84aad29c2e98ec77eb0a07d1ba2783eff"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage-quartz-arsenal.pw.toml"
-hash = "d820a5387d1c0a667fab73d13d007352f30c789a02ce3fee46a556bd2fe9cc15"
-metafile = true
-
-[[files]]
-file = "mods/refined-storage.pw.toml"
-hash = "2c257ee5f2c8a3454e423610b61d113cf736c86b7b1f5079dc8e119346a0d7a0"
 metafile = true
 
 [[files]]
