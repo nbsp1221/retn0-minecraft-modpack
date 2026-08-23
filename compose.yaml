@@ -1,4 +1,4 @@
-name: retn0-minecraft-modpack
+name: retn0-minecraft-server
 
 services:
   packwiz-server:
@@ -27,8 +27,9 @@ services:
       NEOFORGE_VERSION: "21.1.248"
       PACKWIZ_URL: http://packwiz-server/pack.toml
       MEMORY: 12G
-      MOTD: retn0 Minecraft Modpack
-      ONLINE_MODE: "true"
+      MOTD: retn0 Minecraft Server
+      DIFFICULTY: hard
+      TZ: Asia/Seoul
       ENFORCE_SECURE_PROFILE: "true"
       ENABLE_WHITELIST: "true"
       ENFORCE_WHITELIST: "true"
@@ -36,13 +37,10 @@ services:
     ports:
       - "25565:25565"
     volumes:
-      - server-data:/data
+      - ./runtime/server-data:/data
     healthcheck:
       test: ["CMD", "mc-health"]
       start_period: 10m
       interval: 10s
       timeout: 5s
       retries: 30
-
-volumes:
-  server-data:
