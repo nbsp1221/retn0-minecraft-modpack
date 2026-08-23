@@ -36,6 +36,8 @@ RCON과 내부 packwiz 배포 서버는 호스트 포트로 게시하지 않는�
 ## 검증
 
 ```bash
+uv sync --frozen
+uv run python tests/ftb-quests/test_quest_tool.py
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"

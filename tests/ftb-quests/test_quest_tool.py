@@ -1,17 +1,12 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.12,<3.14"
-# dependencies = [
-#   "ftb-snbt-lib==0.4.1",
-#   "pydantic==2.11.9",
-#   "PyYAML==6.0.2",
-# ]
-# ///
+#!/usr/bin/env python3
 """Regression tests for the deterministic FTB Quests tool."""
 
 from __future__ import annotations
 
 import importlib.util
+import json
+import stat
+import shutil
 import sys
 import tempfile
 import unittest
@@ -22,7 +17,15 @@ import yaml
 
 
 sys.dont_write_bytecode = True
-SCRIPT = Path(__file__).with_name("quest_tool.py")
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = (
+    ROOT
+    / ".agents"
+    / "skills"
+    / "manage-ftb-quests"
+    / "scripts"
+    / "quest_tool.py"
+)
 SPEC = importlib.util.spec_from_file_location("quest_tool", SCRIPT)
 assert SPEC and SPEC.loader
 quest_tool = importlib.util.module_from_spec(SPEC)
@@ -38,7 +41,7 @@ def valid_document() -> dict:
         "chapter": {
             "key": "test",
             "filename": "test",
-            "group": "A000000000000001",
+            "group": "2000000000000001",
             "order_index": 0,
             "title": {"en_us": "Test", "ko_kr": "테스트"},
             "quests": [
@@ -77,7 +80,26 @@ class QuestToolTest(unittest.TestCase):
         second = quest_tool.compile_spec(self.model())
         self.assertEqual(first.chapter_id, second.chapter_id)
         self.assertEqual(first.quest_ids, second.quest_ids)
-        self.assertRegex(first.chapter_id, r"^[0-9A-F]{16}$")
+        self.assertRegex(first.chapter_id, r"^[0-7][0-9A-F]{15}$")
+        self.assertGreater(int(first.chapter_id, 16), 1)
+
+    def test_generated_ids_always_fit_positive_signed_java_long(self):
+        generated = {
+            quest_tool.stable_id("qualification", "quest", f"node-{index}")
+            for index in range(10_000)
+        }
+        self.assertEqual(len(generated), 10_000)
+        self.assertTrue(all(1 < int(value, 16) <= 0x7FFF_FFFF_FFFF_FFFF for value in generated))
+
+    def test_rejects_unsigned_high_bit_and_reserved_ids(self):
+        for invalid in (
+            "8000000000000000",
+            "FFFFFFFFFFFFFFFF",
+            "0000000000000000",
+            "0000000000000001",
+        ):
+            with self.subTest(invalid=invalid), self.assertRaises(ValueError):
+                quest_tool.validate_id(invalid)
 
     def test_compile_roundtrip_and_flat_localization(self):
         result = quest_tool.compile_spec(self.model())
@@ -86,6 +108,11 @@ class QuestToolTest(unittest.TestCase):
             quest_tool.atomic_write_new_directory(result.files, output)
             self.assertTrue((output / "lang" / "en_us.snbt").is_file())
             self.assertFalse((output / "lang" / "en_us").exists())
+            self.assertEqual(stat.S_IMODE(output.stat().st_mode), 0o755)
+            self.assertEqual(
+                stat.S_IMODE((output / "lang" / "en_us.snbt").stat().st_mode),
+                0o644,
+            )
             errors, _, summary = quest_tool.validate_target(
                 output, ["en_us", "ko_kr"], "flat"
             )
@@ -102,18 +129,18 @@ class QuestToolTest(unittest.TestCase):
             output = parent_path / "output"
             quest_tool.atomic_write_new_directory(result.files, base)
             english = quest_tool.load_snbt(base / "lang" / "en_us.snbt")
-            english["quest.FFFFFFFFFFFFFFFF.title"] = quest_tool.snbt.String(
+            english["quest.70000000000000AA.title"] = quest_tool.snbt.String(
                 "Unrelated"
             )
             quest_tool.write_tag(base / "lang" / "en_us.snbt", english)
             quest_tool.stage_from_base(result, base, output)
             merged = quest_tool.load_snbt(output / "lang" / "en_us.snbt")
-            self.assertEqual(str(merged["quest.FFFFFFFFFFFFFFFF.title"]), "Unrelated")
+            self.assertEqual(str(merged["quest.70000000000000AA.title"]), "Unrelated")
 
     def test_stage_from_base_rejects_chapter_id_change(self):
         result = quest_tool.compile_spec(self.model())
         changed_document = valid_document()
-        changed_document["chapter"]["id"] = "AAAAAAAAAAAAAAAA"
+        changed_document["chapter"]["id"] = "3AAAAAAAAAAAAAAA"
         changed = quest_tool.compile_spec(self.model(changed_document))
         with tempfile.TemporaryDirectory() as parent:
             parent_path = Path(parent)
@@ -303,8 +330,196 @@ class QuestToolTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "example:missing"):
                 quest_tool.verify_spec_resources(self.model(document), jar)
 
+    def test_lossless_typed_ir_covers_all_snbt_tag_kinds(self):
+        original = quest_tool.parse_snbt(
+            '''{
+                byte: 1b
+                short: 2s
+                integer: 3
+                long: 4L
+                float: 1.25f
+                double: -0.0d
+                truth: true
+                text: "한글 and English"
+                single_quoted: 'safe string'
+                list: [1, 2, 3]
+                empty: []
+                bytes: [B; 1b, -2b]
+                ints: [I; 1, -2]
+                longs: [L; 1L, -2L]
+                nested: {"minecraft:potion_contents": "value"}
+            }'''
+        )
+        ir = quest_tool.tag_to_ir(original)
+        rebuilt = quest_tool.ir_to_tag(ir)
+        self.assertEqual(quest_tool.typed_value(original), quest_tool.typed_value(rebuilt))
+
+    def test_typed_ir_fails_closed_on_type_loss(self):
+        with self.assertRaisesRegex(ValueError, "list element type mismatch"):
+            quest_tool.ir_to_tag(
+                {"type": "list", "element_type": "long", "value": []}
+            )
+        with self.assertRaisesRegex(ValueError, "duplicate key"):
+            quest_tool.ir_to_tag(
+                {
+                    "type": "compound",
+                    "value": [
+                        {"key": "x", "value": {"type": "integer", "value": 1}},
+                        {"key": "x", "value": {"type": "integer", "value": 2}},
+                    ],
+                }
+            )
+
+    def test_deliberately_broken_fixtures_fail_with_expected_diagnostic(self):
+        fixture_path = ROOT / "tests" / "ftb-quests" / "fixtures" / "invalid-cases.json"
+        cases = json.loads(fixture_path.read_text(encoding="utf-8"))
+        for case in cases:
+            with self.subTest(case=case["name"]), tempfile.TemporaryDirectory() as parent:
+                root = Path(parent) / "quests"
+                result = quest_tool.compile_spec(self.model())
+                quest_tool.atomic_write_new_directory(result.files, root)
+                chapter_path = root / "chapters" / "test.snbt"
+                chapter = quest_tool.load_snbt(chapter_path)
+                quests = chapter["quests"]
+                mutation = case["mutation"]
+                if mutation == "high_bit_chapter_id":
+                    chapter["id"] = quest_tool.snbt.String("8000000000000002")
+                elif mutation == "high_bit_quest_id":
+                    quests[0]["id"] = quest_tool.snbt.String("F000000000000002")
+                elif mutation == "reserved_task_id":
+                    quests[0]["tasks"][0]["id"] = quest_tool.snbt.String("0000000000000001")
+                elif mutation == "high_bit_dependency":
+                    quests[1]["dependencies"] = quest_tool.snbt.List(
+                        [quest_tool.snbt.String("A000000000000003")]
+                    )
+                elif mutation == "missing_dependency":
+                    quests[1]["dependencies"] = quest_tool.snbt.List(
+                        [quest_tool.snbt.String("7000000000000003")]
+                    )
+                elif mutation == "duplicate_quest_id":
+                    quests[1]["id"] = quest_tool.snbt.String(str(quests[0]["id"]))
+                elif mutation == "dependency_cycle":
+                    quests[0]["dependencies"] = quest_tool.snbt.List(
+                        [quest_tool.snbt.String(str(quests[1]["id"]))]
+                    )
+                elif mutation == "duplicate_position":
+                    quests[1]["x"] = quests[0]["x"]
+                    quests[1]["y"] = quests[0]["y"]
+                elif mutation == "missing_english_title":
+                    english = quest_tool.load_snbt(root / "lang" / "en_us.snbt")
+                    del english[f"quest.{quests[0]['id']}.title"]
+                    quest_tool.write_tag(root / "lang" / "en_us.snbt", english)
+                elif mutation == "nested_localization":
+                    flat = root / "lang" / "en_us.snbt"
+                    nested = root / "lang" / "en_us" / "test.snbt"
+                    nested.parent.mkdir(parents=True)
+                    shutil.move(flat, nested)
+                elif mutation == "high_bit_chapter_group":
+                    invalid_group = "B000000000000004"
+                    chapter["group"] = quest_tool.snbt.String(invalid_group)
+                    groups = quest_tool.snbt.Compound(
+                        {
+                            "chapter_groups": quest_tool.snbt.List(
+                                [
+                                    quest_tool.snbt.Compound(
+                                        {"id": quest_tool.snbt.String(invalid_group)}
+                                    )
+                                ]
+                            )
+                        }
+                    )
+                    quest_tool.write_tag(root / "chapter_groups.snbt", groups)
+                elif mutation == "malformed_snbt":
+                    (root / "chapters" / "malformed.snbt").write_text(
+                        "{ id: ", encoding="utf-8"
+                    )
+                else:
+                    self.fail(f"unknown fixture mutation: {mutation}")
+
+                if mutation not in {"missing_english_title", "nested_localization", "malformed_snbt"}:
+                    quest_tool.write_tag(chapter_path, chapter)
+                errors, _, _ = quest_tool.validate_target(
+                    root, ["en_us", "ko_kr"], "flat"
+                )
+                self.assertTrue(
+                    any(case["expect"] in error for error in errors),
+                    f"expected {case['expect']!r}, got {errors!r}",
+                )
+
+    def test_runtime_diff_normalizes_only_known_empty_collections(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            authored = Path(parent) / "authored"
+            runtime = Path(parent) / "runtime"
+            quest_tool.atomic_write_new_directory(result.files, authored)
+            shutil.copytree(authored, runtime)
+            chapter_path = runtime / "chapters" / "test.snbt"
+            chapter = quest_tool.load_snbt(chapter_path)
+            chapter["images"] = quest_tool.snbt.List()
+            chapter["quest_links"] = quest_tool.snbt.List()
+            for quest in chapter["quests"]:
+                if not quest["rewards"]:
+                    del quest["rewards"]
+            quest_tool.write_tag(chapter_path, chapter)
+            quest_tool.assert_runtime_equivalent(
+                authored, runtime, ["en_us", "ko_kr"]
+            )
+
+            changed = quest_tool.load_snbt(chapter_path)
+            changed["quests"][1]["dependencies"] = quest_tool.snbt.List(
+                [quest_tool.snbt.String("7000000000000003")]
+            )
+            quest_tool.write_tag(chapter_path, changed)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(
+                    authored, runtime, ["en_us", "ko_kr"]
+                )
+
+    def test_runtime_impact_predicts_dropped_dependency_and_new_root(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent) / "quests"
+            quest_tool.atomic_write_new_directory(result.files, root)
+            chapter_path = root / "chapters" / "test.snbt"
+            chapter = quest_tool.load_snbt(chapter_path)
+            chapter["quests"][1]["dependencies"] = quest_tool.snbt.List(
+                [quest_tool.snbt.String("A000000000000003")]
+            )
+            quest_tool.write_tag(chapter_path, chapter)
+
+            errors, _, summary = quest_tool.validate_target(
+                root, ["en_us", "ko_kr"], "flat"
+            )
+
+            self.assertTrue(any("runtime would drop 1/1" in error for error in errors))
+            self.assertEqual(summary["intended_dependencies"], 1)
+            self.assertEqual(summary["runtime_loadable_dependencies"], 0)
+            self.assertEqual(summary["runtime_predicted_roots"], 2)
+
+    def test_layout_metrics_are_deterministic(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent) / "quests"
+            quest_tool.atomic_write_new_directory(result.files, root)
+            _, quests = quest_tool.extract_records(root, ["en_us"], "flat")
+            metrics = quest_tool.layout_metrics(quests)
+
+            self.assertEqual(metrics["nodes"], 2)
+            self.assertEqual(metrics["edges"], 1)
+            self.assertEqual(metrics["width"], 2.0)
+            self.assertEqual(metrics["height"], 0.0)
+            self.assertEqual(metrics["footprint_per_node"], 1.5)
+            self.assertEqual(metrics["mean_nearest_neighbor"], 2.0)
+
     def test_yaml_template_loads(self):
-        template = SCRIPT.parent.parent / "assets" / "chapter.example.yaml"
+        template = (
+            ROOT
+            / ".agents"
+            / "skills"
+            / "manage-ftb-quests"
+            / "assets"
+            / "chapter.example.yaml"
+        )
         document = yaml.safe_load(template.read_text(encoding="utf-8"))
         self.model(document)
 

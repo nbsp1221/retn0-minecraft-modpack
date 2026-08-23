@@ -1,0 +1,14 @@
+[
+  {"name": "high-bit-chapter-id", "mutation": "high_bit_chapter_id", "expect": "positive signed Java long"},
+  {"name": "high-bit-quest-id", "mutation": "high_bit_quest_id", "expect": "positive signed Java long"},
+  {"name": "reserved-task-id", "mutation": "reserved_task_id", "expect": "IDs 0 and 1 are reserved"},
+  {"name": "high-bit-dependency", "mutation": "high_bit_dependency", "expect": "invalid dependency ID"},
+  {"name": "missing-dependency", "mutation": "missing_dependency", "expect": "unknown dependency"},
+  {"name": "duplicate-quest-id", "mutation": "duplicate_quest_id", "expect": "duplicate FTB ID"},
+  {"name": "dependency-cycle", "mutation": "dependency_cycle", "expect": "cyclic dependency"},
+  {"name": "duplicate-position", "mutation": "duplicate_position", "expect": "overlapping quest centers"},
+  {"name": "missing-english-title", "mutation": "missing_english_title", "expect": "missing en_us quest title"},
+  {"name": "nested-localization-in-flat-profile", "mutation": "nested_localization", "expect": "flat localization file missing"},
+  {"name": "high-bit-chapter-group", "mutation": "high_bit_chapter_group", "expect": "positive signed Java long"},
+  {"name": "malformed-snbt", "mutation": "malformed_snbt", "expect": "malformed or unsupported SNBT"}
+]

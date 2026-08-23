@@ -1,23 +1,17 @@
-#!/usr/bin/env -S uv run --script
-# /// script
-# requires-python = ">=3.12,<3.14"
-# dependencies = [
-#   "ftb-snbt-lib==0.4.1",
-#   "pydantic==2.11.9",
-#   "PyYAML==6.0.2",
-# ]
-# ///
+#!/usr/bin/env python3
 """Parse, validate, render, and compile FTB Quests without hand-writing SNBT."""
 
 from __future__ import annotations
 
 import argparse
+import difflib
 import hashlib
 import html
 import json
 import math
 import re
 import shutil
+import statistics
 import sys
 import tempfile
 import tomllib
@@ -28,6 +22,9 @@ from pathlib import Path
 from typing import Any, Literal
 
 import ftb_snbt_lib as snbt
+import ftb_snbt_lib.parse as snbt_parse
+import ftb_snbt_lib.token as snbt_token
+import ftb_snbt_lib.write as snbt_write
 import yaml
 from pydantic import (
     BaseModel,
@@ -39,10 +36,17 @@ from pydantic import (
 )
 
 
-ID_PATTERN = re.compile(r"^[0-9A-F]{16}$")
+# FTB Quests 2101.1.33 parses persistent IDs with Java Long.parseLong(hex, 16).
+# Therefore the high bit must be clear; 8-F as the first nibble is not loadable.
+ID_PATTERN = re.compile(r"^[0-7][0-9A-F]{15}$")
+HEX_ID_PATTERN = re.compile(r"^[0-9A-F]{16}$")
 KEY_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_.-]*$")
+UNQUOTED_SNBT_KEY_PATTERN = re.compile(r"^[A-Za-z0-9._+-]+$")
 FILENAME_PATTERN = re.compile(r"^[a-z0-9][a-z0-9_-]*$")
 MC_FORMAT_PATTERN = re.compile(r"(?:&|§)[0-9a-fk-or]", re.IGNORECASE)
+LOCALIZATION_ID_PATTERN = re.compile(
+    r"^(?:chapter|chapter_group|quest|task|reward|image)\.([0-9A-F]{16})\."
+)
 SUPPORTED_FTB_QUESTS_VERSION = "2101.1.33"
 TAG_WRAPPERS = {
     "$byte": snbt.Byte,
@@ -117,6 +121,43 @@ COMMON_REWARD_FIELD_TYPES = {
     "ignore_reward_blocking": snbt.Bool,
     "disable_reward_screen_blur": snbt.Bool,
 }
+
+
+def _compat_string_token(token: Any) -> Any:
+    r'''(?:"[^"\\]*(?:\\.[^"\\]*)*"|'[^'\\]*(?:\\.[^'\\]*)*')'''
+    quote = token.value[0]
+    body = token.value[1:-1]
+    token.value = snbt.String(
+        body.replace("\\" + quote, quote).replace("\\\\", "\\")
+    )
+    return token
+
+
+# ftb-snbt-lib 0.4.1 rejects legal whitespace before a key colon and does not
+# accept single-quoted strings. Build a dedicated lexer with Minecraft-compatible
+# forms instead of rewriting source text with regexes.
+snbt_token.t_NAME.__doc__ = r"[a-zA-Z0-9._+-]+(?=\s*:)"
+snbt_token.t_STRING = _compat_string_token
+SNBT_LEXER = snbt_token.lex.lex(module=snbt_token)
+SNBT_PARSER = snbt_parse.get_parser()
+
+
+def parse_snbt(text: str) -> snbt.Compound:
+    SNBT_LEXER.lineno = 1
+    SNBT_LEXER.level = 0
+    return SNBT_PARSER.parse(text, lexer=SNBT_LEXER)
+
+
+class CompatibleSnbtWriter(snbt_write.Writer):
+    def stringify_compound_key(self, key: snbt.String | str) -> str:
+        raw = str(key)
+        if not isinstance(key, snbt.String) and UNQUOTED_SNBT_KEY_PATTERN.fullmatch(raw):
+            return raw
+        return self.write_string(snbt.String(raw))
+
+
+def dump_snbt(tag: snbt.Base, comma_sep: bool = False) -> str:
+    return CompatibleSnbtWriter(comma_sep=comma_sep).write(tag) + "\n"
 
 
 class StrictModel(BaseModel):
@@ -449,10 +490,19 @@ def validate_key(value: str) -> str:
 
 def validate_id(value: str | None) -> str | None:
     if value is not None and not ID_PATTERN.fullmatch(value):
-        raise ValueError("FTB IDs must be 16 uppercase hexadecimal digits")
+        raise ValueError(
+            "FTB IDs must be 16 uppercase hexadecimal digits representing a positive signed Java long (first digit 0-7)"
+        )
     if value in {"0000000000000000", "0000000000000001"}:
         raise ValueError("FTB IDs 0 and 1 are reserved")
     return value
+
+
+def is_runtime_loadable_id(value: str) -> bool:
+    return bool(ID_PATTERN.fullmatch(value)) and value not in {
+        "0000000000000000",
+        "0000000000000001",
+    }
 
 
 def reject_reserved(fields: dict[str, Any], reserved: set[str], location: str) -> None:
@@ -486,12 +536,15 @@ def require_locales(
 
 
 def stable_id(namespace: str, kind: str, key: str) -> str:
-    digest = (
-        hashlib.blake2b(f"{namespace}\0{kind}\0{key}".encode(), digest_size=8)
-        .hexdigest()
-        .upper()
-    )
-    return digest
+    payload = f"{namespace}\0{kind}\0{key}".encode()
+    for counter in range(256):
+        digest = hashlib.blake2b(
+            payload + b"\0" + bytes([counter]), digest_size=8
+        ).digest()
+        value = int.from_bytes(digest, "big") & 0x7FFF_FFFF_FFFF_FFFF
+        if value > 1:
+            return f"{value:016X}"
+    raise RuntimeError("could not derive a non-reserved FTB ID")
 
 
 def to_tag(value: Any, location: str = "value") -> snbt.Base:
@@ -884,6 +937,12 @@ def verify_spec_resources(spec: AuthoringSpec, jar: Path) -> dict[str, int]:
     return {"advancements": len(advancements), "items": len(items)}
 
 
+def make_tree_pack_readable(root: Path) -> None:
+    """Set deterministic pack-source permissions suitable for a read-only web server."""
+    for path in [root, *root.rglob("*")]:
+        path.chmod(0o755 if path.is_dir() else 0o644)
+
+
 def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -> None:
     if output.exists():
         raise ValueError(f"output already exists: {output}")
@@ -893,13 +952,15 @@ def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -
         for relative, tag in files.items():
             target = temporary / relative
             target.parent.mkdir(parents=True, exist_ok=True)
-            text = snbt.dumps(tag, comma_sep=False).rstrip("\n")
-            reparsed = snbt.loads(text)
+            assert_ir_roundtrip(tag, str(relative))
+            text = dump_snbt(tag, comma_sep=False).rstrip("\n")
+            reparsed = parse_snbt(text)
             if typed_value(reparsed) != typed_value(tag):
                 raise ValueError(
                     f"generated SNBT failed semantic round-trip: {relative}"
                 )
             target.write_text(text + "\n", encoding="utf-8")
+        make_tree_pack_readable(temporary)
         temporary.rename(output)
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
@@ -907,8 +968,9 @@ def atomic_write_new_directory(files: dict[Path, snbt.Compound], output: Path) -
 
 
 def write_tag(path: Path, tag: snbt.Compound) -> None:
-    text = snbt.dumps(tag, comma_sep=False).rstrip("\n")
-    reparsed = snbt.loads(text)
+    assert_ir_roundtrip(tag, str(path))
+    text = dump_snbt(tag, comma_sep=False).rstrip("\n")
+    reparsed = parse_snbt(text)
     if typed_value(reparsed) != typed_value(tag):
         raise ValueError(f"generated SNBT failed semantic round-trip: {path}")
     path.parent.mkdir(parents=True, exist_ok=True)
@@ -947,6 +1009,7 @@ def stage_from_base(result: BuildResult, base: Path, output: Path) -> None:
             for key, value in generated.items():
                 merged[key] = value
             write_tag(target, merged)
+        make_tree_pack_readable(temporary)
         temporary.rename(output)
     except Exception:
         shutil.rmtree(temporary, ignore_errors=True)
@@ -1001,6 +1064,7 @@ def migrate_localization(
             merged_keys += len(merged)
             if nested.is_dir():
                 shutil.rmtree(nested)
+        make_tree_pack_readable(temporary)
         temporary.rename(output)
         return {
             "locales": len(locales),
@@ -1039,6 +1103,190 @@ def typed_value(value: Any) -> Any:
     raise TypeError(f"unknown SNBT value: {type(value).__name__}")
 
 
+def tag_to_ir(value: Any) -> dict[str, Any]:
+    """Convert SNBT tags to a lossless, JSON-safe typed intermediate form."""
+    if isinstance(value, snbt.Compound):
+        return {
+            "type": "compound",
+            "value": [
+                {"key": key, "value": tag_to_ir(item)}
+                for key, item in value.items()
+            ],
+        }
+    if isinstance(value, snbt.Array):
+        return {
+            "type": {"B": "byte_array", "I": "int_array", "L": "long_array"}[
+                value.array_prefix
+            ],
+            "value": [tag_to_ir(item) for item in value],
+        }
+    if isinstance(value, snbt.List):
+        subtype = getattr(value, "subtype", None)
+        return {
+            "type": "list",
+            "element_type": subtype.__name__.lower() if subtype else None,
+            "value": [tag_to_ir(item) for item in value],
+        }
+    scalar_types = (
+        (snbt.Bool, "bool"),
+        (snbt.Byte, "byte"),
+        (snbt.Short, "short"),
+        (snbt.Integer, "integer"),
+        (snbt.Long, "long"),
+        (snbt.Float, "float"),
+        (snbt.Double, "double"),
+        (snbt.String, "string"),
+    )
+    for cls, name in scalar_types:
+        if isinstance(value, cls):
+            if cls is snbt.String:
+                raw: Any = str(value)
+            elif cls is snbt.Bool:
+                raw = bool(value)
+            elif cls in {snbt.Float, snbt.Double}:
+                raw = float(value)
+            else:
+                raw = int(value)
+            return {"type": name, "value": raw}
+    raise TypeError(f"unknown SNBT value: {type(value).__name__}")
+
+
+def ir_to_tag(value: Any, location: str = "$") -> snbt.Base:
+    """Rebuild an SNBT tag from the strict typed intermediate form."""
+    if not isinstance(value, dict) or set(value) - {"type", "value", "element_type"}:
+        raise ValueError(f"{location}: malformed typed IR object")
+    kind = value.get("type")
+    raw = value.get("value")
+    if kind == "compound":
+        if set(value) != {"type", "value"} or not isinstance(raw, list):
+            raise ValueError(f"{location}: malformed compound IR")
+        result = snbt.Compound()
+        for index, entry in enumerate(raw):
+            if not isinstance(entry, dict) or set(entry) != {"key", "value"}:
+                raise ValueError(f"{location}[{index}]: malformed compound entry")
+            key = entry["key"]
+            if not isinstance(key, str) or key in result:
+                raise ValueError(f"{location}[{index}]: invalid or duplicate key")
+            result[key] = ir_to_tag(entry["value"], f"{location}.{key}")
+        return result
+    if kind == "list":
+        if set(value) != {"type", "element_type", "value"} or not isinstance(raw, list):
+            raise ValueError(f"{location}: malformed list IR")
+        items = [ir_to_tag(item, f"{location}[{index}]") for index, item in enumerate(raw)]
+        try:
+            result = snbt.List(items)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{location}: heterogeneous list IR") from exc
+        actual = getattr(result, "subtype", None)
+        actual_name = actual.__name__.lower() if actual else None
+        if actual_name != value["element_type"]:
+            raise ValueError(
+                f"{location}: list element type mismatch: expected {value['element_type']!r}, got {actual_name!r}"
+            )
+        return result
+    array_prefixes = {"byte_array": "B", "int_array": "I", "long_array": "L"}
+    if kind in array_prefixes:
+        if set(value) != {"type", "value"} or not isinstance(raw, list):
+            raise ValueError(f"{location}: malformed array IR")
+        items = [ir_to_tag(item, f"{location}[{index}]") for index, item in enumerate(raw)]
+        try:
+            return snbt.Array(array_prefixes[kind], items)
+        except (TypeError, ValueError) as exc:
+            raise ValueError(f"{location}: invalid {kind} IR") from exc
+    scalar_types = {
+        "bool": snbt.Bool,
+        "byte": snbt.Byte,
+        "short": snbt.Short,
+        "integer": snbt.Integer,
+        "long": snbt.Long,
+        "float": snbt.Float,
+        "double": snbt.Double,
+        "string": snbt.String,
+    }
+    cls = scalar_types.get(kind)
+    if cls is None or set(value) != {"type", "value"}:
+        raise ValueError(f"{location}: unknown or malformed IR type {kind!r}")
+    if cls is snbt.Bool and not isinstance(raw, bool):
+        raise ValueError(f"{location}: bool IR requires a JSON boolean")
+    if cls is snbt.String and not isinstance(raw, str):
+        raise ValueError(f"{location}: string IR requires a JSON string")
+    try:
+        return cls(raw)
+    except (TypeError, ValueError) as exc:
+        raise ValueError(f"{location}: invalid {kind} value {raw!r}") from exc
+
+
+def assert_ir_roundtrip(value: snbt.Base, label: str = "SNBT") -> None:
+    ir = tag_to_ir(value)
+    rebuilt = ir_to_tag(json.loads(json.dumps(ir, ensure_ascii=False)))
+    if typed_value(value) != typed_value(rebuilt):
+        raise ValueError(f"typed IR round-trip mismatch: {label}")
+
+
+def canonical_semantic_value(value: Any) -> Any:
+    """Canonicalize tags while ignoring compound field order only."""
+    if isinstance(value, snbt.Compound):
+        return {
+            key: canonical_semantic_value(value[key]) for key in sorted(value)
+        }
+    if isinstance(value, snbt.Array):
+        return {
+            "type": f"array:{value.array_prefix}",
+            "value": [canonical_semantic_value(item) for item in value],
+        }
+    if isinstance(value, snbt.List):
+        subtype = getattr(value, "subtype", None)
+        return {
+            "type": f"list:{subtype.__name__.lower() if subtype else 'empty'}",
+            "value": [canonical_semantic_value(item) for item in value],
+        }
+    return typed_value(value)
+
+
+def runtime_contract_signature(root: Path, locales: list[str]) -> dict[str, Any]:
+    chapters = {}
+    for path in chapter_files(root):
+        chapter = load_snbt(path)
+        chapter.setdefault("images", snbt.List())
+        chapter.setdefault("quest_links", snbt.List())
+        for quest in chapter.get("quests", []):
+            quest.setdefault("rewards", snbt.List())
+        chapters[path.name] = canonical_semantic_value(chapter)
+    languages = {
+        locale: canonical_semantic_value(
+            snbt.Compound(
+                {
+                    key: to_tag(value)
+                    for key, value in load_localization(root, locale, "flat").items()
+                }
+            )
+        )
+        for locale in locales
+    }
+    return {"chapters": chapters, "languages": languages}
+
+
+def assert_runtime_equivalent(
+    authored: Path, runtime_saved: Path, locales: list[str]
+) -> None:
+    before = runtime_contract_signature(authored, locales)
+    after = runtime_contract_signature(runtime_saved, locales)
+    if before == after:
+        return
+    before_text = json.dumps(before, ensure_ascii=False, indent=2, sort_keys=True)
+    after_text = json.dumps(after, ensure_ascii=False, indent=2, sort_keys=True)
+    difference = "\n".join(
+        difflib.unified_diff(
+            before_text.splitlines(),
+            after_text.splitlines(),
+            fromfile="authored",
+            tofile="runtime-saved",
+            lineterm="",
+        )
+    )
+    raise ValueError("FTB Quests runtime changed authored semantics:\n" + difference)
+
+
 def collect_snbt_files(target: Path) -> list[Path]:
     if target.is_file():
         return [target]
@@ -1064,10 +1312,9 @@ def chapter_files(target: Path) -> list[Path]:
 
 def load_snbt(path: Path) -> snbt.Compound:
     try:
-        with path.open(encoding="utf-8") as handle:
-            return snbt.load(handle)
+        return parse_snbt(path.read_text(encoding="utf-8"))
     except Exception as exc:
-        raise ValueError(f"{path}: {exc}") from exc
+        raise ValueError(f"malformed or unsupported SNBT in {path}: {exc}") from exc
 
 
 def find_quest_root(path: Path) -> Path | None:
@@ -1349,6 +1596,38 @@ def layout_diagnostics(quests: list[QuestRecord]) -> dict[str, int]:
     }
 
 
+def layout_metrics(quests: list[QuestRecord]) -> dict[str, float | int]:
+    if not quests:
+        return {
+            "nodes": 0,
+            "edges": 0,
+            "width": 0.0,
+            "height": 0.0,
+            "footprint_per_node": 0.0,
+            "mean_nearest_neighbor": 0.0,
+            "max_nearest_neighbor": 0.0,
+        }
+    width = max(quest.x for quest in quests) - min(quest.x for quest in quests)
+    height = max(quest.y for quest in quests) - min(quest.y for quest in quests)
+    nearest = []
+    for quest in quests:
+        distances = [
+            math.hypot(quest.x - other.x, quest.y - other.y)
+            for other in quests
+            if other is not quest
+        ]
+        nearest.append(min(distances, default=0.0))
+    return {
+        "nodes": len(quests),
+        "edges": sum(len(quest.dependencies) for quest in quests),
+        "width": width,
+        "height": height,
+        "footprint_per_node": ((width + 1.0) * (height + 1.0)) / len(quests),
+        "mean_nearest_neighbor": statistics.fmean(nearest),
+        "max_nearest_neighbor": max(nearest, default=0.0),
+    }
+
+
 def rectangles_overlap(
     first: tuple[float, float, float, float], second: tuple[float, float, float, float]
 ) -> bool:
@@ -1401,9 +1680,19 @@ def validate_target(
                 errors.append(f"flat localization file missing: {expected}")
     chapters, quests = extract_records(target, required_locales, localization_layout)
     all_ids = []
+    chapter_group_ids: set[str] = set()
+    if root is not None and (root / "chapter_groups.snbt").is_file():
+        chapter_groups = load_snbt(root / "chapter_groups.snbt")
+        for group in chapter_groups.get("chapter_groups", []):
+            group_id = str(group.get("id", ""))
+            all_ids.append(group_id)
+            chapter_group_ids.add(group_id)
     for chapter_path in chapter_files(target):
         chapter = load_snbt(chapter_path)
         all_ids.append(str(chapter.get("id", "")))
+        group_id = str(chapter.get("group", ""))
+        if chapter_group_ids and group_id and group_id not in chapter_group_ids:
+            errors.append(f"unknown chapter group: {chapter_path} -> {group_id}")
         for quest in chapter.get("quests", []):
             all_ids.append(str(quest.get("id", "")))
             all_ids.extend(str(value.get("id", "")) for value in quest.get("tasks", []))
@@ -1420,8 +1709,13 @@ def validate_target(
         )
 
     for object_id in all_ids:
-        if not ID_PATTERN.fullmatch(object_id):
-            errors.append(f"invalid FTB ID: {object_id!r}")
+        try:
+            validate_id(object_id)
+        except ValueError as exc:
+            errors.append(f"invalid FTB ID {object_id!r}: {exc}")
+    invalid_object_ids = {
+        object_id for object_id in all_ids if not is_runtime_loadable_id(object_id)
+    }
     for object_id, count in Counter(all_ids).items():
         if object_id and count > 1:
             errors.append(f"duplicate FTB ID ({count}): {object_id}")
@@ -1436,8 +1730,28 @@ def validate_target(
         except ValueError:
             pass
     graph = {quest.id: quest.dependencies for quest in quests}
+    intended_dependencies = sum(len(quest.dependencies) for quest in quests)
+    runtime_loadable_dependencies = sum(
+        1
+        for quest in quests
+        for dependency in quest.dependencies
+        if dependency in quest_ids and is_runtime_loadable_id(dependency)
+    )
+    runtime_predicted_roots = sum(
+        not any(
+            dependency in quest_ids and is_runtime_loadable_id(dependency)
+            for dependency in quest.dependencies
+        )
+        for quest in quests
+    )
     for quest in quests:
         for dependency in quest.dependencies:
+            if not ID_PATTERN.fullmatch(dependency) or dependency in {
+                "0000000000000000",
+                "0000000000000001",
+            }:
+                errors.append(f"invalid dependency ID: {quest.id} -> {dependency}")
+                continue
             if dependency not in known_object_ids:
                 errors.append(f"unknown dependency: {quest.id} -> {dependency}")
         for dependency_id, points in quest.control_points.items():
@@ -1487,6 +1801,28 @@ def validate_target(
             if not chapter["title"].get(locale, "").strip():
                 errors.append(f"missing {locale} chapter title: {chapter['id']}")
 
+    runtime_orphaned_titles = 0
+    if root is not None:
+        for locale in required_locales:
+            localization = load_localization(root, locale, localization_layout)
+            orphaned = sum(
+                1
+                for key in localization
+                if key.endswith(".title")
+                and (match := LOCALIZATION_ID_PATTERN.match(key)) is not None
+                and match.group(1) in invalid_object_ids
+            )
+            runtime_orphaned_titles += orphaned
+            if orphaned:
+                errors.append(
+                    f"runtime-orphaned {locale} titles: {orphaned} key(s) reference unloadable object IDs"
+                )
+    dropped_dependencies = intended_dependencies - runtime_loadable_dependencies
+    if dropped_dependencies:
+        errors.append(
+            f"runtime would drop {dropped_dependencies}/{intended_dependencies} dependencies because target IDs are unloadable or unresolved"
+        )
+
     depths = graph_depths(quests)
     summary = {
         "parsed_files": parsed,
@@ -1496,6 +1832,11 @@ def validate_target(
         "rewards": sum(len(quest.rewards) for quest in quests),
         "roots": sum(not quest.dependencies for quest in quests),
         "max_depth": max(depths.values(), default=0),
+        "runtime_unloadable_ids": len(invalid_object_ids),
+        "runtime_orphaned_titles": runtime_orphaned_titles,
+        "intended_dependencies": intended_dependencies,
+        "runtime_loadable_dependencies": runtime_loadable_dependencies,
+        "runtime_predicted_roots": runtime_predicted_roots,
     }
     return errors, warnings, summary
 
@@ -1682,9 +2023,11 @@ def command_roundtrip(args: argparse.Namespace) -> int:
     for path in files:
         try:
             original = load_snbt(path)
-            reparsed = snbt.loads(snbt.dumps(original, comma_sep=False))
+            reparsed = parse_snbt(dump_snbt(original, comma_sep=False))
             if typed_value(original) != typed_value(reparsed):
-                failures.append(f"semantic mismatch: {path}")
+                failures.append(f"parser dump mismatch: {path}")
+                continue
+            assert_ir_roundtrip(original, str(path))
         except Exception as exc:
             failures.append(f"{path}: {exc}")
     for failure in failures:
@@ -1700,6 +2043,89 @@ def command_roundtrip(args: argparse.Namespace) -> int:
         )
     )
     return 1 if failures else 0
+
+
+def command_export_ir(args: argparse.Namespace) -> int:
+    tag = load_snbt(args.source)
+    args.output.parent.mkdir(parents=True, exist_ok=True)
+    args.output.write_text(
+        json.dumps(tag_to_ir(tag), ensure_ascii=False, indent=2) + "\n",
+        encoding="utf-8",
+    )
+    print(args.output)
+    return 0
+
+
+def command_import_ir(args: argparse.Namespace) -> int:
+    try:
+        raw = json.loads(args.source.read_text(encoding="utf-8"))
+    except (OSError, json.JSONDecodeError) as exc:
+        raise ValueError(f"cannot read typed IR {args.source}: {exc}") from exc
+    tag = ir_to_tag(raw)
+    if not isinstance(tag, snbt.Compound):
+        raise ValueError("top-level typed IR must represent an SNBT compound")
+    if args.output.exists():
+        raise ValueError(f"output already exists: {args.output}")
+    write_tag(args.output, tag)
+    print(args.output)
+    return 0
+
+
+def command_runtime_diff(args: argparse.Namespace) -> int:
+    locales = args.locale or ["en_us", "ko_kr"]
+    for label, target in (("authored", args.authored), ("runtime-saved", args.runtime_saved)):
+        errors, _, _ = validate_target(target, locales, "flat")
+        if errors:
+            raise ValueError(f"{label} quest root failed validation:\n" + "\n".join(errors))
+    assert_runtime_equivalent(args.authored, args.runtime_saved, locales)
+    report = inspect_target(args.runtime_saved, locales, "flat")["summary"]
+    print(
+        json.dumps(
+            {
+                "runtime_equivalent": True,
+                "profile": SUPPORTED_FTB_QUESTS_VERSION,
+                "locales": locales,
+                **report,
+            },
+            ensure_ascii=False,
+            indent=2,
+        )
+    )
+    return 0
+
+
+def command_compare_layout(args: argparse.Namespace) -> int:
+    _, target_quests = extract_records(args.target, [args.locale], "auto")
+    _, reference_quests = extract_records(args.reference, [args.locale], "auto")
+    target = layout_metrics(target_quests)
+    reference = layout_metrics(reference_quests)
+
+    def ratio(key: str) -> float | None:
+        denominator = float(reference[key])
+        return float(target[key]) / denominator if denominator else None
+
+    footprint_ratio = ratio("footprint_per_node")
+    report = {
+        "target": target,
+        "reference": reference,
+        "ratios": {
+            "footprint_per_node": footprint_ratio,
+            "mean_nearest_neighbor": ratio("mean_nearest_neighbor"),
+            "max_nearest_neighbor": ratio("max_nearest_neighbor"),
+        },
+    }
+    print(json.dumps(report, ensure_ascii=False, indent=2))
+    if (
+        args.max_footprint_ratio is not None
+        and footprint_ratio is not None
+        and footprint_ratio > args.max_footprint_ratio
+    ):
+        print(
+            f"error: target footprint per node is {footprint_ratio:.3f}x the reference; maximum is {args.max_footprint_ratio:.3f}x",
+            file=sys.stderr,
+        )
+        return 1
+    return 0
 
 
 def command_inspect(args: argparse.Namespace) -> int:
@@ -1835,6 +2261,39 @@ def parser() -> argparse.ArgumentParser:
     )
     roundtrip_parser.add_argument("target", type=Path)
     roundtrip_parser.set_defaults(func=command_roundtrip)
+
+    export_ir_parser = subparsers.add_parser(
+        "export-ir", help="convert one SNBT compound to lossless typed JSON IR"
+    )
+    export_ir_parser.add_argument("source", type=Path)
+    export_ir_parser.add_argument("--output", type=Path, required=True)
+    export_ir_parser.set_defaults(func=command_export_ir)
+
+    import_ir_parser = subparsers.add_parser(
+        "import-ir", help="convert lossless typed JSON IR back to SNBT"
+    )
+    import_ir_parser.add_argument("source", type=Path)
+    import_ir_parser.add_argument("--output", type=Path, required=True)
+    import_ir_parser.set_defaults(func=command_import_ir)
+
+    runtime_parser = subparsers.add_parser(
+        "runtime-diff",
+        help="compare authored quests with files saved by the exact FTB Quests runtime",
+    )
+    runtime_parser.add_argument("authored", type=Path)
+    runtime_parser.add_argument("runtime_saved", type=Path)
+    runtime_parser.add_argument("--locale", action="append")
+    runtime_parser.set_defaults(func=command_runtime_diff)
+
+    layout_parser = subparsers.add_parser(
+        "compare-layout",
+        help="compare quest graph spacing with an explicitly selected benchmark chapter",
+    )
+    layout_parser.add_argument("target", type=Path)
+    layout_parser.add_argument("reference", type=Path)
+    layout_parser.add_argument("--locale", default="en_us")
+    layout_parser.add_argument("--max-footprint-ratio", type=float)
+    layout_parser.set_defaults(func=command_compare_layout)
 
     render_parser = subparsers.add_parser(
         "render", help="render an HTML quest graph preview"

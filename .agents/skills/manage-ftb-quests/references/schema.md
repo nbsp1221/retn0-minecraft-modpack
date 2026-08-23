@@ -8,7 +8,7 @@ The bundled compiler targets chapter authoring. It deliberately does not rewrite
 
 ## Identity
 
-FTB object IDs are uppercase 16-digit hexadecimal strings. Quest IDs and task/reward IDs are persistent player-progress identities. The compiler derives IDs from `namespace`, object kind, and stable semantic `key` using BLAKE2b unless an explicit ID is supplied.
+For FTB Quests `2101.1.33`, persistent object IDs are uppercase 16-digit hexadecimal strings in the positive signed Java `long` range. The first digit must be `0` through `7`, and `0000000000000000` and `0000000000000001` are reserved. Values beginning with `8` through `F` match an unsigned 64-bit regex but fail the runtime's `Long.parseLong(value, 16)` call and may be regenerated, breaking localization and dependencies. Quest IDs and task/reward IDs are persistent player-progress identities. The compiler derives IDs from `namespace`, object kind, and stable semantic `key` using BLAKE2b with the high bit cleared unless an explicit valid ID is supplied.
 
 Never change a semantic key after release merely to rename visible text. Visible titles belong in localization.
 

@@ -78,7 +78,7 @@ def validate_kubejs_languages(
 
 def quest_tool(*arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
-        ["uv", "run", str(QUEST_TOOL), *arguments],
+        ["uv", "run", "python", str(QUEST_TOOL), *arguments],
         cwd=REPOSITORY,
         capture_output=True,
         text=True,
