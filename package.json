@@ -1,0 +1,16 @@
+{
+  "name": "retn0-minecraft-modpack",
+  "private": true,
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=22.0.0"
+  },
+  "scripts": {
+    "lint": "pnpm run lint:compose",
+    "lint:compose": "composelint compose.yaml --preset strict --max-warnings 0",
+    "lint:compose:fix": "pnpm run lint:compose --fix"
+  },
+  "devDependencies": {
+    "composelint": "0.2.0"
+  }
+}

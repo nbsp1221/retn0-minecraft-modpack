@@ -1,0 +1,16 @@
+{
+  "rules": {
+    "no-unbound-ports": [
+      "error",
+      {
+        "allow": [
+          {
+            "service": "minecraft-server",
+            "published": ["25565/tcp"],
+            "reason": "Public Minecraft server endpoint"
+          }
+        ]
+      }
+    ]
+  }
+}
