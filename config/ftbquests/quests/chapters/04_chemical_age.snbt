@@ -1,0 +1,59 @@
+{
+	id: "B100000000000004"
+	group: "A000000000000001"
+	order_index: 3
+	filename: "04_chemical_age"
+	icon: { id: "mekanism:chemical_infuser" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C104000000000001"
+			dependencies: ["C103000000000005"]
+			tasks: [{ id: "D104000000000001" type: "item" item: { id: "mekanism:steel_casing", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C104000000000002"
+			dependencies: ["C104000000000001"]
+			tasks: [{ id: "D104000000000002" type: "item" item: { id: "mekanism:metallurgic_infuser", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C104000000000004"
+			dependencies: ["C104000000000002"]
+			tasks: [{ id: "D104000000000004" type: "item" item: { id: "mekanism:basic_control_circuit", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C104000000000006"
+			dependencies: ["C104000000000004"]
+			tasks: [{ id: "D104000000000006" type: "item" item: { id: "kubejs:chemical_mechanism", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C104000000000003"
+			dependencies: ["C104000000000006"]
+			tasks: [{ id: "D104000000000003" type: "item" item: { id: "mekanism:enrichment_chamber", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C104000000000005"
+			dependencies: ["C104000000000003"]
+			tasks: [{ id: "D104000000000005" type: "item" item: { id: "mekanism:chemical_infuser", count: 1 } }]
+			rewards: []
+		}
+	]
+}

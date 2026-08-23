@@ -1,0 +1,14 @@
+{
+	quest.C102000000000001.title: "A Rotating Beginning"
+	quest.C102000000000001.quest_desc: ["Craft a shaft. Rotation is the language shared by the first machines."]
+	quest.C102000000000002.title: "Harness Water"
+	quest.C102000000000002.quest_desc: ["Craft a water wheel. Turn a renewable flow into usable rotational power."]
+	quest.C102000000000006.title: "A Mechanism by Hand"
+	quest.C102000000000006.quest_desc: ["Handcraft a kinetic mechanism for the first processing machine. Automate its sequenced assembly before demand grows."]
+	quest.C102000000000003.title: "Apply Pressure"
+	quest.C102000000000003.quest_desc: ["Craft a mechanical press. Pressing will turn raw materials into useful forms."]
+	quest.C102000000000004.title: "Precision by Sequence"
+	quest.C102000000000004.quest_desc: ["Obtain a precision mechanism. Sequenced assembly rewards a machine that repeats the work."]
+	quest.C102000000000005.title: "Steam on the Line"
+	quest.C102000000000005.quest_desc: ["Craft a steam engine. Kinetic power can now scale beyond the first wheel."]
+}

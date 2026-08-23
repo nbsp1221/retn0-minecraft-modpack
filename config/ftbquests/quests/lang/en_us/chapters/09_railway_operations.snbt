@@ -1,0 +1,12 @@
+{
+	quest.C202000000000001.title: "Lay the Track"
+	quest.C202000000000001.quest_desc: ["Obtain a track. A railway begins with a route that can be extended."]
+	quest.C202000000000002.title: "Signal the Junction"
+	quest.C202000000000002.quest_desc: ["Craft a track signal. Signals make a shared route readable to the people operating it."]
+	quest.C202000000000003.title: "A Railway Crew"
+	quest.C202000000000003.quest_desc: ["Obtain a conductor cap. Give the railway a visible operating role without adding server rules."]
+	quest.C202000000000004.title: "Heavy Railway Tools"
+	quest.C202000000000004.quest_desc: ["Craft an Immersive Railroading large wrench. Full-scale rolling stock needs its own tools and machinery."]
+	quest.C202000000000005.title: "Full-Scale Rail"
+	quest.C202000000000005.quest_desc: ["Produce an Immersive Railroading rail. This branch supports full-scale trains alongside Create logistics."]
+}

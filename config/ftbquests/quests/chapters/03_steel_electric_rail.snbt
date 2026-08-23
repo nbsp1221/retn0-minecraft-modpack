@@ -1,0 +1,67 @@
+{
+	id: "B100000000000003"
+	group: "A000000000000001"
+	order_index: 2
+	filename: "03_steel_electric_rail"
+	icon: { id: "immersiveengineering:capacitor_lv" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C103000000000001"
+			dependencies: ["C102000000000005"]
+			tasks: [{ id: "D103000000000001" type: "item" item: { id: "immersiveengineering:basic_engineering", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C103000000000002"
+			dependencies: ["C103000000000001"]
+			tasks: [{ id: "D103000000000002" type: "item" item: { id: "immersiveengineering:ingot_steel", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C103000000000006"
+			dependencies: ["C103000000000002"]
+			tasks: [{ id: "D103000000000006" type: "item" item: { id: "kubejs:industrial_mechanism", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C103000000000003"
+			dependencies: ["C103000000000006"]
+			tasks: [{ id: "D103000000000003" type: "item" item: { id: "immersiveengineering:light_engineering", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C103000000000004"
+			dependencies: ["C103000000000003"]
+			tasks: [{ id: "D103000000000004" type: "item" item: { id: "immersiveengineering:capacitor_lv", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C103000000000007"
+			dependencies: ["C103000000000004"]
+			tasks: [{ id: "D103000000000007" type: "item" item: { id: "kubejs:electrical_mechanism", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C103000000000005"
+			dependencies: ["C103000000000007"]
+			tasks: [{ id: "D103000000000005" type: "item" item: { id: "create:track_station", count: 1 } }]
+			rewards: []
+		}
+	]
+}

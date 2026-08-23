@@ -66,6 +66,39 @@ def validate_kubejs_languages(scripts: list[Path], errors: list[str]) -> int:
     return len(custom_items)
 
 
+def validate_quest_languages(quest_ids: set[str], errors: list[str]) -> None:
+    lang_root = QUESTS / "lang"
+    en_root = lang_root / "en_us"
+    ko_root = lang_root / "ko_kr"
+    en_files = {path.relative_to(en_root) for path in en_root.rglob("*.snbt")}
+    ko_files = {path.relative_to(ko_root) for path in ko_root.rglob("*.snbt")}
+
+    for relative in sorted(en_files - ko_files):
+        errors.append(f"Korean quest language file missing: {relative}")
+    for relative in sorted(ko_files - en_files):
+        errors.append(f"English quest language file missing: {relative}")
+
+    english_keys: set[str] = set()
+    korean_keys: set[str] = set()
+    for relative in sorted(en_files & ko_files):
+        en_keys = set(LANG_KEY_PATTERN.findall((en_root / relative).read_text(encoding="utf-8")))
+        ko_keys = set(LANG_KEY_PATTERN.findall((ko_root / relative).read_text(encoding="utf-8")))
+        english_keys.update(en_keys)
+        korean_keys.update(ko_keys)
+        for key in sorted(en_keys - ko_keys):
+            errors.append(f"Korean quest translation missing in {relative}: {key}")
+        for key in sorted(ko_keys - en_keys):
+            errors.append(f"English quest translation missing in {relative}: {key}")
+
+    for quest_id in sorted(quest_ids):
+        for suffix in ("title", "quest_desc"):
+            key = f"quest.{quest_id}.{suffix}"
+            if key not in english_keys:
+                errors.append(f"English quest translation missing: {key}")
+            if key not in korean_keys:
+                errors.append(f"Korean quest translation missing: {key}")
+
+
 def validate_quests(errors: list[str]) -> tuple[int, int]:
     if not QUESTS.is_dir():
         return 0, 0
@@ -83,17 +116,7 @@ def validate_quests(errors: list[str]) -> tuple[int, int]:
             if target not in known_ids:
                 errors.append(f"unknown FTB Quests dependency: {target}")
 
-    for relative in ("chapter.snbt", "chapter_group.snbt"):
-        en_path = QUESTS / "lang" / "en_us" / relative
-        ko_path = QUESTS / "lang" / "ko_kr" / relative
-        if not en_path.exists() and not ko_path.exists():
-            continue
-        en_keys = set(LANG_KEY_PATTERN.findall(en_path.read_text(encoding="utf-8")))
-        ko_keys = set(LANG_KEY_PATTERN.findall(ko_path.read_text(encoding="utf-8")))
-        for key in sorted(en_keys - ko_keys):
-            errors.append(f"Korean quest translation missing in {relative}: {key}")
-        for key in sorted(ko_keys - en_keys):
-            errors.append(f"English quest translation missing in {relative}: {key}")
+    validate_quest_languages({value for value in ids if value.startswith("C")}, errors)
 
     return len(content_files), len(ids)
 

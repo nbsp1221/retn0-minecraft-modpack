@@ -1,0 +1,51 @@
+{
+	id: "B200000000000002"
+	group: "A000000000000002"
+	order_index: 1
+	filename: "09_railway_operations"
+	icon: { id: "railways:white_conductor_cap" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C202000000000001"
+			dependencies: ["C103000000000005"]
+			tasks: [{ id: "D202000000000001" type: "item" item: { id: "create:track", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C202000000000002"
+			dependencies: ["C202000000000001"]
+			tasks: [{ id: "D202000000000002" type: "item" item: { id: "create:track_signal", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C202000000000003"
+			dependencies: ["C202000000000002"]
+			tasks: [{ id: "D202000000000003" type: "item" item: { id: "railways:white_conductor_cap", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 3.0d
+			id: "C202000000000004"
+			dependencies: ["C202000000000001"]
+			tasks: [{ id: "D202000000000004" type: "item" item: { id: "immersiverailroading:item_large_wrench", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 3.0d
+			id: "C202000000000005"
+			dependencies: ["C202000000000004"]
+			tasks: [{ id: "D202000000000005" type: "item" item: { id: "immersiverailroading:item_rail", count: 1 } }]
+			rewards: []
+		}
+	]
+}

@@ -1,0 +1,8 @@
+{
+	quest.C107000000000001.title: "A Better Suit"
+	quest.C107000000000001.quest_desc: ["Craft an advanced spacesuit helmet. The final journey deserves a stronger margin of safety."]
+	quest.C107000000000002.title: "Heavy Propulsion"
+	quest.C107000000000002.quest_desc: ["Craft a big rocket engine. Reach beyond the first test vehicle with a larger propulsion system."]
+	quest.C107000000000003.title: "Food for the Journey"
+	quest.C107000000000003.quest_desc: ["Obtain space food. A long expedition needs supplies designed for the destination."]
+}

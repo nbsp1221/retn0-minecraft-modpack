@@ -1,0 +1,14 @@
+{
+	quest.C106000000000006.title: "Orbital Assembly"
+	quest.C106000000000006.quest_desc: ["Assemble an orbital mechanism from polonium, a network processor, and a superalloy sheet. This closes the industrial chain."]
+	quest.C106000000000001.title: "The Rocket Workshop"
+	quest.C106000000000001.quest_desc: ["Craft the rocket engineer's table. Orbital work needs a dedicated assembly space."]
+	quest.C106000000000002.title: "Build the Frame"
+	quest.C106000000000002.quest_desc: ["Craft rocket casing. A vehicle starts as a structure before it becomes a machine."]
+	quest.C106000000000003.title: "A Working Engine"
+	quest.C106000000000003.quest_desc: ["Craft a rocket engine. Propulsion is the first practical proof of orbital engineering."]
+	quest.C106000000000004.title: "Protect the Pilot"
+	quest.C106000000000004.quest_desc: ["Craft a basic spacesuit helmet. The destination changes the requirements of survival."]
+	quest.C106000000000005.title: "Flight Controls"
+	quest.C106000000000005.quest_desc: ["Craft rocket controls. A launch is a planned operation, not only a large machine."]
+}

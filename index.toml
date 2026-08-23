@@ -5,6 +5,138 @@ file = "config/everycomp-hazardous.toml"
 hash = "4dcb5ee5b5c9fd8fe184054efb723c11483ee1928432c085bce26fdd11c50dbd"
 
 [[files]]
+file = "config/ftbquests/quests/chapter_groups.snbt"
+hash = "9926221c6d150c454412a114806dc2e1ad9d029cdf5ed1094276f795eb44e840"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/01_foundation.snbt"
+hash = "b2d6eac2965a98090b5ec65584449f99dc57e8ae140da46912dc35027df6970d"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/02_kinetic_industry.snbt"
+hash = "9cb98de5cdbed831e580926cd228f7be1f0c25c57cd3e66fedbbb91671f3d1bc"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/03_steel_electric_rail.snbt"
+hash = "134086df8c1fd855cc509ceb8be4e75e843dfd2abd19cba46b475214878053d4"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/04_chemical_age.snbt"
+hash = "a08f056ad4ffebbcb6be0c8f67da9226a5e48df8057eeb4b64f52f2bb4124bae"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/05_network_nuclear.snbt"
+hash = "5fce4b323f1b984b80fac9268a5d7845b2dc6bdaae6da90651b18df389337d82"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/06_orbital_preparation.snbt"
+hash = "bd93b9d1a13a11a02be8827d3c90ebebb9a14e782bac5e7365ce8bdeeca01483"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/07_spaceflight.snbt"
+hash = "2b08f29dfc8c899e71928e463fd6beaf306dba7587e15a041ae68bf3775367ac"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
+hash = "4a3e81839b38a5e75b74d8780e172ec0521e1e1d895f341919af7156d35534a0"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
+hash = "f6800e42d263f56c5d114952ca7d3c0eed23b1542a008ddbc6cb33493457c7e2"
+
+[[files]]
+file = "config/ftbquests/quests/data.snbt"
+hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapter.snbt"
+hash = "6d536fcb3079ea181e18e8a04308276f22215e370fb63b7648af0f4d9aefc10d"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapter_group.snbt"
+hash = "94444ae49a3be33b8b88840f2884ee599b1cc235e9d43a6339cf903ea5f1f8cc"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/01_foundation.snbt"
+hash = "341867151a4974fe6d2ca3c5a8d2de35ed60f71a222b2e7fd4fe5498b5c27154"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/02_kinetic_industry.snbt"
+hash = "be04ef49d6ef1299c0509dc2199dd21780f4f10514d04cc40c9a6ca595f7e424"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/03_steel_electric_rail.snbt"
+hash = "8d64164104e833bb4f57c043dbe458a3d1e1fc7db5f593e8a5116a9df150b0a7"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/04_chemical_age.snbt"
+hash = "f5efadd101f19c4652a24043e66b4e44278ad05553a3266ad3b03a7f285c3f52"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/05_network_nuclear.snbt"
+hash = "a78d8a63d7f10e7c2390d71dceefd614c1d295faaf72ed7d5f68e26c29e1f90f"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/06_orbital_preparation.snbt"
+hash = "4d7972b9226f3b7822110ad24f2822dd16fabd958d415ef055c8b386be48a77c"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/07_spaceflight.snbt"
+hash = "4bb80f94db1553d382496152f9b7893ae1706fec6a07c3e08496cc74e18236fa"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/08_twilight_expedition.snbt"
+hash = "9af9c87eb9ebc70f4265f89aebcdc431cf1c455a052a3e190a1223a459be84d9"
+
+[[files]]
+file = "config/ftbquests/quests/lang/en_us/chapters/09_railway_operations.snbt"
+hash = "8a44dfc3aaf5f709618a5596e63cdb5e3f2ff3a7ef7292ef028924f0edfe9532"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapter.snbt"
+hash = "4ff3965c96d9590b0f61c3ec5a49fb9893fec8cc76c05b20062b88862ba38277"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapter_group.snbt"
+hash = "23ff18d11d4a26e2bf527044c8aaaba64b3c053e8f9bc47b35b5e75ec17b6756"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/01_foundation.snbt"
+hash = "2575e01b80110a0eaca5aaa10847a989113d28f84a75aa870d7eb5a929a681ab"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/02_kinetic_industry.snbt"
+hash = "aa1d7859a9a2d6f6460f64216717f69d94066ad1d27efc465b140435cc9edfe6"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/03_steel_electric_rail.snbt"
+hash = "6d191b240ec9e5fee0e4e68804b4b632840158b065609ed855565bfa9647af38"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/04_chemical_age.snbt"
+hash = "311f47704cb22d61bfbc7b4a4a4dec62fa14d32fb5fe471f7759850edddefe91"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/05_network_nuclear.snbt"
+hash = "da9011be65c0dbbc810e1c28a7151fec6ac3f547d4aa0ed3844aeca3d850d522"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/06_orbital_preparation.snbt"
+hash = "55b15c3d3bb4a58f7f946f236810bc6cf6b0dfe4f49b4157153a30ae147767da"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/07_spaceflight.snbt"
+hash = "c4da5deedafaea4122ed3b498bcef6f45a33d06a2aae0a476ed3e50353fc74d3"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/08_twilight_expedition.snbt"
+hash = "75911b7fc64fb5cd6d90dcdef37a5ab57a8e0d241f68e6c94acd58a5df8bb0f5"
+
+[[files]]
+file = "config/ftbquests/quests/lang/ko_kr/chapters/09_railway_operations.snbt"
+hash = "b4639a23370d12a24e3d25fb687eb29e2dd803f68c5304b051e5a3f38c7b8b6f"
+
+[[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
 hash = "99d53650aa4fe6879b6471d80913c1a953ae71a0e7255fdfd94b5afe1af5df89"
 
@@ -547,6 +679,26 @@ hash = "27f03308d1c43903eaecd462e30e39cd8f97be1582a9508ed0aa6588e2ba3a67"
 [[files]]
 file = "kubejs/server_scripts/progression/01_kinetic.js"
 hash = "2173603f81e78ea4a190ea8edf69db2a70df75b8de6de8ed6e849a892f1766cc"
+
+[[files]]
+file = "kubejs/server_scripts/progression/02_industrial.js"
+hash = "f0d5c7fce42f8e910d9b629437d672d14699c9a5166a0316eb633b0bfcb9572c"
+
+[[files]]
+file = "kubejs/server_scripts/progression/03_electrical.js"
+hash = "87ea77c6d64c14745dcb6cae11eea2e8ab1629c6d57f1494d172879d88e51481"
+
+[[files]]
+file = "kubejs/server_scripts/progression/04_chemical.js"
+hash = "bdda09b94703fe45ffd04a93e6ee981fd761b3fcb08af957cbd9775810636775"
+
+[[files]]
+file = "kubejs/server_scripts/progression/05_nuclear.js"
+hash = "f124057cfe902138141e61b0eb866ed621a75c1cdedc981c603782a34e61a488"
+
+[[files]]
+file = "kubejs/server_scripts/progression/06_orbital.js"
+hash = "4992f0c5d993c075140ee020924f665dc1b64275305f59f81a0eba39af51fcc7"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"

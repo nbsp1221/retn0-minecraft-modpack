@@ -1,0 +1,18 @@
+{
+	quest.C105000000000001.title: "The Inscriber"
+	quest.C105000000000001.quest_desc: ["Craft an inscriber. A network begins with processors that can be made deliberately."]
+	quest.C105000000000002.title: "A Calculation Core"
+	quest.C105000000000002.quest_desc: ["Obtain a calculation processor. It is one of the signals that turns parts into a network."]
+	quest.C105000000000003.title: "A Network Controller"
+	quest.C105000000000003.quest_desc: ["Craft an AE2 controller. Make storage and logistics a system you can inspect and extend."]
+	quest.C105000000000004.title: "Pressurized Reaction"
+	quest.C105000000000004.quest_desc: ["Craft a pressurized reaction chamber. Chemical infrastructure can now support high-energy production."]
+	quest.C105000000000005.title: "Ultimate Control"
+	quest.C105000000000005.quest_desc: ["Craft an ultimate control circuit. Nuclear systems require the complete Mekanism circuit chain."]
+	quest.C105000000000006.title: "Nuclear Assembly"
+	quest.C105000000000006.quest_desc: ["Assemble a nuclear mechanism. It is the controlled component that opens reactor construction."]
+	quest.C105000000000007.title: "Fission Structure"
+	quest.C105000000000007.quest_desc: ["Craft fission reactor casing. Build and operate the reactor with Mekanism's safety rules in mind."]
+	quest.C105000000000008.title: "A Product of Fission"
+	quest.C105000000000008.quest_desc: ["Produce a polonium pellet. This proves the nuclear process is operating rather than merely assembled."]
+}

@@ -1,0 +1,8 @@
+{
+	quest.C201000000000001.title: "The Naga's Boundary"
+	quest.C201000000000001.quest_desc: ["Bring back a Naga trophy. The Twilight Forest is an optional expedition with its own progression."]
+	quest.C201000000000002.title: "A Tower's Keeper"
+	quest.C201000000000002.quest_desc: ["Bring back a Lich trophy. Observe the dimension's landmarks before pushing deeper."]
+	quest.C201000000000003.title: "The Hydra's Fire"
+	quest.C201000000000003.quest_desc: ["Bring back a Hydra trophy. This side route tests the expedition team without changing the industrial line."]
+}

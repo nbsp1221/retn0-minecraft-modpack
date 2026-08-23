@@ -1,0 +1,35 @@
+{
+	id: "B100000000000007"
+	group: "A000000000000001"
+	order_index: 6
+	filename: "07_spaceflight"
+	icon: { id: "creatingspace:big_rocket_engine" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C107000000000001"
+			dependencies: ["C106000000000005"]
+			tasks: [{ id: "D107000000000001" type: "item" item: { id: "creatingspace:advanced_spacesuit_helmet", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C107000000000002"
+			dependencies: ["C107000000000001"]
+			tasks: [{ id: "D107000000000002" type: "item" item: { id: "creatingspace:big_rocket_engine", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C107000000000003"
+			dependencies: ["C107000000000002"]
+			tasks: [{ id: "D107000000000003" type: "item" item: { id: "creatingspace:space_food", count: 1 } }]
+			rewards: []
+		}
+	]
+}

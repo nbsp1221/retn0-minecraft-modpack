@@ -1,0 +1,75 @@
+{
+	id: "B100000000000005"
+	group: "A000000000000001"
+	order_index: 4
+	filename: "05_network_nuclear"
+	icon: { id: "ae2:controller" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C105000000000001"
+			dependencies: ["C104000000000005"]
+			tasks: [{ id: "D105000000000001" type: "item" item: { id: "ae2:inscriber", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C105000000000002"
+			dependencies: ["C105000000000001"]
+			tasks: [{ id: "D105000000000002" type: "item" item: { id: "ae2:calculation_processor", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C105000000000003"
+			dependencies: ["C105000000000002"]
+			tasks: [{ id: "D105000000000003" type: "item" item: { id: "ae2:controller", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C105000000000004"
+			dependencies: ["C105000000000003"]
+			tasks: [{ id: "D105000000000004" type: "item" item: { id: "mekanism:pressurized_reaction_chamber", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C105000000000005"
+			dependencies: ["C105000000000004"]
+			tasks: [{ id: "D105000000000005" type: "item" item: { id: "mekanism:ultimate_control_circuit", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C105000000000006"
+			dependencies: ["C105000000000005"]
+			tasks: [{ id: "D105000000000006" type: "item" item: { id: "kubejs:nuclear_mechanism", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 18.0d
+			y: 0.0d
+			id: "C105000000000007"
+			dependencies: ["C105000000000006"]
+			tasks: [{ id: "D105000000000007" type: "item" item: { id: "mekanismgenerators:fission_reactor_casing", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 21.0d
+			y: 0.0d
+			id: "C105000000000008"
+			dependencies: ["C105000000000007"]
+			tasks: [{ id: "D105000000000008" type: "item" item: { id: "mekanism:pellet_polonium", count: 1 } }]
+			rewards: []
+		}
+	]
+}

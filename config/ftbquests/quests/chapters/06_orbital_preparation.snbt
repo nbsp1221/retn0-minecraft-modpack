@@ -1,0 +1,59 @@
+{
+	id: "B100000000000006"
+	group: "A000000000000001"
+	order_index: 5
+	filename: "06_orbital_preparation"
+	icon: { id: "creatingspace:rocket_engineer_table" }
+	default_quest_shape: ""
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "C106000000000006"
+			dependencies: ["C105000000000008"]
+			tasks: [{ id: "D106000000000006" type: "item" item: { id: "kubejs:orbital_mechanism", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "C106000000000001"
+			dependencies: ["C106000000000006"]
+			tasks: [{ id: "D106000000000001" type: "item" item: { id: "creatingspace:rocket_engineer_table", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "C106000000000002"
+			dependencies: ["C106000000000001"]
+			tasks: [{ id: "D106000000000002" type: "item" item: { id: "creatingspace:rocket_casing", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 9.0d
+			y: 0.0d
+			id: "C106000000000003"
+			dependencies: ["C106000000000002"]
+			tasks: [{ id: "D106000000000003" type: "item" item: { id: "creatingspace:rocket_engine", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "C106000000000004"
+			dependencies: ["C106000000000003"]
+			tasks: [{ id: "D106000000000004" type: "item" item: { id: "creatingspace:basic_spacesuit_helmet", count: 1 } }]
+			rewards: []
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "C106000000000005"
+			dependencies: ["C106000000000004"]
+			tasks: [{ id: "D106000000000005" type: "item" item: { id: "creatingspace:rocket_controls", count: 1 } }]
+			rewards: []
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+	quest.C101000000000001.title: "Find a Timberline"
+	quest.C101000000000001.quest_desc: ["Collect a log. Every machine starts with a workable material."]
+	quest.C101000000000002.title: "A Place to Work"
+	quest.C101000000000002.quest_desc: ["Craft a crafting table. Keep a dependable work surface near camp."]
+	quest.C101000000000003.title: "Controlled Heat"
+	quest.C101000000000003.quest_desc: ["Craft a furnace. Reliable heat is the first industrial process."]
+	quest.C101000000000004.title: "First Iron"
+	quest.C101000000000004.quest_desc: ["Smelt an iron ingot. Iron carries the first transition from survival to industry."]
+	quest.C101000000000005.title: "The First Alloy"
+	quest.C101000000000005.quest_desc: ["Obtain an andesite alloy. This is the first material that opens Create's kinetic workshop."]
+}
