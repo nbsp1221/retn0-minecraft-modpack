@@ -17,7 +17,7 @@ from pack_paths import pack_root
 
 SUPPORTED_MINECRAFT = "1.21.1"
 OPTIONS_VERSION = 3955
-SERVER_NAME = "retn0 Minecraft Modpack"
+SERVER_NAME = "retn0 Minecraft Server"
 SERVER_ADDRESS = "minecraft.retn0.dev"
 
 
