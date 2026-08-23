@@ -30,6 +30,7 @@ services:
       MOTD: retn0 Minecraft Server
       DIFFICULTY: hard
       TZ: Asia/Seoul
+      ONLINE_MODE: "true"
       ENFORCE_SECURE_PROFILE: "true"
       ENABLE_WHITELIST: "true"
       ENFORCE_WHITELIST: "true"
