@@ -21,16 +21,17 @@ python scripts/validate-export.py /tmp/retn0-industrial-progression.mrpack
 
 ## 전용 서버
 
-`compose.yaml`은 로컬 QA와 소규모 전용 서버 설치 경로를 재현한다.
+`compose.yaml`은 QA와 초대한 플레이어를 위한 소규모 전용 서버 설치 경로를 재현한다.
 
 ```bash
 docker compose up -d
 python scripts/qa-smoke.py
 ```
 
-기본 포트는 외부가 아닌 `127.0.0.1:25565`에만 바인딩된다.
-다른 컴퓨터의 접속을 받으려면 운영 환경에서 포트 바인딩을 명시적으로 변경해야 한다.
-서버 주소, 백업, 접근 제어와 자원 제한도 팩이 강제하지 않으며 운영자가 별도로 구성한다.
+Minecraft Java 기본 TCP 포트 `25565`는 호스트의 모든 인터페이스에 바인딩된다.
+서버는 온라인 계정 인증, 보안 프로필과 화이트리스트를 강제하므로 공개 전에 허용할 Java 프로필 이름을 등록해야 한다.
+RCON과 내부 packwiz 배포 서버는 호스트 포트로 게시하지 않는다.
+공유기 포트포워딩, DNS, 백업 보존과 호스트 방화벽은 운영 환경에서 별도로 구성한다.
 
 ## 검증
 

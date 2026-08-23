@@ -22,8 +22,14 @@ services:
       NEOFORGE_VERSION: "21.1.248"
       PACKWIZ_URL: http://packwiz-server/pack.toml
       MEMORY: 12G
+      MOTD: retn0 Minecraft Modpack
+      ONLINE_MODE: "true"
+      ENFORCE_SECURE_PROFILE: "true"
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      ENABLE_QUERY: "false"
     ports:
-      - "127.0.0.1:25565:25565"
+      - "25565:25565"
     volumes:
       - qa-server-data:/data
     depends_on:
