@@ -2354,7 +2354,7 @@ def parser() -> argparse.ArgumentParser:
 
     validate_parser = subparsers.add_parser(
         "validate",
-        help="validate syntax, IDs, graph, localization, and layout invariants",
+        help="validate syntax, IDs, graph, localization, and mechanical invariants",
     )
     validate_parser.add_argument("target", type=Path)
     validate_parser.add_argument("--require-locale", action="append", default=[])
@@ -2394,7 +2394,7 @@ def parser() -> argparse.ArgumentParser:
 
     layout_parser = subparsers.add_parser(
         "compare-layout",
-        help="compare quest graph spacing with an explicitly selected benchmark chapter",
+        help="report spacing metrics for a target and benchmark without judging UI quality",
     )
     layout_parser.add_argument("target", type=Path)
     layout_parser.add_argument("reference", type=Path)
@@ -2403,7 +2403,7 @@ def parser() -> argparse.ArgumentParser:
     layout_parser.set_defaults(func=command_compare_layout)
 
     render_parser = subparsers.add_parser(
-        "render", help="render an HTML quest graph preview"
+        "render", help="render an approximate diagnostic HTML graph preview"
     )
     render_parser.add_argument("chapter", type=Path)
     render_parser.add_argument("--output", type=Path, required=True)

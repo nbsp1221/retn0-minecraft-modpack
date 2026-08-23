@@ -1,59 +1,71 @@
 ---
 name: manage-ftb-quests
-description: Safely inspect, validate, visualize, author, and compile Java Edition FTB Quests SNBT for Minecraft modpacks. Use for FTB Quests chapters, quest graphs, tasks, rewards, localization, node coordinates, dependency lines, chapter images, SNBT migration, Unnamed quests, or quest UI/UX work. Do not hand-write or regex-edit generated SNBT.
+description: Deterministically parse, normalize, validate, migrate, and compile Java Edition FTB Quests SNBT while preserving caller-authored graph intent. Use for FTB Quests chapters, tasks, rewards, localization, persistent IDs, dependencies, coordinates, shapes, control points, SNBT migration, Unnamed quests, or runtime equivalence. This skill does not choose quest content, progression, layout, rewards, or UI/UX.
 ---
 
 # Manage FTB Quests
 
-Use the bundled deterministic tool at `scripts/quest_tool.py`. Run it through the repository's locked Python environment:
+Use the bundled deterministic tool at `scripts/quest_tool.py` through the repository's locked Python environment:
 
 ```bash
 uv sync --frozen
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py --help
 ```
 
-Treat YAML intent and generated SNBT as separate layers. Never hand-write, regex-edit, or silently normalize generated SNBT.
+## Responsibility boundary
 
-Stop if `doctor` reports an unsupported FTB Quests version. If it reports nested localization for the supported profile, migrate into a new staging root and validate the result before replacing anything:
+Treat the calling agent's authored intent as input, not something this skill may invent or approve.
 
-```bash
-uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py migrate-localization <current-quest-root> --output <new-staging-root> --require-locale en_us --require-locale ko_kr
-```
+The calling agent owns:
 
-## Inspect and validate
+- quest content, progression, tasks, rewards, and balance;
+- benchmark selection and interpretation;
+- graph topology, node coordinates, shapes, sizes, visibility, and dependency routing;
+- UI/UX judgment and final acceptance.
 
-Read `pack.toml` and the exact FTB Quests `.pw.toml`, then run:
+This skill and its tools own:
+
+- exact SNBT parsing and typed round trips;
+- lossless graph inspection and intermediate representations;
+- deterministic IDs, references, localization keys, and numeric types;
+- mechanical schema, resource, graph-integrity, and runtime-equivalence checks;
+- deterministic compilation of explicit intent into staging output.
+
+Never infer that a graph is well designed because parsing, compilation, startup, rendering, or layout statistics succeed. `render` and `compare-layout` produce diagnostic evidence only. They neither emulate the complete client UI nor approve a layout.
+
+## Inspect without reinterpretation
+
+Read `pack.toml`, the exact FTB Quests `.pw.toml`, and [schema.md](references/schema.md). Stop if `doctor` reports an unsupported FTB Quests version.
 
 ```bash
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py doctor <pack-root>
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py inspect <quest-root-or-chapter> --locale en_us --locale ko_kr
-uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py validate <quest-root-or-chapter> --require-locale en_us --require-locale ko_kr --localization-layout flat
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py roundtrip <quest-root-or-chapter>
-uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py compare-layout <changed-chapter> <approved-benchmark-chapter>
-uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py render <chapter> --output <preview.html>
+uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py export-ir <source.snbt> --output <typed-ir.json>
 ```
 
-Stop on an unsupported FTB Quests version, parser error, invalid signed-long ID, unresolved dependency, cycle, localization mismatch, or typed round-trip failure. Use `export-ir` and `import-ir` for lossless machine transformations of arbitrary SNBT. Do not pass third-party chapters through the authored YAML subset.
+When a task names a benchmark, expose its actual nodes, edges, coordinates, shapes, sizes, visibility flags, and control points to the calling agent. Do not replace structural comparison with density, bounding-box, popularity, or other proxy metrics.
 
-Read [schema.md](references/schema.md) before adding fields. Read [quality-gates.md](references/quality-gates.md) before installing output.
+## Compile explicit intent
 
-## Author and compile
-
-Copy [chapter.example.yaml](assets/chapter.example.yaml) to the pack's authored source area. Preserve semantic keys and released IDs. Compile only into a new staging directory:
+Keep YAML intent and generated SNBT separate. Never hand-write or regex-edit generated SNBT.
 
 ```bash
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py compile <chapter.yaml> --base <current-quest-root> --output <new-staging-root>
 uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py verify-resources <chapter.yaml> --jar <exact-content-jar>
+uv run python .agents/skills/manage-ftb-quests/scripts/quest_tool.py validate <new-staging-root> --require-locale en_us --require-locale ko_kr --localization-layout flat
 ```
 
-Inspect, validate, round-trip, compare against an approved benchmark, render, and verify exact JAR resources before installation. Treat layout ratios as evidence for review, not as universal design thresholds. Run `packwiz refresh` afterward.
+Compile only into a new staging directory. Stop on parser errors, unsupported fields, invalid or duplicate IDs, unresolved references, cycles, localization failures, resource failures, or typed round-trip failures.
+
+Read [mechanical-gates.md](references/mechanical-gates.md) before installing output. Run `packwiz refresh` after installation.
 
 ## Preserve existing work
 
-Treat quest IDs as player-progress identifiers. Preserve explicit imported IDs and stable semantic keys. Never regenerate released IDs randomly.
+Treat quest IDs as player-progress identifiers. Preserve explicit imported IDs and stable semantic keys. Never regenerate released IDs merely to rename or reposition content.
 
-Do not pass an arbitrary third-party or legacy chapter through the authored YAML subset. Use `inspect`, `roundtrip`, `export-ir`, and `import-ir` for lossless inspection and transformation. Keep UI-edited SNBT and YAML from becoming competing sources of truth.
+Do not pass arbitrary third-party or UI-edited chapters through the authored YAML subset. Use `inspect`, `roundtrip`, `export-ir`, and `import-ir` for lossless inspection or transformation. Never silently drop unknown fields, dependencies, tasks, rewards, images, links, or localization.
 
-Stop on parser errors, unknown references, unsupported fields, or runtime reload errors. Never silently drop dependencies, replace invalid tasks, remove unknown fields, or overwrite the original quest directory.
+Use `migrate-localization` and `migrate-ids` only in staging and only for the mechanical defects they name. Validate the entire staged quest root before replacement.
 
-Static validation is necessary but not sufficient. Load staged quests with the exact disposable server, stop it cleanly, copy the saved quest root, and require `runtime-diff` to pass. Review the real client UI last; server and static checks cannot prove visual quality.
+Runtime startup proves loadability, not design quality. Require `runtime-diff` when runtime preservation matters; it proves semantic equivalence only.
