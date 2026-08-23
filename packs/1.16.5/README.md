@@ -9,15 +9,13 @@ The original ZIP has SHA-256 `d82c89e9fd6c4607f71419179d101540a6b7caee573b49de18
 - Corail Tombstone 6.9.7 uses a Modrinth distribution source whose file has the same SHA-1 as the original CurseForge file.
 - The NaraeChat 0.7.1 JAR from the original overrides is now a client-only packwiz entry pinned to its GitHub release URL and SHA-256.
 - The Smooth Font resource pack is excluded because its author blocks third-party downloads from CurseForge and no official alternative source for the same file was found. Do not bypass its distribution restriction or commit the archive to Git.
-- The original values in `config/immersiveengineering-server.toml` are preserved; only trailing whitespace was normalized.
+- Intentionally customized mod settings and the original CraftTweaker recipe are preserved as minimal pack overrides.
 
 Worlds, player data, server settings, per-user options, and key bindings were absent from the original CurseForge export and are therefore outside the recovery scope.
 
 ## Known limitations
 
-The original Immersive Engineering file contains non-default values, but Forge 1.16.5 stores per-world server configuration under `world/serverconfig/` and supplies defaults for new worlds from `defaultconfigs/`. The recovered file under `config/` did not affect the actual world settings on a clean dedicated server. Moving it to `defaultconfigs/` could change pack balance, so do not move it without a user decision.
-
-A clean Java 8 dedicated server downloaded 70 server-side artifacts, became healthy, and passed both the `Done` marker and RCON `list` checks. The following four existing data definitions nevertheless fail to load:
+A clean Java 8 dedicated server became healthy and passed both the `Done` marker and RCON `list` checks. The following four existing data definitions nevertheless fail to load:
 
 - Twilight Forest's Tinkers' Construct compatibility advancement references the missing `tconstruct:book` item.
 - Thermal's Applied Energistics 2 compatibility recipe references the missing `thermal:ender_pearl_dust` tag.
@@ -26,9 +24,9 @@ A clean Java 8 dedicated server downloaded 70 server-side artifacts, became heal
 
 These failures do not prevent the server from starting, but the affected compatibility advancement, recipes, and tag are unavailable. To prioritize an accurate recovery, they were not automatically corrected by updating or removing mods, patching JARs, or adding another data loader. The strict log audit also fails because its allowlist does not yet cover the thousands of configuration default-correction warnings produced during the first Forge 1.16.5 startup. Do not hide real errors behind a broad exception.
 
-The knowledge registry does not yet contain 38 of this legacy pack's 90 platform projects. As a result, `validate-mod-knowledge.py` fails. Do not treat this pack as a fully reviewed new release until each missing project has been researched against official sources.
+The knowledge registry does not yet contain every project in this legacy pack. As a result, `validate-mod-knowledge.py` fails. Do not treat this pack as a fully reviewed new release until each missing project has been researched against official sources.
 
-Automated validation does not cover launching a graphical client, joining multiplayer, generating a world, or compatibility with an existing world. In particular, the 21 client-only entries and NaraeChat input behavior require direct testing on a Java 8 client.
+Automated validation does not cover launching a graphical client, joining multiplayer, generating a world, or compatibility with an existing world. In particular, client-only entries and NaraeChat input behavior require direct testing on a Java 8 client.
 
 ## Verification
 

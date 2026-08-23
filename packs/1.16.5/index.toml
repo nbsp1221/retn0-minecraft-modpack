@@ -1,6 +1,14 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/additions-common.toml"
+hash = "42ad6daea0b8af0bfe7e6f88f3cb5df46c36a256e6ad9ee90226082e7c4dfc38"
+
+[[files]]
+file = "defaultconfigs/immersiveengineering-server.toml"
+hash = "38867e5590f72019f34393e78ec83f0182e677780935cf3778edcd98eeae8d0d"
+
+[[files]]
 file = "mods/advancement-plaques.pw.toml"
 hash = "4aca9f4d91b1e4d53a61a65939e0613230f95c8d9804b28aa274e35331c75ebe"
 metafile = true
@@ -108,6 +116,11 @@ metafile = true
 [[files]]
 file = "mods/crafting-tweaks.pw.toml"
 hash = "586883e0e232116f6804de5bb29f28f8a0c30a19087f4b16804a32f6672b89fd"
+metafile = true
+
+[[files]]
+file = "mods/crafttweaker.pw.toml"
+hash = "c2317ffb6d37f76682c2bb957eb37548ddefb340529479cf08a0704144433e77"
 metafile = true
 
 [[files]]
@@ -454,3 +467,7 @@ metafile = true
 file = "mods/xnet.pw.toml"
 hash = "6ceb528434d767892cba0a3fcc0c4228eaf212b0f80ef633d6ae9308005f5a5a"
 metafile = true
+
+[[files]]
+file = "scripts/main.zs"
+hash = "782769de6e3ed12ad1fd0f875230e1a23109ca7773f49623efd59b95a859b495"
