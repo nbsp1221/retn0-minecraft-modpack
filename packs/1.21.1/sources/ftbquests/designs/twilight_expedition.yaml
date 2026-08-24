@@ -1,0 +1,1783 @@
+schema_version: 1
+artifact: modpack-quest-design
+chapter:
+  key: twilight_expedition
+  title:
+    en_us: The Twilight Forest
+    ko_kr: 황혼의 숲
+  campaign_role: optional-exploration
+  target_players: 2-4 player shared progression
+  entry_state: The team can obtain a diamond and construct the standard Twilight Forest portal.
+  player_promise: A readable expedition map that follows the dimension's intended boss and biome progression while surfacing
+    useful discoveries.
+  exit_capability: The team reaches the unfinished Final Castle, understands the complete implemented progression, and may
+    pursue optional collections.
+  main_or_optional: optional
+benchmarks:
+- pack: All the Mods 10
+  chapter: twilight_forest
+  artifact_revision: 2aa4377517a1c55b87790566e564ec08e3a8b96f
+  observed_pattern: A single left-to-right boss route with compact item and equipment branches positioned around the relevant
+    milestone.
+  adoption: copy-with-pack-specific-reward-adaptation
+  rationale: The benchmark uses the exact Twilight Forest 4.8.3345 artifact installed by this pack and already provides a
+    clear, complete exploration map.
+visual_grammar:
+  reading_direction: left-to-right
+  role_styles:
+    orientation:
+      shape: octagon
+      size: 1.5
+    main-progression:
+      shape: chapter-default
+      size: 1.0
+    equipment-and-discovery:
+      shape: diamond
+      size: 1.0
+    special-challenge:
+      shape: hexagon-or-rsquare
+      size: 1.0
+    collection-finale:
+      shape: gear
+      size: 1.0
+  clusters:
+  - key: main-progression
+    purpose: Follow the dimension's implemented biome and boss locks.
+  - key: optional-discovery
+    purpose: Expose equipment, maps, tools, food, and collections near the point they become relevant.
+  line_policy: Preserve ATM 10 topology and coordinates exactly; omit only unavailable decorative images.
+quests:
+- key: enter_twilight
+  title:
+    en_us: Welcome to the &9Twilight Forest&r!
+    ko_kr: '&9황혼의 숲&r에 오신 것을 환영합니다!'
+  role: orientation
+  cluster: main-progression
+  player_goal: Complete twilightforest:root.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites: []
+  unlocks:
+  - twilight_hunter
+  - twilight_cuisine
+  - defeat_naga
+  - steeleaf_armor
+  - ironwood_armor
+  - questing_ram
+  - charm_of_life_1
+  - peacock_feather_fan
+  - ice_bow
+  - ender_bow
+  - ore_magnet
+  - glass_sword
+  - ice_sword
+  - moonworm_queen
+  - transformation_powder
+  required: true
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: advancement
+    limitation: The advancement directly records entry into the dimension.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: orientation
+    position:
+    - 0.0
+    - 0.0
+    shape: octagon
+    size: 1.5
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: twilight_hunter
+  title:
+    en_us: The Silence of the Forest
+    ko_kr: 숲의 고요함
+  role: optional
+  cluster: optional-discovery
+  player_goal: Complete twilightforest:twilight_hunter.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks:
+  - raven_feather
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: advancement
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 0.0
+    - -1.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: final_castle
+  title:
+    en_us: '&cThe Final Boss'
+    ko_kr: '&c최종 보스'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:pink_castle_door, twilightforest:yellow_castle_door, twilightforest:blue_castle_door,
+    twilightforest:violet_castle_door.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - thorn_rose
+  unlocks:
+  - magic_saplings
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 16.5
+    - 5.5
+    shape: rsquare
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: twilight_cuisine
+  title:
+    en_us: Fancy Noms
+    ko_kr: 화려한 냠냠
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:raw_venison, twilightforest:cooked_venison, twilightforest:maze_wafer, twilightforest:raw_meef,
+    twilightforest:cooked_meef, twilightforest:meef_stroganoff, twilightforest:hydra_chop, twilightforest:experiment_115 and
+    complete twilightforest:twilight_dinner.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item, item, item, item, item, advancement
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.0
+    - 3.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: raven_feather
+  title:
+    en_us: '&8Raven Feathers'
+    ko_kr: '&8까마귀 깃털'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:raven_feather.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - twilight_hunter
+  unlocks:
+  - magic_map_focus
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 1.0
+    - -2.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: magic_saplings
+  title:
+    en_us: '&aThe Real Final Boss'
+    ko_kr: '&a진짜 최종 보스'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:time_sapling, twilightforest:sorting_sapling, twilightforest:mining_sapling, twilightforest:transformation_sapling.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - final_castle
+  unlocks: []
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 14.0
+    - 5.5
+    shape: gear
+    size: 3.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_naga
+  title:
+    en_us: '&2Evening The Scales'
+    ko_kr: '&2나가 사냥꾼'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:naga_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - enter_twilight
+  unlocks:
+  - defeat_lich
+  - naga_scale_armor
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 1.5
+    - 0.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_lich
+  title:
+    en_us: '&eBring out your Dead'
+    ko_kr: '&e리치 사냥꾼'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:lich_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_naga
+  unlocks:
+  - twilight_scepter
+  - lifedrain_scepter
+  - zombie_scepter
+  - fortification_scepter
+  - enter_swamp
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 3.0
+    - 1.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_minoshroom
+  title:
+    en_us: '&cMighty Meef Stroganoff'
+    ko_kr: '&c강력한 미프 스트로가노프'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:minoshroom_trophy, twilightforest:meef_stroganoff.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - enter_swamp
+  unlocks:
+  - defeat_hydra
+  - minotaur_axe
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 8.5
+    - 1.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_hydra
+  title:
+    en_us: '&9Hydra Slayer'
+    ko_kr: '&9히드라 사냥꾼'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:hydra_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_minoshroom
+  unlocks:
+  - defeat_knight_phantoms
+  - fiery_armor
+  - fiery_tools
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 10.0
+    - -0.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_knight_phantoms
+  title:
+    en_us: '&2The Dark Forest'
+    ko_kr: '&2어두운 숲'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:knight_phantom_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_hydra
+  unlocks:
+  - defeat_ur_ghast
+  - phantom_armor
+  - knightmetal_armor
+  - knightmetal_tools
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 11.5
+    - -2.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_ur_ghast
+  title:
+    en_us: '&cTears of Fire'
+    ko_kr: '&c불의 눈물'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:ur_ghast_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_knight_phantoms
+  unlocks:
+  - defeat_alpha_yeti
+  - vanishing_blocks
+  - carminite_machines
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 14.0
+    - -2.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_alpha_yeti
+  title:
+    en_us: To the Snow Biomes!
+    ko_kr: 눈 생물 군계로!
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:alpha_yeti_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_ur_ghast
+  unlocks:
+  - defeat_snow_queen
+  - yeti_armor
+  - arctic_armor
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 16.5
+    - -2.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: defeat_snow_queen
+  title:
+    en_us: '&bClear Skies'
+    ko_kr: '&b맑은 하늘'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:snow_queen_trophy.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_alpha_yeti
+  unlocks:
+  - triple_bow
+  - seeker_bow
+  - find_giants
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 18.0
+    - -0.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: lamp_of_cinders
+  title:
+    en_us: '&6Lamp of Cinders'
+    ko_kr: '&6재의 램프'
+  role: milestone
+  cluster: main-progression
+  player_goal: Acquire twilightforest:lamp_of_cinders.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - giant_pickaxe
+  unlocks:
+  - thorn_rose
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The trophy or progression item proves team possession, not which teammate defeated the boss.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: milestone
+    position:
+    - 19.5
+    - 4.5
+    shape: hexagon
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: giant_pickaxe
+  title:
+    en_us: '&8Giant''s Pickaxe'
+    ko_kr: '&8거인의 곡괭이'
+  role: teach
+  cluster: main-progression
+  player_goal: Acquire twilightforest:giant_pickaxe.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - find_giants
+  unlocks:
+  - lamp_of_cinders
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: Item ownership proves acquisition and shared-team progress, not the exact route used to obtain it.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: teach
+    position:
+    - 19.5
+    - 2.5999999999999996
+    shape: pentagon
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: naga_scale_armor
+  title:
+    en_us: '&2Naga Scale Armor'
+    ko_kr: '&2나가 비늘 갑옷'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:naga_chestplate, twilightforest:naga_leggings.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_naga
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 1.5
+    - -1.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: twilight_scepter
+  title:
+    en_us: '&9Scepter of Twilight'
+    ko_kr: '&9황혼의 지배'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:twilight_scepter.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_lich
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 2.5
+    - 2.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: lifedrain_scepter
+  title:
+    en_us: '&cScepter of Life Draining'
+    ko_kr: '&c생명의 지배 지팡이'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:lifedrain_scepter.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_lich
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 2.0
+    - 2.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: zombie_scepter
+  title:
+    en_us: '&2Zombie Scepter'
+    ko_kr: '&2불사의 지배'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:zombie_scepter.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_lich
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 4.0
+    - 2.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: fortification_scepter
+  title:
+    en_us: '&6Scepter of Fortification'
+    ko_kr: '&6무장의 지배'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:fortification_scepter.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_lich
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 3.5
+    - 2.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: enter_swamp
+  title:
+    en_us: '&2To the Swamps!'
+    ko_kr: '&2늪으로!'
+  role: teach
+  cluster: main-progression
+  player_goal: Acquire twilightforest:maze_map, twilightforest:raw_meef.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_lich
+  unlocks:
+  - defeat_minoshroom
+  - charm_of_keeping_1
+  - mazebreaker
+  - ore_map
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: Item ownership proves acquisition and shared-team progress, not the exact route used to obtain it.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: teach
+    position:
+    - 6.0
+    - 1.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: magic_map
+  title:
+    en_us: '&eMagic Map'
+    ko_kr: '&e마법의 지도'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:magic_map.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - magic_map_focus
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 3.5
+    - -1.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: steeleaf_armor
+  title:
+    en_us: '&2Steeleaf Armor'
+    ko_kr: '&2강철잎 갑옷'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:steeleaf_helmet, twilightforest:steeleaf_chestplate, twilightforest:steeleaf_leggings,
+    twilightforest:steeleaf_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 15.5
+    - 1.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ironwood_armor
+  title:
+    en_us: '&6Ironwood Armor'
+    ko_kr: '&6아이언우드 갑옷'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ironwood_helmet, twilightforest:ironwood_chestplate, twilightforest:ironwood_leggings,
+    twilightforest:ironwood_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 12.5
+    - 1.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: fiery_armor
+  title:
+    en_us: '&cFiery Armor'
+    ko_kr: '&c파이어리 갑옷'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:fiery_helmet, twilightforest:fiery_chestplate, twilightforest:fiery_leggings, twilightforest:fiery_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_hydra
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 9.0
+    - -0.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: phantom_armor
+  title:
+    en_us: '&2Phantom Armor'
+    ko_kr: '&2팬텀 갑옷'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:phantom_helmet, twilightforest:phantom_chestplate.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_knight_phantoms
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 11.5
+    - -3.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: knightmetal_armor
+  title:
+    en_us: Knightmetal Armor
+    ko_kr: 기사금속 갑옷
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:knightmetal_helmet, twilightforest:knightmetal_chestplate, twilightforest:knightmetal_leggings,
+    twilightforest:knightmetal_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_knight_phantoms
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 11.0
+    - -3.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: questing_ram
+  title:
+    en_us: '&cQ&6u&ee&2s&3t&9i&5n&cg &6R&ea&2m'
+    ko_kr: '&c무&6지&e개 &2숫&3양'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:quest_ram_trophy.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 0.0
+    - 1.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: charm_of_life_1
+  title:
+    en_us: '&cCharm of Life I'
+    ko_kr: '&c생명의 부적 I'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:charm_of_life_1.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks:
+  - charm_of_life_2
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.0
+    - 0.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: charm_of_life_2
+  title:
+    en_us: '&eCharm of Life II'
+    ko_kr: '&e생명의 부적 II'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:charm_of_life_2.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - charm_of_life_1
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.0
+    - 1.5
+    shape: diamond
+    size: 1.5
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: charm_of_keeping_1
+  title:
+    en_us: '&6Charm of Keeping I'
+    ko_kr: '&6보존의 부적 I'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:charm_of_keeping_1.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_swamp
+  unlocks:
+  - charm_of_keeping_2
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 5.5
+    - 0.10000000000000009
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: charm_of_keeping_2
+  title:
+    en_us: '&fCharm of Keeping II'
+    ko_kr: '&f보존의 부적 II'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:charm_of_keeping_2.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - charm_of_keeping_1
+  unlocks:
+  - charm_of_keeping_3
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 6.5
+    - 0.10000000000000009
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: charm_of_keeping_3
+  title:
+    en_us: '&eCharm of Keeping III'
+    ko_kr: '&e보존의 부적 III'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:charm_of_keeping_3.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - charm_of_keeping_2
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 6.0
+    - -0.5
+    shape: diamond
+    size: 1.25
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: peacock_feather_fan
+  title:
+    en_us: '&dPeacock Feather Fan'
+    ko_kr: '&d공작깃털 부채'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:peacock_feather_fan.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 13.5
+    - 2.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: yeti_armor
+  title:
+    en_us: Yeti Armor
+    ko_kr: 예티 갑옷
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:yeti_helmet, twilightforest:yeti_chestplate, twilightforest:yeti_leggings, twilightforest:yeti_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_alpha_yeti
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 17.0
+    - -3.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: arctic_armor
+  title:
+    en_us: '&6Arctic Armor'
+    ko_kr: '&6극지 방어구'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:arctic_helmet, twilightforest:arctic_chestplate, twilightforest:arctic_leggings, twilightforest:arctic_boots.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_alpha_yeti
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 16.0
+    - -3.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: mazebreaker
+  title:
+    en_us: '&6Mazebreaker'
+    ko_kr: '&6미로 파괴자'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:mazebreaker_pickaxe.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_swamp
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 6.5
+    - 2.0
+    shape: hexagon
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: triple_bow
+  title:
+    en_us: '&dTri-Bow'
+    ko_kr: '&d삼연활'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:triple_bow.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_snow_queen
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 19.0
+    - -0.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: seeker_bow
+  title:
+    en_us: '&aSeeker Bow'
+    ko_kr: '&a유도 활'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:seeker_bow.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_snow_queen
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 18.0
+    - -1.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ice_bow
+  title:
+    en_us: '&bIce Bow'
+    ko_kr: '&b얼음 활'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ice_bow.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 15.0
+    - 1.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ender_bow
+  title:
+    en_us: '&3Ender Bow'
+    ko_kr: '&3엔더 활'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ender_bow.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 13.0
+    - 1.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ore_magnet
+  title:
+    en_us: '&cOre Magnet'
+    ko_kr: '&c광석 자석'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ore_magnet.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 13.0
+    - 2.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: glass_sword
+  title:
+    en_us: '&7Glass Sword'
+    ko_kr: '&7유리 검'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:glass_sword.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 13.5
+    - 0.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ice_sword
+  title:
+    en_us: '&3Ice Sword'
+    ko_kr: '&3얼음 검'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ice_sword.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.5
+    - 0.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: moonworm_queen
+  title:
+    en_us: '&6Moonworm Queen'
+    ko_kr: '&6월충 여왕'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:moonworm_queen.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.5
+    - 2.5
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: transformation_powder
+  title:
+    en_us: '&dTransformation Powder'
+    ko_kr: '&d변환의 가루'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:transformation_powder.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_twilight
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 15.0
+    - 2.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: ore_map
+  title:
+    en_us: '&eOre Map'
+    ko_kr: '&e광석 지도'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:ore_map.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - enter_swamp
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 5.5
+    - 2.0
+    shape: hexagon
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: magic_map_focus
+  title:
+    en_us: '&eMagic Map Focus'
+    ko_kr: '&e마법의 지도 깃털'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:magic_map_focus.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - raven_feather
+  unlocks:
+  - magic_map
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 2.5
+    - -2.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: fiery_tools
+  title:
+    en_us: '&cFiery Tools'
+    ko_kr: '&c파이어리 도구'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:fiery_sword, twilightforest:fiery_pickaxe.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_hydra
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 10.0
+    - -1.5
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: minotaur_axe
+  title:
+    en_us: '&bMinotaur Axe'
+    ko_kr: '&b미노타우르스의 도끼'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:diamond_minotaur_axe.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_minoshroom
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 8.5
+    - 2.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: knightmetal_tools
+  title:
+    en_us: Knightmetal Tools
+    ko_kr: 기사금속 도구
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:knightmetal_sword, twilightforest:knightmetal_pickaxe, twilightforest:knightmetal_axe,
+    twilightforest:block_and_chain, twilightforest:knightmetal_shield.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_knight_phantoms
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item, item, item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 12.0
+    - -3.0
+    shape: diamond
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: vanishing_blocks
+  title:
+    en_us: '&cReappearing \& Vanishing Blocks'
+    ko_kr: '&c구현 \\\& 은폐 블록'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:reappearing_block, twilightforest:vanishing_block.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_ur_ghast
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 14.5
+    - -3.0
+    shape: rsquare
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: carminite_machines
+  title:
+    en_us: '&cCarminite Builders & Reactors'
+    ko_kr: '&c카미나이트 구축기와 반응기'
+  role: optional
+  cluster: optional-discovery
+  player_goal: Acquire twilightforest:carminite_builder, twilightforest:carminite_reactor.
+  rationale: Surfaces an optional tool, equipment set, collection, or discovery beside the progression point where it becomes
+    relevant.
+  prerequisites:
+  - defeat_ur_ghast
+  unlocks: []
+  required: false
+  completion_proof:
+    class: direct
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: The tasks prove possession or the named advancement only.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: optional
+    position:
+    - 13.5
+    - -3.0
+    shape: rsquare
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: find_giants
+  title:
+    en_us: Visiting the Giants
+    ko_kr: 거인들을 만나러 가다
+  role: teach
+  cluster: main-progression
+  player_goal: Acquire twilightforest:magic_beans, twilightforest:uberous_soil.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - defeat_snow_queen
+  unlocks:
+  - giant_pickaxe
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item, item
+    limitation: Item ownership proves acquisition and shared-team progress, not the exact route used to obtain it.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: teach
+    position:
+    - 19.5
+    - 1.0
+    shape: chapter-default
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+- key: thorn_rose
+  title:
+    en_us: Every Thorn has its Rose
+    ko_kr: 모든 가시에는 장미가 있다
+  role: teach
+  cluster: main-progression
+  player_goal: Acquire twilightforest:thorn_rose.
+  rationale: Represents one implemented step in the dimension's biome and boss progression.
+  prerequisites:
+  - lamp_of_cinders
+  unlocks:
+  - final_castle
+  required: true
+  completion_proof:
+    class: proxy
+    intended_evidence: Complete the exact advancement or acquire every listed item.
+    ftb_task_intent: item
+    limitation: Item ownership proves acquisition and shared-team progress, not the exact route used to obtain it.
+  reward:
+    purpose: celebration
+    intent: A small fixed XP reward only; ATM-specific random and material rewards are excluded.
+    balance_risk: low
+  presentation:
+    visual_role: teach
+    position:
+    - 18.0
+    - 5.5
+    shape: heart
+    size: 1.0
+    benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
+review:
+  gameplay_gate: pass
+  representation_gate: pass-with-documented-item-proxies
+  reward_gate: pass-after-removing-atm-specific-random-and-material-rewards
+  visual_gate: pass-exact-atm-geometry-and-side-by-side-render
+  localization_gate: pass-static-bilingual-validation-and-rendered-title-review
+  unresolved_player_tests:
+  - Whether shared-team item detection feels timely during real multiplayer progression.
+  - Whether the reduced XP rewards feel visible without affecting the industrial campaign economy.

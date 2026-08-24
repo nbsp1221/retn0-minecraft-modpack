@@ -46,7 +46,7 @@ hash = "526ed59af870bcc316062731a3ed242e132da7c0937c6dbd79d18ac86b7e47bf"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
-hash = "59c5c085ce277e8b235c1705a638f4277d54d745d79b4562447776a81f7763f2"
+hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
@@ -58,11 +58,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "5bcfad20f3cab305cdfb609f3758833e13c8e0e085176245cd6c1cf4b9c7ec38"
+hash = "2cc749481732f3750fb6b7153558c2688b415447b1bce002c65c58f6875b4b45"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "bef24643f7aee3c6e2b5e895abf772a7567d69def85a1aea0a81d98cd3352b2e"
+hash = "1c1c6c39b90616b9c960a75e05e7921e5fdf0002697331183ef2479131eaabfd"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
