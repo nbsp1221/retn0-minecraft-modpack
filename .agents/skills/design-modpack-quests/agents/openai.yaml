@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Modpack Quests"
+  short_description: "Design evidence-based Minecraft quest campaigns"
+  default_prompt: "Use $design-modpack-quests to design and review an evidence-based FTB Quests chapter before compiling it."

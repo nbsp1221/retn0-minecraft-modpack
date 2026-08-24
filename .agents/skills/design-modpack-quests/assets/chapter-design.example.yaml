@@ -1,0 +1,126 @@
+schema_version: 1
+artifact: modpack-quest-design
+
+chapter:
+  key: kinetic_industry
+  title:
+    en_us: The Kinetic Workshop
+    ko_kr: 동력 작업장
+  campaign_role: main-era
+  target_players: 2-4 player shared progression
+  entry_state: The team has basic materials but no reliable mechanical production.
+  player_promise: Turn hand-built parts into a connected kinetic workshop.
+  exit_capability: Sustain a useful Create production line and explain its power and material flow.
+  main_or_optional: main
+
+benchmarks:
+  - pack: CABIN
+    chapter: stage_1
+    artifact_revision: record-at-research-time
+    observed_pattern: Acquisition tasks are paired with explicit player confirmation of construction or use.
+    adoption: adapt
+    rationale: Possession alone does not prove that a machine was integrated into a line.
+
+visual_grammar:
+  reading_direction: left-to-right
+  role_styles:
+    orientation: { shape: circle, size: 1.25 }
+    teach: { shape: circle, size: 1.0 }
+    practice: { shape: square, size: 1.0 }
+    prove: { shape: hexagon, size: 1.25 }
+    milestone: { shape: gear, size: 2.0 }
+    optional: { shape: diamond, size: 0.8 }
+  clusters:
+    - key: power
+      purpose: Generate and distribute rotational force.
+    - key: processing
+      purpose: Transform materials with connected machines.
+  line_policy: Keep the main route forward; route optional branches outside the critical path.
+
+quests:
+  - key: harness_water
+    title:
+      en_us: Harness Water
+      ko_kr: 물의 힘
+    role: teach
+    cluster: power
+    player_goal: Build a water-powered rotational source and connect a shaft.
+    rationale: Establishes the chapter's power language before processing machines appear.
+    prerequisites: []
+    unlocks: [press_first_batch]
+    required: true
+    completion_proof:
+      class: confirmation
+      intended_evidence: A placed water wheel drives a connected shaft.
+      ftb_task_intent: A precise manual confirmation after the construction instructions.
+      limitation: FTB Quests does not reliably inspect the complete kinetic network layout.
+    reward:
+      purpose: none
+      intent: null
+      balance_risk: none
+    presentation:
+      visual_role: chapter-entry
+      icon_intent: create:water_wheel
+      relative_position: [0, 0]
+      benchmark_evidence: CABIN stage_1 teaching cluster
+
+  - key: press_first_batch
+    title:
+      en_us: Press the First Batch
+      ko_kr: 첫 묶음 압착
+    role: prove
+    cluster: processing
+    player_goal: Produce a useful batch of sheets with a Mechanical Press.
+    rationale: Moves beyond owning the machine and creates material for the next project.
+    prerequisites: [harness_water]
+    unlocks: [workshop_milestone]
+    required: true
+    completion_proof:
+      class: proxy
+      intended_evidence: The workshop can repeatedly press metal.
+      ftb_task_intent: Submit a recipe-derived batch of sheets.
+      limitation: Item submission cannot prove which machine produced the sheets.
+    reward:
+      purpose: teaching-support
+      intent: Return a small non-progression consumable only if the submission consumes items.
+      balance_risk: low
+    presentation:
+      visual_role: production-proof
+      icon_intent: create:mechanical_press
+      relative_position: [4, 0]
+      benchmark_evidence: CABIN stage_1 production proof pattern
+
+  - key: workshop_milestone
+    title:
+      en_us: A Working Kinetic Workshop
+      ko_kr: 작동하는 동력 작업장
+    role: milestone
+    cluster: processing
+    player_goal: Confirm that power, transport, and processing operate as one line.
+    rationale: Integrates the chapter before the next industrial era.
+    prerequisites: [press_first_batch]
+    unlocks: []
+    required: true
+    completion_proof:
+      class: confirmation
+      intended_evidence: The connected line runs from input to processed output.
+      ftb_task_intent: Manual confirmation paired with a concrete checklist in the description.
+      limitation: The graph cannot measure sustained throughput without additional instrumentation.
+    reward:
+      purpose: celebration
+      intent: A modest food or decorative reward that cannot skip the next era.
+      balance_risk: low
+    presentation:
+      visual_role: chapter-completion
+      icon_intent: create:brass_hand
+      relative_position: [8, 0]
+      benchmark_evidence: Role-matched staged technology pack milestone
+
+review:
+  gameplay_gate: pending
+  representation_gate: pending
+  reward_gate: pending
+  visual_gate: pending
+  localization_gate: pending
+  unresolved_player_tests:
+    - Whether the batch feels meaningful rather than repetitive at the actual recipe cost.
