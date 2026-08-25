@@ -1,14 +1,1 @@
-{
-  "item.kubejs.chemical_mechanism": "화학 메커니즘",
-  "item.kubejs.electrical_mechanism": "전기 메커니즘",
-  "item.kubejs.industrial_mechanism": "산업 메커니즘",
-  "item.kubejs.incomplete_chemical_mechanism": "미완성 화학 메커니즘",
-  "item.kubejs.incomplete_electrical_mechanism": "미완성 전기 메커니즘",
-  "item.kubejs.incomplete_industrial_mechanism": "미완성 산업 메커니즘",
-  "item.kubejs.incomplete_kinetic_mechanism": "미완성 동력 메커니즘",
-  "item.kubejs.incomplete_nuclear_mechanism": "미완성 원자력 메커니즘",
-  "item.kubejs.incomplete_orbital_mechanism": "미완성 궤도 메커니즘",
-  "item.kubejs.kinetic_mechanism": "동력 메커니즘",
-  "item.kubejs.nuclear_mechanism": "원자력 메커니즘",
-  "item.kubejs.orbital_mechanism": "궤도 메커니즘"
-}
+{}

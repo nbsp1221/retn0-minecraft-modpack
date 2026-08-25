@@ -66,11 +66,11 @@ hash = "1c1c6c39b90616b9c960a75e05e7921e5fdf0002697331183ef2479131eaabfd"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "99d53650aa4fe6879b6471d80913c1a953ae71a0e7255fdfd94b5afe1af5df89"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ko_kr.json"
-hash = "cdae4be3868214ba00698e32aac9aa11a40ef237e3c3c4087cfbc2b112a8f4b3"
+hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
@@ -602,35 +602,7 @@ hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
-hash = "27f03308d1c43903eaecd462e30e39cd8f97be1582a9508ed0aa6588e2ba3a67"
-
-[[files]]
-file = "kubejs/server_scripts/progression/01_kinetic.js"
-hash = "2173603f81e78ea4a190ea8edf69db2a70df75b8de6de8ed6e849a892f1766cc"
-
-[[files]]
-file = "kubejs/server_scripts/progression/02_industrial.js"
-hash = "f0d5c7fce42f8e910d9b629437d672d14699c9a5166a0316eb633b0bfcb9572c"
-
-[[files]]
-file = "kubejs/server_scripts/progression/03_electrical.js"
-hash = "87ea77c6d64c14745dcb6cae11eea2e8ab1629c6d57f1494d172879d88e51481"
-
-[[files]]
-file = "kubejs/server_scripts/progression/04_chemical.js"
-hash = "bdda09b94703fe45ffd04a93e6ee981fd761b3fcb08af957cbd9775810636775"
-
-[[files]]
-file = "kubejs/server_scripts/progression/05_nuclear.js"
-hash = "f124057cfe902138141e61b0eb866ed621a75c1cdedc981c603782a34e61a488"
-
-[[files]]
-file = "kubejs/server_scripts/progression/06_orbital.js"
-hash = "90da78917cb3c8f564eaff2eb6025745ddda4e669a9f09ca637fe4d64f4d82cf"
-
-[[files]]
-file = "kubejs/startup_scripts/progression_items.js"
-hash = "ab6e4081a9fef90ac63c80465240eb25648edda3485599f0eb29b51229e8b521"
+hash = "22d0b383b69f3a42231be8fba5fea46e7ed4807d901e0fbfe7ea22731709e794"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"
