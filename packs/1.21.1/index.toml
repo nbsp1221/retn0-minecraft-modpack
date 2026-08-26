@@ -1,6 +1,10 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/additions.toml"
+hash = "d29b249d2728f4973e226e574975a74572d4fa926e2deef5749d074f6e985135"
+
+[[files]]
 file = "config/Mekanism/world.toml"
 hash = "2f68e334529eb891772c9ef0538285f2f681550584e1470a5c178922dc830542"
 
