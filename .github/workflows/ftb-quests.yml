@@ -1,4 +1,4 @@
-name: FTB Quests tooling
+name: Repository tooling
 
 on:
   pull_request:
@@ -34,6 +34,7 @@ jobs:
       - name: Run unit and negative-fixture tests
         run: |
           uv run python tests/ftb-quests/test_quest_tool.py
+          uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
           uv run python tests/test_validate_content.py
 
       - name: Check whitespace

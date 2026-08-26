@@ -38,6 +38,7 @@ Configure router port forwarding, DNS, backup retention, and the host firewall a
 ```bash
 uv sync --frozen
 uv run python tests/ftb-quests/test_quest_tool.py
+uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"

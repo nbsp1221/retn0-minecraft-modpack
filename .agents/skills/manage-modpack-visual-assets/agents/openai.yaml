@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Modpack Visual Assets"
+  short_description: "Preserve mod-native visual fidelity in pack assets"
+  default_prompt: "Use $manage-modpack-visual-assets to derive and validate a modpack visual asset from an exact installed reference."

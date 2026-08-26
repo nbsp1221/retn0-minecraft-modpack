@@ -19,6 +19,7 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 - Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
 - Treat `.agents/skills/manage-ftb-quests/` as the required FTB Quests workflow and bundled deterministic tooling. Keep its lightweight regression tests and fixtures under `tests/ftb-quests/`; keep downloaded benchmark packs and one-time corpus QA outside Git. Do not hand-write or regex-edit generated quest SNBT.
+- Treat `.agents/skills/manage-modpack-visual-assets/` as the required workflow for reference-derived models and textures. Keep its deterministic tool in the skill and lightweight tests under `tests/modpack-visual-assets/`; keep installed JAR corpora, client captures, and one-time visual QA outside Git.
 - Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
 
 ## Required domain workflow
