@@ -89,12 +89,32 @@ file = "kubejs/assets/alltheores/lang/ko_kr.json"
 hash = "97c82afa91da84c436c00a4ba52f9465625f66798fa146940b4d983042e30658"
 
 [[files]]
+file = "kubejs/assets/architects_palette/lang/ko_kr.json"
+hash = "f5c6d284bbfc727655880741ddcb772061e5e25dfd99cb445bc4e6fe428eb30c"
+
+[[files]]
+file = "kubejs/assets/creatingspace/lang/ko_kr.json"
+hash = "dbb6f5c79fe59cb3ffdd455f62f9eadf42052e925b5e4e16706d497889096c2c"
+
+[[files]]
+file = "kubejs/assets/immersiveengineering/lang/ko_kr.json"
+hash = "77938d0efa44c95064e4f5ad13859da2eaeba4b4b11edff12907c67c54157778"
+
+[[files]]
+file = "kubejs/assets/immersiverailroading/lang/ko_kr.lang"
+hash = "4d9d7c05f1de23f6bce5c7f072a5ea33d2c8be147ba70d72c1a2540570e90f8f"
+
+[[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
 hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ko_kr.json"
 hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
+
+[[files]]
+file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
+hash = "77d5bc6bb4d43ab51c4698db0606ec20e23d42d4999393cc72be8b262af6be09"
 
 [[files]]
 file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
