@@ -1,0 +1,73 @@
+#!/usr/bin/env python3
+"""Regression tests for repository-authored content validation."""
+
+from __future__ import annotations
+
+import importlib.util
+import sys
+import tempfile
+import unittest
+from pathlib import Path
+
+
+ROOT = Path(__file__).resolve().parents[1]
+SCRIPT_DIR = ROOT / "scripts"
+sys.path.insert(0, str(SCRIPT_DIR))
+SPEC = importlib.util.spec_from_file_location(
+    "validate_content", SCRIPT_DIR / "validate-content.py"
+)
+assert SPEC and SPEC.loader
+validate_content = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(validate_content)
+
+
+class ValidateContentTest(unittest.TestCase):
+    def test_rejects_undefined_kubejs_item_in_quests(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            chapter = (
+                pack
+                / "config"
+                / "ftbquests"
+                / "quests"
+                / "chapters"
+                / "test.snbt"
+            )
+            chapter.parent.mkdir(parents=True)
+            chapter.write_text('{ item: { id: "kubejs:missing_mechanism" } }\n')
+            errors: list[str] = []
+
+            validate_content.validate_quest_kubejs_resources(pack, set(), errors)
+
+            self.assertEqual(
+                errors,
+                [
+                    "quest references undefined KubeJS item: "
+                    "kubejs:missing_mechanism"
+                ],
+            )
+
+    def test_accepts_registered_kubejs_item_in_quests(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            chapter = (
+                pack
+                / "config"
+                / "ftbquests"
+                / "quests"
+                / "chapters"
+                / "test.snbt"
+            )
+            chapter.parent.mkdir(parents=True)
+            chapter.write_text('{ item: { id: "kubejs:known_mechanism" } }\n')
+            errors: list[str] = []
+
+            validate_content.validate_quest_kubejs_resources(
+                pack, {"known_mechanism"}, errors
+            )
+
+            self.assertEqual(errors, [])
+
+
+if __name__ == "__main__":
+    unittest.main()

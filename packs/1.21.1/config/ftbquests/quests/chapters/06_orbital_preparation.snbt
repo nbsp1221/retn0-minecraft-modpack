@@ -10,25 +10,10 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: 0.0d
-			y: 0.0d
-			id: "4106000000000006"
-			dependencies: ["4105000000000008"]
-			tasks: [{
-				id: "5106000000000006"
-				type: "item"
-				item: {
-					id: "kubejs:orbital_mechanism"
-					count: 1
-				}
-			}]
-			rewards: [ ]
-		}
-		{
 			x: 3.0d
 			y: 0.0d
 			id: "4106000000000001"
-			dependencies: ["4106000000000006"]
+			dependencies: ["4105000000000008"]
 			tasks: [{
 				id: "5106000000000001"
 				type: "item"

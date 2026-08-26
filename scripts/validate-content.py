@@ -18,6 +18,7 @@ from pack_paths import pack_root  # noqa: E402
 
 
 CUSTOM_ITEM_PATTERN = re.compile(r"event\.create\(['\"]([a-z0-9_./-]+)['\"]")
+KUBEJS_RESOURCE_PATTERN = re.compile(r"['\"]kubejs:([a-z0-9_./-]+)['\"]")
 REPOSITORY = Path(__file__).resolve().parents[1]
 QUEST_TOOL = (
     REPOSITORY
@@ -57,7 +58,7 @@ def validate_javascript(root: Path, errors: list[str]) -> list[Path]:
 
 def validate_kubejs_languages(
     root: Path, scripts: list[Path], errors: list[str]
-) -> int:
+) -> set[str]:
     lang_dir = root / "kubejs" / "assets" / "kubejs" / "lang"
     english = load_json(root, lang_dir / "en_us.json", errors)
     korean = load_json(root, lang_dir / "ko_kr.json", errors)
@@ -73,7 +74,21 @@ def validate_kubejs_languages(
         key = f"item.kubejs.{item_id}"
         if key not in english:
             errors.append(f"custom item translation missing: {key}")
-    return len(custom_items)
+    return set(custom_items)
+
+
+def validate_quest_kubejs_resources(
+    root: Path, custom_items: set[str], errors: list[str]
+) -> None:
+    quests = root / "config" / "ftbquests" / "quests"
+    if not quests.is_dir():
+        return
+    quest_source = "\n".join(
+        path.read_text(encoding="utf-8") for path in sorted(quests.rglob("*.snbt"))
+    )
+    referenced_items = set(KUBEJS_RESOURCE_PATTERN.findall(quest_source))
+    for item_id in sorted(referenced_items - custom_items):
+        errors.append(f"quest references undefined KubeJS item: kubejs:{item_id}")
 
 
 def quest_tool(*arguments: str) -> subprocess.CompletedProcess[str]:
@@ -181,14 +196,15 @@ def main() -> int:
     custom_items = (
         validate_kubejs_languages(args.pack, scripts, errors)
         if (args.pack / "kubejs").is_dir()
-        else 0
+        else set()
     )
+    validate_quest_kubejs_resources(args.pack, custom_items, errors)
     chapters, quests, quest_sources = validate_quests(args.pack, errors)
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
-        f"scripts={len(scripts)} custom_items={custom_items} "
+        f"scripts={len(scripts)} custom_items={len(custom_items)} "
         f"chapters={chapters} quests={quests} quest_sources={quest_sources} errors={len(errors)}"
     )
     return 1 if errors else 0

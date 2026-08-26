@@ -40,25 +40,10 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 0.0d
-			id: "4102000000000006"
-			dependencies: ["4102000000000002"]
-			tasks: [{
-				id: "5102000000000006"
-				type: "item"
-				item: {
-					id: "kubejs:kinetic_mechanism"
-					count: 1
-				}
-			}]
-			rewards: [ ]
-		}
-		{
 			x: 9.0d
 			y: 0.0d
 			id: "4102000000000003"
-			dependencies: ["4102000000000006"]
+			dependencies: ["4102000000000002"]
 			tasks: [{
 				id: "5102000000000003"
 				type: "item"
@@ -103,7 +88,7 @@
 			x: 9.0d
 			y: 3.0d
 			id: "4102000000000007"
-			dependencies: ["4102000000000006"]
+			dependencies: ["4102000000000002"]
 			tasks: [{
 				id: "5102000000000007"
 				type: "item"

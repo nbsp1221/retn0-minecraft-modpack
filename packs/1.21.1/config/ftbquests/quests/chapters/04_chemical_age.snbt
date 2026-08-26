@@ -55,25 +55,10 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 0.0d
-			id: "4104000000000006"
-			dependencies: ["4104000000000004"]
-			tasks: [{
-				id: "5104000000000006"
-				type: "item"
-				item: {
-					id: "kubejs:chemical_mechanism"
-					count: 1
-				}
-			}]
-			rewards: [ ]
-		}
-		{
 			x: 12.0d
 			y: 0.0d
 			id: "4104000000000003"
-			dependencies: ["4104000000000006"]
+			dependencies: ["4104000000000004"]
 			tasks: [{
 				id: "5104000000000003"
 				type: "item"

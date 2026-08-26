@@ -30,8 +30,6 @@
 	quest.4102000000000001.quest_desc: ["Craft a shaft. Rotation is the language shared by the first machines."]
 	quest.4102000000000002.title: "Harness Water"
 	quest.4102000000000002.quest_desc: ["Craft a water wheel. Turn a renewable flow into usable rotational power."]
-	quest.4102000000000006.title: "A Mechanism by Hand"
-	quest.4102000000000006.quest_desc: ["Handcraft a kinetic mechanism for the first processing machine. Automate its sequenced assembly before demand grows."]
 	quest.4102000000000003.title: "Apply Pressure"
 	quest.4102000000000003.quest_desc: ["Craft a mechanical press. Pressing will turn raw materials into useful forms."]
 	quest.4102000000000004.title: "Precision by Sequence"
@@ -48,14 +46,10 @@
 	quest.4103000000000001.quest_desc: ["Craft basic engineering components. The next era needs a workshop built for steel and wiring."]
 	quest.4103000000000002.title: "Forging Steel"
 	quest.4103000000000002.quest_desc: ["Obtain an Immersive Engineering steel ingot. Stronger infrastructure needs a hotter process."]
-	quest.4103000000000006.title: "Industrial Assembly"
-	quest.4103000000000006.quest_desc: ["Assemble an industrial mechanism from steel, treated wood, copper wiring, and earlier kinetic work."]
 	quest.4103000000000003.title: "Light Engineering"
 	quest.4103000000000003.quest_desc: ["Craft a light engineering block. It is an obtainable foundation for Immersive Engineering multiblocks."]
 	quest.4103000000000004.title: "Store the Current"
 	quest.4103000000000004.quest_desc: ["Craft a low-voltage capacitor. Electricity needs somewhere to wait between production and use."]
-	quest.4103000000000007.title: "Electrical Assembly"
-	quest.4103000000000007.quest_desc: ["Assemble an electrical mechanism. It connects Immersive Engineering power to motors, generators, and the next age."]
 	quest.4103000000000005.title: "Lay the First Station"
 	quest.4103000000000005.quest_desc: ["Craft a track station. A growing industry needs routes for people and materials."]
 	quest.4103000000000008.title: "Coke for the Furnace"
@@ -68,8 +62,6 @@
 	quest.4104000000000003.quest_desc: ["Craft an enrichment chamber. Process more from each mined resource before building more machines."]
 	quest.4104000000000004.title: "The First Circuit"
 	quest.4104000000000004.quest_desc: ["Obtain a basic control circuit. Automation now depends on repeatable chemical components."]
-	quest.4104000000000006.title: "Chemical Assembly"
-	quest.4104000000000006.quest_desc: ["Assemble a chemical mechanism. Advanced circuits now consume the complete work of the previous ages."]
 	quest.4104000000000005.title: "Join the Gases"
 	quest.4104000000000005.quest_desc: ["Craft a chemical infuser. Chemistry is now a machine process rather than a single crafting step."]
 	quest.4104000000000007.title: "Crush the Ore"
@@ -86,8 +78,6 @@
 	quest.4105000000000004.quest_desc: ["Craft a pressurized reaction chamber. Chemical infrastructure can now support high-energy production."]
 	quest.4105000000000005.title: "Ultimate Control"
 	quest.4105000000000005.quest_desc: ["Craft an ultimate control circuit. Nuclear systems require the complete Mekanism circuit chain."]
-	quest.4105000000000006.title: "Nuclear Assembly"
-	quest.4105000000000006.quest_desc: ["Assemble a nuclear mechanism. It is the controlled component that opens reactor construction."]
 	quest.4105000000000007.title: "Fission Structure"
 	quest.4105000000000007.quest_desc: ["Craft fission reactor casing. Build and operate the reactor with Mekanism's safety rules in mind."]
 	quest.4105000000000008.title: "A Product of Fission"
@@ -104,8 +94,6 @@
 	quest.410500000000000D.quest_desc: ["Craft a chemical dissolution chamber. Advanced chemistry begins by turning ore into a controlled chemical feed."]
 	quest.410500000000000E.title: "Fission Fuel Assembly"
 	quest.410500000000000E.quest_desc: ["Craft a fission fuel assembly. Reactor construction needs a defined place for fuel, control, and coolant to meet."]
-	quest.4106000000000006.title: "Orbital Assembly"
-	quest.4106000000000006.quest_desc: ["Assemble an orbital mechanism from polonium, an engineering processor, and a Monel sheet. This closes the industrial chain."]
 	quest.4106000000000001.title: "The Rocket Workshop"
 	quest.4106000000000001.quest_desc: ["Craft the rocket engineer's table. Orbital work needs a dedicated assembly space."]
 	quest.4106000000000002.title: "Build the Frame"
