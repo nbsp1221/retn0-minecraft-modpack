@@ -173,6 +173,49 @@ class VisualAssetToolTest(unittest.TestCase):
             self.assertFalse(report["comparisons"]["elements"]["same"])
             self.assertFalse(report["comparisons"]["display"]["same"])
 
+    def test_fire_clay_molds_preserve_generated_item_representation(self):
+        model_root = (
+            ROOT
+            / "packs"
+            / "1.21.1"
+            / "kubejs"
+            / "assets"
+            / "kubejs"
+            / "models"
+            / "item"
+        )
+        blank = visual_asset_tool.load_model(
+            str(model_root / "blank_fire_clay_mold.json")
+        )
+        ingot = visual_asset_tool.load_model(
+            str(model_root / "ingot_fire_clay_mold.json")
+        )
+
+        self.assertEqual(blank["parent"], "minecraft:item/generated")
+        self.assertEqual(
+            blank["textures"]["layer0"],
+            "productivemetalworks:block/fire_clay",
+        )
+        self.assertNotIn("elements", blank)
+        self.assertNotIn("display", blank)
+        self.assertEqual(ingot["parent"], "minecraft:item/generated")
+        self.assertEqual(
+            ingot["textures"]["layer0"],
+            "productivemetalworks:item/ingot_cast",
+        )
+        self.assertNotIn("elements", ingot)
+        self.assertNotIn("display", ingot)
+
+        startup_script = (
+            ROOT
+            / "packs"
+            / "1.21.1"
+            / "kubejs"
+            / "startup_scripts"
+            / "progression_items.js"
+        ).read_text()
+        self.assertIn(".color(0, '#FFCEAC')", startup_script)
+
 
 if __name__ == "__main__":
     unittest.main()
