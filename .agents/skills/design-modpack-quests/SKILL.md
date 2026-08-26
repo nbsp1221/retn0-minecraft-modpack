@@ -1,11 +1,11 @@
 ---
 name: design-modpack-quests
-description: Design and review Minecraft modpack quest campaigns as game systems before implementation. Use when Codex must define or audit chapter roles, player goals, progression, learning and automation proofs, optional content, rewards, FTB Quests task/dependency representation, graph layout, visual hierarchy, localization intent, or comparisons with established questing modpacks. Produce explicit semantic design intent and visual-review evidence for handoff to manage-ftb-quests; do not write or approve raw SNBT.
+description: Design Minecraft modpack quest campaigns as game systems before implementation. Use when Codex must define or audit chapter roles, player goals, progression, learning and automation proofs, optional content, rewards, FTB Quests task/dependency representation, graph topology, presentation intent, or comparisons with established questing modpacks. Produce explicit semantic design intent for presentation review and handoff to manage-ftb-quests; do not write or approve raw SNBT.
 ---
 
 # Design Modpack Quests
 
-Design the player experience first, express it as a semantic quest graph second, and hand explicit intent to `manage-ftb-quests` only after design review passes.
+Design the player experience first and express it as a semantic quest graph second. Require `review-ftb-quest-presentation` to approve player-facing copy and visual presentation before installation, and hand explicit approved intent to `manage-ftb-quests` for deterministic implementation.
 
 ## Responsibility boundary
 
@@ -14,18 +14,19 @@ Own:
 - chapter purpose, player promise, pacing, learning flow, and completion evidence inside an approved progression contract;
 - quest roles, prerequisites, optionality, tasks, rewards, and balance rationale;
 - FTB Quests feasibility decisions and any documented proxy for gameplay that FTB cannot observe directly;
-- graph topology, visual grammar, relative placement, shapes, sizes, icons, line routing, and UI/UX review;
+- graph topology and authored presentation intent, including relative placement, shapes, sizes, icons, and line routing;
 - benchmark selection, interpretation, and differences from the proposed design.
 
 Do not own:
 
+- final player-facing wording, localization naturalness, text information hierarchy, rendered graph readability, or presentation acceptance; obtain these from `review-ftb-quest-presentation`;
 - raw SNBT parsing, serialization, IDs, numeric NBT types, or localization-key encoding;
 - mechanical schema or runtime-equivalence approval;
 - mod, recipe, registry, or item facts that have not been verified against the exact pack;
 - campaign eras, capability gates, recipe burden, process ordering, or bypass policy; obtain these from `design-modpack-progression` for main-line content;
 - new product policies that are absent from approved intent and established benchmark behavior.
 
-Use `manage-ftb-quests` after this skill. Its compiler must preserve this skill's authored intent rather than reinterpret it.
+Use `review-ftb-quest-presentation` on the source draft before compilation and on compiled rendered output before installation. Use `manage-ftb-quests` between those reviews. Neither downstream skill may silently reinterpret the approved gameplay intent.
 
 ## Required inputs
 
@@ -106,22 +107,11 @@ Read [visual-grammar.md](references/visual-grammar.md) completely before assigni
 
 Define one consistent visual grammar per chapter before placing nodes. Preserve a readable primary direction, distinguish the main path from optional depth, make milestones visible, and keep related goals spatially grouped.
 
-### 7. Render and review
+### 7. Pass draft presentation review
 
-Render the complete chapter with the highest-fidelity available viewer. Compare it side by side with the chosen benchmark at comparable zoom and viewport.
+Invoke `review-ftb-quest-presentation` before compilation. Provide the semantic design, localized source, exact visible task and reward behavior, established pack voice, and the highest-fidelity draft render available.
 
-Inspect at minimum:
-
-- entry point and reading direction;
-- main path, branches, joins, and completion point;
-- hierarchy conveyed by shape and size;
-- line crossings, overlaps, long reverse edges, and ambiguous proximity;
-- icon validity and recognizability;
-- locked-state readability and dependency meaning;
-- Korean and English title density;
-- reward visibility and optional-content signaling.
-
-Separate observed defects from inferred risks. A valid graph is not necessarily readable; a good screenshot is not proof of sound progression.
+The review must apply the burden of proof to added explanation, distinguish player vocabulary from implementation language, review Korean and English independently, and inspect the graph at overview and working zoom. Resolve confirmed presentation defects without changing gameplay intent. Return semantic conflicts to this skill rather than hiding them with wording or layout.
 
 ### 8. Pass design gates
 
@@ -131,9 +121,13 @@ Do not hand off while a critical gate fails. Record accepted deviations with evi
 
 ### 9. Hand off explicit intent
 
-Transform the approved semantic design into the compiler authoring schema without dropping roles, proof rationales, topology, geometry, localization, tasks, or rewards. Then invoke `manage-ftb-quests` for deterministic compilation and mechanical validation.
+Transform the approved semantic design and presentation draft into the compiler authoring schema without dropping roles, proof rationales, topology, geometry, localization, tasks, or rewards. Then invoke `manage-ftb-quests` for deterministic compilation and mechanical validation.
 
-After compilation, compare the semantic inspection report and rendered result with the approved design artifact. Mechanical success cannot override a design mismatch.
+### 10. Pass compiled presentation review
+
+Invoke `review-ftb-quest-presentation` again on the compiled output. Review every required locale at overview and working zoom, plus actual-client states when generated labels, tooltips, locks, optional markers, or selected-node panels affect the result.
+
+Compare the semantic inspection report and rendered output with the approved design artifact. Mechanical success cannot override a design mismatch or presentation defect. Do not install while a confirmed critical presentation defect remains unresolved; record renderer limitations and client- or playtest-dependent risks separately.
 
 ## Required report
 
@@ -144,9 +138,9 @@ Return:
 3. player-journey summary;
 4. semantic graph summary;
 5. FTB representation decisions and proxies;
-6. visual grammar and rendered-review findings;
-7. reward and localization review;
-8. gate results and unresolved risks;
+6. authored visual grammar and presentation intent;
+7. source-draft and compiled-render presentation review findings;
+8. reward review, design-gate results, and unresolved risks;
 9. exact handoff artifacts when implementation was requested.
 
-State explicitly what still requires real player testing. Do not use that limitation to defer defects detectable from data, recipes, graph structure, localization, or rendered views.
+State explicitly what still requires the actual client or real player observation. Do not use that limitation to defer defects detectable from data, recipes, graph structure, localization, or rendered views. Do not claim comprehension, preference, or improved UX from string counts, geometry diagnostics, or screenshots alone.

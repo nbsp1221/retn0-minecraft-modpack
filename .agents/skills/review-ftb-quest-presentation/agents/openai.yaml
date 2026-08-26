@@ -1,0 +1,4 @@
+interface:
+  display_name: "Review FTB Quest Presentation"
+  short_description: "Review FTB quest copy, localization, and visual UX"
+  default_prompt: "Use $review-ftb-quest-presentation to review player-facing FTB Quests wording, localization, and rendered graph presentation without redesigning the gameplay."

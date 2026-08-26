@@ -27,21 +27,23 @@
 - Rewards do not skip the next lesson or undermine core progression, infrastructure, or multiplayer balance.
 - Team duplication, repeatability, and claim behavior are verified when relevant.
 
-## Visual gate
+## Visual-intent gate
 
-- A consistent visual grammar is documented.
-- Entry, main path, optional branches, joins, and completion are readable at overview scale.
-- Shapes and sizes express hierarchy consistently.
-- Icons are valid and recognizable.
-- No unresolved overlaps, misleading proximity, or avoidable line crossings remain.
-- Proposal and benchmark were compared as rendered views, not only as data.
+- A consistent visual grammar and primary reading direction are documented.
+- Entry, main path, optional branches, joins, and completion have explicit intended treatments.
+- Shapes, sizes, spacing, icons, labels, and line routing have semantic roles rather than decorative variety.
+- Authored proximity and alignment do not intentionally substitute for a false gameplay dependency.
+- The proposal and benchmark were compared as rendered views when a benchmark presentation pattern was adopted.
 
-## Localization gate
+## Presentation-review gate
 
-- Korean and English titles convey the same goal and role.
-- Descriptions explain purpose, action, and relevant limitation without unnecessary lore or repetition.
-- Text density remains usable in the actual quest UI.
-- Missing or blank visible strings are absent.
+- `review-ftb-quest-presentation` reviewed the localized source draft before compilation.
+- Added explanation has player-facing evidence; implementation and validation language has not leaked into copy.
+- Title, subtitle, description, task UI, and reward UI do not repeat information merely for template completeness.
+- Korean and English are natural independently and convey the same material intent.
+- `review-ftb-quest-presentation` reviewed the compiled result in every required locale at overview and working zoom.
+- Confirmed overlaps, misleading proximity, unreadable text or icons, inconsistent hierarchy, and avoidable line ambiguity are resolved.
+- Renderer limitations, client-only risks, and player-comprehension questions are recorded separately rather than presented as passed checks.
 
 ## Evidence gate
 
