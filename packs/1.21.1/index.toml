@@ -1100,6 +1100,11 @@ hash = "7efe2d26a41f536a75a615a70216da61b0b39b4039ac24111ca013f4d6c943dc"
 metafile = true
 
 [[files]]
+file = "mods/productive-metalworks.pw.toml"
+hash = "694d12649998576224bbaa1b13939e1fd6e099320d73a0c5304e442f3c037652"
+metafile = true
+
+[[files]]
 file = "mods/project-red-core.pw.toml"
 hash = "0e654b55b290b988a7bf48b74a786edbd44ce5099db90d2c29d4b39a7c41d8d6"
 metafile = true
