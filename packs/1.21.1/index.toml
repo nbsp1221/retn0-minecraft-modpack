@@ -77,16 +77,20 @@ file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
 hash = "d5e55e4fb6e75b39aebfd4e9f069af34fb974691d09d3d73afacb72c2933aebd"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/10_bounty_hunter.snbt"
+hash = "e3e0ef4201cb15bf8b1a7104613db64f7e33273a8af3dfc897eeef826483d8ac"
+
+[[files]]
 file = "config/ftbquests/quests/data.snbt"
 hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "4a701f0393bca0021849c82a001771965393adedddaecce1a32039621033b693"
+hash = "bd4d1f3aae01fc0503e59d5d4671589acb45d422dcaaf2fecf6a32ed9d58367c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "a68a10ae2e60898450c9d95343cfd6034cb0b1ea979f79fa49c82d8d4766bb29"
+hash = "cf6e62ee0c7e19663313bcfc9045de45e541b5d6a30408cb98f98dc40fe11da3"
 
 [[files]]
 file = "kubejs/assets/alltheores/lang/ko_kr.json"

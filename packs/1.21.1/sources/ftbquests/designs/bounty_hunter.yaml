@@ -1,0 +1,767 @@
+schema_version: 1
+artifact: modpack-quest-design
+chapter:
+  key: bounty_hunter
+  title:
+    en_us: Bounty Hunter
+    ko_kr: 현상금 사냥꾼
+  campaign_role: optional-combat-pressure-release
+  target_players: 2-4 player shared progression
+  entry_state: The team can survive routine hostile mobs; no industrial milestone is required.
+  player_promise: Long-lived team hunting contracts turn routine defense, manual mob-farm finishing, and optional boss expeditions
+    into visible shared milestones without unlocking factory progression.
+  exit_capability: The team has demonstrated sustained direct combat across common threats and defeated a broad optional boss
+    portfolio; no industrial capability is granted.
+  main_or_optional: optional
+experience_horizons:
+  action: A real player lands credited kills and sees shared task progress advance.
+  project: The team prepares safe hunting grounds, manual finishing chambers, equipment, and boss expeditions while factory
+    processes run.
+  chapter: Eight 660-kill mastery ladders and independent boss contracts form a long-term combat portfolio.
+  campaign: Provides pressure release and cooperative side goals without bypassing Create, Immersive Engineering, Mekanism,
+    rail, nuclear, or space progression.
+verified_runtime_semantics:
+- FTB Quests 2101.1.33 playerKill accepts only a real ServerPlayer damage source, rejects fake players, resolves that player
+  to TeamData, and increments matching KillTask progress there.
+- A dependent stage cannot accumulate progress before its prerequisite completes. Values 10, 50, 100, and 500 therefore mean
+  additional kills and total 660 per mob family.
+- All contracts are optional and no boss contract depends on another; visual grouping does not create false progression.
+benchmarks:
+- pack: All the Mods 10
+  chapter: Bounty Board
+  artifact_revision: 2aa4377517a1c55b87790566e564ec08e3a8b96f
+  observed_pattern: Eight common-mob vertical ladders, independent boss contracts, deterministic and random rewards.
+  player_experience_problem: Keeps incidental combat legible as parallel long-term side progress.
+  adoption: Adapt the ladder and independent-contract grammar only. Reject text, IDs, image, random tables, machines, high-tier
+    materials, and copyrighted assets.
+  transfer_differences: This pack is a 2-4 player shared industrial campaign; sequential stages are deliberately longer and
+    rewards cannot shortcut technology.
+  rendered_evidence: ATM source data was round-tripped and rendered corpus retained only under /tmp/atm10-bounty; no third-party
+    artifact is committed.
+- pack: retn0-minecraft-modpack main history
+  chapter: 현상금 사냥꾼
+  artifact_revision: 2d68d15
+  observed_pattern: Central briefing, eight columns at x=-7..7, 10→50→100→500 stages, pentagonal mastery nodes, and a separate
+    boss row.
+  player_experience_problem: Provides a familiar vertical ladder and long-lived server goals.
+  adoption: Preserve chapter ID and all 38 equivalent quest/task IDs; adapt copy, rewards, optional semantics, and installed-mod
+    bosses.
+  transfer_differences: The current 1.21.1 pack uses flexible global progression and team-shared kill data; dependencies explicitly
+    preserve each ladder.
+  rendered_evidence: Legacy chapter was extracted with git archive, round-tripped 1/1, exported to typed IR, and its exact
+    coordinates were compared.
+visual_grammar:
+  reading_direction: central briefing; common ladders read upward from stage I near the briefing to stage IV mastery, while
+    the independent boss gallery reads downward in horizontal rows
+  role_styles:
+    orientation:
+      shape: octagon
+      size: 2.0
+    routine-stage:
+      shape: circle
+      size: 1.0
+    mastery-stage:
+      shape: pentagon
+      size: 1.5
+    boss-contract:
+      shape: hexagon
+      size: 1.5
+  clusters:
+  - key: common-ladders
+    purpose: Eight independent four-stage shared kill chains.
+  - key: vanilla-bosses
+    purpose: Five familiar independent challenges.
+  - key: mowzies-bosses
+    purpose: Three generated-lair encounters from the installed 1.8.2 artifact.
+  - key: cataclysm-bosses
+    purpose: Eight structure-based endgame encounters from the installed 3.33 artifact.
+  line_policy: Only adjacent stages in the same mob column are connected. Boss roots have no lines. No decorative edge may
+    imply a prerequisite.
+presentation_intent:
+  baseline: Preserve the concise voice of the legacy main chapter; added explanation requires a demonstrated player need.
+  chapter: Show only the localized Bounty Hunter title.
+  briefing: Use one playful subtitle and one reward-oriented sentence; the first hostile-mob kill completes the node naturally.
+  routine_ladders: Use only the monster name. Standard kill-task and reward UI owns entity counts, progress, and rewards.
+  bosses: Use one direct defeat instruction as the title. Do not repeat mod origin, optionality, reward policy, or progression
+    policy.
+  internal_only: Keep team sharing, fake-player exclusion, sequential totals, proof limitations, reward rationale, and industrial
+    dependency policy in design and validation records, not player copy.
+  visual_scope: Boss row separation prevents collisions; it does not require player-facing mod-group labels.
+common_contracts:
+- key: zombie
+  entity: minecraft:zombie
+  position_x: -7
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:rotten_flesh
+      count: 4
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:rotten_flesh
+      count: 8
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:rotten_flesh
+      count: 16
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:rotten_flesh
+      count: 32
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: skeleton
+  entity: minecraft:skeleton
+  position_x: -5
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:bone
+      count: 4
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:bone
+      count: 8
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:bone
+      count: 16
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:bone
+      count: 32
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: creeper
+  entity: minecraft:creeper
+  position_x: -3
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:gunpowder
+      count: 2
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:gunpowder
+      count: 4
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:gunpowder
+      count: 8
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:gunpowder
+      count: 16
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: spider
+  entity: minecraft:spider
+  position_x: -1
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:spider_eye
+      count: 1
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:spider_eye
+      count: 2
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:spider_eye
+      count: 4
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:spider_eye
+      count: 8
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: witch
+  entity: minecraft:witch
+  position_x: 1
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:glass_bottle
+      count: 2
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:glass_bottle
+      count: 4
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:glass_bottle
+      count: 8
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:glass_bottle
+      count: 16
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: blaze
+  entity: minecraft:blaze
+  position_x: 3
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:blaze_powder
+      count: 1
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:blaze_powder
+      count: 2
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:blaze_powder
+      count: 4
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:blaze_powder
+      count: 8
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: wither_skeleton
+  entity: minecraft:wither_skeleton
+  position_x: 5
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:coal
+      count: 4
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:coal
+      count: 8
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:coal
+      count: 16
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:coal
+      count: 32
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+- key: enderman
+  entity: minecraft:enderman
+  position_x: 7
+  stages:
+  - additional_kills: 10
+    chain_total_after_completion: 10
+    position_y: -2.0
+    shape: circle
+    reward:
+      item: minecraft:ender_pearl
+      count: 1
+      xp: 10
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 50
+    chain_total_after_completion: 60
+    position_y: -3.5
+    shape: circle
+    reward:
+      item: minecraft:ender_pearl
+      count: 2
+      xp: 25
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 100
+    chain_total_after_completion: 160
+    position_y: -5.0
+    shape: circle
+    reward:
+      item: minecraft:ender_pearl
+      count: 4
+      xp: 50
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+  - additional_kills: 500
+    chain_total_after_completion: 660
+    position_y: -6.75
+    shape: pentagon
+    reward:
+      item: minecraft:ender_pearl
+      count: 8
+      xp: 100
+    proof:
+      class: direct
+      limitation: Counts only direct real-player credited kills in shared TeamData; it does not prove a particular farm or
+        combat method.
+boss_contracts:
+- key: ender_dragon
+  group: vanilla
+  entity: minecraft:ender_dragon
+  title:
+    en_us: Ender Dragon
+    ko_kr: 엔더 드래곤
+  position:
+  - -4
+  - 2.5
+  kills: 1
+  reward_xp: 100
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: wither
+  group: vanilla
+  entity: minecraft:wither
+  title:
+    en_us: Wither
+    ko_kr: 위더
+  position:
+  - -2
+  - 2.5
+  kills: 1
+  reward_xp: 100
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: warden
+  group: vanilla
+  entity: minecraft:warden
+  title:
+    en_us: Warden
+    ko_kr: 워든
+  position:
+  - 0
+  - 2.5
+  kills: 1
+  reward_xp: 100
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: ravager
+  group: vanilla
+  entity: minecraft:ravager
+  title:
+    en_us: Ravager
+    ko_kr: 파괴수
+  position:
+  - 2
+  - 2.5
+  kills: 1
+  reward_xp: 100
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: elder_guardian
+  group: vanilla
+  entity: minecraft:elder_guardian
+  title:
+    en_us: Elder Guardian
+    ko_kr: 엘더 가디언
+  position:
+  - 4
+  - 2.5
+  kills: 1
+  reward_xp: 100
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: ferrous_wroughtnaut
+  group: mowziesmobs
+  entity: mowziesmobs:ferrous_wroughtnaut
+  title:
+    en_us: Ferrous Wroughtnaut
+    ko_kr: 강철의 기사
+  position:
+  - -2
+  - 4.5
+  kills: 1
+  reward_xp: 150
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: frostmaw
+  group: mowziesmobs
+  entity: mowziesmobs:frostmaw
+  title:
+    en_us: Frostmaw
+    ko_kr: 프로스트모
+  position:
+  - 0
+  - 4.5
+  kills: 1
+  reward_xp: 150
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: umvuthi
+  group: mowziesmobs
+  entity: mowziesmobs:umvuthi
+  title:
+    en_us: Umvuthi, the Sunbird
+    ko_kr: 움부티, 태양조
+  position:
+  - 2
+  - 4.5
+  kills: 1
+  reward_xp: 150
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: ender_guardian
+  group: cataclysm
+  entity: cataclysm:ender_guardian
+  title:
+    en_us: Ender Guardian
+    ko_kr: 엔더 수호자
+  position:
+  - -3.75
+  - 6.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: netherite_monstrosity
+  group: cataclysm
+  entity: cataclysm:netherite_monstrosity
+  title:
+    en_us: Netherite Monstrosity
+    ko_kr: 네더라이트 괴물
+  position:
+  - -1.25
+  - 6.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: ignis
+  group: cataclysm
+  entity: cataclysm:ignis
+  title:
+    en_us: Ignis
+    ko_kr: 이그니스
+  position:
+  - 1.25
+  - 6.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: harbinger
+  group: cataclysm
+  entity: cataclysm:the_harbinger
+  title:
+    en_us: The Harbinger
+    ko_kr: 하빈저
+  position:
+  - 3.75
+  - 6.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: leviathan
+  group: cataclysm
+  entity: cataclysm:the_leviathan
+  title:
+    en_us: The Leviathan
+    ko_kr: 레비아탄
+  position:
+  - -3.75
+  - 8.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: ancient_remnant
+  group: cataclysm
+  entity: cataclysm:ancient_remnant
+  title:
+    en_us: Ancient Remnant
+    ko_kr: 고대의 잔재
+  position:
+  - -1.25
+  - 8.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: maledictus
+  group: cataclysm
+  entity: cataclysm:maledictus
+  title:
+    en_us: Maledictus
+    ko_kr: 말레딕투스
+  position:
+  - 1.25
+  - 8.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+- key: scylla
+  group: cataclysm
+  entity: cataclysm:scylla
+  title:
+    en_us: Scylla
+    ko_kr: 스킬라
+  position:
+  - 3.75
+  - 8.5
+  kills: 1
+  reward_xp: 200
+  prerequisites: []
+  proof:
+    class: direct
+    limitation: Proves a real player on the team received kill credit, not that every teammate participated.
+reward_policy:
+  purpose: Small celebration and recovery value after substantial direct combat.
+  common: Each stage grants 10/25/50/100 XP points plus 1-32 units of the mob’s ordinary drop; the full chapter remains one-time.
+  boss: Vanilla bosses grant 100 XP, Mowzie bosses 150 XP, and Cataclysm bosses 200 XP. Their native drops are the meaningful
+    loot; no extra item is granted.
+  explicit_rejections:
+  - random reward tables
+  - machines or generators
+  - circuits and core technology parts
+  - netherite and high-tier ores
+  - wither skeleton skulls
+  - eyes of ender
+  - boss summon items
+  - Twilight Forest duplicate rewards
+  multiplayer_risk: Rewards use the pack’s team reward policy and are not repeatable; quantities are deliberately too small
+    to replace production.
+known_playtest_items:
+- Confirm 660 Witches and 660 Wither Skeletons remain enjoyable on the live server rather than becoming idle grind.
+- Confirm long localized boss names remain readable at normal in-game zoom.
+- Confirm each modded structure is discoverable in the existing world border and generated chunks.
