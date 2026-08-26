@@ -621,6 +621,10 @@ file = "kubejs/data/railways/loot_table/blocks/track_tfc_willow_wide.json"
 hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
+file = "kubejs/data/retn0/neoforge/biome_modifier/add_canonical_overworld_ores.json"
+hash = "98ed7d9be6bd8e9c4c6e47f5f8bf7138c065a1a89b7e4ba06e5e699858480fa4"
+
+[[files]]
 file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_end_ores.json"
 hash = "c9bfcd9562893903eb785001ceba42699e80cac7ba858003063ed6f484df63e8"
 
@@ -630,7 +634,127 @@ hash = "5aaf573945001c0a3f1dc315e0b545e2069e587c293ed8d7472195ac7086bbe9"
 
 [[files]]
 file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_overworld_ores.json"
-hash = "f2982ee0b5e2f18eb81eb74e49478a865a2dc2d43505bf8e6b99d7c13333c0ba"
+hash = "c2a01b935f4aba2774fca7caee9d52a1e4f46b3efed5a9bb26edd1186ea48d8f"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_aluminum.json"
+hash = "618850d1463cf14058518b911fb446822ce3e92e951f718a8985a650c576e8a3"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_deep_nickel.json"
+hash = "9a350450c10b12dc272dd665ddbf9968b53e360361c9711c289efaa8ebb16029"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_fluorite_buried.json"
+hash = "c85aaeca573e5c7df06759bfca8a608c406b137fe0bb5552cf409b2cd048a00f"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_fluorite_normal.json"
+hash = "98971265229fbfdfae7a2e4a96626129cfac778018b3f10eae73f1dc9a40ecc2"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_lead.json"
+hash = "d41836b89e5c917053a3dac15cb495e90a300ef3eb51858c69de756dbab73944"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_nickel.json"
+hash = "562d0f089ed434d0f5e2b837e6f6ec5473688097e3b62a000f0454f7bfb7307a"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_osmium_middle.json"
+hash = "e48e7b97f5dcff29accb4d10db5390f166abe1922e137e50eeb036a581ccbee1"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_osmium_small.json"
+hash = "a8277f4bddd616d03acd05d21072a98ed7a8a972850abcb9d2e4789f562da378"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_osmium_upper.json"
+hash = "6016bc3fcb55319e8572e4f2c88040dda73f037899b5c5d192f3de3d79fc5f6a"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_silver.json"
+hash = "8b3501874a9be9f989b98dd3e85538b43de1d23bce62715e390e8f1bb6f31d04"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_tin_large.json"
+hash = "464b69ae84da5da0994a15942553c2e1059782755c9c1429d7a176420dbe6c20"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_tin_small.json"
+hash = "e32491b7a177708ea154ad92582027bcfabac11068ed82457495ac54ede49959"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_uranium_buried.json"
+hash = "263de767580d1330bf5148485c052b408682d25156bb5f16122e6bbb7a0c29b2"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_uranium_small.json"
+hash = "c029c71daa447c7a00779cfa55974b5337a510a70de4754007cc9978986af125"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/configured_feature/ore_zinc.json"
+hash = "788876caa726e745f76f6bd1b9164020ee402dd03ead0f3fe102fbf0188f2ee1"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_aluminum.json"
+hash = "3de9e9c6d3b4c5d7d4073e3fc02c60b5f3a73b10f324195a5c0f447270598a92"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_deep_nickel.json"
+hash = "942eed6ea2a96e4749dfa8901866109cd0c2fbae2d8c31abdf8b44a954cc169b"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_fluorite_buried.json"
+hash = "7d7a5e69a0f65a3e9dfc64c50c9110661edbdf6af8ff7b72974c704ea2522014"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_fluorite_normal.json"
+hash = "4607b69b4f19297c6285da4346525a7f4e77fc648d6cf104f76297876636ad7f"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_lead.json"
+hash = "646ee813fb71f7e8a9c3016b6a4adcb0e73799b7d6f3ea559927ae44fed863fe"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_nickel.json"
+hash = "5b908152a32d2a48d9154e67b46f5717a9fe31d385cd2a0b89d8992f62fc2d3e"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_osmium_middle.json"
+hash = "2f47ab40e77733d053a56cb989c9a11ba9e95989cb13123db8df81301206909a"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_osmium_small.json"
+hash = "2c48056d80343f3616b467ea44a21907aedf166a06003df87720de513293c952"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_osmium_upper.json"
+hash = "147f963607098eff85313cc08e64bd3dbcad0c09e9672a06175b24385cae9216"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_silver.json"
+hash = "3107da1ac6431a8230e6644f3bfcb9e5edf71365690fec1478bdfc3a82c2cf15"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_tin_large.json"
+hash = "423f3e7a81631a781453ac7ac8bf41167f1a4905eba92df9caff865c03253cee"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_tin_small.json"
+hash = "147a2c4249bf7a6f1391a6ef856b351f18e39e8444f83695d820316b55cd8410"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_uranium_buried.json"
+hash = "b359fc5843222a037b79fb1cdc148685f01c8dd631d492873caf98dbe7abef4d"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_uranium_small.json"
+hash = "08e781dd392daffc9d8d642e79452f87469aa4375e1f24ce6c31f438dc77a877"
+
+[[files]]
+file = "kubejs/data/retn0/worldgen/placed_feature/ore_zinc.json"
+hash = "824ca855c45818659bf9f5df6208d1f559daefd944e87e874f05d7653dc19b6d"
 
 [[files]]
 file = "kubejs/server_scripts/alltheores_compatibility.js"
@@ -642,7 +766,7 @@ hash = "22d0b383b69f3a42231be8fba5fea46e7ed4807d901e0fbfe7ea22731709e794"
 
 [[files]]
 file = "kubejs/server_scripts/progression/andesite_alloy.js"
-hash = "7a548434c1d31cae4e20c5bebd48ff355390e2124b490bd6608d754b26a47f68"
+hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"

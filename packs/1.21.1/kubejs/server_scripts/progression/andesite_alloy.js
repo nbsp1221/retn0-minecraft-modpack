@@ -7,20 +7,26 @@ ServerEvents.recipes(event => {
   ].forEach(id => event.remove({ id }))
 
   event.shaped(Item.of('create:andesite_alloy', 2), [
-    'ABI',
-    'IBA'
+    'BB',
+    'AA'
   ], {
     A: 'minecraft:andesite',
-    B: 'architects_palette:algal_brick',
-    I: '#c:nuggets/iron'
+    B: 'architects_palette:algal_brick'
   }).id('kubejs:progression/andesite_alloy_manual')
+
+  event.shaped(Item.of('create:andesite_alloy', 2), [
+    'AA',
+    'BB'
+  ], {
+    A: 'minecraft:andesite',
+    B: 'architects_palette:algal_brick'
+  }).id('kubejs:progression/andesite_alloy_manual_flipped')
 
   event.recipes.create.mixing(
     Item.of('create:andesite_alloy', 2),
     [
-      'minecraft:andesite',
       'architects_palette:algal_brick',
-      '#c:nuggets/iron'
+      'minecraft:andesite'
     ]
   ).id('kubejs:progression/andesite_alloy_mixing')
 })
