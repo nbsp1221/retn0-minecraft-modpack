@@ -1,0 +1,99 @@
+{
+  "schema": 1,
+  "adapter": "retn0-kubejs-casting-table-interaction",
+  "evidence": {
+    "fire-clay-mold-script": {
+      "id": "fire-clay-mold-script",
+      "path": "kubejs/server_scripts/progression/fire_clay_molds.js",
+      "basis": "exact server-side interaction implementation"
+    }
+  },
+  "resources": {
+    "item:kubejs:blank_fire_clay_mold": {
+      "kind": "item",
+      "value": "kubejs:blank_fire_clay_mold"
+    },
+    "item:kubejs:ingot_fire_clay_mold": {
+      "kind": "item",
+      "value": "kubejs:ingot_fire_clay_mold"
+    }
+  },
+  "processes": [
+    {
+      "id": "retn0:casting_table/spread_fire_clay",
+      "type": "retn0:casting_table_interaction",
+      "adapter": "retn0-kubejs-casting-table-interaction",
+      "fidelity": "exact",
+      "processKind": "state-transform",
+      "time": 1,
+      "in": {
+        "item:productivemetalworks:fire_clay": 1
+      },
+      "catalyst": {
+        "item:productivemetalworks:casting_table": 1
+      },
+      "out": {
+        "item:kubejs:blank_fire_clay_mold": 1
+      },
+      "requirements": {
+        "interaction": "right_click",
+        "consumeHeldItem": true
+      },
+      "evidence": [
+        "fire-clay-mold-script"
+      ]
+    },
+    {
+      "id": "retn0:casting_table/shape_ingot_mold_with_brick",
+      "type": "retn0:casting_table_interaction",
+      "adapter": "retn0-kubejs-casting-table-interaction",
+      "fidelity": "exact",
+      "processKind": "state-transform",
+      "time": 1,
+      "in": {
+        "item:kubejs:blank_fire_clay_mold": 1
+      },
+      "catalyst": {
+        "item:minecraft:brick": 1,
+        "item:productivemetalworks:casting_table": 1
+      },
+      "out": {
+        "item:kubejs:ingot_fire_clay_mold": 1
+      },
+      "requirements": {
+        "interaction": "right_click",
+        "consumePattern": false
+      },
+      "evidence": [
+        "fire-clay-mold-script"
+      ]
+    },
+    {
+      "id": "retn0:casting_table/shape_ingot_mold_with_ingot",
+      "type": "retn0:casting_table_interaction",
+      "adapter": "retn0-kubejs-casting-table-interaction",
+      "fidelity": "exact",
+      "processKind": "state-transform",
+      "time": 1,
+      "in": {
+        "item:kubejs:blank_fire_clay_mold": 1
+      },
+      "catalyst": {
+        "item:productivemetalworks:casting_table": 1,
+        "tag:c:ingots": 1
+      },
+      "out": {
+        "item:kubejs:ingot_fire_clay_mold": 1
+      },
+      "requirements": {
+        "interaction": "right_click",
+        "consumePattern": false
+      },
+      "evidence": [
+        "fire-clay-mold-script"
+      ]
+    }
+  ],
+  "parameterizedProcesses": [],
+  "unresolved": []
+}

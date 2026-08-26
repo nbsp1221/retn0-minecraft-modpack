@@ -1,0 +1,33 @@
+{
+  "ambientocclusion": false,
+  "display": {
+    "fixed": {
+      "rotation": [0, 0, 0],
+      "scale": [0.95, 0.95, 0.95],
+      "translation": [0, 0, 0]
+    },
+    "gui": {
+      "rotation": [30, 225, 0],
+      "scale": [0.9, 0.9, 0.9],
+      "translation": [0, 0, 0]
+    }
+  },
+  "elements": [
+    {
+      "from": [1, 1, 7],
+      "to": [15, 15, 9],
+      "faces": {
+        "down": { "texture": "#clay" },
+        "east": { "texture": "#clay" },
+        "north": { "texture": "#clay" },
+        "south": { "texture": "#clay" },
+        "up": { "texture": "#clay" },
+        "west": { "texture": "#clay" }
+      }
+    }
+  ],
+  "textures": {
+    "clay": "productivemetalworks:block/fire_clay",
+    "particle": "productivemetalworks:block/fire_clay"
+  }
+}

@@ -110,11 +110,19 @@ hash = "4d9d7c05f1de23f6bce5c7f072a5ea33d2c8be147ba70d72c1a2540570e90f8f"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "e655d1e9675937c198b888f66fb4b64bd263b8929e13585482b2a9d7cd6c3958"
+hash = "3d69a1e3b313da9d205cec5b9688b21d6b921d37a607788e2c6005d42f0eaccc"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ko_kr.json"
-hash = "5d63a1ff9d5c943f36aeb65b697e88133e811ff8dc3cb1a10942bb6cf0343b96"
+hash = "c56da8a88949457a430b33c5321b4197a5f820215c34a67df02d30983a962ac9"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/blank_fire_clay_mold.json"
+hash = "9d50c47bd00ea1290f6888cc56632f7bb8f412f3e2191c16588f4991a86d6918"
+
+[[files]]
+file = "kubejs/assets/kubejs/models/item/ingot_fire_clay_mold.json"
+hash = "673108ded355ffdadc2dbe7ce71b039e98ac4503308ce5b0d828cc8321e1e09e"
 
 [[files]]
 file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
@@ -802,11 +810,15 @@ hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "kubejs/server_scripts/progression/basic_metallurgy.js"
-hash = "c93d0cf07c2e9a610f865ba9ba1442dc49ac310bc09b27af3c62e97043f17109"
+hash = "b2665bfad6e1ada1752e60b90130e0882b4d12ce762d039e26a003134bc632bd"
+
+[[files]]
+file = "kubejs/server_scripts/progression/fire_clay_molds.js"
+hash = "69c2154d44a49f00c2b3b7c3807ea00bb503c0878a579d4ea57b44e2202c4e1e"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
-hash = "4cb5318995bb95b5c2764e92016b40cf22c7e6e2074067c94624c7e42f348b5c"
+hash = "ca25a681ea96b802923a59e1989f67ab371b7af6447323dab74a24ac8c160fec"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"

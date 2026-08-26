@@ -91,6 +91,54 @@ def validate_quest_kubejs_resources(
         errors.append(f"quest references undefined KubeJS item: kubejs:{item_id}")
 
 
+def validate_process_supplements(root: Path, errors: list[str]) -> int:
+    paths = sorted((root / "sources" / "processes").glob("*.supplement.json"))
+    process_ids: set[str] = set()
+    for path in paths:
+        document = load_json(root, path, errors)
+        evidence = document.get("evidence", {})
+        processes = document.get("processes", [])
+        if document.get("schema") != 1:
+            errors.append(f"{path.relative_to(root)}: schema must be 1")
+        if not isinstance(evidence, dict) or not evidence:
+            errors.append(f"{path.relative_to(root)}: evidence must be a non-empty object")
+            evidence = {}
+        if not isinstance(processes, list) or not processes:
+            errors.append(f"{path.relative_to(root)}: processes must be a non-empty array")
+            continue
+        for evidence_id, record in evidence.items():
+            if not isinstance(record, dict) or record.get("id") != evidence_id:
+                errors.append(
+                    f"{path.relative_to(root)}: malformed evidence record {evidence_id!r}"
+                )
+                continue
+            source = record.get("path")
+            if not isinstance(source, str) or not (root / source).is_file():
+                errors.append(
+                    f"{path.relative_to(root)}: evidence path does not exist: {source!r}"
+                )
+        for process in processes:
+            if not isinstance(process, dict) or not isinstance(process.get("id"), str):
+                errors.append(f"{path.relative_to(root)}: process is missing an ID")
+                continue
+            process_id = process["id"]
+            if process_id in process_ids:
+                errors.append(f"duplicate process supplement ID: {process_id}")
+            process_ids.add(process_id)
+            missing = set(process.get("evidence", [])) - set(evidence)
+            if missing:
+                errors.append(
+                    f"{path.relative_to(root)}: {process_id} references missing evidence: "
+                    + ", ".join(sorted(missing))
+                )
+            for field in ("in", "catalyst", "out"):
+                if not isinstance(process.get(field), dict):
+                    errors.append(
+                        f"{path.relative_to(root)}: {process_id}.{field} must be an object"
+                    )
+    return len(paths)
+
+
 def quest_tool(*arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["uv", "run", "python", str(QUEST_TOOL), *arguments],
@@ -199,13 +247,15 @@ def main() -> int:
         else set()
     )
     validate_quest_kubejs_resources(args.pack, custom_items, errors)
+    process_supplements = validate_process_supplements(args.pack, errors)
     chapters, quests, quest_sources = validate_quests(args.pack, errors)
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
         f"scripts={len(scripts)} custom_items={len(custom_items)} "
-        f"chapters={chapters} quests={quests} quest_sources={quest_sources} errors={len(errors)}"
+        f"process_supplements={process_supplements} chapters={chapters} quests={quests} "
+        f"quest_sources={quest_sources} errors={len(errors)}"
     )
     return 1 if errors else 0
 

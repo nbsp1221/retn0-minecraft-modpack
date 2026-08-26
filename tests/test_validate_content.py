@@ -22,6 +22,76 @@ SPEC.loader.exec_module(validate_content)
 
 
 class ValidateContentTest(unittest.TestCase):
+    def test_accepts_process_supplement_with_existing_evidence(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            script = pack / "kubejs" / "server_scripts" / "interaction.js"
+            script.parent.mkdir(parents=True)
+            script.write_text("// exact interaction source\n")
+            supplement = pack / "sources" / "processes" / "test.supplement.json"
+            supplement.parent.mkdir(parents=True)
+            supplement.write_text(
+                """{
+                  "schema": 1,
+                  "adapter": "test",
+                  "evidence": {
+                    "interaction": {
+                      "id": "interaction",
+                      "path": "kubejs/server_scripts/interaction.js"
+                    }
+                  },
+                  "processes": [{
+                    "id": "test:interaction",
+                    "in": {"item:test:input": 1},
+                    "catalyst": {},
+                    "out": {"item:test:output": 1},
+                    "evidence": ["interaction"]
+                  }]
+                }"""
+            )
+            errors: list[str] = []
+
+            count = validate_content.validate_process_supplements(pack, errors)
+
+            self.assertEqual(count, 1)
+            self.assertEqual(errors, [])
+
+    def test_rejects_process_supplement_with_missing_evidence_file(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            supplement = pack / "sources" / "processes" / "test.supplement.json"
+            supplement.parent.mkdir(parents=True)
+            supplement.write_text(
+                """{
+                  "schema": 1,
+                  "adapter": "test",
+                  "evidence": {
+                    "interaction": {
+                      "id": "interaction",
+                      "path": "kubejs/server_scripts/missing.js"
+                    }
+                  },
+                  "processes": [{
+                    "id": "test:interaction",
+                    "in": {"item:test:input": 1},
+                    "catalyst": {},
+                    "out": {"item:test:output": 1},
+                    "evidence": ["interaction"]
+                  }]
+                }"""
+            )
+            errors: list[str] = []
+
+            validate_content.validate_process_supplements(pack, errors)
+
+            self.assertEqual(
+                errors,
+                [
+                    "sources/processes/test.supplement.json: evidence path does not "
+                    "exist: 'kubejs/server_scripts/missing.js'"
+                ],
+            )
+
     def test_rejects_undefined_kubejs_item_in_quests(self):
         with tempfile.TemporaryDirectory() as parent:
             pack = Path(parent)

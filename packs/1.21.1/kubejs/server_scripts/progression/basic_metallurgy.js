@@ -2,8 +2,6 @@ ServerEvents.recipes(event => {
   const removeIds = [
     'productivemetalworks:crafting/black_foundry_controller',
     'productivemetalworks:crafting/liquid_heating_coil',
-    'productivemetalworks:casting/cast/ingot',
-    'productivemetalworks:casting/cast/ingot_brick',
     'immersiveengineering:alloysmelter/bronze',
     'alltheores:alloysmelter/bronze/ingot',
     'alltheores:crafting/bronze/alloy_blending_from_dust',
@@ -47,15 +45,6 @@ ServerEvents.recipes(event => {
     P: 'create:fluid_pipe',
     F: 'productivemetalworks:fire_brick'
   }).id('kubejs:progression/basic_metallurgy/liquid_heating_coil')
-
-  event.shaped('productivemetalworks:ingot_cast', [
-    ' F ',
-    'FBF',
-    ' F '
-  ], {
-    F: 'productivemetalworks:fire_brick',
-    B: 'minecraft:brick'
-  }).id('kubejs:progression/basic_metallurgy/ingot_cast')
 
   const burdenInputs = [
     ['raw_iron', '#c:raw_materials/iron'],
