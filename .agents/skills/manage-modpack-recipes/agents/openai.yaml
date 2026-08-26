@@ -1,0 +1,4 @@
+interface:
+  display_name: "Manage Modpack Recipes"
+  short_description: "Implement and validate recipe changes"
+  default_prompt: "Use $manage-modpack-recipes to implement an approved recipe-change contract and verify reachability, bypasses, and runtime loading."

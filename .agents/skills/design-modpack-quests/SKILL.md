@@ -11,7 +11,7 @@ Design the player experience first, express it as a semantic quest graph second,
 
 Own:
 
-- chapter purpose, player promise, pacing, progression, and completion evidence;
+- chapter purpose, player promise, pacing, learning flow, and completion evidence inside an approved progression contract;
 - quest roles, prerequisites, optionality, tasks, rewards, and balance rationale;
 - FTB Quests feasibility decisions and any documented proxy for gameplay that FTB cannot observe directly;
 - graph topology, visual grammar, relative placement, shapes, sizes, icons, line routing, and UI/UX review;
@@ -22,6 +22,7 @@ Do not own:
 - raw SNBT parsing, serialization, IDs, numeric NBT types, or localization-key encoding;
 - mechanical schema or runtime-equivalence approval;
 - mod, recipe, registry, or item facts that have not been verified against the exact pack;
+- campaign eras, capability gates, recipe burden, process ordering, or bypass policy; obtain these from `design-modpack-progression` for main-line content;
 - new product policies that are absent from approved intent and established benchmark behavior.
 
 Use `manage-ftb-quests` after this skill. Its compiler must preserve this skill's authored intent rather than reinterpret it.
@@ -35,6 +36,8 @@ Read before designing:
 3. Exact FTB Quests artifact and its supported representation.
 4. At least one role-matched benchmark chapter from an established modpack when external research is authorized or a corpus is available.
 5. Available rendered views or client screenshots for both the proposal and visual benchmark.
+
+For a main-line chapter, also require an approved progression contract and its matching fact dossier. Stop if the requested quest flow would teach a recipe or capability that the current pack does not provide. Optional exploration or reference chapters may proceed without a recipe contract when they do not gate the industrial main line, but their content facts must still be verified.
 
 Do not assume a temporary path, downloaded benchmark corpus, or web viewer exists. Discover task-provided and repository-owned tools. Keep large third-party corpora outside Git.
 

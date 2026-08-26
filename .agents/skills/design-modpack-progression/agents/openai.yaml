@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Modpack Progression"
+  short_description: "Design evidence-backed industrial progression"
+  default_prompt: "Use $design-modpack-progression to design an evidence-backed progression slice from the approved product intent and verified pack facts."
