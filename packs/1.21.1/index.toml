@@ -2,7 +2,7 @@ hash-format = "sha256"
 
 [[files]]
 file = "config/Mekanism/world.toml"
-hash = "07e612bde8d8ffe9208d75aff51a6e3accc02107d0884017fa1a06617eaf0744"
+hash = "2f68e334529eb891772c9ef0538285f2f681550584e1470a5c178922dc830542"
 
 [[files]]
 file = "config/almostunified/duplicates.json"
@@ -18,7 +18,7 @@ hash = "b4ce4d99b37a679b372fd2d5c34113f0b79adfe67a5b830e4fb5a20f47951278"
 
 [[files]]
 file = "config/almostunified/unification/materials.json"
-hash = "8c14142a8808c8aa3827f76314f9da531b06c88a4ebcf2caebf88df9ba03c0e9"
+hash = "830dc6757d7aa7644c1cd027f0cf52d96c20a1122730ba840f3e777a3df3871e"
 
 [[files]]
 file = "config/bcc-common.toml"
@@ -99,10 +99,6 @@ hash = "39f840a5f5c36c4ed678af1e4da72c98a2f8962a5cd852afb0c06083012a6795"
 [[files]]
 file = "kubejs/data/c/tags/item/ores/nickel.json"
 hash = "afe29eae4d8ec22005814edc5ac01ec09ee9186acd2027bc0af9864b28685255"
-
-[[files]]
-file = "kubejs/data/creatingspace/neoforge/biome_modifier/add_nickel_overworld_ore.json"
-hash = "920981c9754c09c573bddb45256c3e8aefb1219912bb5bbb4a86d4d981bcf462"
 
 [[files]]
 file = "kubejs/data/creatingspace/worldgen/biome/moon_plains.json"
@@ -625,6 +621,22 @@ file = "kubejs/data/railways/loot_table/blocks/track_tfc_willow_wide.json"
 hash = "f2ef2d7bc8fa2d343b0a7dd834f0eb550f84937bc0ce41f37b2cbae81c945496"
 
 [[files]]
+file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_end_ores.json"
+hash = "c9bfcd9562893903eb785001ceba42699e80cac7ba858003063ed6f484df63e8"
+
+[[files]]
+file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_nether_ores.json"
+hash = "5aaf573945001c0a3f1dc315e0b545e2069e587c293ed8d7472195ac7086bbe9"
+
+[[files]]
+file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_overworld_ores.json"
+hash = "f2982ee0b5e2f18eb81eb74e49478a865a2dc2d43505bf8e6b99d7c13333c0ba"
+
+[[files]]
+file = "kubejs/server_scripts/alltheores_compatibility.js"
+hash = "e5e80670ad9ee089b8c2bb55064ac6419b94682411a3a91934ed7d4349b0c4a9"
+
+[[files]]
 file = "kubejs/server_scripts/main.js"
 hash = "22d0b383b69f3a42231be8fba5fea46e7ed4807d901e0fbfe7ea22731709e794"
 
@@ -690,6 +702,11 @@ metafile = true
 [[files]]
 file = "mods/architectury-api.pw.toml"
 hash = "657a01a86bbf8617e4726c77df08f708e43a3db12db74b837eebd8eb1d93faae"
+metafile = true
+
+[[files]]
+file = "mods/ato.pw.toml"
+hash = "2caa0a932f416d3a6d6dd2921840856395b56b04417292938ddb1796b72bf448"
 metafile = true
 
 [[files]]
