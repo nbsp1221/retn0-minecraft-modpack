@@ -85,6 +85,10 @@ file = "config/ftbquests/quests/lang/ko_kr.snbt"
 hash = "a68a10ae2e60898450c9d95343cfd6034cb0b1ea979f79fa49c82d8d4766bb29"
 
 [[files]]
+file = "kubejs/assets/alltheores/lang/ko_kr.json"
+hash = "97c82afa91da84c436c00a4ba52f9465625f66798fa146940b4d983042e30658"
+
+[[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
 hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
