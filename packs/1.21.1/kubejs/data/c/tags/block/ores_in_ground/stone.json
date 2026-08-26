@@ -1,6 +1,7 @@
 {
-  "replace": true,
-  "values": [
-    "creatingspace:nickel_ore"
+  "replace": false,
+  "values": [],
+  "remove": [
+    "creatingspace:deepslate_nickel_ore"
   ]
 }

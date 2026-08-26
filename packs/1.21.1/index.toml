@@ -1,6 +1,26 @@
 hash-format = "sha256"
 
 [[files]]
+file = "config/Mekanism/world.toml"
+hash = "07e612bde8d8ffe9208d75aff51a6e3accc02107d0884017fa1a06617eaf0744"
+
+[[files]]
+file = "config/almostunified/duplicates.json"
+hash = "94a5a487e8c3bf8fc1a46b9ba5cfdb325c4f92b71f3dc4730d8ba5eb09d92777"
+
+[[files]]
+file = "config/almostunified/placeholders.json"
+hash = "8d0e99a8a78db305dc01ea8a0c96a55b7741dd16e2b407423ef3b132cd086c9b"
+
+[[files]]
+file = "config/almostunified/startup.json"
+hash = "b4ce4d99b37a679b372fd2d5c34113f0b79adfe67a5b830e4fb5a20f47951278"
+
+[[files]]
+file = "config/almostunified/unification/materials.json"
+hash = "8c14142a8808c8aa3827f76314f9da531b06c88a4ebcf2caebf88df9ba03c0e9"
+
+[[files]]
 file = "config/bcc-common.toml"
 hash = "2a4db960867a28ce3ecb5d1fdf481528507eb4c7415e8f88c3dbbc55b0c83b1c"
 
@@ -74,11 +94,15 @@ hash = "ca3d163bab055381827226140568f3bef7eaac187cebd76878e0b63e9e442356"
 
 [[files]]
 file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
-hash = "9507e1270960f3db00204c2bb09c0fff123f2fdeda2d3f23c54faa08e808e98f"
+hash = "39f840a5f5c36c4ed678af1e4da72c98a2f8962a5cd852afb0c06083012a6795"
 
 [[files]]
 file = "kubejs/data/c/tags/item/ores/nickel.json"
-hash = "9a34754e614c150b93f905518aa4f630ca27fd63c88281736cda1cdd12c5f27f"
+hash = "afe29eae4d8ec22005814edc5ac01ec09ee9186acd2027bc0af9864b28685255"
+
+[[files]]
+file = "kubejs/data/creatingspace/neoforge/biome_modifier/add_nickel_overworld_ore.json"
+hash = "920981c9754c09c573bddb45256c3e8aefb1219912bb5bbb4a86d4d981bcf462"
 
 [[files]]
 file = "kubejs/data/creatingspace/worldgen/biome/moon_plains.json"
