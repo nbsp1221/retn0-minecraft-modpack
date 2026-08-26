@@ -126,7 +126,11 @@ hash = "09f1ecebf3951cf3c16af0ba1f23780212b74a59b757ae163ab7791e80c6b3c7"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/ingot_fire_clay_mold.json"
-hash = "7398f0b3d8ab79d4b1cb161e78d19c467be8a8b3c852240f7fe5323a9cdef342"
+hash = "85041ff3a1c5559824a051d26c4991a842c539257de5cb420cf97b36dafb434d"
+
+[[files]]
+file = "kubejs/assets/kubejs/textures/item/ingot_fire_clay_mold.png"
+hash = "28792643510f7cc8ccb282686a73c24327d255237a78c8d4454f24c6fd67a453"
 
 [[files]]
 file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
@@ -822,7 +826,7 @@ hash = "69c2154d44a49f00c2b3b7c3807ea00bb503c0878a579d4ea57b44e2202c4e1e"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
-hash = "1b8f8dd510369f764494836b92f3b0c88f45cb0b1aadc7faee5f8b5467feb81b"
+hash = "ca25a681ea96b802923a59e1989f67ab371b7af6447323dab74a24ac8c160fec"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"

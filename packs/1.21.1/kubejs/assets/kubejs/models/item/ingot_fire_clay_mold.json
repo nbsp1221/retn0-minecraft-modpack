@@ -1,6 +1,6 @@
 {
   "parent": "minecraft:item/generated",
   "textures": {
-    "layer0": "productivemetalworks:item/ingot_cast"
+    "layer0": "kubejs:item/ingot_fire_clay_mold"
   }
 }

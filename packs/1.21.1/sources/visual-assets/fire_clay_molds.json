@@ -1,0 +1,30 @@
+{
+  "schema": 1,
+  "authority": {
+    "artifact": "productivemetalworks-1.21.1-1.15.1.jar",
+    "sha1": "56fb61c28d5a1d053ae26abb3042bbfd75110c79",
+    "materialTexture": "assets/productivemetalworks/textures/block/fire_clay.png",
+    "silhouetteTexture": "assets/productivemetalworks/textures/item/ingot_cast.png",
+    "renderer": "cy.jdkdigital.productivemetalworks.client.render.block.CastingBlockEntityRenderer"
+  },
+  "surfaces": [
+    "inventory",
+    "casting-table-slot"
+  ],
+  "transition": {
+    "from": "kubejs:blank_fire_clay_mold",
+    "to": "kubejs:ingot_fire_clay_mold",
+    "preserve": [
+      "fire-clay material identity",
+      "brightness range",
+      "generated-item representation",
+      "renderer scale and orientation"
+    ],
+    "change": [
+      "alpha silhouette to the installed ingot-cast shape"
+    ]
+  },
+  "generatedOutput": "kubejs/assets/kubejs/textures/item/ingot_fire_clay_mold.png",
+  "transformation": "Copy material RGB from the fire-clay texture and alpha from the ingot-cast texture with png-compose-mask.",
+  "scope": "Personal non-commercial modpack; re-evaluate upstream asset permission before broader public distribution."
+}

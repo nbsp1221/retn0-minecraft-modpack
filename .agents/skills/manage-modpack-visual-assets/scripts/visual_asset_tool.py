@@ -76,6 +76,7 @@ def png_facts(source: str) -> dict[str, Any]:
     image = load_png(source)
     alpha = image.getchannel("A")
     values = list(alpha.tobytes())
+    pixels = list(image.get_flattened_data())
     width, height = image.size
     bounds = alpha.getbbox()
     corners = {
@@ -94,8 +95,31 @@ def png_facts(source: str) -> dict[str, Any]:
         "transparentPixels": sum(value == 0 for value in values),
         "partialPixels": sum(0 < value < 255 for value in values),
         "opaquePixels": sum(value == 255 for value in values),
+        "visibleRgbAverage": visible_rgb_average(pixels),
+        "visibleLumaAverage": visible_luma_average(pixels),
         "corners": corners,
     }
+
+
+def visible_rgb_average(
+    pixels: list[tuple[int, int, int, int]],
+) -> list[float] | None:
+    alpha_total = sum(alpha for _, _, _, alpha in pixels)
+    if alpha_total == 0:
+        return None
+    return [
+        round(sum(pixel[channel] * pixel[3] for pixel in pixels) / alpha_total, 3)
+        for channel in range(3)
+    ]
+
+
+def visible_luma_average(
+    pixels: list[tuple[int, int, int, int]],
+) -> float | None:
+    rgb = visible_rgb_average(pixels)
+    if rgb is None:
+        return None
+    return round(0.2126 * rgb[0] + 0.7152 * rgb[1] + 0.0722 * rgb[2], 3)
 
 
 def load_model(source: str) -> dict[str, Any]:
@@ -170,6 +194,7 @@ def command_png_compose_mask(arguments: argparse.Namespace) -> int:
         temporary_path = Path(temporary.name)
     try:
         result.save(temporary_path, format="PNG", optimize=False)
+        temporary_path.chmod(0o644)
         os.replace(temporary_path, output)
     finally:
         temporary_path.unlink(missing_ok=True)

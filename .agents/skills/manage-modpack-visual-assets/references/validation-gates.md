@@ -47,6 +47,14 @@ preserve:
 change:
   - RGB material
 unknown: []
+transitions:
+  blank-to-pressed:
+    preserve:
+      - material identity
+      - perceived brightness range
+      - scale and anchor
+    change:
+      - alpha silhouette
 ```
 
 “Same design” is not a usable contract until it is decomposed into observable properties.
@@ -61,7 +69,10 @@ Run only gates relevant to the asset, but every declared invariant needs one:
 - Compare selected raw model fields when parent, elements, display transforms, lighting, or render type must remain equal.
 - Check blockstate coverage when a block has variants or multipart conditions.
 - Inspect custom block-entity or item renderers for additional translation, rotation, scale, tint, lighting, fluid, and state behavior.
+- For related states, compare the declared transition invariants directly. Inspect opaque RGB or luminance statistics when material continuity matters, and compare scale, bounds, anchor, and orientation when geometry changes.
+- Treat Minecraft tint as RGB multiplication. A light tint over a dark texture remains dark; a material swap therefore needs a matching RGB source, not merely a tint declaration.
 - Confirm packwiz includes runtime assets and excludes design-only sources.
+- Confirm generated runtime files have normal read permissions and can be fetched through the same distribution path used by clients and servers.
 - Check client resource-loading logs for missing models, textures, atlases, or shader errors.
 
 Exact equality is preferable to thresholds for reference-derived assets. Image-difference thresholds are appropriate only when the contract explicitly allows raster variation.
@@ -71,6 +82,8 @@ Exact equality is preferable to thresholds for reference-derived assets. Image-d
 Use nearest-neighbor scaling for pixel-art inspection. Label the reference, candidate, and difference. Keep camera, viewport, lighting, renderer version, and host environment fixed for snapshot comparisons.
 
 A generic item preview does not prove behavior inside a mod's custom renderer. A web or Blockbench preview is diagnostic evidence only unless it reproduces the exact relevant transform and rendering path.
+
+Preview related states side by side. An individually plausible asset fails when a transition introduces an undeclared jump in material, brightness, scale, anchor, or orientation.
 
 ## Provenance gate
 

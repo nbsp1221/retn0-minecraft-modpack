@@ -59,6 +59,8 @@ class VisualAssetToolTest(unittest.TestCase):
             self.assertEqual(report["alphaBounds"], [0, 0, 2, 2])
             self.assertEqual(report["transparentPixels"], 1)
             self.assertEqual(report["partialPixels"], 1)
+            self.assertEqual(report["visibleRgbAverage"], [1.0, 2.0, 3.0])
+            self.assertAlmostEqual(report["visibleLumaAverage"], 1.86, places=2)
             self.assertEqual(
                 report["corners"],
                 {"bottomLeft": 128, "bottomRight": 255, "topLeft": 255, "topRight": 0},
@@ -92,6 +94,7 @@ class VisualAssetToolTest(unittest.TestCase):
             self.assertEqual(compare_result, 0)
             self.assertTrue(compare["sameAlphaMask"])
             self.assertEqual(Image.open(output).convert("RGBA").getpixel((0, 0))[:3], (10, 20, 30))
+            self.assertEqual(output.stat().st_mode & 0o777, 0o644)
 
     def test_mask_comparison_rejects_shape_drift(self):
         with tempfile.TemporaryDirectory() as parent:
@@ -201,7 +204,7 @@ class VisualAssetToolTest(unittest.TestCase):
         self.assertEqual(ingot["parent"], "minecraft:item/generated")
         self.assertEqual(
             ingot["textures"]["layer0"],
-            "productivemetalworks:item/ingot_cast",
+            "kubejs:item/ingot_fire_clay_mold",
         )
         self.assertNotIn("elements", ingot)
         self.assertNotIn("display", ingot)
@@ -214,7 +217,28 @@ class VisualAssetToolTest(unittest.TestCase):
             / "startup_scripts"
             / "progression_items.js"
         ).read_text()
-        self.assertIn(".color(0, '#FFCEAC')", startup_script)
+        self.assertNotIn(".color(0, '#FFCEAC')", startup_script)
+
+        texture = (
+            ROOT
+            / "packs"
+            / "1.21.1"
+            / "kubejs"
+            / "assets"
+            / "kubejs"
+            / "textures"
+            / "item"
+            / "ingot_fire_clay_mold.png"
+        )
+        facts = visual_asset_tool.png_facts(str(texture))
+        self.assertEqual((facts["width"], facts["height"]), (16, 16))
+        self.assertEqual(facts["transparentPixels"], 96)
+        self.assertEqual(facts["opaquePixels"], 160)
+        self.assertEqual(
+            facts["alphaMaskSha256"],
+            "20f5fd7814e1228864a9c3f11f1b4cfa29d660021cd9f1d0651d2212c241cb58",
+        )
+        self.assertGreater(facts["visibleLumaAverage"], 100)
 
 
 if __name__ == "__main__":
