@@ -13,6 +13,10 @@ chapter:
   exit_capability: The team has demonstrated sustained direct combat across common threats and defeated a broad optional boss
     portfolio; no industrial capability is granted.
   main_or_optional: optional
+  hierarchy:
+    group: ungrouped
+    order_index: 1
+    rationale: Bounty Hunter is a pack-wide recurring activity hub, not part of an expedition or progression chapter collection.
 experience_horizons:
   action: A real player lands credited kills and sees shared task progress advance.
   project: The team prepares safe hunting grounds, manual finishing chambers, equipment, and boss expeditions while factory
