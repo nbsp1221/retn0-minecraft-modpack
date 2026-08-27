@@ -86,11 +86,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "bd4d1f3aae01fc0503e59d5d4671589acb45d422dcaaf2fecf6a32ed9d58367c"
+hash = "7d4c227c5f2db5c9f8aa7da5bcafabe7c0ef1f51b75767d0bc59ea3e64e65a3a"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "cf6e62ee0c7e19663313bcfc9045de45e541b5d6a30408cb98f98dc40fe11da3"
+hash = "d65fa982d49186ce6fee7c2d2565fa9db7584a5d122c300f432f4fd5ec2c8dfd"
 
 [[files]]
 file = "kubejs/assets/alltheores/lang/ko_kr.json"

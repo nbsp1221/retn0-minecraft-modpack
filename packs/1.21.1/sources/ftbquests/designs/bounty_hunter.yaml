@@ -89,6 +89,11 @@ presentation_intent:
   visual_scope: Boss row separation prevents collisions; it does not require player-facing mod-group labels.
   per_quest_optional: 'Never set optional: true; chapter placement and dependency structure express that this is side content
     without repeated UI labels.'
+  briefing_description: One sentence explains that common-enemy ladders are above and independent boss targets are below.
+  common_ladder_description: Omit descriptions; the title, task widget, dependency line, and reward widget already provide
+    the needed information.
+  boss_description: Use one or two evidence-backed sentences for location, access or summoning, and only a fight mechanic
+    that prevents likely confusion.
 common_contracts:
 - key: zombie
   entity: minecraft:zombie

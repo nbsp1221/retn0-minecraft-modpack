@@ -513,7 +513,7 @@
 	chapter.469F9E96108E04E0.title: "Bounty Hunter"
 	quest.0D2B517A19E5A20E.title: "Bounty Hunter"
 	quest.0D2B517A19E5A20E.quest_subtitle: "Killing Things"
-	quest.0D2B517A19E5A20E.quest_desc: ["Defeat enemies here and claim their rewards."]
+	quest.0D2B517A19E5A20E.quest_desc: ["Hunt common enemies through the ladders above, or choose a boss below."]
 	quest.6355682A8F0A707D.title: "Zombies"
 	quest.5544999706D44C2D.title: "Zombies"
 	quest.76F2724EDC726FE3.title: "Zombies"
@@ -562,4 +562,20 @@
 	quest.2BDEA995F696626B.title: "Defeat the Ancient Remnant"
 	quest.4ADAA333A0BBC31D.title: "Defeat Maledictus"
 	quest.7A66FEB257015A5F.title: "Defeat Scylla"
+	quest.2820D8343E4AC706.quest_desc: ["Find a stronghold, activate its End portal, and enter the End to face the dragon."]
+	quest.28F6B2FA8ADA916A.quest_desc: ["Place three wither skeleton skulls on four blocks of soul sand or soul soil to summon the Wither."]
+	quest.324633C21A5A15F0.quest_desc: ["Repeatedly trigger naturally generated sculk shriekers in the deep dark to summon a Warden."]
+	quest.737811566531AC81.quest_desc: ["Ravagers appear in the later waves of village raids."]
+	quest.70814AD12E37AB8E.quest_desc: ["Search an ocean monument; Elder Guardians defend its interior."]
+	quest.0D7232D60ADED214.quest_desc: ["Find a Wrought Chamber underground. Its armor only leaves a brief opening after certain attacks."]
+	quest.2794F18C31105376.quest_desc: ["Search cold biomes for a sleeping Frostmaw. It wakes when you approach or disturb its ice crystal."]
+	quest.796FD3C2D936F87F.quest_desc: ["Find Umvuthi seated in an Umvuthana Grove in a savanna. The surrounding tribe will defend the grove."]
+	quest.19300A283BEE34AA.quest_desc: ["Explore a Ruined Citadel in the End. Approaching the Altar of Void on its third floor awakens the guardian."]
+	quest.7B386FF9A4CAC75F.quest_desc: ["Find a Soul Forge in the Nether. The Monstrosity awakens when you approach it in the main hall."]
+	quest.2AC18F089AC04C4F.quest_desc: ["Find a Burning Arena in the Nether and place Burning Ashes on the Altar of Fire at its center."]
+	quest.2DE204CEE10704B5.quest_desc: ["Search underground for an Ancient Factory, where the Harbinger lies dormant."]
+	quest.1B461AEF074BB67B.quest_desc: ["Find a Sunken City in a deep ocean and place an Abyssal Sacrifice on its Altar of Abyss. Fight it in water, where it can be harmed."]
+	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
+	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
+	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
 }

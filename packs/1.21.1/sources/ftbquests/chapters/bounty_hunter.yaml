@@ -32,9 +32,9 @@ chapter:
       ko_kr: 무언가를 죽이는 것
     description:
       en_us:
-      - Defeat enemies here and claim their rewards.
+      - Hunt common enemies through the ladders above, or choose a boss below.
       ko_kr:
-      - 이곳에서 적을 처치하여 얻을 수 있는 모든 보상을 받을 수 있습니다.
+      - 위쪽에서는 일반 몬스터를 단계별로 사냥하고, 아래쪽에서는 원하는 보스에 도전하세요.
     shape: octagon
     size: 2.0
     icon:
@@ -1089,6 +1089,11 @@ chapter:
         xp: 100
       id: 2FD5C60320001F66
     id: 2820D8343E4AC706
+    description:
+      en_us:
+      - Find a stronghold, activate its End portal, and enter the End to face the dragon.
+      ko_kr:
+      - 요새를 찾아 엔드 차원문을 활성화하고, 엔드로 들어가 드래곤과 맞서세요.
   - key: boss_wither
     position:
     - -2.0
@@ -1113,6 +1118,11 @@ chapter:
         xp: 100
       id: 090C289B5B3B6D42
     id: 28F6B2FA8ADA916A
+    description:
+      en_us:
+      - Place three wither skeleton skulls on four blocks of soul sand or soul soil to summon the Wither.
+      ko_kr:
+      - 영혼 모래나 영혼 흙 4개 위에 위더 스켈레톤 해골 3개를 놓아 위더를 소환하세요.
   - key: boss_warden
     position:
     - 0.0
@@ -1137,6 +1147,11 @@ chapter:
         xp: 100
       id: 4BC17794C9EB4D59
     id: 324633C21A5A15F0
+    description:
+      en_us:
+      - Repeatedly trigger naturally generated sculk shriekers in the deep dark to summon a Warden.
+      ko_kr:
+      - 깊은 어둠에서 자연 생성된 스컬크 비명체를 반복해서 작동시켜 워든을 불러내세요.
   - key: boss_ravager
     position:
     - 2.0
@@ -1161,6 +1176,11 @@ chapter:
         xp: 100
       id: 5F48329C7D273CCE
     id: 737811566531AC81
+    description:
+      en_us:
+      - Ravagers appear in the later waves of village raids.
+      ko_kr:
+      - 파괴수는 마을 습격의 후반 공세에 등장합니다.
   - key: boss_elder_guardian
     position:
     - 4.0
@@ -1185,6 +1205,11 @@ chapter:
         xp: 100
       id: 66743E5DCD86FEB4
     id: 70814AD12E37AB8E
+    description:
+      en_us:
+      - Search an ocean monument; Elder Guardians defend its interior.
+      ko_kr:
+      - 바다 유적을 찾으세요. 엘더 가디언은 유적 내부를 지키고 있습니다.
   - key: boss_ferrous_wroughtnaut
     position:
     - -2.0
@@ -1206,6 +1231,11 @@ chapter:
       type: xp
       fields:
         xp: 150
+    description:
+      en_us:
+      - Find a Wrought Chamber underground. Its armor only leaves a brief opening after certain attacks.
+      ko_kr:
+      - 지하의 강철 방을 찾으세요. 특정 공격이 끝난 직후에만 갑옷의 빈틈이 드러납니다.
   - key: boss_frostmaw
     position:
     - 0.0
@@ -1227,6 +1257,11 @@ chapter:
       type: xp
       fields:
         xp: 150
+    description:
+      en_us:
+      - Search cold biomes for a sleeping Frostmaw. It wakes when you approach or disturb its ice crystal.
+      ko_kr:
+      - 추운 생물 군계에서 잠든 프로스트모를 찾으세요. 가까이 다가가거나 얼음 수정을 건드리면 깨어납니다.
   - key: boss_umvuthi
     position:
     - 2.0
@@ -1248,6 +1283,11 @@ chapter:
       type: xp
       fields:
         xp: 150
+    description:
+      en_us:
+      - Find Umvuthi seated in an Umvuthana Grove in a savanna. The surrounding tribe will defend the grove.
+      ko_kr:
+      - 사바나의 움부타나 숲에서 왕좌에 앉은 움부티를 찾으세요. 주변 부족이 숲을 지키고 있습니다.
   - key: boss_ender_guardian
     position:
     - -3.75
@@ -1269,6 +1309,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Explore a Ruined Citadel in the End. Approaching the Altar of Void on its third floor awakens the guardian.
+      ko_kr:
+      - 엔드의 폐허가 된 성채를 탐험하세요. 3층의 공허의 제단에 다가가면 수호자가 깨어납니다.
   - key: boss_netherite_monstrosity
     position:
     - -1.25
@@ -1290,6 +1335,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Find a Soul Forge in the Nether. The Monstrosity awakens when you approach it in the main hall.
+      ko_kr:
+      - 네더에서 영혼 대장간을 찾으세요. 본당의 괴물에게 다가가면 깨어납니다.
   - key: boss_ignis
     position:
     - 1.25
@@ -1311,6 +1361,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Find a Burning Arena in the Nether and place Burning Ashes on the Altar of Fire at its center.
+      ko_kr:
+      - 네더에서 불타는 투기장을 찾고, 중앙의 불의 제단에 불타는 재를 올리세요.
   - key: boss_harbinger
     position:
     - 3.75
@@ -1332,6 +1387,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Search underground for an Ancient Factory, where the Harbinger lies dormant.
+      ko_kr:
+      - 지하의 고대 공장을 찾으세요. 하빈저는 공장 안에서 잠들어 있습니다.
   - key: boss_leviathan
     position:
     - -3.75
@@ -1353,6 +1413,12 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Find a Sunken City in a deep ocean and place an Abyssal Sacrifice on its Altar of Abyss. Fight it in water, where
+        it can be harmed.
+      ko_kr:
+      - 깊은 바다의 가라앉은 도시를 찾아 심연의 제단에 심연의 제물을 올리세요. 피해를 줄 수 있는 물속에서 싸워야 합니다.
   - key: boss_ancient_remnant
     position:
     - -1.25
@@ -1374,6 +1440,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant.
+      ko_kr:
+      - 사막의 저주받은 피라미드를 탐험하고 수상한 모래를 발굴해 고대의 잔재를 깨우세요.
   - key: boss_maledictus
     position:
     - 1.25
@@ -1395,6 +1466,11 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus.
+      ko_kr:
+      - 설원 감옥에서 저주받은 묘비를 찾으세요. 힘이 회복된 묘비를 작동시키면 말레딕투스가 소환됩니다.
   - key: boss_scylla
     position:
     - 3.75
@@ -1416,3 +1492,8 @@ chapter:
       type: xp
       fields:
         xp: 200
+    description:
+      en_us:
+      - Search warm oceans for the Acropolis, where Scylla awaits.
+      ko_kr:
+      - 따뜻한 바다에서 아크로폴리스를 찾으세요. 그곳에서 스킬라가 기다리고 있습니다.
