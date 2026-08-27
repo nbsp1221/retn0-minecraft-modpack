@@ -1,0 +1,14 @@
+{
+  "replace": false,
+  "values": [
+    "stellaris:moon_desert",
+    "stellaris:moon_caves",
+    "stellaris:mars_desert",
+    "stellaris:mars_rocky_plains",
+    "stellaris:mars_ice_spikes",
+    "stellaris:venus_desert",
+    "stellaris:infernal_venus_barrens",
+    "stellaris:mercury",
+    "stellaris:mercury_fire_land"
+  ]
+}

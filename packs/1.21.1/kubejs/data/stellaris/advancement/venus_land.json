@@ -1,0 +1,29 @@
+{
+  "parent": "stellaris:root",
+  "display": {
+    "description": {
+      "translate": "advancements.venus.root.description"
+    },
+    "title": {
+      "translate": "advancements.venus.root.title"
+    },
+    "icon": {
+      "count": 1,
+      "id": "stellaris:venus_sand"
+    }
+  },
+  "criteria": {
+    "venus_land": {
+      "trigger": "minecraft:changed_dimension",
+      "conditions": {
+        "to": "stellaris:venus"
+      }
+    }
+  },
+  "requirements": [
+    [
+      "venus_land"
+    ]
+  ],
+  "sends_telemetry_event": true
+}

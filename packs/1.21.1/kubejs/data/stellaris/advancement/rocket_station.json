@@ -1,0 +1,13 @@
+{
+  "parent": "stellaris:root",
+  "criteria": {
+    "disabled": {
+      "trigger": "minecraft:impossible"
+    }
+  },
+  "requirements": [
+    [
+      "disabled"
+    ]
+  ]
+}

@@ -37,7 +37,9 @@
     "mekanism:ore_tin_large",
     "mekanism:ore_tin_small",
     "mekanism:ore_uranium_buried",
-    "mekanism:ore_uranium_small"
+    "mekanism:ore_uranium_small",
+    "stellaris:steel_ore",
+    "stellaris:steel_ore_deepslate"
   ],
   "steps": "underground_ores"
 }
