@@ -114,11 +114,11 @@ hash = "4d9d7c05f1de23f6bce5c7f072a5ea33d2c8be147ba70d72c1a2540570e90f8f"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/en_us.json"
-hash = "3d69a1e3b313da9d205cec5b9688b21d6b921d37a607788e2c6005d42f0eaccc"
+hash = "7fa9ed397000b511ca0ca8b9b042d7c5a468b1df6f6af4bdd9bf31b0794e7564"
 
 [[files]]
 file = "kubejs/assets/kubejs/lang/ko_kr.json"
-hash = "c56da8a88949457a430b33c5321b4197a5f820215c34a67df02d30983a962ac9"
+hash = "78a125cd62d23103d7ad2667dd90755e6605d992b2570f13ada7030f8ea5aa4f"
 
 [[files]]
 file = "kubejs/assets/kubejs/models/item/blank_fire_clay_mold.json"
@@ -147,10 +147,6 @@ hash = "afe29eae4d8ec22005814edc5ac01ec09ee9186acd2027bc0af9864b28685255"
 [[files]]
 file = "kubejs/data/creatingspace/worldgen/biome/moon_plains.json"
 hash = "ea3fcc2afe3e1470ee842b7a7e73d539587db905d59a47427a0df5144f10097f"
-
-[[files]]
-file = "kubejs/data/kubejs/tags/item/fluxes/iron_smelting.json"
-hash = "45b20ab79d3d1059464a60e8d156ef4915fff6c21ba29f4ef863cffe535f9e52"
 
 [[files]]
 file = "kubejs/data/railways/loot_table/blocks/track_blue_skies_bluebright.json"
@@ -818,7 +814,7 @@ hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "kubejs/server_scripts/progression/basic_metallurgy.js"
-hash = "d68978afbd584da86be46f41b81a7442185acb1826d04f909e75404ae39a60e2"
+hash = "2ca515266c87b90411bd0b7d3cf4cd648ca492a1b8304e1ea1ab64308c0a29f0"
 
 [[files]]
 file = "kubejs/server_scripts/progression/fire_clay_molds.js"
@@ -826,7 +822,7 @@ hash = "69c2154d44a49f00c2b3b7c3807ea00bb503c0878a579d4ea57b44e2202c4e1e"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"
-hash = "ca25a681ea96b802923a59e1989f67ab371b7af6447323dab74a24ac8c160fec"
+hash = "e03fbc6ab1abee70b20cb3dd114603aa0443700059439344608e121237e306ad"
 
 [[files]]
 file = "mods/advancement-plaques.pw.toml"

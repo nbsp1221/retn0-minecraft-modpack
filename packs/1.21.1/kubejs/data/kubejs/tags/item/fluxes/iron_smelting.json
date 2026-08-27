@@ -1,9 +1,0 @@
-{
-  "replace": false,
-  "values": [
-    "minecraft:calcite",
-    "minecraft:dripstone_block",
-    "quark:limestone",
-    "create:limestone"
-  ]
-}
