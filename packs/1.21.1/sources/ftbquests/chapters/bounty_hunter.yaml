@@ -39,7 +39,6 @@ chapter:
     size: 2.0
     icon:
       id: minecraft:zombie_head
-    optional: true
     tasks:
     - key: first_kill
       id: 5B9F00E056CA5A15
@@ -55,7 +54,6 @@ chapter:
     title:
       en_us: Zombies
       ko_kr: 좀비
-    optional: true
     tasks:
     - key: kills
       id: 463D3167FB9606D8
@@ -86,7 +84,6 @@ chapter:
     title:
       en_us: Zombies
       ko_kr: 좀비
-    optional: true
     tasks:
     - key: kills
       id: 583EE38B73F9DF63
@@ -119,7 +116,6 @@ chapter:
     title:
       en_us: Zombies
       ko_kr: 좀비
-    optional: true
     tasks:
     - key: kills
       id: 17F198AC90DB2432
@@ -152,7 +148,6 @@ chapter:
     title:
       en_us: Zombies
       ko_kr: 좀비
-    optional: true
     tasks:
     - key: kills
       id: 5E35097D6D4A8420
@@ -187,7 +182,6 @@ chapter:
     title:
       en_us: Skeletons
       ko_kr: 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 37049475FD8222B1
@@ -218,7 +212,6 @@ chapter:
     title:
       en_us: Skeletons
       ko_kr: 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 26FCC612915F0D57
@@ -251,7 +244,6 @@ chapter:
     title:
       en_us: Skeletons
       ko_kr: 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 570235B502A652E5
@@ -284,7 +276,6 @@ chapter:
     title:
       en_us: Skeletons
       ko_kr: 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 6CAB4C03E68C0545
@@ -319,7 +310,6 @@ chapter:
     title:
       en_us: Creepers
       ko_kr: 크리퍼
-    optional: true
     tasks:
     - key: kills
       id: 18C0B4C79ADFEC63
@@ -350,7 +340,6 @@ chapter:
     title:
       en_us: Creepers
       ko_kr: 크리퍼
-    optional: true
     tasks:
     - key: kills
       id: 66CE272F35D17640
@@ -383,7 +372,6 @@ chapter:
     title:
       en_us: Creepers
       ko_kr: 크리퍼
-    optional: true
     tasks:
     - key: kills
       id: 27EE437532E5A566
@@ -416,7 +404,6 @@ chapter:
     title:
       en_us: Creepers
       ko_kr: 크리퍼
-    optional: true
     tasks:
     - key: kills
       id: 474C8A979625F6DC
@@ -451,7 +438,6 @@ chapter:
     title:
       en_us: Spiders
       ko_kr: 거미
-    optional: true
     tasks:
     - key: kills
       id: 341B02489383E6FC
@@ -481,7 +467,6 @@ chapter:
     title:
       en_us: Spiders
       ko_kr: 거미
-    optional: true
     tasks:
     - key: kills
       id: 244C7E3D55152C98
@@ -514,7 +499,6 @@ chapter:
     title:
       en_us: Spiders
       ko_kr: 거미
-    optional: true
     tasks:
     - key: kills
       id: 5E63B8D932169B8E
@@ -547,7 +531,6 @@ chapter:
     title:
       en_us: Spiders
       ko_kr: 거미
-    optional: true
     tasks:
     - key: kills
       id: 2E6999A41616C951
@@ -582,7 +565,6 @@ chapter:
     title:
       en_us: Witches
       ko_kr: 마녀
-    optional: true
     tasks:
     - key: kills
       id: 29B7EC8418C11FF0
@@ -613,7 +595,6 @@ chapter:
     title:
       en_us: Witches
       ko_kr: 마녀
-    optional: true
     tasks:
     - key: kills
       id: 7570F605FB11DD87
@@ -646,7 +627,6 @@ chapter:
     title:
       en_us: Witches
       ko_kr: 마녀
-    optional: true
     tasks:
     - key: kills
       id: 5D6B1D0FF5169979
@@ -678,7 +658,6 @@ chapter:
     title:
       en_us: Witches
       ko_kr: 마녀
-    optional: true
     tasks:
     - key: kills
       id: 3A5334B9EFD9B537
@@ -712,7 +691,6 @@ chapter:
     title:
       en_us: Blazes
       ko_kr: 블레이즈
-    optional: true
     tasks:
     - key: kills
       id: 7BAAB9B058DFB909
@@ -742,7 +720,6 @@ chapter:
     title:
       en_us: Blazes
       ko_kr: 블레이즈
-    optional: true
     tasks:
     - key: kills
       id: 298478D39B86730A
@@ -775,7 +752,6 @@ chapter:
     title:
       en_us: Blazes
       ko_kr: 블레이즈
-    optional: true
     tasks:
     - key: kills
       id: 4416515C8E75DAA4
@@ -808,7 +784,6 @@ chapter:
     title:
       en_us: Blazes
       ko_kr: 블레이즈
-    optional: true
     tasks:
     - key: kills
       id: 52DD31CF306A53A0
@@ -843,7 +818,6 @@ chapter:
     title:
       en_us: Wither Skeletons
       ko_kr: 위더 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 73D8F67F4FD58307
@@ -874,7 +848,6 @@ chapter:
     title:
       en_us: Wither Skeletons
       ko_kr: 위더 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 59C92D73403A2BB2
@@ -907,7 +880,6 @@ chapter:
     title:
       en_us: Wither Skeletons
       ko_kr: 위더 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 734D056076EBA314
@@ -940,7 +912,6 @@ chapter:
     title:
       en_us: Wither Skeletons
       ko_kr: 위더 스켈레톤
-    optional: true
     tasks:
     - key: kills
       id: 2D12825D24AEA433
@@ -975,7 +946,6 @@ chapter:
     title:
       en_us: Endermen
       ko_kr: 엔더맨
-    optional: true
     tasks:
     - key: kills
       id: 2CA1BC23644190B6
@@ -1005,7 +975,6 @@ chapter:
     title:
       en_us: Endermen
       ko_kr: 엔더맨
-    optional: true
     tasks:
     - key: kills
       id: 0EDFF0D3F1BA51B3
@@ -1038,7 +1007,6 @@ chapter:
     title:
       en_us: Endermen
       ko_kr: 엔더맨
-    optional: true
     tasks:
     - key: kills
       id: 6F9D85EC344C408F
@@ -1071,7 +1039,6 @@ chapter:
     title:
       en_us: Endermen
       ko_kr: 엔더맨
-    optional: true
     tasks:
     - key: kills
       id: 3505A76605B7DFC4
@@ -1107,7 +1074,6 @@ chapter:
       ko_kr: 엔더 드래곤을 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1132,7 +1098,6 @@ chapter:
       ko_kr: 위더를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1157,7 +1122,6 @@ chapter:
       ko_kr: 워든을 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1182,7 +1146,6 @@ chapter:
       ko_kr: 파괴수를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1207,7 +1170,6 @@ chapter:
       ko_kr: 엘더 가디언을 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1232,7 +1194,6 @@ chapter:
       ko_kr: 강철의 기사를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1254,7 +1215,6 @@ chapter:
       ko_kr: 프로스트모를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1276,7 +1236,6 @@ chapter:
       ko_kr: 태양조 움부티를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1298,7 +1257,6 @@ chapter:
       ko_kr: 엔더 수호자를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1320,7 +1278,6 @@ chapter:
       ko_kr: 네더라이트 괴물을 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1342,7 +1299,6 @@ chapter:
       ko_kr: 이그니스를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1364,7 +1320,6 @@ chapter:
       ko_kr: 하빈저를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1386,7 +1341,6 @@ chapter:
       ko_kr: 레비아탄을 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1408,7 +1362,6 @@ chapter:
       ko_kr: 고대의 잔재를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1430,7 +1383,6 @@ chapter:
       ko_kr: 말레딕투스를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill
@@ -1452,7 +1404,6 @@ chapter:
       ko_kr: 스킬라를 처치하세요
     shape: hexagon
     size: 1.5
-    optional: true
     tasks:
     - key: kill
       type: kill

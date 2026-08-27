@@ -51,6 +51,8 @@ A verified implementation fact is not automatically player-facing information. A
 
 Do not impose universal character limits, sentence limits, banned-word lists, shape counts, or graph-density targets. Counts locate differences and repetition; they do not establish quality.
 
+Do not set per-quest `optional: true`, even in an optional chapter. It adds repeated UI noise without a needed progression effect; express optionality through chapter placement and dependencies.
+
 ## Required inputs
 
 Obtain what exists from this list and name any missing evidence:

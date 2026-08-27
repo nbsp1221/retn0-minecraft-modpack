@@ -19,7 +19,6 @@
 			icon: {
 				id: "minecraft:zombie_head"
 			}
-			optional: true
 			tasks: [{
 				id: "5B9F00E056CA5A15"
 				type: "advancement"
@@ -32,7 +31,6 @@
 			x: -7.0d
 			y: -2.0d
 			id: "6355682A8F0A707D"
-			optional: true
 			tasks: [{
 				id: "463D3167FB9606D8"
 				type: "kill"
@@ -60,7 +58,6 @@
 			x: -7.0d
 			y: -3.5d
 			id: "5544999706D44C2D"
-			optional: true
 			dependencies: ["6355682A8F0A707D"]
 			tasks: [{
 				id: "583EE38B73F9DF63"
@@ -89,7 +86,6 @@
 			x: -7.0d
 			y: -5.0d
 			id: "76F2724EDC726FE3"
-			optional: true
 			dependencies: ["5544999706D44C2D"]
 			tasks: [{
 				id: "17F198AC90DB2432"
@@ -120,7 +116,6 @@
 			id: "2CD516F4E70F3780"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["76F2724EDC726FE3"]
 			tasks: [{
 				id: "5E35097D6D4A8420"
@@ -149,7 +144,6 @@
 			x: -5.0d
 			y: -2.0d
 			id: "239A3006E0D36D12"
-			optional: true
 			tasks: [{
 				id: "37049475FD8222B1"
 				type: "kill"
@@ -177,7 +171,6 @@
 			x: -5.0d
 			y: -3.5d
 			id: "26188E7D5A506040"
-			optional: true
 			dependencies: ["239A3006E0D36D12"]
 			tasks: [{
 				id: "26FCC612915F0D57"
@@ -206,7 +199,6 @@
 			x: -5.0d
 			y: -5.0d
 			id: "21A2610D156DC31D"
-			optional: true
 			dependencies: ["26188E7D5A506040"]
 			tasks: [{
 				id: "570235B502A652E5"
@@ -237,7 +229,6 @@
 			id: "475881619AF8BC7D"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["21A2610D156DC31D"]
 			tasks: [{
 				id: "6CAB4C03E68C0545"
@@ -266,7 +257,6 @@
 			x: -3.0d
 			y: -2.0d
 			id: "1CEFC0434B1C836D"
-			optional: true
 			tasks: [{
 				id: "18C0B4C79ADFEC63"
 				type: "kill"
@@ -294,7 +284,6 @@
 			x: -3.0d
 			y: -3.5d
 			id: "2FC1F6AA45FA46DA"
-			optional: true
 			dependencies: ["1CEFC0434B1C836D"]
 			tasks: [{
 				id: "66CE272F35D17640"
@@ -323,7 +312,6 @@
 			x: -3.0d
 			y: -5.0d
 			id: "1444D16B689394F9"
-			optional: true
 			dependencies: ["2FC1F6AA45FA46DA"]
 			tasks: [{
 				id: "27EE437532E5A566"
@@ -354,7 +342,6 @@
 			id: "2D713A2534A3ECDB"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["1444D16B689394F9"]
 			tasks: [{
 				id: "474C8A979625F6DC"
@@ -383,7 +370,6 @@
 			x: -1.0d
 			y: -2.0d
 			id: "06A74093F0ADE066"
-			optional: true
 			tasks: [{
 				id: "341B02489383E6FC"
 				type: "kill"
@@ -410,7 +396,6 @@
 			x: -1.0d
 			y: -3.5d
 			id: "27B3EF6FA21AE679"
-			optional: true
 			dependencies: ["06A74093F0ADE066"]
 			tasks: [{
 				id: "244C7E3D55152C98"
@@ -439,7 +424,6 @@
 			x: -1.0d
 			y: -5.0d
 			id: "71DA61D8E10F8898"
-			optional: true
 			dependencies: ["27B3EF6FA21AE679"]
 			tasks: [{
 				id: "5E63B8D932169B8E"
@@ -470,7 +454,6 @@
 			id: "137A21015CF2905F"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["71DA61D8E10F8898"]
 			tasks: [{
 				id: "2E6999A41616C951"
@@ -499,7 +482,6 @@
 			x: 1.0d
 			y: -2.0d
 			id: "4C6B8F1347BC4FA9"
-			optional: true
 			tasks: [{
 				id: "29B7EC8418C11FF0"
 				type: "kill"
@@ -527,7 +509,6 @@
 			x: 1.0d
 			y: -3.5d
 			id: "397458A79EE5CDA5"
-			optional: true
 			dependencies: ["4C6B8F1347BC4FA9"]
 			tasks: [{
 				id: "7570F605FB11DD87"
@@ -556,7 +537,6 @@
 			x: 1.0d
 			y: -5.0d
 			id: "66A5A4F5B1578061"
-			optional: true
 			dependencies: ["397458A79EE5CDA5"]
 			tasks: [{
 				id: "5D6B1D0FF5169979"
@@ -587,7 +567,6 @@
 			id: "7D50B72FEB72668D"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["66A5A4F5B1578061"]
 			tasks: [{
 				id: "3A5334B9EFD9B537"
@@ -616,7 +595,6 @@
 			x: 3.0d
 			y: -2.0d
 			id: "36634C3EBB49BFA5"
-			optional: true
 			tasks: [{
 				id: "7BAAB9B058DFB909"
 				type: "kill"
@@ -643,7 +621,6 @@
 			x: 3.0d
 			y: -3.5d
 			id: "764617DC9F431E95"
-			optional: true
 			dependencies: ["36634C3EBB49BFA5"]
 			tasks: [{
 				id: "298478D39B86730A"
@@ -672,7 +649,6 @@
 			x: 3.0d
 			y: -5.0d
 			id: "18EA489AB0ADE3BA"
-			optional: true
 			dependencies: ["764617DC9F431E95"]
 			tasks: [{
 				id: "4416515C8E75DAA4"
@@ -703,7 +679,6 @@
 			id: "7610D0DCF2D92800"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["18EA489AB0ADE3BA"]
 			tasks: [{
 				id: "52DD31CF306A53A0"
@@ -732,7 +707,6 @@
 			x: 5.0d
 			y: -2.0d
 			id: "5045A249B059ADF0"
-			optional: true
 			tasks: [{
 				id: "73D8F67F4FD58307"
 				type: "kill"
@@ -760,7 +734,6 @@
 			x: 5.0d
 			y: -3.5d
 			id: "5ECF9FEEF8DDF425"
-			optional: true
 			dependencies: ["5045A249B059ADF0"]
 			tasks: [{
 				id: "59C92D73403A2BB2"
@@ -789,7 +762,6 @@
 			x: 5.0d
 			y: -5.0d
 			id: "494ABC13D5D48974"
-			optional: true
 			dependencies: ["5ECF9FEEF8DDF425"]
 			tasks: [{
 				id: "734D056076EBA314"
@@ -820,7 +792,6 @@
 			id: "2C5177D977AB90C2"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["494ABC13D5D48974"]
 			tasks: [{
 				id: "2D12825D24AEA433"
@@ -849,7 +820,6 @@
 			x: 7.0d
 			y: -2.0d
 			id: "254F77D8A835A3F5"
-			optional: true
 			tasks: [{
 				id: "2CA1BC23644190B6"
 				type: "kill"
@@ -876,7 +846,6 @@
 			x: 7.0d
 			y: -3.5d
 			id: "642D205475339AEF"
-			optional: true
 			dependencies: ["254F77D8A835A3F5"]
 			tasks: [{
 				id: "0EDFF0D3F1BA51B3"
@@ -905,7 +874,6 @@
 			x: 7.0d
 			y: -5.0d
 			id: "4F7C4C6074AF82EC"
-			optional: true
 			dependencies: ["642D205475339AEF"]
 			tasks: [{
 				id: "6F9D85EC344C408F"
@@ -936,7 +904,6 @@
 			id: "0D645AA224F183FF"
 			shape: "pentagon"
 			size: 1.5d
-			optional: true
 			dependencies: ["4F7C4C6074AF82EC"]
 			tasks: [{
 				id: "3505A76605B7DFC4"
@@ -967,7 +934,6 @@
 			id: "2820D8343E4AC706"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "6D3FFA2FE6468BFB"
 				type: "kill"
@@ -986,7 +952,6 @@
 			id: "28F6B2FA8ADA916A"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "4DDDDA28CC6FB441"
 				type: "kill"
@@ -1005,7 +970,6 @@
 			id: "324633C21A5A15F0"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "6D9DB66A326B0D40"
 				type: "kill"
@@ -1024,7 +988,6 @@
 			id: "737811566531AC81"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "1FBDE2F743532D31"
 				type: "kill"
@@ -1043,7 +1006,6 @@
 			id: "70814AD12E37AB8E"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "03F63960F193774A"
 				type: "kill"
@@ -1062,7 +1024,6 @@
 			id: "0D7232D60ADED214"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "5AD2F1F7C88A0E14"
 				type: "kill"
@@ -1081,7 +1042,6 @@
 			id: "2794F18C31105376"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "514CB438099347FF"
 				type: "kill"
@@ -1100,7 +1060,6 @@
 			id: "796FD3C2D936F87F"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "781AC5B12FCF83C6"
 				type: "kill"
@@ -1119,7 +1078,6 @@
 			id: "19300A283BEE34AA"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "5EE9CC5539991385"
 				type: "kill"
@@ -1138,7 +1096,6 @@
 			id: "7B386FF9A4CAC75F"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "436A86D019DC37E1"
 				type: "kill"
@@ -1157,7 +1114,6 @@
 			id: "2AC18F089AC04C4F"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "0D6320D1A838B7C9"
 				type: "kill"
@@ -1176,7 +1132,6 @@
 			id: "2DE204CEE10704B5"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "004EAB2AECA8066C"
 				type: "kill"
@@ -1195,7 +1150,6 @@
 			id: "1B461AEF074BB67B"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "413ED89FAD450B1F"
 				type: "kill"
@@ -1214,7 +1168,6 @@
 			id: "2BDEA995F696626B"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "1CABA8434CFCBA7B"
 				type: "kill"
@@ -1233,7 +1186,6 @@
 			id: "4ADAA333A0BBC31D"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "5BC53AFC27E8E676"
 				type: "kill"
@@ -1252,7 +1204,6 @@
 			id: "7A66FEB257015A5F"
 			shape: "hexagon"
 			size: 1.5d
-			optional: true
 			tasks: [{
 				id: "13A3686D63F0F854"
 				type: "kill"

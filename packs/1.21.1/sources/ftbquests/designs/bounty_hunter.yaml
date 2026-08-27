@@ -25,7 +25,7 @@ verified_runtime_semantics:
   to TeamData, and increments matching KillTask progress there.
 - A dependent stage cannot accumulate progress before its prerequisite completes. Values 10, 50, 100, and 500 therefore mean
   additional kills and total 660 per mob family.
-- All contracts are optional and no boss contract depends on another; visual grouping does not create false progression.
+- The chapter is optional side content, but quests do not use the per-quest optional flag; no boss contract depends on another.
 benchmarks:
 - pack: All the Mods 10
   chapter: Bounty Board
@@ -87,6 +87,8 @@ presentation_intent:
   internal_only: Keep team sharing, fake-player exclusion, sequential totals, proof limitations, reward rationale, and industrial
     dependency policy in design and validation records, not player copy.
   visual_scope: Boss row separation prevents collisions; it does not require player-facing mod-group labels.
+  per_quest_optional: 'Never set optional: true; chapter placement and dependency structure express that this is side content
+    without repeated UI labels.'
 common_contracts:
 - key: zombie
   entity: minecraft:zombie
