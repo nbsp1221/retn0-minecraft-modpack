@@ -174,7 +174,7 @@ hash = "afe29eae4d8ec22005814edc5ac01ec09ee9186acd2027bc0af9864b28685255"
 
 [[files]]
 file = "kubejs/data/creatingspace/creatingspace/rocket_accessible_dimension/earth_orbit.json"
-hash = "ec27a9e010d8104480b47ee07ead36af3d5e602d7aa2ce77818412699ece49d7"
+hash = "728e152a39a895014aacf5cec8fa412bb3a2dc4109c2c68794392f8390d59391"
 
 [[files]]
 file = "kubejs/data/creatingspace/tags/worldgen/biome/no_oxygen.json"
@@ -866,7 +866,7 @@ hash = "8272f015816bb0f130116416011a51c1428a1a2e9170130b418bec16e89ec6c9"
 
 [[files]]
 file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/mercury.json"
-hash = "f785617fe6e5c38064d6a982a418caf7e3ea94da725bbfa7ba9a4c7cbd7f555a"
+hash = "1c6028b646ab42a5d3e4c06abda2b79403b99e50b773d80343da36c3a4bd839c"
 
 [[files]]
 file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/moon.json"

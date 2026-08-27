@@ -1,7 +1,7 @@
 {
   "adjacentDimensions": {
     "creatingspace:earth_orbit": {
-      "deltaV": 2800
+      "deltaV": 2200
     }
   },
   "arrivalHeight": 200,
