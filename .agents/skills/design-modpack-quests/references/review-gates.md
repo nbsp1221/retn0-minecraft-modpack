@@ -5,6 +5,14 @@
 - The chapter has a named context, purpose, player promise, entry state, and exit capability.
 - Its campaign role and relationship to optional content are explicit.
 - Recommendations do not silently override approved product intent.
+- Every required goal traces to an approved required behavior or scope item.
+
+## Coverage gate
+
+- Every relevant process, capability, learning beat, benchmark beat, and approved behavior has one explicit disposition.
+- Every merge and exclusion names its target and rationale.
+- No meaningful branch disappears inside a generic goal merely to reduce node count.
+- No benchmark beat is copied merely to increase apparent coverage.
 
 ## Causal gate
 
@@ -29,6 +37,7 @@
 ## Semantic-graph gate
 
 - Every prerequisite names a real knowledge, resource, system, or narrative relationship.
+- Every prerequisite resolves to a real quest in the artifact.
 - The graph is acyclic and contains no unreachable required goal at the semantic level.
 - Legitimate solution freedom is preserved after instruction; bypasses that avoid the intended capability are not mistaken for creativity.
 

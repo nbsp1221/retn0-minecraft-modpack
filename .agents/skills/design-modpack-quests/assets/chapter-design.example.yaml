@@ -1,106 +1,67 @@
 schema_version: 1
 artifact: platform-independent-modpack-quest-design
 
+intent_contract:
+  key: kinetic_mechanism_supply
+  status: approved
+  source: path-or-explicit-decision-reference
+
 chapter:
-  key: mechanized_ore_preparation
-  working_label: Mechanized Ore Preparation
-  campaign_role: main-era
+  key: kinetic_mechanism_supply
+  working_label: Kinetic Mechanism Supply
+  campaign_role: first_mechanized_factory
   target_players: 2-4 player shared progression
-  context: The team can refine metals manually but cannot process mined material efficiently at scale.
-  primary_purpose: Teach the transition from manual preparation to connected mechanical production.
-  entry_state:
-    knowledge: The team understands raw ore, crushed ore, dust, melting, and casting.
-    capability: The team can produce initial metals manually.
-  player_promise: Turn a known manual process into a useful connected production line.
-  exit_capability: Sustain prepared ore output for the next industrial era.
-  main_or_optional: main
+  context: The team can make Kinetic Mechanisms manually but cannot supply them continuously.
+  primary_purpose: Turn several early material streams into one sustained mechanism assembly line.
+  player_promise: Build a factory whose independent inputs visibly converge into a continuously useful mechanism output.
+  entry_state: The team can obtain every ingredient and craft Kinetic Mechanisms manually.
+  exit_capability: Sustain Kinetic Mechanism production while supplied with renewable inputs.
+
+coverage:
+  - key: renewable_timber
+    subject: Renewable timber input and slab preparation
+    disposition: quest
+    target: automate_timber_input
+    rationale: The approved project requires a continuous wooden base input.
+  - key: generic_create_tutorial
+    subject: Broad survey of unrelated Create machines
+    disposition: excluded
+    target: null
+    rationale: The intent contract explicitly excludes a machine checklist.
 
 experience_model:
-  rule_or_constraint: Manual preparation remains available but limits effort and scale; mechanical preparation improves useful output.
-  expected_behavior: The team experiments with power, crushing, washing, and movement before connecting them.
-  intended_experience: The factory feels like a solution to a process the players already understand.
-  falsifier: Players complete the chapter by crafting machines once and never operate a connected line.
-
-benchmarks:
-  - pack: CABIN
-    chapter: verified-stage-reference
-    artifact_revision: record-at-research-time
-    observed_pattern: The chapter introduces useful components, then asks for an outcome-oriented automation project.
-    adoption: adapt
-    problem_solved: Avoids turning machine acquisition into the final goal.
-    transfer_limits: Confirm recipe burden and available Create systems against the current pack.
+  rule_or_constraint: Later machines create sustained demand for Kinetic Mechanisms while manual assembly remains a bootstrap route.
+  expected_behavior: The team connects renewable inputs and sequenced assembly, then improves a bottleneck.
+  intended_experience: Independent production branches converge into a useful factory output.
+  falsifier: Players complete the chapter by crafting machines once without operating the supply line.
 
 quests:
-  - key: establish_rotational_power
-    working_label: Establish Rotational Power
-    role: teach
-    player_goal: Operate a renewable rotational source connected to a useful load.
-    purpose: Establish the power relationship before material processing is introduced.
+  - key: automate_timber_input
+    working_label: Automate Timber Input
+    role: guided_practice
+    player_goal: Establish renewable production of the wooden base used by the mechanism line.
+    purpose: Create one of the approved converging inputs.
     prerequisites: []
     prerequisite_reasons: {}
     guidance:
-      prescribed: Use one currently available Create rotational source.
-      suggested: Observe direction, speed, and stress through existing in-game guidance.
-      open: Physical arrangement and supporting structure.
-    completion_requirement: A rotational source drives a connected load under normal play conditions.
+      prescribed: Produce the required wooden base from a renewable timber source.
+      suggested: Reuse processing stages where practical.
+      open: Tree farm, transport, power, buffering, layout, and decoration.
+    completion_requirement: The connected process can produce another wooden base when supplied without hand-performing intermediate transformations.
     required: true
     reward:
       purpose: none
       intent: null
       balance_risk: none
     evidence:
-      facts_required: [available_rotational_source, source_recipe]
-      benchmark_pattern: bounded system introduction
-    playtest_hypothesis: Players can explain why the load starts or stops before moving to processing.
-
-  - key: process_first_batch
-    working_label: Process the First Batch
-    role: guided_practice
-    player_goal: Mechanically prepare a useful batch of one supported ore.
-    purpose: Connect power to a material transformation with limited scope.
-    prerequisites: [establish_rotational_power]
-    prerequisite_reasons:
-      establish_rotational_power: The player must understand usable rotational power before driving a processor.
-    guidance:
-      prescribed: Use the approved mechanical preparation family.
-      suggested: Choose an ore needed for current construction.
-      open: Layout, transport method, and exact supported ore.
-    completion_requirement: A useful batch passes through mechanical preparation and remains available for downstream refining.
-    required: true
-    reward:
-      purpose: none
-      intent: null
-      balance_risk: none
-    evidence:
-      facts_required: [preparation_process, output_quantity, supported_ores]
-      benchmark_pattern: guided production practice
-    playtest_hypothesis: Players connect the improved output to the value of mechanization rather than treating it as a one-time recipe.
-
-  - key: sustain_preparation_line
-    working_label: Sustain the Preparation Line
-    role: integrate
-    player_goal: Build a connected line that accepts mined material and repeatedly produces refinery-ready output.
-    purpose: Prove independent application and create infrastructure used by the next era.
-    prerequisites: [process_first_batch]
-    prerequisite_reasons:
-      process_first_batch: The player needs one successful transformation before designing continuous flow.
-    guidance:
-      prescribed: Produce an approved refinery-ready material without manual processing between transformation stages.
-      suggested: Include input buffering and output collection appropriate to the team's scale.
-      open: Power source, transport layout, footprint, decoration, and supported material choice.
-    completion_requirement: The connected line repeatedly converts input into useful output and can continue while supplied.
-    required: true
-    reward:
-      purpose: celebration
-      intent: A modest non-progression reward only if it remains useful at completion.
-      balance_risk: low
-    evidence:
-      facts_required: [complete_process_path, next_era_material_need]
-      benchmark_pattern: outcome-oriented automation milestone
-    playtest_hypothesis: Players make at least one meaningful layout or logistics decision instead of following a prescribed block sequence.
+      facts_required:
+        - verified_timber_to_base_process
+      benchmark_pattern: converging renewable input branch
+    playtest_hypothesis: Players understand that this output feeds a larger assembly rather than ending the project.
 
 review:
   contract_gate: pending
+  coverage_gate: pending
   causal_gate: pending
   journey_gate: pending
   quest_purpose_gate: pending
@@ -109,6 +70,3 @@ review:
   reward_gate: pending
   evidence_gate: pending
   platform_neutrality_gate: pending
-  unresolved_player_tests:
-    - Whether the manual-to-mechanical transition creates motivation rather than obligation.
-    - Whether the final project is large enough to feel useful without becoming repetitive.

@@ -1,0 +1,89 @@
+from __future__ import annotations
+
+import importlib.util
+from pathlib import Path
+import tempfile
+import unittest
+
+import yaml
+
+
+ROOT = Path(__file__).resolve().parents[2]
+SCRIPT = ROOT / ".agents/skills/design-modpack-quests/scripts/validate_design.py"
+EXAMPLE = ROOT / ".agents/skills/design-modpack-quests/assets/chapter-design.example.yaml"
+INTENT_EXAMPLE = ROOT / ".agents/skills/define-modpack-quest-intent/assets/chapter-intent.example.yaml"
+SPEC = importlib.util.spec_from_file_location("validate_design", SCRIPT)
+assert SPEC and SPEC.loader
+MODULE = importlib.util.module_from_spec(SPEC)
+SPEC.loader.exec_module(MODULE)
+
+
+class ValidateQuestDesignTests(unittest.TestCase):
+    def load_example(self) -> dict:
+        return yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
+
+    def test_example_is_valid(self) -> None:
+        MODULE.validate_design(self.load_example())
+
+    def test_intent_template_defaults_to_draft(self) -> None:
+        intent = yaml.safe_load(INTENT_EXAMPLE.read_text(encoding="utf-8"))
+        self.assertEqual(intent["status"], "draft")
+        self.assertIsNone(intent["approval"]["source"])
+        self.assertTrue(intent["approval"]["unresolved_material_decisions"])
+
+    def test_missing_prerequisite_is_rejected(self) -> None:
+        document = self.load_example()
+        quest = document["quests"][0]
+        quest["prerequisites"] = ["missing_quest"]
+        quest["prerequisite_reasons"] = {"missing_quest": "Required first."}
+        with self.assertRaisesRegex(MODULE.ValidationError, "missing prerequisite"):
+            MODULE.validate_design(document)
+
+    def test_unapproved_intent_is_rejected(self) -> None:
+        document = self.load_example()
+        document["intent_contract"]["status"] = "draft"
+        with self.assertRaisesRegex(MODULE.ValidationError, "must be approved"):
+            MODULE.validate_design(document)
+
+    def test_cycle_is_rejected(self) -> None:
+        document = self.load_example()
+        first = document["quests"][0]
+        second = {**first, "key": "second", "prerequisites": [first["key"]], "prerequisite_reasons": {first["key"]: "First."}}
+        first["prerequisites"] = ["second"]
+        first["prerequisite_reasons"] = {"second": "Second."}
+        document["quests"].append(second)
+        document["coverage"].append(
+            {
+                "key": "second_beat",
+                "subject": "Second beat",
+                "disposition": "quest",
+                "target": "second",
+                "rationale": "Exercise cycle validation.",
+            }
+        )
+        with self.assertRaisesRegex(MODULE.ValidationError, "cycle"):
+            MODULE.validate_design(document)
+
+    def test_uncovered_quest_is_rejected(self) -> None:
+        document = self.load_example()
+        first = document["quests"][0]
+        document["quests"].append({**first, "key": "uncovered"})
+        with self.assertRaisesRegex(MODULE.ValidationError, "missing from coverage"):
+            MODULE.validate_design(document)
+
+    def test_platform_field_is_rejected(self) -> None:
+        document = self.load_example()
+        document["quests"][0]["x"] = 1.0
+        with self.assertRaisesRegex(MODULE.ValidationError, "platform-specific"):
+            MODULE.validate_design(document)
+
+    def test_invalid_yaml_is_rejected(self) -> None:
+        with tempfile.TemporaryDirectory() as directory:
+            path = Path(directory) / "broken.yaml"
+            path.write_text("quest: broken: value\n", encoding="utf-8")
+            with self.assertRaisesRegex(MODULE.ValidationError, "invalid YAML"):
+                MODULE.load_yaml(path)
+
+
+if __name__ == "__main__":
+    unittest.main()

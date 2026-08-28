@@ -1,0 +1,250 @@
+#!/usr/bin/env python3
+"""Validate the deterministic structure of a platform-independent quest design."""
+
+from __future__ import annotations
+
+import argparse
+from collections.abc import Mapping, Sequence
+from pathlib import Path
+import sys
+
+import yaml
+
+
+DISPOSITIONS = {"quest", "merged", "optional", "reference", "excluded"}
+ROLES = {"orientation", "teach", "guided_practice", "independent_application", "integrate", "milestone", "optional", "reference"}
+FORBIDDEN_PLATFORM_KEYS = {
+    "control_points",
+    "dep_control_pts",
+    "ftb_task_type",
+    "hide_dependency_lines",
+    "icon",
+    "position",
+    "shape",
+    "size",
+    "snbt",
+    "tasks",
+    "visibility",
+    "x",
+    "y",
+}
+
+
+class ValidationError(ValueError):
+    pass
+
+
+def require_mapping(value: object, path: str) -> Mapping[str, object]:
+    if not isinstance(value, Mapping):
+        raise ValidationError(f"{path} must be a mapping")
+    return value
+
+
+def require_list(value: object, path: str) -> list[object]:
+    if not isinstance(value, list):
+        raise ValidationError(f"{path} must be a list")
+    return value
+
+
+def require_text(value: object, path: str) -> str:
+    if not isinstance(value, str) or not value.strip():
+        raise ValidationError(f"{path} must be non-empty text")
+    return value
+
+
+def require_fields(value: Mapping[str, object], fields: Sequence[str], path: str) -> None:
+    missing = [field for field in fields if field not in value]
+    if missing:
+        raise ValidationError(f"{path} is missing: {', '.join(missing)}")
+
+
+def reject_platform_fields(value: object, path: str = "root") -> None:
+    if isinstance(value, Mapping):
+        for key, child in value.items():
+            if key in FORBIDDEN_PLATFORM_KEYS:
+                raise ValidationError(f"{path}.{key} is platform-specific")
+            reject_platform_fields(child, f"{path}.{key}")
+    elif isinstance(value, list):
+        for index, child in enumerate(value):
+            reject_platform_fields(child, f"{path}[{index}]")
+
+
+def validate_design(document: object) -> None:
+    root = require_mapping(document, "root")
+    require_fields(root, ["schema_version", "artifact", "intent_contract", "chapter", "coverage", "quests", "review"], "root")
+    if root["schema_version"] != 1:
+        raise ValidationError("schema_version must be 1")
+    if root["artifact"] != "platform-independent-modpack-quest-design":
+        raise ValidationError("artifact must be platform-independent-modpack-quest-design")
+
+    intent = require_mapping(root["intent_contract"], "intent_contract")
+    require_fields(intent, ["key", "status", "source"], "intent_contract")
+    require_text(intent["key"], "intent_contract.key")
+    require_text(intent["source"], "intent_contract.source")
+    if intent["status"] != "approved":
+        raise ValidationError("intent_contract.status must be approved")
+
+    chapter = require_mapping(root["chapter"], "chapter")
+    require_fields(
+        chapter,
+        [
+            "key",
+            "working_label",
+            "campaign_role",
+            "target_players",
+            "context",
+            "primary_purpose",
+            "player_promise",
+            "entry_state",
+            "exit_capability",
+        ],
+        "chapter",
+    )
+    chapter_key = require_text(chapter["key"], "chapter.key")
+    if chapter_key != intent["key"]:
+        raise ValidationError("chapter.key must match intent_contract.key")
+    for field in [
+        "working_label",
+        "campaign_role",
+        "target_players",
+        "context",
+        "primary_purpose",
+        "player_promise",
+        "exit_capability",
+    ]:
+        require_text(chapter[field], f"chapter.{field}")
+
+    quest_values = require_list(root["quests"], "quests")
+    if not quest_values:
+        raise ValidationError("quests must not be empty")
+
+    quests: dict[str, Mapping[str, object]] = {}
+    required_fields = [
+        "key",
+        "working_label",
+        "role",
+        "player_goal",
+        "purpose",
+        "prerequisites",
+        "prerequisite_reasons",
+        "guidance",
+        "completion_requirement",
+        "required",
+        "reward",
+        "evidence",
+        "playtest_hypothesis",
+    ]
+    for index, raw_quest in enumerate(quest_values):
+        path = f"quests[{index}]"
+        quest = require_mapping(raw_quest, path)
+        require_fields(quest, required_fields, path)
+        key = require_text(quest["key"], f"{path}.key")
+        if key in quests:
+            raise ValidationError(f"duplicate quest key: {key}")
+        for field in ["working_label", "player_goal", "purpose", "completion_requirement", "playtest_hypothesis"]:
+            require_text(quest[field], f"{path}.{field}")
+        if quest["role"] not in ROLES:
+            raise ValidationError(f"{path}.role must be one of {', '.join(sorted(ROLES))}")
+        guidance = require_mapping(quest["guidance"], f"{path}.guidance")
+        require_fields(guidance, ["prescribed", "suggested", "open"], f"{path}.guidance")
+        reward = require_mapping(quest["reward"], f"{path}.reward")
+        require_fields(reward, ["purpose", "intent", "balance_risk"], f"{path}.reward")
+        require_text(reward["purpose"], f"{path}.reward.purpose")
+        require_text(reward["balance_risk"], f"{path}.reward.balance_risk")
+        require_mapping(quest["evidence"], f"{path}.evidence")
+        if not isinstance(quest["required"], bool):
+            raise ValidationError(f"{path}.required must be a boolean")
+        quests[key] = quest
+
+    for key, quest in quests.items():
+        prerequisites = require_list(quest["prerequisites"], f"quests.{key}.prerequisites")
+        reasons = require_mapping(quest["prerequisite_reasons"], f"quests.{key}.prerequisite_reasons")
+        if len(prerequisites) != len(set(prerequisites)):
+            raise ValidationError(f"quest {key} has duplicate prerequisites")
+        for prerequisite in prerequisites:
+            if not isinstance(prerequisite, str):
+                raise ValidationError(f"quest {key} has a non-text prerequisite")
+            if prerequisite not in quests:
+                raise ValidationError(f"quest {key} references missing prerequisite {prerequisite}")
+            if prerequisite not in reasons or not isinstance(reasons[prerequisite], str) or not reasons[prerequisite].strip():
+                raise ValidationError(f"quest {key} lacks a reason for prerequisite {prerequisite}")
+            if quest["required"] and not quests[prerequisite]["required"]:
+                raise ValidationError(f"required quest {key} depends on optional quest {prerequisite}")
+        extra_reasons = set(reasons) - set(prerequisites)
+        if extra_reasons:
+            raise ValidationError(f"quest {key} has reasons for non-prerequisites: {', '.join(sorted(extra_reasons))}")
+
+    state: dict[str, int] = {key: 0 for key in quests}
+
+    def visit(key: str, trail: list[str]) -> None:
+        if state[key] == 1:
+            cycle = " -> ".join([*trail, key])
+            raise ValidationError(f"semantic prerequisite cycle: {cycle}")
+        if state[key] == 2:
+            return
+        state[key] = 1
+        for prerequisite in quests[key]["prerequisites"]:
+            visit(prerequisite, [*trail, key])
+        state[key] = 2
+
+    for quest_key in quests:
+        visit(quest_key, [])
+
+    coverage_values = require_list(root["coverage"], "coverage")
+    if not coverage_values:
+        raise ValidationError("coverage must not be empty")
+    coverage_keys: set[str] = set()
+    covered_quests: set[str] = set()
+    for index, raw_entry in enumerate(coverage_values):
+        path = f"coverage[{index}]"
+        entry = require_mapping(raw_entry, path)
+        require_fields(entry, ["key", "subject", "disposition", "target", "rationale"], path)
+        key = require_text(entry["key"], f"{path}.key")
+        if key in coverage_keys:
+            raise ValidationError(f"duplicate coverage key: {key}")
+        coverage_keys.add(key)
+        disposition = entry["disposition"]
+        if disposition not in DISPOSITIONS:
+            raise ValidationError(f"{path}.disposition must be one of {', '.join(sorted(DISPOSITIONS))}")
+        require_text(entry["subject"], f"{path}.subject")
+        require_text(entry["rationale"], f"{path}.rationale")
+        target = entry["target"]
+        if disposition in {"quest", "merged", "optional"}:
+            target_key = require_text(target, f"{path}.target")
+            if target_key not in quests:
+                raise ValidationError(f"coverage entry {key} targets missing quest {target_key}")
+            if disposition == "optional" and quests[target_key]["required"]:
+                raise ValidationError(f"optional coverage entry {key} targets required quest {target_key}")
+            covered_quests.add(target_key)
+        elif target is not None:
+            raise ValidationError(f"{path}.target must be null for {disposition}")
+
+    uncovered = set(quests) - covered_quests
+    if uncovered:
+        raise ValidationError(f"quests missing from coverage ledger: {', '.join(sorted(uncovered))}")
+
+    reject_platform_fields(root)
+
+
+def load_yaml(path: Path) -> object:
+    try:
+        return yaml.safe_load(path.read_text(encoding="utf-8"))
+    except yaml.YAMLError as error:
+        raise ValidationError(f"invalid YAML: {error}") from error
+
+
+def main() -> int:
+    parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("design", type=Path)
+    args = parser.parse_args()
+    try:
+        validate_design(load_yaml(args.design))
+    except (OSError, ValidationError) as error:
+        print(f"FAIL: {error}", file=sys.stderr)
+        return 1
+    print(f"PASS: {args.design}")
+    return 0
+
+
+if __name__ == "__main__":
+    raise SystemExit(main())

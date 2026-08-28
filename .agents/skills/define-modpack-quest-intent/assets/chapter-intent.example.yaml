@@ -1,0 +1,53 @@
+schema_version: 1
+artifact: modpack-quest-chapter-intent
+status: draft
+
+chapter:
+  key: kinetic_mechanism_supply
+  campaign_role: first_mechanized_factory
+  target_players: 2-4 player shared progression
+  context: The team can make Kinetic Mechanisms manually but cannot supply them continuously.
+  primary_purpose: Turn several early material streams into one sustained mechanism assembly line.
+  player_promise: Build a factory whose independent inputs visibly converge into a continuously useful mechanism output.
+  desired_experience:
+    - See independent production branches converge into one useful factory output.
+    - Discover and improve bottlenecks in a shared production system.
+  entry_state:
+    knowledge:
+      - The team understands the manual Kinetic Mechanism recipe.
+    capability:
+      - The team can obtain every ingredient manually.
+  exit_capability: Sustain Kinetic Mechanism production while supplied with renewable inputs.
+  required_behavior:
+    - Establish the required input streams.
+    - Connect the streams to the final sequenced assembly.
+    - Inspect and improve a limiting input or process.
+  motivation: Later machines consume enough mechanisms that manual production becomes the limiting behavior.
+  scope:
+    prescribed:
+      - The final output is Kinetic Mechanisms.
+      - The powered sequenced assembly is part of the demonstrated capability.
+    open:
+      - Factory layout, transport, power source, buffers, and decoration.
+    included:
+      - Required material preparation and final assembly.
+    excluded:
+      - A checklist of every Create machine.
+      - FTB task types, wording, layout, and rewards.
+  benchmark:
+    source: CABIN Chapter 1
+    relationship: adapt
+    adopted_problem_solution: Use converging supply branches to make automation planning visible.
+    transfer_limits:
+      - Reconfirm current recipes and available machines in the target pack.
+  failure_conditions:
+    - The chapter can be completed by crafting machines once without operating the supply line.
+    - A generic Create tutorial replaces the approved mechanism-supply project.
+  playtest_hypotheses:
+    - Players recognize at least one bottleneck and choose to improve it.
+
+approval:
+  source: null
+  evidence: null
+  unresolved_material_decisions:
+    - Confirm that sustained Kinetic Mechanism supply, rather than broad Create instruction, is the chapter's primary purpose.

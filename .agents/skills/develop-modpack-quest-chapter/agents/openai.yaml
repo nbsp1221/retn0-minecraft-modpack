@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Modpack Quest Chapter"
+  short_description: "Orchestrate quest intent, design, and implementation"
+  default_prompt: "Use $develop-modpack-quest-chapter to take a modpack quest chapter from evidence and intent through validated implementation."

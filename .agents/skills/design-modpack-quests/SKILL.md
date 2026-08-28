@@ -1,122 +1,142 @@
 ---
 name: design-modpack-quests
-description: Design and audit Minecraft modpack quest content as a platform-independent game system. Use when defining chapter purposes, player goals, learning and challenge sequences, semantic prerequisites, optional content, completion requirements, reward intent, or comparisons with established questing modpacks. Produce implementation-neutral quest intent; do not select FTB Quests task types, player-facing copy, localization, shapes, coordinates, icons, line routing, or serialization.
+description: Design and audit a platform-independent Minecraft modpack quest graph from an approved chapter-intent contract, coherent progression contract, verified pack facts, and role-matched benchmark evidence. Use after product intent is explicit to define quest purposes, learning and challenge sequence, semantic prerequisites, optionality, completion states, and reward intent. Return material intent gaps to define-modpack-quest-intent; do not infer product direction, select FTB presentation, or implement SNBT.
 ---
 
 # Design Modpack Quests
 
-Turn an approved progression slice into purposeful player goals. Define what the player experiences and in what meaningful order without deciding how a particular quest UI represents it.
+Turn an approved chapter intent into a purposeful semantic quest graph. Preserve the contract; do not replace it with a generic theory of good quest design.
 
 ## Responsibility boundary
 
 Own:
 
-- chapter purpose, player promise, entry state, exit capability, and campaign role;
-- the causal chain from game rules through expected player behavior to intended experience;
-- quest goals, roles, semantic prerequisites, optionality, guidance level, completion requirements, and reward intent;
-- the learning sequence from orientation through independent application and integration;
-- benchmark selection, interpretation, and transfer limits;
-- playtest hypotheses and design risks.
+- coverage decisions that map relevant processes and capabilities into quests, merged teaching beats, optional content, references, or explicit exclusions;
+- quest goals, purposes, roles, semantic prerequisites, optionality, guidance, completion states, and reward intent;
+- causal consistency between approved rules, expected behavior, and intended experience;
+- benchmark pattern adaptation inside the approved contract;
+- design risks and playtest hypotheses.
 
 Do not own:
 
-- campaign eras, capability gates, recipe burden, process ordering, or bypass policy; obtain these from `design-modpack-progression`;
-- unverified item, recipe, machine, advancement, or world facts; obtain these from `query-modpack-facts`;
-- player-facing wording, localization, information hierarchy, shapes, sizes, coordinates, icons, clusters, dependency-line routing, or rendered UI acceptance;
-- platform-specific task, reward, dependency, visibility, or tracking types;
-- SNBT, IDs, schema, serialization, compilation, or runtime validation.
+- unresolved product intent; return it to `define-modpack-quest-intent`;
+- campaign gates, recipe burden, process order, or bypass policy; obtain them from `design-modpack-progression`;
+- unverified items, recipes, machines, or world facts; obtain them from `query-modpack-facts`;
+- player-facing wording, localization, information hierarchy, shapes, coordinates, icons, clusters, or line routing;
+- FTB task types, tracking primitives, SNBT, IDs, serialization, compilation, or runtime validation.
 
-Keep semantic prerequisites here: they explain why one goal must precede another. Leave their visual routing and platform encoding to downstream skills.
+General game-design principles may reject or refine a candidate. They may not invent a new chapter purpose, required behavior, or scope boundary.
 
-## Required inputs
+## Required inputs and stop conditions
 
-Read before designing:
+Require:
 
-1. Repository instructions and approved product intent.
-2. The approved progression contract for a main-line chapter.
-3. A matching fact dossier for every required capability, process, and candidate shortcut.
-4. Current quest content in scope, treated as implementation evidence rather than approved truth.
-5. At least one role-matched benchmark chapter when a verified corpus or authorized research is available.
-6. Known multiplayer, session-length, and playtest constraints.
+1. An intent contract with `status: approved` and no unresolved material decision.
+2. A coherent progression contract for a main-line chapter.
+3. A fact dossier for every required capability, transformation, and candidate shortcut.
+4. Current in-scope quest content as implementation or historical evidence.
+5. At least one role-matched benchmark when a verified corpus or authorized research is available.
+6. Known multiplayer and playtest constraints.
 
-Stop if a required capability, burden, or prerequisite is unknown and could change the chapter. Do not repair missing game progression by inventing a quest.
+Stop and return to `define-modpack-quest-intent` when two reasonable semantic designs would express materially different product intent not resolved by the contract.
+
+Stop and return to the fact or progression owner when a missing fact, route, burden, or gate could change the graph. Never represent an unresolved fact as a placeholder quest or prerequisite.
 
 ## Core workflow
 
-### 1. Lock the chapter contract
+### 1. Restate the contract without improving it
 
-State the target players, campaign role, entry knowledge and capability, player promise, exit capability, main or optional status, and unresolved facts.
+Summarize purpose, desired experience, entry, exit, required behavior, prescribed elements, legitimate freedom, exclusions, benchmark relationship, and failure conditions.
 
-Separate approved intent from recommendations. Ask the user only when a choice changes product identity, scope, policy, or a persistent-world commitment.
+Flag contradictions. Do not silently choose among them.
 
-### 2. Analyze role-matched benchmarks
+### 2. Build a coverage ledger
 
-Read [benchmarking.md](references/benchmarking.md). Compare the actual quest sequence and underlying game rules, not reputation, node count, or visual polish.
+List each relevant process, capability, learning beat, benchmark beat, and approved behavior. Assign exactly one disposition:
 
-Record the problem each adopted pattern solves and why it transfers. Reject patterns whose game context, progression, burden, or player freedom differs materially.
+- `quest`: deserves an explicit goal;
+- `merged`: represented by another named quest;
+- `optional`: meaningful depth outside the required path;
+- `reference`: information without progression credit;
+- `excluded`: intentionally outside the chapter.
 
-### 3. Build the experience model
+Record the target and rationale for every merge or exclusion. The ledger prevents meaningful production branches from disappearing inside a generic objective. Counts are diagnostic only; do not copy benchmark granularity mechanically.
 
-Read [game-design.md](references/game-design.md). Define:
+### 3. Analyze transferable benchmark patterns
 
-- the rule or constraint the player encounters;
-- the behavior that rule is expected to produce;
-- the intended player experience;
-- the evidence that would falsify that expectation.
+Read [benchmarking.md](references/benchmarking.md). Compare actual goals, prerequisites, completion, rewards, and underlying game rules.
 
-If the rule does not plausibly produce the experience, change the proposed quest structure rather than adding explanatory text.
+Adopt only patterns that solve the same approved player-experience problem. A famous pack cannot override the intent contract, and a generic heuristic cannot override either.
 
-### 4. Design the player journey
+### 4. Model rule, behavior, and experience
 
-Order concepts, not recipe clicks. Use orientation, teaching, guided practice, independent application, integration, milestone, optional depth, and reference as roles rather than a mandatory template.
+Read [game-design.md](references/game-design.md). For the chapter and every uncertain design claim, connect:
 
-Give exact instructions only while introducing an unfamiliar or pack-specific rule. Once the player has the required vocabulary, state the outcome and preserve legitimate freedom in how to achieve it.
+- rule or constraint;
+- expected player behavior;
+- intended experience from the contract;
+- observable falsifier.
 
-For automation-heavy chapters, read [automation-quest-patterns.md](references/automation-quest-patterns.md).
+If the underlying game does not motivate the required behavior, return a progression conflict instead of repairing it with quest text.
 
-### 5. Author the semantic quest graph
+### 5. Design the player journey and semantic graph
 
-Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml). Keep this artifact independent of any quest platform or compiler schema.
+Use orientation, teaching, guided practice, independent application, integration, milestone, optional depth, and reference as vocabulary, not a mandatory template.
 
-For every quest, specify:
+Prescribe an exact method only when the contract says that interaction is the lesson. Otherwise preserve approved solution freedom. For automation-heavy chapters, read [automation-quest-patterns.md](references/automation-quest-patterns.md).
 
-- working label, player goal, role, and reason to exist;
-- prerequisites and the knowledge, resource, system, or narrative relationship each edge represents;
-- what methods are prescribed, suggested, or deliberately left open;
-- the real-world or in-game state that counts as completion;
+For every quest, define:
+
+- player goal, purpose, and role;
+- semantic prerequisites and the reason for every edge;
+- prescribed, suggested, and open solution space;
+- the in-game state that counts as completion;
 - required or optional status;
 - reward purpose and balance risk;
-- benchmark evidence and factual dependencies;
+- factual and benchmark evidence;
 - player-observation hypothesis.
 
-Reject a quest whose only rationale is that an item or machine exists. Acquisition is a valid goal only when possession itself changes capability or is necessary evidence for the next meaningful action.
+Reject a node that exists only because an item, machine, or recipe exists.
 
-### 6. Audit challenge and rewards
+### 6. Audit against the contract
 
-Ensure the challenge exercises the chapter's intended skill rather than an unrelated burden. Do not use repetition, quantity, waiting, or scarcity without recipe evidence, benchmark context, and a stated design purpose.
+Read [review-gates.md](references/review-gates.md). Specifically check:
 
-No reward is preferable to a reward without a useful role. Reject rewards that skip the next lesson, replace a core machine, distort shared multiplayer progression, or invalidate infrastructure.
+- every required behavior appears in the coverage ledger and graph;
+- no required goal introduces a purpose absent from the contract;
+- merged and excluded beats retain explicit rationale;
+- optional content cannot obscure or gate the main path;
+- completion requirements describe real states without pretending the platform can observe them;
+- rewards support rather than replace the next lesson.
 
-### 7. Pass design gates
+### 7. Emit and validate the handoff artifact
 
-Read [review-gates.md](references/review-gates.md). Do not hand off while a critical gate fails. Record uncertain player-experience claims as hypotheses for real play rather than approving them from data alone.
+Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml). Keep the artifact platform-independent.
 
-### 8. Hand off semantic intent
+Run:
 
-Provide the approved platform-independent artifact to the downstream presentation and implementation workflows. They may choose wording, geometry, tracking primitives, and serialization, but must not change goals, semantic dependencies, completion requirements, optionality, or reward intent without returning the conflict here.
+```bash
+uv run python .agents/skills/design-modpack-quests/scripts/validate_design.py <chapter-design.yaml>
+```
+
+Do not report a passing semantic graph if parsing, schema, reference, cycle, coverage, or platform-neutrality validation fails. Fix design-owned defects; return intent, fact, or progression defects to their owner.
+
+### 8. Hand off without semantic mutation
+
+Pass the validated artifact to `review-ftb-quest-presentation` and `manage-ftb-quests` when implementation is requested. Downstream skills may choose wording, geometry, tracking proxies, and serialization, but must return any proposed change to goals, dependencies, completion, optionality, or reward intent.
 
 ## Required report
 
 Return:
 
-1. chapter contract;
-2. benchmark evidence and transfer limits;
-3. rule-behavior-experience model;
-4. player journey and semantic quest graph;
-5. guidance and player-freedom decisions;
-6. completion requirements and reward review;
-7. design-gate results;
-8. unresolved facts and explicit playtest hypotheses;
-9. platform-independent handoff artifact when implementation was requested.
+1. approved intent reference;
+2. coverage ledger;
+3. benchmark evidence and transfer limits;
+4. rule-behavior-experience model;
+5. semantic quest graph and freedom decisions;
+6. completion and reward review;
+7. design-gate and deterministic validation results;
+8. unresolved playtest hypotheses;
+9. validated platform-independent artifact when implementation was requested.
 
-Do not claim that a chapter is fun, clear, or appropriately paced without player evidence. State what the design intends, what existing evidence supports, and what must still be observed.
+Never claim that a chapter is fun, clear, or appropriately paced without player evidence.

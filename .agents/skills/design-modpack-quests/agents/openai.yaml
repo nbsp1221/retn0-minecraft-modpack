@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Modpack Quests"
-  short_description: "Design platform-independent modpack quest content"
-  default_prompt: "Use $design-modpack-quests to design a purposeful modpack quest chapter without choosing platform-specific presentation or encoding."
+  short_description: "Design validated quests from approved intent"
+  default_prompt: "Use $design-modpack-quests to turn an approved chapter-intent contract into a validated platform-independent semantic quest graph."

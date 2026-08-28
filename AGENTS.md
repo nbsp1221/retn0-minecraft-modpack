@@ -19,6 +19,7 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 - Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `stacks/1.21.1/pack/sources/progression/metallurgy.yaml` as the only source of truth for the approved early-metal progression reference. Keep primary production, alloying, later-era boundaries, machine-verifiable acceptance, and subjective playtest questions distinct. Generate `.internal/design/basic-metallurgy-contract.md` with `uv run python scripts/sync-metallurgy-contract.py --write`; never hand-edit the generated document or duplicate its exact routes in another document.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
+- Treat `.agents/skills/develop-modpack-quest-chapter/` as the end-to-end quest workflow. It must establish facts and progression, obtain an approved chapter-intent contract through `define-modpack-quest-intent`, validate semantic design through `design-modpack-quests`, and only then hand off presentation and SNBT work.
 - Treat `.agents/skills/manage-ftb-quests/` as the required FTB Quests workflow and bundled deterministic tooling. Keep its lightweight regression tests and fixtures under `tests/ftb-quests/`; keep downloaded benchmark packs and one-time corpus QA outside Git. Do not hand-write or regex-edit generated quest SNBT.
 - Treat `.agents/skills/manage-modpack-visual-assets/` as the required workflow for reference-derived models and textures. Keep its deterministic tool in the skill and lightweight tests under `tests/modpack-visual-assets/`; keep installed JAR corpora, client captures, and one-time visual QA outside Git.
 - Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
@@ -91,7 +92,7 @@ uv run python scripts/sync-metallurgy-contract.py --write
 uv run python scripts/sync-metallurgy-contract.py --check
 ```
 
-For FTB Quests changes, build YAML intent into a new staging quest root with the repository skill, then run its validation, typed round-trip, and HTML rendering gates before installing generated files. Preserve released IDs and verify the localization layout against the matching official FTB Quests source.
+For FTB Quests changes, obtain an approved chapter-intent contract before semantic design. Validate the semantic design YAML, then build it into a new staging quest root with the repository skill and run its validation, typed round-trip, and HTML rendering gates before installing generated files. Preserve released IDs and verify the localization layout against the matching official FTB Quests source.
 
 Also verify:
 

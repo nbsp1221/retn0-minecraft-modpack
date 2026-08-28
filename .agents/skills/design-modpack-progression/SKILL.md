@@ -75,6 +75,6 @@ Do not claim that a proposal is easier, harder, faster, slower, or equally deman
 
 ## Handoff
 
-Pass approved recipe deltas to `manage-modpack-recipes`. Pass player-facing learning and proof requirements to `design-modpack-quests` only after the progression contract is coherent.
+Pass approved recipe deltas to `manage-modpack-recipes`. Pass player-facing learning and proof requirements to `define-modpack-quest-intent` only after the progression contract is coherent; semantic quest design begins after that intent contract is approved.
 
 Do not let quest structure define the game progression retroactively. A quest may teach or expose a gate; it cannot make an unsupported recipe path real.
