@@ -62,6 +62,8 @@ List each relevant process, capability, learning beat, benchmark beat, and appro
 
 Record the target and rationale for every merge or exclusion. The ledger prevents meaningful production branches from disappearing inside a generic objective. Counts are diagnostic only; do not copy benchmark granularity mechanically.
 
+Give every approved required behavior a stable key in `intent_contract.required_behaviors`, and reference at least one of those keys from the relevant coverage entries. This is traceability, not a requirement for one quest per behavior.
+
 ### 3. Analyze transferable benchmark patterns
 
 Read [benchmarking.md](references/benchmarking.md). Compare actual goals, prerequisites, completion, rewards, and underlying game rules.
@@ -109,6 +111,15 @@ Read [review-gates.md](references/review-gates.md). Specifically check:
 - completion requirements describe real states without pretending the platform can observe them;
 - rewards support rather than replace the next lesson.
 
+Also answer these semantic review questions with evidence. Do not delegate them to the validator:
+
+- Does every consequential entry capability have verified evidence or explicit approval?
+- Can every required machine, tool, and catalyst be obtained from that entry state without a circular bootstrap?
+- Did any merge erase an approved independent branch or learning beat? If merged, what player-experience reason justifies it?
+- Are all required independent branches named by the intent contract? Return an unnamed grouping choice to the intent owner instead of choosing raw-input, intermediate-process, or final-input granularity yourself.
+- Is benchmark absence being reported as absence rather than benchmark-level quality?
+- Is mechanical validity being kept separate from evidence review, benchmark review, and playtesting?
+
 ### 7. Emit and validate the handoff artifact
 
 Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml). Keep the artifact platform-independent.
@@ -119,7 +130,9 @@ Run:
 uv run python .agents/skills/design-modpack-quests/scripts/validate_design.py <chapter-design.yaml>
 ```
 
-Do not report a passing semantic graph if parsing, schema, reference, cycle, coverage, or platform-neutrality validation fails. Fix design-owned defects; return intent, fact, or progression defects to their owner.
+Do not report a mechanically valid semantic graph if parsing, schema, reference, cycle, coverage, or platform-neutrality validation fails. The validator proves only those mechanical properties. Fix design-owned defects; return intent, fact, or progression defects to their owner.
+
+Record separate `quality_state` values for `evidence`, `benchmark`, and `playtest`. Use `unavailable` for a missing benchmark and `untested` before player observation; never convert either into a general pass.
 
 ### 8. Hand off without semantic mutation
 

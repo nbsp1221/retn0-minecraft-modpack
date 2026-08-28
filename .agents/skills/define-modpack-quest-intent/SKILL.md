@@ -79,6 +79,10 @@ A blank field is not automatically blocking. It is blocking only when all are tr
 
 Do not proceed to quest design while a blocking intent decision remains.
 
+Treat every entry capability that affects reachability as consequential. Cite verified pack evidence or explicit approval for it. Do not approve a contract containing convenience assumptions such as “the team has enough early components.” Ask one decision-ready question when the missing capability has multiple materially different bootstrap solutions.
+
+When the intent requires independent or visible branches, name the branch boundaries explicitly. If raw inputs, intermediate processes, and final assembly inputs yield multiple reasonable groupings that would change the quest graph, ask which grouping the player must perceive; do not choose the granularity implicitly.
+
 ## Collaborative decision workflow
 
 ### 1. Recover and separate
@@ -109,6 +113,8 @@ Update the contract after each answer. Replace superseded text; do not accumulat
 ### 4. Close the contract
 
 Start from [chapter-intent.example.yaml](assets/chapter-intent.example.yaml). Templates and new contracts default to `status: draft`. Set `status: approved` only when every blocking decision is resolved by explicit user approval or an already tracked approved source.
+
+Give each required behavior a stable `key` and a player-facing `statement`. Downstream quest coverage references the key; the statement preserves the approved intent.
 
 Before handoff, verify that a reader can answer:
 

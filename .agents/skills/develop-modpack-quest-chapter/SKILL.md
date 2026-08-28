@@ -24,6 +24,8 @@ Use `query-modpack-facts` for exact installed resources, recipes, processes, cap
 
 If facts are missing, obtain them or report the evidence blocker. Do not ask the user to supply discoverable technical data.
 
+If the fact dossier contains a blocking unknown, stop at this stage. Do not reinterpret it as a limited non-blocking state downstream.
+
 ### 2. Establish progression
 
 Read the relevant progression contract. Use `design-modpack-progression` only when campaign role, process order, capability gate, burden, or bypass policy is absent or contradictory.
@@ -44,7 +46,7 @@ Use `design-modpack-quests` to build the coverage ledger, player journey, semant
 
 Run its deterministic validator. Return intent conflicts to stage 3, progression conflicts to stage 2, and fact gaps to stage 1.
 
-Exit only with a structurally valid platform-independent design artifact.
+Exit only with a mechanically valid platform-independent design artifact whose evidence, benchmark, and playtest states remain separately reported. Mechanical validation is not design approval.
 
 ### 5. Design FTB presentation
 

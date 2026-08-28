@@ -6,12 +6,14 @@
 - Its campaign role and relationship to optional content are explicit.
 - Recommendations do not silently override approved product intent.
 - Every required goal traces to an approved required behavior or scope item.
+- Every consequential entry capability cites verified evidence or explicit approval; vague bootstrap assumptions fail this gate.
 
 ## Coverage gate
 
 - Every relevant process, capability, learning beat, benchmark beat, and approved behavior has one explicit disposition.
 - Every merge and exclusion names its target and rationale.
 - No meaningful branch disappears inside a generic goal merely to reduce node count.
+- Merging an approved independent branch requires an explicit player-experience rationale; schema validity is not that rationale.
 - No benchmark beat is copied merely to increase apparent coverage.
 
 ## Causal gate
@@ -39,6 +41,7 @@
 - Every prerequisite names a real knowledge, resource, system, or narrative relationship.
 - Every prerequisite resolves to a real quest in the artifact.
 - The graph is acyclic and contains no unreachable required goal at the semantic level.
+- Every required machine, tool, and catalyst has a supported first-acquisition path from the approved entry state.
 - Legitimate solution freedom is preserved after instruction; bypasses that avoid the intended capability are not mistaken for creativity.
 
 ## Completion gate
@@ -59,6 +62,7 @@
 - Material burden and repetition cite recipes and role-matched benchmark context.
 - Facts, interpretations, recommendations, and approved decisions remain distinguishable.
 - Fun, clarity, pacing, and comprehension remain playtest hypotheses unless player evidence exists.
+- Benchmark absence remains `unavailable`; it cannot be reported as benchmark-reviewed quality.
 
 ## Platform-neutrality gate
 

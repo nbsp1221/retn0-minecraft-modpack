@@ -56,12 +56,13 @@ Use game-design theory as a lens for deriving hypotheses, not as proof that a me
 
 1. Lock one vertical slice: current player capability, desired new capability, and why it matters to the campaign.
 2. Build a capability map from verified processes and machines, including acquisition, manual fallback, automation, scale, logistics, and byproducts.
-3. Read [design-lenses.md](references/design-lenses.md) and apply experience, realism, difficulty, multiplayer, and bypass lenses to the same candidates.
-4. Compare role-matched benchmark implementations. Copy no recipe or burden merely because a famous pack uses it; identify the design problem it solves.
-5. Select the least invasive gate that creates the intended learning and automation pressure. Preserve mod defaults when they already produce the desired flow.
-6. Trace all required and obvious alternate routes in the fact graph. Separate intended alternatives from progression bypasses.
-7. Define measurable acceptance criteria and unresolved evidence gaps.
-8. Write the contract using [progression-contract.md](references/progression-contract.md) and verify that a reader can answer the current route, removed alternatives, next capability, and unresolved decisions without consulting another document.
+3. Prove bootstrap reachability from the exact entry capability to the milestone. Trace the first producer of every required machine, tool, and catalyst; reject vague placeholders such as “enough early components.” Return circular or unsupported acquisition to the fact owner.
+4. Read [design-lenses.md](references/design-lenses.md) and apply experience, realism, difficulty, multiplayer, and bypass lenses to the same candidates.
+5. Compare role-matched benchmark implementations. Copy no recipe or burden merely because a famous pack uses it; identify the design problem it solves.
+6. Select the least invasive gate that creates the intended learning and automation pressure. Preserve mod defaults when they already produce the desired flow.
+7. Trace all required and obvious alternate routes in the fact graph. Separate intended alternatives from progression bypasses.
+8. Define measurable acceptance criteria and unresolved evidence gaps.
+9. Write the contract using [progression-contract.md](references/progression-contract.md) and verify that a reader can answer the current route, removed alternatives, next capability, and unresolved decisions without consulting another document.
 
 ## Decision rule
 

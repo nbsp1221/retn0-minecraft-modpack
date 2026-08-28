@@ -59,6 +59,7 @@ class ValidateQuestDesignTests(unittest.TestCase):
                 "disposition": "quest",
                 "target": "second",
                 "rationale": "Exercise cycle validation.",
+                "intent_refs": [],
             }
         )
         with self.assertRaisesRegex(MODULE.ValidationError, "cycle"):
@@ -83,6 +84,24 @@ class ValidateQuestDesignTests(unittest.TestCase):
             path.write_text("quest: broken: value\n", encoding="utf-8")
             with self.assertRaisesRegex(MODULE.ValidationError, "invalid YAML"):
                 MODULE.load_yaml(path)
+
+    def test_unknown_required_behavior_reference_is_rejected(self) -> None:
+        document = self.load_example()
+        document["coverage"][0]["intent_refs"] = ["unknown_behavior"]
+        with self.assertRaisesRegex(MODULE.ValidationError, "unknown required behavior"):
+            MODULE.validate_design(document)
+
+    def test_untraced_required_behavior_is_rejected(self) -> None:
+        document = self.load_example()
+        document["intent_contract"]["required_behaviors"].append("missing_behavior")
+        with self.assertRaisesRegex(MODULE.ValidationError, "missing from coverage traceability"):
+            MODULE.validate_design(document)
+
+    def test_invalid_quality_state_is_rejected(self) -> None:
+        document = self.load_example()
+        document["quality_state"]["benchmark"] = "passed"
+        with self.assertRaisesRegex(MODULE.ValidationError, "quality_state.benchmark"):
+            MODULE.validate_design(document)
 
 
 if __name__ == "__main__":

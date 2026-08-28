@@ -5,6 +5,10 @@ intent_contract:
   key: kinetic_mechanism_supply
   status: approved
   source: path-or-explicit-decision-reference
+  required_behaviors:
+    - establish_required_inputs
+    - operate_sequenced_assembly
+    - improve_bottleneck
 
 chapter:
   key: kinetic_mechanism_supply
@@ -23,11 +27,22 @@ coverage:
     disposition: quest
     target: automate_timber_input
     rationale: The approved project requires a continuous wooden base input.
+    intent_refs:
+      - establish_required_inputs
   - key: generic_create_tutorial
     subject: Broad survey of unrelated Create machines
     disposition: excluded
     target: null
     rationale: The intent contract explicitly excludes a machine checklist.
+    intent_refs: []
+  - key: mechanism_line
+    subject: Operated sequenced assembly for Kinetic Mechanisms
+    disposition: quest
+    target: operate_mechanism_line
+    rationale: The approved exit capability requires an operated supply line rather than ingredient preparation alone.
+    intent_refs:
+      - operate_sequenced_assembly
+      - improve_bottleneck
 
 experience_model:
   rule_or_constraint: Later machines create sustained demand for Kinetic Mechanisms while manual assembly remains a bootstrap route.
@@ -58,6 +73,35 @@ quests:
         - verified_timber_to_base_process
       benchmark_pattern: converging renewable input branch
     playtest_hypothesis: Players understand that this output feeds a larger assembly rather than ending the project.
+  - key: operate_mechanism_line
+    working_label: Operate the Mechanism Line
+    role: independent_application
+    player_goal: Connect the prepared inputs and operate sequenced assembly for Kinetic Mechanisms.
+    purpose: Prove the approved sustained-production capability.
+    prerequisites:
+      - automate_timber_input
+    prerequisite_reasons:
+      automate_timber_input: The assembly line consumes the prepared wooden base.
+    guidance:
+      prescribed: Operate the complete sequenced assembly.
+      suggested: Observe and improve a limiting input.
+      open: Transport, power, buffering, layout, and decoration.
+    completion_requirement: The connected line produces another Kinetic Mechanism while supplied without hand-performing intermediate transformations.
+    required: true
+    reward:
+      purpose: none
+      intent: null
+      balance_risk: none
+    evidence:
+      facts_required:
+        - verified_mechanism_sequence
+      benchmark_pattern: converging production-line milestone
+    playtest_hypothesis: Players identify the line as a reusable capability rather than a one-time recipe.
+
+quality_state:
+  evidence: reviewed
+  benchmark: reviewed
+  playtest: untested
 
 review:
   contract_gate: pending

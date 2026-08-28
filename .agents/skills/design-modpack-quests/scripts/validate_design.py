@@ -13,6 +13,9 @@ import yaml
 
 DISPOSITIONS = {"quest", "merged", "optional", "reference", "excluded"}
 ROLES = {"orientation", "teach", "guided_practice", "independent_application", "integrate", "milestone", "optional", "reference"}
+EVIDENCE_STATES = {"reviewed", "limited", "blocked"}
+BENCHMARK_STATES = {"reviewed", "unavailable"}
+PLAYTEST_STATES = {"tested", "untested"}
 FORBIDDEN_PLATFORM_KEYS = {
     "control_points",
     "dep_control_pts",
@@ -71,18 +74,24 @@ def reject_platform_fields(value: object, path: str = "root") -> None:
 
 def validate_design(document: object) -> None:
     root = require_mapping(document, "root")
-    require_fields(root, ["schema_version", "artifact", "intent_contract", "chapter", "coverage", "quests", "review"], "root")
+    require_fields(root, ["schema_version", "artifact", "intent_contract", "chapter", "coverage", "quests", "quality_state", "review"], "root")
     if root["schema_version"] != 1:
         raise ValidationError("schema_version must be 1")
     if root["artifact"] != "platform-independent-modpack-quest-design":
         raise ValidationError("artifact must be platform-independent-modpack-quest-design")
 
     intent = require_mapping(root["intent_contract"], "intent_contract")
-    require_fields(intent, ["key", "status", "source"], "intent_contract")
+    require_fields(intent, ["key", "status", "source", "required_behaviors"], "intent_contract")
     require_text(intent["key"], "intent_contract.key")
     require_text(intent["source"], "intent_contract.source")
     if intent["status"] != "approved":
         raise ValidationError("intent_contract.status must be approved")
+    behavior_values = require_list(intent["required_behaviors"], "intent_contract.required_behaviors")
+    required_behaviors = {require_text(value, f"intent_contract.required_behaviors[{index}]") for index, value in enumerate(behavior_values)}
+    if len(required_behaviors) != len(behavior_values):
+        raise ValidationError("intent_contract.required_behaviors must be unique")
+    if not required_behaviors:
+        raise ValidationError("intent_contract.required_behaviors must not be empty")
 
     chapter = require_mapping(root["chapter"], "chapter")
     require_fields(
@@ -195,10 +204,11 @@ def validate_design(document: object) -> None:
         raise ValidationError("coverage must not be empty")
     coverage_keys: set[str] = set()
     covered_quests: set[str] = set()
+    traced_behaviors: set[str] = set()
     for index, raw_entry in enumerate(coverage_values):
         path = f"coverage[{index}]"
         entry = require_mapping(raw_entry, path)
-        require_fields(entry, ["key", "subject", "disposition", "target", "rationale"], path)
+        require_fields(entry, ["key", "subject", "disposition", "target", "rationale", "intent_refs"], path)
         key = require_text(entry["key"], f"{path}.key")
         if key in coverage_keys:
             raise ValidationError(f"duplicate coverage key: {key}")
@@ -208,6 +218,12 @@ def validate_design(document: object) -> None:
             raise ValidationError(f"{path}.disposition must be one of {', '.join(sorted(DISPOSITIONS))}")
         require_text(entry["subject"], f"{path}.subject")
         require_text(entry["rationale"], f"{path}.rationale")
+        intent_refs = require_list(entry["intent_refs"], f"{path}.intent_refs")
+        for ref_index, intent_ref in enumerate(intent_refs):
+            ref = require_text(intent_ref, f"{path}.intent_refs[{ref_index}]")
+            if ref not in required_behaviors:
+                raise ValidationError(f"coverage entry {key} references unknown required behavior {ref}")
+            traced_behaviors.add(ref)
         target = entry["target"]
         if disposition in {"quest", "merged", "optional"}:
             target_key = require_text(target, f"{path}.target")
@@ -222,6 +238,19 @@ def validate_design(document: object) -> None:
     uncovered = set(quests) - covered_quests
     if uncovered:
         raise ValidationError(f"quests missing from coverage ledger: {', '.join(sorted(uncovered))}")
+
+    untraced = required_behaviors - traced_behaviors
+    if untraced:
+        raise ValidationError(f"required behaviors missing from coverage traceability: {', '.join(sorted(untraced))}")
+
+    quality_state = require_mapping(root["quality_state"], "quality_state")
+    require_fields(quality_state, ["evidence", "benchmark", "playtest"], "quality_state")
+    if quality_state["evidence"] not in EVIDENCE_STATES:
+        raise ValidationError(f"quality_state.evidence must be one of {', '.join(sorted(EVIDENCE_STATES))}")
+    if quality_state["benchmark"] not in BENCHMARK_STATES:
+        raise ValidationError(f"quality_state.benchmark must be one of {', '.join(sorted(BENCHMARK_STATES))}")
+    if quality_state["playtest"] not in PLAYTEST_STATES:
+        raise ValidationError(f"quality_state.playtest must be one of {', '.join(sorted(PLAYTEST_STATES))}")
 
     reject_platform_fields(root)
 
@@ -242,7 +271,7 @@ def main() -> int:
     except (OSError, ValidationError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS: {args.design}")
+    print(f"PASS (mechanical only): {args.design}")
     return 0
 
 

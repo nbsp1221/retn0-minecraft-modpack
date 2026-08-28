@@ -19,9 +19,12 @@ chapter:
       - The team can obtain every ingredient manually.
   exit_capability: Sustain Kinetic Mechanism production while supplied with renewable inputs.
   required_behavior:
-    - Establish the required input streams.
-    - Connect the streams to the final sequenced assembly.
-    - Inspect and improve a limiting input or process.
+    - key: establish_required_inputs
+      statement: Establish the required input streams.
+    - key: operate_sequenced_assembly
+      statement: Connect the streams to the final sequenced assembly.
+    - key: improve_bottleneck
+      statement: Inspect and improve a limiting input or process.
   motivation: Later machines consume enough mechanisms that manual production becomes the limiting behavior.
   scope:
     prescribed:

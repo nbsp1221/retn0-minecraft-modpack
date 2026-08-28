@@ -27,9 +27,10 @@ Do not own:
 2. Inspect relevant `mods/*.pw.toml` records. Use `docs/mod-knowledge/` only for stable identity and relationship lookup, never as current compatibility evidence.
 3. Locate the separate `modpack-workbench` checkout and a runtime graph whose manifest matches the selected pack. Read [evidence-contract.md](references/evidence-contract.md) completely before accepting a graph.
 4. Audit the graph before querying it. Search for a resource ID first, then inspect its producers, consumers, catalysts, and bounded upstream projection.
-5. Verify surprising or uncovered process families against the exact installed JAR, runtime export, official documentation, or upstream source. Do not silently repair the graph while answering.
-6. Classify each result as `exact`, `structural`, `partial`, or `unknown` and cite the evidence artifact.
-7. Stop the consuming design workflow when an unknown can change a gate, required material, process order, output quantity, or bypass judgment.
+5. For every chapter-critical machine, tool, and catalyst, trace its first obtainable producer from the declared entry state. Report a circular or unsupported bootstrap instead of summarizing it as “early components are available.”
+6. Verify surprising or uncovered process families against the exact installed JAR, runtime export, official documentation, or upstream source. Do not silently repair the graph while answering.
+7. Classify each result as `exact`, `structural`, `partial`, or `unknown` and cite the evidence artifact.
+8. Stop the consuming design workflow when an unknown can change a gate, required material, process order, output quantity, or bypass judgment.
 
 ## Workbench commands
 
@@ -60,6 +61,7 @@ Return a compact dossier containing:
 3. producers, inputs, catalysts, outputs, and consumers relevant to the question;
 4. viable alternate paths and possible bypasses;
 5. evidence grade and source for every consequential claim;
-6. unknowns that block design separately from non-blocking coverage gaps.
+6. first-acquisition evidence for chapter-critical machines, tools, and catalysts;
+7. unknowns that block design separately from non-blocking coverage gaps.
 
 Keep facts, inferences, recommendations, and user-approved decisions visibly separate. This skill normally emits facts and bounded inferences only.
