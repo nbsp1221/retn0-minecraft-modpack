@@ -38,27 +38,7 @@ hash = "99f8941222dcee2824fecf2c5ed09da459baf8cb3928b0f0b9f1f8d7eba646ab"
 
 [[files]]
 file = "config/ftbquests/quests/chapter_groups.snbt"
-hash = "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/01_foundation.snbt"
-hash = "a94275a5b7b99e15a0af820cbd1a7f645d091ead4800c643ef0711947b497798"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/02_kinetic_industry.snbt"
-hash = "2605dc61503cc9e2839defbdd9516fb51e73bc1d6300284a2a4218fb8fb9ab96"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/03_steel_electric_rail.snbt"
-hash = "93f4ba5a29a1d331eb1b9ae7cc66c84926c037da8ba728bd2ce8c288137676b3"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/04_chemical_age.snbt"
-hash = "2591012be9e20bbd3d92e25d6a7d2b12698bf561a5a5efbf01cd85543ec76cce"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/05_network_nuclear.snbt"
-hash = "6c09c9f9a466de56631bb6a3aad66e8b82c2156e62ec4a98144828fa7ca6da6d"
+hash = "1ee7228acce7e60592a7b2abbe5ffee5e4320987792a1849d9175ad7ed3e24f9"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
@@ -66,7 +46,7 @@ hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
-hash = "d5e55e4fb6e75b39aebfd4e9f069af34fb974691d09d3d73afacb72c2933aebd"
+hash = "094f5d8760f077850dbf68edd0af0829361032706eaf6004605b4b5b61acd9e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10_bounty_hunter.snbt"
@@ -78,11 +58,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "5f13a0056d3058730de34eeb1903ed5cd62428c4bdd090f6a822bd567ff3cb0b"
+hash = "67f211bbc8b81aed50137861dda234aae1b0de50d83d7662c151051b350f17a0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "3744d0d7bf2082e8794916c2e01621020ea39fa0e3dfcf2e1ac591bda500efe6"
+hash = "44fefc0e445c4e8482b79bb5590a2832d018c59bf519176f64f702c18b6c723c"
 
 [[files]]
 file = "config/stellaris-config.json"
