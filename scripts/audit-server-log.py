@@ -4,9 +4,8 @@
 The audit intentionally does not treat a healthy container as proof that the
 server is usable.  It requires a DedicatedServer ``Done`` marker and rejects
 hard errors, data parsing failures, KubeJS failures, and unrecognised warning
-patterns.  The only warning families exempted from failure are documented in
-ALLOWED_WARNING_RULES below: external NeoForge version checks and known
-non-fatal Mixin diagnostics.
+patterns.  The only exempted diagnostics are documented in
+ALLOWED_WARNING_RULES below and must be proven external, non-fatal, and exact.
 
 Usage:
     scripts/audit-server-log.py server.log
@@ -52,6 +51,14 @@ class Finding:
 # requires proving that it is external, non-fatal, and reproducible.  A broad
 # "all mixin warnings" exemption would hide real compatibility failures.
 ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    (
+        "Stellaris fluid recipe omitted from Zeta item recipe crawl",
+        re.compile(
+            r"\[zeta/\]: Failed to scan recipe "
+            r"stellaris:(?:fuel_refining|water_separation)\. "
+            r"This should be reported to stellaris!"
+        ),
+    ),
     (
         "external version-check",
         re.compile(
@@ -174,7 +181,7 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
             r"\[minecraft/MappedRegistry\]: Not all defined tags for registry "
             r"ResourceKey\[minecraft:root / minecraft:(?:block|item)\] are present in "
             r"data pack: (?:cataclysm:needs_black_steel_tool, "
-            r"cataclysm:needs_monstrosity_tool, creatingspace:moon_carver_replaceables|"
+            r"cataclysm:needs_monstrosity_tool|"
             r"oc:datacard1, oc:materialtransistor)"
         ),
     ),

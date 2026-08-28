@@ -2,9 +2,6 @@
   "replace": true,
   "values": [
     "immersiveengineering:ore_nickel",
-    "immersiveengineering:deepslate_ore_nickel",
-    "creatingspace:nickel_ore",
-    "creatingspace:deepslate_nickel_ore",
-    "creatingspace:moon_nickel_ore"
+    "immersiveengineering:deepslate_ore_nickel"
   ]
 }

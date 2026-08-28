@@ -61,14 +61,6 @@ file = "config/ftbquests/quests/chapters/05_network_nuclear.snbt"
 hash = "6c09c9f9a466de56631bb6a3aad66e8b82c2156e62ec4a98144828fa7ca6da6d"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/06_orbital_preparation.snbt"
-hash = "5c49662a6f315132b23755cef0eecafbd9efe77e5171a351e727528941ae5030"
-
-[[files]]
-file = "config/ftbquests/quests/chapters/07_spaceflight.snbt"
-hash = "526ed59af870bcc316062731a3ed242e132da7c0937c6dbd79d18ac86b7e47bf"
-
-[[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
 hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
@@ -86,15 +78,15 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7d4c227c5f2db5c9f8aa7da5bcafabe7c0ef1f51b75767d0bc59ea3e64e65a3a"
+hash = "5f13a0056d3058730de34eeb1903ed5cd62428c4bdd090f6a822bd567ff3cb0b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "d65fa982d49186ce6fee7c2d2565fa9db7584a5d122c300f432f4fd5ec2c8dfd"
+hash = "3744d0d7bf2082e8794916c2e01621020ea39fa0e3dfcf2e1ac591bda500efe6"
 
 [[files]]
 file = "config/stellaris-config.json"
-hash = "7cc82c7e0085a6e1238275b436aed76cf75658a86321d0224acfd8ede3dfddac"
+hash = "cc25ce3b6dbd006c72809391167a804f0ae95acf77a0fb99c6e0b49348fed285"
 
 [[files]]
 file = "kubejs/assets/alltheores/lang/ko_kr.json"
@@ -103,14 +95,6 @@ hash = "97c82afa91da84c436c00a4ba52f9465625f66798fa146940b4d983042e30658"
 [[files]]
 file = "kubejs/assets/architects_palette/lang/ko_kr.json"
 hash = "f5c6d284bbfc727655880741ddcb772061e5e25dfd99cb445bc4e6fe428eb30c"
-
-[[files]]
-file = "kubejs/assets/creatingspace/lang/en_us.json"
-hash = "461bb3af7bf1767473f6436975a0fff320e43f9257eb4c93ae62f8533af93fe0"
-
-[[files]]
-file = "kubejs/assets/creatingspace/lang/ko_kr.json"
-hash = "f3d59987faec27a78efe1688f57e2ec475fcb8895e01538f6ca371288475979c"
 
 [[files]]
 file = "kubejs/assets/immersiveengineering/lang/ko_kr.json"
@@ -145,44 +129,8 @@ file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
 hash = "77d5bc6bb4d43ab51c4698db0606ec20e23d42d4999393cc72be8b262af6be09"
 
 [[files]]
-file = "kubejs/assets/stellaris/textures/environment/planets/mars.png"
-hash = "a6fb19afd3a8b4612cf1a2bc7f3a3a199ad0761f05db84d193a55a76d4510e90"
-
-[[files]]
-file = "kubejs/assets/stellaris/textures/environment/planets/mercury.png"
-hash = "c4f17a334d178459c137aac064790778dcb9a81b7562ab3b82c080102bf41bbc"
-
-[[files]]
-file = "kubejs/assets/stellaris/textures/environment/planets/moon.png"
-hash = "5e979aa9c33bec35ff5993b1113e83e6b3a5b17eac2b26cbae7d13dd4831031f"
-
-[[files]]
-file = "kubejs/assets/stellaris/textures/environment/planets/venus.png"
-hash = "e4a2a87d6d4b3fafcefbba2eb229636fa24c9c175c9e79fb4e50f5796171e2d4"
-
-[[files]]
-file = "kubejs/client_scripts/integration/stellaris_exploration_only.js"
-hash = "18c8aa02b7d49b26aec75492650bd34222cb7a9e314b445fc330fd8e2ea96539"
-
-[[files]]
-file = "kubejs/data/c/tags/block/ores_in_ground/stone.json"
-hash = "39f840a5f5c36c4ed678af1e4da72c98a2f8962a5cd852afb0c06083012a6795"
-
-[[files]]
 file = "kubejs/data/c/tags/item/ores/nickel.json"
-hash = "afe29eae4d8ec22005814edc5ac01ec09ee9186acd2027bc0af9864b28685255"
-
-[[files]]
-file = "kubejs/data/creatingspace/creatingspace/rocket_accessible_dimension/earth_orbit.json"
-hash = "728e152a39a895014aacf5cec8fa412bb3a2dc4109c2c68794392f8390d59391"
-
-[[files]]
-file = "kubejs/data/creatingspace/tags/worldgen/biome/no_oxygen.json"
-hash = "073d3f396ad939173137b65dc92e452d2f5a9b0de40dd4dcb21ba23620efc4b0"
-
-[[files]]
-file = "kubejs/data/creatingspace/worldgen/biome/moon_plains.json"
-hash = "ea3fcc2afe3e1470ee842b7a7e73d539587db905d59a47427a0df5144f10097f"
+hash = "ffd4e1289dadda11f7b6f61e323fdaa228a94fc75469aba1c26f939d4d31c2f2"
 
 [[files]]
 file = "kubejs/data/railways/loot_table/blocks/track_blue_skies_bluebright.json"
@@ -714,7 +662,7 @@ hash = "5aaf573945001c0a3f1dc315e0b545e2069e587c293ed8d7472195ac7086bbe9"
 
 [[files]]
 file = "kubejs/data/retn0/neoforge/biome_modifier/remove_noncanonical_overworld_ores.json"
-hash = "8c1c65ffa0af442ad958d228261e9194775a01a0aca0708b9cd9e061bbda0efd"
+hash = "0d6027d0b5900545910f088e4246026744e05e770bfc6b70e08327a5190dcf1b"
 
 [[files]]
 file = "kubejs/data/retn0/worldgen/configured_feature/ore_aluminum.json"
@@ -837,56 +785,8 @@ file = "kubejs/data/retn0/worldgen/placed_feature/ore_zinc.json"
 hash = "824ca855c45818659bf9f5df6208d1f559daefd944e87e874f05d7653dc19b6d"
 
 [[files]]
-file = "kubejs/data/stellaris/advancement/mars_land.json"
-hash = "d5cddd9e4b51cef2237c619786f8d368745044c38a1e75be494fd24d787023ca"
-
-[[files]]
-file = "kubejs/data/stellaris/advancement/mercury_land.json"
-hash = "7c2ad21e8d26b8f6669e7a8e94ab089ccfaea38c3a350c63b150a2b8d8f4c670"
-
-[[files]]
-file = "kubejs/data/stellaris/advancement/moon_land.json"
-hash = "8de8bd768cccb778553742d42cc11cca3539bddbfd7d2e20241f9874c5a92b71"
-
-[[files]]
-file = "kubejs/data/stellaris/advancement/rocket.json"
-hash = "8b96f13ddeba2a5c58bee30096a94ae6fd7db81b2cbb736ed94422dacb47bb09"
-
-[[files]]
-file = "kubejs/data/stellaris/advancement/rocket_station.json"
-hash = "8b96f13ddeba2a5c58bee30096a94ae6fd7db81b2cbb736ed94422dacb47bb09"
-
-[[files]]
-file = "kubejs/data/stellaris/advancement/venus_land.json"
-hash = "fd74d3496b9dda3eb60431e8d3afeede56ba873caf0f85b1a2b27a61a4bfec79"
-
-[[files]]
-file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/mars.json"
-hash = "8272f015816bb0f130116416011a51c1428a1a2e9170130b418bec16e89ec6c9"
-
-[[files]]
-file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/mercury.json"
-hash = "1c6028b646ab42a5d3e4c06abda2b79403b99e50b773d80343da36c3a4bd839c"
-
-[[files]]
-file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/moon.json"
-hash = "1202c83ce0e07b8c65dcd5e5d4959cfa578f3163c598800c16ec3e2074a93c63"
-
-[[files]]
-file = "kubejs/data/stellaris/creatingspace/rocket_accessible_dimension/venus.json"
-hash = "477e669c1225d9c3faeacf97f902011cf51af7950c35da2305c5e24d06c8c57c"
-
-[[files]]
 file = "kubejs/server_scripts/alltheores_compatibility.js"
 hash = "e5e80670ad9ee089b8c2bb55064ac6419b94682411a3a91934ed7d4349b0c4a9"
-
-[[files]]
-file = "kubejs/server_scripts/integration/stellaris_exploration_loot.js"
-hash = "4b809a78c9a7f8dc81c71d19fa6f088a2022e00b15850024aae94fae264dda1e"
-
-[[files]]
-file = "kubejs/server_scripts/integration/stellaris_exploration_only.js"
-hash = "faf2e64dabadb08884715a08cf8f2cfcf94ed445fdf0f9bf43659636153d5ecc"
 
 [[files]]
 file = "kubejs/server_scripts/main.js"
@@ -898,7 +798,7 @@ hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "kubejs/server_scripts/progression/basic_metallurgy.js"
-hash = "2ca515266c87b90411bd0b7d3cf4cd648ca492a1b8304e1ea1ab64308c0a29f0"
+hash = "48d1fe210c72f3a1aece0ef9831c889422b02be7bbd51c841e9f214637c57c94"
 
 [[files]]
 file = "kubejs/server_scripts/progression/fire_clay_molds.js"
@@ -1056,11 +956,6 @@ metafile = true
 [[files]]
 file = "mods/create-better-fps.pw.toml"
 hash = "13481b387ddbf461b1da0ff317df17beafeda05291a586ee717bac23c86a0e74"
-metafile = true
-
-[[files]]
-file = "mods/create-creating-space.pw.toml"
-hash = "ca9d946f1f3e0d6f0b5ac435886fc94c3a4c2ae1d30f9116dfc68bbc1267dbeb"
 metafile = true
 
 [[files]]

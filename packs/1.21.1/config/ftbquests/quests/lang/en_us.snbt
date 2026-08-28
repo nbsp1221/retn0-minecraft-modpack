@@ -4,8 +4,6 @@
 	chapter.3100000000000003.title: "Steel, Power, and Rail"
 	chapter.3100000000000004.title: "The Chemical Age"
 	chapter.3100000000000005.title: "Networks and Nuclear Power"
-	chapter.3100000000000006.title: "Preparing for Orbit"
-	chapter.3100000000000007.title: "Into Space"
 	chapter.3200000000000001.title: "The Twilight Forest"
 	chapter.3200000000000002.title: "Railway Operations"
 	chapter_group.2000000000000001.title: "Industrial History"
@@ -94,38 +92,6 @@
 	quest.410500000000000D.quest_desc: ["Craft a chemical dissolution chamber. Advanced chemistry begins by turning ore into a controlled chemical feed."]
 	quest.410500000000000E.title: "Fission Fuel Assembly"
 	quest.410500000000000E.quest_desc: ["Craft a fission fuel assembly. Reactor construction needs a defined place for fuel, control, and coolant to meet."]
-	quest.4106000000000001.title: "The Rocket Workshop"
-	quest.4106000000000001.quest_desc: ["Craft the rocket engineer's table. Orbital work needs a dedicated assembly space."]
-	quest.4106000000000002.title: "Build the Frame"
-	quest.4106000000000002.quest_desc: ["Craft rocket casing. A vehicle starts as a structure before it becomes a machine."]
-	quest.4106000000000003.title: "A Working Engine"
-	quest.4106000000000003.quest_desc: ["Craft a rocket engine. Propulsion is the first practical proof of orbital engineering."]
-	quest.4106000000000004.title: "Protect the Pilot"
-	quest.4106000000000004.quest_desc: ["Craft a basic spacesuit helmet. The destination changes the requirements of survival."]
-	quest.4106000000000005.title: "Flight Controls"
-	quest.4106000000000005.quest_desc: ["Craft rocket controls. A launch is a planned operation, not only a large machine."]
-	quest.4106000000000007.title: "Flight Recorder"
-	quest.4106000000000007.quest_desc: ["Craft a flight recorder. Measure the vehicle and its propellant before trusting a flight plan."]
-	quest.4106000000000008.title: "Oxygen Sealing"
-	quest.4106000000000008.quest_desc: ["Craft an oxygen sealer. A livable space depends on maintaining an atmosphere around the crew."]
-	quest.4106000000000009.title: "Cryogenic Storage"
-	quest.4106000000000009.quest_desc: ["Craft a cryogenic tank. Propellant handling is part of rocket engineering, not an afterthought."]
-	quest.410600000000000A.title: "Mechanical Electrolysis"
-	quest.410600000000000A.quest_desc: ["Craft a mechanical electrolyzer. Separate useful rocket gases through a dedicated process before flight."]
-	quest.4107000000000001.title: "A Better Suit"
-	quest.4107000000000001.quest_desc: ["Craft an advanced spacesuit helmet. The final journey deserves a stronger margin of safety."]
-	quest.4107000000000002.title: "Heavy Propulsion"
-	quest.4107000000000002.quest_desc: ["Craft a big rocket engine. Reach beyond the first test vehicle with a larger propulsion system."]
-	quest.4107000000000003.title: "Food for the Journey"
-	quest.4107000000000003.quest_desc: ["Obtain space food. A long expedition needs supplies designed for the destination."]
-	quest.4107000000000004.title: "Advanced Suit Fabric"
-	quest.4107000000000004.quest_desc: ["Produce advanced spacesuit fabric. The final suit is a material system, not a single helmet recipe."]
-	quest.4107000000000005.title: "Advanced Boots"
-	quest.4107000000000005.quest_desc: ["Craft advanced spacesuit boots. Complete the suit for movement and protection beyond the workshop."]
-	quest.4107000000000006.title: "Advanced Leggings"
-	quest.4107000000000006.quest_desc: ["Craft advanced spacesuit leggings. The suit must protect the whole crew, not only the pilot's head."]
-	quest.4107000000000007.title: "Netherite Oxygen Backtank"
-	quest.4107000000000007.quest_desc: ["Craft a netherite oxygen backtank. Carry a reliable breathing supply as part of the flight infrastructure."]
 	quest.C201000000000001.title: "The Naga's Boundary"
 	quest.C201000000000001.quest_desc: ["Bring back a Naga trophy. The Twilight Forest is an optional expedition with its own progression."]
 	quest.C201000000000002.title: "A Tower's Keeper"

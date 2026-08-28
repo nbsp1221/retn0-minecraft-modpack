@@ -34,10 +34,6 @@ ServerEvents.recipes(event => {
     })
   })
 
-  furnaceRecipeTypes.forEach(type => {
-    event.remove({ type, output: 'creatingspace:cobalt_ingot' })
-  })
-
   const removeIds = [
     'productivemetalworks:crafting/black_foundry_controller',
     'productivemetalworks:crafting/liquid_heating_coil',
