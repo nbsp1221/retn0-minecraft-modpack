@@ -9,6 +9,22 @@ ServerEvents.recipes(event => {
     'zinc'
   ]
 
+  const atoHammerMetals = [
+    'aluminum',
+    'copper',
+    'gold',
+    'iridium',
+    'iron',
+    'lead',
+    'nickel',
+    'osmium',
+    'platinum',
+    'silver',
+    'tin',
+    'uranium',
+    'zinc'
+  ]
+
   const furnaceRestrictedMetals = [
     'aluminum',
     'brass',
@@ -59,8 +75,6 @@ ServerEvents.recipes(event => {
     'alltheores:crafting/electrum/alloy_blending_from_dust',
     'alltheores:alloysmelter/steel/ingot',
     'alltheores:crafting/steel/alloy_blending_from_dust',
-    'immersiveengineering:crafting/hammercrushing_nickel',
-    'immersiveengineering:crafting/raw_hammercrushing_nickel',
     'alltheores:arcfurnace/uranium/from_raw',
     'alltheores:arcfurnace/uranium/from_raw_block',
     'immersiveengineering:arcfurnace/raw_ore_uranium',
@@ -89,6 +103,26 @@ ServerEvents.recipes(event => {
   })
 
   removeIds.forEach(id => event.remove({ id }))
+
+  atoHammerMetals.forEach(metal => {
+    const routes = [
+      { source: 'ore', ingredient: `#c:ores/${metal}` },
+      { source: 'raw', ingredient: `#c:raw_materials/${metal}` }
+    ]
+
+    routes.forEach(route => {
+      event.remove({ id: `alltheores:crafting/hammer/${metal}/dust_from_${route.source}` })
+      event.shapeless(`alltheores:${metal}_dust`, [
+        '#alltheores:ore_hammers',
+        route.ingredient
+      ]).id(`kubejs:progression/basic_metallurgy/ore_hammer/${metal}_from_${route.source}`)
+    })
+  })
+
+  initialMetals.forEach(metal => {
+    event.remove({ id: `immersiveengineering:crafting/hammercrushing_${metal}` })
+    event.remove({ id: `immersiveengineering:crafting/raw_hammercrushing_${metal}` })
+  })
 
   const primaryFoundryRecipePaths = [
     'ores',

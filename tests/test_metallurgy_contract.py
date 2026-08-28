@@ -70,12 +70,29 @@ class MetallurgyContractTest(unittest.TestCase):
         self.assertIn("| 분쇄된 원석 | 60 mB | 0.67x |", rendered)
         self.assertIn("| 가루 | 90 mB | 1x |", rendered)
 
-    def test_current_contract_exposes_preserved_ore_hammer_bypass(self):
+    def test_current_contract_exposes_unified_ore_hammer_route(self):
         rendered = sync.render(sync.load_contract(SOURCE))
 
         self.assertIn("## 현재 유지 중인 일반 경로", rendered)
-        self.assertIn("| AllTheOres 기본 레시피 |", rendered)
-        self.assertIn("| 주괴 2 (2x) |", rendered)
+        self.assertIn("| AllTheOres 광물 망치 | 13종 |", rendered)
+        self.assertIn("| 초기 7종은 주괴 1 (1x) |", rendered)
+        self.assertIn("**IE 중복 제거:** 구리, 주석, 납, 철, 금, 은, 아연", rendered)
+
+    def test_rejects_ore_hammer_metal_coverage_drift(self):
+        document = self.load_document()
+        document["existing_routes"]["ore_hammer"]["metals"].remove("nickel")
+
+        with self.assertRaisesRegex(ValueError, "ATO ore hammer metal coverage"):
+            self.load_modified(document)
+
+    def test_rejects_ie_duplicate_removal_drift(self):
+        document = self.load_document()
+        document["existing_routes"]["ore_hammer"]["ie_duplicates_removed"].remove(
+            "zinc"
+        )
+
+        with self.assertRaisesRegex(ValueError, "IE ore hammer duplicate removals"):
+            self.load_modified(document)
 
     def test_current_contract_separates_primary_and_future_metals(self):
         rendered = sync.render(sync.load_contract(SOURCE))

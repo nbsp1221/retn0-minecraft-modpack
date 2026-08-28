@@ -1,4 +1,4 @@
-schema: 3
+schema: 4
 contract: basic-metallurgy
 title: 기초 야금 진행 기준
 status: 사용자 승인·구현·기계 검증 완료, 실제 플레이 조정 중
@@ -85,11 +85,33 @@ foundry:
 
 existing_routes:
   ore_hammer:
-    source: AllTheOres 기본 레시피
+    source: AllTheOres 광물 망치
+    metals:
+      - aluminum
+      - copper
+      - gold
+      - iridium
+      - iron
+      - lead
+      - nickel
+      - osmium
+      - platinum
+      - silver
+      - tin
+      - uranium
+      - zinc
+    ie_duplicates_removed:
+      - copper
+      - tin
+      - lead
+      - iron
+      - gold
+      - silver
+      - zinc
     input: 원석 또는 광석 1 + 광물 망치
-    output: 가루 2
-    foundry_equivalent: 주괴 2 (2x)
-    status: 현 단계 유지, 다음 공정 설계에서 수율 검토
+    output: 가루 1
+    foundry_equivalent: 초기 7종은 주괴 1 (1x)
+    status: ATO 지원 금속에 동일 적용; 시대별 우회는 해당 금속 설계에서 판정
 
 future_metals:
   - id: nickel
@@ -169,7 +191,9 @@ acceptance:
   - 구리·주석·납만 화로와 용광로에서 지질 원료를 주괴로 생산한다.
   - Productive Metalworks 제련소는 초기 일곱 금속의 원석을 45 mB, 분쇄된 원석을 60 mB, 가루를 90 mB로 용융한다.
   - 초기 일곱 금속의 광석 블록과 원석 저장 블록은 제련소의 별도 수율 경로가 아니며 기존 아이템 분해·채굴 경로를 사용한다.
-  - AllTheOres 기본 광물 망치는 초기 일곱 금속의 원석 또는 광석 1개를 가루 2개로 만들며 현 단계에서는 변경하지 않는다.
+  - AllTheOres 광물 망치는 지원하는 모든 금속의 원석 또는 광석 1개를 가루 1개로 만든다.
+  - 초기 일곱 금속은 IE 엔지니어의 망치로 분쇄되지 않으며 수동 광물 분쇄는 AllTheOres 광물 망치 하나로 통일한다.
+  - 후기 금속의 수동 분쇄를 시대 추론만으로 차단하지 않으며 실제 우회 여부는 해당 금속의 공정을 설계할 때 판정한다.
   - 구리 주괴 3개와 주석 주괴 1개는 제련소에서 청동 주괴 4개 상당으로 합금된다.
   - 초기 일곱 금속은 맷돌과 분쇄 휠에서 분쇄된 원석으로 도달한다.
   - 초기 일곱 금속의 분쇄된 원석은 선풍기 세척에서 가루 1개와 33.33% 확률의 추가 가루로 도달한다.
