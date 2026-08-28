@@ -8,7 +8,7 @@ An operated stack keeps its Compose application under `stacks/<stack-name>/serve
 
 - commit `server/compose.yaml`, intentional deployment configuration, and operational documentation;
 - keep the host directory mounted to the Minecraft container's `/data` at `server/data/`;
-- exclude `server/data/`, local backups, credentials, and machine-specific overrides with `server/.gitignore`;
+- exclude every stack's `server/data/`, local backups, credentials, and machine-specific overrides with the repository-root `.gitignore`; add a nested `.gitignore` only for rules unique to one stack;
 - do not commit worlds, player data, credentials, logs, caches, crash reports, or backups;
 - do not make one stack depend on files from another stack.
 

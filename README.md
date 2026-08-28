@@ -21,7 +21,7 @@ The selected pack's `mods/*.pw.toml` files are the source of truth for downloada
 
 ## Dedicated server
 
-`stacks/1.21.1/server/compose.yaml` defines the active dedicated server used both for development validation and for play with invited players. Its local `data/` directory contains generated server state and is excluded by `server/.gitignore`.
+`stacks/1.21.1/server/compose.yaml` defines the active dedicated server used both for development validation and for play with invited players. Its local `data/` directory contains generated server state and is excluded by the repository-root `.gitignore`.
 
 ```bash
 SERVER_ROOT=stacks/1.21.1/server

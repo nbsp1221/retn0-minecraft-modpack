@@ -5,3 +5,7 @@ __pycache__/
 /dist/
 /.cache/
 /.kiro/
+/stacks/*/server/data/
+/stacks/*/server/backups/
+/stacks/*/server/.env
+/stacks/*/server/compose.override.yaml
