@@ -29,7 +29,18 @@ def run(command: list[str], *, check: bool = True) -> subprocess.CompletedProces
 
 
 def compose(*args: str, check: bool = True) -> subprocess.CompletedProcess[str]:
-    return run(["docker", "compose", *args], check=check)
+    return run(
+        [
+            "docker",
+            "compose",
+            "--project-directory",
+            str(ROOT / "stacks" / "1.21.1" / "server"),
+            "-f",
+            str(ROOT / "stacks" / "1.21.1" / "server" / "compose.yaml"),
+            *args,
+        ],
+        check=check,
+    )
 
 
 def container_id() -> str:

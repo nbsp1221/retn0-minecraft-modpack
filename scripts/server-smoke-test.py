@@ -32,7 +32,7 @@ from pack_paths import pack_root  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPOSE_FILE = ROOT / "compose.yaml"
+COMPOSE_FILE = ROOT / "stacks" / "1.21.1" / "server" / "compose.yaml"
 AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
 LEGACY_JAVA8_IMAGE = (
     "itzg/minecraft-server@"
@@ -69,7 +69,14 @@ def run(
 
 
 def compose_args(project: str | None, override: Path | None = None) -> list[str]:
-    args = ["docker", "compose", "-f", str(COMPOSE_FILE)]
+    args = [
+        "docker",
+        "compose",
+        "--project-directory",
+        str(COMPOSE_FILE.parent),
+        "-f",
+        str(COMPOSE_FILE),
+    ]
     if override is not None:
         args += ["-f", str(override)]
     if project is not None:

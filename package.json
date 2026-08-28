@@ -7,7 +7,7 @@
   },
   "scripts": {
     "lint": "pnpm run lint:compose",
-    "lint:compose": "composelint compose.yaml --preset strict --max-warnings 0",
+    "lint:compose": "composelint stacks/1.21.1/server/compose.yaml --preset strict --max-warnings 0",
     "lint:compose:fix": "pnpm run lint:compose --fix"
   },
   "devDependencies": {

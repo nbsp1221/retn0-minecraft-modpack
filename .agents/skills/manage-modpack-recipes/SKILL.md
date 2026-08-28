@@ -56,7 +56,7 @@ PACK_ROOT=stacks/1.21.1/pack
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
 git diff --check
-docker compose config --quiet
+docker compose --project-directory stacks/1.21.1/server -f stacks/1.21.1/server/compose.yaml config --quiet
 python scripts/server-smoke-test.py --pack "$PACK_ROOT"
 ```
 

@@ -43,7 +43,7 @@
 - 퀘스트 설명만으로 다음 목표를 이해하지 못한 지점
 - 크래시 리포트, `latest.log`, 재현 순서와 참여 인원
 
-Compose 서버 로그는 `docker compose logs --no-color minecraft-server > server.log`로 보존한다.
+Compose 서버 로그는 `docker compose --project-directory stacks/1.21.1/server -f stacks/1.21.1/server/compose.yaml logs --no-color minecraft-server > server.log`로 보존한다.
 
 체감 문제는 즉시 임의 수치로 고치지 않는다.
 재현 기록을 CABIN과 동급 기술 모드팩의 실제 공정 부담에 비교한 뒤 다음 밸런스 변경의 근거로 사용한다.

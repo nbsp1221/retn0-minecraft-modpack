@@ -2,7 +2,7 @@
 
 This industrial progression modpack is designed for two to four players. It provides fixed-recipe progression from Create through Immersive Engineering, Mekanism, nuclear power, and space exploration, supported by Korean-first FTB Quests.
 
-Each supported Minecraft line has an independent managed packwiz root. During the stack-layout migration, roots may live at `packs/<minecraft-version>/` or `stacks/<stack-name>/pack/`; new stack directories co-locate a pack with its related server deployment policy. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
+Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
 ## Installation
 
@@ -21,11 +21,12 @@ The selected pack's `mods/*.pw.toml` files are the source of truth for downloada
 
 ## Dedicated server
 
-`compose.yaml` defines the small dedicated server used both for development validation and for play with invited players.
+`stacks/1.21.1/server/compose.yaml` defines the active dedicated server used both for development validation and for play with invited players. Its local `data/` directory contains generated server state and is excluded by `server/.gitignore`.
 
 ```bash
-docker compose up -d
-python scripts/server-smoke-test.py --pack "$PACK_ROOT"
+SERVER_ROOT=stacks/1.21.1/server
+docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" up -d
+python scripts/server-smoke-test.py --pack stacks/1.21.1/pack
 ```
 
 Minecraft Java's default TCP port, `25565`, is bound on all host interfaces.
@@ -36,6 +37,8 @@ Configure router port forwarding, DNS, backup retention, and the host firewall a
 ## Verification
 
 ```bash
+PACK_ROOT=stacks/1.21.1/pack
+SERVER_ROOT=stacks/1.21.1/server
 uv sync --frozen
 uv run python tests/ftb-quests/test_quest_tool.py
 uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
@@ -44,7 +47,7 @@ python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
 python scripts/validate-mod-knowledge.py "$PACK_ROOT"
 pnpm lint
-docker compose config --quiet
+docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" config --quiet
 git diff --check
 python scripts/server-smoke-test.py --pack "$PACK_ROOT" --fresh-volume --destroy-fresh-volume
 ```

@@ -3,7 +3,5 @@ __pycache__/
 *.py[cod]
 /.venv/
 /dist/
-/runtime/
 /.cache/
 /.kiro/
-/stacks/*/runtime/

@@ -42,6 +42,6 @@ Startup proves technical loadability, not world compatibility, progression balan
 
 ## Active server selection
 
-The root `compose.yaml` mounts one explicit pack directory. Moving or creating a compatibility line does not make it active automatically. Changing the mounted pack also requires reviewing the Minecraft and loader environment values, running Compose validation, and performing an isolated fresh-volume server test.
+The active stack's `server/compose.yaml` mounts its sibling `pack/` directory explicitly. Moving or creating a compatibility line does not make it active automatically. Changing the mounted pack also requires reviewing the Minecraft and loader environment values, running Compose validation, and performing an isolated fresh-volume server test.
 
 Avoid a committed `current` symlink: launcher, Git, container, and Windows behavior can differ. Keep the selected directory explicit in operational configuration so a version switch is reviewable in one diff.

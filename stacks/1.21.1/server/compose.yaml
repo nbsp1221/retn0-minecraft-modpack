@@ -5,7 +5,7 @@ services:
     image: nginx:1.29.8-alpine
     init: true
     volumes:
-      - ./stacks/1.21.1/pack:/usr/share/nginx/html:ro
+      - ../pack:/usr/share/nginx/html:ro
     healthcheck:
       test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/pack.toml"]
       interval: 5s
@@ -38,7 +38,7 @@ services:
     ports:
       - "25565:25565"
     volumes:
-      - ./runtime/server-data:/data
+      - ./data:/data
     healthcheck:
       test: ["CMD", "mc-health"]
       start_period: 10m

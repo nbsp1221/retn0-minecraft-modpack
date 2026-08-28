@@ -9,7 +9,7 @@ ALLOWED_WARNING_RULES below and must be proven external, non-fatal, and exact.
 
 Usage:
     scripts/audit-server-log.py server.log
-    docker compose logs --no-color minecraft-server | scripts/audit-server-log.py -
+    docker compose --project-directory stacks/1.21.1/server -f stacks/1.21.1/server/compose.yaml logs --no-color minecraft-server | scripts/audit-server-log.py -
 """
 
 from __future__ import annotations
