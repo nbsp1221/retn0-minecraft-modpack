@@ -798,7 +798,11 @@ hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "kubejs/server_scripts/progression/basic_metallurgy.js"
-hash = "74d9f5d04fa658efba57801eec49a09546c2af428c069b4f46523ad6f6568f6a"
+hash = "22e4d55cdbcadee6c13952016a0f0a35e071363252ed3df65c2dd638daf0d111"
+
+[[files]]
+file = "kubejs/server_scripts/progression/create_ore_preparation.js"
+hash = "a841e174dad6124fca33c9d24965b8283f284de7a4be4a941fce5a7de7ba03f8"
 
 [[files]]
 file = "kubejs/server_scripts/progression/fire_clay_molds.js"

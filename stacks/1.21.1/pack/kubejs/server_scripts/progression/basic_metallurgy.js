@@ -114,42 +114,6 @@ ServerEvents.recipes(event => {
 
   removeIds.forEach(id => event.remove({ id }))
 
-  const foundryPrimaryMetals = [
-    ['copper', 'productivemetalworks:molten_copper', 120],
-    ['tin', 'productivemetalworks:molten_tin', 120],
-    ['lead', 'productivemetalworks:molten_lead', 120],
-    ['iron', 'productivemetalworks:molten_iron', 90],
-    ['gold', 'productivemetalworks:molten_gold', 90],
-    ['silver', 'productivemetalworks:molten_silver', 90]
-  ]
-
-  foundryPrimaryMetals.forEach(([metal, fluid, amountPerInput]) => {
-    const foundrySources = [
-      [`productivemetalworks:melting/ores/${metal}`, `#c:ores/${metal}`, amountPerInput, 'ore'],
-      [`productivemetalworks:melting/raw_materials/${metal}`, `#c:raw_materials/${metal}`, amountPerInput, 'raw_material'],
-      [`productivemetalworks:melting/storage_blocks/raw_${metal}`, `#c:storage_blocks/raw_${metal}`, amountPerInput * 9, 'raw_storage_block'],
-      [`productivemetalworks:melting/create/crushed_raw_${metal}`, `create:crushed_raw_${metal}`, amountPerInput, 'crushed_raw']
-    ]
-
-    foundrySources.forEach(([originalId, ingredient, amount, source]) => {
-      event.remove({ id: originalId })
-      event.custom({
-        type: 'productivemetalworks:item_melting',
-        ingredient: ingredient.startsWith('#')
-          ? { tag: ingredient.slice(1) }
-          : { item: ingredient },
-        maximum_temperature: 0,
-        minimum_temperature: 1000,
-        result: [
-          {
-            amount,
-            id: fluid
-          }
-        ]
-      }).id(`kubejs:progression/basic_metallurgy/${metal}_${source}_melting`)
-    })
-  })
-
   const primaryFoundryRecipePaths = [
     'ores',
     'raw_materials',
@@ -166,7 +130,17 @@ ServerEvents.recipes(event => {
     })
   }
 
-  removePrimaryFoundryRoutes('zinc')
+  const preparationRequiredMetals = [
+    'copper',
+    'tin',
+    'lead',
+    'iron',
+    'gold',
+    'silver',
+    'zinc'
+  ]
+
+  preparationRequiredMetals.forEach(removePrimaryFoundryRoutes)
 
   const foundryGatedMetals = [
     'nickel',
@@ -199,15 +173,24 @@ ServerEvents.recipes(event => {
     event.remove({ type: 'create:splashing', input: `create:crushed_raw_${metal}` })
   })
 
-  event.shapeless('alltheores:zinc_dust', [
-    '#alltheores:ore_hammers',
-    '#c:raw_materials/zinc'
-  ]).id('kubejs:progression/basic_metallurgy/zinc_dust_from_raw')
+  const manuallyPreparedMetals = [
+    'iron',
+    'gold',
+    'silver',
+    'zinc'
+  ]
 
-  event.shapeless('alltheores:zinc_dust', [
-    '#alltheores:ore_hammers',
-    '#c:ores/zinc'
-  ]).id('kubejs:progression/basic_metallurgy/zinc_dust_from_ore')
+  manuallyPreparedMetals.forEach(metal => {
+    event.shapeless(`alltheores:${metal}_dust`, [
+      '#alltheores:ore_hammers',
+      `#c:raw_materials/${metal}`
+    ]).id(`kubejs:progression/basic_metallurgy/${metal}_dust_from_raw`)
+
+    event.shapeless(`alltheores:${metal}_dust`, [
+      '#alltheores:ore_hammers',
+      `#c:ores/${metal}`
+    ]).id(`kubejs:progression/basic_metallurgy/${metal}_dust_from_ore`)
+  })
 
   event.shaped('productivemetalworks:black_foundry_controller', [
     'FFF',
