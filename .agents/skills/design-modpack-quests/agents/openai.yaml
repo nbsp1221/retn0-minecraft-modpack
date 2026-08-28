@@ -1,4 +1,4 @@
 interface:
   display_name: "Design Modpack Quests"
-  short_description: "Design evidence-based Minecraft quest campaigns"
-  default_prompt: "Use $design-modpack-quests to design an evidence-based FTB Quests chapter, then require $review-ftb-quest-presentation before compilation and after rendered output."
+  short_description: "Design platform-independent modpack quest content"
+  default_prompt: "Use $design-modpack-quests to design a purposeful modpack quest chapter without choosing platform-specific presentation or encoding."

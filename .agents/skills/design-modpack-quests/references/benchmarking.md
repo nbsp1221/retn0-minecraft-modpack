@@ -2,55 +2,58 @@
 
 ## Select by design role
 
-Choose references that solve the same problem:
+Choose references that solve the same gameplay problem:
 
-- Main industrial campaign: CABIN, Create: Above and Beyond, Statech Industry, Monifactory, or another verified staged technology pack.
-- Horizontal mod handbook: All the Mods or another broad kitchen-sink pack.
-- Exploration progression: a complete dimension or boss chapter such as All the Mods' Twilight Forest chapter.
-- Onboarding or multiplayer operations: a pack with the same team and progression model.
+- staged industrial learning and automation: CABIN, Create: Above and Beyond, Statech Industry, Monifactory, or another verified staged technology pack;
+- broad optional guidance: All the Mods or another kitchen-sink pack;
+- exploration progression: a complete dimension or boss chapter;
+- onboarding or multiplayer operations: a pack with the same team and progression model.
 
 Popularity is discovery evidence, not proof of design fitness.
 
 ## Required evidence
 
-Inspect both:
+Inspect:
 
-1. **Data:** chapter files, localization, nodes, dependencies, task and reward types, visibility, shapes, sizes, images, and line control points.
-2. **Rendered result:** the complete chapter at a comparable viewport and zoom, plus selected-node detail where necessary.
+1. the actual quest goals, semantic prerequisites, optionality, completion requirements, and rewards;
+2. the recipes, advancements, game rules, and mod behavior needed to interpret those goals;
+3. the chapter's relationship to earlier and later progression;
+4. available author notes or player reports only as supporting context.
 
-Also inspect recipes, advancements, and mod behavior when interpreting what a quest actually asks the player to do.
-
-Do not infer quality from density, bounding boxes, screenshots, or successful parsing alone.
+Presentation, coordinates, shapes, icons, and rendered appearance belong to a separate presentation benchmark. Do not use them to approve the gameplay design.
 
 ## Extraction record
 
 For every adopted pattern, record:
 
-- pack and chapter;
-- exact artifact or repository revision when available;
-- structural pattern observed;
-- player-experience problem it solves;
-- what is copied, adapted, or intentionally rejected;
-- differences in mods, recipes, versions, team rules, or difficulty that affect transfer;
-- rendered evidence used for comparison.
+- pack, chapter, and exact artifact or repository revision when available;
+- chapter promise, entry state, and exit capability;
+- rule-behavior-experience relationship;
+- learning, independent application, and integration sequence;
+- guidance level and player freedom;
+- completion requirement and reward purpose;
+- the player-experience problem the pattern solves;
+- what is copied, adapted, or rejected;
+- differences in recipes, mods, versions, team rules, or difficulty that affect transfer.
 
-Keep facts separate from interpretation.
+Keep observations separate from interpretations.
 
 ## Comparison method
 
 Compare chapters on:
 
-- purpose and player promise;
+- purpose and campaign role;
 - entry and exit capability;
-- learning and pacing structure;
-- critical path, branches, joins, and optional content;
-- task semantics and strength of completion proof;
+- immediate, project, chapter, and campaign goals;
+- concept order and learning sequence;
+- goal-oriented projects versus item-catalog steps;
+- semantic prerequisites and legitimate solution space;
+- challenge fidelity and production pressure;
+- completion requirements and proof strength;
 - reward purpose and economic impact;
-- visual grammar, hierarchy, clusters, and line routing;
-- localization density and readability;
-- relationship to recipes and actual progression gates.
+- relationship to actual recipes and progression gates.
 
-Use counts only to locate differences. Never target a benchmark's node, edge, reward, or shape count as a quality metric.
+Use counts only to locate differences. Never target a benchmark's quest, edge, reward, or branch count as a quality metric.
 
 ## Storage policy
 

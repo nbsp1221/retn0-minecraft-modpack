@@ -1,92 +1,89 @@
-# Quest campaign game design
+# Platform-independent quest design
 
-## Design from experience
+## Start with context and purpose
 
-Treat a modpack as a game built inside Minecraft. Start with the desired player experience, then derive progression and quest representation.
+There is no single quest formula that fits every game. Industry interviews identify recurring purposes such as guiding the player, teaching rules, providing engagement, giving gameplay context, and structuring progression, while emphasizing that the useful definition depends on the game and use case.
 
-Define four nested horizons:
+For every chapter, name its context and primary purpose before selecting objectives. For every required quest, state the one purpose that justifies its existence. Do not require branching, narrative, rewards, or a particular objective type merely because a generic design guide recommends it.
 
-- **Action:** what the player does now and what feedback confirms it.
-- **Project:** what several actions build or automate during the current session.
-- **Chapter:** what new capability changes the player's factory, logistics, exploration, or decision space.
-- **Campaign:** how chapters fulfill the pack's long-term fantasy.
+Source: [Yu, Guzdial, and Sturtevant, “The Definition-Context-Purpose Paradigm”](https://arxiv.org/abs/2110.04148).
 
-A chapter that lists machines without connecting these horizons is documentation, not a campaign.
+## Trace rules to experience
 
-## Learning arc
+Use a causal model inspired by Mechanics–Dynamics–Aesthetics:
 
-Use these roles as a vocabulary, not as a mandatory fixed sequence:
+1. **Rule or constraint:** what the game permits, requires, rewards, or makes costly.
+2. **Expected behavior:** what the player is likely to do in response.
+3. **Intended experience:** what the player should learn, feel, or become capable of.
+4. **Falsifier:** what observed behavior would show the model is wrong.
 
-- `orientation`: explain the purpose, constraints, and visible destination.
-- `teach`: introduce one system or meaningful interaction with low failure cost.
-- `practice`: repeat or vary the interaction while the player forms a mental model.
-- `prove`: require credible evidence that the player can use the system.
-- `integrate`: combine multiple previously learned systems into one project.
-- `milestone`: mark a meaningful change in capability or era.
-- `optional`: provide mastery, exploration, convenience, decoration, or alternate play without obscuring the main path.
-- `reference`: explain a system without pretending that reading is progression.
+Do not treat a quest objective as the cause of an experience when the underlying game rules reward a different behavior. Text cannot create an automation incentive when manual production remains cheaper and easier at the required scale.
 
-For main-line eras, require an entry orientation, system learning, meaningful production work, and an integration or milestone. Do not force every minor mechanic through every role.
+Source: [Hunicke, LeBlanc, and Zubek, “MDA: A Formal Approach to Game Design and Game Research”](https://aaai.org/papers/ws04-04-001-mda-a-formal-approach-to-game-design-and-game-research/).
 
-## Progression reasoning
+## Maintain nested goal horizons
 
-For each required quest, answer:
+Connect four horizons:
 
-1. What can the player not yet do?
-2. What action or decision will teach that capability?
-3. What is the cheapest credible evidence of learning?
-4. Why must this precede its dependents?
-5. What new option becomes available afterward?
+- **Action:** the meaningful thing the player does now.
+- **Project:** the useful system or result produced during the current play session.
+- **Chapter:** the new capability that changes future play.
+- **Campaign:** the long-term fantasy the chapter advances.
 
-Reject quests whose only rationale is “this item exists in the mod.”
+A chapter that lists recipes or machines without connecting these horizons is documentation. A chapter with only distant projects creates goal drought; one with every intermediate component as a quest creates goal smog.
 
-Distinguish player progression from content progression:
+## Order concepts, not operations
 
-- Player progression is knowledge, planning ability, execution skill, and system literacy.
-- Content progression is access to machines, recipes, dimensions, resources, and scale.
+Teach the mental model required for independent play, not merely the click sequence that completes the tutorial.
 
-Strong chapters advance both. A recipe gate without learning is opaque; learning without a changed capability feels inconsequential.
+Use these roles as a vocabulary:
 
-## Goal density and pacing
+- `orientation`: reveal the purpose, changed rule, and visible destination;
+- `teach`: introduce one unfamiliar interaction with low failure cost;
+- `guided_practice`: apply it once with bounded help;
+- `independent_application`: state an outcome after the player has the necessary vocabulary;
+- `integrate`: combine previously learned systems into a useful project;
+- `milestone`: mark a durable change in capability;
+- `optional`: offer mastery, expression, exploration, or convenience without obscuring the main path;
+- `reference`: explain a rule without pretending that reading is progression.
 
-Maintain visible goals at multiple horizons:
+Do not force every chapter through every role. Require only the roles needed to deliver and test its promise.
 
-- an immediate next action;
-- a session-sized production or construction project;
-- a chapter milestone;
-- a recognizable campaign destination.
+Factorio's tutorial postmortem distinguishes teaching production as a concept from making the player obey an order of operations. It introduces components separately, then asks the player to use them in a representative environment. It also removes challenges that test the wrong game experience.
 
-Avoid both goal drought and goal smog. The player should see a primary next step without losing meaningful optional work.
+Sources: [Factorio Friday Facts #284](https://www.factorio.com/blog/post/fff-284), [Factorio Friday Facts #306](https://www.factorio.com/blog/post/fff-306).
 
-Use benchmark evidence to calibrate repetition, material burden, waiting, and milestone cadence. Do not invent universal limits for acceptable grind.
+## Calibrate guidance to player knowledge
 
-## Automation proofs
+Choose the narrowest useful guidance level:
 
-Use the narrowest proof that matches the actual design intent:
+| Player state | Appropriate guidance |
+| --- | --- |
+| The rule is new or differs from normal Minecraft | Explain the changed rule and demonstrate one valid interaction |
+| The player knows the parts but not their relationship | Give a bounded practice problem and relevant constraints |
+| The player has already used the system | State the production or construction outcome and leave legitimate methods open |
+| The information is reference material | Keep it outside required progression |
 
-- Item count proves possession or output, not the production method.
-- A batch can make automation economically sensible but still cannot prove the source machine.
-- An advancement can prove an action only if the advancement semantics match.
-- A checkmark is honest when the system cannot observe a multiblock layout or player's understanding.
-- A repeated or consumed submission can represent sustained throughput, but its amount must derive from recipes and benchmark burden.
+Provide help when it becomes actionable. Do not front-load a wall of information or repeat what an established in-game guide already teaches unless the pack changes that behavior.
 
-Never claim stronger evidence than the task provides.
+Factorio uses contextual tutorials when the relevant system first appears instead of presenting every tip at the beginning. Source: [Factorio Friday Facts #160](https://www.factorio.com/blog/post/fff-160).
 
-## Rewards
+## Define honest completion requirements
 
-Give each reward a purpose: recovery, teaching support, celebration, convenience, expression, or optional exploration incentive.
+Describe the state that should be true, independent of platform tracking:
 
-Check whether it:
+- a resource was acquired;
+- an interaction was performed;
+- a useful batch was produced;
+- a construction operates;
+- several systems work together;
+- a location or challenge was reached;
+- the player can explain or demonstrate a concept.
 
-- skips the next lesson;
-- grants a finished core machine or scarce progression component;
-- duplicates across a multiplayer team;
-- invalidates transport, energy, storage, or resource loops;
-- creates reward inflation through repetition;
-- is useful when the quest is normally completed.
+Do not weaken “operate a sustained production line” into “own one machine” merely because the latter is easier to track. Record the required state first; downstream implementation must report if it can only observe a proxy.
 
-No reward is preferable to a reward without a defensible purpose.
+## Treat fun claims as hypotheses
 
-## Evidence base
+Data and graph analysis can establish reachability, burden, alternatives, and structure. They cannot prove interest, comprehension, frustration, or satisfaction.
 
-These practices combine established game-development patterns: experience promise, nested loops, teach-practice-test progression, flow and goal-density audits, structured intermediate representations, deterministic transformation, and rendered visual review. Use them as diagnostic tools, not authority slogans. Concrete pack data and player behavior outrank generic theory.
+For each chapter, state what player behavior should be observed and what result would trigger redesign. Prefer observation of what players do over asking whether they liked the author's intent.

@@ -1,146 +1,122 @@
 ---
 name: design-modpack-quests
-description: Design Minecraft modpack quest campaigns as game systems before implementation. Use when Codex must define or audit chapter roles, player goals, progression, learning and automation proofs, optional content, rewards, FTB Quests task/dependency representation, graph topology, presentation intent, or comparisons with established questing modpacks. Produce explicit semantic design intent for presentation review and handoff to manage-ftb-quests; do not write or approve raw SNBT.
+description: Design and audit Minecraft modpack quest content as a platform-independent game system. Use when defining chapter purposes, player goals, learning and challenge sequences, semantic prerequisites, optional content, completion requirements, reward intent, or comparisons with established questing modpacks. Produce implementation-neutral quest intent; do not select FTB Quests task types, player-facing copy, localization, shapes, coordinates, icons, line routing, or serialization.
 ---
 
 # Design Modpack Quests
 
-Design the player experience first and express it as a semantic quest graph second. Require `review-ftb-quest-presentation` to approve player-facing copy and visual presentation before installation, and hand explicit approved intent to `manage-ftb-quests` for deterministic implementation.
+Turn an approved progression slice into purposeful player goals. Define what the player experiences and in what meaningful order without deciding how a particular quest UI represents it.
 
 ## Responsibility boundary
 
 Own:
 
-- chapter purpose, player promise, pacing, learning flow, and completion evidence inside an approved progression contract;
-- quest roles, prerequisites, optionality, tasks, rewards, and balance rationale;
-- FTB Quests feasibility decisions and any documented proxy for gameplay that FTB cannot observe directly;
-- graph topology and authored presentation intent, including relative placement, shapes, sizes, icons, and line routing;
-- benchmark selection, interpretation, and differences from the proposed design.
+- chapter purpose, player promise, entry state, exit capability, and campaign role;
+- the causal chain from game rules through expected player behavior to intended experience;
+- quest goals, roles, semantic prerequisites, optionality, guidance level, completion requirements, and reward intent;
+- the learning sequence from orientation through independent application and integration;
+- benchmark selection, interpretation, and transfer limits;
+- playtest hypotheses and design risks.
 
 Do not own:
 
-- final player-facing wording, localization naturalness, text information hierarchy, rendered graph readability, or presentation acceptance; obtain these from `review-ftb-quest-presentation`;
-- raw SNBT parsing, serialization, IDs, numeric NBT types, or localization-key encoding;
-- mechanical schema or runtime-equivalence approval;
-- mod, recipe, registry, or item facts that have not been verified against the exact pack;
-- campaign eras, capability gates, recipe burden, process ordering, or bypass policy; obtain these from `design-modpack-progression` for main-line content;
-- new product policies that are absent from approved intent and established benchmark behavior.
+- campaign eras, capability gates, recipe burden, process ordering, or bypass policy; obtain these from `design-modpack-progression`;
+- unverified item, recipe, machine, advancement, or world facts; obtain these from `query-modpack-facts`;
+- player-facing wording, localization, information hierarchy, shapes, sizes, coordinates, icons, clusters, dependency-line routing, or rendered UI acceptance;
+- platform-specific task, reward, dependency, visibility, or tracking types;
+- SNBT, IDs, schema, serialization, compilation, or runtime validation.
 
-Use `review-ftb-quest-presentation` on the source draft before compilation and on compiled rendered output before installation. Use `manage-ftb-quests` between those reviews. Neither downstream skill may silently reinterpret the approved gameplay intent.
+Keep semantic prerequisites here: they explain why one goal must precede another. Leave their visual routing and platform encoding to downstream skills.
 
 ## Required inputs
 
 Read before designing:
 
 1. Repository instructions and approved product intent.
-2. Current pack metadata, installed mod records, recipes, and existing quest chapters involved.
-3. Exact FTB Quests artifact and its supported representation.
-4. At least one role-matched benchmark chapter from an established modpack when external research is authorized or a corpus is available.
-5. Available rendered views or client screenshots for both the proposal and visual benchmark.
+2. The approved progression contract for a main-line chapter.
+3. A matching fact dossier for every required capability, process, and candidate shortcut.
+4. Current quest content in scope, treated as implementation evidence rather than approved truth.
+5. At least one role-matched benchmark chapter when a verified corpus or authorized research is available.
+6. Known multiplayer, session-length, and playtest constraints.
 
-For a main-line chapter, also require an approved progression contract and its matching fact dossier. Stop if the requested quest flow would teach a recipe or capability that the current pack does not provide. Optional exploration or reference chapters may proceed without a recipe contract when they do not gate the industrial main line, but their content facts must still be verified.
-
-Do not assume a temporary path, downloaded benchmark corpus, or web viewer exists. Discover task-provided and repository-owned tools. Keep large third-party corpora outside Git.
+Stop if a required capability, burden, or prerequisite is unknown and could change the chapter. Do not repair missing game progression by inventing a quest.
 
 ## Core workflow
 
 ### 1. Lock the chapter contract
 
-State:
+State the target players, campaign role, entry knowledge and capability, player promise, exit capability, main or optional status, and unresolved facts.
 
-- target player and multiplayer context;
-- chapter role in the whole pack;
-- entry knowledge and available systems;
-- player-facing promise;
-- capability the player must possess at exit;
-- relationship to the main line and optional content;
-- facts that remain unknown.
-
-Distinguish approved product intent from a design recommendation. Ask the user only when an unresolved choice would change product identity, scope, policy, or an irreversible world commitment. Resolve ordinary content and layout decisions from evidence.
+Separate approved intent from recommendations. Ask the user only when a choice changes product identity, scope, policy, or a persistent-world commitment.
 
 ### 2. Analyze role-matched benchmarks
 
-Read [benchmarking.md](references/benchmarking.md) completely whenever creating or substantially restructuring a chapter. Compare actual quest data and rendered layout, not reputation, node count, or screenshots alone.
+Read [benchmarking.md](references/benchmarking.md). Compare the actual quest sequence and underlying game rules, not reputation, node count, or visual polish.
 
-Extract reusable patterns and pack-specific choices separately. Do not import an RPG branching rule, reward economy, or visual convention merely because it appears in a popular generic skill.
+Record the problem each adopted pattern solves and why it transfers. Reject patterns whose game context, progression, burden, or player freedom differs materially.
 
-### 3. Design the player journey
+### 3. Build the experience model
 
-Read [game-design.md](references/game-design.md) completely for new campaigns, main-line eras, progression audits, or major redesigns.
+Read [game-design.md](references/game-design.md). Define:
 
-Design from player capability rather than item catalog. For each beat, identify whether the player is being oriented, taught, allowed to practice, asked to prove competence, asked to integrate systems, shown a milestone, or offered optional depth.
+- the rule or constraint the player encounters;
+- the behavior that rule is expected to produce;
+- the intended player experience;
+- the evidence that would falsify that expectation.
 
-Use acquisition only when possession itself is the meaningful evidence. Prefer observable batches, repeated delivery, advancements, locations, structures, or an explicit player confirmation when they better represent the intended action.
+If the rule does not plausibly produce the experience, change the proposed quest structure rather than adding explanatory text.
 
-### 4. Author the semantic graph
+### 4. Design the player journey
 
-Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml). Keep this design artifact separate from compiler-ready authoring YAML.
+Order concepts, not recipe clicks. Use orientation, teaching, guided practice, independent application, integration, milestone, optional depth, and reference as roles rather than a mandatory template.
+
+Give exact instructions only while introducing an unfamiliar or pack-specific rule. Once the player has the required vocabulary, state the outcome and preserve legitimate freedom in how to achieve it.
+
+For automation-heavy chapters, read [automation-quest-patterns.md](references/automation-quest-patterns.md).
+
+### 5. Author the semantic quest graph
+
+Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml). Keep this artifact independent of any quest platform or compiler schema.
 
 For every quest, specify:
 
-- player goal and why it exists;
-- role in the learning or progression arc;
-- prerequisites and what it unlocks;
-- completion proof and why that proof is credible;
+- working label, player goal, role, and reason to exist;
+- prerequisites and the knowledge, resource, system, or narrative relationship each edge represents;
+- what methods are prescribed, suggested, or deliberately left open;
+- the real-world or in-game state that counts as completion;
 - required or optional status;
-- reward intent and balance risk;
-- visual role and benchmark evidence.
+- reward purpose and balance risk;
+- benchmark evidence and factual dependencies;
+- player-observation hypothesis.
 
-Every required edge must explain a real knowledge, resource, system, or narrative prerequisite. Never connect nodes only to make the page appear populated.
+Reject a quest whose only rationale is that an item or machine exists. Acquisition is a valid goal only when possession itself changes capability or is necessary evidence for the next meaningful action.
 
-### 5. Project intent into FTB Quests
+### 6. Audit challenge and rewards
 
-Read [ftb-expression.md](references/ftb-expression.md) completely before selecting tasks, rewards, dependency modes, visibility, or presentation primitives.
+Ensure the challenge exercises the chapter's intended skill rather than an unrelated burden. Do not use repetition, quantity, waiting, or scarcity without recipe evidence, benchmark context, and a stated design purpose.
 
-Classify each intended proof as:
+No reward is preferable to a reward without a useful role. Reject rewards that skip the next lesson, replace a core machine, distort shared multiplayer progression, or invalidate infrastructure.
 
-- `direct`: FTB observes the intended player action or state;
-- `proxy`: FTB observes a defensible consequence of that action;
-- `confirmation`: the player explicitly confirms a construction or understanding that FTB cannot inspect reliably;
-- `unsupported`: no honest representation exists with the installed pack.
+### 7. Pass design gates
 
-Redesign unsupported critical goals. Document the limitation for non-critical goals. Never disguise item ownership as proof of automation without saying it is a proxy.
+Read [review-gates.md](references/review-gates.md). Do not hand off while a critical gate fails. Record uncertain player-experience claims as hypotheses for real play rather than approving them from data alone.
 
-### 6. Apply visual information architecture
+### 8. Hand off semantic intent
 
-Read [visual-grammar.md](references/visual-grammar.md) completely before assigning coordinates, shapes, sizes, clusters, icons, or line control points.
-
-Define one consistent visual grammar per chapter before placing nodes. Preserve a readable primary direction, distinguish the main path from optional depth, make milestones visible, and keep related goals spatially grouped.
-
-### 7. Pass draft presentation review
-
-Invoke `review-ftb-quest-presentation` before compilation. Provide the semantic design, localized source, exact visible task and reward behavior, established pack voice, and the highest-fidelity draft render available.
-
-The review must apply the burden of proof to added explanation, distinguish player vocabulary from implementation language, review Korean and English independently, and inspect the graph at overview and working zoom. Resolve confirmed presentation defects without changing gameplay intent. Return semantic conflicts to this skill rather than hiding them with wording or layout.
-
-### 8. Pass design gates
-
-Read [review-gates.md](references/review-gates.md) completely before calling a chapter ready for implementation.
-
-Do not hand off while a critical gate fails. Record accepted deviations with evidence and rationale rather than silently lowering the bar.
-
-### 9. Hand off explicit intent
-
-Transform the approved semantic design and presentation draft into the compiler authoring schema without dropping roles, proof rationales, topology, geometry, localization, tasks, or rewards. Then invoke `manage-ftb-quests` for deterministic compilation and mechanical validation.
-
-### 10. Pass compiled presentation review
-
-Invoke `review-ftb-quest-presentation` again on the compiled output. Review every required locale at overview and working zoom, plus actual-client states when generated labels, tooltips, locks, optional markers, or selected-node panels affect the result.
-
-Compare the semantic inspection report and rendered output with the approved design artifact. Mechanical success cannot override a design mismatch or presentation defect. Do not install while a confirmed critical presentation defect remains unresolved; record renderer limitations and client- or playtest-dependent risks separately.
+Provide the approved platform-independent artifact to the downstream presentation and implementation workflows. They may choose wording, geometry, tracking primitives, and serialization, but must not change goals, semantic dependencies, completion requirements, optionality, or reward intent without returning the conflict here.
 
 ## Required report
 
 Return:
 
 1. chapter contract;
-2. benchmark evidence and relevant differences;
-3. player-journey summary;
-4. semantic graph summary;
-5. FTB representation decisions and proxies;
-6. authored visual grammar and presentation intent;
-7. source-draft and compiled-render presentation review findings;
-8. reward review, design-gate results, and unresolved risks;
-9. exact handoff artifacts when implementation was requested.
+2. benchmark evidence and transfer limits;
+3. rule-behavior-experience model;
+4. player journey and semantic quest graph;
+5. guidance and player-freedom decisions;
+6. completion requirements and reward review;
+7. design-gate results;
+8. unresolved facts and explicit playtest hypotheses;
+9. platform-independent handoff artifact when implementation was requested.
 
-State explicitly what still requires the actual client or real player observation. Do not use that limitation to defer defects detectable from data, recipes, graph structure, localization, or rendered views. Do not claim comprehension, preference, or improved UX from string counts, geometry diagnostics, or screenshots alone.
+Do not claim that a chapter is fun, clear, or appropriately paced without player evidence. State what the design intends, what existing evidence supports, and what must still be observed.

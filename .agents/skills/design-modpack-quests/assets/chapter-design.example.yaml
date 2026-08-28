@@ -1,126 +1,114 @@
 schema_version: 1
-artifact: modpack-quest-design
+artifact: platform-independent-modpack-quest-design
 
 chapter:
-  key: kinetic_industry
-  title:
-    en_us: The Kinetic Workshop
-    ko_kr: 동력 작업장
+  key: mechanized_ore_preparation
+  working_label: Mechanized Ore Preparation
   campaign_role: main-era
   target_players: 2-4 player shared progression
-  entry_state: The team has basic materials but no reliable mechanical production.
-  player_promise: Turn hand-built parts into a connected kinetic workshop.
-  exit_capability: Sustain a useful Create production line and explain its power and material flow.
+  context: The team can refine metals manually but cannot process mined material efficiently at scale.
+  primary_purpose: Teach the transition from manual preparation to connected mechanical production.
+  entry_state:
+    knowledge: The team understands raw ore, crushed ore, dust, melting, and casting.
+    capability: The team can produce initial metals manually.
+  player_promise: Turn a known manual process into a useful connected production line.
+  exit_capability: Sustain prepared ore output for the next industrial era.
   main_or_optional: main
+
+experience_model:
+  rule_or_constraint: Manual preparation remains available but limits effort and scale; mechanical preparation improves useful output.
+  expected_behavior: The team experiments with power, crushing, washing, and movement before connecting them.
+  intended_experience: The factory feels like a solution to a process the players already understand.
+  falsifier: Players complete the chapter by crafting machines once and never operate a connected line.
 
 benchmarks:
   - pack: CABIN
-    chapter: stage_1
+    chapter: verified-stage-reference
     artifact_revision: record-at-research-time
-    observed_pattern: Acquisition tasks are paired with explicit player confirmation of construction or use.
+    observed_pattern: The chapter introduces useful components, then asks for an outcome-oriented automation project.
     adoption: adapt
-    rationale: Possession alone does not prove that a machine was integrated into a line.
-
-visual_grammar:
-  reading_direction: left-to-right
-  role_styles:
-    orientation: { shape: circle, size: 1.25 }
-    teach: { shape: circle, size: 1.0 }
-    practice: { shape: square, size: 1.0 }
-    prove: { shape: hexagon, size: 1.25 }
-    milestone: { shape: gear, size: 2.0 }
-    optional: { shape: diamond, size: 0.8 }
-  clusters:
-    - key: power
-      purpose: Generate and distribute rotational force.
-    - key: processing
-      purpose: Transform materials with connected machines.
-  line_policy: Keep the main route forward; route optional branches outside the critical path.
+    problem_solved: Avoids turning machine acquisition into the final goal.
+    transfer_limits: Confirm recipe burden and available Create systems against the current pack.
 
 quests:
-  - key: harness_water
-    title:
-      en_us: Harness Water
-      ko_kr: 물의 힘
+  - key: establish_rotational_power
+    working_label: Establish Rotational Power
     role: teach
-    cluster: power
-    player_goal: Build a water-powered rotational source and connect a shaft.
-    rationale: Establishes the chapter's power language before processing machines appear.
+    player_goal: Operate a renewable rotational source connected to a useful load.
+    purpose: Establish the power relationship before material processing is introduced.
     prerequisites: []
-    unlocks: [press_first_batch]
+    prerequisite_reasons: {}
+    guidance:
+      prescribed: Use one currently available Create rotational source.
+      suggested: Observe direction, speed, and stress through existing in-game guidance.
+      open: Physical arrangement and supporting structure.
+    completion_requirement: A rotational source drives a connected load under normal play conditions.
     required: true
-    completion_proof:
-      class: confirmation
-      intended_evidence: A placed water wheel drives a connected shaft.
-      ftb_task_intent: A precise manual confirmation after the construction instructions.
-      limitation: FTB Quests does not reliably inspect the complete kinetic network layout.
     reward:
       purpose: none
       intent: null
       balance_risk: none
-    presentation:
-      visual_role: chapter-entry
-      icon_intent: create:water_wheel
-      relative_position: [0, 0]
-      benchmark_evidence: CABIN stage_1 teaching cluster
+    evidence:
+      facts_required: [available_rotational_source, source_recipe]
+      benchmark_pattern: bounded system introduction
+    playtest_hypothesis: Players can explain why the load starts or stops before moving to processing.
 
-  - key: press_first_batch
-    title:
-      en_us: Press the First Batch
-      ko_kr: 첫 묶음 압착
-    role: prove
-    cluster: processing
-    player_goal: Produce a useful batch of sheets with a Mechanical Press.
-    rationale: Moves beyond owning the machine and creates material for the next project.
-    prerequisites: [harness_water]
-    unlocks: [workshop_milestone]
+  - key: process_first_batch
+    working_label: Process the First Batch
+    role: guided_practice
+    player_goal: Mechanically prepare a useful batch of one supported ore.
+    purpose: Connect power to a material transformation with limited scope.
+    prerequisites: [establish_rotational_power]
+    prerequisite_reasons:
+      establish_rotational_power: The player must understand usable rotational power before driving a processor.
+    guidance:
+      prescribed: Use the approved mechanical preparation family.
+      suggested: Choose an ore needed for current construction.
+      open: Layout, transport method, and exact supported ore.
+    completion_requirement: A useful batch passes through mechanical preparation and remains available for downstream refining.
     required: true
-    completion_proof:
-      class: proxy
-      intended_evidence: The workshop can repeatedly press metal.
-      ftb_task_intent: Submit a recipe-derived batch of sheets.
-      limitation: Item submission cannot prove which machine produced the sheets.
     reward:
-      purpose: teaching-support
-      intent: Return a small non-progression consumable only if the submission consumes items.
-      balance_risk: low
-    presentation:
-      visual_role: production-proof
-      icon_intent: create:mechanical_press
-      relative_position: [4, 0]
-      benchmark_evidence: CABIN stage_1 production proof pattern
+      purpose: none
+      intent: null
+      balance_risk: none
+    evidence:
+      facts_required: [preparation_process, output_quantity, supported_ores]
+      benchmark_pattern: guided production practice
+    playtest_hypothesis: Players connect the improved output to the value of mechanization rather than treating it as a one-time recipe.
 
-  - key: workshop_milestone
-    title:
-      en_us: A Working Kinetic Workshop
-      ko_kr: 작동하는 동력 작업장
-    role: milestone
-    cluster: processing
-    player_goal: Confirm that power, transport, and processing operate as one line.
-    rationale: Integrates the chapter before the next industrial era.
-    prerequisites: [press_first_batch]
-    unlocks: []
+  - key: sustain_preparation_line
+    working_label: Sustain the Preparation Line
+    role: integrate
+    player_goal: Build a connected line that accepts mined material and repeatedly produces refinery-ready output.
+    purpose: Prove independent application and create infrastructure used by the next era.
+    prerequisites: [process_first_batch]
+    prerequisite_reasons:
+      process_first_batch: The player needs one successful transformation before designing continuous flow.
+    guidance:
+      prescribed: Produce an approved refinery-ready material without manual processing between transformation stages.
+      suggested: Include input buffering and output collection appropriate to the team's scale.
+      open: Power source, transport layout, footprint, decoration, and supported material choice.
+    completion_requirement: The connected line repeatedly converts input into useful output and can continue while supplied.
     required: true
-    completion_proof:
-      class: confirmation
-      intended_evidence: The connected line runs from input to processed output.
-      ftb_task_intent: Manual confirmation paired with a concrete checklist in the description.
-      limitation: The graph cannot measure sustained throughput without additional instrumentation.
     reward:
       purpose: celebration
-      intent: A modest food or decorative reward that cannot skip the next era.
+      intent: A modest non-progression reward only if it remains useful at completion.
       balance_risk: low
-    presentation:
-      visual_role: chapter-completion
-      icon_intent: create:brass_hand
-      relative_position: [8, 0]
-      benchmark_evidence: Role-matched staged technology pack milestone
+    evidence:
+      facts_required: [complete_process_path, next_era_material_need]
+      benchmark_pattern: outcome-oriented automation milestone
+    playtest_hypothesis: Players make at least one meaningful layout or logistics decision instead of following a prescribed block sequence.
 
 review:
-  gameplay_gate: pending
-  representation_gate: pending
+  contract_gate: pending
+  causal_gate: pending
+  journey_gate: pending
+  quest_purpose_gate: pending
+  semantic_graph_gate: pending
+  completion_gate: pending
   reward_gate: pending
-  visual_gate: pending
-  localization_gate: pending
+  evidence_gate: pending
+  platform_neutrality_gate: pending
   unresolved_player_tests:
-    - Whether the batch feels meaningful rather than repetitive at the actual recipe cost.
+    - Whether the manual-to-mechanical transition creates motivation rather than obligation.
+    - Whether the final project is large enough to feel useful without becoming repetitive.
