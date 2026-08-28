@@ -1,0 +1,155 @@
+schema: 1
+contract: basic-metallurgy
+title: 기초 야금 진행 계약
+status: 사용자 승인, 구현·런타임 검증 완료
+scope: 수동 야금 → Create 습식 선광
+
+processes:
+  furnace:
+    label: 기초 화로
+    route: Raw → Furnace 또는 Blast Furnace → Ingot
+    yield: 1 → 1 (1x)
+    outcome: Foundry와 Bronze 준비
+  manual:
+    label: 수동 야금
+    route: Raw 또는 Ore → Ore Hammer → Dust → Foundry → Ingot
+    yield: 1 → 1 (1x)
+    outcome: 첫 Create 선광 라인 건설
+  create_millstone:
+    label: 초기 Create
+    route: Raw → Millstone → Crushed Raw → Fan Washing → Dust → Foundry → Ingot
+    yield: 평균 1 → 1.33 (1.33x)
+    outcome: 자동 습식 선광
+  create_crushing:
+    label: 발전된 Create
+    route: Raw → Crushing Wheels → Crushed Raw → Fan Washing → Dust → Foundry → Ingot
+    yield: 평균 1 → 1.33 (1.33x)
+    outcome: 두 배 처리 속도와 대량 물류
+  immersive_engineering:
+    label: IE
+    route: Crusher·Coke Oven·Blast Furnace·Alloy Kiln·Arc Furnace
+    yield: 별도 시대 계약
+    outcome: 강철·산업 합금·전기식 대량 처리
+  mekanism:
+    label: Mekanism
+    route: 다단 화학 정제
+    yield: 최대 5x
+    outcome: 고수율 화학 공업
+
+metals:
+  - id: copper
+    name: Copper
+    furnace: one_x
+    manual: blocked
+    create: wet_concentration
+    first_stage: 기초 화로
+  - id: tin
+    name: Tin
+    furnace: one_x
+    manual: blocked
+    create: wet_concentration
+    first_stage: 기초 화로
+  - id: lead
+    name: Lead
+    furnace: one_x
+    manual: blocked
+    create: wet_concentration
+    first_stage: 기초 화로
+  - id: iron
+    name: Iron
+    furnace: blocked
+    manual: hammer_foundry
+    create: wet_concentration
+    first_stage: 수동 야금
+  - id: gold
+    name: Gold
+    furnace: blocked
+    manual: hammer_foundry
+    create: wet_concentration
+    first_stage: 수동 야금
+  - id: silver
+    name: Silver
+    furnace: blocked
+    manual: hammer_foundry
+    create: wet_concentration
+    first_stage: 수동 야금
+  - id: zinc
+    name: Zinc
+    furnace: blocked
+    manual: hammer_foundry
+    create: wet_concentration
+    first_stage: 수동 야금
+  - id: nickel
+    name: Nickel
+    furnace: blocked
+    manual: ie_crusher_foundry
+    create: blocked
+    first_stage: IE 중공업
+  - id: late-metals
+    name: Aluminum·Osmium·Uranium·Platinum·Iridium
+    furnace: blocked
+    manual: blocked
+    create: blocked
+    first_stage: 후기 전용 공정
+
+create:
+  wash_bonus: 0.3333333333333333
+  millstone_ticks:
+    raw: 400
+    raw_block: 1200
+    ore: 500
+  crushing_wheels_ticks:
+    raw: 200
+    raw_block: 600
+    ore: 250
+  copper_ore:
+    guaranteed_crushed_raw: 3
+    bonus_crushed_raw_chance: 0.5
+  byproducts:
+    copper: Clay 50%
+    iron: Redstone 75%
+    gold: Quartz 50%
+    zinc: Gunpowder 25%
+
+entry_costs:
+  - facility: Copper Ore Hammer
+    cost: Copper Block 2 = Copper 18
+  - facility: Mechanical Press
+    cost: Iron Block 1 = Iron 9
+  - facility: Encased Fan의 Propeller
+    cost: Iron Plate 4 = Iron 4
+  - facility: 최소 수동 Iron
+    cost: "13"
+
+alloys:
+  - alloy: Bronze
+    first_facility: Productive Metalworks
+    foundry: 허용
+  - alloy: Brass
+    first_facility: Create Heated Mixing
+    foundry: 불가
+  - alloy: Steel
+    first_facility: IE Blast Furnace
+    foundry: 불가
+  - alloy: Electrum·Constantan
+    first_facility: IE Alloy Kiln
+    foundry: 불가
+  - alloy: 후기 합금
+    first_facility: 각 후기 전용 공정
+    foundry: 불가
+
+acceptance:
+  - Copper·Tin·Lead만 Furnace와 Blast Furnace에서 지질 원료를 Ingot으로 생산한다.
+  - Productive Metalworks는 초기 일곱 금속의 Ore, Raw Material, Raw Storage Block과 Crushed Raw를 직접 용융하지 않는다.
+  - Iron·Gold·Silver·Zinc는 Ore Hammer로 Dust를 만드는 1x 수동 경로로 도달한다.
+  - 초기 일곱 금속은 Millstone과 Crushing Wheels에서 Crushed Raw로 도달한다.
+  - 초기 일곱 금속의 Crushed Raw는 Fan Washing에서 Dust 1개와 33.33% 확률의 추가 Dust로 도달한다.
+  - Crushed Raw와 Dust는 Furnace 또는 Blast Furnace에서 Ingot으로 도달하지 않는다.
+  - Dust는 Productive Metalworks에서 Ingot 1개 상당인 Molten Metal 90 mB로 도달한다.
+  - 변경된 공정에 외부 원료 없는 양의 수율 순환이 없다.
+
+playtest:
+  - 수동 Iron 13개를 만드는 부담이 첫 Create 라인의 가치를 체감시키는가.
+  - Millstone 라인이 2~4인 플레이에서 지나치게 느리거나 빠르지 않은가.
+  - 평균 1.33x의 확률 출력이 플레이어에게 불공정하게 느껴지지 않는가.
+  - 부산물이 초반 저장 공간을 과도하게 압박하지 않는가.

@@ -28,6 +28,7 @@ QUEST_TOOL = (
     / "scripts"
     / "quest_tool.py"
 )
+METALLURGY_TOOL = REPOSITORY / "scripts" / "sync-metallurgy-contract.py"
 
 
 def load_json(root: Path, path: Path, errors: list[str]) -> dict:
@@ -139,6 +140,32 @@ def validate_process_supplements(root: Path, errors: list[str]) -> int:
     return len(paths)
 
 
+def validate_progression_contracts(root: Path, errors: list[str]) -> int:
+    source = root / "sources" / "progression" / "metallurgy.yaml"
+    if not source.is_file():
+        return 0
+    result = subprocess.run(
+        [
+            "uv",
+            "run",
+            "python",
+            str(METALLURGY_TOOL),
+            "--check",
+            "--pack",
+            str(root),
+            "--allow-missing-output",
+        ],
+        cwd=REPOSITORY,
+        capture_output=True,
+        text=True,
+        check=False,
+    )
+    if result.returncode:
+        detail = result.stderr.strip() or result.stdout.strip()
+        errors.append(f"metallurgy contract validation failed: {detail}")
+    return 1
+
+
 def quest_tool(*arguments: str) -> subprocess.CompletedProcess[str]:
     return subprocess.run(
         ["uv", "run", "python", str(QUEST_TOOL), *arguments],
@@ -248,13 +275,15 @@ def main() -> int:
     )
     validate_quest_kubejs_resources(args.pack, custom_items, errors)
     process_supplements = validate_process_supplements(args.pack, errors)
+    progression_contracts = validate_progression_contracts(args.pack, errors)
     chapters, quests, quest_sources = validate_quests(args.pack, errors)
 
     for error in errors:
         print(f"error: {error}", file=sys.stderr)
     print(
         f"scripts={len(scripts)} custom_items={len(custom_items)} "
-        f"process_supplements={process_supplements} chapters={chapters} quests={quests} "
+        f"process_supplements={process_supplements} "
+        f"progression_contracts={progression_contracts} chapters={chapters} quests={quests} "
         f"quest_sources={quest_sources} errors={len(errors)}"
     )
     return 1 if errors else 0

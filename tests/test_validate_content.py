@@ -22,6 +22,20 @@ SPEC.loader.exec_module(validate_content)
 
 
 class ValidateContentTest(unittest.TestCase):
+    def test_rejects_invalid_progression_contract(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            source = pack / "sources" / "progression" / "metallurgy.yaml"
+            source.parent.mkdir(parents=True)
+            source.write_text("schema: 1\ncontract: basic-metallurgy\n")
+            errors: list[str] = []
+
+            count = validate_content.validate_progression_contracts(pack, errors)
+
+            self.assertEqual(count, 1)
+            self.assertEqual(len(errors), 1)
+            self.assertIn("metallurgy contract validation failed", errors[0])
+
     def test_accepts_process_supplement_with_existing_evidence(self):
         with tempfile.TemporaryDirectory() as parent:
             pack = Path(parent)
