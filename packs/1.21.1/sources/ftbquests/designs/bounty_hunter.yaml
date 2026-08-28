@@ -643,7 +643,7 @@ boss_contracts:
     en_us: Ender Guardian
     ko_kr: 엔더 수호자
   position:
-  - -3.75
+  - -3.0
   - 6.5
   kills: 1
   reward_xp: 200
@@ -658,7 +658,7 @@ boss_contracts:
     en_us: Netherite Monstrosity
     ko_kr: 네더라이트 괴물
   position:
-  - -1.25
+  - -1.0
   - 6.5
   kills: 1
   reward_xp: 200
@@ -673,7 +673,7 @@ boss_contracts:
     en_us: Ignis
     ko_kr: 이그니스
   position:
-  - 1.25
+  - 1.0
   - 6.5
   kills: 1
   reward_xp: 200
@@ -688,7 +688,7 @@ boss_contracts:
     en_us: The Harbinger
     ko_kr: 하빈저
   position:
-  - 3.75
+  - 3.0
   - 6.5
   kills: 1
   reward_xp: 200
@@ -703,7 +703,7 @@ boss_contracts:
     en_us: The Leviathan
     ko_kr: 레비아탄
   position:
-  - -3.75
+  - -3.0
   - 8.5
   kills: 1
   reward_xp: 200
@@ -718,7 +718,7 @@ boss_contracts:
     en_us: Ancient Remnant
     ko_kr: 고대의 잔재
   position:
-  - -1.25
+  - -1.0
   - 8.5
   kills: 1
   reward_xp: 200
@@ -733,7 +733,7 @@ boss_contracts:
     en_us: Maledictus
     ko_kr: 말레딕투스
   position:
-  - 1.25
+  - 1.0
   - 8.5
   kills: 1
   reward_xp: 200
@@ -748,7 +748,7 @@ boss_contracts:
     en_us: Scylla
     ko_kr: 스킬라
   position:
-  - 3.75
+  - 3.0
   - 8.5
   kills: 1
   reward_xp: 200

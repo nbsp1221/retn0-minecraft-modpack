@@ -1290,7 +1290,7 @@ chapter:
       - 사바나의 움부타나 숲에서 왕좌에 앉은 움부티를 찾으세요. 주변 부족이 숲을 지키고 있습니다.
   - key: boss_ender_guardian
     position:
-    - -3.75
+    - -3.0
     - 6.5
     title:
       en_us: Defeat the Ender Guardian
@@ -1316,7 +1316,7 @@ chapter:
       - 엔드의 폐허가 된 성채를 탐험하세요. 3층의 공허의 제단에 다가가면 수호자가 깨어납니다.
   - key: boss_netherite_monstrosity
     position:
-    - -1.25
+    - -1.0
     - 6.5
     title:
       en_us: Defeat the Netherite Monstrosity
@@ -1342,7 +1342,7 @@ chapter:
       - 네더에서 영혼 대장간을 찾으세요. 본당의 괴물에게 다가가면 깨어납니다.
   - key: boss_ignis
     position:
-    - 1.25
+    - 1.0
     - 6.5
     title:
       en_us: Defeat Ignis
@@ -1368,7 +1368,7 @@ chapter:
       - 네더에서 불타는 투기장을 찾고, 중앙의 불의 제단에 불타는 재를 올리세요.
   - key: boss_harbinger
     position:
-    - 3.75
+    - 3.0
     - 6.5
     title:
       en_us: Defeat the Harbinger
@@ -1394,7 +1394,7 @@ chapter:
       - 지하의 고대 공장을 찾으세요. 하빈저는 공장 안에서 잠들어 있습니다.
   - key: boss_leviathan
     position:
-    - -3.75
+    - -3.0
     - 8.5
     title:
       en_us: Defeat the Leviathan
@@ -1421,7 +1421,7 @@ chapter:
       - 깊은 바다의 가라앉은 도시를 찾아 심연의 제단에 심연의 제물을 올리세요. 피해를 줄 수 있는 물속에서 싸워야 합니다.
   - key: boss_ancient_remnant
     position:
-    - -1.25
+    - -1.0
     - 8.5
     title:
       en_us: Defeat the Ancient Remnant
@@ -1447,7 +1447,7 @@ chapter:
       - 사막의 저주받은 피라미드를 탐험하고 수상한 모래를 발굴해 고대의 잔재를 깨우세요.
   - key: boss_maledictus
     position:
-    - 1.25
+    - 1.0
     - 8.5
     title:
       en_us: Defeat Maledictus
@@ -1473,7 +1473,7 @@ chapter:
       - 설원 감옥에서 저주받은 묘비를 찾으세요. 힘이 회복된 묘비를 작동시키면 말레딕투스가 소환됩니다.
   - key: boss_scylla
     position:
-    - 3.75
+    - 3.0
     - 8.5
     title:
       en_us: Defeat Scylla

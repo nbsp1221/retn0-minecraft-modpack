@@ -1073,7 +1073,7 @@
 			}]
 		}
 		{
-			x: -3.75d
+			x: -3.0d
 			y: 6.5d
 			id: "19300A283BEE34AA"
 			shape: "hexagon"
@@ -1091,7 +1091,7 @@
 			}]
 		}
 		{
-			x: -1.25d
+			x: -1.0d
 			y: 6.5d
 			id: "7B386FF9A4CAC75F"
 			shape: "hexagon"
@@ -1109,7 +1109,7 @@
 			}]
 		}
 		{
-			x: 1.25d
+			x: 1.0d
 			y: 6.5d
 			id: "2AC18F089AC04C4F"
 			shape: "hexagon"
@@ -1127,7 +1127,7 @@
 			}]
 		}
 		{
-			x: 3.75d
+			x: 3.0d
 			y: 6.5d
 			id: "2DE204CEE10704B5"
 			shape: "hexagon"
@@ -1145,7 +1145,7 @@
 			}]
 		}
 		{
-			x: -3.75d
+			x: -3.0d
 			y: 8.5d
 			id: "1B461AEF074BB67B"
 			shape: "hexagon"
@@ -1163,7 +1163,7 @@
 			}]
 		}
 		{
-			x: -1.25d
+			x: -1.0d
 			y: 8.5d
 			id: "2BDEA995F696626B"
 			shape: "hexagon"
@@ -1181,7 +1181,7 @@
 			}]
 		}
 		{
-			x: 1.25d
+			x: 1.0d
 			y: 8.5d
 			id: "4ADAA333A0BBC31D"
 			shape: "hexagon"
@@ -1199,7 +1199,7 @@
 			}]
 		}
 		{
-			x: 3.75d
+			x: 3.0d
 			y: 8.5d
 			id: "7A66FEB257015A5F"
 			shape: "hexagon"
