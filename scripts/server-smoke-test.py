@@ -1,42 +1,42 @@
 #!/usr/bin/env python3
-"""Run safe Docker Compose server smoke tests for the modpack.
+"""Run safe Docker Compose server smoke tests for a selected stack.
 
-The default mode checks the configured modpack server and never removes its
-container, network, or named volume. ``--fresh-volume`` starts an isolated
-Compose project with a new volume while leaving it available for inspection.
-Only ``--destroy-fresh-volume`` removes that isolated project and volume after
-the run; it is intentionally rejected for the normal server project.
+The caller must explicitly select sibling ``pack/`` and ``server/`` roots.
+The default mode checks that deployment and never removes its container,
+network, or bind-mounted state. ``--fresh-volume`` starts an isolated Compose
+project with a new named volume and without published ports. Only
+``--destroy-fresh-volume`` removes that isolated project and volume afterward.
 
-The script requires a healthy pack server and Minecraft server, audits the log
-from the current container start, and checks RCON ``list``. The default pack
-also requires its supported diagnostic commands. It does not generate chunks
-or alter server rules.
+The script requires healthy pack and Minecraft services, audits the log from
+the current container start, and checks RCON ``list`` plus diagnostics provided
+by the selected pack. It does not generate chunks or alter server rules.
 """
 
 from __future__ import annotations
 
 import argparse
-import json
 import os
 import re
 import subprocess
 import sys
 import tempfile
 import time
-import tomllib
 from pathlib import Path
 
 sys.dont_write_bytecode = True
 
-from pack_paths import pack_root  # noqa: E402
+from pack_paths import (  # noqa: E402
+    pack_has_curseforge_project,
+    pack_root,
+    require_stack_pair,
+    server_root,
+)
 
 
 ROOT = Path(__file__).resolve().parents[1]
-COMPOSE_FILE = ROOT / "stacks" / "1.21.1" / "server" / "compose.yaml"
 AUDIT_SCRIPT = ROOT / "scripts" / "audit-server-log.py"
-LEGACY_JAVA8_IMAGE = (
-    "itzg/minecraft-server@"
-    "sha256:a92f37d19458ee70b47094e8847036a7ceddc5116225765af5430e94abd21db9"
+DONE_MARKER = re.compile(
+    r'\[minecraft/DedicatedServer\]: Done \([^)]*\)! For help, type "help"'
 )
 ANSI_ESCAPE = re.compile(r"\x1b(?:\[[0-?]*[ -/]*[@-~]|\][^\x07]*(?:\x07|\x1b\\))")
 
@@ -68,14 +68,19 @@ def run(
     return result
 
 
-def compose_args(project: str | None, override: Path | None = None) -> list[str]:
+def compose_args(
+    selected_server_root: Path,
+    project: str | None,
+    override: Path | None = None,
+) -> list[str]:
+    compose_file = selected_server_root / "compose.yaml"
     args = [
         "docker",
         "compose",
         "--project-directory",
-        str(COMPOSE_FILE.parent),
+        str(selected_server_root),
         "-f",
-        str(COMPOSE_FILE),
+        str(compose_file),
     ]
     if override is not None:
         args += ["-f", str(override)]
@@ -103,27 +108,24 @@ def wait_for_health(
     last = "not-created"
     deadline = time.monotonic() + timeout
     while time.monotonic() < deadline:
-        try:
-            identifier = container_id(compose, service)
-            state = inspect_value(identifier, "{{.State.Status}}")
-            if state in {"dead", "exited"}:
-                logs = run(
-                    [*compose, "logs", "--no-color", "--tail", "80", service],
-                    check=False,
-                )
-                raise SmokeFailure(
-                    f"{service} became {state}; recent logs:\n"
-                    f"{clean_output(logs.stdout)}"
-                )
-            health = inspect_value(
-                identifier,
-                "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}",
+        identifier = container_id(compose, service)
+        state = inspect_value(identifier, "{{.State.Status}}")
+        if state in {"dead", "exited"}:
+            logs = run(
+                [*compose, "logs", "--no-color", "--tail", "80", service],
+                check=False,
             )
-            last = health or "unknown"
-            if health == "healthy":
-                return identifier
-        except SmokeFailure:
-            raise
+            raise SmokeFailure(
+                f"{service} became {state}; recent logs:\n"
+                f"{clean_output(logs.stdout)}"
+            )
+        health = inspect_value(
+            identifier,
+            "{{if .State.Health}}{{.State.Health.Status}}{{else}}{{.State.Status}}{{end}}",
+        )
+        last = health or "unknown"
+        if health == "healthy":
+            return identifier
         if (
             time.monotonic() - started >= 10
             and int(time.monotonic() - started) % 10 < 1
@@ -141,9 +143,6 @@ def started_at(identifier: str) -> str:
 
 
 def current_log(compose: list[str], service: str, since: str) -> str:
-    # The Minecraft logger's own timestamp is part of the audit grammar.  Do
-    # not add Compose's transport timestamp, which would obscure the Done and
-    # warning markers after the prefix is stripped.
     result = run([*compose, "logs", "--no-color", "--since", since, service])
     return result.stdout
 
@@ -166,9 +165,9 @@ def rcon_smoke(compose: list[str], pack: Path) -> None:
             re.compile(r"There are \d+ of a max of \d+ players online:"),
         ),
     }
-    if (pack / "mods" / "chunky.pw.toml").is_file():
+    if pack_has_curseforge_project(pack, 485681):
         checks["Chunky availability"] = ("help chunky", re.compile(r"/chunky\b"))
-    if (pack / "mods" / "spark.pw.toml").is_file():
+    if pack_has_curseforge_project(pack, 361579):
         checks["spark availability"] = ("help spark", re.compile(r"/spark\b"))
     for label, (command, expected) in checks.items():
         output = rcon(compose, command)
@@ -179,8 +178,13 @@ def rcon_smoke(compose: list[str], pack: Path) -> None:
         print(f"rcon[{label}]=ok")
 
 
-def audit(compose: list[str], service: str, since: str) -> None:
-    log = current_log(compose, service, since)
+def require_done_marker(log: str) -> None:
+    if not DONE_MARKER.search(log):
+        raise SmokeFailure("server log is missing the DedicatedServer Done marker")
+    print("done_marker=present")
+
+
+def audit(log: str) -> None:
     result = subprocess.run(
         [sys.executable, str(AUDIT_SCRIPT), "-"],
         cwd=ROOT,
@@ -197,33 +201,7 @@ def audit(compose: list[str], service: str, since: str) -> None:
         raise SmokeFailure("server log audit failed")
 
 
-def pack_environment(pack: Path) -> tuple[dict[str, str | None], str | None]:
-    with (pack / "pack.toml").open("rb") as handle:
-        versions = tomllib.load(handle).get("versions", {})
-    minecraft = versions.get("minecraft")
-    if not isinstance(minecraft, str):
-        raise SmokeFailure("pack.toml does not define versions.minecraft")
-    if isinstance(versions.get("forge"), str):
-        environment = {
-            "TYPE": "FORGE",
-            "VERSION": minecraft,
-            "FORGE_VERSION": versions["forge"],
-            "NEOFORGE_VERSION": None,
-        }
-        java_image = LEGACY_JAVA8_IMAGE if minecraft.startswith("1.16.") else None
-        return environment, java_image
-    if isinstance(versions.get("neoforge"), str):
-        return {
-            "TYPE": "NEOFORGE",
-            "VERSION": minecraft,
-            "FORGE_VERSION": None,
-            "NEOFORGE_VERSION": versions["neoforge"],
-        }, None
-    raise SmokeFailure("server smoke test supports Forge and NeoForge packs")
-
-
-def fresh_override(pack: Path) -> Path:
-    environment, image = pack_environment(pack)
+def fresh_override() -> Path:
     handle = tempfile.NamedTemporaryFile(
         mode="w",
         encoding="utf-8",
@@ -231,49 +209,42 @@ def fresh_override(pack: Path) -> Path:
         suffix=".compose.yaml",
         delete=False,
     )
-    lines = [
-        "services:",
-        "  packwiz-server:",
-        "    volumes: !override",
-        f"      - {pack}:/usr/share/nginx/html:ro",
-        "  minecraft-server:",
-    ]
-    if image is not None:
-        lines.append(f"    image: {image}")
-    lines.extend(("    ports: !reset []", "    environment:"))
-    for key, value in environment.items():
-        rendered = "null" if value is None else json.dumps(value)
-        lines.append(f"      {key}: {rendered}")
-    lines.extend(
-        (
-            "    volumes: !override",
-            "      - qa-server-data:/data",
-            "volumes:",
-            "  qa-server-data:",
-        )
+    handle.write(
+        "services:\n"
+        "  minecraft-server:\n"
+        "    ports: !reset []\n"
+        "    volumes: !override\n"
+        "      - qa-server-data:/data\n"
+        "volumes:\n"
+        "  qa-server-data:\n"
     )
-    handle.write("\n".join(lines) + "\n")
     handle.close()
     return Path(handle.name)
 
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--pack", type=pack_root, required=True, help="managed pack root")
     parser.add_argument(
-        "--pack",
-        type=pack_root,
+        "--server-root",
+        type=server_root,
         required=True,
-        help="managed pack root",
+        help="stack server root containing compose.yaml",
     )
     parser.add_argument(
         "--fresh-volume",
         action="store_true",
-        help="use an isolated Compose project and a new named volume; preserve it afterward",
+        help="use an isolated project and new named volume without published ports",
     )
     parser.add_argument(
         "--destroy-fresh-volume",
         action="store_true",
-        help="explicitly remove only the isolated fresh-volume project after the run",
+        help="remove only the isolated fresh-volume project after the run",
+    )
+    parser.add_argument(
+        "--readiness-only",
+        action="store_true",
+        help="require health, Done, and RCON but skip strict finding classification",
     )
     parser.add_argument(
         "--timeout",
@@ -290,19 +261,26 @@ def main() -> int:
         raise SystemExit("--timeout must be positive")
     if args.destroy_fresh_volume and not args.fresh_volume:
         raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
+    try:
+        require_stack_pair(args.pack, args.server_root)
+    except argparse.ArgumentTypeError as error:
+        raise SystemExit(str(error)) from error
+
     project: str | None = None
     override: Path | None = None
     destroy_project = False
     if args.fresh_volume:
         project = f"minecraft-server-check-{os.getpid()}"
-        override = fresh_override(args.pack)
+        override = fresh_override()
         destroy_project = args.destroy_fresh_volume
         print(f"fresh_project={project}")
         print(
             f"fresh_volume_policy={'destroy-after-run' if destroy_project else 'preserve-after-run'}"
         )
 
-    compose = compose_args(project, override)
+    print(f"pack_root={args.pack}")
+    print(f"server_root={args.server_root}")
+    compose = compose_args(args.server_root, project, override)
     started = time.monotonic()
     try:
         run([*compose, "up", "-d", "packwiz-server", "minecraft-server"])
@@ -313,9 +291,14 @@ def main() -> int:
         since = started_at(minecraft_id)
         print("health[packwiz-server]=healthy")
         print("health[minecraft-server]=healthy")
+        log = current_log(compose, "minecraft-server", since)
         failures: list[str] = []
         try:
-            audit(compose, "minecraft-server", since)
+            require_done_marker(log)
+            if args.readiness_only:
+                print("log_audit=readiness-only; strict findings were not classified")
+            else:
+                audit(log)
         except SmokeFailure as error:
             failures.append(str(error))
         try:

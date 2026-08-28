@@ -21,18 +21,16 @@ The selected pack's `mods/*.pw.toml` files are the source of truth for downloada
 
 ## Dedicated server
 
-`stacks/1.21.1/server/compose.yaml` defines the active dedicated server used both for development validation and for play with invited players. Its local `data/` directory contains generated server state and is excluded by the repository-root `.gitignore`.
+Each operated stack owns an independent Compose application under its `server/` directory. The 1.21.1 deployment remains the active primary server; the 1.16.5 compatibility deployment uses its own project, host port, and generated state. Select sibling pack and server roots explicitly for all operations.
 
 ```bash
+PACK_ROOT=stacks/1.21.1/pack
 SERVER_ROOT=stacks/1.21.1/server
 docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" up -d
-python scripts/server-smoke-test.py --pack stacks/1.21.1/pack
+python scripts/server-smoke-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"
 ```
 
-Minecraft Java's default TCP port, `25565`, is bound on all host interfaces.
-The server name, address, game rules, and access policy are defined only in their respective configuration files.
-RCON and the internal packwiz distribution server do not publish host ports.
-Configure router port forwarding, DNS, backup retention, and the host firewall at the host or network layer outside this Compose project.
+Minecraft Java TCP ports are bound on all host interfaces: `25565` for 1.21.1 and `21165` for 1.16.5. RCON and the internal packwiz distribution servers do not publish host ports. Configure router port forwarding, DNS, backup retention, and the host firewall at the host or network layer outside the Compose projects.
 
 ## Verification
 
@@ -42,6 +40,7 @@ SERVER_ROOT=stacks/1.21.1/server
 uv sync --frozen
 uv run python tests/ftb-quests/test_quest_tool.py
 uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
+uv run python -m unittest tests/test_pack_paths.py tests/test_server_tooling.py
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
@@ -49,10 +48,15 @@ python scripts/validate-mod-knowledge.py "$PACK_ROOT"
 pnpm lint
 docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" config --quiet
 git diff --check
-python scripts/server-smoke-test.py --pack "$PACK_ROOT" --fresh-volume --destroy-fresh-volume
+python scripts/server-smoke-test.py \
+  --pack "$PACK_ROOT" \
+  --server-root "$SERVER_ROOT" \
+  --fresh-volume \
+  --destroy-fresh-volume
 ```
 
-`server-smoke-test.py` checks the selected pack and the current server and world. Test a pack not selected by Compose only on an isolated server with `--fresh-volume`. Use an isolated disposable server with `--fresh-volume` to verify a completely clean installation after changing a pack.
-Run `python scripts/server-soak-test.py` against an already healthy server to test sustained world-generation load and a restart. Its default duration is 30 minutes.
-The soak test replaces any existing Chunky task and restarts the server at the end, so never run it against a live play world.
+`server-smoke-test.py` rejects pack and server roots from different stacks. Use its isolated `--fresh-volume` mode to verify a clean installation without publishing the stack's host port or modifying its bind-mounted `server/data/`.
+
+Run `python scripts/server-soak-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"` against an already healthy server to test sustained world-generation load and a restart. Its default duration is 30 minutes. The selected pack must provide Chunky. The soak test replaces any existing Chunky task and restarts the server at the end, so never run it against a live play world.
+
 Items that require hands-on play are kept in the [playtest checklist](docs/playtest-checklist.md).

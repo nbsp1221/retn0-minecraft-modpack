@@ -52,12 +52,13 @@ Use the repository's exact commands when they differ, but preserve this order:
 
 ```bash
 PACK_ROOT=stacks/1.21.1/pack
+SERVER_ROOT=stacks/1.21.1/server
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
 git diff --check
-docker compose --project-directory stacks/1.21.1/server -f stacks/1.21.1/server/compose.yaml config --quiet
-python scripts/server-smoke-test.py --pack "$PACK_ROOT"
+docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" config --quiet
+python scripts/server-smoke-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"
 ```
 
 Graph export is owned by the separate `modpack-workbench`. Heavy runtime snapshots remain outside Git; source code, light fixtures, and repeatable tests remain tracked in their owning repository.

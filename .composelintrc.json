@@ -6,8 +6,8 @@
         "allow": [
           {
             "service": "minecraft-server",
-            "published": ["25565/tcp"],
-            "reason": "Public Minecraft server endpoint"
+            "published": ["21165/tcp", "25565/tcp"],
+            "reason": "Operated Minecraft server endpoints"
           }
         ]
       }
