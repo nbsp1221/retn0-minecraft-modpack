@@ -68,7 +68,7 @@ Prefer official project pages, official documentation, and upstream repositories
 Add projects with an exact official URL or project identifier when possible:
 
 ```bash
-PACK_ROOT=packs/1.21.1
+PACK_ROOT=stacks/1.21.1/pack
 (cd "$PACK_ROOT" && packwiz curseforge add <project-or-url>)
 (cd "$PACK_ROOT" && packwiz modrinth add <project-or-url>)
 ```
@@ -76,7 +76,7 @@ PACK_ROOT=packs/1.21.1
 After any pack change, run:
 
 ```bash
-PACK_ROOT=packs/1.21.1
+PACK_ROOT=stacks/1.21.1/pack
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"

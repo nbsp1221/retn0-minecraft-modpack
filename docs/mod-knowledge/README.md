@@ -55,7 +55,7 @@ A research wave ends when its reviewed high-signal frontier is exhausted. It doe
 Run:
 
 ```bash
-python scripts/validate-mod-knowledge.py packs/1.21.1
+python scripts/validate-mod-knowledge.py stacks/1.21.1/pack
 ```
 
 The validator checks JSONL syntax, IDs, controlled values, duplicate provider IDs, relation targets, evidence requirements, volatile identity text, deterministic ordering, and coverage of the current packwiz project IDs.

@@ -51,7 +51,7 @@ Stop if the contract names a resource that is absent, a quantity without evidenc
 Use the repository's exact commands when they differ, but preserve this order:
 
 ```bash
-PACK_ROOT=packs/1.21.1
+PACK_ROOT=stacks/1.21.1/pack
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"

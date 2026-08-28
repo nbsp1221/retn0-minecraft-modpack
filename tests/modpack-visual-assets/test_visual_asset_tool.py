@@ -179,8 +179,9 @@ class VisualAssetToolTest(unittest.TestCase):
     def test_fire_clay_molds_preserve_generated_item_representation(self):
         model_root = (
             ROOT
-            / "packs"
+            / "stacks"
             / "1.21.1"
+            / "pack"
             / "kubejs"
             / "assets"
             / "kubejs"
@@ -211,8 +212,9 @@ class VisualAssetToolTest(unittest.TestCase):
 
         startup_script = (
             ROOT
-            / "packs"
+            / "stacks"
             / "1.21.1"
+            / "pack"
             / "kubejs"
             / "startup_scripts"
             / "progression_items.js"
@@ -221,8 +223,9 @@ class VisualAssetToolTest(unittest.TestCase):
 
         texture = (
             ROOT
-            / "packs"
+            / "stacks"
             / "1.21.1"
+            / "pack"
             / "kubejs"
             / "assets"
             / "kubejs"
