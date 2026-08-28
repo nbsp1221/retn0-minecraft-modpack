@@ -7,6 +7,7 @@ import argparse
 import sys
 import tempfile
 import unittest
+from unittest import mock
 from pathlib import Path
 
 
@@ -19,12 +20,10 @@ from pack_paths import pack_root  # noqa: E402
 
 class PackRootTest(unittest.TestCase):
     def test_accepts_transitional_pack_layout(self):
-        with tempfile.TemporaryDirectory(dir=ROOT / "packs") as parent:
-            expected = Path(parent).resolve()
-            relative = expected.relative_to(ROOT)
-            (expected / "pack.toml").write_text('name = "fixture"\n')
+        expected = (ROOT / "packs" / "compatibility-fixture").resolve()
 
-            self.assertEqual(pack_root(str(relative)), expected)
+        with mock.patch.object(Path, "is_file", return_value=True):
+            self.assertEqual(pack_root("packs/compatibility-fixture"), expected)
             self.assertEqual(pack_root(str(expected)), expected)
 
     def test_accepts_stack_pack_layout(self):
