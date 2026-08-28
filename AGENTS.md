@@ -14,7 +14,7 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 
 ## Source of truth
 
-- Treat each `packs/<minecraft-version>/` directory as an independent packwiz root. Read its `pack.toml` for the Minecraft version, mod loader, and pack metadata; the directory label is an organizational key, not metadata authority.
+- Treat `packs/<minecraft-version>/` and `stacks/<stack-name>/pack/` as the two managed packwiz-root layouts during migration. New stack directories co-locate a pack with related server deployment policy. Read each pack root's `pack.toml` for the Minecraft version, mod loader, and pack metadata; directory labels are organizational keys, not metadata authority.
 - Treat each pack's `mods/*.pw.toml` file as the exact source of truth for one downloadable artifact. The metadata filename is not authoritative; inspect its `name`, `filename`, source project, version/file identifier, hash, and `side`.
 - Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
@@ -97,7 +97,7 @@ Also verify:
 ## Documentation maintenance
 
 - `AGENTS.md` contains repository-wide operating policy only.
-- `packs/` contains independently installable packwiz roots; do not make one pack depend on files from another pack.
+- `packs/` contains transitional standalone packwiz roots; `stacks/` co-locates each migrated pack with its related deployment policy. Do not make one pack root depend on files from another root or stack.
 - `docs/mod-knowledge/` contains normalized Minecraft project identities and relationships. Its `README.md` defines the lookup and evidence rules.
 - Add a nested `AGENTS.md` only if a future subdirectory needs genuinely different rules.
 - Keep instructions concise and state each rule once. Put lengthy explanations and catalogs in `docs/`.

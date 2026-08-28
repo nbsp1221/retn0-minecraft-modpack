@@ -256,7 +256,7 @@ def parse_args() -> argparse.Namespace:
         "--pack",
         type=pack_root,
         required=True,
-        help="pack root under packs/",
+        help="managed pack root",
     )
     parser.add_argument(
         "--fresh-volume",

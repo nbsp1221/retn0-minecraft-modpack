@@ -236,7 +236,7 @@ def validate_quests(root: Path, errors: list[str]) -> tuple[int, int, int]:
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    parser.add_argument("pack", type=pack_root, help="managed pack root")
     args = parser.parse_args()
 
     errors: list[str] = []

@@ -268,7 +268,7 @@ def current_pack_projects(pack: Path) -> dict[tuple[str, str], tuple[Path, str |
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    parser.add_argument("pack", type=pack_root, help="managed pack root")
     args = parser.parse_args()
 
     entity_records = read_jsonl(list((KNOWLEDGE / "entities").glob("*.jsonl")))

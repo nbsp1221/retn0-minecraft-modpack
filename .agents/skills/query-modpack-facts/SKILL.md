@@ -23,7 +23,7 @@ Do not own:
 
 ## Required workflow
 
-1. Read the repository instructions and exact `packs/<version>/pack.toml` selected by the task.
+1. Read the repository instructions and the exact selected managed pack root's `pack.toml`.
 2. Inspect relevant `mods/*.pw.toml` records. Use `docs/mod-knowledge/` only for stable identity and relationship lookup, never as current compatibility evidence.
 3. Locate the separate `modpack-workbench` checkout and a runtime graph whose manifest matches the selected pack. Read [evidence-contract.md](references/evidence-contract.md) completely before accepting a graph.
 4. Audit the graph before querying it. Search for a resource ID first, then inspect its producers, consumers, catalysts, and bounded upstream projection.

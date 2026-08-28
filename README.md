@@ -2,7 +2,7 @@
 
 This industrial progression modpack is designed for two to four players. It provides fixed-recipe progression from Create through Immersive Engineering, Mekanism, nuclear power, and space exploration, supported by Korean-first FTB Quests.
 
-Each supported Minecraft line is managed as an independent packwiz pack under `packs/<minecraft-version>/`. The `pack.toml` in each directory is the source of truth for its version, mod loader, and pack metadata. Read the [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and the limits of reproducibility.
+Each supported Minecraft line has an independent managed packwiz root. During the stack-layout migration, roots may live at `packs/<minecraft-version>/` or `stacks/<stack-name>/pack/`; new stack directories co-locate a pack with its related server deployment policy. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
 ## Installation
 

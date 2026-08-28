@@ -129,7 +129,7 @@ def validate_overrides(root: Path, archive: zipfile.ZipFile, errors: list[str]) 
 
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
-    parser.add_argument("pack", type=pack_root, help="pack root under packs/")
+    parser.add_argument("pack", type=pack_root, help="managed pack root")
     parser.add_argument("archive", type=Path, help="path to a .mrpack file")
     args = parser.parse_args()
 

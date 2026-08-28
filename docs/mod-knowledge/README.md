@@ -4,7 +4,7 @@ This directory identifies Minecraft projects without relying on a model's memory
 
 ## Lookup workflow
 
-1. Inspect the relevant `packs/<minecraft-version>/mods/*.pw.toml` file when the project is part of a managed pack.
+1. Inspect the relevant `<pack-root>/mods/*.pw.toml` file when the project is part of a managed pack. Managed roots use `packs/<compatibility-line>/` or `stacks/<stack-name>/pack/` during the layout migration.
 2. Look up the exact provider project ID in `entities/*.jsonl`; use names and aliases only when no ID is available.
 3. Read the matching entity's stable identity, kind, ecosystems, disambiguation notes, review state, and evidence.
 4. Read matching project-level relationships from `relations/*.jsonl` when relationships matter.
@@ -25,7 +25,7 @@ rg -F '"to":"cf:project:242818"' docs/mod-knowledge/relations
 - `entities/*.jsonl` contains one resolved project entity per line. Files are alphabetic write shards, not ecosystem boundaries.
 - `relations/*.jsonl` contains stable project-level relationships. A relation belongs to the shard containing its `from` entity.
 - `unresolved.jsonl`, when present, records observations that cannot yet be mapped safely to one official project.
-- `../../packs/<minecraft-version>/mods/*.pw.toml` remains the source of truth for artifacts installed by a managed pack.
+- The selected `<pack-root>/mods/*.pw.toml` records remain the source of truth for artifacts installed by a managed pack.
 
 An entity may belong to any number of ecosystems. Ecosystem names are discovered from the projects and are not limited to a predetermined taxonomy.
 
