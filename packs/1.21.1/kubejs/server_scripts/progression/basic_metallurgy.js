@@ -55,23 +55,80 @@ ServerEvents.recipes(event => {
     'alltheores:crafting/hammer/tin/dust_from_raw',
     'alltheores:crafting/hammer/tin/dust_from_ore',
     'alltheores:crafting/hammer/lead/dust_from_raw',
-    'alltheores:crafting/hammer/lead/dust_from_ore'
+    'alltheores:crafting/hammer/lead/dust_from_ore',
+    'immersiveengineering:alloysmelter/brass',
+    'alltheores:alloysmelter/brass/ingot',
+    'alltheores:crafting/brass/alloy_blending_from_dust',
+    'alltheores:alloysmelter/constantan/ingot',
+    'alltheores:crafting/constantan/alloy_blending_from_dust',
+    'alltheores:alloysmelter/electrum/ingot',
+    'alltheores:crafting/electrum/alloy_blending_from_dust',
+    'alltheores:alloysmelter/steel/ingot',
+    'alltheores:crafting/steel/alloy_blending_from_dust',
+    'immersiveengineering:crafting/hammercrushing_nickel',
+    'immersiveengineering:crafting/raw_hammercrushing_nickel',
+    'alltheores:arcfurnace/uranium/from_raw',
+    'alltheores:arcfurnace/uranium/from_raw_block',
+    'immersiveengineering:arcfurnace/raw_ore_uranium',
+    'immersiveengineering:arcfurnace/raw_block_uranium',
+    'immersiveengineering:arcfurnace/ore_uranium',
+    'immersiveengineering:arcfurnace/dust_uranium'
   ]
+
+  const oreHammerRestrictedMetals = [
+    'aluminum',
+    'gold',
+    'iridium',
+    'iron',
+    'nickel',
+    'osmium',
+    'platinum',
+    'silver',
+    'uranium',
+    'zinc'
+  ]
+
+  oreHammerRestrictedMetals.forEach(metal => {
+    removeIds.push(`alltheores:crafting/hammer/${metal}/dust_from_raw`)
+    removeIds.push(`alltheores:crafting/hammer/${metal}/dust_from_ore`)
+  })
+
+  const foundryForbiddenAlloys = [
+    'brass',
+    'constantan',
+    'electrum',
+    'enderium',
+    'invar',
+    'lumium',
+    'netherite',
+    'refined_glowstone',
+    'refined_obsidian',
+    'signalum',
+    'steel'
+  ]
+
+  foundryForbiddenAlloys.forEach(alloy => {
+    removeIds.push(`productivemetalworks:alloying/molten_${alloy}`)
+    removeIds.push(`productivemetalworks:melting/dusts/${alloy}`)
+  })
 
   removeIds.forEach(id => event.remove({ id }))
 
-  const basicNonferrousMetals = [
-    ['copper', 'productivemetalworks:molten_copper'],
-    ['tin', 'productivemetalworks:molten_tin'],
-    ['lead', 'productivemetalworks:molten_lead']
+  const foundryPrimaryMetals = [
+    ['copper', 'productivemetalworks:molten_copper', 120],
+    ['tin', 'productivemetalworks:molten_tin', 120],
+    ['lead', 'productivemetalworks:molten_lead', 120],
+    ['iron', 'productivemetalworks:molten_iron', 90],
+    ['gold', 'productivemetalworks:molten_gold', 90],
+    ['silver', 'productivemetalworks:molten_silver', 90]
   ]
 
-  basicNonferrousMetals.forEach(([metal, fluid]) => {
+  foundryPrimaryMetals.forEach(([metal, fluid, amountPerInput]) => {
     const foundrySources = [
-      [`productivemetalworks:melting/ores/${metal}`, `#c:ores/${metal}`, 120, 'ore'],
-      [`productivemetalworks:melting/raw_materials/${metal}`, `#c:raw_materials/${metal}`, 120, 'raw_material'],
-      [`productivemetalworks:melting/storage_blocks/raw_${metal}`, `#c:storage_blocks/raw_${metal}`, 1080, 'raw_storage_block'],
-      [`productivemetalworks:melting/create/crushed_raw_${metal}`, `create:crushed_raw_${metal}`, 120, 'crushed_raw']
+      [`productivemetalworks:melting/ores/${metal}`, `#c:ores/${metal}`, amountPerInput, 'ore'],
+      [`productivemetalworks:melting/raw_materials/${metal}`, `#c:raw_materials/${metal}`, amountPerInput, 'raw_material'],
+      [`productivemetalworks:melting/storage_blocks/raw_${metal}`, `#c:storage_blocks/raw_${metal}`, amountPerInput * 9, 'raw_storage_block'],
+      [`productivemetalworks:melting/create/crushed_raw_${metal}`, `create:crushed_raw_${metal}`, amountPerInput, 'crushed_raw']
     ]
 
     foundrySources.forEach(([originalId, ingredient, amount, source]) => {
@@ -92,6 +149,65 @@ ServerEvents.recipes(event => {
       }).id(`kubejs:progression/basic_metallurgy/${metal}_${source}_melting`)
     })
   })
+
+  const primaryFoundryRecipePaths = [
+    'ores',
+    'raw_materials',
+    'storage_blocks/raw_',
+    'create/crushed_raw_'
+  ]
+
+  const removePrimaryFoundryRoutes = metal => {
+    primaryFoundryRecipePaths.forEach(path => {
+      const recipe = path.endsWith('_')
+        ? `productivemetalworks:melting/${path}${metal}`
+        : `productivemetalworks:melting/${path}/${metal}`
+      event.remove({ id: recipe })
+    })
+  }
+
+  removePrimaryFoundryRoutes('zinc')
+
+  const foundryGatedMetals = [
+    'nickel',
+    'aluminum',
+    'osmium',
+    'uranium',
+    'platinum',
+    'iridium'
+  ]
+
+  foundryGatedMetals.forEach(metal => {
+    removePrimaryFoundryRoutes(metal)
+    if (metal !== 'nickel') {
+      event.remove({ id: `productivemetalworks:melting/dusts/${metal}` })
+    }
+  })
+
+  const createGatedMetals = [
+    'nickel',
+    'aluminum',
+    'osmium',
+    'uranium',
+    'platinum'
+  ]
+
+  createGatedMetals.forEach(metal => {
+    event.remove({ type: 'create:crushing', input: `#c:ores/${metal}` })
+    event.remove({ type: 'create:crushing', input: `#c:raw_materials/${metal}` })
+    event.remove({ type: 'create:crushing', input: `#c:storage_blocks/raw_${metal}` })
+    event.remove({ type: 'create:splashing', input: `create:crushed_raw_${metal}` })
+  })
+
+  event.shapeless('alltheores:zinc_dust', [
+    '#alltheores:ore_hammers',
+    '#c:raw_materials/zinc'
+  ]).id('kubejs:progression/basic_metallurgy/zinc_dust_from_raw')
+
+  event.shapeless('alltheores:zinc_dust', [
+    '#alltheores:ore_hammers',
+    '#c:ores/zinc'
+  ]).id('kubejs:progression/basic_metallurgy/zinc_dust_from_ore')
 
   event.shaped('productivemetalworks:black_foundry_controller', [
     'FFF',

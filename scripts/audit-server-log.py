@@ -207,9 +207,9 @@ ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
         ),
     ),
     (
-        "YUNG cave-biome coal randomizer",
+        "YUNG cave-biome ore randomizer",
         re.compile(
-            r"\[yungsapi/\]: WARNING: block Block\{minecraft:coal_ore\} added to "
+            r"\[yungsapi/\]: WARNING: block Block\{minecraft:(?:coal|gold)_ore\} added to "
             r"BlockStateRandomizer exceeds max probabiltiy of 1!"
         ),
     ),

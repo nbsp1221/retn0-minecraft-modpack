@@ -798,7 +798,7 @@ hash = "15b7d90f8101a4cc90dc70008702af1c315624220984ec5cf3ccbb569435ba48"
 
 [[files]]
 file = "kubejs/server_scripts/progression/basic_metallurgy.js"
-hash = "48d1fe210c72f3a1aece0ef9831c889422b02be7bbd51c841e9f214637c57c94"
+hash = "74d9f5d04fa658efba57801eec49a09546c2af428c069b4f46523ad6f6568f6a"
 
 [[files]]
 file = "kubejs/server_scripts/progression/fire_clay_molds.js"
