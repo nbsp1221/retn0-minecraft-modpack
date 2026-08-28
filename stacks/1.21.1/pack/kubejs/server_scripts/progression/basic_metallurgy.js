@@ -1,4 +1,14 @@
 ServerEvents.recipes(event => {
+  const initialMetals = [
+    'copper',
+    'tin',
+    'lead',
+    'iron',
+    'gold',
+    'silver',
+    'zinc'
+  ]
+
   const furnaceRestrictedMetals = [
     'aluminum',
     'brass',
@@ -40,22 +50,6 @@ ServerEvents.recipes(event => {
     'immersiveengineering:alloysmelter/bronze',
     'alltheores:alloysmelter/bronze/ingot',
     'alltheores:crafting/bronze/alloy_blending_from_dust',
-    'minecraft:iron_ingot_from_smelting_raw_iron',
-    'minecraft:iron_ingot_from_blasting_raw_iron',
-    'minecraft:iron_ingot_from_smelting_deepslate_iron_ore',
-    'minecraft:iron_ingot_from_blasting_deepslate_iron_ore',
-    'deeperdarker:iron_ingot_from_smelting_gloomslate_iron_ore',
-    'deeperdarker:iron_ingot_from_blasting_gloomslate_iron_ore',
-    'create:smelting/iron_ingot_from_crushed',
-    'create:blasting/iron_ingot_from_crushed',
-    'alltheores:smelting/iron/dust_smelting',
-    'alltheores:smelting/iron/dust_blasting',
-    'alltheores:crafting/hammer/copper/dust_from_raw',
-    'alltheores:crafting/hammer/copper/dust_from_ore',
-    'alltheores:crafting/hammer/tin/dust_from_raw',
-    'alltheores:crafting/hammer/tin/dust_from_ore',
-    'alltheores:crafting/hammer/lead/dust_from_raw',
-    'alltheores:crafting/hammer/lead/dust_from_ore',
     'immersiveengineering:alloysmelter/brass',
     'alltheores:alloysmelter/brass/ingot',
     'alltheores:crafting/brass/alloy_blending_from_dust',
@@ -74,24 +68,6 @@ ServerEvents.recipes(event => {
     'immersiveengineering:arcfurnace/ore_uranium',
     'immersiveengineering:arcfurnace/dust_uranium'
   ]
-
-  const oreHammerRestrictedMetals = [
-    'aluminum',
-    'gold',
-    'iridium',
-    'iron',
-    'nickel',
-    'osmium',
-    'platinum',
-    'silver',
-    'uranium',
-    'zinc'
-  ]
-
-  oreHammerRestrictedMetals.forEach(metal => {
-    removeIds.push(`alltheores:crafting/hammer/${metal}/dust_from_raw`)
-    removeIds.push(`alltheores:crafting/hammer/${metal}/dust_from_ore`)
-  })
 
   const foundryForbiddenAlloys = [
     'brass',
@@ -130,17 +106,29 @@ ServerEvents.recipes(event => {
     })
   }
 
-  const preparationRequiredMetals = [
-    'copper',
-    'tin',
-    'lead',
-    'iron',
-    'gold',
-    'silver',
-    'zinc'
-  ]
+  const addFoundryMelting = (metal, source, ingredient, amount) => {
+    event.custom({
+      type: 'productivemetalworks:item_melting',
+      ingredient,
+      maximum_temperature: 0,
+      minimum_temperature: 1000,
+      result: [
+        {
+          amount,
+          id: `productivemetalworks:molten_${metal}`
+        }
+      ]
+    }).id(`kubejs:progression/basic_metallurgy/foundry/${source}/${metal}`)
+  }
 
-  preparationRequiredMetals.forEach(removePrimaryFoundryRoutes)
+  initialMetals.forEach(metal => {
+    removePrimaryFoundryRoutes(metal)
+    event.remove({ id: `productivemetalworks:melting/dusts/${metal}` })
+
+    addFoundryMelting(metal, 'raw_material', { tag: `c:raw_materials/${metal}` }, 45)
+    addFoundryMelting(metal, 'crushed_raw', { item: `create:crushed_raw_${metal}` }, 60)
+    addFoundryMelting(metal, 'dust', { tag: `c:dusts/${metal}` }, 90)
+  })
 
   const foundryGatedMetals = [
     'nickel',
@@ -171,25 +159,6 @@ ServerEvents.recipes(event => {
     event.remove({ type: 'create:crushing', input: `#c:raw_materials/${metal}` })
     event.remove({ type: 'create:crushing', input: `#c:storage_blocks/raw_${metal}` })
     event.remove({ type: 'create:splashing', input: `create:crushed_raw_${metal}` })
-  })
-
-  const manuallyPreparedMetals = [
-    'iron',
-    'gold',
-    'silver',
-    'zinc'
-  ]
-
-  manuallyPreparedMetals.forEach(metal => {
-    event.shapeless(`alltheores:${metal}_dust`, [
-      '#alltheores:ore_hammers',
-      `#c:raw_materials/${metal}`
-    ]).id(`kubejs:progression/basic_metallurgy/${metal}_dust_from_raw`)
-
-    event.shapeless(`alltheores:${metal}_dust`, [
-      '#alltheores:ore_hammers',
-      `#c:ores/${metal}`
-    ]).id(`kubejs:progression/basic_metallurgy/${metal}_dust_from_ore`)
   })
 
   event.shaped('productivemetalworks:black_foundry_controller', [

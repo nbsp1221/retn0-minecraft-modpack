@@ -48,20 +48,34 @@ class MetallurgyContractTest(unittest.TestCase):
 
         self.assertLess(
             rendered.index("## 한눈에 보는 플레이 흐름"),
-            rendered.index("## 원석 → 주괴"),
+            rendered.index("## 제련소 입력"),
         )
         self.assertIn(
             "| 단계 | 시작 재료 | 플레이 공정 | 결과 | 새 능력 |",
             rendered,
         )
         self.assertIn(
-            "| 금속 | 화로·용광로 | 광물 망치 → 제련소 | "
-            "Create → 제련소 | 최초 생산 |",
+            "| 금속 | 화로·용광로 | 제련소 | Create 습식 선광 | 최초 생산 |",
             rendered,
         )
-        self.assertEqual(rendered.count("## 원석 → 주괴"), 1)
+        self.assertEqual(rendered.count("## 제련소 입력"), 1)
+        self.assertEqual(rendered.count("## 핵심 금속 커버리지"), 1)
         self.assertNotIn("수동 전처리 → 제련소", rendered)
         self.assertNotIn("| 불가 |", rendered)
+
+    def test_current_contract_has_one_shared_foundry_yield_ladder(self):
+        rendered = sync.render(sync.load_contract(SOURCE))
+
+        self.assertIn("| 원석 | 45 mB | 0.5x |", rendered)
+        self.assertIn("| 분쇄된 원석 | 60 mB | 0.67x |", rendered)
+        self.assertIn("| 가루 | 90 mB | 1x |", rendered)
+
+    def test_current_contract_exposes_preserved_ore_hammer_bypass(self):
+        rendered = sync.render(sync.load_contract(SOURCE))
+
+        self.assertIn("## 현재 유지 중인 일반 경로", rendered)
+        self.assertIn("| AllTheOres 기본 레시피 |", rendered)
+        self.assertIn("| 주괴 2 (2x) |", rendered)
 
     def test_current_contract_separates_primary_and_future_metals(self):
         rendered = sync.render(sync.load_contract(SOURCE))
@@ -113,9 +127,16 @@ class MetallurgyContractTest(unittest.TestCase):
 
     def test_rejects_ambiguous_route_status(self):
         document = self.load_document()
-        document["primary_metals"][0]["manual"] = "blocked"
+        document["primary_metals"][0]["foundry"] = "blocked"
 
         with self.assertRaisesRegex(ValueError, "literal_error"):
+            self.load_modified(document)
+
+    def test_rejects_non_monotonic_foundry_yield(self):
+        document = self.load_document()
+        document["foundry"]["crushed_raw_mb"] = 45
+
+        with self.assertRaisesRegex(ValueError, "yield must increase"):
             self.load_modified(document)
 
     def test_rejects_bronze_material_loss(self):
