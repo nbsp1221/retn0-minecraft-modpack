@@ -39,10 +39,27 @@ class MetallurgyContractTest(unittest.TestCase):
             rendered,
         )
         self.assertIn(
-            "| 금속 | 화로·용광로 | 수동 전처리 → Foundry | "
-            "Create → Foundry | 최초 생산 단계 |",
+            "| 금속 | 화로·용광로 | 수동 전처리 → 제련소 | "
+            "Create → 제련소 | 최초 생산 단계 |",
             rendered,
         )
+        for metal in (
+            "구리",
+            "주석",
+            "납",
+            "철",
+            "금",
+            "은",
+            "아연",
+            "니켈",
+            "알루미늄",
+            "오스뮴",
+            "우라늄",
+            "백금",
+            "이리듐",
+        ):
+            self.assertIn(f"| {metal} |", rendered)
+        self.assertNotIn("Aluminum·Osmium·Uranium·Platinum·Iridium", rendered)
         self.assertEqual(rendered.count("## 핵심 금속 커버리지"), 1)
         self.assertTrue(
             rendered.startswith(
@@ -77,6 +94,34 @@ class MetallurgyContractTest(unittest.TestCase):
                 encoding="utf-8",
             )
             with self.assertRaisesRegex(ValueError, "manual metals"):
+                sync.load_contract(source)
+
+    def test_rejects_grouped_late_metals(self):
+        document = yaml.safe_load(SOURCE.read_text(encoding="utf-8"))
+        document["metals"] = [
+            metal
+            for metal in document["metals"]
+            if metal["id"]
+            not in {"aluminum", "osmium", "uranium", "platinum", "iridium"}
+        ]
+        document["metals"].append(
+            {
+                "id": "late-metals",
+                "name": "후기 금속",
+                "furnace": "blocked",
+                "manual": "blocked",
+                "create": "blocked",
+                "first_stage": "후기 전용 공정",
+            }
+        )
+
+        with tempfile.TemporaryDirectory() as parent:
+            source = Path(parent) / "metallurgy.yaml"
+            source.write_text(
+                yaml.safe_dump(document, allow_unicode=True, sort_keys=False),
+                encoding="utf-8",
+            )
+            with self.assertRaisesRegex(ValueError, "metal coverage"):
                 sync.load_contract(source)
 
     def test_detects_generated_document_drift(self):

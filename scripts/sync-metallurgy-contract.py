@@ -29,6 +29,14 @@ PROCESS_ORDER = (
 EXPECTED_FURNACE = {"copper", "tin", "lead"}
 EXPECTED_MANUAL = {"iron", "gold", "silver", "zinc"}
 EXPECTED_CREATE = EXPECTED_FURNACE | EXPECTED_MANUAL
+EXPECTED_METALS = EXPECTED_CREATE | {
+    "nickel",
+    "aluminum",
+    "osmium",
+    "uranium",
+    "platinum",
+    "iridium",
+}
 
 
 class StrictModel(BaseModel):
@@ -117,6 +125,8 @@ def validate_semantics(contract: Contract) -> None:
     metal_ids = [metal.id for metal in contract.metals]
     if len(metal_ids) != len(set(metal_ids)):
         errors.append("metal IDs must be unique")
+    if set(metal_ids) != EXPECTED_METALS:
+        errors.append(f"metal coverage must be {sorted(EXPECTED_METALS)}")
 
     furnace = {metal.id for metal in contract.metals if metal.furnace == "one_x"}
     manual = {
@@ -131,6 +141,9 @@ def validate_semantics(contract: Contract) -> None:
         errors.append(f"manual metals must be {sorted(EXPECTED_MANUAL)}")
     if create != EXPECTED_CREATE:
         errors.append(f"Create metals must be {sorted(EXPECTED_CREATE)}")
+    unknown_byproducts = set(contract.create.byproducts) - set(metal_ids)
+    if unknown_byproducts:
+        errors.append(f"byproducts reference unknown metals: {sorted(unknown_byproducts)}")
 
     millstone = contract.create.millstone_ticks
     crushing = contract.create.crushing_wheels_ticks
@@ -151,12 +164,12 @@ def validate_semantics(contract: Contract) -> None:
 def metal_cell(kind: str, metal: Metal) -> str:
     value = getattr(metal, kind)
     cells = {
-        ("furnace", "one_x"): "Raw 1 → Ingot 1 (1x)",
+        ("furnace", "one_x"): "원석 1 → 주괴 1 (1x)",
         ("furnace", "blocked"): "불가",
-        ("manual", "hammer_foundry"): "Raw 1 → Dust 1 → Ingot 1 (1x)",
-        ("manual", "ie_crusher_foundry"): "IE Crusher Dust 1 → Ingot 1 (1x)",
+        ("manual", "hammer_foundry"): "원석 1 → 가루 1 → 주괴 1 (1x)",
+        ("manual", "ie_crusher_foundry"): "IE 분쇄기 가루 1 → 주괴 1 (1x)",
         ("manual", "blocked"): "불가",
-        ("create", "wet_concentration"): "평균 Raw 1 → Ingot 1.33 (1.33x)",
+        ("create", "wet_concentration"): "평균 원석 1 → 주괴 1.33 (1.33x)",
         ("create", "blocked"): "불가",
     }
     return cells[(kind, value)]
@@ -200,7 +213,7 @@ def render(contract: Contract) -> str:
             "",
             "## 핵심 금속 커버리지",
             "",
-            "| 금속 | 화로·용광로 | 수동 전처리 → Foundry | Create → Foundry | 최초 생산 단계 |",
+            "| 금속 | 화로·용광로 | 수동 전처리 → 제련소 | Create → 제련소 | 최초 생산 단계 |",
             "|---|---|---|---|---|",
         ]
     )
@@ -225,21 +238,22 @@ def render(contract: Contract) -> str:
             "",
             "## Create 습식 선광",
             "",
-            "| 입력 | Millstone | Crushing Wheels | Fan Washing | 최종 기대 수율 |",
+            "| 입력 | 맷돌 | 분쇄 휠 | 선풍기 세척 | 최종 기대 수율 |",
             "|---|---:|---:|---:|---:|",
-            f"| Raw 1 | Crushed Raw 1 · {create.millstone_ticks.raw} ticks | Crushed Raw 1 · {create.crushing_wheels_ticks.raw} ticks | Dust 1 + Dust {wash_bonus} | 평균 Ingot {number(average_yield)} ({number(average_yield)}x) |",
-            f"| Raw Block 1 | Crushed Raw 9 · {create.millstone_ticks.raw_block} ticks | Crushed Raw 9 · {create.crushing_wheels_ticks.raw_block} ticks | 각 Crushed Raw에 동일 적용 | 평균 Ingot {number(raw_block_yield)} ({number(average_yield)}x) |",
-            f"| Ore 1 | Crushed Raw 1 · {create.millstone_ticks.ore} ticks | Crushed Raw 1 · {create.crushing_wheels_ticks.ore} ticks | 각 Crushed Raw에 동일 적용 | 평균 Ingot {number(average_yield)} ({number(average_yield)}x) |",
-            f"| Copper Ore 1 | Crushed Raw {create.copper_ore.guaranteed_crushed_raw} + {copper_bonus} | 동일 | 각 Crushed Raw에 동일 적용 | 평균 Ingot {number(copper_ore_yield)} |",
+            f"| 원석 1 | 분쇄된 원석 1 · {create.millstone_ticks.raw}틱 | 분쇄된 원석 1 · {create.crushing_wheels_ticks.raw}틱 | 가루 1 + 가루 {wash_bonus} | 평균 주괴 {number(average_yield)} ({number(average_yield)}x) |",
+            f"| 원석 블록 1 | 분쇄된 원석 9 · {create.millstone_ticks.raw_block}틱 | 분쇄된 원석 9 · {create.crushing_wheels_ticks.raw_block}틱 | 각 분쇄된 원석에 동일 적용 | 평균 주괴 {number(raw_block_yield)} ({number(average_yield)}x) |",
+            f"| 광석 1 | 분쇄된 원석 1 · {create.millstone_ticks.ore}틱 | 분쇄된 원석 1 · {create.crushing_wheels_ticks.ore}틱 | 각 분쇄된 원석에 동일 적용 | 평균 주괴 {number(average_yield)} ({number(average_yield)}x) |",
+            f"| 구리 광석 1 | 분쇄된 원석 {create.copper_ore.guaranteed_crushed_raw} + {copper_bonus} | 동일 | 각 분쇄된 원석에 동일 적용 | 평균 주괴 {number(copper_ore_yield)} |",
             "",
             "## 부산물",
             "",
-            "| 금속 | Fan Washing 부산물 |",
+            "| 금속 | 선풍기 세척 부산물 |",
             "|---|---|",
         ]
     )
+    metal_names = {metal.id: metal.name for metal in contract.metals}
     for metal, byproduct in create.byproducts.items():
-        lines.append(f"| {metal.capitalize()} | {byproduct} |")
+        lines.append(f"| {metal_names[metal]} | {byproduct} |")
 
     lines.extend(
         [
@@ -258,7 +272,7 @@ def render(contract: Contract) -> str:
             "",
             "## 합금 경계",
             "",
-            "| 합금 | 최초 생산 설비 | Foundry 신규 합금 |",
+            "| 합금 | 최초 생산 설비 | 제련소 신규 합금 |",
             "|---|---|---:|",
         ]
     )
