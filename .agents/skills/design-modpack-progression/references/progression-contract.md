@@ -2,6 +2,12 @@
 
 Produce one contract per vertical slice.
 
+## Decision-ready view
+
+Lead with a compact player-flow table: entry materials, player action or process, result, and newly gained capability. Follow it with exact process tables. Keep each table to one transformation family and use explicit states: implemented, intentionally removed, not provided by the pack, reserved for future design, or unknown.
+
+Never make the reader infer that a removed ore-preparation route also removes ingot melting or alloying. Never place later-era materials in an early-process matrix merely to show total campaign coverage; list them as separate era boundaries.
+
 ## Identity
 
 - Slice name
@@ -22,6 +28,8 @@ Record the required process sequence, manual bootstrap, automation upgrade, inte
 ## Design rationale
 
 Record player experience, recognizable realism, benchmark evidence, difficulty effect, multiplayer effect, and why the intervention is minimal.
+
+Label theory-derived hypotheses separately from observed benchmark practice and current pack facts. Do not claim that a theory validates the resulting experience; reserve that judgment for role-matched playtests.
 
 ## Recipe delta
 

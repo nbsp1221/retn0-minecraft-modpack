@@ -39,6 +39,19 @@ Read before designing:
 
 If approved intent exists only in stale or contradictory notes, stop and report the conflict. Historical implementation claims do not override current files.
 
+## Reference integrity
+
+Make the contract usable without memory-based correction:
+
+- lead with the player capability flow, then provide exact process reference;
+- give one transformation family per field or table: primary production, recycling, alloying, and later-era boundaries are distinct;
+- distinguish `implemented`, `removed`, `not provided`, `future design`, and `unknown`; never collapse them into `blocked`, `unavailable`, or an empty cell;
+- keep verified mechanics, design rationale, machine acceptance, and subjective playtest questions in separate sections;
+- keep exact quantities in one source and generate repeated views from it;
+- stop design work when the reference contradicts current pack evidence or cannot explain a required route end to end.
+
+Use game-design theory as a lens for deriving hypotheses, not as proof that a mechanic is fun. Use runtime evidence to prove reachability and quantities, benchmark practice to justify candidate patterns, and player observation to judge experience.
+
 ## Core workflow
 
 1. Lock one vertical slice: current player capability, desired new capability, and why it matters to the campaign.
@@ -48,7 +61,7 @@ If approved intent exists only in stale or contradictory notes, stop and report 
 5. Select the least invasive gate that creates the intended learning and automation pressure. Preserve mod defaults when they already produce the desired flow.
 6. Trace all required and obvious alternate routes in the fact graph. Separate intended alternatives from progression bypasses.
 7. Define measurable acceptance criteria and unresolved evidence gaps.
-8. Write the contract using [progression-contract.md](references/progression-contract.md).
+8. Write the contract using [progression-contract.md](references/progression-contract.md) and verify that a reader can answer the current route, removed alternatives, next capability, and unresolved decisions without consulting another document.
 
 ## Decision rule
 

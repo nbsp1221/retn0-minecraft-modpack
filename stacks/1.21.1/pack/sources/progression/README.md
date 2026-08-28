@@ -1,6 +1,6 @@
 # Progression sources
 
-`metallurgy.yaml` is the only source of truth for the approved early-metal process matrix.
+`metallurgy.yaml` is the only source of truth for the approved early-metal progression reference. It separates the player flow, primary metal production, bronze alloying, later-era boundaries, machine acceptance, and subjective playtest questions.
 
 From the repository root, edit the YAML and regenerate the fixed review document:
 

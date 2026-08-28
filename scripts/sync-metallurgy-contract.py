@@ -1,5 +1,5 @@
 #!/usr/bin/env python3
-"""Validate the metallurgy contract and render its fixed Markdown view."""
+"""Validate the metallurgy contract and render its fixed Markdown reference."""
 
 from __future__ import annotations
 
@@ -18,45 +18,50 @@ sys.dont_write_bytecode = True
 REPOSITORY = Path(__file__).resolve().parents[1]
 DEFAULT_PACK = REPOSITORY / "stacks" / "1.21.1" / "pack"
 DEFAULT_OUTPUT = REPOSITORY / ".internal" / "design" / "basic-metallurgy-contract.md"
-PROCESS_ORDER = (
-    "furnace",
-    "manual",
-    "create_millstone",
-    "create_crushing",
-    "immersive_engineering",
-    "mekanism",
-)
-EXPECTED_FURNACE = {"copper", "tin", "lead"}
-EXPECTED_MANUAL = {"iron", "gold", "silver", "zinc"}
-EXPECTED_CREATE = EXPECTED_FURNACE | EXPECTED_MANUAL
-EXPECTED_METALS = EXPECTED_CREATE | {
-    "nickel",
-    "aluminum",
-    "osmium",
-    "uranium",
-    "platinum",
-    "iridium",
-}
+STAGE_ORDER = ("furnace", "bronze", "manual", "create")
+PRIMARY_METALS = ("copper", "tin", "lead", "iron", "gold", "silver", "zinc")
+FUTURE_METALS = ("nickel", "aluminum", "osmium", "uranium", "platinum", "iridium")
+ALLOY_BOUNDARIES = ("brass", "steel", "electrum", "constantan")
+FURNACE_METALS = {"copper", "tin", "lead"}
+MANUAL_METALS = {"iron", "gold", "silver", "zinc"}
 
 
 class StrictModel(BaseModel):
     model_config = ConfigDict(extra="forbid")
 
 
-class Process(StrictModel):
-    label: str
-    route: str
-    yield_: str = Field(alias="yield")
-    outcome: str
-
-
-class Metal(StrictModel):
+class Stage(StrictModel):
     id: str
     name: str
-    furnace: Literal["one_x", "blocked"]
-    manual: Literal["hammer_foundry", "ie_crusher_foundry", "blocked"]
-    create: Literal["wet_concentration", "blocked"]
+    input: str
+    process: str
+    output: str
+    capability: str
+
+
+class PrimaryMetal(StrictModel):
+    id: str
+    name: str
+    furnace: Literal["implemented", "removed"]
+    manual: Literal["implemented", "removed"]
+    create: Literal["implemented"]
     first_stage: str
+
+
+class FutureMetal(StrictModel):
+    id: str
+    name: str
+    first_stage: str
+
+
+class BronzeProcess(StrictModel):
+    status: Literal["implemented"]
+    copper_ingots: int = Field(gt=0)
+    tin_ingots: int = Field(gt=0)
+    millibuckets_per_ingot: int = Field(gt=0)
+    molten_bronze: int = Field(gt=0)
+    bronze_ingots: int = Field(gt=0)
+    consumed_molds: int = Field(gt=0)
 
 
 class TickTimes(StrictModel):
@@ -83,23 +88,25 @@ class EntryCost(StrictModel):
     cost: str
 
 
-class Alloy(StrictModel):
-    alloy: str
-    first_facility: str
-    foundry: Literal["허용", "불가"]
+class AlloyBoundary(StrictModel):
+    id: str
+    name: str
+    first_stage: str
 
 
 class Contract(StrictModel):
-    schema_version: Literal[1] = Field(alias="schema")
+    schema_version: Literal[2] = Field(alias="schema")
     contract: Literal["basic-metallurgy"]
     title: str
     status: str
     scope: str
-    processes: dict[str, Process]
-    metals: list[Metal]
+    stages: list[Stage]
+    primary_metals: list[PrimaryMetal]
+    future_metals: list[FutureMetal]
+    bronze: BronzeProcess
     create: CreateProcess
     entry_costs: list[EntryCost]
-    alloys: list[Alloy]
+    alloy_boundaries: list[AlloyBoundary]
     acceptance: list[str]
     playtest: list[str]
 
@@ -119,31 +126,36 @@ def load_contract(path: Path) -> Contract:
 
 def validate_semantics(contract: Contract) -> None:
     errors: list[str] = []
-    if tuple(contract.processes) != PROCESS_ORDER:
-        errors.append("processes must use the fixed order: " + ", ".join(PROCESS_ORDER))
+    if tuple(stage.id for stage in contract.stages) != STAGE_ORDER:
+        errors.append("stages must use the fixed player-flow order")
+    if tuple(metal.id for metal in contract.primary_metals) != PRIMARY_METALS:
+        errors.append("primary metal coverage or order is invalid")
+    if tuple(metal.id for metal in contract.future_metals) != FUTURE_METALS:
+        errors.append("future metal coverage or order is invalid")
+    if tuple(alloy.id for alloy in contract.alloy_boundaries) != ALLOY_BOUNDARIES:
+        errors.append("alloy boundary coverage or order is invalid")
 
-    metal_ids = [metal.id for metal in contract.metals]
-    if len(metal_ids) != len(set(metal_ids)):
-        errors.append("metal IDs must be unique")
-    if set(metal_ids) != EXPECTED_METALS:
-        errors.append(f"metal coverage must be {sorted(EXPECTED_METALS)}")
-
-    furnace = {metal.id for metal in contract.metals if metal.furnace == "one_x"}
+    furnace = {
+        metal.id for metal in contract.primary_metals if metal.furnace == "implemented"
+    }
     manual = {
-        metal.id for metal in contract.metals if metal.manual == "hammer_foundry"
+        metal.id for metal in contract.primary_metals if metal.manual == "implemented"
     }
-    create = {
-        metal.id for metal in contract.metals if metal.create == "wet_concentration"
-    }
-    if furnace != EXPECTED_FURNACE:
-        errors.append(f"furnace metals must be {sorted(EXPECTED_FURNACE)}")
-    if manual != EXPECTED_MANUAL:
-        errors.append(f"manual metals must be {sorted(EXPECTED_MANUAL)}")
-    if create != EXPECTED_CREATE:
-        errors.append(f"Create metals must be {sorted(EXPECTED_CREATE)}")
-    unknown_byproducts = set(contract.create.byproducts) - set(metal_ids)
-    if unknown_byproducts:
-        errors.append(f"byproducts reference unknown metals: {sorted(unknown_byproducts)}")
+    if furnace != FURNACE_METALS:
+        errors.append(f"furnace metals must be {sorted(FURNACE_METALS)}")
+    if manual != MANUAL_METALS:
+        errors.append(f"manual metals must be {sorted(MANUAL_METALS)}")
+
+    bronze = contract.bronze
+    source_ingots = bronze.copper_ingots + bronze.tin_ingots
+    source_fluid = source_ingots * bronze.millibuckets_per_ingot
+    output_fluid = bronze.bronze_ingots * bronze.millibuckets_per_ingot
+    if (bronze.copper_ingots, bronze.tin_ingots) != (3, 1):
+        errors.append("bronze alloy ratio must be three copper to one tin")
+    if bronze.molten_bronze != source_fluid or bronze.molten_bronze != output_fluid:
+        errors.append("bronze fluid and ingot quantities must conserve material")
+    if bronze.consumed_molds != bronze.bronze_ingots:
+        errors.append("one disposable mold must be consumed per bronze ingot")
 
     millstone = contract.create.millstone_ticks
     crushing = contract.create.crushing_wheels_ticks
@@ -153,26 +165,16 @@ def validate_semantics(contract: Contract) -> None:
 
     if abs(contract.create.wash_bonus - (1 / 3)) > 1e-12:
         errors.append("wash_bonus must be exactly one third")
+    primary_ids = set(PRIMARY_METALS)
+    unknown_byproducts = set(contract.create.byproducts) - primary_ids
+    if unknown_byproducts:
+        errors.append(f"byproducts reference unknown metals: {sorted(unknown_byproducts)}")
     if not contract.acceptance:
         errors.append("acceptance must not be empty")
     if not contract.playtest:
         errors.append("playtest must not be empty")
     if errors:
         raise ValueError("; ".join(errors))
-
-
-def metal_cell(kind: str, metal: Metal) -> str:
-    value = getattr(metal, kind)
-    cells = {
-        ("furnace", "one_x"): "원석 1 → 주괴 1 (1x)",
-        ("furnace", "blocked"): "불가",
-        ("manual", "hammer_foundry"): "원석 1 → 가루 1 → 주괴 1 (1x)",
-        ("manual", "ie_crusher_foundry"): "IE 분쇄기 가루 1 → 주괴 1 (1x)",
-        ("manual", "blocked"): "불가",
-        ("create", "wet_concentration"): "평균 원석 1 → 주괴 1.33 (1.33x)",
-        ("create", "blocked"): "불가",
-    }
-    return cells[(kind, value)]
 
 
 def number(value: float, places: int = 2) -> str:
@@ -183,46 +185,72 @@ def percentage(value: float) -> str:
     return f"{number(value * 100)}%"
 
 
+def furnace_cell(metal: PrimaryMetal) -> str:
+    if metal.furnace == "implemented":
+        return "원석 1 → 주괴 1 (1x)"
+    return "레시피 제거"
+
+
+def manual_cell(metal: PrimaryMetal) -> str:
+    if metal.manual == "implemented":
+        return "원석 1 → 가루 1 → 주괴 1 (1x)"
+    return "광물 망치 경로 제거"
+
+
 def render(contract: Contract) -> str:
     lines = [
         "<!-- Generated by scripts/sync-metallurgy-contract.py. Do not edit. -->",
         "",
         f"# {contract.title}",
         "",
-        "## 기준",
+        "| 범위 | 상태 | 원본 |",
+        "|---|---|---|",
+        f"| {contract.scope} | {contract.status} | `sources/progression/metallurgy.yaml` |",
         "",
-        "| 항목 | 값 |",
-        "|---|---|",
-        f"| 범위 | {contract.scope} |",
-        f"| 상태 | {contract.status} |",
-        "| 원본 | `sources/progression/metallurgy.yaml` |",
+        "## 한눈에 보는 플레이 흐름",
         "",
-        "## 전체 진행",
-        "",
-        "| 단계 | 원료 → 주괴 공정 | 수율 | 새 능력 |",
-        "|---|---|---:|---|",
+        "| 단계 | 시작 재료 | 플레이 공정 | 결과 | 새 능력 |",
+        "|---:|---|---|---|---|",
     ]
-    for process_id in PROCESS_ORDER:
-        process = contract.processes[process_id]
+    for index, stage in enumerate(contract.stages, start=1):
         lines.append(
-            f"| {process.label} | {process.route} | {process.yield_} | {process.outcome} |"
+            f"| {index}. {stage.name} | {stage.input} | {stage.process} | "
+            f"{stage.output} | {stage.capability} |"
         )
 
     lines.extend(
         [
             "",
-            "## 핵심 금속 커버리지",
+            "## 원석 → 주괴",
             "",
-            "| 금속 | 화로·용광로 | 수동 전처리 → 제련소 | Create → 제련소 | 최초 생산 단계 |",
+            "| 금속 | 화로·용광로 | 광물 망치 → 제련소 | Create → 제련소 | 최초 생산 |",
             "|---|---|---|---|---|",
         ]
     )
-    for metal in contract.metals:
+    for metal in contract.primary_metals:
         lines.append(
-            f"| {metal.name} | {metal_cell('furnace', metal)} | "
-            f"{metal_cell('manual', metal)} | {metal_cell('create', metal)} | "
-            f"{metal.first_stage} |"
+            f"| {metal.name} | {furnace_cell(metal)} | {manual_cell(metal)} | "
+            f"평균 원석 1 → 주괴 1.33 (1.33x) | {metal.first_stage} |"
         )
+
+    bronze = contract.bronze
+    copper_fluid = bronze.copper_ingots * bronze.millibuckets_per_ingot
+    tin_fluid = bronze.tin_ingots * bronze.millibuckets_per_ingot
+    lines.extend(
+        [
+            "",
+            "## 청동 생산",
+            "",
+            "| 입력 | 제련소 공정 | 출력 |",
+            "|---|---|---:|",
+            f"| 구리 주괴 {bronze.copper_ingots} | 용융 | 녹은 구리 {copper_fluid} mB |",
+            f"| 주석 주괴 {bronze.tin_ingots} | 용융 | 녹은 주석 {tin_fluid} mB |",
+            f"| 녹은 구리 {copper_fluid} mB + 녹은 주석 {tin_fluid} mB | 3:1 합금 | 녹은 청동 {bronze.molten_bronze} mB |",
+            f"| 녹은 청동 {bronze.molten_bronze} mB + 내화 점토 주괴 주형 {bronze.consumed_molds}개 | {bronze.millibuckets_per_ingot} mB씩 주조 | 청동 주괴 {bronze.bronze_ingots} |",
+            "",
+            f"**총변환:** 구리 원석 {bronze.copper_ingots} + 주석 원석 {bronze.tin_ingots} → 청동 주괴 {bronze.bronze_ingots} (1x)",
+        ]
+    )
 
     create = contract.create
     average_yield = 1 + create.wash_bonus
@@ -251,9 +279,35 @@ def render(contract: Contract) -> str:
             "|---|---|",
         ]
     )
-    metal_names = {metal.id: metal.name for metal in contract.metals}
+    metal_names = {metal.id: metal.name for metal in contract.primary_metals}
     for metal, byproduct in create.byproducts.items():
         lines.append(f"| {metal_names[metal]} | {byproduct} |")
+
+    lines.extend(
+        [
+            "",
+            "## 다음 시대 경계",
+            "",
+            "### 금속",
+            "",
+            "| 금속 | 최초 생산 단계 | 현재 문서의 의미 |",
+            "|---|---|---|",
+        ]
+    )
+    for metal in contract.future_metals:
+        lines.append(f"| {metal.name} | {metal.first_stage} | 후속 단계에서 상세 설계 |")
+
+    lines.extend(
+        [
+            "",
+            "### 합금",
+            "",
+            "| 합금 | 최초 생산 단계 | 현재 문서의 의미 |",
+            "|---|---|---|",
+        ]
+    )
+    for alloy in contract.alloy_boundaries:
+        lines.append(f"| {alloy.name} | {alloy.first_stage} | 후속 단계에서 상세 설계 |")
 
     lines.extend(
         [
@@ -267,23 +321,9 @@ def render(contract: Contract) -> str:
     for entry in contract.entry_costs:
         lines.append(f"| {entry.facility} | {entry.cost} |")
 
-    lines.extend(
-        [
-            "",
-            "## 합금 경계",
-            "",
-            "| 합금 | 최초 생산 설비 | 제련소 신규 합금 |",
-            "|---|---|---:|",
-        ]
-    )
-    for alloy in contract.alloys:
-        lines.append(
-            f"| {alloy.alloy} | {alloy.first_facility} | {alloy.foundry} |"
-        )
-
-    lines.extend(["", "## 기계 검증 계약", ""])
+    lines.extend(["", "## 기계 검증", ""])
     lines.extend(f"- {item}" for item in contract.acceptance)
-    lines.extend(["", "## 실전 플레이 확인", ""])
+    lines.extend(["", "## 실제 플레이 검증", ""])
     lines.extend(f"- {item}" for item in contract.playtest)
     return "\n".join(lines) + "\n"
 

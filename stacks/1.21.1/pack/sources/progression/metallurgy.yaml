@@ -1,120 +1,107 @@
-schema: 1
+schema: 2
 contract: basic-metallurgy
-title: 기초 야금 진행 계약
-status: 사용자 승인, 구현·런타임 검증 완료
-scope: 수동 야금 → Create 습식 선광
+title: 기초 야금 진행 기준
+status: 사용자 승인, 기계 검증 완료, 실제 플레이 조정 중
+scope: 기초 화로 → 청동 합금 → 수동 제련 → Create 습식 선광
 
-processes:
-  furnace:
-    label: 기초 화로
-    route: 원석 → 화로 또는 용광로 → 주괴
-    yield: 1 → 1 (1x)
-    outcome: 제련소와 청동 준비
-  manual:
-    label: 수동 야금
-    route: 원석 또는 광석 → 광물 망치 → 가루 → 제련소 → 주괴
-    yield: 1 → 1 (1x)
-    outcome: 첫 Create 선광 라인 건설
-  create_millstone:
-    label: 초기 Create
-    route: 원석 → 맷돌 → 분쇄된 원석 → 선풍기 세척 → 가루 → 제련소 → 주괴
-    yield: 평균 1 → 1.33 (1.33x)
-    outcome: 자동 습식 선광
-  create_crushing:
-    label: 발전된 Create
-    route: 원석 → 분쇄 휠 → 분쇄된 원석 → 선풍기 세척 → 가루 → 제련소 → 주괴
-    yield: 평균 1 → 1.33 (1.33x)
-    outcome: 두 배 처리 속도와 대량 물류
-  immersive_engineering:
-    label: IE
-    route: 분쇄기·코크스로·고로·합금 가마·아크로
-    yield: 별도 시대 계약
-    outcome: 강철·산업 합금·전기식 대량 처리
-  mekanism:
-    label: Mekanism
-    route: 다단 화학 정제
-    yield: 최대 5x
-    outcome: 고수율 화학 공업
+stages:
+  - id: furnace
+    name: 기초 화로
+    input: 구리·주석·납 원석
+    process: 화로 또는 용광로
+    output: 기초 주괴
+    capability: 제련소 건설 재료 확보
+  - id: bronze
+    name: 청동 합금
+    input: 구리·주석 주괴
+    process: 제련소 용융·합금·주조
+    output: 청동 주괴
+    capability: 첫 합금과 청동 장비 생산
+  - id: manual
+    name: 수동 야금
+    input: 철·금·은·아연 원석
+    process: 광물 망치 → 가루 → 제련소
+    output: 산업 주괴
+    capability: 첫 Create 선광 라인 건설
+  - id: create
+    name: Create 습식 선광
+    input: 초기 7종 원석
+    process: 분쇄 → 선풍기 세척 → 제련소
+    output: 평균 1.33배 주괴
+    capability: 연속 처리와 자동화
 
-metals:
+primary_metals:
   - id: copper
     name: 구리
-    furnace: one_x
-    manual: blocked
-    create: wet_concentration
+    furnace: implemented
+    manual: removed
+    create: implemented
     first_stage: 기초 화로
   - id: tin
     name: 주석
-    furnace: one_x
-    manual: blocked
-    create: wet_concentration
+    furnace: implemented
+    manual: removed
+    create: implemented
     first_stage: 기초 화로
   - id: lead
     name: 납
-    furnace: one_x
-    manual: blocked
-    create: wet_concentration
+    furnace: implemented
+    manual: removed
+    create: implemented
     first_stage: 기초 화로
   - id: iron
     name: 철
-    furnace: blocked
-    manual: hammer_foundry
-    create: wet_concentration
+    furnace: removed
+    manual: implemented
+    create: implemented
     first_stage: 수동 야금
   - id: gold
     name: 금
-    furnace: blocked
-    manual: hammer_foundry
-    create: wet_concentration
+    furnace: removed
+    manual: implemented
+    create: implemented
     first_stage: 수동 야금
   - id: silver
     name: 은
-    furnace: blocked
-    manual: hammer_foundry
-    create: wet_concentration
+    furnace: removed
+    manual: implemented
+    create: implemented
     first_stage: 수동 야금
   - id: zinc
     name: 아연
-    furnace: blocked
-    manual: hammer_foundry
-    create: wet_concentration
+    furnace: removed
+    manual: implemented
+    create: implemented
     first_stage: 수동 야금
+
+future_metals:
   - id: nickel
     name: 니켈
-    furnace: blocked
-    manual: ie_crusher_foundry
-    create: blocked
     first_stage: IE 분쇄
   - id: aluminum
     name: 알루미늄
-    furnace: blocked
-    manual: blocked
-    create: blocked
     first_stage: IE 아크로
   - id: osmium
     name: 오스뮴
-    furnace: blocked
-    manual: blocked
-    create: blocked
     first_stage: IE 아크로
   - id: uranium
     name: 우라늄
-    furnace: blocked
-    manual: blocked
-    create: blocked
     first_stage: Mekanism 화학공업
   - id: platinum
     name: 백금
-    furnace: blocked
-    manual: blocked
-    create: blocked
     first_stage: 후기 특수 공정
   - id: iridium
     name: 이리듐
-    furnace: blocked
-    manual: blocked
-    create: blocked
     first_stage: 후기 특수 공정
+
+bronze:
+  status: implemented
+  copper_ingots: 3
+  tin_ingots: 1
+  millibuckets_per_ingot: 90
+  molten_bronze: 360
+  bronze_ingots: 4
+  consumed_molds: 4
 
 create:
   wash_bonus: 0.3333333333333333
@@ -145,27 +132,25 @@ entry_costs:
   - facility: 최소 수동 철
     cost: "13"
 
-alloys:
-  - alloy: 청동
-    first_facility: Productive Metalworks 제련소
-    foundry: 허용
-  - alloy: 황동
-    first_facility: Create 가열 혼합
-    foundry: 불가
-  - alloy: 강철
-    first_facility: IE 고로
-    foundry: 불가
-  - alloy: 일렉트럼·콘스탄탄
-    first_facility: IE 합금 가마
-    foundry: 불가
-  - alloy: 후기 합금
-    first_facility: 각 후기 전용 공정
-    foundry: 불가
+alloy_boundaries:
+  - id: brass
+    name: 황동
+    first_stage: Create 가열 혼합
+  - id: steel
+    name: 강철
+    first_stage: IE 고로
+  - id: electrum
+    name: 일렉트럼
+    first_stage: IE 합금 가마
+  - id: constantan
+    name: 콘스탄탄
+    first_stage: IE 합금 가마
 
 acceptance:
   - 구리·주석·납만 화로와 용광로에서 지질 원료를 주괴로 생산한다.
   - Productive Metalworks 제련소는 초기 일곱 금속의 광석, 원석, 원석 블록과 분쇄된 원석을 직접 용융하지 않는다.
   - 철·금·은·아연은 광물 망치로 가루를 만드는 1x 수동 경로로 도달한다.
+  - 구리 주괴 3개와 주석 주괴 1개는 제련소에서 청동 주괴 4개 상당으로 합금된다.
   - 초기 일곱 금속은 맷돌과 분쇄 휠에서 분쇄된 원석으로 도달한다.
   - 초기 일곱 금속의 분쇄된 원석은 선풍기 세척에서 가루 1개와 33.33% 확률의 추가 가루로 도달한다.
   - 분쇄된 원석과 가루는 화로 또는 용광로에서 주괴로 도달하지 않는다.
@@ -176,4 +161,5 @@ playtest:
   - 수동 철 13개를 만드는 부담이 첫 Create 라인의 가치를 체감시키는가.
   - 맷돌 라인이 2~4인 플레이에서 지나치게 느리거나 빠르지 않은가.
   - 평균 1.33x의 확률 출력이 플레이어에게 불공정하게 느껴지지 않는가.
+  - 소모성 내화 점토 주형이 청동 생산을 과도하게 반복적으로 만들지 않는가.
   - 부산물이 초반 저장 공간을 과도하게 압박하지 않는가.
