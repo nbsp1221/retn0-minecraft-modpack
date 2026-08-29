@@ -53,10 +53,6 @@ file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
 hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
 [[files]]
-file = "config/ftbquests/quests/chapters/09_railway_operations.snbt"
-hash = "094f5d8760f077850dbf68edd0af0829361032706eaf6004605b4b5b61acd9e4"
-
-[[files]]
 file = "config/ftbquests/quests/chapters/10_bounty_hunter.snbt"
 hash = "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1"
 
@@ -66,11 +62,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "cfcb8ec4722a8b125f9f7a44370150e48d057a2abf64217b4fcc1e25821446f7"
+hash = "1b247825bedc142e4d11ba8a6098c0541db33fa35f57d9bfdeb50e36d8609969"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "67ead93415cf783667d37169cafeb4527c349417d7c4094d182387dff7d16c84"
+hash = "c71a078e58a1c649c74998d5bf15c05c09d4def32b658021c7ee8d2dfb57e332"
 
 [[files]]
 file = "config/stellaris-config.json"
