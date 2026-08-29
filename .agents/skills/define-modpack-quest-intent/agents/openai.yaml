@@ -1,4 +1,0 @@
-interface:
-  display_name: "Define Modpack Quest Intent"
-  short_description: "Elicit and lock quest chapter product intent"
-  default_prompt: "Use $define-modpack-quest-intent to turn unresolved chapter goals into an approved quest intent contract."

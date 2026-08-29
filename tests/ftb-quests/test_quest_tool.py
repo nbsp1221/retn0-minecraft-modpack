@@ -22,7 +22,7 @@ SCRIPT = (
     ROOT
     / ".agents"
     / "skills"
-    / "manage-ftb-quests"
+    / "develop-modpack-quests"
     / "scripts"
     / "quest_tool.py"
 )
@@ -588,9 +588,9 @@ class QuestToolTest(unittest.TestCase):
             ROOT
             / ".agents"
             / "skills"
-            / "manage-ftb-quests"
+            / "develop-modpack-quests"
             / "assets"
-            / "chapter.example.yaml"
+            / "ftb-chapter.example.yaml"
         )
         document = yaml.safe_load(template.read_text(encoding="utf-8"))
         self.model(document)

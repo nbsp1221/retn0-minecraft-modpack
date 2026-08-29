@@ -1,4 +1,0 @@
-interface:
-  display_name: "Manage FTB Quests"
-  short_description: "Safely transform and validate FTB Quests data"
-  default_prompt: "Use $manage-ftb-quests to transform my explicit quest graph intent into validated FTB Quests data."

@@ -9,9 +9,9 @@ import yaml
 
 
 ROOT = Path(__file__).resolve().parents[2]
-SCRIPT = ROOT / ".agents/skills/design-modpack-quests/scripts/validate_design.py"
-EXAMPLE = ROOT / ".agents/skills/design-modpack-quests/assets/chapter-design.example.yaml"
-INTENT_EXAMPLE = ROOT / ".agents/skills/define-modpack-quest-intent/assets/chapter-intent.example.yaml"
+SCRIPT = ROOT / ".agents/skills/develop-modpack-quests/scripts/validate_design.py"
+EXAMPLE = ROOT / ".agents/skills/develop-modpack-quests/assets/chapter-design.example.yaml"
+INTENT_EXAMPLE = ROOT / ".agents/skills/develop-modpack-quests/assets/chapter-intent.example.yaml"
 SPEC = importlib.util.spec_from_file_location("validate_design", SCRIPT)
 assert SPEC and SPEC.loader
 MODULE = importlib.util.module_from_spec(SPEC)

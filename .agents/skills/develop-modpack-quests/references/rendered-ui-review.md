@@ -85,7 +85,7 @@ Prefer repairs in this order when semantics remain unchanged:
 4. route unavoidable long or crossing edges;
 5. add a concise label only when a necessary distinction remains invisible.
 
-Return any proposed semantic edge change, optionality change, or objective split to `design-modpack-quests`.
+Return any proposed semantic edge change, optionality change, or objective split to the semantic-design stage of `develop-modpack-quests`.
 
 ## Recheck
 

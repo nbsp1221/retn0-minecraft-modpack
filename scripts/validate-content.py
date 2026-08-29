@@ -24,7 +24,7 @@ QUEST_TOOL = (
     REPOSITORY
     / ".agents"
     / "skills"
-    / "manage-ftb-quests"
+    / "develop-modpack-quests"
     / "scripts"
     / "quest_tool.py"
 )
