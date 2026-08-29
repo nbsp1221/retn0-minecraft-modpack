@@ -25,67 +25,193 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -1.0d
-			id: "2DB1001C2571F052"
+			x: 2.25d
+			y: 0.0d
+			id: "39BB575CB72A8F75"
+			icon: {
+				id: "productivemetalworks:fire_clay"
+			}
+			dependencies: ["059E401899D0BEC9"]
+			tasks: [{
+				id: "56844624596100B0"
+				type: "item"
+				item: {
+					id: "productivemetalworks:fire_clay"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 0.0d
+			id: "53B732604CCF44EA"
 			icon: {
 				id: "productivemetalworks:fire_brick"
 			}
-			dependencies: ["059E401899D0BEC9"]
-			tasks: [{
-				id: "7FE9523314F2A9B1"
-				type: "item"
-				item: {
-					id: "productivemetalworks:fire_brick"
-					count: 1
+			dependencies: ["39BB575CB72A8F75"]
+			tasks: [
+				{
+					id: "7943100794FA56F2"
+					type: "item"
+					item: {
+						id: "productivemetalworks:fire_brick"
+						count: 1
+					}
 				}
-			}]
+				{
+					id: "013EA6641019D595"
+					type: "item"
+					item: {
+						id: "productivemetalworks:black_fire_bricks"
+						count: 1
+					}
+				}
+			]
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 1.0d
-			id: "06FD270BFA730BFB"
-			icon: {
-				id: "alltheores:copper_ore_hammer"
-			}
-			dependencies: ["059E401899D0BEC9"]
-			tasks: [{
-				id: "1B537A53FA95A63E"
-				type: "item"
-				item: {
-					id: "alltheores:iron_dust"
-					count: 1
-				}
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 4.0d
-			y: -1.5d
-			id: "58940E34B20A78FE"
-			shape: "hexagon"
-			size: 1.25d
+			x: 6.75d
+			y: -4.0d
+			id: "115ED305431A2646"
 			icon: {
 				id: "productivemetalworks:black_foundry_controller"
 			}
-			dependencies: ["2DB1001C2571F052"]
+			dependencies: ["53B732604CCF44EA"]
 			tasks: [{
-				id: "4196D445D39FE840"
+				id: "09209D9398E23B8F"
+				type: "item"
+				item: {
+					id: "productivemetalworks:black_foundry_controller"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.75d
+			y: -2.0d
+			id: "48FF2E8B8B7519C2"
+			icon: {
+				id: "productivemetalworks:liquid_heating_coil"
+			}
+			dependencies: ["53B732604CCF44EA"]
+			tasks: [{
+				id: "7538C641186910B8"
+				type: "item"
+				item: {
+					id: "productivemetalworks:liquid_heating_coil"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.75d
+			y: 0.0d
+			id: "58309E8E561A9EF6"
+			icon: {
+				id: "productivemetalworks:black_foundry_tank"
+			}
+			dependencies: ["53B732604CCF44EA"]
+			tasks: [
+				{
+					id: "7FA5409B8F06EFCC"
+					type: "item"
+					item: {
+						id: "productivemetalworks:black_foundry_tank"
+						count: 1
+					}
+				}
+				{
+					id: "3CB1C838539C02DD"
+					type: "item"
+					item: {
+						id: "minecraft:lava_bucket"
+						count: 1
+					}
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 6.75d
+			y: 2.0d
+			id: "6F888B73A871E762"
+			icon: {
+				id: "productivemetalworks:black_foundry_drain"
+			}
+			dependencies: ["53B732604CCF44EA"]
+			tasks: [
+				{
+					id: "16F9B3426D082391"
+					type: "item"
+					item: {
+						id: "productivemetalworks:black_foundry_drain"
+						count: 1
+					}
+				}
+				{
+					id: "1C1EE3589372141D"
+					type: "item"
+					item: {
+						id: "productivemetalworks:foundry_tap"
+						count: 1
+					}
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 6.75d
+			y: 4.0d
+			id: "63983961B1281D1D"
+			icon: {
+				id: "productivemetalworks:casting_table"
+			}
+			dependencies: ["53B732604CCF44EA"]
+			tasks: [{
+				id: "28A14D4DDBCCD94E"
+				type: "item"
+				item: {
+					id: "productivemetalworks:casting_table"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 10.0d
+			y: 0.0d
+			id: "1607222F164057EE"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "productivemetalworks:black_foundry_controller"
+			}
+			dependencies: [
+				"115ED305431A2646"
+				"48FF2E8B8B7519C2"
+				"58309E8E561A9EF6"
+				"6F888B73A871E762"
+				"63983961B1281D1D"
+			]
+			tasks: [{
+				id: "59C3FAA8F442F1D2"
 				type: "checkmark"
 			}]
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: -0.1d
-			id: "3ED70E0082D6AD41"
+			x: 10.0d
+			y: 4.0d
+			id: "7BFC14E2147A0A25"
 			icon: {
 				id: "kubejs:ingot_fire_clay_mold"
 			}
-			dependencies: ["2DB1001C2571F052"]
+			dependencies: ["63983961B1281D1D"]
 			tasks: [{
-				id: "04BE8E025B9B57E5"
+				id: "286553778D76B6B7"
 				type: "item"
 				count: 4L
 				item: {
@@ -96,8 +222,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: -0.8d
+			x: 13.0d
+			y: 2.0d
 			id: "515FFEF6EB2E04DE"
 			shape: "hexagon"
 			size: 1.25d
@@ -105,8 +231,8 @@
 				id: "alltheores:bronze_ingot"
 			}
 			dependencies: [
-				"58940E34B20A78FE"
-				"3ED70E0082D6AD41"
+				"1607222F164057EE"
+				"7BFC14E2147A0A25"
 			]
 			tasks: [{
 				id: "6844E61209F029AF"
@@ -120,7 +246,33 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
+			x: 13.0d
+			y: -2.0d
+			id: "35F3929CF1ECE1D5"
+			icon: {
+				id: "alltheores:copper_ore_hammer"
+			}
+			dependencies: ["53B732604CCF44EA"]
+			dep_control_pts: {
+				53B732604CCF44EA: [
+					4.5d
+					-5.5d
+					13.0d
+					-5.5d
+				]
+			}
+			tasks: [{
+				id: "77ADDA943D70F30A"
+				type: "item"
+				item: {
+					id: "alltheores:iron_dust"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 16.0d
 			y: 0.0d
 			id: "433DDC33D2847B02"
 			shape: "gear"
@@ -130,7 +282,7 @@
 			}
 			dependencies: [
 				"515FFEF6EB2E04DE"
-				"06FD270BFA730BFB"
+				"35F3929CF1ECE1D5"
 			]
 			tasks: [{
 				id: "7CD0322427DA7C72"
