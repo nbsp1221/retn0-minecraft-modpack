@@ -1,0 +1,162 @@
+{
+	id: "53DEFC335652EF26"
+	group: ""
+	order_index: -19
+	filename: "02_create_ore_beneficiation"
+	icon: {
+		id: "create:crushed_raw_iron"
+	}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "7B70FAB5843A97BB"
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "create:andesite_casing"
+			}
+			tasks: [
+				{
+					id: "13E24E2F256AD02F"
+					type: "item"
+					item: {
+						id: "create:andesite_alloy"
+						count: 1
+					}
+				}
+				{
+					id: "3CC4C59ED736B76D"
+					type: "item"
+					item: {
+						id: "create:shaft"
+						count: 1
+					}
+				}
+				{
+					id: "0CC121F465FF6F68"
+					type: "item"
+					item: {
+						id: "create:andesite_casing"
+						count: 1
+					}
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.75d
+			y: 0.0d
+			id: "5A98D653DE7FC857"
+			icon: {
+				id: "create:water_wheel"
+			}
+			dependencies: ["7B70FAB5843A97BB"]
+			tasks: [{
+				id: "034E21E5D3B17319"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.5d
+			y: -1.0d
+			id: "2C2A8A6A5951F34B"
+			icon: {
+				id: "create:mechanical_press"
+			}
+			dependencies: ["5A98D653DE7FC857"]
+			tasks: [
+				{
+					id: "2320C23AE91FA6F3"
+					type: "item"
+					item: {
+						id: "create:mechanical_press"
+						count: 1
+					}
+				}
+				{
+					id: "64A8A2410EA1ABAE"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.5d
+			y: 1.0d
+			id: "07714859DC5F0D5E"
+			icon: {
+				id: "create:millstone"
+			}
+			dependencies: ["5A98D653DE7FC857"]
+			tasks: [{
+				id: "3E8C3258549AD2D0"
+				type: "item"
+				item: {
+					id: "create:crushed_raw_iron"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.25d
+			y: 0.0d
+			id: "04696F917DE35D77"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "create:encased_fan"
+			}
+			dependencies: [
+				"2C2A8A6A5951F34B"
+				"07714859DC5F0D5E"
+			]
+			tasks: [{
+				id: "09A2E0C3D6FE6921"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 11.0d
+			y: 0.0d
+			id: "6A54C26B4C23681E"
+			shape: "gear"
+			size: 2.0d
+			icon: {
+				id: "create:crushed_raw_iron"
+			}
+			dependencies: ["04696F917DE35D77"]
+			tasks: [{
+				id: "7B113BD7C264BEF9"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 11.0d
+			y: 2.25d
+			id: "2DE20396CE4B36C4"
+			shape: "diamond"
+			icon: {
+				id: "create:crushing_wheel"
+			}
+			optional: true
+			dependencies: ["6A54C26B4C23681E"]
+			tasks: [{
+				id: "18304F9DE51E3772"
+				type: "item"
+				count: 2L
+				item: {
+					id: "create:crushing_wheel"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+	]
+}

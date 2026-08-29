@@ -1,0 +1,190 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales: [en_us, ko_kr]
+
+chapter:
+  key: manual_metallurgy
+  filename: 01_manual_metallurgy
+  group: ""
+  order_index: -20
+  icon:
+    id: productivemetalworks:black_foundry_controller
+  default_quest_shape: circle
+  title:
+    en_us: Manual Metallurgy
+    ko_kr: 수동 야금
+  description:
+    en_us: Build a foundry, cast bronze, and produce the iron that will start the first machines.
+    ko_kr: 주조로를 세우고 청동을 합금한 뒤 첫 기계를 움직일 철을 직접 생산합니다.
+  quests:
+    - key: recognize_furnace_boundary
+      position: [0.0, 0.0]
+      shape: octagon
+      size: 1.5
+      icon:
+        id: minecraft:furnace
+      title:
+        en_us: The Furnace Has Limits
+        ko_kr: 화로의 한계
+      description:
+        en_us:
+          - Furnaces and blast furnaces can smelt only copper, tin, and lead ore into ingots. Iron needs a hotter process.
+          - Check EMI, then mark this quest when the rule is clear.
+        ko_kr:
+          - 화로와 용광로에서 원석을 주괴로 만들 수 있는 금속은 구리, 주석, 납뿐입니다. 철에는 더 높은 온도의 공정이 필요합니다.
+          - EMI에서 경로를 확인하고 규칙을 이해했다면 완료하세요.
+      tasks:
+        - key: understood
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: prepare_refractory_materials
+      position: [2.0, -1.0]
+      icon:
+        id: productivemetalworks:fire_brick
+      title:
+        en_us: Material That Endures Fire
+        ko_kr: 불을 견디는 재료
+      description:
+        en_us:
+          - Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment.
+        ko_kr:
+          - 점토와 모래로 내화 점토를 만들고 구워서 내화 벽돌을 만드세요. 주조로와 주조 설비의 바탕이 되는 재료입니다.
+      dependencies:
+        - quest: recognize_furnace_boundary
+      tasks:
+        - key: fire_brick
+          type: item
+          fields:
+            item:
+              id: productivemetalworks:fire_brick
+              count: 1
+      rewards: []
+
+    - key: prepare_manual_ore_feed
+      position: [2.0, 1.0]
+      icon:
+        id: alltheores:copper_ore_hammer
+      title:
+        en_us: Hammer and Dust
+        ko_kr: 망치와 가루
+      description:
+        en_us:
+          - A raw iron chunk yields only half an ingot in the foundry. Crush it with an AllTheOres ore hammer first to preserve a full ingot's worth of metal.
+        ko_kr:
+          - 철 원석을 그대로 녹이면 주괴 반 개 분량만 남습니다. AllTheOres 광물 망치로 먼저 가루를 만들어 금속 한 개분을 보존하세요.
+      dependencies:
+        - quest: recognize_furnace_boundary
+      tasks:
+        - key: iron_dust
+          type: item
+          fields:
+            item:
+              id: alltheores:iron_dust
+              count: 1
+      rewards: []
+
+    - key: assemble_and_heat_foundry
+      position: [4.0, -1.5]
+      shape: hexagon
+      size: 1.25
+      icon:
+        id: productivemetalworks:black_foundry_controller
+      title:
+        en_us: The First Foundry
+        ko_kr: 첫 주조로
+      description:
+        en_us:
+          - Build a working foundry with a controller, tank, drain, liquid heating coil, and casting output. Use Productive Metalworks Ponder for the structure.
+          - Heat it and melt one supported metal before completing this quest.
+        ko_kr:
+          - 제어기, 탱크, 배출구, 액체 가열 코일과 주조 출력을 갖춘 주조로를 만드세요. 구조는 Productive Metalworks의 생각하기를 참고하세요.
+          - 연료를 공급하고 초기 금속 하나를 실제로 녹인 뒤 완료하세요.
+      dependencies:
+        - quest: prepare_refractory_materials
+      tasks:
+        - key: operated
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: form_ingot_molds
+      position: [4.0, -0.1]
+      icon:
+        id: kubejs:ingot_fire_clay_mold
+      title:
+        en_us: An Ingot-Shaped Void
+        ko_kr: 주괴의 빈자리
+      description:
+        en_us:
+          - Place fire clay on a casting table, then press any ingot or a brick into it. Each fire-clay ingot mold is consumed after casting one ingot.
+          - Prepare four molds for the first bronze batch.
+        ko_kr:
+          - 주조대에 내화 점토를 놓고 주괴나 벽돌로 모양을 찍으세요. 내화 점토 주괴 주형은 주괴 하나를 주조하면 소모됩니다.
+          - 첫 청동 묶음에 사용할 주형 네 개를 준비하세요.
+      dependencies:
+        - quest: prepare_refractory_materials
+      tasks:
+        - key: ingot_molds
+          type: item
+          fields:
+            count: 4
+            item:
+              id: kubejs:ingot_fire_clay_mold
+              count: 1
+      rewards: []
+
+    - key: cast_first_bronze
+      position: [6.0, -0.8]
+      shape: hexagon
+      size: 1.25
+      icon:
+        id: alltheores:bronze_ingot
+      title:
+        en_us: The First Alloy
+        ko_kr: 첫 합금, 청동
+      description:
+        en_us:
+          - Melt three copper ingots and one tin ingot together. Pour the 360 mB of molten bronze into four prepared molds.
+        ko_kr:
+          - 구리 주괴 세 개와 주석 주괴 한 개를 함께 녹이세요. 용융 청동 360 mB를 준비한 주형 네 개에 나누어 부으세요.
+      dependencies:
+        - quest: assemble_and_heat_foundry
+        - quest: form_ingot_molds
+      tasks:
+        - key: bronze_ingots
+          type: item
+          fields:
+            count: 4
+            item:
+              id: alltheores:bronze_ingot
+              count: 1
+      rewards: []
+
+    - key: cast_create_entry_iron
+      position: [8.0, 0.0]
+      shape: gear
+      size: 2.0
+      icon:
+        id: minecraft:iron_ingot
+      title:
+        en_us: Iron Made by Hand
+        ko_kr: 손으로 만든 철기
+      description:
+        en_us:
+          - Turn iron ore into dust, melt it, and cast thirteen iron ingots. Nine will become a mechanical press and four will become the fan's propeller plates.
+        ko_kr:
+          - 철 원석을 가루로 만들고 녹여 철괴 열세 개를 주조하세요. 아홉 개는 기계식 압착기, 네 개는 선풍기의 프로펠러 철판에 사용됩니다.
+      dependencies:
+        - quest: cast_first_bronze
+        - quest: prepare_manual_ore_feed
+      tasks:
+        - key: iron_ingots
+          type: item
+          fields:
+            count: 13
+            item:
+              id: minecraft:iron_ingot
+              count: 1
+      rewards: []

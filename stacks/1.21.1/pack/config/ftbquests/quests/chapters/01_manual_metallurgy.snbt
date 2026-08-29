@@ -1,0 +1,147 @@
+{
+	id: "7D3E53A770C86214"
+	group: ""
+	order_index: -20
+	filename: "01_manual_metallurgy"
+	icon: {
+		id: "productivemetalworks:black_foundry_controller"
+	}
+	default_quest_shape: "circle"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "059E401899D0BEC9"
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:furnace"
+			}
+			tasks: [{
+				id: "794A93E718942ADD"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: -1.0d
+			id: "2DB1001C2571F052"
+			icon: {
+				id: "productivemetalworks:fire_brick"
+			}
+			dependencies: ["059E401899D0BEC9"]
+			tasks: [{
+				id: "7FE9523314F2A9B1"
+				type: "item"
+				item: {
+					id: "productivemetalworks:fire_brick"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 1.0d
+			id: "06FD270BFA730BFB"
+			icon: {
+				id: "alltheores:copper_ore_hammer"
+			}
+			dependencies: ["059E401899D0BEC9"]
+			tasks: [{
+				id: "1B537A53FA95A63E"
+				type: "item"
+				item: {
+					id: "alltheores:iron_dust"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.0d
+			y: -1.5d
+			id: "58940E34B20A78FE"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "productivemetalworks:black_foundry_controller"
+			}
+			dependencies: ["2DB1001C2571F052"]
+			tasks: [{
+				id: "4196D445D39FE840"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.0d
+			y: -0.1d
+			id: "3ED70E0082D6AD41"
+			icon: {
+				id: "kubejs:ingot_fire_clay_mold"
+			}
+			dependencies: ["2DB1001C2571F052"]
+			tasks: [{
+				id: "04BE8E025B9B57E5"
+				type: "item"
+				count: 4L
+				item: {
+					id: "kubejs:ingot_fire_clay_mold"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: -0.8d
+			id: "515FFEF6EB2E04DE"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "alltheores:bronze_ingot"
+			}
+			dependencies: [
+				"58940E34B20A78FE"
+				"3ED70E0082D6AD41"
+			]
+			tasks: [{
+				id: "6844E61209F029AF"
+				type: "item"
+				count: 4L
+				item: {
+					id: "alltheores:bronze_ingot"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.0d
+			y: 0.0d
+			id: "433DDC33D2847B02"
+			shape: "gear"
+			size: 2.0d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			dependencies: [
+				"515FFEF6EB2E04DE"
+				"06FD270BFA730BFB"
+			]
+			tasks: [{
+				id: "7CD0322427DA7C72"
+				type: "item"
+				count: 13L
+				item: {
+					id: "minecraft:iron_ingot"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+	]
+}

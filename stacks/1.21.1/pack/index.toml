@@ -41,6 +41,14 @@ file = "config/ftbquests/quests/chapter_groups.snbt"
 hash = "1ee7228acce7e60592a7b2abbe5ffee5e4320987792a1849d9175ad7ed3e24f9"
 
 [[files]]
+file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
+hash = "ff6b207195e67c0deed6c6a8a9d0357344246d52418fc2a02b1a4ae982962b64"
+
+[[files]]
+file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
+hash = "00ae15b59499c95df2d7e0226881ba0aa5027164c42c48b9e4ef23f60187f6e8"
+
+[[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
 hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
@@ -58,11 +66,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "67f211bbc8b81aed50137861dda234aae1b0de50d83d7662c151051b350f17a0"
+hash = "1833c094691b9b422bea7ef99187de8fad96f7cddaed8949d53a7919f8da0775"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "44fefc0e445c4e8482b79bb5590a2832d018c59bf519176f64f702c18b6c723c"
+hash = "298e9be98798dc20d6d120d691be3593644915e2f5b76472ceafc7c49f9962ce"
 
 [[files]]
 file = "config/stellaris-config.json"

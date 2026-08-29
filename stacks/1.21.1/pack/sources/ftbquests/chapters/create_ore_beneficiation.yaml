@@ -1,0 +1,197 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales: [en_us, ko_kr]
+
+chapter:
+  key: create_ore_beneficiation
+  filename: 02_create_ore_beneficiation
+  group: ""
+  order_index: -19
+  icon:
+    id: create:crushed_raw_iron
+  default_quest_shape: circle
+  title:
+    en_us: Mechanical Ore Preparation
+    ko_kr: 기계식 선광
+  description:
+    en_us: Replace hammering with a Create crushing and washing line, then send its dust to the existing foundry.
+    ko_kr: 망치질을 Create 분쇄·세척 생산선으로 바꾸고 생산된 가루를 기존 주조로에 연결합니다.
+  quests:
+    - key: prepare_create_foundations
+      position: [0.0, 0.0]
+      shape: octagon
+      size: 1.5
+      icon:
+        id: create:andesite_casing
+      title:
+        en_us: An Andesite Machine Frame
+        ko_kr: 안산암으로 만든 기계 뼈대
+      description:
+        en_us:
+          - Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines.
+        ko_kr:
+          - 안산암 합금, 축과 안산암 케이싱을 만드세요. 첫 Create 기계들이 공유하는 기본 부품입니다.
+      tasks:
+        - key: andesite_alloy
+          type: item
+          fields:
+            item:
+              id: create:andesite_alloy
+              count: 1
+        - key: shaft
+          type: item
+          fields:
+            item:
+              id: create:shaft
+              count: 1
+        - key: andesite_casing
+          type: item
+          fields:
+            item:
+              id: create:andesite_casing
+              count: 1
+      rewards: []
+
+    - key: establish_rotational_power
+      position: [2.75, 0.0]
+      icon:
+        id: create:water_wheel
+      title:
+        en_us: Rotation Without Rest
+        ko_kr: 멈추지 않는 회전
+      description:
+        en_us:
+          - Establish continuous rotational power for the press, millstone, and fan. A water wheel is the simplest start, but the layout and power source are yours.
+        ko_kr:
+          - 압착기, 맷돌과 선풍기에 공급할 지속적인 회전 동력을 만드세요. 물레방아가 가장 단순하지만 배치와 동력원은 자유입니다.
+      dependencies:
+        - quest: prepare_create_foundations
+      tasks:
+        - key: powered
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: press_propeller_plates
+      position: [5.5, -1.0]
+      icon:
+        id: create:mechanical_press
+      title:
+        en_us: Press Iron by Machine
+        ko_kr: 철을 기계로 누르다
+      description:
+        en_us:
+          - Spend nine iron ingots on a mechanical press. Use it to press four more ingots into the plates needed for a propeller.
+        ko_kr:
+          - 철괴 아홉 개로 기계식 압착기를 만드세요. 압착기를 사용해 철괴 네 개를 프로펠러에 필요한 철판으로 누르세요.
+      dependencies:
+        - quest: establish_rotational_power
+      tasks:
+        - key: mechanical_press
+          type: item
+          fields:
+            item:
+              id: create:mechanical_press
+              count: 1
+        - key: pressed_plates
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: mill_raw_ore
+      position: [5.5, 1.0]
+      icon:
+        id: create:millstone
+      title:
+        en_us: Crush the Ore
+        ko_kr: 원석을 분쇄하다
+      description:
+        en_us:
+          - Power a millstone and feed it a raw metal chunk. It replaces the first hammering step and produces crushed raw ore.
+        ko_kr:
+          - 맷돌에 회전 동력을 공급하고 금속 원석을 넣으세요. 첫 망치질을 대신해 분쇄된 원석을 생산합니다.
+      dependencies:
+        - quest: establish_rotational_power
+      tasks:
+        - key: crushed_raw_iron
+          type: item
+          fields:
+            item:
+              id: create:crushed_raw_iron
+              count: 1
+      rewards: []
+
+    - key: wash_crushed_ore
+      position: [8.25, 0.0]
+      shape: hexagon
+      size: 1.25
+      icon:
+        id: create:encased_fan
+      title:
+        en_us: Separate with Water and Air
+        ko_kr: 물과 바람으로 선광하다
+      description:
+        en_us:
+          - Build an encased fan with the pressed plates, then blow air through water across the crushed ore.
+          - Each input always yields one dust and has a one-in-three chance to yield another. The 1.33x yield is a long-run average, not a guarantee per item.
+        ko_kr:
+          - 압착한 철판으로 밀폐형 선풍기를 만들고 물을 통과한 바람이 분쇄된 원석을 지나가게 하세요.
+          - 원석 하나마다 가루 하나가 확정되고 3분의 1 확률로 하나가 더 나옵니다. 1.33배는 장기 평균이며 매번 보장되지 않습니다.
+      dependencies:
+        - quest: press_propeller_plates
+        - quest: mill_raw_ore
+      tasks:
+        - key: washed_batch
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: operate_beneficiation_line
+      position: [11.0, 0.0]
+      shape: gear
+      size: 2.0
+      icon:
+        id: create:crushed_raw_iron
+      title:
+        en_us: The First Ore Preparation Line
+        ko_kr: 첫 선광 공정
+      description:
+        en_us:
+          - Connect raw ore input, milling, washing, and dust collection into one running line. Cast the collected dust in the foundry to finish the material flow.
+          - Complete this quest after the line processes a batch without manual hammering between steps.
+        ko_kr:
+          - 원석 투입, 분쇄, 세척과 가루 회수를 하나의 생산선으로 연결하세요. 모은 가루는 주조로에서 주괴로 마무리합니다.
+          - 중간에 손망치를 사용하지 않고 한 묶음을 처리한 뒤 완료하세요.
+      dependencies:
+        - quest: wash_crushed_ore
+      tasks:
+        - key: operated
+          type: checkmark
+          fields: {}
+      rewards: []
+
+    - key: improve_crushing_throughput
+      position: [11.0, 2.25]
+      shape: diamond
+      icon:
+        id: create:crushing_wheel
+      optional: true
+      title:
+        en_us: Same Yield, Faster Flow
+        ko_kr: 같은 수율, 더 빠른 처리
+      description:
+        en_us:
+          - Replace or supplement the millstone with crushing wheels when milling becomes the bottleneck. They keep the same yield but halve the processing time.
+        ko_kr:
+          - 맷돌이 병목이 되면 분쇄 휠로 교체하거나 병렬로 추가하세요. 수율은 같지만 처리시간이 절반으로 줄어듭니다.
+      dependencies:
+        - quest: operate_beneficiation_line
+      tasks:
+        - key: crushing_wheels
+          type: item
+          fields:
+            count: 2
+            item:
+              id: create:crushing_wheel
+              count: 1
+      rewards: []

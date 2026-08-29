@@ -454,4 +454,51 @@
 	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
+	chapter.7D3E53A770C86214.title: "Manual Metallurgy"
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Build a foundry, cast bronze, and produce the iron that will start the first machines."]
+	quest.059E401899D0BEC9.title: "The Furnace Has Limits"
+	quest.059E401899D0BEC9.quest_desc: [
+		"Furnaces and blast furnaces can smelt only copper, tin, and lead ore into ingots. Iron needs a hotter process."
+		"Check EMI, then mark this quest when the rule is clear."
+	]
+	quest.2DB1001C2571F052.title: "Material That Endures Fire"
+	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
+	quest.06FD270BFA730BFB.title: "Hammer and Dust"
+	quest.06FD270BFA730BFB.quest_desc: ["A raw iron chunk yields only half an ingot in the foundry. Crush it with an AllTheOres ore hammer first to preserve a full ingot's worth of metal."]
+	quest.58940E34B20A78FE.title: "The First Foundry"
+	quest.58940E34B20A78FE.quest_desc: [
+		"Build a working foundry with a controller, tank, drain, liquid heating coil, and casting output. Use Productive Metalworks Ponder for the structure."
+		"Heat it and melt one supported metal before completing this quest."
+	]
+	quest.3ED70E0082D6AD41.title: "An Ingot-Shaped Void"
+	quest.3ED70E0082D6AD41.quest_desc: [
+		"Place fire clay on a casting table, then press any ingot or a brick into it. Each fire-clay ingot mold is consumed after casting one ingot."
+		"Prepare four molds for the first bronze batch."
+	]
+	quest.515FFEF6EB2E04DE.title: "The First Alloy"
+	quest.515FFEF6EB2E04DE.quest_desc: ["Melt three copper ingots and one tin ingot together. Pour the 360 mB of molten bronze into four prepared molds."]
+	quest.433DDC33D2847B02.title: "Iron Made by Hand"
+	quest.433DDC33D2847B02.quest_desc: ["Turn iron ore into dust, melt it, and cast thirteen iron ingots. Nine will become a mechanical press and four will become the fan's propeller plates."]
+	chapter.53DEFC335652EF26.title: "Mechanical Ore Preparation"
+	chapter.53DEFC335652EF26.chapter_subtitle: ["Replace hammering with a Create crushing and washing line, then send its dust to the existing foundry."]
+	quest.7B70FAB5843A97BB.title: "An Andesite Machine Frame"
+	quest.7B70FAB5843A97BB.quest_desc: ["Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines."]
+	quest.5A98D653DE7FC857.title: "Rotation Without Rest"
+	quest.5A98D653DE7FC857.quest_desc: ["Establish continuous rotational power for the press, millstone, and fan. A water wheel is the simplest start, but the layout and power source are yours."]
+	quest.2C2A8A6A5951F34B.title: "Press Iron by Machine"
+	quest.2C2A8A6A5951F34B.quest_desc: ["Spend nine iron ingots on a mechanical press. Use it to press four more ingots into the plates needed for a propeller."]
+	quest.07714859DC5F0D5E.title: "Crush the Ore"
+	quest.07714859DC5F0D5E.quest_desc: ["Power a millstone and feed it a raw metal chunk. It replaces the first hammering step and produces crushed raw ore."]
+	quest.04696F917DE35D77.title: "Separate with Water and Air"
+	quest.04696F917DE35D77.quest_desc: [
+		"Build an encased fan with the pressed plates, then blow air through water across the crushed ore."
+		"Each input always yields one dust and has a one-in-three chance to yield another. The 1.33x yield is a long-run average, not a guarantee per item."
+	]
+	quest.6A54C26B4C23681E.title: "The First Ore Preparation Line"
+	quest.6A54C26B4C23681E.quest_desc: [
+		"Connect raw ore input, milling, washing, and dust collection into one running line. Cast the collected dust in the foundry to finish the material flow."
+		"Complete this quest after the line processes a batch without manual hammering between steps."
+	]
+	quest.2DE20396CE4B36C4.title: "Same Yield, Faster Flow"
+	quest.2DE20396CE4B36C4.quest_desc: ["Replace or supplement the millstone with crushing wheels when milling becomes the bottleneck. They keep the same yield but halve the processing time."]
 }
