@@ -6,7 +6,7 @@
 	icon: {
 		id: "create:crushed_raw_iron"
 	}
-	default_quest_shape: "circle"
+	default_quest_shape: "square"
 	default_hide_dependency_lines: false
 	quests: [
 		{
@@ -27,8 +27,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.25d
-			y: 0.0d
+			x: 0.0d
+			y: 2.0d
 			id: "46C704B57AE75DE7"
 			icon: {
 				id: "architects_palette:algal_brick"
@@ -45,11 +45,9 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.5d
-			y: 0.0d
+			x: 0.0d
+			y: 4.0d
 			id: "16D2DFA91C138161"
-			shape: "hexagon"
-			size: 1.25d
 			icon: {
 				id: "create:andesite_alloy"
 			}
@@ -66,8 +64,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.75d
-			y: -1.75d
+			x: -2.0d
+			y: 6.0d
 			id: "780B121CFE44F01A"
 			icon: {
 				id: "create:cogwheel"
@@ -94,8 +92,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.75d
-			y: 1.75d
+			x: 2.0d
+			y: 6.0d
 			id: "0A09F9DE68C46E2D"
 			icon: {
 				id: "create:andesite_casing"
@@ -112,8 +110,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: -1.75d
+			x: -2.0d
+			y: 8.0d
 			id: "6C108AD24ED43AA0"
 			icon: {
 				id: "create:water_wheel"
@@ -130,10 +128,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 11.25d
-			y: -1.75d
+			x: -2.0d
+			y: 10.0d
 			id: "1791DD4DCDFE3BED"
 			shape: "hexagon"
+			size: 1.5d
 			icon: {
 				id: "create:shaft"
 			}
@@ -145,8 +144,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 1.75d
+			x: 2.0d
+			y: 8.0d
 			id: "6E5410D1780EFBB8"
 			icon: {
 				id: "create:mechanical_press"
@@ -166,8 +165,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 11.25d
-			y: 1.75d
+			x: 2.0d
+			y: 10.0d
 			id: "07825EFAEA120371"
 			icon: {
 				id: "create:iron_sheet"
@@ -188,8 +187,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 13.5d
-			y: 1.75d
+			x: 2.0d
+			y: 12.0d
 			id: "59C7A0ADA5804D40"
 			icon: {
 				id: "create:propeller"
@@ -206,8 +205,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 15.75d
-			y: 1.75d
+			x: 2.0d
+			y: 14.0d
 			id: "3F1C3FC33E75350F"
 			icon: {
 				id: "create:encased_fan"
@@ -224,8 +223,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 13.5d
-			y: -1.75d
+			x: -2.0d
+			y: 12.0d
 			id: "51B23D363AF1C93E"
 			icon: {
 				id: "create:millstone"
@@ -242,8 +241,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 15.75d
-			y: -1.75d
+			x: -2.0d
+			y: 14.0d
 			id: "07714859DC5F0D5E"
 			icon: {
 				id: "create:crushed_raw_iron"
@@ -260,8 +259,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 18.5d
-			y: 0.0d
+			x: 0.0d
+			y: 16.0d
 			id: "04696F917DE35D77"
 			shape: "hexagon"
 			size: 1.5d
@@ -283,10 +282,10 @@
 			rewards: [ ]
 		}
 		{
-			x: 21.5d
-			y: 0.0d
+			x: 0.0d
+			y: 18.0d
 			id: "6A54C26B4C23681E"
-			shape: "gear"
+			shape: "hexagon"
 			size: 2.0d
 			icon: {
 				id: "create:crushed_raw_iron"
@@ -310,10 +309,10 @@
 			rewards: [ ]
 		}
 		{
-			x: 21.5d
-			y: 2.75d
+			x: 2.0d
+			y: 20.0d
 			id: "2DE20396CE4B36C4"
-			shape: "diamond"
+			shape: "circle"
 			icon: {
 				id: "create:crushing_wheel"
 			}

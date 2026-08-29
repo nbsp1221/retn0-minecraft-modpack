@@ -42,11 +42,11 @@ hash = "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
-hash = "f25967ec98ce0600c8635ba1f373a8bffed43a7d92d7901bd041d9ae8483656d"
+hash = "f4fdbe962b2d03351e3d2a8c6cf908e61b00767898a4d5e6674ddb3cda957a44"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
-hash = "6887d0862c6b2ba91cf706e2e934cd7166fd2eda33e0bd69338f0df5918a548a"
+hash = "88fddf9b704b38750952e8198a88b63a32b4324ca190c5c8523256601217bce1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"

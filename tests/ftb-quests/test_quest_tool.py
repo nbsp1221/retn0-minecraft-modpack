@@ -593,6 +593,37 @@ class QuestToolTest(unittest.TestCase):
             self.assertEqual(metrics["footprint_per_node"], 1.5)
             self.assertEqual(metrics["mean_nearest_neighbor"], 2.0)
 
+    def test_hidden_dependency_lines_do_not_report_visual_crossings(self):
+        def record(
+            quest_id: str,
+            x: float,
+            y: float,
+            dependencies: list[str],
+            hidden: bool = False,
+        ) -> quest_tool.QuestRecord:
+            return quest_tool.QuestRecord(
+                id=quest_id,
+                chapter_id="chapter",
+                chapter_file="chapter.snbt",
+                x=x,
+                y=y,
+                shape="square",
+                size=1.0,
+                dependencies=dependencies,
+                hide_dependency_lines=hidden,
+                tasks=[],
+                rewards=[],
+            )
+
+        quests = [
+            record("left_top", 0.0, 0.0, []),
+            record("right_top", 2.0, 0.0, []),
+            record("right_bottom", 2.0, 2.0, ["left_top"]),
+            record("left_bottom", 0.0, 2.0, ["right_top"], hidden=True),
+        ]
+
+        self.assertEqual(quest_tool.layout_diagnostics(quests)["edge_crossings"], 0)
+
     def test_yaml_template_loads(self):
         template = (
             ROOT

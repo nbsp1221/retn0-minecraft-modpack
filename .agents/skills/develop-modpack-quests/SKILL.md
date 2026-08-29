@@ -98,6 +98,8 @@ Mechanical validity does not establish design quality. Report evidence, benchmar
 
 Freeze the approved objectives, prerequisites, optionality, real completion states, and reward intent before choosing FTB fields.
 
+Keep one semantic quest key for every FTB quest. Split, merge, add, remove, or reorder semantic prerequisites in the design artifact first; the presentation stage must not invent a quest or dependency to improve detail or geometry.
+
 Read:
 
 - [copy-and-localization.md](references/copy-and-localization.md) for player-facing Korean and English;
@@ -111,6 +113,15 @@ Trace every component, action, and outcome named as required in player-facing co
 Design wording, information hierarchy, coordinates, shapes, sizes, icons, grouping, and line routing to express the semantic graph. These fields may clarify meaning but may not create or remove gameplay dependencies.
 
 Start from [ftb-chapter.example.yaml](assets/ftb-chapter.example.yaml). Preserve released semantic keys and IDs.
+
+Before compilation, require exact graph alignment:
+
+```bash
+uv run python .agents/skills/develop-modpack-quests/scripts/validate_design.py \
+  <chapter-design.yaml> --implementation <ftb-chapter.yaml>
+```
+
+This check must fail on invented or missing quests, changed prerequisites, or changed optionality. Geometry diagnostics remain evidence for review, not automatic quality verdicts.
 
 ### 5. Compile and validate FTB data
 

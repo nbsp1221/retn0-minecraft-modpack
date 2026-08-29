@@ -1,0 +1,283 @@
+schema_version: 1
+artifact: platform-independent-modpack-quest-design
+
+intent_contract:
+  key: create_ore_beneficiation
+  status: approved
+  source: .internal/work-items/0007-develop-basic-metallurgy-quests/chapter-02-intent.yaml
+  required_behaviors:
+    - bootstrap_create_components
+    - establish_rotational_power
+    - mechanize_iron_plate
+    - mechanize_ore_crushing
+    - mechanize_washing
+    - integrate_foundry_output
+
+chapter:
+  key: create_ore_beneficiation
+  working_label: 기계식 선광
+  campaign_role: first_mechanized_process
+  target_players: 2-4인 공유 진행
+  context: 수동 제련소와 광물 망치는 초기 금속을 1배로 생산하지만 원석마다 반복 작업이 필요하다.
+  primary_purpose: 수동으로 만든 철을 Create 설비로 전환하고 분쇄·세척 전처리선을 운전하게 한다.
+  player_promise: 공급된 원석을 평균 1.33배의 제련용 가루로 계속 처리하는 첫 공장을 만든다.
+  entry_state: 초기 일곱 금속을 수동으로 생산할 수 있고 제련소와 철괴 13개를 보유한다.
+  exit_capability: 원석을 분쇄·세척해 평균 1.33배 가루로 만들고 기존 제련소에 투입할 수 있다.
+
+coverage:
+  - {key: algal_blend, subject: 켈프와 점토를 사용하는 조류 혼합물, disposition: quest, target: make_algal_blend, rationale: 버려지기 쉬운 자원을 첫 기계 합금에 연결한다., intent_refs: [bootstrap_create_components]}
+  - {key: algal_brick, subject: 구운 조류 벽돌, disposition: quest, target: fire_algal_brick, rationale: 전용 안산암 합금의 결합재다., intent_refs: [bootstrap_create_components]}
+  - {key: andesite_alloy, subject: 전용 레시피로 만드는 첫 안산암 합금, disposition: quest, target: make_andesite_alloy, rationale: Create 공통 부품의 핵심 재료다., intent_refs: [bootstrap_create_components]}
+  - {key: rotational_parts, subject: 축과 톱니바퀴, disposition: quest, target: learn_rotational_parts, rationale: 동력 전달의 공통 부품이다., intent_refs: [bootstrap_create_components]}
+  - {key: andesite_casing, subject: 안산암 케이싱, disposition: quest, target: make_andesite_casing, rationale: 처리 기계의 공통 구조 재료다., intent_refs: [bootstrap_create_components]}
+  - {key: water_wheel, subject: 물레방아 동력원, disposition: quest, target: build_water_wheel, rationale: 첫 지속 회전 동력원이다., intent_refs: [establish_rotational_power]}
+  - {key: live_power, subject: 실제 작동하는 축 동력선, disposition: quest, target: prove_rotational_power, rationale: 동력원 소유가 아니라 전달 능력을 확인한다., intent_refs: [establish_rotational_power]}
+  - {key: mechanical_press, subject: 철을 투자하는 기계식 압착기, disposition: quest, target: build_mechanical_press, rationale: 첫 기계 가공 설비다., intent_refs: [mechanize_iron_plate]}
+  - {key: iron_sheets, subject: 기계식 압착으로 만드는 철판 네 장, disposition: quest, target: press_iron_sheets, rationale: 선풍기 프로펠러의 실제 입력이다., intent_refs: [mechanize_iron_plate]}
+  - {key: propeller, subject: 철판으로 조립하는 프로펠러, disposition: quest, target: assemble_propeller, rationale: 압착 가지를 세척 장치로 연결한다., intent_refs: [mechanize_iron_plate, mechanize_washing]}
+  - {key: encased_fan, subject: 밀폐형 선풍기, disposition: quest, target: build_encased_fan, rationale: 물과 함께 습식 선광을 수행한다., intent_refs: [mechanize_washing]}
+  - {key: millstone, subject: 원석을 분쇄하는 맷돌, disposition: quest, target: build_millstone, rationale: 수동 광물 망치를 대체하는 첫 처리 기계다., intent_refs: [mechanize_ore_crushing]}
+  - {key: crushed_ore, subject: 맷돌로 만드는 분쇄된 원석, disposition: quest, target: mill_raw_ore, rationale: 세척 공정의 독립적인 입력이다., intent_refs: [mechanize_ore_crushing]}
+  - {key: washed_dust, subject: 물과 바람으로 만드는 평균 1.33배 가루, disposition: quest, target: wash_crushed_ore, rationale: 수율 증가가 발생하는 핵심 공정이다., intent_refs: [mechanize_washing]}
+  - {key: integrated_line, subject: 원석부터 제련소 주괴까지 이어지는 생산선, disposition: quest, target: operate_beneficiation_line, rationale: 두 챕터를 실제 물질 흐름으로 통합한다., intent_refs: [integrate_foundry_output]}
+  - {key: crushing_wheels, subject: 같은 수율로 처리량을 높이는 분쇄 휠, disposition: optional, target: improve_crushing_throughput, rationale: 수율이 아니라 속도를 개선하는 선택형 숙련이다., intent_refs: [mechanize_ore_crushing]}
+  - {key: manual_plate_fallback, subject: IE 망치를 사용한 철판 수동 가공, disposition: reference, target: null, rationale: 합법적인 부트스트랩 대안으로 유지한다., intent_refs: []}
+  - {key: unrelated_create_catalog, subject: 선광에 사용되지 않는 Create 기계 목록, disposition: excluded, target: null, rationale: 첫 생산선과 무관한 모드 체크리스트를 피한다., intent_refs: []}
+
+experience_model:
+  rule_or_constraint: 광물 망치는 원석 1개를 가루 1개로 만들지만 Create 분쇄·세척은 중간 수동 작업 없이 평균 1.33배 가루를 생산한다.
+  expected_behavior: 플레이어는 수동 철을 동력, 압착기, 맷돌과 선풍기에 투자하고 하나의 전처리선을 연결한다.
+  intended_experience: 수동 공정을 더 높은 처리량과 수율의 기계 공정으로 발전시킨다고 이해한다.
+  falsifier: 플레이어가 기계를 한 번 제작한 뒤 광물 망치만 계속 사용하거나 연결되지 않은 기계를 완전 자동화로 판단한다.
+
+quests:
+  - key: make_algal_blend
+    working_label: 다시 쓰는 켈프
+    role: teach
+    player_goal: 켈프와 점토로 조류 혼합물을 만든다.
+    purpose: 첫 기계 합금에 쓰이는 재활용 자원을 소개한다.
+    prerequisites: []
+    prerequisite_reasons: {}
+    guidance: {prescribed: 조류 혼합물을 만든다., suggested: 해안 자원을 모은다., open: 켈프 확보 방식.}
+    completion_requirement: 조류 혼합물을 반복 제작할 수 있다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [custom algal blend recipe], benchmark_pattern: 실제 변환 사슬의 첫 입력}
+    playtest_hypothesis: 켈프를 장식물이 아니라 산업 재료로 인식한다.
+  - key: fire_algal_brick
+    working_label: 조류 결합재 굽기
+    role: guided_practice
+    player_goal: 조류 혼합물을 조류 벽돌로 굽는다.
+    purpose: 안산암 합금의 안정된 결합재를 만든다.
+    prerequisites: [make_algal_blend]
+    prerequisite_reasons: {make_algal_blend: 조류 벽돌의 입력이다.}
+    guidance: {prescribed: 조류 벽돌을 굽는다., suggested: 합금에 쓸 묶음을 준비한다., open: 연료.}
+    completion_requirement: 조류 벽돌을 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [algal brick smelting recipe], benchmark_pattern: CABIN의 짧은 재료 변환 사슬}
+    playtest_hypothesis: 구운 결합재가 다음 합금으로 이어짐을 이해한다.
+  - key: make_andesite_alloy
+    working_label: 첫 기계 합금
+    role: guided_practice
+    player_goal: 조류 벽돌과 안산암으로 안산암 합금을 만든다.
+    purpose: 이 팩의 전용 Create 진입 레시피를 가르친다.
+    prerequisites: [fire_algal_brick]
+    prerequisite_reasons: {fire_algal_brick: 전용 합금 레시피의 결합재다.}
+    guidance: {prescribed: 안산암 합금 두 개를 만든다., suggested: 이후 설비 분량을 더 준비한다., open: 수동 또는 이후 혼합기 생산.}
+    completion_requirement: 전용 안산암 합금 경로를 사용할 수 있다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 합금 지급은 전용 레시피 학습을 제거한다.}
+    evidence: {facts_required: [custom andesite alloy recipe], benchmark_pattern: 팩 전용 공정을 독립적으로 소개}
+    playtest_hypothesis: 합금을 임의 게이트가 아니라 공통 기계 재료로 이해한다.
+  - key: learn_rotational_parts
+    working_label: 회전을 전달하는 부품
+    role: teach
+    player_goal: 축과 톱니바퀴를 만든다.
+    purpose: Create의 회전 전달 언어를 소개한다.
+    prerequisites: [make_andesite_alloy]
+    prerequisite_reasons: {make_andesite_alloy: 회전 부품 제작의 공통 금속이다.}
+    guidance: {prescribed: 축과 톱니바퀴를 만든다., suggested: 회전 방향 변화를 확인한다., open: 제작량.}
+    completion_requirement: 회전 동력을 기계까지 전달할 부품을 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create shaft and cogwheel recipes], benchmark_pattern: 공통 기계 어휘 소개}
+    playtest_hypothesis: 축과 톱니를 장식이 아니라 동력 전달 부품으로 이해한다.
+  - key: make_andesite_casing
+    working_label: 기계 뼈대 만들기
+    role: teach
+    player_goal: 안산암 케이싱을 만든다.
+    purpose: 처리 기계의 공통 구조 재료를 소개한다.
+    prerequisites: [make_andesite_alloy]
+    prerequisite_reasons: {make_andesite_alloy: 케이싱을 만드는 핵심 합금이다.}
+    guidance: {prescribed: 안산암 케이싱을 만든다., suggested: 여러 기계 분량을 준비한다., open: 목재 종류.}
+    completion_requirement: 안산암 케이싱을 반복 제작할 수 있다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create andesite casing recipe], benchmark_pattern: 공통 구조 재료 소개}
+    playtest_hypothesis: 케이싱이 여러 처리 기계에 재사용됨을 이해한다.
+  - key: build_water_wheel
+    working_label: 흐르는 물의 힘
+    role: guided_practice
+    player_goal: 물레방아를 만든다.
+    purpose: 첫 지속 회전 동력원을 구축한다.
+    prerequisites: [learn_rotational_parts]
+    prerequisite_reasons: {learn_rotational_parts: 동력을 전달할 회전 부품이 필요하다.}
+    guidance: {prescribed: 물레방아를 만든다., suggested: 축을 연결할 공간을 둔다., open: 수로와 외관.}
+    completion_requirement: 지속 회전 동력원을 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create water wheel recipe], benchmark_pattern: 공통 동력원을 처리 기계보다 먼저 구축}
+    playtest_hypothesis: 수동 크랭크와 지속 동력의 차이를 이해한다.
+  - key: prove_rotational_power
+    working_label: 살아 있는 축선
+    role: guided_practice
+    player_goal: 물레방아의 회전을 축선으로 전달한다.
+    purpose: 동력원 소유가 아니라 실제 전달 능력을 확인한다.
+    prerequisites: [build_water_wheel]
+    prerequisite_reasons: {build_water_wheel: 축선에 공급할 지속 동력원이다.}
+    guidance: {prescribed: 회전하는 축선을 만든다., suggested: 응력 여유를 확인한다., open: 방향과 속도 조절.}
+    completion_requirement: 이후 처리 기계에 회전 동력을 공급할 수 있다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create rotational power behavior], benchmark_pattern: 소유 대신 작동 capability 확인}
+    playtest_hypothesis: 회전 방향과 응력 부족을 진단할 수 있다.
+  - key: build_mechanical_press
+    working_label: 철을 압착기에 투자하다
+    role: guided_practice
+    player_goal: 안산암 케이싱과 회전 부품으로 기계식 압착기를 만든다.
+    purpose: 수동 철을 첫 기계 가공 설비로 전환한다.
+    prerequisites: [make_andesite_casing, learn_rotational_parts]
+    prerequisite_reasons: {make_andesite_casing: 압착기의 구조 재료다., learn_rotational_parts: 압착기의 회전 부품이다.}
+    guidance: {prescribed: 기계식 압착기를 만든다., suggested: 축선 가까이 둔다., open: 입력과 출력 배치.}
+    completion_requirement: 철판을 생산할 압착기를 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 압착기 지급은 첫 설비 투자를 제거한다.}
+    evidence: {facts_required: [mechanical press recipe], benchmark_pattern: 이전 챕터 산출물을 첫 기계에 투자}
+    playtest_hypothesis: 압착기를 일회성 체크가 아니라 판재 기반 시설로 인식한다.
+  - key: press_iron_sheets
+    working_label: 철판 네 장 누르기
+    role: guided_practice
+    player_goal: 작동 압착기로 철판 네 장을 만든다.
+    purpose: 프로펠러에 필요한 첫 기계 가공을 수행한다.
+    prerequisites: [build_mechanical_press, prove_rotational_power]
+    prerequisite_reasons: {build_mechanical_press: 철판 가공 설비다., prove_rotational_power: 압착기를 실제로 운전할 동력이다.}
+    guidance: {prescribed: 철판 네 장을 압착한다., suggested: 프로펠러용으로 보관한다., open: 투입과 회수 방식.}
+    completion_requirement: 기계식 압착으로 철판을 반복 생산할 수 있다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 철판 지급은 기계 가공을 건너뛴다.}
+    evidence: {facts_required: [iron sheet pressing recipe], benchmark_pattern: 첫 기계가 다음 장치의 실제 입력을 생산}
+    playtest_hypothesis: 철판이 선풍기 제작으로 이어짐을 이해한다.
+  - key: assemble_propeller
+    working_label: 프로펠러 조립
+    role: guided_practice
+    player_goal: 철판 네 장으로 프로펠러를 만든다.
+    purpose: 압착 가지를 세척 장치 제작으로 연결한다.
+    prerequisites: [press_iron_sheets]
+    prerequisite_reasons: {press_iron_sheets: 프로펠러의 철판 입력을 제공한다.}
+    guidance: {prescribed: 프로펠러를 만든다., suggested: 선풍기 재료를 함께 준비한다., open: 제작 시점.}
+    completion_requirement: 밀폐형 선풍기의 핵심 부품을 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create propeller recipe], benchmark_pattern: 중간 산출물이 다음 설비에 소비됨}
+    playtest_hypothesis: 압착 공정과 세척 설비의 인과를 이해한다.
+  - key: build_encased_fan
+    working_label: 세척 선풍기 만들기
+    role: guided_practice
+    player_goal: 프로펠러로 밀폐형 선풍기를 만든다.
+    purpose: 습식 선광에 필요한 공기 흐름을 준비한다.
+    prerequisites: [assemble_propeller]
+    prerequisite_reasons: {assemble_propeller: 밀폐형 선풍기의 핵심 부품이다.}
+    guidance: {prescribed: 밀폐형 선풍기를 만든다., suggested: 물을 통과할 작업 공간을 둔다., open: 설치 방향.}
+    completion_requirement: 세척에 사용할 선풍기를 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 없음}
+    evidence: {facts_required: [Create encased fan recipe], benchmark_pattern: 처리 장치 구축}
+    playtest_hypothesis: 선풍기가 단순 이동이 아니라 세척 공정에 쓰임을 이해한다.
+  - key: build_millstone
+    working_label: 광석 맷돌 만들기
+    role: guided_practice
+    player_goal: 회전 동력으로 운전할 맷돌을 만든다.
+    purpose: 수동 광물 망치를 대체하는 첫 분쇄 기계를 준비한다.
+    prerequisites: [prove_rotational_power]
+    prerequisite_reasons: {prove_rotational_power: 맷돌을 계속 운전할 회전 동력이 필요하다.}
+    guidance: {prescribed: 맷돌을 만들고 축선에 연결한다., suggested: 투입과 회수 공간을 둔다., open: 기계 배치.}
+    completion_requirement: 원석을 처리할 작동 가능한 맷돌을 확보한다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 맷돌 지급은 첫 분쇄 설비를 제거한다.}
+    evidence: {facts_required: [Create millstone recipe and power behavior], benchmark_pattern: 수동 변환을 대체하는 기계 준비}
+    playtest_hypothesis: 맷돌을 수동 망치의 기계적 대체로 이해한다.
+  - key: mill_raw_ore
+    working_label: 원석을 분쇄하다
+    role: guided_practice
+    player_goal: 맷돌로 원석을 분쇄된 원석으로 만든다.
+    purpose: 세척 입력을 만드는 독립적인 기계 변환을 가르친다.
+    prerequisites: [build_millstone]
+    prerequisite_reasons: {build_millstone: 원석 분쇄 설비다.}
+    guidance: {prescribed: 초기 금속 원석을 맷돌로 분쇄한다., suggested: 철을 대표 금속으로 사용한다., open: 금속과 운송 방식.}
+    completion_requirement: 원석이 손망치 없이 반복 분쇄된다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 분쇄 원석 지급은 기계 운전을 증명하지 않는다.}
+    evidence: {facts_required: [initial metal milling recipes], benchmark_pattern: 독립 변환을 별도 학습 단위로 유지}
+    playtest_hypothesis: 맷돌의 투입과 회수 병목을 식별한다.
+  - key: wash_crushed_ore
+    working_label: 물과 바람으로 선광하다
+    role: guided_practice
+    player_goal: 선풍기와 물로 분쇄된 원석을 평균 1.33배 가루로 세척한다.
+    purpose: 두 생산 가지를 수율 증가 공정에서 합류시킨다.
+    prerequisites: [build_encased_fan, mill_raw_ore]
+    prerequisite_reasons: {build_encased_fan: 세척의 공기 흐름을 제공한다., mill_raw_ore: 세척 입력인 분쇄 원석을 제공한다.}
+    guidance: {prescribed: 분쇄 원석을 물과 바람으로 세척한다., suggested: 여러 입력에서 추가 가루를 관찰한다., open: 공간과 운송 방식.}
+    completion_requirement: 분쇄 원석이 수동 조작 없이 평균 1.33배 가루로 처리된다.
+    required: true
+    reward: {purpose: none, intent: null, balance_risk: 추가 가루 지급은 확률 공정을 왜곡한다.}
+    evidence: {facts_required: [splashing dust plus one-third bonus], benchmark_pattern: 독립 가지가 핵심 변환에 합류}
+    playtest_hypothesis: 1.33배가 장기 평균이며 세척이 보너스를 만든다고 이해한다.
+  - key: operate_beneficiation_line
+    working_label: 첫 선광 공정
+    role: integrate
+    player_goal: 원석 투입부터 가루와 제련소 주괴까지 전체 과정을 운전한다.
+    purpose: 기계 소유가 아니라 두 챕터가 연결된 생산 능력을 증명한다.
+    prerequisites: [wash_crushed_ore]
+    prerequisite_reasons: {wash_crushed_ore: 연결 생산선의 핵심 전처리 출력이다.}
+    guidance: {prescribed: 원석이 분쇄·세척·제련되어 주괴가 되는 과정을 운전한다., suggested: 실제 사용할 금속 묶음을 처리한다., open: 운송과 버퍼와 팀 분담.}
+    completion_requirement: 원석부터 가루까지 수동 중간 변환 없이 작동하고 가루가 주괴로 주조된다.
+    required: true
+    reward: {purpose: capability_celebration, intent: 다음 시대를 대신하지 않는 기념 보상., balance_risk: 금속이나 다음 기계 지급은 생산선 수요를 약화한다.}
+    evidence: {facts_required: [raw-to-crushed-to-dust-to-ingot path], benchmark_pattern: 독립 공정이 실제 소비되는 통합 프로젝트}
+    playtest_hypothesis: 생산선을 일회성 튜토리얼이 아니라 기본 인프라로 계속 사용한다.
+  - key: improve_crushing_throughput
+    working_label: 같은 수율, 더 빠른 처리
+    role: optional
+    player_goal: 분쇄 휠로 같은 분쇄 수율을 더 빠르게 처리한다.
+    purpose: 상위 설비가 수율 대신 처리량을 개선할 수 있음을 보여준다.
+    prerequisites: [operate_beneficiation_line]
+    prerequisite_reasons: {operate_beneficiation_line: 기본 맷돌 생산선의 병목을 먼저 경험한다.}
+    guidance: {prescribed: 분쇄 휠을 생산선에 투입한다., suggested: 병목이 느껴질 때 투자한다., open: 교체 또는 병렬 운용.}
+    completion_requirement: 분쇄 휠이 맷돌보다 빠르게 같은 출력을 만든다.
+    required: false
+    reward: {purpose: none, intent: null, balance_risk: 분쇄 휠 지급은 선택형 투자를 제거한다.}
+    evidence: {facts_required: [millstone and crushing wheel processing times], benchmark_pattern: 필수 수율과 선택형 처리량 향상 분리}
+    playtest_hypothesis: 실제 병목을 경험한 경우에만 분쇄 휠을 가치 있게 느낀다.
+
+benchmarks:
+  - pack: CABIN
+    artifact: .cache/ftb-quests-corpus/cabin/config/ftbquests/quests/chapters/stage_1.snbt
+    revision: 10bf2d88cc072851ebe45acaf5a56c879a601bb8
+    chapter: Stage 1
+    quest_refs: [608BF7BE3CB666F3, 729FB5DD07C234E8, 72BE175C83834838, 32786E9D145FFE25, 73FCA432DEFC1DED]
+    transfer: 원료와 실제 변환을 상세 퀘스트로 보존하면서 공정 사슬과 합류점을 명확히 보여준다.
+    limits: CABIN의 Andesite Machine 게이트와 전체 Stage 1 공장은 가져오지 않는다.
+
+quality_state: {evidence: reviewed, benchmark: reviewed, playtest: untested}
+review:
+  contract_gate: passed
+  coverage_gate: passed
+  causal_gate: passed
+  journey_gate: passed
+  quest_purpose_gate: passed
+  semantic_graph_gate: passed
+  completion_gate: passed
+  reward_gate: passed
+  evidence_gate: passed
+  platform_neutrality_gate: passed

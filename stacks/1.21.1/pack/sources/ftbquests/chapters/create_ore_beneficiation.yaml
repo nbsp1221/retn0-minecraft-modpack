@@ -9,7 +9,7 @@ chapter:
   order_index: 1
   icon:
     id: create:crushed_raw_iron
-  default_quest_shape: circle
+  default_quest_shape: square
   title:
     en_us: Mechanical Ore Preparation
     ko_kr: 기계식 선광
@@ -39,7 +39,7 @@ chapter:
       rewards: []
 
     - key: fire_algal_brick
-      position: [2.25, 0.0]
+      position: [0.0, 2.0]
       icon:
         id: architects_palette:algal_brick
       title:
@@ -62,9 +62,7 @@ chapter:
       rewards: []
 
     - key: make_andesite_alloy
-      position: [4.5, 0.0]
-      shape: hexagon
-      size: 1.25
+      position: [0.0, 4.0]
       icon:
         id: create:andesite_alloy
       title:
@@ -90,7 +88,7 @@ chapter:
       rewards: []
 
     - key: learn_rotational_parts
-      position: [6.75, -1.75]
+      position: [-2.0, 6.0]
       icon:
         id: create:cogwheel
       title:
@@ -119,7 +117,7 @@ chapter:
       rewards: []
 
     - key: make_andesite_casing
-      position: [6.75, 1.75]
+      position: [2.0, 6.0]
       icon:
         id: create:andesite_casing
       title:
@@ -142,7 +140,7 @@ chapter:
       rewards: []
 
     - key: build_water_wheel
-      position: [9.0, -1.75]
+      position: [-2.0, 8.0]
       icon:
         id: create:water_wheel
       title:
@@ -165,8 +163,9 @@ chapter:
       rewards: []
 
     - key: prove_rotational_power
-      position: [11.25, -1.75]
+      position: [-2.0, 10.0]
       shape: hexagon
+      size: 1.5
       icon:
         id: create:shaft
       title:
@@ -186,7 +185,7 @@ chapter:
       rewards: []
 
     - key: build_mechanical_press
-      position: [9.0, 1.75]
+      position: [2.0, 8.0]
       icon:
         id: create:mechanical_press
       title:
@@ -210,7 +209,7 @@ chapter:
       rewards: []
 
     - key: press_iron_sheets
-      position: [11.25, 1.75]
+      position: [2.0, 10.0]
       icon:
         id: create:iron_sheet
       title:
@@ -235,7 +234,7 @@ chapter:
       rewards: []
 
     - key: assemble_propeller
-      position: [13.5, 1.75]
+      position: [2.0, 12.0]
       icon:
         id: create:propeller
       title:
@@ -258,7 +257,7 @@ chapter:
       rewards: []
 
     - key: build_encased_fan
-      position: [15.75, 1.75]
+      position: [2.0, 14.0]
       icon:
         id: create:encased_fan
       title:
@@ -281,7 +280,7 @@ chapter:
       rewards: []
 
     - key: build_millstone
-      position: [13.5, -1.75]
+      position: [-2.0, 12.0]
       icon:
         id: create:millstone
       title:
@@ -304,7 +303,7 @@ chapter:
       rewards: []
 
     - key: mill_raw_ore
-      position: [15.75, -1.75]
+      position: [-2.0, 14.0]
       icon:
         id: create:crushed_raw_iron
       title:
@@ -329,7 +328,7 @@ chapter:
       rewards: []
 
     - key: wash_crushed_ore
-      position: [18.5, 0.0]
+      position: [0.0, 16.0]
       shape: hexagon
       size: 1.5
       icon:
@@ -357,8 +356,8 @@ chapter:
       rewards: []
 
     - key: operate_beneficiation_line
-      position: [21.5, 0.0]
-      shape: gear
+      position: [0.0, 18.0]
+      shape: hexagon
       size: 2.0
       icon:
         id: create:crushed_raw_iron
@@ -388,8 +387,8 @@ chapter:
       rewards: []
 
     - key: improve_crushing_throughput
-      position: [21.5, 2.75]
-      shape: diamond
+      position: [2.0, 20.0]
+      shape: circle
       icon:
         id: create:crushing_wheel
       optional: true

@@ -275,6 +275,88 @@ def validate_design(document: object) -> None:
     reject_platform_fields(root)
 
 
+def validate_implementation_alignment(design_document: object, implementation_document: object) -> None:
+    """Require the FTB authoring graph to preserve the approved semantic graph exactly."""
+    validate_design(design_document)
+    design = require_mapping(design_document, "design")
+    implementation = require_mapping(implementation_document, "implementation")
+    implementation_chapter = require_mapping(
+        implementation.get("chapter"), "implementation.chapter"
+    )
+    implementation_key = require_text(
+        implementation_chapter.get("key"), "implementation.chapter.key"
+    )
+    design_chapter = require_mapping(design["chapter"], "design.chapter")
+    if implementation_key != design_chapter["key"]:
+        raise ValidationError(
+            "implementation.chapter.key must match design.chapter.key"
+        )
+
+    design_quests = {
+        require_text(quest["key"], f"design.quests[{index}].key"): quest
+        for index, quest in enumerate(require_list(design["quests"], "design.quests"))
+    }
+    implementation_quests: dict[str, Mapping[str, object]] = {}
+    for index, raw_quest in enumerate(
+        require_list(implementation_chapter.get("quests"), "implementation.chapter.quests")
+    ):
+        quest = require_mapping(raw_quest, f"implementation.chapter.quests[{index}]")
+        key = require_text(quest.get("key"), f"implementation.chapter.quests[{index}].key")
+        if key in implementation_quests:
+            raise ValidationError(f"duplicate implementation quest key: {key}")
+        implementation_quests[key] = quest
+
+    missing = set(design_quests) - set(implementation_quests)
+    extra = set(implementation_quests) - set(design_quests)
+    if missing:
+        raise ValidationError(
+            f"implementation is missing semantic quests: {', '.join(sorted(missing))}"
+        )
+    if extra:
+        raise ValidationError(
+            f"implementation invents quests absent from semantic design: {', '.join(sorted(extra))}"
+        )
+
+    for key, design_quest in design_quests.items():
+        implementation_quest = implementation_quests[key]
+        design_dependencies = set(
+            require_list(design_quest["prerequisites"], f"design.quests.{key}.prerequisites")
+        )
+        implementation_dependencies: set[str] = set()
+        for index, raw_dependency in enumerate(
+            implementation_quest.get("dependencies", [])
+        ):
+            dependency = require_mapping(
+                raw_dependency,
+                f"implementation.chapter.quests.{key}.dependencies[{index}]",
+            )
+            implementation_dependencies.add(
+                require_text(
+                    dependency.get("quest"),
+                    f"implementation.chapter.quests.{key}.dependencies[{index}].quest",
+                )
+            )
+        if implementation_dependencies != design_dependencies:
+            added = implementation_dependencies - design_dependencies
+            removed = design_dependencies - implementation_dependencies
+            details = []
+            if added:
+                details.append(f"added {', '.join(sorted(added))}")
+            if removed:
+                details.append(f"removed {', '.join(sorted(removed))}")
+            raise ValidationError(
+                f"implementation dependency drift for {key}: {'; '.join(details)}"
+            )
+
+        expected_optional = not bool(design_quest["required"])
+        actual_optional = implementation_quest.get("optional", False)
+        if actual_optional is not expected_optional:
+            raise ValidationError(
+                f"implementation optionality drift for {key}: "
+                f"expected optional={expected_optional}, got {actual_optional}"
+            )
+
+
 def load_yaml(path: Path) -> object:
     try:
         return yaml.safe_load(path.read_text(encoding="utf-8"))
@@ -285,13 +367,22 @@ def load_yaml(path: Path) -> object:
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("design", type=Path)
+    parser.add_argument(
+        "--implementation",
+        type=Path,
+        help="FTB authoring YAML whose quest keys, optionality, and dependencies must match",
+    )
     args = parser.parse_args()
     try:
-        validate_design(load_yaml(args.design))
+        design = load_yaml(args.design)
+        validate_design(design)
+        if args.implementation is not None:
+            validate_implementation_alignment(design, load_yaml(args.implementation))
     except (OSError, ValidationError) as error:
         print(f"FAIL: {error}", file=sys.stderr)
         return 1
-    print(f"PASS (mechanical only): {args.design}")
+    suffix = f" -> {args.implementation}" if args.implementation else ""
+    print(f"PASS (mechanical only): {args.design}{suffix}")
     return 0
 
 

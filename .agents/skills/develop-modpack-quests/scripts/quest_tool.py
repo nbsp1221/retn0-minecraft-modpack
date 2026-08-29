@@ -1664,6 +1664,8 @@ def layout_diagnostics(quests: list[QuestRecord]) -> dict[str, int]:
     quest_by_id = {quest.id: quest for quest in quests}
     segments = []
     for quest in quests:
+        if quest.hide_dependency_lines:
+            continue
         for dependency in quest.dependencies:
             parent = quest_by_id.get(dependency)
             if parent is not None and dependency not in quest.control_points:

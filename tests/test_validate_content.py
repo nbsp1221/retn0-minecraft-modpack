@@ -8,6 +8,7 @@ import sys
 import tempfile
 import unittest
 from pathlib import Path
+from unittest.mock import patch
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -22,6 +23,34 @@ SPEC.loader.exec_module(validate_content)
 
 
 class ValidateContentTest(unittest.TestCase):
+    def test_quest_source_validation_runs_alignment_for_current_design_schema(self):
+        with tempfile.TemporaryDirectory() as parent:
+            pack = Path(parent)
+            source = pack / "sources" / "ftbquests" / "chapters" / "test.yaml"
+            design = pack / "sources" / "ftbquests" / "designs" / "test.yaml"
+            quests = pack / "config" / "ftbquests" / "quests"
+            source.parent.mkdir(parents=True)
+            design.parent.mkdir(parents=True)
+            quests.mkdir(parents=True)
+            source.write_text("chapter: {key: test, quests: []}\n")
+            design.write_text(
+                "artifact: platform-independent-modpack-quest-design\n"
+            )
+            errors: list[str] = []
+
+            with patch.object(validate_content.subprocess, "run") as run:
+                run.return_value.returncode = 1
+                run.return_value.stderr = "FAIL: dependency drift"
+                run.return_value.stdout = ""
+                validate_content.validate_quest_sources(pack, quests, errors)
+
+            alignment_command = run.call_args_list[0].args[0]
+            self.assertIn(str(validate_content.QUEST_DESIGN_VALIDATOR), alignment_command)
+            self.assertIn("--implementation", alignment_command)
+            self.assertTrue(
+                any("quest design alignment failed" in error for error in errors)
+            )
+
     def test_rejects_invalid_progression_contract(self):
         with tempfile.TemporaryDirectory() as parent:
             pack = Path(parent)

@@ -9,7 +9,7 @@ chapter:
   order_index: 0
   icon:
     id: productivemetalworks:black_foundry_controller
-  default_quest_shape: circle
+  default_quest_shape: square
   title:
     en_us: Manual Metallurgy
     ko_kr: 수동 야금
@@ -19,8 +19,8 @@ chapter:
   quests:
     - key: recognize_furnace_boundary
       position: [0.0, 0.0]
-      shape: octagon
-      size: 1.5
+      shape: hexagon
+      size: 2.0
       icon:
         id: minecraft:furnace
       title:
@@ -40,7 +40,7 @@ chapter:
       rewards: []
 
     - key: make_fire_clay
-      position: [2.25, 0.0]
+      position: [0.0, 2.0]
       icon:
         id: productivemetalworks:fire_clay
       title:
@@ -63,7 +63,7 @@ chapter:
       rewards: []
 
     - key: fire_refractory_bricks
-      position: [4.5, 0.0]
+      position: [0.0, 4.0]
       icon:
         id: productivemetalworks:fire_brick
       title:
@@ -92,7 +92,9 @@ chapter:
       rewards: []
 
     - key: craft_foundry_controller
-      position: [6.75, -4.0]
+      position: [-4.0, 6.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: productivemetalworks:black_foundry_controller
       title:
@@ -115,7 +117,9 @@ chapter:
       rewards: []
 
     - key: craft_heating_coil
-      position: [6.75, -2.0]
+      position: [-2.0, 6.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: productivemetalworks:liquid_heating_coil
       title:
@@ -138,7 +142,9 @@ chapter:
       rewards: []
 
     - key: craft_fuel_tank
-      position: [6.75, 0.0]
+      position: [0.0, 6.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: productivemetalworks:black_foundry_tank
       title:
@@ -167,7 +173,9 @@ chapter:
       rewards: []
 
     - key: craft_drain_and_tap
-      position: [6.75, 2.0]
+      position: [2.0, 6.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: productivemetalworks:black_foundry_drain
       title:
@@ -196,7 +204,9 @@ chapter:
       rewards: []
 
     - key: craft_casting_table
-      position: [6.75, 4.0]
+      position: [4.0, 6.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: productivemetalworks:casting_table
       title:
@@ -219,9 +229,9 @@ chapter:
       rewards: []
 
     - key: operate_first_foundry
-      position: [10.0, 0.0]
+      position: [0.0, 8.0]
       shape: hexagon
-      size: 1.5
+      size: 2.0
       icon:
         id: productivemetalworks:black_foundry_controller
       title:
@@ -247,7 +257,7 @@ chapter:
       rewards: []
 
     - key: stamp_consumable_mold
-      position: [10.0, 4.0]
+      position: [4.0, 8.0]
       icon:
         id: kubejs:ingot_fire_clay_mold
       title:
@@ -273,9 +283,7 @@ chapter:
       rewards: []
 
     - key: cast_first_bronze
-      position: [13.0, 2.0]
-      shape: hexagon
-      size: 1.25
+      position: [2.0, 10.0]
       icon:
         id: alltheores:bronze_ingot
       title:
@@ -302,7 +310,9 @@ chapter:
       rewards: []
 
     - key: hammer_iron_to_dust
-      position: [13.0, -2.0]
+      position: [-2.0, 10.0]
+      fields:
+        hide_dependency_lines: true
       icon:
         id: alltheores:copper_ore_hammer
       title:
@@ -316,10 +326,7 @@ chapter:
           - 철 원석을 그대로 녹이면 주괴 반 개분인 45 mB만 남습니다. 철 원석과 AllTheOres 광물 망치를 조합해 철 가루를 만드세요. 가루 하나는 주괴 한 개분인 90 mB가 됩니다.
           - 망치는 한 번에 사라지지 않고 내구도가 소모됩니다.
       dependencies:
-        - quest: fire_refractory_bricks
-          control_points:
-            - [4.5, -5.5]
-            - [13.0, -5.5]
+        - quest: recognize_furnace_boundary
       tasks:
         - key: iron_dust
           type: item
@@ -330,8 +337,8 @@ chapter:
       rewards: []
 
     - key: cast_create_entry_iron
-      position: [16.0, 0.0]
-      shape: gear
+      position: [0.0, 12.0]
+      shape: hexagon
       size: 2.0
       icon:
         id: minecraft:iron_ingot

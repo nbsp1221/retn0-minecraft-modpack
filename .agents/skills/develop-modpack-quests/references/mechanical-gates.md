@@ -14,6 +14,7 @@ Require all of the following before installation:
 6. Tasks and rewards have valid IDs, non-empty types, and supported field encodings.
 7. Every dependency control-point entry refers to an actual dependency and contains exactly four doubles.
 8. A semantic inspection report matches the explicit caller-authored intent.
+9. Every FTB quest key, dependency, and optional flag exactly matches the approved semantic design artifact.
 
 Node overlaps, line crossings, edge lengths, clusters, visual hierarchy, and benchmark similarity are design concerns owned by the calling agent. The tool may report geometry and render an approximate preview, but those diagnostics are not mechanical pass/fail gates.
 

@@ -28,6 +28,14 @@ QUEST_TOOL = (
     / "scripts"
     / "quest_tool.py"
 )
+QUEST_DESIGN_VALIDATOR = (
+    REPOSITORY
+    / ".agents"
+    / "skills"
+    / "develop-modpack-quests"
+    / "scripts"
+    / "validate_design.py"
+)
 METALLURGY_TOOL = REPOSITORY / "scripts" / "sync-metallurgy-contract.py"
 
 
@@ -199,6 +207,30 @@ def validate_quest_sources(root: Path, quests: Path, errors: list[str]) -> int:
     sources = sorted((root / "sources" / "ftbquests" / "chapters").glob("*.yaml"))
     current = tree_hashes(quests)
     for source in sources:
+        design = root / "sources" / "ftbquests" / "designs" / source.name
+        if design.is_file() and "platform-independent-modpack-quest-design" in design.read_text(
+            encoding="utf-8"
+        ):
+            alignment = subprocess.run(
+                [
+                    "uv",
+                    "run",
+                    "python",
+                    str(QUEST_DESIGN_VALIDATOR),
+                    str(design),
+                    "--implementation",
+                    str(source),
+                ],
+                cwd=REPOSITORY,
+                capture_output=True,
+                text=True,
+                check=False,
+            )
+            record_quest_tool_failure(
+                f"quest design alignment failed ({source.relative_to(root)})",
+                alignment,
+                errors,
+            )
         with tempfile.TemporaryDirectory(prefix="retn0-ftbq-source-") as parent:
             output = Path(parent) / "quests"
             result = quest_tool(

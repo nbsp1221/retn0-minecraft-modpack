@@ -22,8 +22,55 @@ class ValidateQuestDesignTests(unittest.TestCase):
     def load_example(self) -> dict:
         return yaml.safe_load(EXAMPLE.read_text(encoding="utf-8"))
 
+    def implementation_for(self, design: dict) -> dict:
+        return {
+            "chapter": {
+                "key": design["chapter"]["key"],
+                "quests": [
+                    {
+                        "key": quest["key"],
+                        "optional": not quest["required"],
+                        "dependencies": [
+                            {"quest": prerequisite}
+                            for prerequisite in quest["prerequisites"]
+                        ],
+                    }
+                    for quest in design["quests"]
+                ],
+            }
+        }
+
     def test_example_is_valid(self) -> None:
         MODULE.validate_design(self.load_example())
+
+    def test_matching_implementation_is_valid(self) -> None:
+        design = self.load_example()
+        MODULE.validate_implementation_alignment(
+            design, self.implementation_for(design)
+        )
+
+    def test_implementation_cannot_invent_quest(self) -> None:
+        design = self.load_example()
+        implementation = self.implementation_for(design)
+        implementation["chapter"]["quests"].append(
+            {"key": "invented", "dependencies": []}
+        )
+        with self.assertRaisesRegex(MODULE.ValidationError, "invents quests"):
+            MODULE.validate_implementation_alignment(design, implementation)
+
+    def test_implementation_dependency_drift_is_rejected(self) -> None:
+        design = self.load_example()
+        implementation = self.implementation_for(design)
+        implementation["chapter"]["quests"][1]["dependencies"] = []
+        with self.assertRaisesRegex(MODULE.ValidationError, "dependency drift"):
+            MODULE.validate_implementation_alignment(design, implementation)
+
+    def test_implementation_optionality_drift_is_rejected(self) -> None:
+        design = self.load_example()
+        implementation = self.implementation_for(design)
+        implementation["chapter"]["quests"][0]["optional"] = True
+        with self.assertRaisesRegex(MODULE.ValidationError, "optionality drift"):
+            MODULE.validate_implementation_alignment(design, implementation)
 
     def test_intent_template_defaults_to_draft(self) -> None:
         intent = yaml.safe_load(INTENT_EXAMPLE.read_text(encoding="utf-8"))
