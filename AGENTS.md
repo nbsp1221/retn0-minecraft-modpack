@@ -19,7 +19,7 @@ The intended technology pillars are Create, Immersive Engineering, Mekanism, and
 - Treat each pack's `index.toml` as generated output. Never edit it manually.
 - Treat `stacks/1.21.1/pack/sources/progression/metallurgy.yaml` as the only source of truth for the approved early-metal progression reference. Keep primary production, alloying, later-era boundaries, machine-verifiable acceptance, and subjective playtest questions distinct. Generate `.internal/design/basic-metallurgy-contract.md` with `uv run python scripts/sync-metallurgy-contract.py --write`; never hand-edit the generated document or duplicate its exact routes in another document.
 - Treat `docs/mod-knowledge/` as the stable project-identity registry, not as evidence that a mod is installed or compatible with the current target.
-- Treat `.agents/skills/develop-modpack-quests/` as the single end-to-end quest workflow. Move through its `intent`, `graph`, `tracking`, `copy`, and `layout` stages in order with `quest_workflow.py`; do not preload a later stage or build from stale downstream artifacts. Scripts enforce deterministic contracts and report neutral evidence, while the agent interprets that evidence against approved intent. Keep lightweight regression tests under `tests/quest-design/` and `tests/ftb-quests/`; keep downloaded benchmark packs and one-time corpus QA outside Git. Do not hand-write or regex-edit generated quest SNBT.
+- Treat `.agents/skills/develop-modpack-quests/` as the single end-to-end quest workflow. Keep intent discovery, semantic design, FTB presentation, deterministic compilation, and QA as internal stages of this user-facing task. Scripts reject deterministic integrity defects and report subjective presentation measurements as neutral evidence for agent and human judgment. Keep lightweight regression tests and fixtures under `tests/quest-design/` and `tests/ftb-quests/`; keep downloaded benchmark packs and one-time corpus QA outside Git. Do not hand-write or regex-edit generated quest SNBT.
 - Treat `.agents/skills/manage-modpack-visual-assets/` as the required workflow for reference-derived models and textures. Keep its deterministic tool in the skill and lightweight tests under `tests/modpack-visual-assets/`; keep installed JAR corpora, client captures, and one-time visual QA outside Git.
 - Recommendations, research notes, and agent opinions are not user approval. Do not add, remove, replace, or update mods without explicit user authorization.
 
@@ -91,7 +91,7 @@ uv run python scripts/sync-metallurgy-contract.py --write
 uv run python scripts/sync-metallurgy-contract.py --check
 ```
 
-For FTB Quests changes, use `develop-modpack-quests`. Complete and lock each staged artifact before advancing, build the resulting authoring YAML into a new staging quest root, and run validation, typed round-trip, and HTML rendering gates before installing generated files. Preserve released IDs and verify the localization layout against the matching official FTB Quests source.
+For FTB Quests changes, use `develop-modpack-quests`. Obtain an approved chapter-intent contract before semantic design, validate the semantic design YAML, then build it into a new staging quest root and run validation, typed round-trip, and HTML rendering gates before installing generated files. Preserve released IDs and verify the localization layout against the matching official FTB Quests source.
 
 Also verify:
 
