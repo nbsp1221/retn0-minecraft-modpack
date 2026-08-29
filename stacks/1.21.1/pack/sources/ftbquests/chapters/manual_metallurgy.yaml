@@ -5,8 +5,8 @@ locales: [en_us, ko_kr]
 chapter:
   key: manual_metallurgy
   filename: 01_manual_metallurgy
-  group: ""
-  order_index: -20
+  group: "2000000000000001"
+  order_index: 0
   icon:
     id: productivemetalworks:black_foundry_controller
   default_quest_shape: circle

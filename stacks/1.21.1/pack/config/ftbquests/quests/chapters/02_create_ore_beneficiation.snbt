@@ -1,7 +1,7 @@
 {
 	id: "53DEFC335652EF26"
-	group: ""
-	order_index: -19
+	group: "2000000000000001"
+	order_index: 1
 	filename: "02_create_ore_beneficiation"
 	icon: {
 		id: "create:crushed_raw_iron"

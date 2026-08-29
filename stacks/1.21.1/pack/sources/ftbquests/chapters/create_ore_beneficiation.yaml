@@ -5,8 +5,8 @@ locales: [en_us, ko_kr]
 chapter:
   key: create_ore_beneficiation
   filename: 02_create_ore_beneficiation
-  group: ""
-  order_index: -19
+  group: "2000000000000001"
+  order_index: 1
   icon:
     id: create:crushed_raw_iron
   default_quest_shape: circle

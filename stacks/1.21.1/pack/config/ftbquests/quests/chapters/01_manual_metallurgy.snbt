@@ -1,7 +1,7 @@
 {
 	id: "7D3E53A770C86214"
-	group: ""
-	order_index: -20
+	group: "2000000000000001"
+	order_index: 0
 	filename: "01_manual_metallurgy"
 	icon: {
 		id: "productivemetalworks:black_foundry_controller"
