@@ -14,7 +14,7 @@ intent_contract:
 
 chapter:
   key: manual_metallurgy
-  working_label: 수동 야금
+  working_label: 청동에서 철까지
   campaign_role: first_material_process
   target_players: 2-4인 공유 진행
   context: 구리·주석·납은 화로에서 얻을 수 있지만 철을 포함한 초기 금속의 본격적인 생산에는 수동 제련소가 필요하다.
@@ -117,7 +117,7 @@ experience_model:
 
 quests:
   - key: recognize_furnace_boundary
-    working_label: 화로의 한계
+    working_label: 화로로는 부족하다
     role: orientation
     player_goal: 구리·주석·납과 달리 철에는 제련소가 필요함을 확인한다.
     purpose: 변경된 규칙과 챕터 목적을 제시한다.
@@ -130,7 +130,7 @@ quests:
     evidence: {facts_required: [metallurgy furnace contract], benchmark_pattern: 변경된 규칙을 작업 직전에 소개}
     playtest_hypothesis: 철 제련 실패를 버그가 아니라 진행 신호로 이해한다.
   - key: make_fire_clay
-    working_label: 열을 견디는 점토
+    working_label: 내화 점토
     role: teach
     player_goal: 모래와 점토로 내화 점토를 만든다.
     purpose: 고온 설비와 주형의 공통 재료를 소개한다.
@@ -143,7 +143,7 @@ quests:
     evidence: {facts_required: [Productive Metalworks fire clay recipe], benchmark_pattern: 공통 입력을 독립적으로 소개}
     playtest_hypothesis: 내화 점토를 고온 공정의 기반으로 이해한다.
   - key: fire_refractory_bricks
-    working_label: 내화 벽돌 굽기
+    working_label: 내화 벽돌
     role: guided_practice
     player_goal: 내화 점토를 굽고 검은 내화 벽돌을 조립한다.
     purpose: 제련소 구성품의 공통 구조 재료를 준비한다.
@@ -156,7 +156,7 @@ quests:
     evidence: {facts_required: [Productive Metalworks fire brick recipes], benchmark_pattern: 공통 재료에서 설비 가지가 갈라짐}
     playtest_hypothesis: 이후 부품들이 같은 재료 체계에 속함을 이해한다.
   - key: craft_foundry_controller
-    working_label: 용융을 제어하다
+    working_label: 제련소 제어기
     role: teach
     player_goal: 제련소 제어기를 만든다.
     purpose: 멀티블록의 입력과 상태 확인 지점을 소개한다.
@@ -169,7 +169,7 @@ quests:
     evidence: {facts_required: [foundry controller recipe], benchmark_pattern: 핵심 멀티블록 구성품 설명}
     playtest_hypothesis: 제어기를 단순 장식이 아니라 설비 중심으로 인식한다.
   - key: craft_heating_coil
-    working_label: 아래에서 올리는 열
+    working_label: 제련소 가열하기
     role: teach
     player_goal: 제련소 가열 코일을 만든다.
     purpose: 금속 용융에 필요한 열원을 소개한다.
@@ -182,7 +182,7 @@ quests:
     evidence: {facts_required: [foundry heating coil recipe], benchmark_pattern: 작동 조건을 구성품으로 설명}
     playtest_hypothesis: 제련소가 별도 열원을 요구함을 이해한다.
   - key: craft_fuel_tank
-    working_label: 연료를 담는 탱크
+    working_label: 제련소에 연료 공급
     role: teach
     player_goal: 제련소 연료 탱크를 만든다.
     purpose: 가열을 지속하는 연료 공급을 소개한다.
@@ -195,7 +195,7 @@ quests:
     evidence: {facts_required: [foundry fuel tank recipe], benchmark_pattern: 작동 자원 공급을 독립적으로 설명}
     playtest_hypothesis: 열과 연료를 서로 다른 요구로 이해한다.
   - key: craft_drain_and_tap
-    working_label: 금속이 나갈 길
+    working_label: 녹은 금속 꺼내기
     role: teach
     player_goal: 제련소 배출구와 수도꼭지를 만든다.
     purpose: 녹은 금속의 출력 경로를 소개한다.
@@ -208,7 +208,7 @@ quests:
     evidence: {facts_required: [foundry drain and tap recipes], benchmark_pattern: 유체 출력 경로 설명}
     playtest_hypothesis: 용융과 주조 사이의 물질 흐름을 이해한다.
   - key: craft_casting_table
-    working_label: 주조대 준비
+    working_label: 주조대
     role: teach
     player_goal: 주형을 놓고 금속을 받는 주조대를 만든다.
     purpose: 주형 제작과 주조의 작업 면을 소개한다.
@@ -221,7 +221,7 @@ quests:
     evidence: {facts_required: [foundry casting table recipe], benchmark_pattern: 주조 작업면 설명}
     playtest_hypothesis: 주조대가 두 상호작용의 공통 기반임을 이해한다.
   - key: operate_first_foundry
-    working_label: 첫 제련소 완성
+    working_label: 첫 제련소
     role: integrate
     player_goal: 다섯 구성품을 결합해 작동 제련소를 만든다.
     purpose: 부품 제작을 실제 설비 능력으로 통합한다.
@@ -239,7 +239,7 @@ quests:
     evidence: {facts_required: [Productive Metalworks multiblock behavior], benchmark_pattern: 부품 가지가 작동 설비에 합류}
     playtest_hypothesis: 멀티블록 조립과 출탕을 큰 시행착오 없이 이해한다.
   - key: stamp_consumable_mold
-    working_label: 주괴 모양의 빈자리
+    working_label: 주괴 주형 찍기
     role: guided_practice
     player_goal: 주조대에서 내화 점토에 주괴 형태를 찍는다.
     purpose: 이 팩의 소모성 주형 상호작용을 가르친다.
@@ -252,7 +252,7 @@ quests:
     evidence: {facts_required: [fire clay mold interaction], benchmark_pattern: 낯선 현장 상호작용을 독립적으로 연습}
     playtest_hypothesis: 작업대가 아니라 주조대에서 주형을 만든다고 이해한다.
   - key: cast_first_bronze
-    working_label: 첫 합금, 청동
+    working_label: 청동 주조하기
     role: guided_practice
     player_goal: 구리 3과 주석 1을 녹여 청동 4개를 주조한다.
     purpose: 합금 비율과 반복 주조를 안전하게 연습한다.
@@ -265,7 +265,7 @@ quests:
     evidence: {facts_required: [bronze 3-to-1 alloy contract], benchmark_pattern: 준비 가지가 첫 생산 프로젝트에 합류}
     playtest_hypothesis: 청동을 단순 조합이 아니라 합금 결과로 기억한다.
   - key: hammer_iron_to_dust
-    working_label: 철을 보존하는 전처리
+    working_label: 철 원석을 가루로
     role: guided_practice
     player_goal: 광물 망치로 철 원석을 철 가루로 만든다.
     purpose: 원석 직접 용융 손실을 피하는 1배 수동 경로를 가르친다.
@@ -278,7 +278,7 @@ quests:
     evidence: {facts_required: [ATO hammer raw-to-dust recipe], benchmark_pattern: 손실을 피하는 수동 선택}
     playtest_hypothesis: 망치 작업을 수율 보존 선택으로 이해한다.
   - key: cast_create_entry_iron
-    working_label: 손으로 만든 철기
+    working_label: 첫 철괴 주조
     role: milestone
     player_goal: 전처리한 철을 제련·주조하여 철괴 13개를 마련한다.
     purpose: 배운 공정을 독립적으로 적용하고 Create 진입 비용을 생산한다.

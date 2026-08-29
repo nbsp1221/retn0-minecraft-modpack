@@ -62,11 +62,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "1b247825bedc142e4d11ba8a6098c0541db33fa35f57d9bfdeb50e36d8609969"
+hash = "1a969637b9c11b6981d0bcab03a6e7341d1d8c4c3eea077ea055bdbc3d9902fa"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "c71a078e58a1c649c74998d5bf15c05c09d4def32b658021c7ee8d2dfb57e332"
+hash = "256e99aeea7c1bf0c91c80c48d688a0dc4e8021ebaf8aeddfef367acca0b015f"
 
 [[files]]
 file = "config/stellaris-config.json"
@@ -110,7 +110,7 @@ hash = "28792643510f7cc8ccb282686a73c24327d255237a78c8d4454f24c6fd67a453"
 
 [[files]]
 file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
-hash = "77d5bc6bb4d43ab51c4698db0606ec20e23d42d4999393cc72be8b262af6be09"
+hash = "17bc35536bc112a4f2f0eec10e8d2e4860a436b73814c86dc37f6259dc7f3bb6"
 
 [[files]]
 file = "kubejs/data/c/tags/item/ores/nickel.json"

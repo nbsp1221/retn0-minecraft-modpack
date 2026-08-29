@@ -11,10 +11,10 @@ chapter:
     id: productivemetalworks:black_foundry_controller
   default_quest_shape: square
   title:
-    en_us: Manual Metallurgy
-    ko_kr: 수동 야금
+    en_us: From Bronze to Iron
+    ko_kr: 청동에서 철까지
   description:
-    en_us: Build a working foundry, learn consumable casting, and make the bronze and iron that begin the machine age.
+    en_us: Build a foundry, cast bronze, and produce the iron needed to begin the machine age.
     ko_kr: 작동하는 제련소를 세우고 소모성 주조를 익혀 기계 시대를 열 청동과 철을 직접 생산합니다.
   quests:
     - key: recognize_furnace_boundary
@@ -24,15 +24,15 @@ chapter:
       icon:
         id: minecraft:furnace
       title:
-        en_us: The Furnace Has Limits
-        ko_kr: 화로의 한계
+        en_us: Furnaces Are Not Enough
+        ko_kr: 화로로는 부족하다
       description:
         en_us:
-          - Furnaces and blast furnaces turn only raw copper, tin, and lead into ingots at a 1:1 ratio. Iron, gold, silver, and zinc need a foundry.
-          - The blast furnace is only faster; it does not unlock hotter metals.
+          - Furnaces and blast furnaces turn only raw copper, tin, and lead into one ingot per raw ore. Iron, gold, silver, and zinc must be melted in a foundry.
+          - A blast furnace works faster, but it handles the same three metals.
         ko_kr:
-          - 화로와 용광로에서 원석을 1대1로 주괴로 만들 수 있는 금속은 구리, 주석, 납뿐입니다. 철, 금, 은, 아연에는 제련소가 필요합니다.
-          - 용광로는 더 빠를 뿐, 더 높은 단계의 금속을 열어 주지는 않습니다.
+          - 화로와 용광로는 구리, 주석, 납만 원석 1개당 주괴 1개로 만들 수 있습니다. 철, 금, 은, 아연은 제련소에서 녹여야 합니다.
+          - 용광로는 더 빠르지만 다룰 수 있는 금속은 같습니다.
       tasks:
         - key: understood
           type: checkmark
@@ -44,11 +44,11 @@ chapter:
       icon:
         id: productivemetalworks:fire_clay
       title:
-        en_us: Clay That Endures Heat
-        ko_kr: 열을 견디는 점토
+        en_us: Fire Clay
+        ko_kr: 내화 점토
       description:
         en_us:
-          - Combine clay balls and sand to make fire clay. This is the common material behind both the foundry shell and your first disposable molds.
+          - Combine clay balls and sand to make fire clay. You will use it for the foundry walls and your first disposable molds.
         ko_kr:
           - 점토 덩이와 모래를 섞어 내화 점토를 만드세요. 제련소 외벽과 첫 소모성 주형에 공통으로 쓰이는 재료입니다.
       dependencies:
@@ -67,13 +67,13 @@ chapter:
       icon:
         id: productivemetalworks:fire_brick
       title:
-        en_us: Fire the Refractory Bricks
-        ko_kr: 내화 벽돌 굽기
+        en_us: Refractory Bricks
+        ko_kr: 내화 벽돌
       description:
         en_us:
-          - "Fire the clay into fire bricks, then assemble black fire bricks. Prepare a generous batch: every structural and casting component draws from it."
+          - "Fire the clay into fire bricks, then assemble black fire bricks. Prepare a generous batch because every foundry component uses them."
         ko_kr:
-          - 내화 점토를 구워 내화 벽돌로 만들고 검은 내화 벽돌을 조립하세요. 구조물과 주조 설비가 모두 사용하므로 넉넉히 준비하는 편이 좋습니다.
+          - 내화 점토를 구워 내화 벽돌로 만들고 검은색 내화 벽돌을 조립하세요. 제련소의 모든 부품에 들어가므로 넉넉히 준비하세요.
       dependencies:
         - quest: make_fire_clay
       tasks:
@@ -98,11 +98,11 @@ chapter:
       icon:
         id: productivemetalworks:black_foundry_controller
       title:
-        en_us: Control the Melt
-        ko_kr: 용융을 제어하다
+        en_us: Foundry Controller
+        ko_kr: 제련소 제어기
       description:
         en_us:
-          - Surround a furnace with fire bricks to make the foundry controller. This is where materials enter and where the formed structure reports its state.
+          - Surround a furnace with fire bricks to make the foundry controller. Insert materials here and use its display to check the structure.
         ko_kr:
           - 화로를 내화 벽돌로 둘러 제련소 제어기를 만드세요. 원료를 넣고 완성된 구조의 상태를 확인하는 중심 장치입니다.
       dependencies:
@@ -123,13 +123,13 @@ chapter:
       icon:
         id: productivemetalworks:liquid_heating_coil
       title:
-        en_us: Heat from Below
-        ko_kr: 아래에서 올리는 열
+        en_us: Heat the Foundry
+        ko_kr: 제련소 가열하기
       description:
         en_us:
-          - Make a liquid heating coil. The entire inner floor of the minimum foundry must be heating coils, so this block defines the hot base of the structure.
+          - Make a liquid heating coil. Heating coils must cover the entire inner floor of the foundry.
         ko_kr:
-          - 액체 가열 코일을 만드세요. 최소 제련소의 내부 바닥은 모두 가열 코일이어야 하므로, 이 블록이 구조의 뜨거운 바닥을 이룹니다.
+          - 액체 가열 코일을 만드세요. 제련소의 내부 바닥은 모두 가열 코일로 채워야 합니다.
       dependencies:
         - quest: fire_refractory_bricks
       tasks:
@@ -148,13 +148,13 @@ chapter:
       icon:
         id: productivemetalworks:black_foundry_tank
       title:
-        en_us: Store the Fuel
-        ko_kr: 연료를 담는 탱크
+        en_us: Fuel the Foundry
+        ko_kr: 제련소에 연료 공급
       description:
         en_us:
-          - Build a black foundry tank and fill it with a liquid fuel such as lava. A liquid-heated foundry cannot operate without both the tank and fuel.
+          - Build a black foundry tank and fill it with a liquid fuel such as lava. The foundry needs both the tank and fuel to operate.
         ko_kr:
-          - 검은 제련소 탱크를 만들고 용암 같은 액체 연료를 채우세요. 액체 가열 제련소는 탱크와 연료가 모두 있어야 작동합니다.
+          - 검은색 제련소 탱크를 만들고 용암 같은 액체 연료를 채우세요. 탱크와 연료가 모두 있어야 제련소가 작동합니다.
       dependencies:
         - quest: fire_refractory_bricks
       tasks:
@@ -179,13 +179,13 @@ chapter:
       icon:
         id: productivemetalworks:black_foundry_drain
       title:
-        en_us: Give the Metal an Exit
-        ko_kr: 금속이 나갈 길
+        en_us: Drain Molten Metal
+        ko_kr: 녹은 금속 꺼내기
       description:
         en_us:
-          - Build a foundry drain and attach a foundry tap to its outside face. The drain exposes the molten contents; the tap controls when they pour.
+          - Build a foundry drain and attach a foundry tap to its outer face. Use the tap to pour molten metal from the drain.
         ko_kr:
-          - 제련소 배출구를 만들고 바깥쪽 면에 제련소 탭을 붙이세요. 배출구는 용융물을 꺼낼 수 있게 하고 탭은 붓는 시점을 제어합니다.
+          - 제련소 배출구를 만들고 바깥쪽 면에 제련소 출탕구를 붙이세요. 출탕구를 작동하면 배출구에서 녹은 금속이 나옵니다.
       dependencies:
         - quest: fire_refractory_bricks
       tasks:
@@ -210,13 +210,13 @@ chapter:
       icon:
         id: productivemetalworks:casting_table
       title:
-        en_us: Prepare the Casting Table
-        ko_kr: 주조대 준비
+        en_us: Casting Table
+        ko_kr: 주조대
       description:
         en_us:
-          - Build a casting table and place it directly below the tap. It receives molds and cools each 90 mB portion of molten metal into one ingot.
+          - Place a casting table directly below the tap. A mold on the table cools 90 mB of molten metal into one ingot.
         ko_kr:
-          - 주조대를 만들어 탭 바로 아래에 놓으세요. 주형을 담고 용융 금속 90 mB씩을 식혀 주괴 하나로 만드는 설비입니다.
+          - 주조대를 만들어 출탕구 바로 아래에 놓으세요. 주형에 녹은 금속 90 mB를 부으면 주괴 1개가 됩니다.
       dependencies:
         - quest: fire_refractory_bricks
       tasks:
@@ -235,15 +235,15 @@ chapter:
       icon:
         id: productivemetalworks:black_foundry_controller
       title:
-        en_us: Form the First Foundry
-        ko_kr: 첫 제련소 완성
+        en_us: Build the First Foundry
+        ko_kr: 첫 제련소
       description:
         en_us:
           - Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
-          - Fill the tank, confirm the controller reports a formed foundry, and melt one supported material before completing this quest. Use Productive Metalworks Ponder if the structure does not form.
+          - Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide.
         ko_kr:
           - 내부가 빈 최소 3×3×2 구조를 만드세요. 내부 바닥 전체에는 가열 코일을 깔고 벽에는 제어기, 연료 탱크와 배출구를 포함하세요. 모서리는 비워도 됩니다.
-          - 탱크에 연료를 채우고 제어기에 제련소 완성 표시가 뜨는지 확인한 뒤 지원 원료 하나를 실제로 녹이세요. 구조가 완성되지 않으면 Productive Metalworks의 생각하기를 참고하세요.
+          - 탱크에 연료를 채우고 제어기가 구조를 인식하는지 확인한 뒤 원료 하나를 녹이세요. 구조가 완성되지 않으면 제어기에 마우스를 올리고 W를 길게 눌러 구조 안내를 확인하세요.
       dependencies:
         - quest: craft_foundry_controller
         - quest: craft_heating_coil
@@ -261,11 +261,11 @@ chapter:
       icon:
         id: kubejs:ingot_fire_clay_mold
       title:
-        en_us: Leave an Ingot-Shaped Void
-        ko_kr: 주괴 모양의 빈자리
+        en_us: Shape an Ingot Mold
+        ko_kr: 주괴 주형 찍기
       description:
         en_us:
-          - Right-click fire clay onto the casting table, then press any ingot or a vanilla brick into the soft clay. The pattern item is not consumed.
+          - Right-click fire clay onto the casting table, then press any ingot or a vanilla brick into the soft clay. The item used as the pattern is not consumed.
           - The resulting fire-clay ingot mold is consumed after one cast. Prepare four for the first bronze batch.
         ko_kr:
           - 주조대에 내화 점토를 우클릭해 펴고, 부드러운 점토 위에 아무 주괴나 바닐라 벽돌을 눌러 모양을 찍으세요. 모양을 찍은 아이템은 소모되지 않습니다.
@@ -287,14 +287,14 @@ chapter:
       icon:
         id: alltheores:bronze_ingot
       title:
-        en_us: The First Alloy
-        ko_kr: 첫 합금, 청동
+        en_us: Cast Bronze
+        ko_kr: 청동 주조하기
       description:
         en_us:
-          - Melt three copper ingots and one tin ingot together. The foundry combines them into 360 mB of bronze—exactly four ingots and four disposable molds.
+          - Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
           - Pour one ingot at a time and retrieve each cooled result from the table.
         ko_kr:
-          - 구리 주괴 세 개와 주석 주괴 한 개를 함께 녹이세요. 제련소에서 용융 청동 360 mB, 즉 주괴 네 개와 소모성 주형 네 개 분량이 됩니다.
+          - 구리 주괴 3개와 주석 주괴 1개를 함께 녹이세요. 녹은 청동 360 mB가 만들어지며 주괴 4개를 주조할 수 있습니다.
           - 한 번에 주괴 하나씩 붓고 식은 결과물을 주조대에서 꺼내세요.
       dependencies:
         - quest: operate_first_foundry
@@ -316,11 +316,11 @@ chapter:
       icon:
         id: alltheores:copper_ore_hammer
       title:
-        en_us: Preserve the Iron
-        ko_kr: 철을 보존하는 전처리
+        en_us: Grind Raw Iron by Hand
+        ko_kr: 철 원석을 가루로
       description:
         en_us:
-          - Raw iron melts into only 45 mB—half an ingot. Combine raw iron with any AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB.
+          - Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB.
           - The hammer loses durability but is not consumed at once.
         ko_kr:
           - 철 원석을 그대로 녹이면 주괴 반 개분인 45 mB만 남습니다. 철 원석과 AllTheOres 광물 망치를 조합해 철 가루를 만드세요. 가루 하나는 주괴 한 개분인 90 mB가 됩니다.
@@ -343,15 +343,15 @@ chapter:
       icon:
         id: minecraft:iron_ingot
       title:
-        en_us: Iron Made by Hand
-        ko_kr: 손으로 만든 철기
+        en_us: Cast the First Iron
+        ko_kr: 첫 철괴 주조
       description:
         en_us:
-          - "Apply the whole process: hammer raw iron into dust, melt the dust, stamp fresh molds, and cast thirteen iron ingots."
-          - Nine ingots fund the first mechanical press; four more become the propeller plates for ore washing. This is the material bridge into the next chapter.
+          - "Put the full process together: hammer raw iron into dust, melt it, shape fresh molds, and cast thirteen iron ingots."
+          - Nine ingots are for the first mechanical press. The other four become iron sheets for the washing fan's propeller.
         ko_kr:
-          - 전체 공정을 적용하세요. 철 원석을 망치로 가루로 만들고, 가루를 녹이고, 새 주형을 찍어 철괴 열세 개를 주조하세요.
-          - 아홉 개는 첫 기계식 압착기에, 나머지 네 개는 광물 세척용 프로펠러 철판에 사용됩니다. 다음 챕터로 이어지는 재료 다리입니다.
+          - 철 원석을 망치로 가루로 만들고, 가루를 녹이고, 새 주형을 찍어 철괴 13개를 주조하세요.
+          - 철괴 9개는 첫 압착기에 사용합니다. 나머지 4개는 세척용 선풍기의 프로펠러에 필요한 철 판이 됩니다.
       dependencies:
         - quest: cast_first_bronze
         - quest: hammer_iron_to_dust

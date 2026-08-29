@@ -11,24 +11,24 @@ chapter:
     id: create:crushed_raw_iron
   default_quest_shape: square
   title:
-    en_us: Mechanical Ore Preparation
-    ko_kr: 기계식 선광
+    en_us: From Handwork to Machines
+    ko_kr: 손에서 기계로
   description:
-    en_us: Turn the iron made by hand into a Create production line that crushes and washes ore before returning it to the foundry.
-    ko_kr: 손으로 만든 철을 Create 생산선에 투자해 원석을 분쇄·세척하고 다시 제련소로 연결합니다.
+    en_us: Use the iron made by hand to build a Create line that crushes and washes ore before sending it back to the foundry.
+    ko_kr: 손으로 만든 철로 Create 생산선을 세우고 원석을 분쇄·세척해 다시 제련소로 보냅니다.
   quests:
     - key: make_algal_blend
       position: [0.0, 0.0]
       icon:
         id: architects_palette:algal_blend
       title:
-        en_us: Put Kelp to Work
-        ko_kr: 다시 쓰는 켈프
+        en_us: A New Use for Kelp
+        ko_kr: 켈프의 새로운 쓸모
       description:
         en_us:
-          - Combine kelp with a clay ball to make algal blend. This pack uses an overlooked coastal material as the binder for the first machine alloy.
+          - Combine kelp with a clay ball to make algal blend, the first ingredient for andesite alloy.
         ko_kr:
-          - 켈프와 점토 덩이를 섞어 조류 혼합물을 만드세요. 이 팩에서는 지나치기 쉬운 해안 자원을 첫 기계 합금의 결합재로 사용합니다.
+          - 켈프와 점토 덩이를 섞어 조류 혼합물을 만드세요. 첫 안산암 합금의 재료가 됩니다.
       tasks:
         - key: algal_blend
           type: item
@@ -43,13 +43,13 @@ chapter:
       icon:
         id: architects_palette:algal_brick
       title:
-        en_us: Fire the Algal Binder
-        ko_kr: 조류 결합재 굽기
+        en_us: Algal Bricks
+        ko_kr: 조류 벽돌
       description:
         en_us:
-          - Fire algal blend into algal bricks. The fired material is stable enough to combine with andesite in the pack's custom alloy recipe.
+          - Fire algal blend into algal bricks. You will combine these bricks with andesite to make andesite alloy.
         ko_kr:
-          - 조류 혼합물을 구워 조류 벽돌로 만드세요. 구운 재료는 이 팩의 전용 합금법에서 안산암과 결합할 만큼 안정됩니다.
+          - 조류 혼합물을 구워 조류 벽돌로 만드세요. 안산암과 조합하면 안산암 합금을 만들 수 있습니다.
       dependencies:
         - quest: make_algal_blend
       tasks:
@@ -66,14 +66,14 @@ chapter:
       icon:
         id: create:andesite_alloy
       title:
-        en_us: The First Machine Alloy
-        ko_kr: 첫 기계 합금
+        en_us: Andesite Alloy
+        ko_kr: 안산암 합금
       description:
         en_us:
-          - Combine two algal bricks with two andesite blocks to make two andesite alloy. The usual iron- or zinc-nugget recipes are intentionally replaced.
+          - Combine two algal bricks with two andesite blocks to make two andesite alloy.
           - Later, a mechanical mixer can perform the same recipe continuously.
         ko_kr:
-          - 조류 벽돌 두 개와 안산암 두 개를 조합해 안산암 합금 두 개를 만드세요. 일반적인 철 또는 아연 조각 레시피는 의도적으로 대체되었습니다.
+          - 조류 벽돌 2개와 안산암 2개를 조합해 안산암 합금 2개를 만드세요.
           - 나중에는 기계식 혼합기로 같은 공정을 연속 처리할 수 있습니다.
       dependencies:
         - quest: fire_algal_brick
@@ -92,8 +92,8 @@ chapter:
       icon:
         id: create:cogwheel
       title:
-        en_us: Carry the Rotation
-        ko_kr: 회전을 전달하는 부품
+        en_us: Shafts and Cogwheels
+        ko_kr: 축과 톱니바퀴
       description:
         en_us:
           - Make shafts and cogwheels. Shafts carry rotation in a straight line; cogwheels transfer it between neighboring axes and can reverse direction.
@@ -121,13 +121,13 @@ chapter:
       icon:
         id: create:andesite_casing
       title:
-        en_us: Build a Machine Frame
-        ko_kr: 기계의 뼈대 만들기
+        en_us: Andesite Casing
+        ko_kr: 안산암 케이스
       description:
         en_us:
           - Apply andesite alloy to a stripped log to make andesite casing. This interaction creates the shared frame used by the press, millstone, and fan.
         ko_kr:
-          - 껍질 벗긴 원목에 안산암 합금을 적용해 안산암 케이싱을 만드세요. 압착기, 맷돌과 선풍기가 공유하는 기계 뼈대입니다.
+          - 껍질 벗긴 원목에 안산암 합금을 적용해 안산암 케이스를 만드세요. 압착기, 맷돌과 선풍기에 공통으로 사용됩니다.
       dependencies:
         - quest: make_andesite_alloy
       tasks:
@@ -144,13 +144,13 @@ chapter:
       icon:
         id: create:water_wheel
       title:
-        en_us: Harness Flowing Water
-        ko_kr: 흐르는 물을 동력으로
+        en_us: Water Wheel
+        ko_kr: 물레바퀴
       description:
         en_us:
           - Build a water wheel and expose its paddles to flowing water. It provides continuous rotation without consuming fuel or requiring manual cranking.
         ko_kr:
-          - 물레방아를 만들고 날개에 흐르는 물이 닿게 하세요. 연료를 소모하거나 손으로 돌리지 않아도 지속적인 회전을 만듭니다.
+          - 물레바퀴를 만들고 날개에 흐르는 물이 닿게 하세요. 연료를 소모하거나 손으로 돌리지 않아도 지속적인 회전을 만듭니다.
       dependencies:
         - quest: learn_rotational_parts
       tasks:
@@ -169,13 +169,13 @@ chapter:
       icon:
         id: create:shaft
       title:
-        en_us: A Live Shaft Line
-        ko_kr: 살아 있는 회전축
+        en_us: Connect Rotational Power
+        ko_kr: 회전 동력 연결하기
       description:
         en_us:
-          - Connect the water wheel to a shaft and confirm that the line rotates continuously. Direction, speed, and available stress now become design constraints for every machine.
+          - Connect the water wheel to a shaft and confirm that it rotates continuously. Direction, speed, and available stress now matter to every machine you build.
         ko_kr:
-          - 물레방아를 축에 연결하고 회전선이 계속 움직이는지 확인하세요. 이제 회전 방향, 속도와 응력 용량이 모든 기계 설계의 제약이 됩니다.
+          - 물레바퀴를 축에 연결하고 계속 회전하는지 확인하세요. 이제 회전 방향, 속도와 응력 용량을 고려해 기계를 배치해야 합니다.
       dependencies:
         - quest: build_water_wheel
       tasks:
@@ -189,13 +189,13 @@ chapter:
       icon:
         id: create:mechanical_press
       title:
-        en_us: Invest Iron in a Press
-        ko_kr: 철을 압착기에 투자하다
+        en_us: Mechanical Press
+        ko_kr: 압착기
       description:
         en_us:
           - Use an iron block, andesite casing, and shaft to build a mechanical press. Nine of the thirteen hand-cast ingots now become your first reusable processing machine.
         ko_kr:
-          - 철 블록, 안산암 케이싱과 축으로 기계식 압착기를 만드세요. 손으로 주조한 철괴 열세 개 중 아홉 개가 첫 재사용 가공 기계가 됩니다.
+          - 철 블록, 안산암 케이스와 축으로 압착기를 만드세요. 손으로 주조한 철괴 13개 중 9개를 처음으로 재사용 가능한 가공 기계에 사용합니다.
       dependencies:
         - quest: make_andesite_casing
         - quest: learn_rotational_parts
@@ -213,13 +213,13 @@ chapter:
       icon:
         id: create:iron_sheet
       title:
-        en_us: Press Four Iron Sheets
-        ko_kr: 철판 네 장 압착
+        en_us: Press Iron Sheets
+        ko_kr: 철 판 만들기
       description:
         en_us:
-          - Power the mechanical press and place iron ingots beneath it. Press four sheets for the propeller instead of shaping them by hand.
+          - Power the mechanical press and place iron ingots beneath it. Press four iron sheets for the propeller.
         ko_kr:
-          - 기계식 압착기에 회전 동력을 공급하고 아래에 철괴를 놓으세요. 손으로 두드리는 대신 프로펠러에 사용할 철판 네 장을 압착합니다.
+          - 압착기에 회전 동력을 공급하고 아래에 철괴를 놓으세요. 프로펠러에 사용할 철 판 4개를 만듭니다.
       dependencies:
         - quest: build_mechanical_press
         - quest: prove_rotational_power
@@ -238,13 +238,13 @@ chapter:
       icon:
         id: create:propeller
       title:
-        en_us: Turn Sheets into a Propeller
-        ko_kr: 철판을 프로펠러로
+        en_us: Propeller
+        ko_kr: 프로펠러
       description:
         en_us:
           - Arrange four iron sheets around andesite alloy to make a propeller. This converts the press output into the active part of the washing machine.
         ko_kr:
-          - 철판 네 장을 안산암 합금 주위에 배치해 프로펠러를 만드세요. 압착기의 출력을 세척 기계의 작동 부품으로 바꾸는 단계입니다.
+          - 철 판 4개를 안산암 합금 주위에 배치해 프로펠러를 만드세요. 선풍기에서 바람을 일으키는 부품입니다.
       dependencies:
         - quest: press_iron_sheets
       tasks:
@@ -261,13 +261,13 @@ chapter:
       icon:
         id: create:encased_fan
       title:
-        en_us: Build the Washing Fan
-        ko_kr: 세척용 선풍기 제작
+        en_us: Encased Fan
+        ko_kr: 선풍기
       description:
         en_us:
-          - Combine the propeller with casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through.
+          - Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through.
         ko_kr:
-          - 프로펠러를 케이싱과 축에 결합해 밀폐형 선풍기를 만드세요. 선풍기의 바람은 통과하는 블록에 따라 다른 가공을 수행합니다.
+          - 프로펠러를 안산암 케이스와 축에 결합해 선풍기를 만드세요. 바람은 통과하는 블록에 따라 다른 가공을 수행합니다.
       dependencies:
         - quest: assemble_propeller
       tasks:
@@ -284,13 +284,13 @@ chapter:
       icon:
         id: create:millstone
       title:
-        en_us: Build the Ore Mill
-        ko_kr: 광물 맷돌 제작
+        en_us: Millstone
+        ko_kr: 맷돌
       description:
         en_us:
           - Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side.
         ko_kr:
-          - 톱니바퀴, 안산암 케이싱과 돌을 조합해 맷돌을 만드세요. 동력은 옆에서 들어오고 원료는 위에서 투입되어 옆으로 나옵니다.
+          - 톱니바퀴, 안산암 케이스와 돌을 조합해 맷돌을 만드세요. 동력은 옆에서 들어오고 원료는 위에서 투입되어 옆으로 나옵니다.
       dependencies:
         - quest: prove_rotational_power
       tasks:
@@ -307,8 +307,8 @@ chapter:
       icon:
         id: create:crushed_raw_iron
       title:
-        en_us: Ore Becomes Crushed Ore
-        ko_kr: 원석을 분쇄된 원석으로
+        en_us: Crush Raw Ore
+        ko_kr: 원석 분쇄하기
       description:
         en_us:
           - Feed one of the seven early raw metals into the powered millstone. It replaces the first hammering operation and produces crushed raw ore for washing.
@@ -334,8 +334,8 @@ chapter:
       icon:
         id: alltheores:iron_dust
       title:
-        en_us: Separate with Water and Air
-        ko_kr: 물과 바람으로 선광하다
+        en_us: Wash Crushed Ore
+        ko_kr: 분쇄된 원석 씻기
       description:
         en_us:
           - Blow the fan through water across crushed ore. Each input always becomes one dust and has a one-in-three chance to produce a second dust.
@@ -362,15 +362,15 @@ chapter:
       icon:
         id: create:crushed_raw_iron
       title:
-        en_us: The First Ore Preparation Line
-        ko_kr: 첫 선광 생산선
+        en_us: Build the First Ore Line
+        ko_kr: 첫 광물 가공선
       description:
         en_us:
           - Connect raw-ore input, milling, washing, and dust collection so a supplied batch passes through without manual hammering between transformations.
           - Return the collected dust to the existing foundry and cast useful ingots. The line automates preparation; casting remains the manual finishing step for now.
         ko_kr:
           - 원석 투입, 분쇄, 세척과 가루 회수를 연결해 중간에 손망치를 사용하지 않고 한 묶음이 통과하도록 만드세요.
-          - 모은 가루는 기존 제련소로 돌려보내 실제 사용할 주괴로 주조하세요. 지금 자동화되는 것은 전처리이며 주조는 아직 수동 마무리 공정입니다.
+          - 모은 가루를 제련소로 보내 주괴로 주조하세요. 이 생산선은 분쇄와 세척을 자동화하지만 주조는 아직 수동입니다.
       dependencies:
         - quest: wash_crushed_ore
       tasks:
@@ -393,14 +393,14 @@ chapter:
         id: create:crushing_wheel
       optional: true
       title:
-        en_us: Same Yield, Faster Flow
-        ko_kr: 같은 수율, 더 빠른 흐름
+        en_us: Increase Throughput
+        ko_kr: 처리량 늘리기
       description:
         en_us:
-          - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and halve the configured processing time.
+          - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast.
           - This is a throughput upgrade, not another yield multiplier.
         ko_kr:
-          - 맷돌이 병목이 되면 분쇄 휠 한 쌍으로 교체하거나 병렬로 추가하세요. 출력은 같고 설정된 처리시간은 절반입니다.
+          - 맷돌이 병목이 되면 분쇄 휠 한 쌍으로 교체하거나 병렬로 추가하세요. 출력은 같고 광물을 2배 빠르게 처리합니다.
           - 이것은 또 다른 수율 배율이 아니라 처리량 업그레이드입니다.
       dependencies:
         - quest: operate_beneficiation_line

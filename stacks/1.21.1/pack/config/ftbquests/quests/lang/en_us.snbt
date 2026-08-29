@@ -428,12 +428,12 @@
 	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
-	chapter.7D3E53A770C86214.title: "Manual Metallurgy"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Build a working foundry, learn consumable casting, and make the bronze and iron that begin the machine age."]
-	quest.059E401899D0BEC9.title: "The Furnace Has Limits"
+	chapter.7D3E53A770C86214.title: "From Bronze to Iron"
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Build a foundry, cast bronze, and produce the iron needed to begin the machine age."]
+	quest.059E401899D0BEC9.title: "Furnaces Are Not Enough"
 	quest.059E401899D0BEC9.quest_desc: [
-		"Furnaces and blast furnaces turn only raw copper, tin, and lead into ingots at a 1:1 ratio. Iron, gold, silver, and zinc need a foundry."
-		"The blast furnace is only faster; it does not unlock hotter metals."
+		"Furnaces and blast furnaces turn only raw copper, tin, and lead into one ingot per raw ore. Iron, gold, silver, and zinc must be melted in a foundry."
+		"A blast furnace works faster, but it handles the same three metals."
 	]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
@@ -449,98 +449,98 @@
 		"Place fire clay on a casting table, then press any ingot or a brick into it. Each fire-clay ingot mold is consumed after casting one ingot."
 		"Prepare four molds for the first bronze batch."
 	]
-	quest.515FFEF6EB2E04DE.title: "The First Alloy"
+	quest.515FFEF6EB2E04DE.title: "Cast Bronze"
 	quest.515FFEF6EB2E04DE.quest_desc: [
-		"Melt three copper ingots and one tin ingot together. The foundry combines them into 360 mB of bronze—exactly four ingots and four disposable molds."
+		"Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots."
 		"Pour one ingot at a time and retrieve each cooled result from the table."
 	]
-	quest.433DDC33D2847B02.title: "Iron Made by Hand"
+	quest.433DDC33D2847B02.title: "Cast the First Iron"
 	quest.433DDC33D2847B02.quest_desc: [
-		"Apply the whole process: hammer raw iron into dust, melt the dust, stamp fresh molds, and cast thirteen iron ingots."
-		"Nine ingots fund the first mechanical press; four more become the propeller plates for ore washing. This is the material bridge into the next chapter."
+		"Put the full process together: hammer raw iron into dust, melt it, shape fresh molds, and cast thirteen iron ingots."
+		"Nine ingots are for the first mechanical press. The other four become iron sheets for the washing fan's propeller."
 	]
-	chapter.53DEFC335652EF26.title: "Mechanical Ore Preparation"
-	chapter.53DEFC335652EF26.chapter_subtitle: ["Turn the iron made by hand into a Create production line that crushes and washes ore before returning it to the foundry."]
+	chapter.53DEFC335652EF26.title: "From Handwork to Machines"
+	chapter.53DEFC335652EF26.chapter_subtitle: ["Use the iron made by hand to build a Create line that crushes and washes ore before sending it back to the foundry."]
 	quest.7B70FAB5843A97BB.title: "An Andesite Machine Frame"
 	quest.7B70FAB5843A97BB.quest_desc: ["Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines."]
 	quest.5A98D653DE7FC857.title: "Rotation Without Rest"
 	quest.5A98D653DE7FC857.quest_desc: ["Establish continuous rotational power for the press, millstone, and fan. A water wheel is the simplest start, but the layout and power source are yours."]
 	quest.2C2A8A6A5951F34B.title: "Press Iron by Machine"
 	quest.2C2A8A6A5951F34B.quest_desc: ["Spend nine iron ingots on a mechanical press. Use it to press four more ingots into the plates needed for a propeller."]
-	quest.07714859DC5F0D5E.title: "Ore Becomes Crushed Ore"
+	quest.07714859DC5F0D5E.title: "Crush Raw Ore"
 	quest.07714859DC5F0D5E.quest_desc: [
 		"Feed one of the seven early raw metals into the powered millstone. It replaces the first hammering operation and produces crushed raw ore for washing."
 		"Crushed ore melts for only 60 mB by itself; its value comes from the next step."
 	]
-	quest.04696F917DE35D77.title: "Separate with Water and Air"
+	quest.04696F917DE35D77.title: "Wash Crushed Ore"
 	quest.04696F917DE35D77.quest_desc: [
 		"Blow the fan through water across crushed ore. Each input always becomes one dust and has a one-in-three chance to produce a second dust."
 		"The 1.33× yield is a long-run average, not a promise for each individual ore. Collect the dust rather than letting it despawn."
 	]
-	quest.6A54C26B4C23681E.title: "The First Ore Preparation Line"
+	quest.6A54C26B4C23681E.title: "Build the First Ore Line"
 	quest.6A54C26B4C23681E.quest_desc: [
 		"Connect raw-ore input, milling, washing, and dust collection so a supplied batch passes through without manual hammering between transformations."
 		"Return the collected dust to the existing foundry and cast useful ingots. The line automates preparation; casting remains the manual finishing step for now."
 	]
-	quest.2DE20396CE4B36C4.title: "Same Yield, Faster Flow"
+	quest.2DE20396CE4B36C4.title: "Increase Throughput"
 	quest.2DE20396CE4B36C4.quest_desc: [
-		"If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and halve the configured processing time."
+		"If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast."
 		"This is a throughput upgrade, not another yield multiplier."
 	]
-	quest.39BB575CB72A8F75.title: "Clay That Endures Heat"
-	quest.39BB575CB72A8F75.quest_desc: ["Combine clay balls and sand to make fire clay. This is the common material behind both the foundry shell and your first disposable molds."]
-	quest.53B732604CCF44EA.title: "Fire the Refractory Bricks"
-	quest.53B732604CCF44EA.quest_desc: ["Fire the clay into fire bricks, then assemble black fire bricks. Prepare a generous batch: every structural and casting component draws from it."]
-	quest.115ED305431A2646.title: "Control the Melt"
-	quest.115ED305431A2646.quest_desc: ["Surround a furnace with fire bricks to make the foundry controller. This is where materials enter and where the formed structure reports its state."]
-	quest.48FF2E8B8B7519C2.title: "Heat from Below"
-	quest.48FF2E8B8B7519C2.quest_desc: ["Make a liquid heating coil. The entire inner floor of the minimum foundry must be heating coils, so this block defines the hot base of the structure."]
-	quest.58309E8E561A9EF6.title: "Store the Fuel"
-	quest.58309E8E561A9EF6.quest_desc: ["Build a black foundry tank and fill it with a liquid fuel such as lava. A liquid-heated foundry cannot operate without both the tank and fuel."]
-	quest.6F888B73A871E762.title: "Give the Metal an Exit"
-	quest.6F888B73A871E762.quest_desc: ["Build a foundry drain and attach a foundry tap to its outside face. The drain exposes the molten contents; the tap controls when they pour."]
-	quest.63983961B1281D1D.title: "Prepare the Casting Table"
-	quest.63983961B1281D1D.quest_desc: ["Build a casting table and place it directly below the tap. It receives molds and cools each 90 mB portion of molten metal into one ingot."]
-	quest.1607222F164057EE.title: "Form the First Foundry"
+	quest.39BB575CB72A8F75.title: "Fire Clay"
+	quest.39BB575CB72A8F75.quest_desc: ["Combine clay balls and sand to make fire clay. You will use it for the foundry walls and your first disposable molds."]
+	quest.53B732604CCF44EA.title: "Refractory Bricks"
+	quest.53B732604CCF44EA.quest_desc: ["Fire the clay into fire bricks, then assemble black fire bricks. Prepare a generous batch because every foundry component uses them."]
+	quest.115ED305431A2646.title: "Foundry Controller"
+	quest.115ED305431A2646.quest_desc: ["Surround a furnace with fire bricks to make the foundry controller. Insert materials here and use its display to check the structure."]
+	quest.48FF2E8B8B7519C2.title: "Heat the Foundry"
+	quest.48FF2E8B8B7519C2.quest_desc: ["Make a liquid heating coil. Heating coils must cover the entire inner floor of the foundry."]
+	quest.58309E8E561A9EF6.title: "Fuel the Foundry"
+	quest.58309E8E561A9EF6.quest_desc: ["Build a black foundry tank and fill it with a liquid fuel such as lava. The foundry needs both the tank and fuel to operate."]
+	quest.6F888B73A871E762.title: "Drain Molten Metal"
+	quest.6F888B73A871E762.quest_desc: ["Build a foundry drain and attach a foundry tap to its outer face. Use the tap to pour molten metal from the drain."]
+	quest.63983961B1281D1D.title: "Casting Table"
+	quest.63983961B1281D1D.quest_desc: ["Place a casting table directly below the tap. A mold on the table cools 90 mB of molten metal into one ingot."]
+	quest.1607222F164057EE.title: "Build the First Foundry"
 	quest.1607222F164057EE.quest_desc: [
 		"Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional."
-		"Fill the tank, confirm the controller reports a formed foundry, and melt one supported material before completing this quest. Use Productive Metalworks Ponder if the structure does not form."
+		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
 	]
-	quest.7BFC14E2147A0A25.title: "Leave an Ingot-Shaped Void"
+	quest.7BFC14E2147A0A25.title: "Shape an Ingot Mold"
 	quest.7BFC14E2147A0A25.quest_desc: [
-		"Right-click fire clay onto the casting table, then press any ingot or a vanilla brick into the soft clay. The pattern item is not consumed."
+		"Right-click fire clay onto the casting table, then press any ingot or a vanilla brick into the soft clay. The item used as the pattern is not consumed."
 		"The resulting fire-clay ingot mold is consumed after one cast. Prepare four for the first bronze batch."
 	]
-	quest.35F3929CF1ECE1D5.title: "Preserve the Iron"
+	quest.35F3929CF1ECE1D5.title: "Grind Raw Iron by Hand"
 	quest.35F3929CF1ECE1D5.quest_desc: [
-		"Raw iron melts into only 45 mB—half an ingot. Combine raw iron with any AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB."
+		"Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB."
 		"The hammer loses durability but is not consumed at once."
 	]
-	quest.6FE1A520D485F5E3.title: "Put Kelp to Work"
-	quest.6FE1A520D485F5E3.quest_desc: ["Combine kelp with a clay ball to make algal blend. This pack uses an overlooked coastal material as the binder for the first machine alloy."]
-	quest.46C704B57AE75DE7.title: "Fire the Algal Binder"
-	quest.46C704B57AE75DE7.quest_desc: ["Fire algal blend into algal bricks. The fired material is stable enough to combine with andesite in the pack's custom alloy recipe."]
-	quest.16D2DFA91C138161.title: "The First Machine Alloy"
+	quest.6FE1A520D485F5E3.title: "A New Use for Kelp"
+	quest.6FE1A520D485F5E3.quest_desc: ["Combine kelp with a clay ball to make algal blend, the first ingredient for andesite alloy."]
+	quest.46C704B57AE75DE7.title: "Algal Bricks"
+	quest.46C704B57AE75DE7.quest_desc: ["Fire algal blend into algal bricks. You will combine these bricks with andesite to make andesite alloy."]
+	quest.16D2DFA91C138161.title: "Andesite Alloy"
 	quest.16D2DFA91C138161.quest_desc: [
-		"Combine two algal bricks with two andesite blocks to make two andesite alloy. The usual iron- or zinc-nugget recipes are intentionally replaced."
+		"Combine two algal bricks with two andesite blocks to make two andesite alloy."
 		"Later, a mechanical mixer can perform the same recipe continuously."
 	]
-	quest.780B121CFE44F01A.title: "Carry the Rotation"
+	quest.780B121CFE44F01A.title: "Shafts and Cogwheels"
 	quest.780B121CFE44F01A.quest_desc: ["Make shafts and cogwheels. Shafts carry rotation in a straight line; cogwheels transfer it between neighboring axes and can reverse direction."]
-	quest.0A09F9DE68C46E2D.title: "Build a Machine Frame"
+	quest.0A09F9DE68C46E2D.title: "Andesite Casing"
 	quest.0A09F9DE68C46E2D.quest_desc: ["Apply andesite alloy to a stripped log to make andesite casing. This interaction creates the shared frame used by the press, millstone, and fan."]
-	quest.6C108AD24ED43AA0.title: "Harness Flowing Water"
+	quest.6C108AD24ED43AA0.title: "Water Wheel"
 	quest.6C108AD24ED43AA0.quest_desc: ["Build a water wheel and expose its paddles to flowing water. It provides continuous rotation without consuming fuel or requiring manual cranking."]
-	quest.1791DD4DCDFE3BED.title: "A Live Shaft Line"
-	quest.1791DD4DCDFE3BED.quest_desc: ["Connect the water wheel to a shaft and confirm that the line rotates continuously. Direction, speed, and available stress now become design constraints for every machine."]
-	quest.6E5410D1780EFBB8.title: "Invest Iron in a Press"
+	quest.1791DD4DCDFE3BED.title: "Connect Rotational Power"
+	quest.1791DD4DCDFE3BED.quest_desc: ["Connect the water wheel to a shaft and confirm that it rotates continuously. Direction, speed, and available stress now matter to every machine you build."]
+	quest.6E5410D1780EFBB8.title: "Mechanical Press"
 	quest.6E5410D1780EFBB8.quest_desc: ["Use an iron block, andesite casing, and shaft to build a mechanical press. Nine of the thirteen hand-cast ingots now become your first reusable processing machine."]
-	quest.07825EFAEA120371.title: "Press Four Iron Sheets"
-	quest.07825EFAEA120371.quest_desc: ["Power the mechanical press and place iron ingots beneath it. Press four sheets for the propeller instead of shaping them by hand."]
-	quest.59C7A0ADA5804D40.title: "Turn Sheets into a Propeller"
+	quest.07825EFAEA120371.title: "Press Iron Sheets"
+	quest.07825EFAEA120371.quest_desc: ["Power the mechanical press and place iron ingots beneath it. Press four iron sheets for the propeller."]
+	quest.59C7A0ADA5804D40.title: "Propeller"
 	quest.59C7A0ADA5804D40.quest_desc: ["Arrange four iron sheets around andesite alloy to make a propeller. This converts the press output into the active part of the washing machine."]
-	quest.3F1C3FC33E75350F.title: "Build the Washing Fan"
-	quest.3F1C3FC33E75350F.quest_desc: ["Combine the propeller with casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through."]
-	quest.51B23D363AF1C93E.title: "Build the Ore Mill"
+	quest.3F1C3FC33E75350F.title: "Encased Fan"
+	quest.3F1C3FC33E75350F.quest_desc: ["Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through."]
+	quest.51B23D363AF1C93E.title: "Millstone"
 	quest.51B23D363AF1C93E.quest_desc: ["Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side."]
 }
