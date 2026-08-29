@@ -29,6 +29,19 @@ A useful automation arc often contains:
 
 The final project should require the learned relationship, not merely ownership of all component machines.
 
+## Map the production graph before the quest graph
+
+Trace the verified inputs, transformations, reusable outputs, bottlenecks, and convergence points that serve the approved chapter exit.
+
+- Preserve a separate semantic beat when a transformation introduces a new interaction, can fail independently, or produces a reusable input for another branch.
+- Merge ingredient-only crafting clicks that teach no new relationship and create no reusable capability.
+- Join independent branches at the quest whose real process consumes or integrates their outputs.
+- Do not minimize node count. Prefer the smallest graph that still lets players see why each learned process exists and how it contributes to the final capability.
+
+CABIN and Create: Above and Beyond Stage 1 demonstrate this pattern: independently useful material streams remain legible until their outputs converge in the mechanism assembly line. Transfer the causal pattern, not their specific materials, node count, or recipes.
+
+Calibration sources: [CABIN at `10bf2d8`](https://github.com/ThePansmith/CABIN/tree/10bf2d88cc072851ebe45acaf5a56c879a601bb8) and [Create: Above and Beyond at `f551e98`](https://github.com/simibubi/Above-and-Beyond/tree/f551e984ee2a11c20b9aa3d10b670d4589fa34b2).
+
 ## Preserve legitimate solution space
 
 Prescribe a machine or method when learning that exact interaction is the point. Otherwise state the required output, rate, continuity, or integration result and allow methods that satisfy the approved progression contract.
