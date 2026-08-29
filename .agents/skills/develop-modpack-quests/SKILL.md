@@ -1,6 +1,6 @@
 ---
 name: develop-modpack-quests
-description: Design, implement, and audit a complete Minecraft modpack quest chapter from verified pack facts and approved progression through product-intent clarification, platform-independent quest design, FTB Quests presentation, deterministic compilation, and QA. Use when creating or revising a quest chapter, repairing broken quest content, reviewing chapter quality, or translating an approved gameplay slice into player-facing FTB Quests. Own the end-to-end chapter outcome while pausing for unresolved material product choices; do not use for campaign progression design, recipe implementation, or unrelated visual assets.
+description: Translate verified pack facts and approved gameplay intent into a complete Minecraft modpack quest chapter through platform-independent quest design, FTB Quests presentation, deterministic compilation, and QA. Use when creating or revising a quest chapter, repairing broken quest content, reviewing chapter quality, or expressing an approved gameplay slice as player-facing FTB Quests. Own the end-to-end chapter outcome without reopening campaign progression, recipes, burden, or gates; do not use for gameplay design, recipe implementation, or unrelated visual assets.
 ---
 
 # Develop Modpack Quests
@@ -11,7 +11,7 @@ Own one user-visible outcome: a coherent, evidence-backed, mechanically valid qu
 
 Own:
 
-- recovering and clarifying chapter product intent;
+- binding the chapter to approved gameplay intent and reporting an actual contradiction or missing upstream decision;
 - designing the platform-independent quest journey and semantic graph;
 - mapping approved semantics to FTB Quests tasks, rewards, wording, localization, layout, and icons;
 - deterministic IDs, SNBT compilation, structural validation, rendering diagnostics, and runtime QA;
@@ -28,8 +28,9 @@ Do not own:
 ## Core rules
 
 - Treat the chapter as one product, but keep each stage's authority explicit.
+- Treat approved progression, required player experience, recipes, burden, and gates as fixed upstream input. Choose the strongest quest expression that preserves them; do not ask the user to redesign them.
 - Ask no question that repository evidence can answer.
-- Ask the user only when at least two reasonable answers would materially change the player experience, scope, or semantic graph.
+- Ask the user only when approved upstream sources conflict or omit a material gameplay decision. Resolve competing quest expressions yourself against the approved intent.
 - Preserve approved upstream intent. Never repair an upstream defect with explanatory text, node placement, a weaker tracking task, or an invented recipe.
 - Keep semantic completion truth separate from the FTB primitive used to observe it. Report proxy limitations instead of silently weakening the goal.
 - Let scripts fail only on deterministic contract or integrity violations. Treat geometry, repetition, density, proxy strength, and similar measurements as neutral evidence rather than quality verdicts.
@@ -47,9 +48,9 @@ Read the approved progression contract. Use `design-modpack-progression` when ca
 
 If the progression contract contains approved but unimplemented recipe deltas, use `manage-modpack-recipes`, regenerate the runtime recipe graph, and refresh the fact dossier before continuing. Quests must describe the implemented game, not a planned rule set.
 
-### 2. Lock chapter intent
+### 2. Bind approved intent
 
-Read [intent-lenses.md](references/intent-lenses.md). Recover approved direction before asking anything. Separate:
+Recover approved direction from the progression contract and explicit user decisions. Read [intent-lenses.md](references/intent-lenses.md) to compare candidate quest expressions against that direction, not to reopen gameplay design. Separate:
 
 - `approved`: explicit user decisions and tracked contracts;
 - `verified`: discoverable technical facts;
@@ -58,9 +59,11 @@ Read [intent-lenses.md](references/intent-lenses.md). Recover approved direction
 
 Require an explicit chapter purpose, player promise, entry capability, exit capability, required behavior, scope boundary, legitimate freedom, benchmark relationship, failure conditions, and playtest hypotheses when they materially affect the graph.
 
-When a blocking choice remains, present one decision-ready question with two or three consequences and a recommendation, then stop. Do not preload a quest design as a hidden default.
+Design choices such as quest granularity, sequencing, wording, dependency shape, and feedback are this skill's responsibility. Do not send them back to the user merely because several implementations are possible.
 
-Record the result using [chapter-intent.example.yaml](assets/chapter-intent.example.yaml). Set `status: approved` only after all blocking product decisions are resolved.
+Stop only when upstream sources contradict one another or omit a material gameplay decision that the quest cannot preserve by design. Report the exact conflict or missing input; do not broaden it into a new product interview.
+
+Record the approved upstream intent using [chapter-intent.example.yaml](assets/chapter-intent.example.yaml). When existing evidence already resolves it, transcribe the evidence and continue without requesting duplicate approval. Set `status: approved` only when every material source is approved and consistent.
 
 ### 3. Design semantic quests
 
@@ -152,7 +155,7 @@ When implementation is authorized:
 | --- | --- |
 | Unknown item, recipe, process, or capability | Technical truth |
 | Incoherent gate, route, burden, or bypass | Progression design |
-| Missing purpose, experience, scope, or freedom choice | Intent |
+| Contradictory or materially incomplete approved gameplay intent | Upstream gameplay design |
 | Missing or unjustified goal, dependency, completion, or reward intent | Semantic design |
 | Wording, localization, hierarchy, layout, or visual readability | Presentation |
 | ID, schema, SNBT, reference, compilation, or runtime-equivalence defect | Mechanical implementation |

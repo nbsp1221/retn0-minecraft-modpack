@@ -1,4 +1,4 @@
 interface:
   display_name: "Develop Modpack Quests"
   short_description: "Design and deliver complete quest chapters"
-  default_prompt: "Use $develop-modpack-quests to take this quest chapter from verified game truth and product intent through semantic design, FTB implementation, and QA."
+  default_prompt: "Use $develop-modpack-quests to translate this verified, approved gameplay slice into a complete quest chapter without reopening its progression, then implement and validate it in FTB Quests."

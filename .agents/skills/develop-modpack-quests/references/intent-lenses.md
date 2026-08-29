@@ -1,6 +1,6 @@
 # Quest chapter intent lenses
 
-Use these as prompts for consequential decisions, not as a questionnaire that must be shown or answered mechanically.
+Use these lenses to compare candidate quest expressions against approved gameplay intent. They are design prompts for the agent, not a questionnaire for reopening upstream decisions. Ask the user only when approved sources actually conflict or omit a material gameplay decision.
 
 ## Player experience
 
