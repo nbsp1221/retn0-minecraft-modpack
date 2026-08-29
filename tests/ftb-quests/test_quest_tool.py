@@ -118,6 +118,10 @@ class QuestToolTest(unittest.TestCase):
             )
             self.assertEqual(errors, [])
             self.assertEqual(summary["quests"], 2)
+            self.assertEqual(summary["checkmark_only_quests"], 1)
+            self.assertEqual(summary["observable_quests"], 1)
+            self.assertEqual(summary["edges"], 1)
+            self.assertEqual(summary["leaves"], 1)
             with self.assertRaises(ValueError):
                 quest_tool.atomic_write_new_directory(result.files, output)
 

@@ -55,6 +55,8 @@ Compare chapters on:
 
 Use counts only to locate differences. Never target a benchmark's quest, edge, reward, or branch count as a quality metric.
 
+When a benchmark is marked reviewed, retain enough identity to reproduce the observation: pack, exact artifact or revision, chapter, inspected quest identifiers, transferred pattern, and transfer limits. This is evidence provenance, not a committed copy of the third-party data.
+
 ## Storage policy
 
 Keep downloaded packs, extracted JARs, screenshots, and large corpora in a disposable or ignored research area. Do not commit third-party datasets or make repository tests depend on `/tmp` or another undeclared local path.

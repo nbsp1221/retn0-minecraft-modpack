@@ -103,6 +103,18 @@ class ValidateQuestDesignTests(unittest.TestCase):
         with self.assertRaisesRegex(MODULE.ValidationError, "quality_state.benchmark"):
             MODULE.validate_design(document)
 
+    def test_reviewed_benchmark_requires_exact_evidence(self) -> None:
+        document = self.load_example()
+        document["benchmarks"] = []
+        with self.assertRaisesRegex(MODULE.ValidationError, "requires exact benchmarks evidence"):
+            MODULE.validate_design(document)
+
+    def test_benchmark_requires_quest_references(self) -> None:
+        document = self.load_example()
+        document["benchmarks"][0]["quest_refs"] = []
+        with self.assertRaisesRegex(MODULE.ValidationError, "quest_refs must not be empty"):
+            MODULE.validate_design(document)
+
 
 if __name__ == "__main__":
     unittest.main()

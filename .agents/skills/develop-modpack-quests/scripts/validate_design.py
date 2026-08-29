@@ -252,6 +252,26 @@ def validate_design(document: object) -> None:
     if quality_state["playtest"] not in PLAYTEST_STATES:
         raise ValidationError(f"quality_state.playtest must be one of {', '.join(sorted(PLAYTEST_STATES))}")
 
+    benchmark_values = root.get("benchmarks", [])
+    benchmarks = require_list(benchmark_values, "benchmarks")
+    for index, raw_benchmark in enumerate(benchmarks):
+        path = f"benchmarks[{index}]"
+        benchmark = require_mapping(raw_benchmark, path)
+        require_fields(
+            benchmark,
+            ["pack", "artifact", "revision", "chapter", "quest_refs", "transfer", "limits"],
+            path,
+        )
+        for field in ["pack", "artifact", "revision", "chapter", "transfer", "limits"]:
+            require_text(benchmark[field], f"{path}.{field}")
+        quest_refs = require_list(benchmark["quest_refs"], f"{path}.quest_refs")
+        if not quest_refs:
+            raise ValidationError(f"{path}.quest_refs must not be empty")
+        for ref_index, quest_ref in enumerate(quest_refs):
+            require_text(quest_ref, f"{path}.quest_refs[{ref_index}]")
+    if quality_state["benchmark"] == "reviewed" and not benchmarks:
+        raise ValidationError("reviewed benchmark requires exact benchmarks evidence")
+
     reject_platform_fields(root)
 
 

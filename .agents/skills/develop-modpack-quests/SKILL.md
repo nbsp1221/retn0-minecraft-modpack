@@ -78,7 +78,13 @@ Read:
 
 Build a coverage ledger. Give every relevant process, capability, learning beat, benchmark beat, and approved behavior exactly one disposition: `quest`, `merged`, `optional`, `reference`, or `excluded`. Record the target and rationale for every merge or exclusion.
 
+Before merging beats, inventory every pack-specific rule, unfamiliar interaction, independently fail-able transformation, reusable capability, integration project, and milestone in scope. Split a beat when it can fail independently, produces an output consumed by a later beat, is learned at a different moment, needs a distinct completion signal, or becomes a reusable capability. Merge only when the actions share one interaction and completion state and the intermediate has no independent player value. Do not use a target quest count.
+
+For every changed or pack-specific rule, trace how the chapter communicates what changed, why it matters, how the player acts on it, how success is observed, and where the result is used. These facts may be distributed across several quests; they must not disappear inside one explanatory paragraph.
+
 For every quest, define its player goal, purpose, role, semantic prerequisites, solution freedom, real completion state, required or optional status, reward intent, evidence, and player-observation hypothesis. Reject nodes that exist only because an item, recipe, machine, or mod exists.
+
+When `quality_state.benchmark` is `reviewed`, record the exact benchmark artifact or revision, chapter, inspected quest identifiers, transferred pattern, and transfer limits. A generic pack name or remembered impression is not reviewed evidence.
 
 Keep this artifact platform-independent. Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml), then run:
 
@@ -99,6 +105,8 @@ Read:
 - [ftb-schema.md](references/ftb-schema.md) for the exact supported authoring representation.
 
 Choose tasks and rewards that faithfully represent the semantic design. If FTB Quests cannot observe the real completion state, record the strongest available proxy and the gap. Return to semantic design when accepting that gap would materially change the challenge.
+
+Trace every component, action, and outcome named as required in player-facing copy to a task, dependency, exact in-game reference, or explicit proxy gap. Never describe a multi-part build as complete while tracking only an acknowledgement checkbox.
 
 Design wording, information hierarchy, coordinates, shapes, sizes, icons, grouping, and line routing to express the semantic graph. These fields may clarify meaning but may not create or remove gameplay dependencies.
 

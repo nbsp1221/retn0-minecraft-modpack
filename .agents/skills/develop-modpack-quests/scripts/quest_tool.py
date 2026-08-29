@@ -1716,6 +1716,37 @@ def layout_metrics(quests: list[QuestRecord]) -> dict[str, float | int]:
     }
 
 
+def chapter_structure_metrics(quests: list[QuestRecord]) -> dict[str, float | int]:
+    task_count = sum(len(quest.tasks) for quest in quests)
+    dependency_targets = {
+        dependency for quest in quests for dependency in quest.dependencies
+    }
+    checkmark_only = sum(
+        bool(quest.tasks)
+        and all(
+            str(task.get("type", "")).removeprefix("ftbquests:") == "checkmark"
+            for task in quest.tasks
+        )
+        for quest in quests
+    )
+    observable = sum(
+        any(
+            str(task.get("type", "")).removeprefix("ftbquests:") != "checkmark"
+            for task in quest.tasks
+        )
+        for quest in quests
+    )
+    return {
+        "edges": sum(len(quest.dependencies) for quest in quests),
+        "leaves": sum(quest.id not in dependency_targets for quest in quests),
+        "checkmark_only_quests": checkmark_only,
+        "checkmark_only_ratio": checkmark_only / len(quests) if quests else 0.0,
+        "observable_quests": observable,
+        "observable_quest_ratio": observable / len(quests) if quests else 0.0,
+        "tasks_per_quest": task_count / len(quests) if quests else 0.0,
+    }
+
+
 def rectangles_overlap(
     first: tuple[float, float, float, float], second: tuple[float, float, float, float]
 ) -> bool:
@@ -1925,6 +1956,7 @@ def validate_target(
         "intended_dependencies": intended_dependencies,
         "runtime_loadable_dependencies": runtime_loadable_dependencies,
         "runtime_predicted_roots": runtime_predicted_roots,
+        **chapter_structure_metrics(quests),
     }
     return errors, warnings, summary
 
@@ -1962,6 +1994,7 @@ def inspect_target(
             "reward_count": sum(len(quest.rewards) for quest in quests),
             "root_count": sum(not quest.dependencies for quest in quests),
             "max_depth": max(depths.values(), default=0),
+            **chapter_structure_metrics(quests),
         },
     }
 

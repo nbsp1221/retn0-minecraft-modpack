@@ -50,6 +50,15 @@ experience_model:
   intended_experience: Independent production branches converge into a useful factory output.
   falsifier: Players complete the chapter by crafting machines once without operating the supply line.
 
+benchmarks:
+  - pack: Example benchmark pack
+    artifact: config/ftbquests/quests/chapters/example.snbt
+    revision: sha256:example-artifact-hash
+    chapter: Example production chapter
+    quest_refs: [example_root, example_line]
+    transfer: Independent inputs visibly converge into an operated production line.
+    limits: Exact recipes, rewards, and burden are not transferred.
+
 quests:
   - key: automate_timber_input
     working_label: Automate Timber Input

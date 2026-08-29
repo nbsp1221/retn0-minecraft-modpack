@@ -15,6 +15,8 @@
 - No meaningful branch disappears inside a generic goal merely to reduce node count.
 - Merging an approved independent branch requires an explicit player-experience rationale; schema validity is not that rationale.
 - No benchmark beat is copied merely to increase apparent coverage.
+- Every pack-specific rule traces what changed, why it matters, how to act on it, how success is observed, and where the result is used.
+- Every independently fail-able transformation, unfamiliar interaction, reusable capability, integration project, and milestone has an explicit disposition before merges are accepted.
 
 ## Causal gate
 
@@ -59,6 +61,7 @@
 ## Evidence gate
 
 - Adopted benchmark patterns identify their exact source, purpose, and transfer limits.
+- A reviewed benchmark names an exact artifact or revision, chapter, and inspected quest identifiers; a pack name alone is insufficient.
 - Material burden and repetition cite recipes and role-matched benchmark context.
 - Facts, interpretations, recommendations, and approved decisions remain distinguishable.
 - Fun, clarity, pacing, and comprehension remain playtest hypotheses unless player evidence exists.

@@ -32,6 +32,20 @@ Connect four horizons:
 
 A chapter that lists recipes or machines without connecting these horizons is documentation. A chapter with only distant projects creates goal drought; one with every intermediate component as a quest creates goal smog.
 
+## Choose granularity from player-visible state changes
+
+Quest count is an observation, not a target. Decompose the approved journey by player-visible state changes:
+
+- split when a step can fail independently;
+- split when its output is the input to a later transformation;
+- split when it introduces a new interaction or mental model;
+- split when completion needs a separate observable signal;
+- split when the result becomes a reusable capability;
+- merge repeated variants of an already learned interaction;
+- merge ingredients that have no meaning outside one immediate assembly.
+
+Apply this test before writing prose. A paragraph that names several required machines, interactions, and outcomes is evidence that the semantic design may have compressed distinct beats, not permission to replace them with one checkbox.
+
 ## Order concepts, not operations
 
 Teach the mental model required for independent play, not merely the click sequence that completes the tutorial.
