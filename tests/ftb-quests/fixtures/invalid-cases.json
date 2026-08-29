@@ -6,7 +6,6 @@
   {"name": "missing-dependency", "mutation": "missing_dependency", "expect": "unknown dependency"},
   {"name": "duplicate-quest-id", "mutation": "duplicate_quest_id", "expect": "duplicate FTB ID"},
   {"name": "dependency-cycle", "mutation": "dependency_cycle", "expect": "cyclic dependency"},
-  {"name": "duplicate-position", "mutation": "duplicate_position", "expect": "overlapping quest centers"},
   {"name": "missing-english-title", "mutation": "missing_english_title", "expect": "missing en_us quest title"},
   {"name": "nested-localization-in-flat-profile", "mutation": "nested_localization", "expect": "flat localization file missing"},
   {"name": "high-bit-chapter-group", "mutation": "high_bit_chapter_group", "expect": "positive signed Java long"},

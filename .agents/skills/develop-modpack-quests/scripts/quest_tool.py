@@ -465,11 +465,6 @@ class AuthoringSpec(StrictModel):
                     f"image {image.key} references unknown dependency {image.dependency}"
                 )
 
-        positions = Counter(quest.position for quest in quests)
-        duplicates = [position for position, count in positions.items() if count > 1]
-        if duplicates:
-            raise ValueError(f"duplicate quest positions: {duplicates}")
-
         graph = {
             quest.key: [dependency.quest for dependency in quest.dependencies]
             for quest in quests
@@ -1872,7 +1867,7 @@ def validate_target(
         position_counts = Counter((quest.x, quest.y) for quest in chapter_quests)
         for position, count in position_counts.items():
             if count > 1:
-                errors.append(
+                warnings.append(
                     f"overlapping quest centers in {chapter_path}: {position} ({count})"
                 )
         layout = layout_diagnostics(chapter_quests)

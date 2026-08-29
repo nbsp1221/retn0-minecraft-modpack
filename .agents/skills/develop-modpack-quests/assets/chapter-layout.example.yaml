@@ -1,0 +1,36 @@
+schema_version: 1
+artifact: modpack-quest-layout
+chapter_key: kinetic_mechanism_supply
+namespace: retn0-minecraft-modpack
+
+chapter:
+  filename: kinetic_mechanism_supply
+  group: "2000000000000001"
+  order_index: 0
+  icon:
+    id: create:precision_mechanism
+  default_quest_shape: circle
+  default_hide_dependency_lines: false
+  fields: {}
+  images: []
+
+quests:
+  - key: automate_timber_input
+    position: [0.0, 0.0]
+    shape: circle
+    size: 1.0
+    icon:
+      id: minecraft:oak_slab
+    dependency_lines: {}
+
+  - key: operate_mechanism_line
+    position: [3.0, 0.0]
+    shape: octagon
+    size: 1.5
+    icon:
+      id: create:precision_mechanism
+    dependency_lines:
+      automate_timber_input:
+        control_points:
+          - [1.0, 0.0]
+          - [2.0, 0.0]

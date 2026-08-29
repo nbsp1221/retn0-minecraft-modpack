@@ -277,11 +277,20 @@ class QuestToolTest(unittest.TestCase):
         with self.assertRaises(ValueError):
             self.model(document)
 
-    def test_rejects_duplicate_position(self):
+    def test_reports_duplicate_position_as_layout_evidence(self):
         document = valid_document()
         document["chapter"]["quests"][1]["position"] = [0.0, 0.0]
-        with self.assertRaises(ValueError):
-            self.model(document)
+        result = quest_tool.compile_spec(self.model(document))
+        with tempfile.TemporaryDirectory() as parent:
+            root = Path(parent) / "quests"
+            quest_tool.atomic_write_new_directory(result.files, root)
+            errors, warnings, _ = quest_tool.validate_target(
+                root, ["en_us", "ko_kr"], "flat"
+            )
+            self.assertEqual(errors, [])
+            self.assertTrue(
+                any("overlapping quest centers" in warning for warning in warnings)
+            )
 
     def test_allows_task_keys_to_repeat_across_quests(self):
         document = valid_document()
@@ -474,9 +483,6 @@ class QuestToolTest(unittest.TestCase):
                     quests[0]["dependencies"] = quest_tool.snbt.List(
                         [quest_tool.snbt.String(str(quests[1]["id"]))]
                     )
-                elif mutation == "duplicate_position":
-                    quests[1]["x"] = quests[0]["x"]
-                    quests[1]["y"] = quests[0]["y"]
                 elif mutation == "missing_english_title":
                     english = quest_tool.load_snbt(root / "lang" / "en_us.snbt")
                     del english[f"quest.{quests[0]['id']}.title"]
