@@ -11,7 +11,7 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -8.0d
+			x: -5.2d
 			y: 0.0d
 			id: "09E52EB264F0D62E"
 			shape: "circle"
@@ -27,8 +27,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: -4.0d
+			x: -2.6d
+			y: -2.6d
 			id: "4D4AE04305D6905F"
 			shape: "square"
 			size: 1.0d
@@ -48,7 +48,7 @@
 		}
 		{
 			x: 0.0d
-			y: -8.0d
+			y: -5.2d
 			id: "7D8712ECB1E62F8A"
 			shape: "circle"
 			size: 1.0d
@@ -75,8 +75,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: -4.0d
+			x: 2.6d
+			y: -2.6d
 			id: "386AFF612B59E344"
 			shape: "square"
 			size: 1.0d
@@ -102,8 +102,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 2.0d
+			x: -2.6d
+			y: 1.3d
 			id: "121DED029132E060"
 			shape: "square"
 			size: 1.0d
@@ -129,7 +129,7 @@
 		}
 		{
 			x: 0.0d
-			y: 2.0d
+			y: 1.3d
 			id: "54E22F25F72AF6D3"
 			shape: "square"
 			size: 1.0d
@@ -154,8 +154,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 2.0d
+			x: 2.6d
+			y: 1.3d
 			id: "6262C835700CFE92"
 			shape: "square"
 			size: 1.0d
@@ -176,7 +176,7 @@
 		}
 		{
 			x: 0.0d
-			y: 6.0d
+			y: 3.9d
 			id: "3B5ADF95423E6744"
 			shape: "circle"
 			size: 1.0d
@@ -212,8 +212,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 6.0d
+			x: 2.6d
+			y: 3.9d
 			id: "2C0A768DBB0B11B5"
 			shape: "circle"
 			size: 1.0d
@@ -240,8 +240,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 4.0d
+			x: 5.2d
+			y: 2.6d
 			id: "147780A85F09F9C3"
 			shape: "square"
 			size: 1.0d
@@ -267,8 +267,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 8.0d
+			x: 5.2d
+			y: 5.2d
 			id: "50DE9E20547200E4"
 			shape: "circle"
 			size: 1.0d
@@ -295,7 +295,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 12.0d
+			x: 7.8d
 			y: 0.0d
 			id: "16CEC8735E222895"
 			shape: "circle"
@@ -323,8 +323,8 @@
 			}]
 		}
 		{
-			x: -4.0d
-			y: 6.0d
+			x: -2.6d
+			y: 3.9d
 			id: "09FF38F2AA7A5641"
 			shape: "circle"
 			size: 1.0d
@@ -345,8 +345,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: -8.0d
+			x: 2.6d
+			y: -5.2d
 			id: "03E55EB4AE0575A6"
 			shape: "circle"
 			size: 1.0d

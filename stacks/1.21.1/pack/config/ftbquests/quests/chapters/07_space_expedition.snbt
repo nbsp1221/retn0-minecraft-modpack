@@ -11,11 +11,11 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -2.0d
-			y: -6.0d
+			x: -1.3d
+			y: -3.9d
 			id: "56D92A4876D67A0A"
 			shape: "hexagon"
-			size: 1.5d
+			size: 1.1d
 			icon: {
 				id: "stellaris:rocket_station"
 			}
@@ -31,8 +31,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -8.0d
-			y: -6.0d
+			x: -5.2d
+			y: -3.9d
 			id: "75228FD2A105E9BA"
 			shape: "square"
 			size: 1.0d
@@ -57,15 +57,14 @@
 			rewards: [ ]
 		}
 		{
-			x: -8.0d
-			y: -2.0d
+			x: -7.15d
+			y: -1.3d
 			id: "35093391BD9A56AE"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "stellaris:space_suit_chestplate"
 			}
-			dependencies: ["75228FD2A105E9BA"]
 			tasks: [
 				{
 					id: "4AFBF48E2A516384"
@@ -103,16 +102,12 @@
 					}
 					count: 1L
 				}
-				{
-					id: "29C17B988C8D518C"
-					type: "checkmark"
-				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: -2.0d
+			x: 7.8d
+			y: -1.3d
 			id: "23B3D40515DAA9E7"
 			shape: "square"
 			size: 1.0d
@@ -137,44 +132,53 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -6.0d
+			x: 1.3d
+			y: -3.9d
 			id: "2E10EE45518B63E9"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "stellaris:rocket_fin"
 			}
-			dependencies: [
-				"147780A85F09F9C3"
-				"38ED192F96C385DC"
-				"7C8D90EFC86C3C48"
-			]
-			tasks: [
-				{
-					id: "6F12714BC4868586"
-					type: "item"
-					item: {
-						id: "stellaris:rocket_fin"
-						count: 1
-					}
-					count: 4L
+			dependencies: ["147780A85F09F9C3"]
+			tasks: [{
+				id: "6F12714BC4868586"
+				type: "item"
+				item: {
+					id: "stellaris:rocket_fin"
+					count: 1
 				}
-				{
-					id: "00C45910C2DB79BB"
-					type: "item"
-					item: {
-						id: "stellaris:rocket_nose_cone"
-						count: 1
-					}
-					count: 1L
-				}
-			]
+				count: 4L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: -6.0d
+			x: 3.9d
+			y: -3.9d
+			id: "571AFCDDE5E60D2A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "stellaris:rocket_nose_cone"
+			}
+			dependencies: [
+				"38ED192F96C385DC"
+				"7C8D90EFC86C3C48"
+			]
+			tasks: [{
+				id: "00C45910C2DB79BB"
+				type: "item"
+				item: {
+					id: "stellaris:rocket_nose_cone"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.5d
+			y: -3.9d
 			id: "2F4330ED5EA9CB4F"
 			shape: "square"
 			size: 1.0d
@@ -197,8 +201,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -2.0d
+			x: 2.6d
+			y: -1.3d
 			id: "7BD9E0EEF7834684"
 			shape: "hexagon"
 			size: 1.7d
@@ -208,6 +212,7 @@
 			dependencies: [
 				"56D92A4876D67A0A"
 				"2E10EE45518B63E9"
+				"571AFCDDE5E60D2A"
 				"2F4330ED5EA9CB4F"
 			]
 			tasks: [
@@ -245,8 +250,8 @@
 			}]
 		}
 		{
-			x: 2.0d
-			y: 3.0d
+			x: 2.6d
+			y: 1.95d
 			id: "66C745A7B10FA166"
 			shape: "octagon"
 			size: 1.5d
@@ -262,8 +267,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 7.0d
+			x: 2.6d
+			y: 4.55d
 			id: "12E80C4C4D1E9A66"
 			shape: "circle"
 			size: 1.0d
@@ -290,8 +295,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 7.0d
-			y: 7.0d
+			x: 5.85d
+			y: 4.55d
 			id: "594CD94392482F77"
 			shape: "circle"
 			size: 1.0d
@@ -300,26 +305,20 @@
 			}
 			optional: true
 			dependencies: ["66C745A7B10FA166"]
-			tasks: [
-				{
-					id: "7517BECD07E7860C"
-					type: "item"
-					item: {
-						id: "stellaris:big_fuel_tank_upgrade"
-						count: 1
-					}
-					count: 1L
+			tasks: [{
+				id: "7517BECD07E7860C"
+				type: "item"
+				item: {
+					id: "stellaris:big_fuel_tank_upgrade"
+					count: 1
 				}
-				{
-					id: "25AB3C4490DC31BD"
-					type: "checkmark"
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 7.0d
+			x: -0.65d
+			y: 4.55d
 			id: "064EB65704F22DB7"
 			shape: "circle"
 			size: 1.0d
@@ -351,8 +350,8 @@
 			}]
 		}
 		{
-			x: -8.0d
-			y: 2.0d
+			x: -5.2d
+			y: 1.95d
 			id: "636388786967D30D"
 			shape: "circle"
 			size: 1.0d
@@ -360,7 +359,10 @@
 				id: "stellaris:space_suit_chestplate"
 			}
 			optional: true
-			dependencies: ["35093391BD9A56AE"]
+			dependencies: [
+				"35093391BD9A56AE"
+				"75228FD2A105E9BA"
+			]
 			tasks: [{
 				id: "5C7C69FDE3D38F62"
 				type: "checkmark"
@@ -368,8 +370,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 2.0d
+			x: 7.8d
+			y: 1.95d
 			id: "2EA5FF46EEC41082"
 			shape: "circle"
 			size: 1.0d
@@ -389,33 +391,33 @@
 		{
 			id: "139E2E0F19176868"
 			linked_quest: "056FD772D4894196"
-			x: -3.0d
-			y: 11.0d
+			x: -1.95d
+			y: 7.15d
 			shape: "hexagon"
 			size: 1.2d
 		}
 		{
 			id: "2A05D4C884E38774"
 			linked_quest: "27B5A34F2D1BB688"
-			x: 2.0d
-			y: 11.0d
+			x: 1.3d
+			y: 7.15d
 			shape: "hexagon"
 			size: 1.2d
 		}
 		{
 			id: "585C00380D671DED"
 			linked_quest: "383E1ABAC9CACD64"
-			x: 7.0d
-			y: 11.0d
+			x: 4.55d
+			y: 7.15d
 			shape: "hexagon"
 			size: 1.2d
 		}
 	]
 	images: [
 		{
-			x: -2.0d
-			y: 1.0d
-			width: 8.0d
+			x: 0.0d
+			y: 0.65d
+			width: 5.2d
 			height: 0.9d
 			rotation: 0.0d
 			id: "012431107F6FBC18"
@@ -425,9 +427,9 @@
 			text_shadow: true
 		}
 		{
-			x: 2.0d
-			y: 9.0d
-			width: 18.0d
+			x: 1.3d
+			y: 5.85d
+			width: 11.7d
 			height: 0.9d
 			rotation: 0.0d
 			id: "4A3CA085844CA925"

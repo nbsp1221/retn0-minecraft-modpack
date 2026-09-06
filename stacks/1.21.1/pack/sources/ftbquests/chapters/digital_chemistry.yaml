@@ -25,22 +25,23 @@ chapter:
   quests:
   - key: processor_workshop
     position:
-    - -9
-    - 0
+    - -3.9000000000000004
+    - 0.0
     title:
       ko_kr: 공장의 첫 회로
-      en_us: The First Factory Circuits
+      en_us: First Circuits
     icon:
       id: ae2:inscriber
     description:
       ko_kr:
-      - 인스크라이버를 만들고 주문에 맞는 프로세서를 생산하세요. 논리 프로세서는 저장망에, 계산 프로세서는 Mekanism 케이스에, 엔지니어링 프로세서는 로켓 기수 등에 쓰입니다. 세 종류를 한꺼번에 만들 필요는 없습니다.
-      - 인스크라이버에는 강철·피스톤·구리판·Create 전자관이 필요합니다. 계산 프로세서는 Mekanism 케이스로 계속 나가므로 회로 작업대를 임시 작업장으로 끝내지 마세요. 프레스는 소모되지 않습니다.
+      - 인스크라이버를 준비해 지금 필요한 회로부터 만드세요. 논리는 저장망에, 계산은 Mekanism 케이스에, 엔지니어링은 로켓 기수에 쓰입니다.
+      - ''
+      - 강철·피스톤·구리판·전자관이 이 작업대의 시작 재료입니다. 회로 종류가 바뀌어도 프레스는 남겨 두세요. 재료보다 도구를 더 자주 주문하면 뭔가 잘못된 겁니다.
       en_us:
-      - Build an inscriber and make processors for the current order. Logic processors serve storage networks, calculation processors go into Mekanism casings, and engineering processors
-        serve the rocket nose and other equipment. All three need not be made at once.
-      - The inscriber needs steel, pistons, copper plates and Create electron tubes. Calculation processors keep going into Mekanism casings, so give the circuit workshop room to stay.
-        Its presses are reusable tooling.
+      - 'Prepare an inscriber and make the processor your current job needs: logic for storage, calculation for Mekanism casings, engineering for the rocket nose.'
+      - ''
+      - Steel, pistons, copper plates and electron tubes start this workshop. Keep the presses when changing orders. If you order tooling more often than ingredients,
+        something is amiss.
     dependencies:
     - quest: steel_and_power.blast_furnace
     tasks:
@@ -77,11 +78,11 @@ chapter:
         optional_task: true
     rewards: []
     shape: hexagon
-    size: 1.5
+    size: 1.1
   - key: first_network
     position:
-    - -6
-    - -4
+    - -3.9000000000000004
+    - -2.6
     title:
       ko_kr: 상자 주소록
       en_us: Address the Stock
@@ -90,9 +91,12 @@ chapter:
     description:
       ko_kr:
       - 에너지 수용기, 케이블, 터미널과 저장 버스 또는 ME 드라이브·저장 셀로 작은 AE2 망을 만드세요. 전력이 공급된 상태에서 넣기·찾기·꺼내기를 시험하세요.
+      - ''
       - AE2가 이 팩의 디지털 저장망입니다. 기존 창고는 저장 버스로 연결할 수 있으니 내용물을 전부 옮길 필요는 없습니다.
       en_us:
-      - Build a small AE2 network with an energy acceptor, cable, terminal and either storage buses or an ME drive with cells. Test inserting, finding and extracting items while powered.
+      - Build a small AE2 network with an energy acceptor, cable, terminal and either storage buses or an ME drive with cells. Test inserting, finding and extracting
+        items while powered.
+      - ''
       - AE2 is this pack’s digital storage network. Storage buses can connect existing stores without relocating every item.
     dependencies:
     - quest: processor_workshop
@@ -114,8 +118,8 @@ chapter:
     size: 1.0
   - key: channels
     position:
-    - -6
-    - -8
+    - -3.9000000000000004
+    - -5.2
     title:
       ko_kr: 연결 개수도 자원이다
       en_us: Count Connections
@@ -124,9 +128,11 @@ chapter:
     description:
       ko_kr:
       - ME 장치가 많아지면 채널이 어느 케이블로 지나가는지 확인하세요. 컨트롤러를 만들고 네트워크가 꺼진 구간의 전력과 채널을 나누어 점검합니다.
+      - ''
       - 작은 컨트롤러 없는 네트워크에서도 자동 제작을 시작할 수 있습니다. 이 확장은 현재 연결 수가 요구할 때 선택하세요.
       en_us:
       - As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
+      - ''
       - A small network without a controller can already start autocrafting. Choose this expansion when your connection count calls for it.
     dependencies:
     - quest: first_network
@@ -152,8 +158,8 @@ chapter:
       en_us: Optional project
   - key: autocrafting
     position:
-    - 0
-    - -4
+    - -0.65
+    - -2.6
     title:
       ko_kr: 손조합 대신 생산 주문
       en_us: Order Production
@@ -161,12 +167,15 @@ chapter:
       id: ae2:pattern_provider
     description:
       ko_kr:
-      - 패턴 인코딩 터미널, 패턴 제공기, 분자 조립기와 제작 CPU를 구성하세요. 반복 사용하는 강철 기계 부품이나 회로를 주문해 재료 차감과 완제품 반환을 확인하세요.
-      - 처리 패턴에는 실제 기계의 입력·출력만 기록하세요. 금형과 인스크라이버 프레스처럼 남아 있어야 하는 도구를 소모품으로 주문하지 마세요.
+      - 패턴 인코딩 터미널, 패턴 제공기, 분자 조립기와 저장 용량이 있는 제작 CPU를 연결하세요. 자주 쓰는 부품을 주문하고 완제품이 창고로 돌아오게 만드세요.
+      - ''
+      - 단순 제작 유닛만으로는 주문을 저장할 수 없습니다. 제작 스토리지를 넣고, 처리 패턴에서는 금형·프레스 같은 남는 도구를 소모 재료와 구분하세요.
       en_us:
-      - Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item
-        return.
-      - Processing patterns must match real machine inputs and outputs. Do not order retained tools such as molds and inscriber presses as consumables.
+      - Connect a pattern encoding terminal, pattern provider, molecular assembler and a crafting CPU with storage. Order a recurring component and return the finished
+        part to the network.
+      - ''
+      - A plain crafting unit provides no job storage. Include crafting storage, and keep reusable molds and inscriber presses out of a processing pattern’s consumed
+        ingredients.
     dependencies:
     - quest: first_network
     tasks:
@@ -184,6 +193,7 @@ chapter:
           id: ae2:crafting_unit
           count: 1
         count: 1
+        optional_task: true
     - key: commission
       type: checkmark
       title:
@@ -198,20 +208,23 @@ chapter:
       en_us: Optional project
   - key: infusion
     position:
-    - -6
-    - 2
+    - -3.9000000000000004
+    - 2.6
     title:
-      ko_kr: 색을 넣는 기계가 아니다
-      en_us: Metal Treatment
+      ko_kr: 철과 레드스톤
+      en_us: Iron Meets Redstone
     icon:
       id: mekanism:metallurgic_infuser
     description:
       ko_kr:
-      - 중공업 블록과 황동 케이스를 사용해 야금 주입기를 만드세요. 철과 레드스톤으로 주입 합금을 만들고 주입 재료가 들어가는 면과 물품 입력 면을 구분하세요.
-      - 이미 들어간 주입 재료를 다른 공정으로 바꿀 때 낭비가 생길 수 있습니다. 반복 주문이 늘면 용도별 주입기를 나누는 편이 편리합니다.
+      - 야금 주입기에 철과 레드스톤을 넣어 주입 합금을 만드세요. 중공업 블록과 황동 케이스가 이 화학 작업장의 첫 기계를 이룹니다.
+      - ''
+      - 추가 재료가 들어가는 면과 가공할 물품이 들어가는 면을 구분하세요. 빨간 가루가 가득한데 철이 들어가지 않는다면, 더 큰 상자보다 설정 한 칸이 필요할지도 모릅니다.
       en_us:
-      - Build a metallurgic infuser using a heavy engineering block and brass casing. Make infused alloy from iron and redstone; distinguish infusion-material access from item input.
-      - Switching infusion materials can waste what is already stored. Dedicated infusers become useful as recurring orders grow.
+      - Infuse iron with redstone to make infused alloy. Heavy engineering blocks and a brass casing form the first machine in this workshop.
+      - ''
+      - Distinguish the extra-material input from the item input. If the machine is full of red powder but refuses iron, a side setting may help more than a larger
+        chest.
     dependencies:
     - quest: steel_and_power.blast_furnace
     - quest: steel_and_power.heated_brass
@@ -223,34 +236,37 @@ chapter:
           id: mekanism:alloy_infused
           count: 1
         count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 색을 넣는 기계가 아니다'
-        en_us: 'Confirm: Material Treatment'
     rewards: []
     shape: square
     size: 1.0
   - key: machine_platform
     position:
-    - -3
-    - 1
+    - -1.3
+    - 0.0
     title:
-      ko_kr: 케이스 안에도 생산망이 있다
-      en_us: Behind the Casing
+      ko_kr: 공장을 담는 케이스
+      en_us: Machinery in a Box
     icon:
       id: mekanism:steel_casing
     description:
       ko_kr:
-      - 강철 기계 부품, 계산 프로세서, 유리와 오스뮴으로 강철 케이스를 만드세요. 농축 챔버와 분쇄기로 분말·주입 재료를 공급할 가공 구역을 준비하세요.
-      - 케이스가 필요할 때마다 제철과 회로 생산이 함께 돌아갑니다. 저장량을 한 번에 크게 늘리기 전에 자동 제작 경로부터 연결하세요.
+      - 계산 프로세서와 강철 기계 부품을 케이스에 넣어 보세요. 유리와 오스뮴까지 모이면 Mekanism 설비를 지을 공통 기반이 생깁니다.
+      - ''
+      - 아래의 농축 챔버와 분쇄기는 용도에 맞춰 고르는 장비입니다. 농축은 주입 재료 절약과 분말 가공에, 분쇄기는 작물을 바이오 연료로 만드는 데 쓰입니다. 지금 필요한 공정부터 세우세요.
       en_us:
-      - Make steel casings from steel mechanical components, calculation processors, glass and osmium. Prepare an enrichment chamber and crusher to supply powders and infusion materials.
-      - Every casing draws on both steelmaking and processor production. Connect autocrafting before building an oversized stockpile.
+      - Bring calculation processors and steel mechanical components together in a casing, with glass and osmium. This is the common foundation for Mekanism machinery.
+      - ''
+      - The enrichment chamber and crusher below are equipment choices. Enrichment prepares powders and saves infusion materials; crushing turns crops into biofuel.
+        Build the process you need now.
     dependencies:
-    - quest: infusion
     - quest: processor_workshop
     tasks:
+    - key: casing
+      type: item
+      fields:
+        item:
+          id: mekanism:steel_casing
+          count: 1
     - key: part_1
       type: item
       fields:
@@ -258,6 +274,7 @@ chapter:
           id: mekanism:enrichment_chamber
           count: 1
         count: 1
+        optional_task: true
     - key: part_2
       type: item
       fields:
@@ -265,24 +282,28 @@ chapter:
           id: mekanism:crusher
           count: 1
         count: 1
+        optional_task: true
     rewards: []
     shape: square
     size: 1.0
   - key: water_and_gases
     position:
-    - 0
-    - 5
+    - -1.3
+    - 2.6
     title:
-      ko_kr: 물에서 갈라지는 두 기체
-      en_us: Split the Water
+      ko_kr: 물 한 통, 두 기체
+      en_us: Water into Gases
     icon:
       id: mekanism:electrolytic_separator
     description:
       ko_kr:
       - 전해 분리기에 물과 전력을 공급해 수소·산소를 분리하세요. 기체 배출에는 가압 튜브를, 물에는 유체 파이프를 사용하고 양쪽 출력 상태를 확인하세요.
+      - ''
       - 한쪽 기체가 가득 차면 다른 쪽 생산도 멈출 수 있습니다. 저장, 소비 또는 의도한 잉여 배출을 선택해 공정을 유지하세요.
       en_us:
-      - Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both outputs.
+      - Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both
+        outputs.
+      - ''
       - One full gas output can stop production of the other. Keep the process running with storage, consumption or deliberate excess dumping.
     dependencies:
     - quest: infusion
@@ -304,20 +325,22 @@ chapter:
     size: 1.0
   - key: ethylene
     position:
-    - 4
-    - 5
+    - 1.3
+    - 2.6
     title:
-      ko_kr: 작물에서 화학 원료로
-      en_us: Crops to Chemicals
+      ko_kr: 수확물을 반응기로
+      en_us: Crops into Chemistry
     icon:
       id: mekanism:pressurized_reaction_chamber
     description:
       ko_kr:
-      - 작물을 분쇄해 바이오 연료를 만들고 가압 반응 챔버에서 물·수소와 반응시켜 에틸렌과 기질을 생산하세요. 두 출력 모두 받을 공간을 마련하세요.
-      - 먹을 작물과 공장에 넣을 작물을 구분하세요. 음식 생산은 선택형이지만 이 탄소 공급은 로켓용 플라스틱으로 이어집니다.
+      - 먹을 작물 옆에 공장용 수확물을 따로 모으세요. 분쇄한 바이오 연료를 물·수소와 가압 반응시키면 에틸렌과 기질이 나옵니다.
+      - ''
+      - 기질이 꽉 차면 에틸렌도 기다립니다. 두 출구를 모두 연결하고, 어느 원료가 먼저 바닥나는지 보이게 배치하세요.
       en_us:
-      - Crush crops into bio fuel and react it with water and hydrogen in a pressurized reaction chamber to produce ethylene and substrate. Provide space for both outputs.
-      - Separate food crops from industrial feedstock. Food production remains optional; this carbon supply leads to plastics for rocket parts.
+      - Keep a factory harvest beside the food supply. Crush crops into biofuel and react it with water and hydrogen under pressure to make ethylene and substrate.
+      - ''
+      - When substrate has nowhere to go, ethylene waits too. Connect both outlets and arrange the feeds so you can see which runs short first.
     dependencies:
     - quest: water_and_gases
     - quest: machine_platform
@@ -339,8 +362,8 @@ chapter:
     size: 1.0
   - key: polymer
     position:
-    - 8
-    - 5
+    - 3.9000000000000004
+    - 2.6
     title:
       ko_kr: 기체를 판재로
       en_us: Gas to Sheet
@@ -348,11 +371,15 @@ chapter:
       id: mekanism:hdpe_sheet
     description:
       ko_kr:
-      - 회전식 응축기로 에틸렌을 액화하고 기질·산소와 반응시켜 HDPE 펠릿을 만드세요. 펠릿을 농축해 HDPE 시트를 생산하세요.
-      - 회전식 응축기의 방향과 화학·유체 포트를 확인하세요. HDPE는 고온 연소실 재료가 아니라 로켓 엔진 조립체의 보조 배관·절연 재료로 사용합니다.
+      - 에틸렌을 회전식 응축기에서 액화한 뒤 기질·산소와 반응시켜 HDPE 펠릿을 만드세요. 농축 챔버로 판재까지 가공하면 로켓 엔진에 쓸 플라스틱이 완성됩니다.
+      - ''
+      - 응축기의 방향이 반대라면 액체를 기다려도 나오지 않습니다. 배관과 절연에 들어갈 소재이니 뜨거운 연소실 자체로 생각하지는 마세요.
       en_us:
-      - Condense ethylene in a rotary condensentrator, then react liquid ethylene with substrate and oxygen to make HDPE pellets. Enrich the pellets into HDPE sheets.
-      - Check the condensentrator mode and chemical/fluid ports. HDPE represents auxiliary plumbing and insulation in the engine assembly, not the hot combustion chamber.
+      - Liquefy ethylene in a rotary condensentrator, then react it with substrate and oxygen to make HDPE pellets. Enrich the pellets into sheets for the rocket
+        engine.
+      - ''
+      - Check the condensentrator’s direction if liquid refuses to appear. This plastic represents auxiliary piping and insulation, rather than the hot combustion
+        chamber.
     dependencies:
     - quest: ethylene
     tasks:
@@ -363,33 +390,41 @@ chapter:
           id: mekanism:hdpe_sheet
           count: 1
         count: 1
-    - key: commission
-      type: checkmark
+    rewards:
+    - key: workshop_memento
+      type: item
       title:
-        ko_kr: '직접 확인: 기체를 판재로'
-        en_us: 'Confirm: From Gas to Sheet'
-    rewards: []
-    shape: square
-    size: 1.0
+        ko_kr: 공장에 넣지 않은 수확물
+        en_us: The Harvest Kept for Dinner
+      fields:
+        item:
+          id: minecraft:pumpkin_pie
+          count: 1
+        count: 2
+    shape: hexagon
+    size: 1.4
   - key: advanced_controls
     position:
-    - 5
-    - -1
+    - -1.3
+    - 5.2
     title:
-      ko_kr: 제어 회로를 끝까지
-      en_us: Complete the Control Chain
+      ko_kr: 회로의 다음 세대
+      en_us: Circuit Generations
     icon:
       id: mekanism:ultimate_control_circuit
     description:
       ko_kr:
-      - 농축·주입 공정을 이용해 강화 합금, 원자 합금과 상위 제어 회로를 만들고 최종 제어 회로까지 연결하세요. EMI에서 각 단계의 주입 물질과 회로 입력을 확인합니다.
-      - 회로는 손으로 묶음 제작해도 됩니다. AE2 자동 제작은 자주 반복하는 주문을 맡길 선택지입니다. 핵연료 설비와 로켓 엔진은 회로 자체를 요구합니다.
+      - 주입 합금에 다이아몬드, 이어 정제 흑요석 재료를 주입해 상위 합금과 회로를 만드세요. 최종 제어 회로는 핵연료 설비와 로켓 엔진에서 다시 만납니다.
+      - ''
+      - EMI에서 주입 재료의 대안을 비교하세요. 농축한 재료는 반복 생산의 소비량을 줄여 주지만, 첫 회로를 만들기 위해 모든 가공기를 갖출 필요는 없습니다.
       en_us:
-      - Use enrichment and infusion to make reinforced and atomic alloys, then work through the control circuits to the ultimate tier. Check each infusion material and circuit input
-        in EMI.
-      - Batch the circuits by hand if that suits current demand. AE2 autocrafting is an option for recurring orders. Nuclear equipment and the rocket engine require the circuits themselves.
+      - Infuse the alloys with diamond, then refined obsidian material, to build higher alloys and circuits. Ultimate control circuits return in nuclear fuel equipment
+        and the rocket engine.
+      - ''
+      - Compare infusion material alternatives in EMI. Enriched materials reduce consumption on repeated runs; you can bootstrap the first circuits before building
+        every processing machine.
     dependencies:
-    - quest: machine_platform
+    - quest: infusion
     tasks:
     - key: part_1
       type: item
@@ -398,18 +433,13 @@ chapter:
           id: mekanism:ultimate_control_circuit
           count: 1
         count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 제어 회로를 끝까지'
-        en_us: 'Confirm: Complete the Control Chain'
     rewards: []
     shape: square
     size: 1.0
   - key: power_budget
     position:
-    - 12
-    - 6
+    - 3.9000000000000004
+    - 5.2
     title:
       ko_kr: 전력계가 말해 주는 것
       en_us: Read the Power Budget
@@ -418,9 +448,11 @@ chapter:
     description:
       ko_kr:
       - 공장 한 구역을 실제로 돌리며 발전량·소비량·저장량을 확인하세요. 저장량이 계속 내려가면 기계를 번갈아 돌리거나 공급을 늘릴 시점입니다.
+      - ''
       - 처음부터 모든 기계를 동시에 켤 필요는 없습니다. 생산 시간을 엇갈리게 잡을지 발전 용량을 늘릴지, 지금의 주문량을 보고 결정하세요.
       en_us:
       - Run one section of the factory and compare generation, demand and stored energy. If storage keeps falling, alternate the loads or improve supply.
+      - ''
       - Every machine need not run at once. Use current demand to decide between staggering production and expanding generation.
     dependencies: []
     tasks:
@@ -438,34 +470,43 @@ chapter:
       en_us: Optional project
   - key: chemical_orders
     position:
-    - 12
-    - 0
+    - 6.5
+    - 0.0
     title:
       ko_kr: 기계 한 대를 주문하면
-      en_us: When You Order a Machine
+      en_us: Orders in Motion
     icon:
       id: mekanism:steel_casing
     description:
       ko_kr:
-      - AE2에 새 Mekanism 기계 또는 케이스 묶음을 주문하세요. 제철 부품과 프로세서가 공급되고, 주문이 끝난 뒤 HDPE와 중간 회로의 재고가 다시 회복되는지 보세요.
-      - 창고를 비우고도 다시 주문할 수 있다면 생산망이 일을 넘겨받은 것입니다. 다음에는 이 화학·전력 설비로 핵연료를 만들고, 돌려받을 수 없는 부산물까지 다룹니다.
-      - Ender Storage는 순간이동 코어 이후에 쓸 수 있습니다. 원격 보급을 단순하게 만들고 싶을 때 도입하거나, 이미 잘 운행하는 열차를 계속 써도 됩니다.
+      - 다음 확장에 쓸 Mekanism 설비를 AE2로 주문하세요. 강철 부품과 프로세서가 들어오고 완제품이 반환되면, 같은 공급망에서 로켓용 회로와 HDPE도 꺼내 봅니다.
+      - ''
+      - 한 주문이 다른 공장의 재료를 전부 잡아두지 않도록 패턴과 재고를 조정하세요. 두 주문을 동시에 받을지 차례로 처리할지는 발전량과 제작 CPU 여유에 맞춰 고릅니다.
+      - ''
+      - 원격 창고가 필요해지면 순간이동 코어 이후의 Ender Storage를 살펴보세요. 기존 운송망에 새 일을 맡겨도 좋습니다.
       en_us:
-      - Order a new Mekanism machine or a batch of casings through AE2. Steel components and processors should arrive, then HDPE and intermediate circuit stocks should recover after
-        the order finishes.
-      - If another order works after you take the stock away, the production network has taken over. Next it will supply nuclear fuel and handle by-products that cannot simply be sent
-        back.
-      - Ender Storage becomes available after teleportation cores. Use it to simplify remote deliveries, or keep a train that already serves the route well.
+      - Order a Mekanism installation for your next expansion through AE2. Once steel parts and processors arrive and the machine returns, draw rocket circuits and
+        HDPE from the same supply network.
+      - ''
+      - Adjust patterns and stock so one job does not reserve everything another workshop needs. Run jobs together or queue them to suit your generation and crafting
+        CPUs.
+      - ''
+      - If remote storage would help, Ender Storage becomes available after teleportation cores. An existing transport network can take the job too.
     dependencies:
     - quest: autocrafting
     - quest: polymer
     - quest: advanced_controls
+      control_points:
+      - - 6.5
+        - 5.2
+      - - 7.8
+        - 2.6
     tasks:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 기계 한 대를 주문하면'
-        en_us: 'Confirm: When You Order a Machine'
+        ko_kr: '직접 확인: 설비 주문과 로켓 재료 공급의 충돌 해결'
+        en_us: 'Confirm: resolve competing machine and rocket-material orders'
     rewards:
     - key: supplies
       type: item
@@ -485,8 +526,8 @@ chapter:
       en_us: Optional project
   - key: order_trial
     position:
-    - 0
-    - -8
+    - -0.65
+    - -5.2
     title:
       ko_kr: 두 번째 주문이 진짜다
       en_us: The Second Order
@@ -497,10 +538,12 @@ chapter:
     description:
       ko_kr:
       - 선택 작업입니다. 자주 쓰는 부품 하나를 주문하고, 완제품을 꺼낸 뒤 같은 주문을 다시 넣으세요. 두 번째 주문에도 금형·프레스가 자리를 지키고 재료가 같은 경로로 들어가야 합니다.
+      - ''
       - 첫 주문만 성공한다면 중간재가 미리 들어 있었거나 반환 경로가 빠졌을 수 있습니다. 제작 CPU가 기다리는 물품부터 확인하세요.
       en_us:
-      - 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh ingredients should
-        follow the same route.'
+      - 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh
+        ingredients should follow the same route.'
+      - ''
       - If only the first order works, preloaded intermediates may have hidden a missing input or return path. Start with the item the crafting CPU is waiting for.
     dependencies:
     - quest: autocrafting
@@ -510,15 +553,25 @@ chapter:
       title:
         ko_kr: '직접 확인: 동일 부품의 두 차례 주문과 반환'
         en_us: 'Confirm: two orders for the same component both return'
-    rewards: []
+    rewards:
+    - key: workshop_memento
+      type: item
+      title:
+        ko_kr: 이제 이름을 붙여 줄 만한 공장
+        en_us: A Factory Worth Naming
+      fields:
+        item:
+          id: minecraft:name_tag
+          count: 1
+        count: 1
     optional: true
     subtitle:
       ko_kr: 선택 프로젝트
       en_us: Optional project
   - key: separate_infusion
     position:
-    - -6
-    - 6
+    - -3.9000000000000004
+    - 5.2
     title:
       ko_kr: 레드스톤을 버리지 않는 법
       en_us: Keep the Redstone
@@ -529,10 +582,12 @@ chapter:
     description:
       ko_kr:
       - 선택 작업입니다. 반복 쓰는 주입 재료마다 주입기를 나누고 입력 면과 추가 재료 면을 지정하세요. 전용기를 늘리기 어렵다면 같은 재료를 쓰는 주문을 모아 처리하세요.
+      - ''
       - 빈 기계를 많이 놓는 것이 목표는 아닙니다. 주입 재료를 바꿀 때마다 남은 것을 버리고 있었다면, 그 낭비를 줄이는 작은 공정 분리입니다.
       en_us:
-      - 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that
-        use the same material instead.'
+      - 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive,
+        batch orders that use the same material instead.'
+      - ''
       - The objective is not a row of idle machines. Separate processes when changing infusion material has been forcing you to dump what remained.
     dependencies:
     - quest: infusion

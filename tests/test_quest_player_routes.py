@@ -39,5 +39,15 @@ class PlayerRoutesTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'charcoal'):
             campaign.validate_player_routes(self.docs)
 
+    def test_nose_materials_do_not_gate_wing_production(self):
+        self.quest('space_expedition', 'airframe')['dependencies'].append({'quest': 'nuclear_operations.plutonium'})
+        with self.assertRaisesRegex(AssertionError, 'independent fin production'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_outpost_can_continue_without_returning(self):
+        self.quest('planetary_logistics', 'supply_cycle')['fields']['dependency_requirement'] = 'all_completed'
+        with self.assertRaisesRegex(AssertionError, 'outpost supply'):
+            campaign.validate_player_routes(self.docs)
+
 if __name__ == '__main__':
     unittest.main()

@@ -1,7 +1,7 @@
 {
 	id: "2A3CD365974FFAAA"
-	group: "2000000000000001"
-	order_index: 3
+	group: "2000000000000002"
+	order_index: 1
 	filename: "04_freight_network"
 	icon: {
 		id: "immersiverailroading:item_rail"
@@ -11,8 +11,8 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -8.0d
-			y: -2.0d
+			x: -5.2d
+			y: -1.3d
 			id: "3A502881EDE92253"
 			shape: "circle"
 			size: 1.5d
@@ -27,8 +27,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: -4.0d
+			x: -2.6d
+			y: -2.6d
 			id: "309F790619302F4D"
 			shape: "circle"
 			size: 1.0d
@@ -63,8 +63,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -8.0d
-			y: 2.0d
+			x: -5.2d
+			y: 1.3d
 			id: "15592EA4AB975EEA"
 			shape: "circle"
 			size: 1.0d
@@ -95,8 +95,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 2.0d
+			x: -2.6d
+			y: 1.3d
 			id: "1928FF198912A249"
 			shape: "circle"
 			size: 1.0d
@@ -133,7 +133,7 @@
 		}
 		{
 			x: 0.0d
-			y: 2.0d
+			y: 1.3d
 			id: "3C3FFB0E387245E4"
 			shape: "circle"
 			size: 1.0d
@@ -160,8 +160,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 2.0d
+			x: 2.6d
+			y: 1.3d
 			id: "5A878ABA38D47639"
 			shape: "circle"
 			size: 1.0d
@@ -188,8 +188,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 2.0d
+			x: 5.2d
+			y: 1.3d
 			id: "02C15580A6D6080D"
 			shape: "circle"
 			size: 1.5d
@@ -213,8 +213,8 @@
 			}]
 		}
 		{
-			x: 1.0d
-			y: -4.0d
+			x: 0.65d
+			y: -2.6d
 			id: "60675E4A60A147FD"
 			shape: "circle"
 			size: 1.0d
@@ -241,8 +241,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 6.0d
+			x: 2.6d
+			y: 3.9d
 			id: "3EE8F275943B523D"
 			shape: "circle"
 			size: 1.0d
@@ -261,8 +261,8 @@
 	images: [
 		{
 			x: 0.0d
-			y: -6.0d
-			width: 16.0d
+			y: -3.9d
+			width: 10.4d
 			height: 0.9d
 			rotation: 0.0d
 			id: "6229DC4CC06B2BB1"
@@ -274,7 +274,7 @@
 		{
 			x: 0.0d
 			y: 0.0d
-			width: 20.0d
+			width: 13.0d
 			height: 0.9d
 			rotation: 0.0d
 			id: "399B7571CC1E90E9"

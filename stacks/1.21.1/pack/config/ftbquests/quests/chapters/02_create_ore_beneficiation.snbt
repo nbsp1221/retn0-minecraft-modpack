@@ -11,8 +11,8 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -8.0d
-			y: -6.0d
+			x: -5.2d
+			y: -3.9d
 			id: "6FE1A520D485F5E3"
 			shape: "square"
 			size: 1.0d
@@ -30,8 +30,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: -6.0d
+			x: -2.6d
+			y: -3.9d
 			id: "46C704B57AE75DE7"
 			shape: "square"
 			size: 0.85d
@@ -51,7 +51,7 @@
 		}
 		{
 			x: 0.0d
-			y: -6.0d
+			y: -3.9d
 			id: "16D2DFA91C138161"
 			shape: "square"
 			size: 1.0d
@@ -72,7 +72,7 @@
 		}
 		{
 			x: 0.0d
-			y: -2.0d
+			y: -1.3d
 			id: "780B121CFE44F01A"
 			shape: "square"
 			size: 1.0d
@@ -101,8 +101,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: -2.0d
+			x: 2.6d
+			y: -1.3d
 			id: "0A09F9DE68C46E2D"
 			shape: "square"
 			size: 0.85d
@@ -121,8 +121,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -8.0d
-			y: 2.0d
+			x: -5.2d
+			y: 1.3d
 			id: "6C108AD24ED43AA0"
 			shape: "circle"
 			size: 1.0d
@@ -142,8 +142,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 2.0d
+			x: -2.6d
+			y: 1.3d
 			id: "1791DD4DCDFE3BED"
 			shape: "hexagon"
 			size: 1.5d
@@ -158,8 +158,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 7.0d
-			y: 2.0d
+			x: 4.55d
+			y: 1.3d
 			id: "6E5410D1780EFBB8"
 			shape: "circle"
 			size: 1.0d
@@ -179,8 +179,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 5.0d
+			x: 5.2d
+			y: 3.25d
 			id: "07825EFAEA120371"
 			shape: "square"
 			size: 1.0d
@@ -199,8 +199,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 8.0d
+			x: 5.2d
+			y: 5.2d
 			id: "59C7A0ADA5804D40"
 			shape: "square"
 			size: 0.85d
@@ -219,8 +219,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 11.0d
+			x: 5.2d
+			y: 7.15d
 			id: "3F1C3FC33E75350F"
 			shape: "square"
 			size: 1.0d
@@ -239,8 +239,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 2.0d
+			x: 1.95d
+			y: 1.3d
 			id: "51B23D363AF1C93E"
 			shape: "circle"
 			size: 1.0d
@@ -260,8 +260,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 7.0d
+			x: -2.6d
+			y: 4.55d
 			id: "07714859DC5F0D5E"
 			shape: "square"
 			size: 1.0d
@@ -280,8 +280,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 11.0d
+			x: 1.3d
+			y: 7.15d
 			id: "04696F917DE35D77"
 			shape: "hexagon"
 			size: 1.5d
@@ -303,8 +303,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 15.0d
+			x: 1.3d
+			y: 9.75d
 			id: "6A54C26B4C23681E"
 			shape: "hexagon"
 			size: 2.0d
@@ -338,8 +338,8 @@
 			}]
 		}
 		{
-			x: 7.0d
-			y: 15.0d
+			x: 4.55d
+			y: 9.75d
 			id: "2DE20396CE4B36C4"
 			shape: "circle"
 			size: 1.0d

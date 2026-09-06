@@ -7,8 +7,8 @@ external_quests: {}
 chapter:
   key: freight_network
   filename: 04_freight_network
-  group: '2000000000000001'
-  order_index: 3
+  group: '2000000000000002'
+  order_index: 1
   icon:
     id: immersiverailroading:item_rail
   default_quest_shape: square
@@ -23,8 +23,8 @@ chapter:
   quests:
   - key: route_survey
     position:
-    - -8
-    - -2
+    - -5.2
+    - -1.3
     title:
       ko_kr: 선로보다 먼저 목적지
       en_us: A Destination before a Track
@@ -33,12 +33,14 @@ chapter:
     description:
       ko_kr:
       - 두 거점 사이에서 반복해서 운반하는 품목과 받는 창고를 정하세요. 자주 옮기는 일이 아직 없다면 이 사업은 미뤄 두어도 됩니다. 철도는 로켓 제작의 필수 조건이 아닙니다.
+      - ''
       - 위쪽 Create 셔틀은 공장 안의 반복 운송을, 아래쪽 IR 열차는 큰 화물을 옮기는 별도 프로젝트입니다. 하나만 완성해도 충분히 쓸모가 있습니다. 배낭·파이프·다른 합법적인 운송 수단도 계속 사용할 수 있습니다.
       en_us:
-      - Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building
-        a rocket.
-      - The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other legitimate transport
-        remain available.
+      - Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a
+        prerequisite for building a rocket.
+      - ''
+      - The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other
+        legitimate transport remain available.
     dependencies: []
     tasks:
     - key: commission
@@ -55,8 +57,8 @@ chapter:
       en_us: Optional project
   - key: local_train
     position:
-    - -4
-    - -4
+    - -2.6
+    - -2.6
     title:
       ko_kr: 공장의 짧은 순환선
       en_us: The Factory Shuttle
@@ -65,9 +67,11 @@ chapter:
     description:
       ko_kr:
       - Create 역 두 곳과 열차를 만들고 시간표로 공장 지선을 운행하세요. 휴대용 저장고 인터페이스로 정차 중 화물을 옮기세요.
+      - ''
       - 적재가 끝나기 전에 출발하거나 빈 화물이 순환하지 않도록 대기 조건을 맞추세요. 목적은 실제 공정 사이의 물류를 맡기는 것입니다.
       en_us:
       - Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
+      - ''
       - Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes.
     dependencies: []
     tasks:
@@ -99,8 +103,8 @@ chapter:
       en_us: Optional project
   - key: rail_workshop
     position:
-    - -8
-    - 2
+    - -5.2
+    - 1.3
     title:
       ko_kr: 철도 공작소
       en_us: The Rail Workshop
@@ -109,11 +113,14 @@ chapter:
     description:
       ko_kr:
       - Immersive Railroading 매뉴얼과 대형 렌치를 준비하세요. 매뉴얼의 설비 미리보기로 주조 설비, 레일 롤러, 판 롤러와 증기 해머의 재료·배치를 확인하세요.
+      - ''
       - 차량 부품은 일반 조합식만으로 설명되지 않습니다. 먼저 기관차와 화차를 고르고 같은 궤간을 기준으로 설비와 부품 수요를 계산하세요.
       en_us:
-      - Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and
-        the steam hammer.
-      - Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching gauge.
+      - Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling,
+        plate rolling and the steam hammer.
+      - ''
+      - Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching
+        gauge.
     dependencies: []
     tasks:
     - key: part_1
@@ -139,20 +146,23 @@ chapter:
       en_us: Optional project
   - key: rolling_and_casting
     position:
-    - -4
-    - 2
+    - -2.6
+    - 1.3
     title:
-      ko_kr: 주조하고, 압연하고, 마무리하고
-      en_us: Cast, Roll and Finish
+      ko_kr: 주조에서 압연까지
+      en_us: Cast, Roll, Finish
     icon:
       id: immersiverailroading:item_cast_rail
     description:
       ko_kr:
       - 매뉴얼대로 철도 생산 설비를 완성하고 전력을 연결하세요. 주조 레일을 레일 롤러에 통과시키고 판 롤러로 선택한 차량에 맞는 판을 준비하세요.
+      - ''
       - 주조 부품 중 해머 가공이 필요한 것은 증기 해머에서 마무리하세요. 차량 종류·부품·궤간에 따라 비용이 달라지므로 일반 철판 한 장으로 대체하지 마세요.
       en_us:
       - Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
-      - Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute.
+      - ''
+      - Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable
+        substitute.
     dependencies:
     - quest: rail_workshop
     tasks:
@@ -184,19 +194,22 @@ chapter:
       en_us: Optional project
   - key: mainline
     position:
-    - 0
-    - 2
+    - 0.0
+    - 1.3
     title:
       ko_kr: 화물이 탈 길
-      en_us: A Route for the Load
+      en_us: A Freight Route
     icon:
       id: immersiverailroading:item_rail
     description:
       ko_kr:
       - 선로 청사진으로 두 거점 사이에 같은 궤간의 본선을 놓으세요. 지형에 맞춰 곡선·구배·회차 공간을 확보하고 빈 차량으로 먼저 통과해 보세요.
+      - ''
       - 짧은 지름길보다 적재 상태에서 오를 수 있는 구배가 중요합니다. 처음에는 단순한 왕복선으로 시작해도 됩니다.
       en_us:
-      - Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
+      - Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test
+        it with empty stock.
+      - ''
       - A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point.
     dependencies:
     - quest: rolling_and_casting
@@ -222,19 +235,21 @@ chapter:
       en_us: Optional project
   - key: commission_train
     position:
-    - 4
-    - 2
+    - 2.6
+    - 1.3
     title:
-      ko_kr: 기관차 혼자서는 배송이 안 된다
-      en_us: A Locomotive Is Not a Delivery
+      ko_kr: 기관차와 화차
+      en_us: Couple the Train
     icon:
       id: immersiverailroading:item_hook
     description:
       ko_kr:
       - 동일 궤간의 기관차와 화차를 조립하고 연결하세요. 선택한 기관차에 맞는 연료·물 또는 전력을 공급하고 제동과 연결 상태를 시험하세요.
+      - ''
       - 차량 아이템 소유만으로 운행을 증명하지 않습니다. 직접 완성 상태, 실제 움직임과 정차를 확인한 뒤 체크하세요.
       en_us:
       - Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
+      - ''
       - Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task.
     dependencies:
     - quest: mainline
@@ -260,20 +275,23 @@ chapter:
       en_us: Optional project
   - key: freight_service
     position:
-    - 8
-    - 2
+    - 5.2
+    - 1.3
     title:
-      ko_kr: 이번 화물은 다음 공장의 재료
-      en_us: This Load Builds the Next Factory
+      ko_kr: 공장으로 첫 배송
+      en_us: Freight Delivered
     icon:
       id: minecraft:chest
     description:
       ko_kr:
       - IR 열차에 실제로 필요한 원료나 건설 자재를 싣고 출발지에서 고객 창고까지 운송하세요. 내린 화물이 다음 제작에 쓰이는지 확인합니다.
+      - ''
       - Create 셔틀을 함께 지을 필요는 없습니다. 고객이 생길 때 노선을 늘리고, 물건보다 빈 객차가 자주 온다면 배차 간격이나 화물 구성을 바꿔 보세요.
       en_us:
       - Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
-      - A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load.
+      - ''
+      - A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable
+        or the load.
     dependencies:
     - quest: commission_train
     tasks:
@@ -301,8 +319,8 @@ chapter:
       en_us: Optional project
   - key: loading_depot
     position:
-    - 1
-    - -4
+    - 0.65
+    - -2.6
     title:
       ko_kr: 기차보다 오래 일하는 역
       en_us: The Station Does the Work
@@ -313,10 +331,12 @@ chapter:
     description:
       ko_kr:
       - Create 지선의 역에 공급 창고와 하역 창고를 분리하세요. 휴대용 저장고 인터페이스가 맞닿은 동안 품목이 올바른 창고로 이동하고, 대기 조건을 만족하면 열차가 출발해야 합니다.
+      - ''
       - 열차가 도착해도 공장이 굶는다면 선로보다 창고와 인터페이스를 보세요. 운송은 도착할 때가 아니라 재료가 다음 기계에 들어갈 때 끝납니다.
       en_us:
-      - Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave
-        when its waiting condition is satisfied.
+      - Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store;
+        the train should leave when its waiting condition is satisfied.
+      - ''
       - If the train arrives but the factory still starves, inspect the stores and interfaces before the track. Delivery ends when material reaches the next machine.
     dependencies:
     - quest: local_train
@@ -340,8 +360,8 @@ chapter:
       en_us: Optional project
   - key: return_load
     position:
-    - 4
-    - 6
+    - 2.6
+    - 3.9
     title:
       ko_kr: 빈 화차에도 운임은 든다
       en_us: Make the Return Trip Count
@@ -352,9 +372,12 @@ chapter:
     description:
       ko_kr:
       - 선택 운송 과제입니다. 첫 배송의 돌아오는 편에 실제로 필요한 연료·부산물·정비품 중 하나를 실어 보세요. 맞교환할 수요가 없다면 빈 차로 돌아와도 됩니다.
+      - ''
       - 화물을 만들기 위해 화물을 만들지는 마세요. 하역할 창고와 소비처가 있는 귀환 화물만 노선에 추가합니다.
       en_us:
-      - 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
+      - 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an
+        empty return is fine.'
+      - ''
       - Do not manufacture cargo just to fill the wagon. Add a return load only when it has a receiving store and a customer.
     dependencies:
     - quest: commission_train
@@ -372,10 +395,10 @@ chapter:
   images:
   - key: shuttle
     position:
-    - 0
-    - -6
+    - 0.0
+    - -3.9
     size:
-    - 16
+    - 10.4
     - 0.9
     image: ftbquests:textures/gui/alert.png
     title:
@@ -387,10 +410,10 @@ chapter:
       text_shadow: true
   - key: bulk
     position:
-    - 0
-    - 0
+    - 0.0
+    - 0.0
     size:
-    - 20
+    - 13.0
     - 0.9
     image: ftbquests:textures/gui/alert.png
     title:

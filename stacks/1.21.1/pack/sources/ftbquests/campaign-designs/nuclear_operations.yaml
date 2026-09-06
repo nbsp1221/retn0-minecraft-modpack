@@ -6,103 +6,110 @@ external_quests:
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
   digital_chemistry.water_and_gases: 03D9BB9DFAC1A2D0
+  digital_chemistry.advanced_controls: 730D4829EF2C607E
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
 quests:
 - key: fuel_chemistry
-  goal: Enrich uranium ingots into yellow cake, then oxidize it into uranium oxide. This starts the fuel supply that will eventually provide the spacecraft’s mission power source.
-  purpose: The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer
-    real fuel-manufacturing process while retaining its need for two supply streams.
+  goal: Enrich uranium into yellowcake, then oxidize it into uranium oxide. This feed will meet the acid line beside it.
+  purpose: The reactor is the final customer. Learn what its supply plant can produce before choosing a burn rate from the size of a full tank.
   prerequisites:
   - digital_chemistry.infusion
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: acid_plant
-  goal: Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can
-    supply vapor from water.
-  purpose: Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water
-    and sulfur. A full acid tank is a reserve, not a production rate.
-  prerequisites:
-  - digital_chemistry.water_and_gases
-  - digital_chemistry.processor_workshop
+  goal: For a small first supply, a machine’s chemical input slot can convert sulfur into sulfuric acid. For repeated demand, consider a line that oxidizes sulfur,
+    reacts it with oxygen, then reacts the result with water vapor.
+  purpose: Direct feeding saves equipment; a separate acid plant handles recurring supply. Choose for your current fluorite throughput, with a clear way to refill
+    the acid when it runs out.
+  prerequisites: []
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: fluoride_feed
-  goal: Supply fluorite and sulfuric acid to a chemical dissolution chamber to make hydrofluoric acid. Separate item and chemical ports and verify the substance in each pipe.
+  goal: Supply fluorite and sulfuric acid to a chemical dissolution chamber to make hydrofluoric acid. Separate item and chemical ports and verify the substance in
+    each pipe.
   purpose: This line produces the reaction partner for uranium processing. Label its tanks so future pipe extensions do not depend on remembering which one was which.
   prerequisites:
   - acid_plant
+  - digital_chemistry.advanced_controls
+  - digital_chemistry.machine_platform
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: fuel_blending
-  goal: Combine uranium oxide and hydrofluoric acid in a chemical infuser to make uranium hexafluoride. Check which upstream line needs attention when either input runs short.
+  goal: Combine uranium oxide and hydrofluoric acid in a chemical infuser to make uranium hexafluoride. Check which upstream line needs attention when either input
+    runs short.
   purpose: The next centrifuge abstracts isotope separation into fissile fuel. Before enlarging the feed store, test isolating and reconnecting the supply.
   prerequisites:
   - fuel_chemistry
   - fluoride_feed
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: fissile_fuel
-  goal: Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the reactor.
+  goal: Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the
+    reactor.
   purpose: Set a conservative burn rate from fuel production. A rate that empties your initial stockpile is not a sustainable operating rate.
   prerequisites:
   - fuel_blending
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: cooling
-  goal: Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
+  goal: Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at
+    a low burn rate.
   purpose: Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
   prerequisites: []
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: waste_system
-  goal: Prepare a waste outlet from the reactor port through pressurized tubes into radioactive waste barrels. Do not dismantle radioactive pipes or barrels while they contain material;
-    check capacity and flow direction.
-  purpose: All four hazmat pieces are recommended for field work and are optional tasks. Remote operation and a sealed waste path are valid. A suit does not make dismantling contaminated
-    equipment safe.
+  goal: Prepare a waste outlet from the reactor port through pressurized tubes into radioactive waste barrels. Do not dismantle radioactive pipes or barrels while
+    they contain material; check capacity and flow direction.
+  purpose: All four hazmat pieces are recommended for field work and are optional tasks. Remote operation and a sealed waste path are valid. A suit does not make
+    dismantling contaminated equipment safe.
   prerequisites: []
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: scram
-  goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high
-    temperature.
+  goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as
+    low coolant or high temperature.
   purpose: Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
   prerequisites:
   - cooling
   - waste_system
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: first_burn
-  goal: Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal shutdown.
+  goal: Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal
+    shutdown.
   purpose: You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
   prerequisites:
   - scram
   - fissile_fuel
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: turbine
-  goal: Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work together.
+  goal: Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work
+    together.
   purpose: Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems.
   prerequisites:
   - first_burn
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: plutonium
-  goal: Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear
-    waste also needs an outlet and storage.
-  purpose: Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
+  goal: Centrifuge nuclear waste into plutonium, then react it with water and fluorite under pressure to make pellets for the rocket nose’s mission power supply.
+  purpose: The spent waste remains radioactive. Connect that outlet to your waste storage before collecting the first pellet. A useful product does not mean the cleanup
+    is finished.
   prerequisites:
   - first_burn
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: polonium
   goal: Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
@@ -110,14 +117,14 @@ quests:
   prerequisites:
   - first_burn
   optional: true
-  proof: Inventory possession or dimension arrival; not proof of production.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: nuclear_online
   goal: Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops.
-  purpose: Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even a small operation still
-    needs heat and waste handling.
+  purpose: Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even
+    a small operation still needs heat and waste handling.
   prerequisites:
   - turbine
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
-  reward_role: Limited food, lighting or decorative commemoration.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
+  reward_role: Small food, light or commemorative decoration; no technical shortcut.

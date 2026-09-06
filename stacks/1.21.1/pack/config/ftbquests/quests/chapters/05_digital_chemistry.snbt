@@ -11,11 +11,11 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -9.0d
+			x: -3.9000000000000004d
 			y: 0.0d
 			id: "7C8D90EFC86C3C48"
 			shape: "hexagon"
-			size: 1.5d
+			size: 1.1d
 			icon: {
 				id: "ae2:inscriber"
 			}
@@ -64,8 +64,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -4.0d
+			x: -3.9000000000000004d
+			y: -2.6d
 			id: "470F8C4ACC40F6C9"
 			shape: "square"
 			size: 1.0d
@@ -91,8 +91,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -8.0d
+			x: -3.9000000000000004d
+			y: -5.2d
 			id: "359B3DEEA8AC5D26"
 			shape: "circle"
 			size: 1.0d
@@ -119,8 +119,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: -4.0d
+			x: -0.65d
+			y: -2.6d
 			id: "7A8256374F75CD8B"
 			shape: "circle"
 			size: 1.0d
@@ -147,6 +147,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "28F8235C212ABA2D"
@@ -156,8 +157,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: 2.0d
+			x: -3.9000000000000004d
+			y: 2.6d
 			id: "4DF325A67478754A"
 			shape: "square"
 			size: 1.0d
@@ -168,37 +169,36 @@
 				"54E22F25F72AF6D3"
 				"4D4AE04305D6905F"
 			]
-			tasks: [
-				{
-					id: "2C2BE9E934D6C24D"
-					type: "item"
-					item: {
-						id: "mekanism:alloy_infused"
-						count: 1
-					}
-					count: 1L
+			tasks: [{
+				id: "2C2BE9E934D6C24D"
+				type: "item"
+				item: {
+					id: "mekanism:alloy_infused"
+					count: 1
 				}
-				{
-					id: "37E9925CDD9A89CE"
-					type: "checkmark"
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 1.0d
+			x: -1.3d
+			y: 0.0d
 			id: "4C76D1AC46A23B03"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:steel_casing"
 			}
-			dependencies: [
-				"4DF325A67478754A"
-				"7C8D90EFC86C3C48"
-			]
+			dependencies: ["7C8D90EFC86C3C48"]
 			tasks: [
+				{
+					id: "5C98952EC62B82CA"
+					type: "item"
+					item: {
+						id: "mekanism:steel_casing"
+						count: 1
+					}
+				}
 				{
 					id: "01D3A95E45682FB7"
 					type: "item"
@@ -207,6 +207,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "25782C60DA6A3E5D"
@@ -216,13 +217,14 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 5.0d
+			x: -1.3d
+			y: 2.6d
 			id: "03D9BB9DFAC1A2D0"
 			shape: "square"
 			size: 1.0d
@@ -248,8 +250,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 5.0d
+			x: 1.3d
+			y: 2.6d
 			id: "67BE9C9EC6AF5FB0"
 			shape: "square"
 			size: 1.0d
@@ -278,62 +280,58 @@
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 5.0d
+			x: 3.9000000000000004d
+			y: 2.6d
 			id: "14E7FAE4FF2323A9"
-			shape: "square"
-			size: 1.0d
+			shape: "hexagon"
+			size: 1.4d
 			icon: {
 				id: "mekanism:hdpe_sheet"
 			}
 			dependencies: ["67BE9C9EC6AF5FB0"]
-			tasks: [
-				{
-					id: "21628946B332F880"
-					type: "item"
-					item: {
-						id: "mekanism:hdpe_sheet"
-						count: 1
-					}
-					count: 1L
+			tasks: [{
+				id: "21628946B332F880"
+				type: "item"
+				item: {
+					id: "mekanism:hdpe_sheet"
+					count: 1
 				}
-				{
-					id: "77969C992247212A"
-					type: "checkmark"
+				count: 1L
+			}]
+			rewards: [{
+				id: "215B11B14CB01B80"
+				type: "item"
+				item: {
+					id: "minecraft:pumpkin_pie"
+					count: 1
 				}
-			]
-			rewards: [ ]
+				count: 2
+			}]
 		}
 		{
-			x: 5.0d
-			y: -1.0d
+			x: -1.3d
+			y: 5.2d
 			id: "730D4829EF2C607E"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:ultimate_control_circuit"
 			}
-			dependencies: ["4C76D1AC46A23B03"]
-			tasks: [
-				{
-					id: "4DE18B70F0445D84"
-					type: "item"
-					item: {
-						id: "mekanism:ultimate_control_circuit"
-						count: 1
-					}
-					count: 1L
+			dependencies: ["4DF325A67478754A"]
+			tasks: [{
+				id: "4DE18B70F0445D84"
+				type: "item"
+				item: {
+					id: "mekanism:ultimate_control_circuit"
+					count: 1
 				}
-				{
-					id: "6EBAEB43528D2E69"
-					type: "checkmark"
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 12.0d
-			y: 6.0d
+			x: 3.9000000000000004d
+			y: 5.2d
 			id: "534408F6012E3D21"
 			shape: "circle"
 			size: 1.0d
@@ -348,7 +346,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 12.0d
+			x: 6.5d
 			y: 0.0d
 			id: "71279875EB66EA4B"
 			shape: "circle"
@@ -362,6 +360,14 @@
 				"14E7FAE4FF2323A9"
 				"730D4829EF2C607E"
 			]
+			dep_control_pts: {
+				730D4829EF2C607E: [
+					6.5d
+					5.2d
+					7.8d
+					2.6d
+				]
+			}
 			tasks: [{
 				id: "56EDAA9A24FB386C"
 				type: "checkmark"
@@ -377,8 +383,8 @@
 			}]
 		}
 		{
-			x: 0.0d
-			y: -8.0d
+			x: -0.65d
+			y: -5.2d
 			id: "22FD20A853293533"
 			shape: "circle"
 			size: 1.0d
@@ -391,11 +397,19 @@
 				id: "0D55E6C72CADA221"
 				type: "checkmark"
 			}]
-			rewards: [ ]
+			rewards: [{
+				id: "17FC02205419F4BA"
+				type: "item"
+				item: {
+					id: "minecraft:name_tag"
+					count: 1
+				}
+				count: 1
+			}]
 		}
 		{
-			x: -6.0d
-			y: 6.0d
+			x: -3.9000000000000004d
+			y: 5.2d
 			id: "65E4A5E15DFB6EAE"
 			shape: "circle"
 			size: 1.0d

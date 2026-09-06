@@ -64,6 +64,10 @@ def validate_player_routes(authored: dict) -> int:
         "manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust",
     }), "bronze or hammer gates raw-iron casting"
     assert available("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}), "coke gates legal charcoal steel"
+    assert available("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}), "nose materials gate independent fin production"
+    assert available("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}), "infusion gates a casing recipe that does not consume infused alloy"
+    assert available("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform"}), "optional processing equipment gates circuit bootstrap"
+    assert available("nuclear_operations.fissile_fuel", {"digital_chemistry.water_and_gases"}), "oxygen production gates the direct sulfur-to-acid route"
     assert available("create_ore_beneficiation.wash_crushed_ore", {
         "create_ore_beneficiation.build_mechanical_press", "create_ore_beneficiation.build_millstone",
         "create_ore_beneficiation.build_water_wheel",
@@ -79,7 +83,8 @@ def validate_player_routes(authored: dict) -> int:
     assert set(parents("planetary_logistics.home")) == set(destinations), "homecoming must require a prior off-world visit"
     for destination in destinations:
         assert available("planetary_logistics.home", set(destinations) - {destination}), f"homecoming rejects {destination} alone"
-    return 13
+        assert available("planetary_logistics.supply_cycle", (set(destinations) - {destination}) | stays_and_returns), f"outpost supply requires an itinerary or return after {destination}"
+    return 21
 
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:

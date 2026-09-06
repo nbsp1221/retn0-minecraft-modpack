@@ -11,11 +11,11 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -6.0d
-			y: -5.0d
+			x: -5.2d
+			y: -3.25d
 			id: "059E401899D0BEC9"
 			shape: "circle"
-			size: 2.0d
+			size: 1.1d
 			icon: {
 				id: "minecraft:furnace"
 			}
@@ -27,8 +27,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: -5.0d
+			x: -1.95d
+			y: -3.25d
 			id: "39BB575CB72A8F75"
 			shape: "square"
 			size: 1.0d
@@ -47,7 +47,7 @@
 		}
 		{
 			x: 0.0d
-			y: -5.0d
+			y: -3.25d
 			id: "53B732604CCF44EA"
 			shape: "square"
 			size: 1.0d
@@ -76,7 +76,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
+			x: -3.9d
 			y: 0.0d
 			id: "115ED305431A2646"
 			shape: "square"
@@ -97,7 +97,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
+			x: -1.95d
 			y: 0.0d
 			id: "48FF2E8B8B7519C2"
 			shape: "square"
@@ -149,7 +149,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
+			x: 1.95d
 			y: 0.0d
 			id: "6F888B73A871E762"
 			shape: "square"
@@ -180,7 +180,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
+			x: 3.9d
 			y: 0.0d
 			id: "63983961B1281D1D"
 			shape: "square"
@@ -202,7 +202,7 @@
 		}
 		{
 			x: 0.0d
-			y: 3.0d
+			y: 1.95d
 			id: "1607222F164057EE"
 			shape: "hexagon"
 			size: 2.0d
@@ -223,8 +223,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 3.0d
+			x: 3.9d
+			y: 1.95d
 			id: "7BFC14E2147A0A25"
 			shape: "square"
 			size: 1.0d
@@ -244,8 +244,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 11.0d
+			x: 1.95d
+			y: 7.15d
 			id: "515FFEF6EB2E04DE"
 			shape: "circle"
 			size: 1.0d
@@ -259,16 +259,16 @@
 			]
 			dep_control_pts: {
 				1607222F164057EE: [
-					-4.0d
-					8.0d
-					-2.0d
-					11.0d
+					-2.6d
+					5.2d
+					-1.3d
+					7.15d
 				]
 				7BFC14E2147A0A25: [
-					10.0d
-					8.0d
-					8.0d
-					11.0d
+					6.5d
+					5.2d
+					5.2d
+					7.15d
 				]
 			}
 			tasks: [{
@@ -291,8 +291,8 @@
 			}]
 		}
 		{
-			x: -3.0d
-			y: 6.0d
+			x: -1.95d
+			y: 3.9d
 			id: "35F3929CF1ECE1D5"
 			shape: "circle"
 			size: 1.0d
@@ -312,8 +312,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 7.0d
+			x: 1.95d
+			y: 4.55d
 			id: "433DDC33D2847B02"
 			shape: "hexagon"
 			size: 1.6d

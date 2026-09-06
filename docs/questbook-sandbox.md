@@ -1,5 +1,7 @@
 # Sandbox campaign questbook — 0.2.0-rc3
 
+Historical rc3 evidence. The [rc4 campaign questbook](questbook-campaign.md) describes the current pack.
+
 The main questbook now separates production prerequisites from suggested routes and optional industrial projects. Rail freight does not gate rockets. Lunar homecoming does not gate other destinations. Landing, building locally and continuing an expedition can coexist within Stellaris's actual fuel and equipment limits. The [product contract](product-contract.md) records this user-approved intent; rc1 and rc2 records are historical evidence, not a requirement to restore their itinerary.
 
 The pack contains 11 chapters, 205 quests, 317 tasks, 145 rewards, 19 native quest links and nine native chapter captions. These counts are implementation results. The nine main chapters were revised; Twilight Forest and Bounty Hunter, including their translations, are preserved. Recipes, installed artifacts, world generation and the metallurgy process/yield contract are unchanged from rc2 (`4c55afa`).

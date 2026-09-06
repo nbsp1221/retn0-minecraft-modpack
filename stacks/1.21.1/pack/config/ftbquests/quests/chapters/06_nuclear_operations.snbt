@@ -11,11 +11,11 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -6.0d
-			y: -6.0d
+			x: -3.9d
+			y: -3.9d
 			id: "7BB8A1B23FAD6F96"
 			shape: "hexagon"
-			size: 1.5d
+			size: 1.0d
 			icon: {
 				id: "mekanism:chemical_oxidizer"
 			}
@@ -48,17 +48,13 @@
 		}
 		{
 			x: 0.0d
-			y: -6.0d
+			y: -3.9d
 			id: "415B3B6A2742F58D"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:chemical_infuser"
 			}
-			dependencies: [
-				"03D9BB9DFAC1A2D0"
-				"7C8D90EFC86C3C48"
-			]
 			tasks: [
 				{
 					id: "7C03BD85501195A2"
@@ -68,6 +64,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "48C1DB6E79416A85"
@@ -78,14 +75,18 @@
 		}
 		{
 			x: 0.0d
-			y: -2.0d
+			y: -1.3d
 			id: "14BFD7A145E54D50"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:chemical_dissolution_chamber"
 			}
-			dependencies: ["415B3B6A2742F58D"]
+			dependencies: [
+				"415B3B6A2742F58D"
+				"730D4829EF2C607E"
+				"4C76D1AC46A23B03"
+			]
 			tasks: [
 				{
 					id: "043161B68A27F264"
@@ -104,8 +105,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: 2.0d
+			x: -3.9d
+			y: 1.3d
 			id: "22CB734D2C0A69D6"
 			shape: "square"
 			size: 1.0d
@@ -123,8 +124,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: 6.0d
+			x: -3.9d
+			y: 3.9d
 			id: "2D3FCF6457348EDB"
 			shape: "square"
 			size: 1.0d
@@ -150,8 +151,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.0d
-			y: -6.0d
+			x: 3.25d
+			y: -3.9d
 			id: "6799C6D7FFA5EB91"
 			shape: "square"
 			size: 1.0d
@@ -176,8 +177,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 10.0d
-			y: -6.0d
+			x: 6.5d
+			y: -3.9d
 			id: "0A620B0C683343FA"
 			shape: "square"
 			size: 1.0d
@@ -242,7 +243,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 7.5d
+			x: 4.875d
 			y: 0.0d
 			id: "5CF28DB5555CA1CD"
 			shape: "hexagon"
@@ -272,11 +273,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 6.0d
+			x: 1.3d
+			y: 3.9d
 			id: "11030972241E8AF1"
-			shape: "square"
-			size: 1.0d
+			shape: "hexagon"
+			size: 1.6d
 			icon: {
 				id: "mekanismgenerators:fission_fuel_assembly"
 			}
@@ -291,8 +292,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 10.0d
+			x: -1.95d
+			y: 6.5d
 			id: "3CFD1D0704CBA04E"
 			shape: "circle"
 			size: 1.0d
@@ -319,35 +320,29 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 10.0d
+			x: 1.3d
+			y: 6.5d
 			id: "38ED192F96C385DC"
-			shape: "square"
-			size: 1.0d
+			shape: "hexagon"
+			size: 1.4d
 			icon: {
 				id: "mekanism:pellet_plutonium"
 			}
 			dependencies: ["11030972241E8AF1"]
-			tasks: [
-				{
-					id: "7EF2C966A7988767"
-					type: "item"
-					item: {
-						id: "mekanism:pellet_plutonium"
-						count: 1
-					}
-					count: 1L
+			tasks: [{
+				id: "7EF2C966A7988767"
+				type: "item"
+				item: {
+					id: "mekanism:pellet_plutonium"
+					count: 1
 				}
-				{
-					id: "78C7F179EF2B992F"
-					type: "checkmark"
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 7.0d
-			y: 10.0d
+			x: 4.55d
+			y: 6.5d
 			id: "18F8713E8965B00E"
 			shape: "circle"
 			size: 1.0d
@@ -368,8 +363,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 14.0d
+			x: -1.95d
+			y: 9.1d
 			id: "1E54E6F81CC433AB"
 			shape: "circle"
 			size: 1.5d

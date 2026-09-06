@@ -17,17 +17,19 @@ external_quests:
   space_expedition.moon: 66C745A7B10FA166
   space_expedition.rocket: 7BD9E0EEF7834684
   steel_and_power.metal_press: 147780A85F09F9C3
+  planetary_logistics.supply_cycle: 77FC5EE36151B313
 quests:
 - key: departure_brief
-  goal: Turn the first foundry’s metals into machinery, then let the workshops supply rockets and expedition stores. Develop the capability to explore the Moon, Mars, Venus and Mercury;
-    choose their order and where to stay for your fuel, equipment and purpose.
-  purpose: The upper row suggests metalworking, machinery, electricity and chemistry, nuclear fuel, then rockets. Unconnected map icons are navigation. Lines inside chapters represent
-    production, actual operation or essential learning; circular optional projects are not permits for other technology. Start a railway when you have a load to move. In space, returning,
-    building a base and continuing onward remain open together. A short lunar round trip is recommended, but returning first is not required to visit other planets. Item tasks detect
-    possession and dimension tasks detect arrival; items are not normally consumed. “Confirm” records a test you performed. The book cannot automatically verify connected pipes or sustained
-    operation. Shared team progress is also separate from each traveler’s oxygen. Alone, leave one process running while you work elsewhere. In a team, agree on the receiving store and
-    product first. Use EMI, Ponder and mod manuals when stuck. Before building another warehouse, check whether an outlet is blocked.
+  goal: One day this workshop will build a spacecraft. For now, it starts with clay and a few pieces of iron. Melt metal, borrow a little rotation, then connect wires
+    and pipes until your factories can build a rocket.
+  purpose: The upper map follows industry, the middle offers factory projects, and the bottom opens expedition destinations. Click an icon to visit its quest. Inside
+    chapters, small squares mark parts and processes, large hexagons mark working systems, and circles mark projects to choose when useful. Working alone? Build the
+    next machine while the last one runs. In a team, agree on the goods and the receiving chest before dividing the work. Build a railway when a recurring cargo gives
+    it a job. Once in space, your equipment, fuel and plans decide where to stay or travel next. Item tasks check possession without taking the goods. Confirm tasks
+    record tests you perform yourself; the questbook cannot automatically verify connected pipes or sustained operation. Shared completion does not fill each traveler’s
+    oxygen tank. Use EMI for ingredients, Ponder for moving machinery and the mod manuals for structures. Check the outlet, too. A surprisingly common factory problem
+    is being too full to work.
   prerequisites: []
   optional: false
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.

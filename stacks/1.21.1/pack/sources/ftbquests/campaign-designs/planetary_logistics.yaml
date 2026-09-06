@@ -9,20 +9,21 @@ external_quests:
 quests:
 - key: mars
   goal: Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home.
-  purpose: You can come directly without a lunar return. Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed changes with the
-    departure world.
+  purpose: You can come directly without a lunar return. Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed
+    changes with the departure world.
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Inventory possession or dimension arrival; not proof of production.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: mars_materials
   goal: Process Martian tharsite into ingots, then make a fluid cell and a Stellaris storage tank. Give oxygen and fuel separate stores and test refueling.
-  purpose: Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on every planet.
+  purpose: Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on
+    every planet.
   prerequisites:
   - mars
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: venus
   goal: Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
@@ -30,26 +31,27 @@ quests:
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Inventory possession or dimension arrival; not proof of production.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: venus_materials
-  goal: Keep a corronium ingot as a geological sample. If you intend to return, redeploy carried power, oxygen-filling and fuel equipment on Venus. This is an optional field project.
-  purpose: Actually recharge and refuel, then add missing parts to the next supply crate. Corronium is a record of the expedition here; there is no need to mine a large shipment for
-    the next route.
+  goal: Keep a corronium ingot as a geological sample. If you intend to return, redeploy carried power, oxygen-filling and fuel equipment on Venus. This is an optional
+    field project.
+  purpose: Actually recharge and refuel, then add missing parts to the next supply crate. Corronium is a record of the expedition here; there is no need to mine a
+    large shipment for the next route.
   prerequisites:
   - venus
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: mercury
-  goal: Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route with refueling at
-    an intermediate destination.
-  purpose: For example, Mars to Mercury needs about 1,889 mB, and Venus to Mercury about 2,654 mB. Before each leg, check actual fuel remaining and supplies for the next fill. A return
-    through refueling stops remains possible when a direct flight home is out of range.
+  goal: Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route
+    with refueling at an intermediate destination.
+  purpose: For example, Mars to Mercury needs about 1,889 mB, and Venus to Mercury about 2,654 mB. Before each leg, check actual fuel remaining and supplies for the
+    next fill. A return through refueling stops remains possible when a direct flight home is out of range.
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Inventory possession or dimension arrival; not proof of production.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: mercury_materials
   goal: Use Mercurian solerium to upgrade a Stellaris energy bank and connect it to a charging setup. Keep it locally or take it to the Earth factory as you prefer.
@@ -57,18 +59,33 @@ quests:
   prerequisites:
   - mercury
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: home
-  goal: After visiting at least one of the Moon, Mars, Venus or Mercury, return to Earth and put the supply network back to work. You need not collect every sample or build on every
-    planet. Name the expedition you actually made and the supplies you need next.
-  purpose: A short survey and a journey through several planets can each be a complete expedition. If the factory makes the next supplies, it has a continuing purpose. In a team, check
-    the plans of anyone still away. Next time you might travel farther or expand a base you left behind. Perhaps keep one of those first refractory bricks to remember where it began.
+  goal: After visiting at least one of the Moon, Mars, Venus or Mercury, return to Earth and put the supply network back to work. You need not collect every sample
+    or build on every planet. Name the expedition you actually made and the supplies you need next.
+  purpose: A short survey and a journey through several planets can each be a complete expedition. If the factory makes the next supplies, it has a continuing purpose.
+    In a team, check the plans of anyone still away. Next time you might travel farther or expand a base you left behind. Perhaps keep one of those first refractory
+    bricks to remember where it began.
   prerequisites:
   - space_expedition.moon
   - mars
   - venus
   - mercury
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
-  reward_role: Limited food, lighting or decorative commemoration.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
+  reward_role: Small food, light or commemorative decoration; no technical shortcut.
+- key: supply_cycle
+  goal: Choose an off-world outpost worth keeping. Provide oxygen charging, power, fuel and a work area. Work from its stores, then replace the supplies through local
+    production or transport.
+  purpose: Stay in the loaded area during the test and watch actual consumption and production. Once supplies recover enough for the next expedition, leave the location
+    and missing supply items for the next operator. Playing solo? Your future self is the next shift. You need neither every destination nor a return to Earth. Decide
+    whether this outpost is a mine, fuel stop or new factory. Its job gives you a reason to stay.
+  prerequisites:
+  - space_expedition.moon
+  - mars
+  - venus
+  - mercury
+  optional: true
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
+  reward_role: Small food, light or commemorative decoration; no technical shortcut.

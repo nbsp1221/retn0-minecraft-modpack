@@ -8,11 +8,10 @@ basis:
 dependencies:
   nuclear_operations.fuel_chemistry:
     digital_chemistry.infusion: Oxidizer construction uses infused alloys and basic circuits from the infusion workshop.
-  nuclear_operations.acid_plant:
-    digital_chemistry.water_and_gases: The demonstrated acid route uses oxygen/water chemistry; the chemical infuser casing consumes calculation processors.
-    digital_chemistry.processor_workshop: The demonstrated acid route uses oxygen/water chemistry; the chemical infuser casing consumes calculation processors.
   nuclear_operations.fluoride_feed:
     acid_plant: The dissolution process consumes sulfuric acid to make hydrogen fluoride.
+    digital_chemistry.advanced_controls: The exact chemical dissolution chamber recipe consumes ultimate control circuits.
+    digital_chemistry.machine_platform: The exact chemical dissolution chamber recipe consumes a steel casing; optional enrichment/crusher tasks are not gates.
   nuclear_operations.fuel_blending:
     fuel_chemistry: Uranium oxide and hydrogen fluoride are the two UF6 reactants.
     fluoride_feed: Uranium oxide and hydrogen fluoride are the two UF6 reactants.
@@ -107,11 +106,16 @@ dependencies:
   manual_metallurgy.craft_casting_table:
     fire_refractory_bricks: The casting table uses refractory brick.
   manual_metallurgy.operate_first_foundry:
-    craft_foundry_controller: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
-    craft_heating_coil: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
-    craft_fuel_tank: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
-    craft_drain_and_tap: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
-    craft_casting_table: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+    craft_foundry_controller: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not
+      the operating test.
+    craft_heating_coil: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating
+      test.
+    craft_fuel_tank: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating
+      test.
+    craft_drain_and_tap: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating
+      test.
+    craft_casting_table: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating
+      test.
   manual_metallurgy.stamp_consumable_mold:
     craft_casting_table: The custom mold interaction takes place on the casting table.
   manual_metallurgy.cast_first_bronze:
@@ -133,22 +137,22 @@ dependencies:
   planetary_logistics.mercury_materials:
     mercury: This optional solerium project follows a visit to Mercury; the energy bank may be used on any world.
   planetary_logistics.home:
-    space_expedition.moon: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
+    space_expedition.moon: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations
+      or any base.
     mars: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
     venus: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
     mercury: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
-  space_expedition.suit:
-    air_supply: The operating goal includes filling the chestplate through the taught oxygen supply, not just owning unfilled armor.
   space_expedition.airframe:
-    steel_and_power.metal_press: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
-    nuclear_operations.plutonium: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
-    digital_chemistry.processor_workshop: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
+    steel_and_power.metal_press: The exact rocket-fin recipe uses the IE metal press with the plate mold and four steel plates. Nose materials are a separate workshop order.
   space_expedition.engine:
     digital_chemistry.polymer: The changed engine recipe consumes HDPE and ultimate control circuits.
     digital_chemistry.advanced_controls: The changed engine recipe consumes HDPE and ultimate control circuits.
   space_expedition.rocket:
-    mission_order: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
-    airframe: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
+    mission_order: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are
+      not ingredients.
+    airframe: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not
+      ingredients.
+    mission_nose: Complete rocket assembly consumes the nose cone; fins may be produced independently.
     engine: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
   space_expedition.moon:
     rocket: A complete spacecraft supplies the actual space-travel capability; arrival has no other planet/return prerequisites.
@@ -160,6 +164,7 @@ dependencies:
     moon: A lunar visit distinguishes this return from starting on Earth. No lunar base or tank upgrade is required.
   space_expedition.ground_rehearsal:
     suit: The optional equipment rehearsal uses the filled suit.
+    air_supply: This optional rehearsal includes oxygen charging; the suit itself can be crafted before charging equipment.
   space_expedition.fuel_reserve:
     propellant: The optional replenishment test uses the refinery fuel already produced.
   digital_chemistry.processor_workshop:
@@ -174,8 +179,8 @@ dependencies:
     steel_and_power.blast_furnace: The changed metallurgic infuser consumes steel and a brass casing; neither AE autocrafting nor the railway is required.
     steel_and_power.heated_brass: The changed metallurgic infuser consumes steel and a brass casing; neither AE autocrafting nor the railway is required.
   digital_chemistry.machine_platform:
-    infusion: These machines use infused alloys and a steel casing whose changed recipe consumes AE calculation processors. Processor production is distinct from a digital network.
-    processor_workshop: These machines use infused alloys and a steel casing whose changed recipe consumes AE calculation processors. Processor production is distinct from a digital network.
+    processor_workshop: The exact casing recipe consumes calculation processors; enrichment and crushing are optional machine tasks, not prerequisites for casing
+      manufacture.
   digital_chemistry.water_and_gases:
     infusion: The electrolytic separator and core use infused alloys.
   digital_chemistry.ethylene:
@@ -184,7 +189,7 @@ dependencies:
   digital_chemistry.polymer:
     ethylene: The polymer path processes ethylene into HDPE.
   digital_chemistry.advanced_controls:
-    machine_platform: Higher circuits use the infusion/enrichment alloy chain; they do not require AE orders.
+    infusion: Higher circuits consume infused alloys. Exact infusion conversions allow raw diamond materials; enrichment improves efficiency but is not mandatory.
   digital_chemistry.chemical_orders:
     autocrafting: The optional factory-order demonstration intentionally combines a working autocrafting system with repeatable polymer and control-circuit supply.
     polymer: The optional factory-order demonstration intentionally combines a working autocrafting system with repeatable polymer and control-circuit supply.
@@ -193,3 +198,11 @@ dependencies:
     autocrafting: A second order tests the already configured autocrafting operation.
   digital_chemistry.separate_infusion:
     infusion: Infusion stock management is a refinement of the operating infusion process.
+  planetary_logistics.supply_cycle:
+    space_expedition.moon: Any one off-world arrival enables an optional outpost supply project; no specific itinerary or Earth return is required.
+    mars: Any one off-world arrival enables an optional outpost supply project; no specific itinerary or Earth return is required.
+    venus: Any one off-world arrival enables an optional outpost supply project; no specific itinerary or Earth return is required.
+    mercury: Any one off-world arrival enables an optional outpost supply project; no specific itinerary or Earth return is required.
+  space_expedition.mission_nose:
+    nuclear_operations.plutonium: The installed rocket nose recipe consumes a plutonium pellet.
+    digital_chemistry.processor_workshop: The installed rocket nose recipe consumes an engineering processor.

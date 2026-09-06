@@ -11,7 +11,7 @@
 	progression_mode: "flexible"
 	quests: [
 		{
-			x: -3.0d
+			x: -1.95d
 			y: 0.0d
 			id: "056FD772D4894196"
 			shape: "hexagon"
@@ -28,8 +28,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 4.0d
+			x: -1.95d
+			y: 2.6d
 			id: "3593546127C0C7E0"
 			shape: "circle"
 			size: 1.0d
@@ -65,7 +65,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
+			x: 1.95d
 			y: 0.0d
 			id: "27B5A34F2D1BB688"
 			shape: "hexagon"
@@ -82,8 +82,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 1.95d
+			y: 2.6d
 			id: "23E33B551A8C97A8"
 			shape: "circle"
 			size: 1.0d
@@ -110,7 +110,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
+			x: 5.85d
 			y: 0.0d
 			id: "383E1ABAC9CACD64"
 			shape: "hexagon"
@@ -127,8 +127,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 4.0d
+			x: 5.85d
+			y: 2.6d
 			id: "13588063931178E0"
 			shape: "circle"
 			size: 1.0d
@@ -164,8 +164,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 9.0d
+			x: -2.6d
+			y: 5.85d
 			id: "1350F7AA52E6D25B"
 			shape: "circle"
 			size: 1.8d
@@ -203,12 +203,44 @@
 				count: 1
 			}]
 		}
+		{
+			x: 4.55d
+			y: 5.85d
+			id: "77FC5EE36151B313"
+			shape: "circle"
+			size: 1.5d
+			icon: {
+				id: "stellaris:oxygen_distributor"
+			}
+			optional: true
+			dependencies: [
+				"66C745A7B10FA166"
+				"056FD772D4894196"
+				"27B5A34F2D1BB688"
+				"383E1ABAC9CACD64"
+			]
+			dependency_requirement: "one_completed"
+			hide_dependency_lines: true
+			tasks: [{
+				id: "456187F6CC751025"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "48C46839078A93C5"
+				type: "item"
+				item: {
+					id: "minecraft:orange_banner"
+					count: 1
+				}
+				count: 1
+			}]
+		}
 	]
 	quest_links: [
 		{
 			id: "2A712FEA7C414A49"
 			linked_quest: "66C745A7B10FA166"
-			x: -9.0d
+			x: -5.85d
 			y: 0.0d
 			shape: "hexagon"
 			size: 1.5d
@@ -216,17 +248,17 @@
 		{
 			id: "21F5FF5EC55217C8"
 			linked_quest: "12E80C4C4D1E9A66"
-			x: -9.0d
-			y: 4.0d
+			x: -5.85d
+			y: 2.6d
 			shape: "circle"
 			size: 1.0d
 		}
 	]
 	images: [
 		{
-			x: 0.0d
-			y: 7.0d
-			width: 20.0d
+			x: 0.975d
+			y: 4.55d
+			width: 13.0d
 			height: 0.9d
 			rotation: 0.0d
 			id: "19B712C3580C9A5C"
@@ -237,8 +269,8 @@
 		}
 		{
 			x: 0.0d
-			y: -2.0d
-			width: 20.0d
+			y: -1.3d
+			width: 13.0d
 			height: 0.9d
 			rotation: 0.0d
 			id: "3F2459AF027369A9"

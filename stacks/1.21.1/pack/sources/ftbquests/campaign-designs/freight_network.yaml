@@ -5,44 +5,47 @@ exit: Choose a railway when there is a load to move. Factory shuttles and bulk t
 external_quests: {}
 quests:
 - key: route_survey
-  goal: Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building
-    a rocket.
-  purpose: The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other legitimate transport
-    remain available.
+  goal: Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a
+    prerequisite for building a rocket.
+  purpose: The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other
+    legitimate transport remain available.
   prerequisites: []
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: local_train
   goal: Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
   purpose: Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes.
   prerequisites: []
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: rail_workshop
-  goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and
-    the steam hammer.
-  purpose: Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching gauge.
+  goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling,
+    plate rolling and the steam hammer.
+  purpose: Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching
+    gauge.
   prerequisites: []
   optional: true
-  proof: Inventory possession or dimension arrival; not proof of production.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: rolling_and_casting
   goal: Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
-  purpose: Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute.
+  purpose: Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable
+    substitute.
   prerequisites:
   - rail_workshop
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: mainline
-  goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
+  goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test
+    it with empty stock.
   purpose: A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point.
   prerequisites:
   - rolling_and_casting
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: commission_train
   goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
@@ -50,30 +53,32 @@ quests:
   prerequisites:
   - mainline
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: freight_service
   goal: Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
-  purpose: A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load.
+  purpose: A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the
+    timetable or the load.
   prerequisites:
   - commission_train
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
-  reward_role: Limited food, lighting or decorative commemoration.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
+  reward_role: Small food, light or commemorative decoration; no technical shortcut.
 - key: loading_depot
-  goal: Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave
-    when its waiting condition is satisfied.
+  goal: Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store;
+    the train should leave when its waiting condition is satisfied.
   purpose: If the train arrives but the factory still starves, inspect the stores and interfaces before the track. Delivery ends when material reaches the next machine.
   prerequisites:
   - local_train
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
 - key: return_load
-  goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
+  goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an
+    empty return is fine.'
   purpose: Do not manufacture cargo just to fill the wagon. Add a return load only when it has a receiving store and a customer.
   prerequisites:
   - commission_train
   optional: true
-  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
   reward_role: None.
