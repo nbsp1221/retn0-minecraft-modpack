@@ -1,0 +1,100 @@
+schema_version: 1
+chapter: space_expedition
+entry: A running nuclear plant, plastics, processors and freight.
+exit: Build a complete rocket and its oxygen and fuel supply, establish a lunar base and complete the first return.
+external_quests:
+  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  freight_network.freight_service: 02C15580A6D6080D
+quests:
+- key: mission_order
+  goal: Build the Stellaris rocket station and inspect the complete rocket assembly in EMI. Bring together fins from the steelworks, engine parts from chemistry, circuits and a nose made with processed fission by-products.
+  purpose: Build for refueling, oxygen replenishment and further rockets as well as the first launch. Bring real supplies through your freight network.
+  prerequisites:
+  - nuclear_operations.nuclear_online
+  - freight_network.freight_service
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: air_supply
+  goal: Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too.
+  purpose: Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility.
+  prerequisites:
+  - mission_order
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: suit
+  goal: Prepare all four spacesuit pieces and verify that the chestplate contains oxygen. Pack reserve oxygen, food, tools and return fuel separately.
+  purpose: Item detection checks possession only. You must confirm equipment, filling and remaining supply yourself. Rehearse replenishment on Earth before departure.
+  prerequisites:
+  - air_supply
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: propellant
+  goal: Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
+  purpose: Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
+  prerequisites:
+  - mission_order
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: airframe
+  goal: Use the plate mold in the IE metal press to make four rocket fins from steel plates. The nose uses an AE2 engineering processor, steel and lead plates, and a plutonium pellet.
+  purpose: Lead plates and the pellet abstract a shielded mission power source. The native Stellaris appearance and complete rocket assembly remain in use.
+  prerequisites:
+  - mission_order
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: engine
+  goal: Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal.
+  purpose: Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition.
+  prerequisites:
+  - airframe
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: rocket
+  goal: Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel.
+  purpose: The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger.
+  prerequisites:
+  - suit
+  - propellant
+  - engine
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: limited food or decoration
+- key: moon
+  goal: Check fuel, oxygen and return preparation, then land on Moon by rocket. The dimension task detects your arrival dimension.
+  purpose: Check lunar gravity and oxygen use and mark the landing site. Without a supply base, every step away also adds to the return trip.
+  prerequisites:
+  - rocket
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: moon_depot
+  goal: Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside.
+  purpose: Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
+  prerequisites:
+  - moon
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: desh_tank
+  goal: Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity.
+  purpose: Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel.
+  prerequisites:
+  - moon
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: moon_return
+  goal: Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions.
+  purpose: This return completes the test flight, not the campaign. Mars is next.
+  prerequisites:
+  - moon_depot
+  - desh_tank
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none

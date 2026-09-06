@@ -184,6 +184,14 @@ def require_done_marker(log: str) -> None:
     print("done_marker=present")
 
 
+def require_clean_shutdown(log: str, exit_code: str, oom_killed: str) -> None:
+    if exit_code != "0" or oom_killed != "false":
+        raise SmokeFailure(f"unclean shutdown: exit={exit_code}, oom={oom_killed}")
+    if "All dimensions are saved" not in log:
+        raise SmokeFailure("shutdown log is missing the all-dimensions-saved marker")
+    print("shutdown=normal; all dimensions saved")
+
+
 def audit(log: str) -> None:
     result = subprocess.run(
         [sys.executable, str(AUDIT_SCRIPT), "-"],
@@ -240,6 +248,11 @@ def parse_args() -> argparse.Namespace:
         "--destroy-fresh-volume",
         action="store_true",
         help="remove only the isolated fresh-volume project after the run",
+    )
+    parser.add_argument(
+        "--restart",
+        action="store_true",
+        help="verify a normal stop and restart with the same world and volume",
     )
     parser.add_argument(
         "--readiness-only",
@@ -307,6 +320,24 @@ def main() -> int:
             failures.append(str(error))
         if failures:
             raise SmokeFailure("\n".join(failures))
+        if args.restart:
+            rcon(compose, "save-all flush")
+            run([*compose, "stop", "--timeout", "120", "minecraft-server"])
+            require_clean_shutdown(
+                current_log(compose, "minecraft-server", since),
+                inspect_value(minecraft_id, "{{.State.ExitCode}}"),
+                inspect_value(minecraft_id, "{{.State.OOMKilled}}"),
+            )
+            run([*compose, "start", "minecraft-server"])
+            minecraft_id = wait_for_health(
+                compose, "minecraft-server", args.timeout, time.monotonic()
+            )
+            log = current_log(compose, "minecraft-server", started_at(minecraft_id))
+            require_done_marker(log)
+            if not args.readiness_only:
+                audit(log)
+            rcon_smoke(compose, args.pack)
+            print("restart=same data; healthy")
         print("server-smoke-test=passed")
         return 0
     except SmokeFailure as error:

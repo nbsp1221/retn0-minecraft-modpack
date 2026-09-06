@@ -1,0 +1,13 @@
+schema_version: 1
+chapter: campaign_briefing
+entry: A new survival world.
+exit: An industrial campaign from a small foundry to four worlds and the return to Earth.
+external_quests: {}
+quests:
+- key: departure_brief
+  goal: Make iron, build factories and manufacture complete rockets and fuel. Explore Moon → Mars → Venus → Mercury, leave reusable supply outposts and return to Earth.
+  purpose: The main route is metallurgy → mechanization → steel and electricity → digital chemistry → nuclear operations → space. Railways develop alongside the later factory and supply the expedition. Earlier factories remain useful.
+  prerequisites: []
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none

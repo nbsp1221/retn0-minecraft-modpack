@@ -1,0 +1,27 @@
+{
+	id: "5761727DE401EC58"
+	group: "2000000000000001"
+	order_index: -1
+	filename: "00_campaign_briefing"
+	icon: {
+		id: "minecraft:compass"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	progression_mode: "linear"
+	quests: [{
+		x: 0.0d
+		y: 0.0d
+		id: "38C4C1840E4A4C33"
+		shape: "hexagon"
+		size: 1.5d
+		icon: {
+			id: "stellaris:rocket"
+		}
+		tasks: [{
+			id: "02747957FBCB74A5"
+			type: "checkmark"
+		}]
+		rewards: [ ]
+	}]
+}

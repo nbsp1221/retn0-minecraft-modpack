@@ -1,0 +1,266 @@
+{
+	id: "1E558E4FFABBCAB6"
+	group: "2000000000000001"
+	order_index: 5
+	filename: "06_nuclear_operations"
+	icon: {
+		id: "mekanismgenerators:fission_reactor_casing"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	progression_mode: "linear"
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "7BB8A1B23FAD6F96"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mekanism:chemical_oxidizer"
+			}
+			dependencies: ["71279875EB66EA4B"]
+			tasks: [
+				{
+					id: "729EAD8C9A158D70"
+					type: "item"
+					item: {
+						id: "mekanism:chemical_oxidizer"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6ED8F551D463FC1F"
+					type: "item"
+					item: {
+						id: "mekanism:chemical_infuser"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "15C7491B5228026B"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 2.0d
+			id: "2D3FCF6457348EDB"
+			icon: {
+				id: "mekanism:isotopic_centrifuge"
+			}
+			dependencies: ["7BB8A1B23FAD6F96"]
+			tasks: [
+				{
+					id: "5FF2E1C4234D9193"
+					type: "item"
+					item: {
+						id: "mekanism:isotopic_centrifuge"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "265E07D08B37937D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 4.0d
+			id: "6799C6D7FFA5EB91"
+			icon: {
+				id: "mekanismgenerators:fission_reactor_port"
+			}
+			dependencies: ["2D3FCF6457348EDB"]
+			tasks: [
+				{
+					id: "681B33B4416C0997"
+					type: "item"
+					item: {
+						id: "mekanismgenerators:fission_reactor_port"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "23C470BE2872C204"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 4.0d
+			id: "0A620B0C683343FA"
+			icon: {
+				id: "mekanism:radioactive_waste_barrel"
+			}
+			dependencies: ["2D3FCF6457348EDB"]
+			tasks: [
+				{
+					id: "2F6A810862A31768"
+					type: "item"
+					item: {
+						id: "mekanism:radioactive_waste_barrel"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "37107A6E661AA826"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 6.0d
+			id: "5CF28DB5555CA1CD"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mekanismgenerators:fission_reactor_logic_adapter"
+			}
+			dependencies: [
+				"6799C6D7FFA5EB91"
+				"0A620B0C683343FA"
+			]
+			tasks: [
+				{
+					id: "491CDA6EAF99CE63"
+					type: "item"
+					item: {
+						id: "mekanismgenerators:fission_reactor_logic_adapter"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "07636EDFCE65FC56"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 8.0d
+			id: "11030972241E8AF1"
+			icon: {
+				id: "mekanismgenerators:fission_fuel_assembly"
+			}
+			dependencies: ["5CF28DB5555CA1CD"]
+			tasks: [{
+				id: "2E864D9C78CBBF58"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 10.0d
+			id: "3CFD1D0704CBA04E"
+			icon: {
+				id: "mekanismgenerators:turbine_casing"
+			}
+			dependencies: ["11030972241E8AF1"]
+			tasks: [
+				{
+					id: "34A671175CB5F011"
+					type: "item"
+					item: {
+						id: "mekanismgenerators:turbine_casing"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "28803FE5A3AE7D71"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 10.0d
+			id: "38ED192F96C385DC"
+			icon: {
+				id: "mekanism:pellet_plutonium"
+			}
+			dependencies: ["11030972241E8AF1"]
+			tasks: [
+				{
+					id: "7EF2C966A7988767"
+					type: "item"
+					item: {
+						id: "mekanism:pellet_plutonium"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "78C7F179EF2B992F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 10.0d
+			id: "18F8713E8965B00E"
+			icon: {
+				id: "mekanism:pellet_polonium"
+			}
+			optional: true
+			dependencies: ["11030972241E8AF1"]
+			tasks: [{
+				id: "675617AE431AECEF"
+				type: "item"
+				item: {
+					id: "mekanism:pellet_polonium"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 13.0d
+			id: "1E54E6F81CC433AB"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mekanismgenerators:reactor_glass"
+			}
+			dependencies: [
+				"3CFD1D0704CBA04E"
+				"38ED192F96C385DC"
+			]
+			tasks: [{
+				id: "51E68B206F16ACF1"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "667502FF24FB7373"
+				type: "item"
+				item: {
+					id: "minecraft:sea_lantern"
+					count: 1
+				}
+				count: 8
+			}]
+		}
+	]
+}

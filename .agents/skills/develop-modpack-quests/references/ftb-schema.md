@@ -41,7 +41,7 @@ Write each dependency as an object with `quest`, referring to another semantic q
 
 The installed release stores dependency-line visibility at quest scope through `hide_dependency_lines`; it does not provide a per-edge hide flag. Put the verified quest-level field under quest `fields` when needed.
 
-The graph must be acyclic and all references must resolve within the compiled chapter. Cross-chapter authoring is intentionally rejected until an explicit external-ID contract is added.
+The graph must be acyclic. Local references resolve within the compiled chapter. Cross-chapter references require an explicit top-level `external_quests` map from a qualified semantic key (`chapter.quest`) to an existing persistent quest ID. External keys cannot shadow local keys, and external IDs cannot alias generated objects. Compile against a staging base containing those targets, then validate the assembled global graph. The campaign validator checks external IDs against the owning authored source so a syntactically valid but stale ID cannot silently change the dependency.
 
 ## Tasks and rewards
 
@@ -79,6 +79,8 @@ For the installed FTB Quests `2101.1.33`, the compiler emits one flat file per l
 - `lang/<locale>.snbt` containing chapter and quest translations.
 
 Do not use `lang/<locale>/...` directories for this release. `TranslationManager` scans only direct `lang/*.snbt` files, so nested files parse successfully but are ignored at runtime and produce `Unnamed` UI entries. Other FTB Quests versions may use a different layout; inspect their matching official source before migrating.
+
+For `2101.1.33`, `runtime-diff` normalizes known empty collections, an omitted item-task count of one, and the runtime's contiguous chapter indices within each group. It still compares the actual chapter order, group membership, nondefault counts, dependencies, IDs, localization and other typed fields. Compare against files actually serialized with `ServerQuestFile.markDirty()` and `saveNow()`, not merely copied into the server directory.
 
 Use the bundled `migrate-localization` command to flatten legacy shards. It copies the entire quest root into a new staging directory, preserves equal duplicate keys, rejects conflicting duplicate values, writes one file per locale, removes nested shards only in staging, and runs strict flat-layout validation.
 

@@ -1,49 +1,36 @@
-# 플레이테스트 체크리스트
+# Campaign playtest hypotheses
 
-자동 검사는 설치, 데이터 로딩, 스크립트 문법, 리소스·레시피 그래프, 번역·퀘스트 내부 참조와 서버 안정성을 검증한다.
-이 체크리스트는 자동 검사로 증명할 수 없는 실제 상호작용, 클라이언트 표현, 재미, 설명 이해도, 협동 진행과 체감 난도를 기록한다.
-기술적 출시 후보를 만드는 데 전체 캠페인 플레이는 필수가 아니지만, 아래 항목은 관찰되기 전까지 검증 완료로 표시하지 않는다.
+Technical release-candidate checks do not establish enjoyment, comprehension, pacing, fatigue or social behavior. Leave each hypothesis open until observed with players. Record pack version, team size, session time, the relevant quest key, equipment and a reproducible observation before adjusting balance.
 
-## 첫 멀티플레이 월드
+## Starting and learning
 
-- 2~4명이 같은 FTB Teams 팀으로 시작하고 퀘스트 진행이 의도대로 공유되는지 확인한다.
-- 각 클라이언트가 동일한 `.mrpack`으로 설치되어 전용 서버에 접속할 수 있는지 확인한다.
-- 후발 합류자가 별도 보정 없이도 팀의 기존 기반시설과 퀘스트를 이해할 수 있는지 확인한다.
-- 한국어 퀘스트 제목·설명과 JEI 아이템명이 잘리거나 잘못 표시되지 않는지 확인한다.
-- 운영 정책은 바닐라와 각 모드 기본값을 기준으로 하며, 팩이 명시하지 않은 PvP·텔레포트·보호 규칙을 기대하지 않는다.
+- A solo player and a team of two to four can follow the same campaign without simultaneous-player locks. Check shared FTB Teams progress and a late joiner's ability to identify the current production problem.
+- A client imported from the release-candidate `.mrpack` can join the matching server. Inspect Korean and English quest titles, generated task labels, descriptions, locks, optional states and reward widgets in the native client at typical GUI scales.
+- The preserved casting and ore-beneficiation chapters make the first repeatable metal supply understandable. Observe where players need information beyond the quest, EMI, Create Ponder or the installed manuals.
+- Checkmarks are understood as the player's confirmation of operation. Item possession and dimension arrival must not be mistaken for automatic proof of a functioning factory or an individual traveler's return.
 
-## 시대별 진행
+## Factories and transport
 
-- 정착 단계에서 첫 동력 메커니즘까지 재료 요구가 학습 가능한 수준인지 확인한다.
-- Create 순차 조립 이후 반복 생산이 손제작보다 명확히 유리한지 확인한다.
-- IE 강철·처리목과 철도가 실제 거점 확장 동기를 만드는지 확인한다.
-- IE 전기에서 Mekanism 화학으로 넘어갈 때 이전 공장이 버려지지 않고 투입물을 공급하는지 확인한다.
-- 핵분열 연료, 냉각과 폐기물 처리가 우주 시대의 의미 있는 준비 과정인지 확인한다.
-- 첫 로켓 부품에 달에서만 얻는 자원이 요구되지 않는지 JEI와 실제 제작으로 재확인한다.
+- Recurring steel components and AE2 calculation processors make automation worthwhile without turning each Mekanism machine into tedious manual work. Record first-machine effort and the effort of a later batch.
+- Coke production, power distribution, gas byproducts, reactor cooling and waste disposal produce decisions about capacity and control. Record bottlenecks, idle waiting and avoidable hand transfers separately.
+- Create trains serve local transfers and Immersive Railroading serves a real bulk delivery between sites. Compare loading, gauge choice, locomotive operation and unloading into a consuming process; an arbitrary track length is not the success criterion.
+- The later Ender Storage option saves maintenance effort without making the initial freight project feel pointless. Investigate other installed transport or exploration rewards if they bypass the intended infrastructure.
+- Revisit the Earth factories during the space campaign. Record which lines continue supplying spares, processors, structural parts, oxygen equipment and fuel infrastructure, and which feel abandoned.
 
-## 철도와 물류
+## Nuclear operations and space
 
-- Create 열차가 공장·근거리 자동 물류에, Immersive Railroading이 거점 간 대량 화물에 실용적인지 비교한다.
-- Ender Storage 해금 전 물리 물류가 불필요하게 우회되지 않는지 확인한다.
-- 2명 이상이 철도 차량과 Create contraption을 동시에 다룰 때 동기화, 충돌과 서버 지연을 기록한다.
+- A low-rate first reactor run, a tested external shutdown signal, cooling reserve and waste capacity teach safe operation without requiring a destructive demonstration. Do not deliberately damage a shared world to test a warning.
+- The complete rocket is assembled from Earth-accessible inputs. Test suit filling, both refinery outlets, launch, landing, rocket recovery and repeat flights using the installed interfaces.
+- A lunar outpost can supply a return trip and the desh tank upgrade. Continue through Mars, Venus and Mercury with local material samples, oxygen, power, supplies and a viable return plan at each outpost.
+- Test passenger capacity and travel behavior as actually offered by this rocket version; do not assume that the whole team can share one rocket. Verify player, rocket, cargo and outpost persistence across normal server restarts.
+- In a shared team, an Earth-based player may satisfy the Earth dimension detector. The return checkmark must be confirmed only after the expedition has actually returned; observe whether this distinction is understood.
+- Optional Twilight Forest and Bounty Hunter activities retain their existing quality and do not supply a shortcut around the technology campaign.
 
-## 우주와 탐험
+## Time, difficulty and fatigue
 
-- 두 명 이상이 같은 로켓에 탑승해 발사, 차원 이동, 하선과 귀환을 반복한다.
-- 달 기지에서 산소·전력·식량을 유지하고 cobalt 기반 후속 제작까지 진행한다.
-- 서버 재시작 전후 로켓, 승객, 화물과 외계 거점 상태가 보존되는지 확인한다.
-- Twilight Forest 진행 순서와 보스 퀘스트가 실제 advancement 잠금 순서와 일치하는지 확인한다.
-- 탐험 보상이 메인 기술 시대를 건너뛰게 하지 않는지 확인한다.
+- Target first rocket: approximately 100–140 team elapsed hours. Target stable off-world outposts and return: approximately 140–200 hours. These are calibration targets, not measured claims or minimum waits.
+- Record active session hours at first cast metal, automated beneficiation, steel, working freight, ordered chemical production, controlled fission, rocket, each outpost and Earth return. Five hours played together counts as five team hours.
+- Compare the burden with CABIN through factory integration, capacity, byproducts and recovery planning. Record mining volume, repetitive crafting and passive waiting so that apparent difficulty is not confused with those costs.
+- Observe whether parallel jobs create useful cooperation or leave one player waiting for another. Record communication failures and recovery time rather than inferring cooperation from a dependency graph.
 
-## 기록할 결과
-
-- 첫 동력, 강철, 전기, 화학, 핵분열, 첫 로켓과 외계 거점까지의 활성 플레이 시간
-- 막힌 레시피 ID와 해당 시점의 보유 기계·자원
-- 반복 수동 작업이 부담스러운 지점과 자동화 후 처리량
-- 퀘스트 설명만으로 다음 목표를 이해하지 못한 지점
-- 크래시 리포트, `latest.log`, 재현 순서와 참여 인원
-
-Compose 서버 로그는 `docker compose --project-directory stacks/1.21.1/server -f stacks/1.21.1/server/compose.yaml logs --no-color minecraft-server > server.log`로 보존한다.
-
-체감 문제는 즉시 임의 수치로 고치지 않는다.
-재현 기록을 CABIN과 동급 기술 모드팩의 실제 공정 부담에 비교한 뒤 다음 밸런스 변경의 근거로 사용한다.
+Preserve relevant logs and crash reports outside Git. The [campaign implementation record](campaign-implementation.md) separates current technical evidence from these open hypotheses.

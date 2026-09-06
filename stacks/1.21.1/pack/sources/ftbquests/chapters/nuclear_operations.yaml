@@ -1,0 +1,366 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+external_quests:
+  digital_chemistry.chemical_orders: 71279875EB66EA4B
+chapter:
+  key: nuclear_operations
+  filename: 06_nuclear_operations
+  group: '2000000000000001'
+  order_index: 5
+  icon:
+    id: mekanismgenerators:fission_reactor_casing
+  default_quest_shape: square
+  fields:
+    progression_mode: linear
+  title:
+    ko_kr: 원자로보다 먼저 냉각수
+    en_us: Coolant before Criticality
+  description:
+    ko_kr: 핵연료 생산, 냉각, 폐기물 처리와 발전을 함께 가동하세요. 안전하게 처리한 핵분열 부산물이 우주선의 전원 재료가 됩니다.
+    en_us: Commission fuel production, cooling, waste treatment and generation together. Processed fission by-products supply spacecraft power materials.
+  quests:
+  - key: fuel_chemistry
+    position:
+    - 0
+    - 0
+    title:
+      ko_kr: 우라늄을 연료로
+      en_us: Uranium into Fuel
+    icon:
+      id: mekanism:chemical_oxidizer
+    description:
+      ko_kr:
+      - 우라늄 주괴를 농축해 옐로케이크로 만들고 화학 산화기에서 산화 우라늄으로 처리하세요. 황산과 형석을 화학 용해 챔버에서 반응시켜 불화수소를 준비한 뒤 산화 우라늄과 화학 주입해 육불화 우라늄을 만드세요.
+      - 화학 용기와 파이프의 내용물을 확인하며 한 단계씩 연결하세요. 핵연료 생산은 광석 하나를 바로 원자로에 넣는 과정이 아닙니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Enrich uranium ingots into yellowcake and process it into uranium oxide in a chemical oxidizer. React sulfuric acid and fluorite in a chemical dissolution chamber to obtain hydrofluoric acid, then combine it with uranium oxide in a chemical infuser to make uranium hexafluoride.
+      - Inspect chemical containers and pipes as you connect each stage. Nuclear fuel production is more than putting an ore directly into a reactor.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: digital_chemistry.chemical_orders
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_oxidizer
+          count: 1
+        count: 1
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_infuser
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+    shape: hexagon
+    size: 1.5
+  - key: fissile_fuel
+    position:
+    - 0
+    - 2
+    title:
+      ko_kr: 원심분리 끝의 연료
+      en_us: Fuel after Centrifuging
+    icon:
+      id: mekanism:isotopic_centrifuge
+    description:
+      ko_kr:
+      - 동위원소 원심분리기에 육불화 우라늄을 공급해 핵분열성 연료를 만드세요. 원자로를 켜기 전에 공급을 차단하고 다시 연결할 수 있게 배관하세요.
+      - 연료 생산량을 기준으로 보수적인 연소율을 정하세요. 탱크에 쌓인 첫 연료를 모두 태우는 속도가 지속 가능한 속도는 아닙니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the reactor.
+      - Set a conservative burn rate from fuel production. A rate that empties your initial stockpile is not a sustainable operating rate.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: fuel_chemistry
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:isotopic_centrifuge
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: cooling
+    position:
+    - -3
+    - 4
+    title:
+      ko_kr: 전원이 꺼져도 생각해야 할 것
+      en_us: Plan for the Pump Stopping
+    icon:
+      id: mekanismgenerators:fission_reactor_port
+    description:
+      ko_kr:
+      - 핵분열 원자로를 조립하되 아직 켜지 마세요. 먼저 물 냉각 회로와 충분한 공급, 가열된 냉각제 출구를 구성하세요. 처음에는 낮은 연소율의 수냉식으로 시작할 수 있습니다.
+      - 투입·배출 포트 모드와 냉각수 저장량을 확인하세요. 펌프 전력이나 출구가 끊기는 경우까지 생각하고, 시험 도중 수위·온도·손상을 계속 관찰하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
+      - Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: fissile_fuel
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fission_reactor_port
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: waste_system
+    position:
+    - 3
+    - 4
+    title:
+      ko_kr: 배출구가 없는 원자로는 없다
+      en_us: The Waste Outlet Is Part of the Reactor
+    icon:
+      id: mekanism:radioactive_waste_barrel
+    description:
+      ko_kr:
+      - 방사성 폐기물 배출 포트에서 전용 배관과 폐기물 처리·저장 구역으로 연결하세요. 원자로를 켜기 전에 경로를 완성하고 저장 공간을 확보하세요.
+      - 방사성 내용물이 든 배관·기계를 부수거나 비우면 방출될 수 있습니다. 거주 구역과 떨어뜨리고 방호복을 갖추세요. 저장 용기를 늘리는 것만으로 영구 처리가 해결되지는 않습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor.
+      - Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: fissile_fuel
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:radioactive_waste_barrel
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: scram
+    position:
+    - 0
+    - 6
+    title:
+      ko_kr: 정지 버튼부터 시험
+      en_us: Test the Stop Button First
+    icon:
+      id: mekanismgenerators:fission_reactor_logic_adapter
+    description:
+      ko_kr:
+      - 원자로 논리 어댑터와 레드스톤 제어를 연결해 외부 정지를 시험하세요. 정상 조건일 때만 가동하고 냉각 부족·높은 온도 같은 이상 조건에는 정지하도록 구성하세요.
+      - 어댑터를 만들었다고 안전장치가 완성되지는 않습니다. 원자로가 꺼진 상태에서 입력을 바꿔 정지 경로가 기대대로 작동하는지 확인하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature.
+      - Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: cooling
+    - quest: waste_system
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fission_reactor_logic_adapter
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+    shape: hexagon
+    size: 1.5
+  - key: first_burn
+    position:
+    - 0
+    - 8
+    title:
+      ko_kr: 작게 켜서 전부 확인
+      en_us: Start Small, Observe Everything
+    icon:
+      id: mekanismgenerators:fission_fuel_assembly
+    description:
+      ko_kr:
+      - 냉각수와 폐기물 경로를 다시 확인한 뒤 낮은 연소율로 원자로를 켜세요. 온도·냉각수·손상·폐기물 저장량이 안정되는지 확인하고 정상 정지도 시험하세요.
+      - 냉각수를 일부러 끊어 사고를 만들 필요는 없습니다. 문제가 보이면 출력을 올리지 말고 멈춘 뒤 공급망을 고치세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal shutdown.
+      - You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: scram
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: turbine
+    position:
+    - -3
+    - 10
+    title:
+      ko_kr: 열을 전기로 돌려받기
+      en_us: Recover Heat as Electricity
+    icon:
+      id: mekanismgenerators:turbine_casing
+    description:
+      ko_kr:
+      - 산업용 터빈에 원자로의 증기를 보내 발전하고 응축수를 냉각 회로에 반환하세요. 터빈 배출 용량과 원자로 냉각수 공급이 함께 맞아야 합니다.
+      - 터빈을 멈췄을 때 원자로의 증기 출구까지 막히지 않는지 확인하세요. 전력망과 유체망 중 하나만 보는 것으로는 충분하지 않습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work together.
+      - Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: first_burn
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:turbine_casing
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: plutonium
+    position:
+    - 3
+    - 10
+    title:
+      ko_kr: 폐기물에서 임무 전원으로
+      en_us: From Waste to Mission Power
+    icon:
+      id: mekanism:pellet_plutonium
+    description:
+      ko_kr:
+      - 핵폐기물을 동위원소 원심분리기로 플루토늄으로 처리하고, 물·형석과 가압 반응시켜 플루토늄 펠릿을 만드세요. 이때 나오는 사용 후 핵폐기물에도 배출·보관 경로가 필요합니다.
+      - 펠릿은 로켓 기수의 차폐된 전원 부품에 사용됩니다. 원자로를 로켓에 싣는 것이 아니라 핵분열 부산물을 가공해 쓰는 공정입니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage.
+      - Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: first_burn
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:pellet_plutonium
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: polonium
+    position:
+    - 6
+    - 10
+    title:
+      ko_kr: 햇빛이 필요한 분기
+      en_us: The Branch That Needs Sunlight
+    icon:
+      id: mekanism:pellet_polonium
+    description:
+      ko_kr:
+      - 선택적으로 태양 중성자 활성화기로 핵폐기물을 폴로늄으로 바꾸고 펠릿을 만드세요. 햇빛 조건과 별도의 사용 후 핵폐기물 출구를 확인하세요.
+      - 이 경로는 Mekanism의 추가 고급 설비로 이어집니다. 첫 로켓에는 플루토늄 경로로 충분하며 야간을 억지로 기다릴 필요는 없습니다.
+      en_us:
+      - Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
+      - This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate.
+    dependencies:
+    - quest: first_burn
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:pellet_polonium
+          count: 1
+        count: 1
+    rewards: []
+    optional: true
+  - key: nuclear_online
+    position:
+    - 0
+    - 13
+    title:
+      ko_kr: 원자로가 아니라 발전소
+      en_us: A Power Station, Not Just a Reactor
+    icon:
+      id: mekanismgenerators:reactor_glass
+    description:
+      ko_kr:
+      - 핵연료 생산, 원자로, 터빈, 냉각수 반환과 폐기물 처리를 함께 운전하세요. 정지 후 안전하게 재가동하고 로켓 기수용 펠릿을 다시 생산하세요.
+      - 연소율을 올리는 것은 목표가 아닙니다. 지속 공급과 부산물 처리가 성립하면 우주선 공장에 전력과 전원 재료를 공급할 수 있습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses.
+      - Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: turbine
+    - quest: plutonium
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:sea_lantern
+          count: 1
+        count: 8
+    shape: hexagon
+    size: 1.5

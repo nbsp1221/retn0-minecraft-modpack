@@ -1,0 +1,89 @@
+schema_version: 1
+chapter: nuclear_operations
+entry: Automated casings, chemical handling and a stable power grid.
+exit: Commission fuel production, cooling, waste treatment and generation together. Processed fission by-products supply spacecraft power materials.
+external_quests:
+  digital_chemistry.chemical_orders: 71279875EB66EA4B
+quests:
+- key: fuel_chemistry
+  goal: Enrich uranium ingots into yellowcake and process it into uranium oxide in a chemical oxidizer. React sulfuric acid and fluorite in a chemical dissolution chamber to obtain hydrofluoric acid, then combine it with uranium oxide in a chemical infuser to make uranium hexafluoride.
+  purpose: Inspect chemical containers and pipes as you connect each stage. Nuclear fuel production is more than putting an ore directly into a reactor.
+  prerequisites:
+  - digital_chemistry.chemical_orders
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: fissile_fuel
+  goal: Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the reactor.
+  purpose: Set a conservative burn rate from fuel production. A rate that empties your initial stockpile is not a sustainable operating rate.
+  prerequisites:
+  - fuel_chemistry
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: cooling
+  goal: Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
+  purpose: Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
+  prerequisites:
+  - fissile_fuel
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: waste_system
+  goal: Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor.
+  purpose: Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal.
+  prerequisites:
+  - fissile_fuel
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: scram
+  goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature.
+  purpose: Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
+  prerequisites:
+  - cooling
+  - waste_system
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: first_burn
+  goal: Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal shutdown.
+  purpose: You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
+  prerequisites:
+  - scram
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: turbine
+  goal: Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work together.
+  purpose: Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems.
+  prerequisites:
+  - first_burn
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: plutonium
+  goal: Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage.
+  purpose: Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
+  prerequisites:
+  - first_burn
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: polonium
+  goal: Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
+  purpose: This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate.
+  prerequisites:
+  - first_burn
+  optional: true
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: nuclear_online
+  goal: Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses.
+  purpose: Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials.
+  prerequisites:
+  - turbine
+  - plutonium
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: limited food or decoration

@@ -1,0 +1,338 @@
+{
+	id: "1CA66F27A24E67BB"
+	group: "2000000000000001"
+	order_index: 4
+	filename: "05_digital_chemistry"
+	icon: {
+		id: "ae2:crafting_terminal"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	progression_mode: "linear"
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "7C8D90EFC86C3C48"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "ae2:inscriber"
+			}
+			dependencies: ["16CEC8735E222895"]
+			tasks: [
+				{
+					id: "46F91AEBCD831668"
+					type: "item"
+					item: {
+						id: "ae2:logic_processor"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3FC12E437185C387"
+					type: "item"
+					item: {
+						id: "ae2:calculation_processor"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "516693C9D93E150E"
+					type: "item"
+					item: {
+						id: "ae2:engineering_processor"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 2.0d
+			id: "470F8C4ACC40F6C9"
+			icon: {
+				id: "ae2:terminal"
+			}
+			dependencies: ["7C8D90EFC86C3C48"]
+			tasks: [
+				{
+					id: "24AE2A1BEA3312E3"
+					type: "item"
+					item: {
+						id: "ae2:terminal"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1A4B0CB2DC76BBD6"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 4.0d
+			id: "359B3DEEA8AC5D26"
+			icon: {
+				id: "ae2:controller"
+			}
+			dependencies: ["470F8C4ACC40F6C9"]
+			tasks: [
+				{
+					id: "4FC1A0DD54E0E10F"
+					type: "item"
+					item: {
+						id: "ae2:controller"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "508CD82B96773021"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 6.0d
+			id: "7A8256374F75CD8B"
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			dependencies: ["359B3DEEA8AC5D26"]
+			tasks: [
+				{
+					id: "2A51703300E53788"
+					type: "item"
+					item: {
+						id: "ae2:pattern_provider"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "2B2529B70D5E2BF0"
+					type: "item"
+					item: {
+						id: "ae2:crafting_unit"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "28F8235C212ABA2D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 2.0d
+			id: "4DF325A67478754A"
+			icon: {
+				id: "mekanism:metallurgic_infuser"
+			}
+			dependencies: ["7C8D90EFC86C3C48"]
+			tasks: [
+				{
+					id: "2C2BE9E934D6C24D"
+					type: "item"
+					item: {
+						id: "mekanism:alloy_infused"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "37E9925CDD9A89CE"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 4.0d
+			id: "4C76D1AC46A23B03"
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			dependencies: ["4DF325A67478754A"]
+			tasks: [
+				{
+					id: "01D3A95E45682FB7"
+					type: "item"
+					item: {
+						id: "mekanism:enrichment_chamber"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "25782C60DA6A3E5D"
+					type: "item"
+					item: {
+						id: "mekanism:crusher"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 6.0d
+			id: "03D9BB9DFAC1A2D0"
+			icon: {
+				id: "mekanism:electrolytic_separator"
+			}
+			dependencies: ["4C76D1AC46A23B03"]
+			tasks: [
+				{
+					id: "62DB09D8FFD9A03C"
+					type: "item"
+					item: {
+						id: "mekanism:electrolytic_separator"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "73D0EAB978558C6F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 8.0d
+			id: "67BE9C9EC6AF5FB0"
+			icon: {
+				id: "mekanism:pressurized_reaction_chamber"
+			}
+			dependencies: ["03D9BB9DFAC1A2D0"]
+			tasks: [
+				{
+					id: "32928301AC9A3178"
+					type: "item"
+					item: {
+						id: "mekanism:substrate"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6F7C069668615BE6"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 10.0d
+			id: "14E7FAE4FF2323A9"
+			icon: {
+				id: "mekanism:hdpe_sheet"
+			}
+			dependencies: ["67BE9C9EC6AF5FB0"]
+			tasks: [
+				{
+					id: "21628946B332F880"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "77969C992247212A"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 10.0d
+			id: "730D4829EF2C607E"
+			icon: {
+				id: "mekanism:ultimate_control_circuit"
+			}
+			dependencies: [
+				"4C76D1AC46A23B03"
+				"7A8256374F75CD8B"
+			]
+			tasks: [
+				{
+					id: "4DE18B70F0445D84"
+					type: "item"
+					item: {
+						id: "mekanism:ultimate_control_circuit"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6EBAEB43528D2E69"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 12.0d
+			id: "534408F6012E3D21"
+			icon: {
+				id: "immersiveengineering:capacitor_mv"
+			}
+			dependencies: [
+				"14E7FAE4FF2323A9"
+				"730D4829EF2C607E"
+			]
+			tasks: [{
+				id: "0BDD3F601CC5E190"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 15.0d
+			id: "71279875EB66EA4B"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			dependencies: ["534408F6012E3D21"]
+			tasks: [{
+				id: "56EDAA9A24FB386C"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "644E1F76DDA04884"
+				type: "item"
+				item: {
+					id: "minecraft:golden_carrot"
+					count: 1
+				}
+				count: 8
+			}]
+		}
+	]
+}

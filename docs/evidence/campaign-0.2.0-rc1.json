@@ -1,0 +1,325 @@
+{
+  "schema": 1,
+  "version": "0.2.0-rc1",
+  "captured_at": "2026-09-06T09:16:23.666466+00:00",
+  "evidence_scope": "Technical campaign release candidate; no completed human playthrough or native client rendering claim. Large evidence remains local and ignored.",
+  "files": {
+    "stacks/1.21.1/pack/pack.toml": {
+      "sha256": "4266b9398b32f32dd5f5a00c33b6cd99ebb3d16ed38a5e78ff3ee0eb42d0f889",
+      "bytes": 283
+    },
+    "stacks/1.21.1/pack/index.toml": {
+      "sha256": "1deb21ffdcdf85e9ebbede8d1b426aad74024936c3fff5cfab75dbaefff11fc2",
+      "bytes": 52997
+    },
+    ".cache/campaign/retn0-1.21.1-0.2.0-rc1.mrpack": {
+      "sha256": "443debaa33b95c3d41184aeba6c15cee64b3f0b3eb8aca33bcf187bb00b86b61",
+      "bytes": 457601265
+    },
+    ".cache/campaign/rc-clean-server.log": {
+      "sha256": "ecef1864b8e7c8f304797900cb519566007dac1f202493d342f047c7237cc121",
+      "bytes": 3164
+    },
+    ".cache/campaign/rc-server-full.log": {
+      "sha256": "829ad8af4f649492585dac54013ff00a6b33d6c5261a90afff747751f4a924e5",
+      "bytes": 785518
+    },
+    ".cache/campaign/rc-runtime/workbench-manifest.json": {
+      "sha256": "e1e8f3f22b1370ba7a3fa9da4669b6a274ab5f62de23bf298e685d30d05a8e5e",
+      "bytes": 592
+    },
+    ".cache/campaign/rc-graph/graph.json": {
+      "sha256": "fff038fc5f8ae4cb3ba8b7256a0ac7a73b593bc38f343f6fe90e8a01012193b4",
+      "bytes": 25515242
+    },
+    ".cache/campaign/rc-graph/graph-chemical.json": {
+      "sha256": "cbc7ce0176409e56f3a5264763d3ad928042af629463ab50cb032080e4b792be",
+      "bytes": 19533401
+    },
+    ".cache/campaign/rc-graph/graph-chemical.corrections.json": {
+      "sha256": "315556910b758733563862636769425d0638ae8ee6be0177284310a73f429a52",
+      "bytes": 937
+    },
+    ".cache/campaign/rc-graph-audit.json": {
+      "sha256": "e2ac973022d19a6b639617ff6c3b99ee774de39ea6a4a078dde97cdb989d2e75",
+      "bytes": 510
+    },
+    ".cache/campaign/rc-campaign-check.json": {
+      "sha256": "16a5692c71746a949f0bb2e6239cc86474220f616df420a4a4d6b5a50714c80a",
+      "bytes": 122
+    },
+    ".cache/campaign/rc-reachability.json": {
+      "sha256": "2a936cdffc256f31743e7f8614e8f91898d3bd7b45a8bbe2586e520df07a66d8",
+      "bytes": 4875
+    },
+    ".cache/campaign/check-reachability.py": {
+      "sha256": "de9a4b83569b047a09e97b2c2f90ec9e76bdb905ba0e6151aa25edb4333dd123",
+      "bytes": 3969
+    },
+    ".cache/campaign/rc-recipe-risks.json": {
+      "sha256": "eab44b17a8af4413a5761cfa41dff5c077f52e0ce170b26979db2e1d85f3ec55",
+      "bytes": 6117
+    },
+    ".cache/campaign/rc-loot-scan.json": {
+      "sha256": "7d679f6a87047ab69d27f768b7030e9c5012edb7f9629b74389b3825627dee2e",
+      "bytes": 1011
+    },
+    ".cache/campaign/final-runtime-quest-diff.json": {
+      "sha256": "12bb938ca4abc07480e575db72f11f98c5e40c5185fdc98fbdcf3536e9eb0078",
+      "bytes": 460
+    },
+    ".cache/campaign/final-roundtrip.json": {
+      "sha256": "bab2a031582f32d23157d5c6e70e88224904be7a6ca89b359f0ed40ceaddfb81",
+      "bytes": 49
+    },
+    ".cache/campaign/visual/review-manifest.json": {
+      "sha256": "1582521c88aba3c338d7f45e004fa8ba8ad082b6bfa02b89b1adc94281f676d0",
+      "bytes": 9569
+    },
+    ".cache/campaign/final-quest-tests.log": {
+      "sha256": "0562e24e1febc8aaed5744d979942ce8ad1020c84bfd55935e8e751ad10f7efd",
+      "bytes": 134
+    },
+    ".cache/campaign/final-unit-tests.log": {
+      "sha256": "b4deee75f6a5dff201ceafe85cc11760856364e49a7b8bd9be72dbfa16d67091",
+      "bytes": 7960
+    },
+    ".cache/campaign/final-lint.log": {
+      "sha256": "afd085bdad7c949184867d3991fc6bc0a97b9e141d0ec600f0fd2c056f891eb1",
+      "bytes": 139
+    },
+    ".cache/campaign/final-pack-check.log": {
+      "sha256": "af646812c268571e53f7ee59ba4ac67488f8aa850fc5125a823eb66da586f2e4",
+      "bytes": 103
+    },
+    ".cache/campaign/final-content-check.log": {
+      "sha256": "d9a63d0cfe6d22abfaad8d6b5c6f02d0ef55aa66b46db5393e4cc4a7f019367e",
+      "bytes": 120
+    },
+    ".cache/campaign/final-mod-knowledge.log": {
+      "sha256": "af742faf03f231cc7f284ff966e0c2e6061067b9af81b5f317284c577c16a019",
+      "bytes": 78
+    },
+    ".cache/campaign/rc-export-check.log": {
+      "sha256": "acd8d0c0360f6ea087357d3bc8deb371949df90cb70e075860d556e78094fa94",
+      "bytes": 111
+    },
+    ".cache/campaign/rc-development-server.log": {
+      "sha256": "3d6b17234669e1c5fa38bd4592afe4f6062b375289669220ad25dbc0a66f1d4d",
+      "bytes": 2737
+    }
+  },
+  "quest_files": {
+    "config/ftbquests/quests/chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+    "config/ftbquests/quests/chapters/00_campaign_briefing.snbt": "7552f61250fb8292ab5041626f887bf8e061bd2e720281ddfface33e85a440c5",
+    "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt": "f4fdbe962b2d03351e3d2a8c6cf908e61b00767898a4d5e6674ddb3cda957a44",
+    "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt": "88fddf9b704b38750952e8198a88b63a32b4324ca190c5c8523256601217bce1",
+    "config/ftbquests/quests/chapters/03_steel_and_power.snbt": "d8b3246ab50e58dea74d491c708612fd9c8b23ac694d9661276d0310be2b2723",
+    "config/ftbquests/quests/chapters/04_freight_network.snbt": "a01442b91415988189582c70a0d7dcb224c55ba2a44369381b3bde522804659a",
+    "config/ftbquests/quests/chapters/05_digital_chemistry.snbt": "bb67a11839d2c2b52813dae7c915d968d921f93d34b3da759deeff5776bc8510",
+    "config/ftbquests/quests/chapters/06_nuclear_operations.snbt": "ac3b95989c51d2e2bf5d271075bcc0cbc706b2561663415af5c11dff9d50093b",
+    "config/ftbquests/quests/chapters/07_space_expedition.snbt": "604a1af615470faf2fe422dc911471ff55f2260bb1e235fc256438167f83fd0e",
+    "config/ftbquests/quests/chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+    "config/ftbquests/quests/chapters/09_planetary_logistics.snbt": "8caf1c03e37d9bb533f7cd344a58867e5c42be2bd9c6d6f783456f6782a8402a",
+    "config/ftbquests/quests/chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+    "config/ftbquests/quests/data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+    "config/ftbquests/quests/lang/en_us.snbt": "3e13e42ac2192e9e861865db7f9cabe79c4fedbdf7cccfb65af9faea3670b2e1",
+    "config/ftbquests/quests/lang/ko_kr.snbt": "583cfffb227d9994a5d99321bc515ed02ad2e0436cb690cf9807598555e7380c"
+  },
+  "quest_sources": {
+    "sources/ftbquests/chapters/bounty_hunter.yaml": "e5ab7d6fd15b2658fd14cfae298abfc06e4bd04f90032f259b8141422fed80f5",
+    "sources/ftbquests/chapters/campaign_briefing.yaml": "fb0fd7be67ff8b4af88bfc4a090438d520872b0756da17373d484dbb1eefb8d4",
+    "sources/ftbquests/chapters/create_ore_beneficiation.yaml": "cec752faaab122006e691ada910df97b316f1798b3fd838af9d5652f9a8c3a8a",
+    "sources/ftbquests/chapters/digital_chemistry.yaml": "2c041ad9b27c265c4a9ce7f552604c63c97387df08bbc87792635b5e1193ac8d",
+    "sources/ftbquests/chapters/freight_network.yaml": "7c68227a8271809cdd279460034537b5fd5b58dc59c6a967d1d5c7201801051d",
+    "sources/ftbquests/chapters/manual_metallurgy.yaml": "0ee4e4fd954346c7765dd1d4f193b3521dfab78c8fdb2c4d8dc37a03822245e8",
+    "sources/ftbquests/chapters/nuclear_operations.yaml": "1e079e0d5b656c0171193833f9d186a5dc6e5e394d59d405bf654ab86dc57d23",
+    "sources/ftbquests/chapters/planetary_logistics.yaml": "006b8c0f2454be0727b20881d2f20b91712595b5586360d417c1160ba3a9df1c",
+    "sources/ftbquests/chapters/space_expedition.yaml": "c8c15ac39356ba9c86638f94f4f964a96efcabecd21b3633595f472af66247cd",
+    "sources/ftbquests/chapters/steel_and_power.yaml": "dce3644664b284bece438a23683a45a1d3b03f0917cf2e5831b89d7df95be704",
+    "sources/ftbquests/chapters/twilight_expedition.yaml": "ec527bdfc338c0ba77fbc156f800aa1c7124373471f5d72ad028cfa1084622bb",
+    "sources/ftbquests/campaign-designs/campaign_briefing.yaml": "7325ce0e422affc950955999cb3e56ef86b782de2024e6e5e379d95eccdfc9d0",
+    "sources/ftbquests/campaign-designs/digital_chemistry.yaml": "653f87926a9bab9016fc45a0ef3d04d6269fb4896e2fe527dd50c2175cf17b95",
+    "sources/ftbquests/campaign-designs/freight_network.yaml": "9366b5368818db0eacfa22cd931376661ea573b3154dccb4523a87b1cc29f6c0",
+    "sources/ftbquests/campaign-designs/nuclear_operations.yaml": "a31bfa8d66a0b9b127172b47933892bbe906895318f640648d18390c445bcd6a",
+    "sources/ftbquests/campaign-designs/planetary_logistics.yaml": "254e4ceb0bb6392ae3da6b1532990b4f59138b2ea911ecbe5745bc8a0231e411",
+    "sources/ftbquests/campaign-designs/space_expedition.yaml": "5d77f9c55c65ee3aa8397ed7c6ddfc03f309c352253be337e90c5ddfb03811f8",
+    "sources/ftbquests/campaign-designs/steel_and_power.yaml": "4d001f34c19669f9bc734f13f548ac2e20c9cd7a64474e3ece1da127e1893e43"
+  },
+  "runtime_handoffs": {
+    "campaign_quests": 60,
+    "external_references": 7,
+    "runtime_resource_checks": 127,
+    "runtime_recipe_handoffs": 9
+  },
+  "fresh_server_project": "minecraft-server-check-1461551",
+  "compiler_profile": "FTB Quests 2101.1.33",
+  "visual_review": {
+    "viewport": [
+      1440,
+      1000
+    ],
+    "renderer": "FTB diagnostic HTML with embedded Noto CJK, atlas and JAR texture fallbacks; 80px horizontal preview padding",
+    "limits": [
+      "not native client metrics or state styling",
+      "IR 3D and compass placeholders"
+    ],
+    "reviews": [
+      {
+        "chapter": "campaign_briefing",
+        "locale": "ko_kr",
+        "source_sha256": "fb0fd7be67ff8b4af88bfc4a090438d520872b0756da17373d484dbb1eefb8d4",
+        "screenshots": {
+          "campaign_briefing-ko_kr-overview.png": "28f395d41966278d1455ce2e2d017eecd5a9e909a7411a8fbe29ac61176e71ea",
+          "campaign_briefing-ko_kr-working.png": "58283d3a5bda00a5b753cf91e3b39b9d1dd3c6fe776edb5037c822d6558baaee",
+          "campaign_briefing-ko_kr-working-bottom.png": "58283d3a5bda00a5b753cf91e3b39b9d1dd3c6fe776edb5037c822d6558baaee",
+          "campaign_briefing-ko_kr-detail.png": "8b9a6ba99d8be84edbe0a71148c31899b1dfc67699f097c6f274cae89f746913"
+        }
+      },
+      {
+        "chapter": "campaign_briefing",
+        "locale": "en_us",
+        "source_sha256": "fb0fd7be67ff8b4af88bfc4a090438d520872b0756da17373d484dbb1eefb8d4",
+        "screenshots": {
+          "campaign_briefing-en_us-overview.png": "aa229af835e292ca3e29fd28378b331edb37645840521fadbb1aa0954b7d168d",
+          "campaign_briefing-en_us-working.png": "b80ed60f3f048c5d21a1c50170b72cc7d80bc4beb8015ba072ed582e769b7d98",
+          "campaign_briefing-en_us-working-bottom.png": "b80ed60f3f048c5d21a1c50170b72cc7d80bc4beb8015ba072ed582e769b7d98",
+          "campaign_briefing-en_us-detail.png": "0be5b5e2d9c29971f9729f9d42960d446920955a60087df31a1efae1c4c85868"
+        }
+      },
+      {
+        "chapter": "digital_chemistry",
+        "locale": "ko_kr",
+        "source_sha256": "2c041ad9b27c265c4a9ce7f552604c63c97387df08bbc87792635b5e1193ac8d",
+        "screenshots": {
+          "digital_chemistry-ko_kr-overview.png": "d24deb6b0b70e1a620dd852900fd9f9c1aa58dbd3c8ab054eaab00b8fd720ca6",
+          "digital_chemistry-ko_kr-working.png": "6a103257ecdbf08a5f40bd61fcb02ee2c567821af69ac39302bcaeec222ae826",
+          "digital_chemistry-ko_kr-working-bottom.png": "eb7032c7cdc67b7717aec2935cf3f73a65cda98d00f5df8b84d80088bf0cb71c",
+          "digital_chemistry-ko_kr-detail.png": "482c086397c20976814f5c7c5ca15920664260894e7638b78dd5f2e732f3f429"
+        }
+      },
+      {
+        "chapter": "digital_chemistry",
+        "locale": "en_us",
+        "source_sha256": "2c041ad9b27c265c4a9ce7f552604c63c97387df08bbc87792635b5e1193ac8d",
+        "screenshots": {
+          "digital_chemistry-en_us-overview.png": "65741294351552917091b4c177f55a8055e7f58b9ac86f04a216f5f8379090d9",
+          "digital_chemistry-en_us-working.png": "f80325ba2d26a4aa05378e92aa42fc06da692a9c72a8adce68fc886d7bd4d7df",
+          "digital_chemistry-en_us-working-bottom.png": "c5dba8679d326d3bf1225c79a1e540439f430bf4fbe4b7cdfe61cbc6d5858581",
+          "digital_chemistry-en_us-detail.png": "b1791260c443b3755b1e6028ee24029e4ebd285f0b1fb8d2a2e0e121b8cd2734"
+        }
+      },
+      {
+        "chapter": "freight_network",
+        "locale": "ko_kr",
+        "source_sha256": "7c68227a8271809cdd279460034537b5fd5b58dc59c6a967d1d5c7201801051d",
+        "screenshots": {
+          "freight_network-ko_kr-overview.png": "215fa274b3303aa3ff66eb70172b6fd6d9b88fb16135f6c03de3556b1fb97baa",
+          "freight_network-ko_kr-working.png": "69013f95885dd61b7fbb74a166991f0820069535979cfc0a1d9f33b23a37f58e",
+          "freight_network-ko_kr-working-bottom.png": "684b77c3ffe7d794ba27389077c3bb4dcc38077f94203e597651d89a83d171f5",
+          "freight_network-ko_kr-detail.png": "ae40786bdc265498e181262a7556e553061ad37c22aa93ee72469f5b96be7d96"
+        }
+      },
+      {
+        "chapter": "freight_network",
+        "locale": "en_us",
+        "source_sha256": "7c68227a8271809cdd279460034537b5fd5b58dc59c6a967d1d5c7201801051d",
+        "screenshots": {
+          "freight_network-en_us-overview.png": "94d0b5048203f0031eeb3c67affa6373d7499a89a477df49c4b6258ed592c4ec",
+          "freight_network-en_us-working.png": "de0d4aea0395bf9882cfcdd51a16a0788c41ccb8fcb24988e56f4985947ae329",
+          "freight_network-en_us-working-bottom.png": "f1e8b4009083e11814fc5a4c8c6a3b98727264262fb08efa3d48f75e61aa038f",
+          "freight_network-en_us-detail.png": "4d0733b626b8a714b1315268a5cd4040aeac1811e50bcbdd0bc14f70dff0163b"
+        }
+      },
+      {
+        "chapter": "nuclear_operations",
+        "locale": "ko_kr",
+        "source_sha256": "1e079e0d5b656c0171193833f9d186a5dc6e5e394d59d405bf654ab86dc57d23",
+        "screenshots": {
+          "nuclear_operations-ko_kr-overview.png": "8aa266cd243a388330007047984f28afaa6012a9a8d9c3581df3d08dc57eada3",
+          "nuclear_operations-ko_kr-working.png": "73b68e554098d08ce74fe1e57d39742e44eb262366ee48c1f81f5ec5cb4b63a5",
+          "nuclear_operations-ko_kr-working-bottom.png": "036756b89e47b71c46cef0eebd06173dbff02a58b61ecaff37911be394ce6e02",
+          "nuclear_operations-ko_kr-detail.png": "6abf5cbd7f402adf1681a600f4f0e1a5f30e2ea0bbcbe2bacae3fbcb142b26ee"
+        }
+      },
+      {
+        "chapter": "nuclear_operations",
+        "locale": "en_us",
+        "source_sha256": "1e079e0d5b656c0171193833f9d186a5dc6e5e394d59d405bf654ab86dc57d23",
+        "screenshots": {
+          "nuclear_operations-en_us-overview.png": "d01897a069d9647d19175c43438f7280a0db7f88af83621572d98db0db0701ec",
+          "nuclear_operations-en_us-working.png": "3f996a76752c54fec8c5e22c6feaffb08d5389e13c5087786f272339506ddab8",
+          "nuclear_operations-en_us-working-bottom.png": "c10b48d4a0d7685469a2ede5cc1ac08b1ea0e9ade00fbdd0478751fc74759d84",
+          "nuclear_operations-en_us-detail.png": "1024f5b74c0f1033913ca2dfdecda9f5b1d6a02ee1db14058855c0e1f8b4cdc9"
+        }
+      },
+      {
+        "chapter": "planetary_logistics",
+        "locale": "ko_kr",
+        "source_sha256": "006b8c0f2454be0727b20881d2f20b91712595b5586360d417c1160ba3a9df1c",
+        "screenshots": {
+          "planetary_logistics-ko_kr-overview.png": "4018e34eddaca38499527dde393a5fbe55546f4e45fcd3fe7888b98cd805a11e",
+          "planetary_logistics-ko_kr-working.png": "e2e5297d233882e05cb03c7dcba88d59c6a231af10b67528b4d3c141ea8840ca",
+          "planetary_logistics-ko_kr-working-bottom.png": "7179b9c481aaec11f0a692b9e1e50b13bef72e5f7b2bec02802c7a0b8be2bcf2",
+          "planetary_logistics-ko_kr-detail.png": "28cd3f3d4a71e03060fc1126e5dcaa90a24a06963778463ed7c6ef0a464b6bae"
+        }
+      },
+      {
+        "chapter": "planetary_logistics",
+        "locale": "en_us",
+        "source_sha256": "006b8c0f2454be0727b20881d2f20b91712595b5586360d417c1160ba3a9df1c",
+        "screenshots": {
+          "planetary_logistics-en_us-overview.png": "c45522cfc04a1fb78b06c7f2308c493d461c59264b17cfeac4e4e66c856c96dc",
+          "planetary_logistics-en_us-working.png": "80c80db1591741af3b1ccb4012c8449aa0e943045350e5053baa0ecef03b118b",
+          "planetary_logistics-en_us-working-bottom.png": "68945bd067590fb170582227c042127017a7f7c5f81e23157e3d6c3e7b47c71e",
+          "planetary_logistics-en_us-detail.png": "6d2bc2e7d21c3741fa07d1f4602a5a5d23b79d17ce0cf0dd7435c66f0f4e9441"
+        }
+      },
+      {
+        "chapter": "space_expedition",
+        "locale": "ko_kr",
+        "source_sha256": "c8c15ac39356ba9c86638f94f4f964a96efcabecd21b3633595f472af66247cd",
+        "screenshots": {
+          "space_expedition-ko_kr-overview.png": "4d2ad41a87ceb362e1ad2e8f3fb72ac0bfb2b02ffedcef8364200a99f6c8613d",
+          "space_expedition-ko_kr-working.png": "3bf5ed5bc6aff3ffb8f2d642093c3bcb94d0eaaa37e284db3588370546bec951",
+          "space_expedition-ko_kr-working-bottom.png": "c64b59ad74d2cb2e4ca93322a94e198017ff01be00da9218f78a33240b1c7b82",
+          "space_expedition-ko_kr-detail.png": "c775ca68b75c4aafeccff8fd0a61c3e5148d9f0f076b4b2fb6f72cd49a6e2deb"
+        }
+      },
+      {
+        "chapter": "space_expedition",
+        "locale": "en_us",
+        "source_sha256": "c8c15ac39356ba9c86638f94f4f964a96efcabecd21b3633595f472af66247cd",
+        "screenshots": {
+          "space_expedition-en_us-overview.png": "8d522ec5e980d20d20a7202f974bc56076e14edd6d1475a7bd8051fa87fb60f5",
+          "space_expedition-en_us-working.png": "25125e8e2034393d9470343e5f1609f91ff0f442ca49a568a6378e6f43845e8c",
+          "space_expedition-en_us-working-bottom.png": "c6278bb383651d710f1ddf72fb037f16ab31823a59f9bcc3f138b971420c0d3b",
+          "space_expedition-en_us-detail.png": "b2667e094def8eaef039f4e049e3608ae13aae6f8a86086e39eeb0f7a71d67b7"
+        }
+      },
+      {
+        "chapter": "steel_and_power",
+        "locale": "ko_kr",
+        "source_sha256": "dce3644664b284bece438a23683a45a1d3b03f0917cf2e5831b89d7df95be704",
+        "screenshots": {
+          "steel_and_power-ko_kr-overview.png": "7c520e1a6639a1a361cf24b1eeabd06a228dea9b6bf1f0f4cb458b8f64a89d1b",
+          "steel_and_power-ko_kr-working.png": "15b2eb2be5c386e526a88a46bad56b2c0d01385b5b6a7f26568b4e6c8d2bfe06",
+          "steel_and_power-ko_kr-working-bottom.png": "a4c39e57983e9fdba48dbe25915c96fa387683eb58d3d2fef61eb6d563e5500c",
+          "steel_and_power-ko_kr-detail.png": "ee90c8a0f11c0399007b9f41d7c95a47ceb27ab77278fdda7f9636bce0efbb3f"
+        }
+      },
+      {
+        "chapter": "steel_and_power",
+        "locale": "en_us",
+        "source_sha256": "dce3644664b284bece438a23683a45a1d3b03f0917cf2e5831b89d7df95be704",
+        "screenshots": {
+          "steel_and_power-en_us-overview.png": "6fdba18423f5f0f93410a6b64fb268b7bfc73e1f68558de60786684cf6f4fab9",
+          "steel_and_power-en_us-working.png": "9d3d62fa2c82e80071fe3eceaf133d57b6583dbb9ee2006cc2ec92f581ae5998",
+          "steel_and_power-en_us-working-bottom.png": "ce5ddbfa54bbe0fe0d78aa0a1addde486872414885377357bcbc9b0179583c94",
+          "steel_and_power-en_us-detail.png": "009bec124b24f4fda513564d6abd293dbf6667b7241300b35a5ba98dba4fe021"
+        }
+      }
+    ]
+  },
+  "player_hypotheses": "docs/playtest-checklist.md"
+}

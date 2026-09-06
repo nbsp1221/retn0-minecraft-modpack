@@ -1,0 +1,432 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+external_quests:
+  create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
+chapter:
+  key: steel_and_power
+  filename: 03_steel_and_power
+  group: '2000000000000001'
+  order_index: 2
+  icon:
+    id: immersiveengineering:heavy_engineering
+  default_quest_shape: square
+  fields:
+    progression_mode: linear
+  title:
+    ko_kr: 열과 강철, 그리고 전선
+    en_us: Heat, Steel and Wires
+  description:
+    ko_kr: 황동 가공, 코크스 제철, 금속 프레스와 배전망을 연결하세요. 다음 공장의 기초는 이곳에서 계속 생산됩니다.
+    en_us: Connect brass machining, coke-fired steel, metal pressing and power distribution. This works keeps supplying every later factory.
+  quests:
+  - key: works_order
+    position:
+    - 0
+    - 0
+    title:
+      ko_kr: 공장의 다음 주문
+      en_us: The Next Work Order
+    icon:
+      id: alltheores:steel_ingot
+    description:
+      ko_kr:
+      - 지금의 선광·주조선은 계속 가동하세요. 다음 목표는 강철 부품과 전기를 반복 공급하는 제철소입니다.
+      - 황동 가공과 코크스 제철은 나누어 진행할 수 있습니다. 혼자라면 먼저 코크스로를 돌려 놓고 회전 설비를 확장하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Keep the ore preparation and casting line running. Your next project is a works that repeatedly supplies steel components and electricity.
+      - Brass machining and coke production can proceed in parallel. Alone, start the coke oven before expanding the mechanical workshop.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: create_ore_beneficiation.operate_beneficiation_line
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+    shape: hexagon
+    size: 1.5
+  - key: heated_brass
+    position:
+    - -3
+    - 2
+    title:
+      ko_kr: 합금에 열을 더하다
+      en_us: Heat for the Alloy
+    icon:
+      id: create:brass_ingot
+    description:
+      ko_kr:
+      - 블레이즈 버너 위의 가열된 혼합기로 구리와 아연을 황동으로 만드세요. EMI에서 현재 합금 레시피를 확인하고 기존 주조선의 주괴를 공급하세요.
+      - 황동은 필터와 정밀 물류, 화학 설비의 케이스로 이어집니다. 새 공장을 위해 옛 공장을 철거할 필요는 없습니다.
+      en_us:
+      - Use a heated mixer over a blaze burner to alloy copper and zinc into brass. Check the current alloy recipe in EMI and feed ingots from your foundry.
+      - Brass leads to filtering, precise logistics and chemical-machine housings. The old factory has another customer.
+    dependencies:
+    - quest: works_order
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: create:brass_ingot
+          count: 1
+        count: 1
+    rewards: []
+  - key: controlled_transfer
+    position:
+    - -3
+    - 4
+    title:
+      ko_kr: 필요한 만큼만
+      en_us: Only What Is Needed
+    icon:
+      id: create:brass_funnel
+    description:
+      ko_kr:
+      - 황동 깔때기와 필터를 사용해 입력·출력을 분리하세요. 세척물이 다른 벨트로 새거나 부산물이 주산물 통로를 막지 않게 구성하세요.
+      - 출구를 잠시 막았다가 열어 다시 흐르는지 확인하세요. 막혔을 때 멈추고 비워졌을 때 복구되는 설비가 확장하기 쉽습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output.
+      - Briefly block the outlet, then reopen it and check that flow resumes. A line that stops and recovers predictably is easier to expand.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: heated_brass
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: create:brass_funnel
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: assembly
+    position:
+    - -3
+    - 6
+    title:
+      ko_kr: 가공품이 한 바퀴
+      en_us: A Part Makes the Rounds
+    icon:
+      id: create:deployer
+    description:
+      ko_kr:
+      - 배치기와 벨트 또는 기계팔로 반복 가공선을 구성해 정밀 메커니즘을 만드세요. 완성품은 회전 속도 제어기에 사용할 수 있습니다.
+      - 미완성품의 재순환과 완성품·실패 부산물의 출구를 분리하세요. 이후 회전 속도 제어와 공장 확장에 이 부품을 쓸 수 있습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Use deployers with belts or mechanical arms to make precision mechanisms repeatedly. The finished parts can be used for rotation speed controllers.
+      - Separate recirculating workpieces from finished parts and failed outputs. These parts support rotation-speed control and workshop expansion.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: controlled_transfer
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: create:precision_mechanism
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: coke_oven
+    position:
+    - 3
+    - 2
+    title:
+      ko_kr: 숯불에서 코크스로
+      en_us: From Charcoal to Coke
+    icon:
+      id: immersiveengineering:cokebrick
+    description:
+      ko_kr:
+      - 엔지니어 설명서를 따라 코크스 벽돌 27개로 3×3×3 코크스로를 만들고 엔지니어 망치로 완성하세요. 석탄을 넣어 코크스와 크레오소트유를 얻으세요.
+      - 크레오소트유를 빼내 처리 목재에 사용하세요. 액체 탱크가 가득 차면 코크스 생산도 멈춥니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote.
+      - Drain creosote for treated wood. A full fluid tank also stops coke production.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: works_order
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:coal_coke
+          count: 1
+        count: 1
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:treated_wood_horizontal
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: blast_furnace
+    position:
+    - 3
+    - 4
+    title:
+      ko_kr: 철에 탄소를 넣다
+      en_us: Carbon into Iron
+    icon:
+      id: immersiveengineering:blastbrick
+    description:
+      ko_kr:
+      - 고로 벽돌 27개로 3×3×3 고로를 만들고 망치로 완성하세요. 기존 철괴를 코크스로 제철해 강철과 슬래그를 확보하세요.
+      - 첫 고로는 수동 장입 설비입니다. 개량 고로와 전기 아크로로 확장할 때도 같은 코크스·철 공급망을 활용합니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Form a 3×3×3 blast furnace from 27 blast bricks with the hammer. Process your existing iron ingots with coke to obtain steel and slag.
+      - The first furnace is manually loaded. Its coke and iron supply remains useful when you expand to an improved furnace or electric arc furnace.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: coke_oven
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_ingot
+          count: 1
+        count: 8
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: steel_components
+    position:
+    - 3
+    - 6
+    title:
+      ko_kr: 강철을 설비로
+      en_us: Steel Becomes Machinery
+    icon:
+      id: immersiveengineering:component_steel
+    description:
+      ko_kr:
+      - 강철판과 구리로 강철 기계 부품을 만드세요. 초기는 망치 가공과 손조합으로 시작하고, 엔지니어 작업대의 부품 설계도로 강철판 소모를 줄일 수 있습니다.
+      - 이 부품은 중공업 블록, Mekanism 케이스와 로켓 엔진에 계속 들어갑니다. 일회성 납품으로 끝나지 않습니다.
+      en_us:
+      - Make steel mechanical components from steel plates and copper. Begin with hammer work and crafting; the components blueprint at the Engineer’s Workbench reduces steel-plate use.
+      - These components keep going into heavy engineering blocks, Mekanism casings and rocket engines.
+    dependencies:
+    - quest: blast_furnace
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:component_steel
+          count: 1
+        count: 4
+    rewards: []
+  - key: generate
+    position:
+    - 0
+    - 8
+    title:
+      ko_kr: 회전에서 전류로
+      en_us: From Rotation to Current
+    icon:
+      id: immersiveengineering:dynamo
+    description:
+      ko_kr:
+      - IE 풍차와 운동 발전기를 연결해 발전하세요. 발전기의 출력을 LV 축전기에 연결하고 입력·출력 면을 설정하세요.
+      - 이제 회전력과 FE는 별도 망입니다. 풍력은 첫 실험에 적합하지만 프레스와 여러 화학 기계를 함께 운전할 때는 공급량을 다시 계산해야 합니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Connect an IE windmill to a kinetic dynamo. Wire its output to an LV capacitor and configure the input and output faces.
+      - Rotation and FE now form separate networks. Wind is useful for commissioning; recalculate supply before running a press and multiple chemical machines together.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: coke_oven
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dynamo
+          count: 1
+        count: 1
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:capacitor_lv
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: distribution
+    position:
+    - 0
+    - 10
+    title:
+      ko_kr: 전선의 끝까지
+      en_us: To the End of the Wire
+    icon:
+      id: immersiveengineering:wirecoil_copper
+    description:
+      ko_kr:
+      - LV 커넥터·릴레이·구리 전선으로 발전기, 축전기와 작업장을 연결하세요. 망치로 기계의 전력 포트를 확인하고 축전기의 충전량이 부하에 따라 변하는지 보세요.
+      - 노출 전선이 통행로를 가로지르지 않게 하세요. 전압 등급과 커넥터의 허용 연결을 맞추는 것이 배전망 설계의 첫 조건입니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Connect generation, storage and the workshop with LV connectors, relays and copper wire. Check machine power ports with the hammer and observe the capacitor under load.
+      - Route exposed wire away from walking paths. Match voltage tiers and connector limits before expanding the grid.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: generate
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_copper
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: metal_press
+    position:
+    - 3
+    - 10
+    title:
+      ko_kr: 망치를 내려놓을 시간
+      en_us: Time to Put Down the Hammer
+    icon:
+      id: immersiveengineering:mold_plate
+    description:
+      ko_kr:
+      - 엔지니어 설명서대로 금속 프레스를 만들고 판 금형을 장착하세요. 강철괴를 공급해 강철판이 출력되도록 전력과 컨베이어를 연결하세요.
+      - 강철판은 기계 부품과 로켓 날개의 반복 입력입니다. 이 공정은 전기와 물류를 함께 요구합니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Build the metal press from the Engineer’s Manual and fit the plate mold. Connect power and conveyors so steel ingots emerge as steel plates.
+      - Steel plates are a recurring input for machine components and rocket fins. This process needs both power and logistics.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: steel_components
+    - quest: distribution
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:mold_plate
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: improved_steel
+    position:
+    - 6
+    - 8
+    title:
+      ko_kr: 고로를 자동 장입으로
+      en_us: Automate Furnace Charging
+    icon:
+      id: immersiveengineering:blastbrick_reinforced
+    description:
+      ko_kr:
+      - 개량 고로로 전환해 철과 코크스의 장입, 강철·슬래그 배출을 자동화하세요. 예열기는 전력을 더 써서 처리량을 높이는 선택입니다.
+      - 반복 생산은 이 단계에서 손을 떠나야 합니다. 고로를 여러 대 둘지 예열할지는 필요한 강철량과 전력망에 맞춰 결정하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Move to an improved blast furnace and automate iron and coke inputs plus steel and slag outputs. Preheaters are an optional throughput upgrade that consumes more power.
+      - Repeated production should now run without hand loading. Choose parallel furnaces or preheating to suit steel demand and available power.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: steel_components
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blastbrick_reinforced
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: works_online
+    position:
+    - 0
+    - 13
+    title:
+      ko_kr: 다음 공장을 먹여 살리는 공장
+      en_us: A Factory That Supplies Factories
+    icon:
+      id: immersiveengineering:heavy_engineering
+    description:
+      ko_kr:
+      - 선광·주조, 황동, 자동 장입 제철과 금속 프레스를 함께 운전하세요. 강철 부품을 생산하면서 축전기가 계속 줄기만 하지는 않는지 확인하세요.
+      - 여기서 철도와 디지털·화학으로 갈라집니다. 둘 다 최종 원정의 기반이며, 팀은 병행하고 혼자는 한쪽씩 완성할 수 있습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Run ore preparation, casting, brass, automated steelmaking and the metal press together. Produce steel components and check that stored energy is not draining indefinitely.
+      - The campaign now branches into railways and digital chemistry. Both support the final expedition; a team can work in parallel and a solo player can complete one at a time.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: assembly
+    - quest: metal_press
+    - quest: improved_steel
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:golden_carrot
+          count: 1
+        count: 8
+    shape: hexagon
+    size: 1.5

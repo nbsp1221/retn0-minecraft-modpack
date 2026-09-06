@@ -543,4 +543,418 @@
 	quest.3F1C3FC33E75350F.quest_desc: ["Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through."]
 	quest.51B23D363AF1C93E.title: "Millstone"
 	quest.51B23D363AF1C93E.quest_desc: ["Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side."]
+	chapter.5761727DE401EC58.title: "Where the Factory Is Going"
+	chapter.5761727DE401EC58.chapter_subtitle: ["An industrial campaign from a small foundry to four worlds and the return to Earth."]
+	quest.38C4C1840E4A4C33.title: "Bring the Crew Home"
+	quest.38C4C1840E4A4C33.quest_desc: [
+		"Make iron, build factories and manufacture complete rockets and fuel. Explore Moon → Mars → Venus → Mercury, leave reusable supply outposts and return to Earth."
+		"The main route is metallurgy → mechanization → steel and electricity → digital chemistry → nuclear operations → space. Railways develop alongside the later factory and supply the expedition. Earlier factories remain useful."
+		"The campaign can be completed alone. When playing together, share quest progress in one FTB Teams team and divide production jobs. Food, building, magic and exploration are optional activities."
+		"Item tasks detect possession and dimension tasks detect arrival. Confirm factory operation and supply checks yourself. Task quantities normally do not consume the items."
+		"If you get stuck, use current EMI recipes, Create’s Ponder and the mod manuals together. Your first job in the next chapter is repeatable melting and casting."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.02747957FBCB74A5.title: "Confirm the described operating state"
+	chapter.4DA4B9EFCB5B463B.title: "Heat, Steel and Wires"
+	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["Connect brass machining, coke-fired steel, metal pressing and power distribution. This works keeps supplying every later factory."]
+	quest.09E52EB264F0D62E.title: "The Next Work Order"
+	quest.09E52EB264F0D62E.quest_desc: [
+		"Keep the ore preparation and casting line running. Your next project is a works that repeatedly supplies steel components and electricity."
+		"Brass machining and coke production can proceed in parallel. Alone, start the coke oven before expanding the mechanical workshop."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.1819117AD0AB4F49.title: "Confirm the described operating state"
+	quest.4D4AE04305D6905F.title: "Heat for the Alloy"
+	quest.4D4AE04305D6905F.quest_desc: [
+		"Use a heated mixer over a blaze burner to alloy copper and zinc into brass. Check the current alloy recipe in EMI and feed ingots from your foundry."
+		"Brass leads to filtering, precise logistics and chemical-machine housings. The old factory has another customer."
+	]
+	quest.7D8712ECB1E62F8A.title: "Only What Is Needed"
+	quest.7D8712ECB1E62F8A.quest_desc: [
+		"Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output."
+		"Briefly block the outlet, then reopen it and check that flow resumes. A line that stops and recovers predictably is easier to expand."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.108689EB15D3D8E0.title: "Confirm the described operating state"
+	quest.386AFF612B59E344.title: "A Part Makes the Rounds"
+	quest.386AFF612B59E344.quest_desc: [
+		"Use deployers with belts or mechanical arms to make precision mechanisms repeatedly. The finished parts can be used for rotation speed controllers."
+		"Separate recirculating workpieces from finished parts and failed outputs. These parts support rotation-speed control and workshop expansion."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.6F6807109112EC07.title: "Confirm the described operating state"
+	quest.121DED029132E060.title: "From Charcoal to Coke"
+	quest.121DED029132E060.quest_desc: [
+		"Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote."
+		"Drain creosote for treated wood. A full fluid tank also stops coke production."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.399DBB5E17CFAEF6.title: "Confirm the described operating state"
+	quest.54E22F25F72AF6D3.title: "Carbon into Iron"
+	quest.54E22F25F72AF6D3.quest_desc: [
+		"Form a 3×3×3 blast furnace from 27 blast bricks with the hammer. Process your existing iron ingots with coke to obtain steel and slag."
+		"The first furnace is manually loaded. Its coke and iron supply remains useful when you expand to an improved furnace or electric arc furnace."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.3BA30CE1583FB5E8.title: "Confirm the described operating state"
+	quest.6262C835700CFE92.title: "Steel Becomes Machinery"
+	quest.6262C835700CFE92.quest_desc: [
+		"Make steel mechanical components from steel plates and copper. Begin with hammer work and crafting; the components blueprint at the Engineer’s Workbench reduces steel-plate use."
+		"These components keep going into heavy engineering blocks, Mekanism casings and rocket engines."
+	]
+	quest.3B5ADF95423E6744.title: "From Rotation to Current"
+	quest.3B5ADF95423E6744.quest_desc: [
+		"Connect an IE windmill to a kinetic dynamo. Wire its output to an LV capacitor and configure the input and output faces."
+		"Rotation and FE now form separate networks. Wind is useful for commissioning; recalculate supply before running a press and multiple chemical machines together."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.099A08E112ECAA8F.title: "Confirm the described operating state"
+	quest.2C0A768DBB0B11B5.title: "To the End of the Wire"
+	quest.2C0A768DBB0B11B5.quest_desc: [
+		"Connect generation, storage and the workshop with LV connectors, relays and copper wire. Check machine power ports with the hammer and observe the capacitor under load."
+		"Route exposed wire away from walking paths. Match voltage tiers and connector limits before expanding the grid."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.60E96D0400FA3AA1.title: "Confirm the described operating state"
+	quest.147780A85F09F9C3.title: "Time to Put Down the Hammer"
+	quest.147780A85F09F9C3.quest_desc: [
+		"Build the metal press from the Engineer’s Manual and fit the plate mold. Connect power and conveyors so steel ingots emerge as steel plates."
+		"Steel plates are a recurring input for machine components and rocket fins. This process needs both power and logistics."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.7BA9BCEE0C3B371F.title: "Confirm the described operating state"
+	quest.50DE9E20547200E4.title: "Automate Furnace Charging"
+	quest.50DE9E20547200E4.quest_desc: [
+		"Move to an improved blast furnace and automate iron and coke inputs plus steel and slag outputs. Preheaters are an optional throughput upgrade that consumes more power."
+		"Repeated production should now run without hand loading. Choose parallel furnaces or preheating to suit steel demand and available power."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.7B839A9E1D95E013.title: "Confirm the described operating state"
+	quest.16CEC8735E222895.title: "A Factory That Supplies Factories"
+	quest.16CEC8735E222895.quest_desc: [
+		"Run ore preparation, casting, brass, automated steelmaking and the metal press together. Produce steel components and check that stored energy is not draining indefinitely."
+		"The campaign now branches into railways and digital chemistry. Both support the final expedition; a team can work in parallel and a solo player can complete one at a time."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.0237E0B80F18C8CF.title: "Confirm the described operating state"
+	chapter.2A3CD365974FFAAA.title: "Freight between Settlements"
+	chapter.2A3CD365974FFAAA.chapter_subtitle: ["Connect local production with Create trains and move bulk freight between settlements with Immersive Railroading."]
+	quest.3A502881EDE92253.title: "A Destination before a Track"
+	quest.3A502881EDE92253.quest_desc: [
+		"Choose two sites that will actually exchange freight: the steelworks and a mine, forestry site or chemical complex. Pick a recurring demand rather than an arbitrary distance."
+		"Use Create trains for factory and local routes, and Immersive Railroading for bulk freight between sites. Their tracks and rolling stock are not interchangeable."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.747E3AF49393D8EC.title: "Confirm the described operating state"
+	quest.309F790619302F4D.title: "The Factory Shuttle"
+	quest.309F790619302F4D.quest_desc: [
+		"Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces."
+		"Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.5A638F97CD13CC8C.title: "Confirm the described operating state"
+	quest.15592EA4AB975EEA.title: "The Rail Workshop"
+	quest.15592EA4AB975EEA.quest_desc: [
+		"Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer."
+		"Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching gauge."
+	]
+	quest.1928FF198912A249.title: "Cast, Roll and Finish"
+	quest.1928FF198912A249.quest_desc: [
+		"Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller."
+		"Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.5117C9BA79A974FD.title: "Confirm the described operating state"
+	quest.3C3FFB0E387245E4.title: "A Route for the Load"
+	quest.3C3FFB0E387245E4.quest_desc: [
+		"Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock."
+		"A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.621AA846A3775CD3.title: "Confirm the described operating state"
+	quest.5A878ABA38D47639.title: "A Locomotive Is Not a Delivery"
+	quest.5A878ABA38D47639.quest_desc: [
+		"Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings."
+		"Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.540A561336939666.title: "Confirm the described operating state"
+	quest.02C15580A6D6080D.title: "This Load Builds the Next Factory"
+	quest.02C15580A6D6080D.quest_desc: [
+		"Carry real feedstock or intermediates between the steelworks and another site in an IR freight car, then feed them into the receiving process. Try useful return freight such as by-products, fuel or supplies."
+		"Confirm a complete cycle of departure, loading, arrival, unloading and production. Prepare later expedition supplies through this network too. Automated driving is optional; the service must remain manageable alone."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.54F82ECA6FA827C1.title: "Confirm the described operating state"
+	chapter.1CA66F27A24E67BB.title: "Chemistry on Demand"
+	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Build a factory where AE2 manages production orders and Mekanism handles gases, liquids and materials. Nuclear fuel and rocket parts will share this factory."]
+	quest.7C8D90EFC86C3C48.title: "The First Factory Circuits"
+	quest.7C8D90EFC86C3C48.quest_desc: [
+		"Build an inscriber from steel, pistons, copper plates and a Create electron tube. Follow the AE2 guide to obtain meteorite presses, certus quartz and silicon, then make the three processor types."
+		"Calculation processors are a recurring input for Mekanism casings. Presses are not consumed; keep them out of the output stream."
+	]
+	quest.470F8C4ACC40F6C9.title: "An Address Book for Chests"
+	quest.470F8C4ACC40F6C9.quest_desc: [
+		"Build a small AE2 network with an energy acceptor, cable, terminal and either storage buses or an ME drive with cells. Test inserting, finding and extracting items while powered."
+		"AE2 is this pack’s digital storage network. Storage buses can connect existing stores without relocating every item."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.1A4B0CB2DC76BBD6.title: "Confirm the described operating state"
+	quest.359B3DEEA8AC5D26.title: "Connections Are a Resource"
+	quest.359B3DEEA8AC5D26.quest_desc: [
+		"Install a controller and inspect channel use with smart cable. Separate processor production, storage and crafting connections before adding more machines."
+		"If a device is offline despite available power, inspect channels and its connection path. More cable alone does not resolve every bottleneck."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.508CD82B96773021.title: "Confirm the described operating state"
+	quest.7A8256374F75CD8B.title: "Order Production"
+	quest.7A8256374F75CD8B.quest_desc: [
+		"Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item return."
+		"Processing patterns must match real machine inputs and outputs. Do not order retained tools such as molds and inscriber presses as consumables."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.28F8235C212ABA2D.title: "Confirm the described operating state"
+	quest.4DF325A67478754A.title: "Material Treatment"
+	quest.4DF325A67478754A.quest_desc: [
+		"Build a metallurgic infuser using a heavy engineering block and brass casing. Make infused alloy from iron and redstone; distinguish infusion-material access from item input."
+		"Switching infusion materials can waste what is already stored. Dedicated infusers become useful as recurring orders grow."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.37E9925CDD9A89CE.title: "Confirm the described operating state"
+	quest.4C76D1AC46A23B03.title: "The Supply Chain inside a Casing"
+	quest.4C76D1AC46A23B03.quest_desc: [
+		"Make steel casings from steel mechanical components, calculation processors, glass and osmium. Prepare an enrichment chamber and crusher to supply powders and infusion materials."
+		"Every casing draws on both steelmaking and processor production. Connect autocrafting before building an oversized stockpile."
+	]
+	quest.03D9BB9DFAC1A2D0.title: "Two Gases from Water"
+	quest.03D9BB9DFAC1A2D0.quest_desc: [
+		"Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both outputs."
+		"One full gas output can stop production of the other. Keep the process running with storage, consumption or deliberate excess dumping."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.73D0EAB978558C6F.title: "Confirm the described operating state"
+	quest.67BE9C9EC6AF5FB0.title: "Crops into Chemical Feedstock"
+	quest.67BE9C9EC6AF5FB0.quest_desc: [
+		"Crush crops into bio fuel and react it with water and hydrogen in a pressurized reaction chamber to produce ethylene and substrate. Provide space for both outputs."
+		"Separate food crops from industrial feedstock. Food production remains optional; this carbon supply leads to plastics for rocket parts."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.6F7C069668615BE6.title: "Confirm the described operating state"
+	quest.14E7FAE4FF2323A9.title: "From Gas to Sheet"
+	quest.14E7FAE4FF2323A9.quest_desc: [
+		"Condense ethylene in a rotary condensentrator, then react liquid ethylene with substrate and oxygen to make HDPE pellets. Enrich the pellets into HDPE sheets."
+		"Check the condensentrator mode and chemical/fluid ports. HDPE represents auxiliary plumbing and insulation in the engine assembly, not the hot combustion chamber."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.77969C992247212A.title: "Confirm the described operating state"
+	quest.730D4829EF2C607E.title: "Complete the Control Chain"
+	quest.730D4829EF2C607E.quest_desc: [
+		"Use enriched diamond and refined obsidian to connect reinforced and atomic alloy production with advanced control circuits. Distinguish infusion materials from item inputs in EMI."
+		"Ultimate control circuits also go into rocket engines. Reserve lower-tier circuits so an advanced order does not halt ordinary machine construction."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.6EBAEB43528D2E69.title: "Confirm the described operating state"
+	quest.534408F6012E3D21.title: "Read the Power Budget"
+	quest.534408F6012E3D21.quest_desc: [
+		"Run the press, processors and chemical lines together and observe stored energy. Expand IE generation, storage and distribution so the factory recovers after a recurring order."
+		"Diesel generation needs a fermentation, squeezing and refining supply chain; more wind or water power needs space. Choose a supply system that covers the load."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.0BDD3F601CC5E190.title: "Confirm the described operating state"
+	quest.71279875EB66EA4B.title: "When You Order a Machine"
+	quest.71279875EB66EA4B.quest_desc: [
+		"Order a new Mekanism machine or batch of casings through AE2. Confirm that steel parts and processors return and that the chemical line replenishes HDPE."
+		"You now have a production system, not just a machine collection. Next, use its power, fluid and control networks to make nuclear fuel and handle waste."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+		"Ender Storage is an optional convenience for later logistics. Chests, tanks and pouches now require a teleportation core. Use it for urgent supplies or selected goods alongside the railway and factory logistics you have established."
+	]
+	task.56EDAA9A24FB386C.title: "Confirm the described operating state"
+	chapter.1E558E4FFABBCAB6.title: "Coolant before Criticality"
+	chapter.1E558E4FFABBCAB6.chapter_subtitle: ["Commission fuel production, cooling, waste treatment and generation together. Processed fission by-products supply spacecraft power materials."]
+	quest.7BB8A1B23FAD6F96.title: "Uranium into Fuel"
+	quest.7BB8A1B23FAD6F96.quest_desc: [
+		"Enrich uranium ingots into yellowcake and process it into uranium oxide in a chemical oxidizer. React sulfuric acid and fluorite in a chemical dissolution chamber to obtain hydrofluoric acid, then combine it with uranium oxide in a chemical infuser to make uranium hexafluoride."
+		"Inspect chemical containers and pipes as you connect each stage. Nuclear fuel production is more than putting an ore directly into a reactor."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.15C7491B5228026B.title: "Confirm the described operating state"
+	quest.2D3FCF6457348EDB.title: "Fuel after Centrifuging"
+	quest.2D3FCF6457348EDB.quest_desc: [
+		"Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the reactor."
+		"Set a conservative burn rate from fuel production. A rate that empties your initial stockpile is not a sustainable operating rate."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.265E07D08B37937D.title: "Confirm the described operating state"
+	quest.6799C6D7FFA5EB91.title: "Plan for the Pump Stopping"
+	quest.6799C6D7FFA5EB91.quest_desc: [
+		"Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate."
+		"Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.23C470BE2872C204.title: "Confirm the described operating state"
+	quest.0A620B0C683343FA.title: "The Waste Outlet Is Part of the Reactor"
+	quest.0A620B0C683343FA.quest_desc: [
+		"Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor."
+		"Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.37107A6E661AA826.title: "Confirm the described operating state"
+	quest.5CF28DB5555CA1CD.title: "Test the Stop Button First"
+	quest.5CF28DB5555CA1CD.quest_desc: [
+		"Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature."
+		"Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.07636EDFCE65FC56.title: "Confirm the described operating state"
+	quest.11030972241E8AF1.title: "Start Small, Observe Everything"
+	quest.11030972241E8AF1.quest_desc: [
+		"Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal shutdown."
+		"You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.2E864D9C78CBBF58.title: "Confirm the described operating state"
+	quest.3CFD1D0704CBA04E.title: "Recover Heat as Electricity"
+	quest.3CFD1D0704CBA04E.quest_desc: [
+		"Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work together."
+		"Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.28803FE5A3AE7D71.title: "Confirm the described operating state"
+	quest.38ED192F96C385DC.title: "From Waste to Mission Power"
+	quest.38ED192F96C385DC.quest_desc: [
+		"Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage."
+		"Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.78C7F179EF2B992F.title: "Confirm the described operating state"
+	quest.18F8713E8965B00E.title: "The Branch That Needs Sunlight"
+	quest.18F8713E8965B00E.quest_desc: [
+		"Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet."
+		"This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate."
+	]
+	quest.1E54E6F81CC433AB.title: "A Power Station, Not Just a Reactor"
+	quest.1E54E6F81CC433AB.quest_desc: [
+		"Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses."
+		"Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.51E68B206F16ACF1.title: "Confirm the described operating state"
+	chapter.202CCC8FEBE46D84.title: "First Rocket, Lunar Base"
+	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Build a complete rocket and its oxygen and fuel supply, establish a lunar base and complete the first return."]
+	quest.56D92A4876D67A0A.title: "The Spacecraft Work Order"
+	quest.56D92A4876D67A0A.quest_desc: [
+		"Build the Stellaris rocket station and inspect the complete rocket assembly in EMI. Bring together fins from the steelworks, engine parts from chemistry, circuits and a nose made with processed fission by-products."
+		"Build for refueling, oxygen replenishment and further rockets as well as the first launch. Bring real supplies through your freight network."
+	]
+	quest.75228FD2A105E9BA.title: "Breathing Is a Supply Job"
+	quest.75228FD2A105E9BA.quest_desc: [
+		"Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too."
+		"Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.7B69EC3CF377AFEA.title: "Confirm the described operating state"
+	quest.35093391BD9A56AE.title: "Workwear You Keep On"
+	quest.35093391BD9A56AE.quest_desc: [
+		"Prepare all four spacesuit pieces and verify that the chestplate contains oxygen. Pack reserve oxygen, food, tools and return fuel separately."
+		"Item detection checks possession only. You must confirm equipment, filling and remaining supply yourself. Rehearse replenishment on Earth before departure."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.29C17B988C8D518C.title: "Confirm the described operating state"
+	quest.23B3D40515DAA9E7.title: "Two Outlets at the Refinery"
+	quest.23B3D40515DAA9E7.quest_desc: [
+		"Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets."
+		"Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.040C7566F2F9FB1E.title: "Confirm the described operating state"
+	quest.2E10EE45518B63E9.title: "Fins from the Press"
+	quest.2E10EE45518B63E9.quest_desc: [
+		"Use the plate mold in the IE metal press to make four rocket fins from steel plates. The nose uses an AE2 engineering processor, steel and lead plates, and a plutonium pellet."
+		"Lead plates and the pellet abstract a shielded mission power source. The native Stellaris appearance and complete rocket assembly remain in use."
+	]
+	quest.2F4330ED5EA9CB4F.title: "The Engine Brings the Factories Together"
+	quest.2F4330ED5EA9CB4F.quest_desc: [
+		"Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal."
+		"Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.0784EFD16EC8D41E.title: "Confirm the described operating state"
+	quest.7BD9E0EEF7834684.title: "A Spacecraft, Fully Assembled"
+	quest.7BD9E0EEF7834684.quest_desc: [
+		"Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel."
+		"The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.7107F76FF092B54E.title: "Confirm the described operating state"
+	quest.66C745A7B10FA166.title: "First Landing: Moon"
+	quest.66C745A7B10FA166.quest_desc: [
+		"Check fuel, oxygen and return preparation, then land on Moon by rocket. The dimension task detects your arrival dimension."
+		"Check lunar gravity and oxygen use and mark the landing site. Without a supply base, every step away also adds to the return trip."
+	]
+	quest.12E80C4C4D1E9A66.title: "Where Air and Fuel Wait"
+	quest.12E80C4C4D1E9A66.quest_desc: [
+		"Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside."
+		"Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.15591F9A71232410.title: "Confirm the described operating state"
+	quest.594CD94392482F77.title: "Carry More Fuel"
+	quest.594CD94392482F77.quest_desc: [
+		"Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity."
+		"Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.25AB3C4490DC31BD.title: "Confirm the described operating state"
+	quest.064EB65704F22DB7.title: "Rehearse the Return Nearby"
+	quest.064EB65704F22DB7.quest_desc: [
+		"Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions."
+		"This return completes the test flight, not the campaign. Mars is next."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.04BBD3D966F15890.title: "Confirm the described operating state"
+	chapter.5117CC95E28C96C8.title: "Supply Lines to Distant Worlds"
+	chapter.5117CC95E28C96C8.chapter_subtitle: ["Use the supply procedure proven on Moon to explore Mars, Venus and Mercury, then return to the Earth factory."]
+	quest.056FD772D4894196.title: "A Supply Route to Mars"
+	quest.056FD772D4894196.quest_desc: [
+		"Refill on Earth, carry separate return fuel and land on Mars. Earth to Mars uses about 2,899 mB of standard fuel; do not assume the remainder will bring you home."
+		"Establish a landing site and temporary supply shelter on arrival. Low fuel is not a signal to explore farther."
+	]
+	quest.3593546127C0C7E0.title: "Put Local Resources to Work"
+	quest.3593546127C0C7E0.quest_desc: [
+		"Obtain and process Martian tharsite ingots and expand Stellaris fluid storage. Decide which supplies to produce locally and which to bring from Earth."
+		"Test oxygen and fuel replenishment at the Martian base. Local materials should support outpost operation as well as a collection."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.43C4113A9024EAF2.title: "Confirm the described operating state"
+	quest.27B5A34F2D1BB688.title: "The Venus Expedition"
+	quest.27B5A34F2D1BB688.quest_desc: [
+		"Maintain the supply procedure from the Mars expedition and land on Venus. Fuel cost changes with the departure world, so check remaining fuel whenever you change destination."
+		"Venus has no breathable oxygen and has storms. Protect the rocket and supplies on arrival and mark the return site."
+	]
+	quest.23E33B551A8C97A8.title: "A Venus Process Sample"
+	quest.23E33B551A8C97A8.quest_desc: [
+		"Mine Venus corronium and process it into an ingot. Confirm that you can recover the sample while maintaining local oxygen, power and storage."
+		"A sample records the visit; a supply shelter makes another visit possible. Leave both outcomes behind."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.311596EB7F5367B8.title: "Confirm the described operating state"
+	quest.383E1ABAC9CACD64.title: "All the Way to Mercury"
+	quest.383E1ABAC9CACD64.quest_desc: [
+		"Mercury is next. Prepare a full tank, separate fuel for returning to Earth, and a way to replenish oxygen."
+		"Returning from Mercury to Earth needs about 4,787 mB of standard fuel. Use the large tank and refuel locally before the return."
+	]
+	quest.13588063931178E0.title: "A Workshop at the Last Landing"
+	quest.13588063931178E0.quest_desc: [
+		"Obtain and process raw solerium on Mercury. Test oxygen, power and fuel replenishment, then prepare the sample and rocket for Earth."
+		"An outpost is a working departure point, not just a chest. Keep reserve oxygen and return fuel apart from normal operations."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.0854039C22DD0D2E.title: "Confirm the described operating state"
+	quest.1350F7AA52E6D25B.title: "Home, with the Factory Still Running"
+	quest.1350F7AA52E6D25B.quest_desc: [
+		"Return to Earth in the rocket refueled on Mercury. Leave the Moon, Mars, Venus and Mercury supply sites reusable and organize your expedition samples."
+		"Produce another set of rocket parts or a new fuel shipment at the Earth factory. A production network that explored four worlds and brought you home completes this campaign."
+		"This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation."
+	]
+	task.256CE95080FA3A8E.title: "Confirm the described operating state"
 }

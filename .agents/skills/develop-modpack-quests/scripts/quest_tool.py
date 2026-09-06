@@ -384,6 +384,16 @@ class AuthoringSpec(StrictModel):
     namespace: str
     locales: list[str] = Field(min_length=1)
     chapter: ChapterSpec
+    external_quests: dict[str, str] = Field(default_factory=dict)
+
+    @field_validator("external_quests")
+    @classmethod
+    def valid_external_quests(cls, value: dict[str, str]) -> dict[str, str]:
+        for key, identifier in value.items():
+            validate_key(key)
+            validate_id(identifier)
+        assert_unique(list(value.values()), "external quest ID")
+        return value
 
     @field_validator("namespace")
     @classmethod
@@ -409,6 +419,8 @@ class AuthoringSpec(StrictModel):
         assert_unique([image.key for image in self.chapter.images], "image key")
 
         quest_keys = {quest.key for quest in quests}
+        if quest_keys & self.external_quests.keys():
+            raise ValueError("external quest keys must not shadow local quests")
         for quest in quests:
             assert_unique(
                 [task.key for task in quest.tasks], f"task key in quest {quest.key}"
@@ -445,7 +457,7 @@ class AuthoringSpec(StrictModel):
                     optional=True,
                 )
             for dependency in quest.dependencies:
-                if dependency.quest not in quest_keys:
+                if dependency.quest not in quest_keys | self.external_quests.keys():
                     raise ValueError(
                         f"quest {quest.key} references unknown dependency {dependency.quest}"
                     )
@@ -662,6 +674,7 @@ def compile_spec(spec: AuthoringSpec) -> BuildResult:
     }
 
     generated_ids = [chapter_id, *quest_ids.values()]
+    quest_ids.update(spec.external_quests)
     generated_ids.extend(
         task.id
         or stable_id(spec.namespace, "task", f"{chapter.key}.{quest.key}.{task.key}")
@@ -681,6 +694,8 @@ def compile_spec(spec: AuthoringSpec) -> BuildResult:
         for image in chapter.images
     )
     assert_unique(generated_ids, "generated FTB ID")
+    if set(generated_ids) & set(spec.external_quests.values()):
+        raise ValueError("external quest IDs must not alias local objects")
 
     chapter_tag = snbt.Compound(
         {
@@ -1333,13 +1348,25 @@ def canonical_semantic_value(value: Any) -> Any:
 
 def runtime_contract_signature(root: Path, locales: list[str]) -> dict[str, Any]:
     chapters = {}
+    groups: dict[str, list[tuple[str, snbt.Compound]]] = defaultdict(list)
     for path in chapter_files(root):
         chapter = load_snbt(path)
         chapter.setdefault("images", snbt.List())
         chapter.setdefault("quest_links", snbt.List())
         for quest in chapter.get("quests", []):
             quest.setdefault("rewards", snbt.List())
-        chapters[path.name] = canonical_semantic_value(chapter)
+            for task in quest.get("tasks", []):
+                # ItemTask.readData defaults to 1; writeData omits that value.
+                if str(task.get("type", "")).removeprefix("ftbquests:") == "item":
+                    task.setdefault("count", snbt.Long(1))
+        groups[str(chapter.get("group", ""))].append((path.name, chapter))
+    # FTB serializes each group's ordered chapter list as contiguous indices.
+    # Compare the resulting order, retaining group membership and tie order.
+    for members in groups.values():
+        members.sort(key=lambda pair: (int(pair[1].get("order_index", 0)), pair[0]))
+        for index, (name, chapter) in enumerate(members):
+            chapter["order_index"] = snbt.Integer(index)
+            chapters[name] = canonical_semantic_value(chapter)
     languages = {
         locale: canonical_semantic_value(
             snbt.Compound(

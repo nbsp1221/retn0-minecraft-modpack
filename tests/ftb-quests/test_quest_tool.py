@@ -72,6 +72,25 @@ def valid_document() -> dict:
 
 
 class QuestToolTest(unittest.TestCase):
+    def test_explicit_external_dependency_is_preserved(self):
+        document = valid_document()
+        document["external_quests"] = {"previous.exit": "1234567890ABCDEF"}
+        document["chapter"]["quests"][0]["dependencies"] = [{"quest": "previous.exit"}]
+        result = quest_tool.compile_spec(self.model(document))
+        self.assertEqual(list(result.chapter["quests"][0]["dependencies"]), ["1234567890ABCDEF"])
+
+    def test_external_dependency_cannot_shadow_local_key(self):
+        document = valid_document()
+        document["external_quests"] = {"root": "1234567890ABCDEF"}
+        with self.assertRaisesRegex(ValueError, "shadow"):
+            self.model(document)
+
+    def test_external_dependency_requires_runtime_id(self):
+        document = valid_document()
+        document["external_quests"] = {"previous.exit": "FFFFFFFFFFFFFFFF"}
+        with self.assertRaises(ValueError):
+            self.model(document)
+
     def model(self, document: dict | None = None):
         return quest_tool.AuthoringSpec.model_validate(document or valid_document())
 
@@ -556,6 +575,41 @@ class QuestToolTest(unittest.TestCase):
                 quest_tool.assert_runtime_equivalent(
                     authored, runtime, ["en_us", "ko_kr"]
                 )
+
+    def test_runtime_diff_preserves_order_and_nondefault_item_counts(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            authored = Path(parent) / "authored"
+            runtime = Path(parent) / "runtime"
+            quest_tool.atomic_write_new_directory(result.files, authored)
+            path = authored / "chapters" / "test.snbt"
+            chapter = quest_tool.load_snbt(path)
+            chapter["order_index"] = quest_tool.snbt.Integer(-1)
+            task = chapter["quests"][0]["tasks"][0]
+            task["type"] = quest_tool.snbt.String("item")
+            task["count"] = quest_tool.snbt.Long(1)
+            quest_tool.write_tag(path, chapter)
+            second = quest_tool.load_snbt(path)
+            second["order_index"] = quest_tool.snbt.Integer(5)
+            second["quests"] = quest_tool.snbt.List()
+            quest_tool.write_tag(authored / "chapters" / "second.snbt", second)
+            shutil.copytree(authored, runtime)
+            saved = runtime / "chapters" / "test.snbt"
+            chapter["order_index"] = quest_tool.snbt.Integer(0)
+            del chapter["quests"][0]["tasks"][0]["count"]
+            quest_tool.write_tag(saved, chapter)
+            second["order_index"] = quest_tool.snbt.Integer(1)
+            quest_tool.write_tag(runtime / "chapters" / "second.snbt", second)
+            quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+            chapter["quests"][0]["tasks"][0]["count"] = quest_tool.snbt.Long(2)
+            quest_tool.write_tag(saved, chapter)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+            del chapter["quests"][0]["tasks"][0]["count"]
+            chapter["order_index"] = quest_tool.snbt.Integer(2)
+            quest_tool.write_tag(saved, chapter)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
 
     def test_runtime_impact_predicts_dropped_dependency_and_new_root(self):
         result = quest_tool.compile_spec(self.model())

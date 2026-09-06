@@ -1,0 +1,205 @@
+{
+	id: "2A3CD365974FFAAA"
+	group: "2000000000000001"
+	order_index: 3
+	filename: "04_freight_network"
+	icon: {
+		id: "immersiverailroading:item_rail"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	progression_mode: "linear"
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "3A502881EDE92253"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:map"
+			}
+			dependencies: ["16CEC8735E222895"]
+			tasks: [{
+				id: "747E3AF49393D8EC"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 2.0d
+			id: "309F790619302F4D"
+			icon: {
+				id: "create:track_station"
+			}
+			dependencies: ["3A502881EDE92253"]
+			tasks: [
+				{
+					id: "2DE30497E7547E8E"
+					type: "item"
+					item: {
+						id: "create:track_station"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3E3BE703415584FF"
+					type: "item"
+					item: {
+						id: "create:schedule"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "5A638F97CD13CC8C"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 2.0d
+			id: "15592EA4AB975EEA"
+			icon: {
+				id: "immersiverailroading:item_manual"
+			}
+			dependencies: ["3A502881EDE92253"]
+			tasks: [
+				{
+					id: "00CF1CB626810AA7"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_manual"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1C6545B7C94EA5DA"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_large_wrench"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 4.0d
+			id: "1928FF198912A249"
+			icon: {
+				id: "immersiverailroading:item_cast_rail"
+			}
+			dependencies: ["15592EA4AB975EEA"]
+			tasks: [
+				{
+					id: "5B410981DF598635"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_rail_part"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "34660935B8440EF7"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_plate"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "5117C9BA79A974FD"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 6.0d
+			id: "3C3FFB0E387245E4"
+			icon: {
+				id: "immersiverailroading:item_rail"
+			}
+			dependencies: ["1928FF198912A249"]
+			tasks: [
+				{
+					id: "604C51E00F652CE4"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_rail"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "621AA846A3775CD3"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 8.0d
+			id: "5A878ABA38D47639"
+			icon: {
+				id: "immersiverailroading:item_hook"
+			}
+			dependencies: ["3C3FFB0E387245E4"]
+			tasks: [
+				{
+					id: "308DA1AA93BDEB72"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_hook"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "540A561336939666"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 11.0d
+			id: "02C15580A6D6080D"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:chest"
+			}
+			dependencies: [
+				"309F790619302F4D"
+				"5A878ABA38D47639"
+			]
+			tasks: [{
+				id: "54F82ECA6FA827C1"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "7C133235819AAE89"
+				type: "item"
+				item: {
+					id: "minecraft:sea_lantern"
+					count: 1
+				}
+				count: 8
+			}]
+		}
+	]
+}

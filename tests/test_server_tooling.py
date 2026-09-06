@@ -28,6 +28,16 @@ SOAK = load_script("server_soak_test", "server-soak-test.py")
 
 
 class SmokeToolingTest(unittest.TestCase):
+    def test_clean_shutdown_requires_saved_world_and_normal_exit(self):
+        SMOKE.require_clean_shutdown("All dimensions are saved", "0", "false")
+        for log, code, oom in [
+            ("Stopping server", "0", "false"),
+            ("All dimensions are saved", "137", "false"),
+            ("All dimensions are saved", "0", "true"),
+        ]:
+            with self.assertRaises(SMOKE.SmokeFailure):
+                SMOKE.require_clean_shutdown(log, code, oom)
+
     def test_compose_args_use_selected_server_root(self):
         selected = (ROOT / "stacks" / "1.16.5" / "server").resolve()
 

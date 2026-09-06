@@ -1,0 +1,105 @@
+schema_version: 1
+chapter: digital_chemistry
+entry: A powered steelworks; freight can develop in parallel.
+exit: Build a factory where AE2 manages production orders and Mekanism handles gases, liquids and materials. Nuclear fuel and rocket parts will share this factory.
+external_quests:
+  steel_and_power.works_online: 16CEC8735E222895
+quests:
+- key: processor_workshop
+  goal: Build an inscriber from steel, pistons, copper plates and a Create electron tube. Follow the AE2 guide to obtain meteorite presses, certus quartz and silicon, then make the three processor types.
+  purpose: Calculation processors are a recurring input for Mekanism casings. Presses are not consumed; keep them out of the output stream.
+  prerequisites:
+  - steel_and_power.works_online
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: first_network
+  goal: Build a small AE2 network with an energy acceptor, cable, terminal and either storage buses or an ME drive with cells. Test inserting, finding and extracting items while powered.
+  purpose: AE2 is this pack’s digital storage network. Storage buses can connect existing stores without relocating every item.
+  prerequisites:
+  - processor_workshop
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: channels
+  goal: Install a controller and inspect channel use with smart cable. Separate processor production, storage and crafting connections before adding more machines.
+  purpose: If a device is offline despite available power, inspect channels and its connection path. More cable alone does not resolve every bottleneck.
+  prerequisites:
+  - first_network
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: autocrafting
+  goal: Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item return.
+  purpose: Processing patterns must match real machine inputs and outputs. Do not order retained tools such as molds and inscriber presses as consumables.
+  prerequisites:
+  - channels
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: infusion
+  goal: Build a metallurgic infuser using a heavy engineering block and brass casing. Make infused alloy from iron and redstone; distinguish infusion-material access from item input.
+  purpose: Switching infusion materials can waste what is already stored. Dedicated infusers become useful as recurring orders grow.
+  prerequisites:
+  - processor_workshop
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: machine_platform
+  goal: Make steel casings from steel mechanical components, calculation processors, glass and osmium. Prepare an enrichment chamber and crusher to supply powders and infusion materials.
+  purpose: Every casing draws on both steelmaking and processor production. Connect autocrafting before building an oversized stockpile.
+  prerequisites:
+  - infusion
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: water_and_gases
+  goal: Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both outputs.
+  purpose: One full gas output can stop production of the other. Keep the process running with storage, consumption or deliberate excess dumping.
+  prerequisites:
+  - machine_platform
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: ethylene
+  goal: Crush crops into bio fuel and react it with water and hydrogen in a pressurized reaction chamber to produce ethylene and substrate. Provide space for both outputs.
+  purpose: Separate food crops from industrial feedstock. Food production remains optional; this carbon supply leads to plastics for rocket parts.
+  prerequisites:
+  - water_and_gases
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: polymer
+  goal: Condense ethylene in a rotary condensentrator, then react liquid ethylene with substrate and oxygen to make HDPE pellets. Enrich the pellets into HDPE sheets.
+  purpose: Check the condensentrator mode and chemical/fluid ports. HDPE represents auxiliary plumbing and insulation in the engine assembly, not the hot combustion chamber.
+  prerequisites:
+  - ethylene
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: advanced_controls
+  goal: Use enriched diamond and refined obsidian to connect reinforced and atomic alloy production with advanced control circuits. Distinguish infusion materials from item inputs in EMI.
+  purpose: Ultimate control circuits also go into rocket engines. Reserve lower-tier circuits so an advanced order does not halt ordinary machine construction.
+  prerequisites:
+  - machine_platform
+  - autocrafting
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: power_budget
+  goal: Run the press, processors and chemical lines together and observe stored energy. Expand IE generation, storage and distribution so the factory recovers after a recurring order.
+  purpose: Diesel generation needs a fermentation, squeezing and refining supply chain; more wind or water power needs space. Choose a supply system that covers the load.
+  prerequisites:
+  - polymer
+  - advanced_controls
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: chemical_orders
+  goal: Order a new Mekanism machine or batch of casings through AE2. Confirm that steel parts and processors return and that the chemical line replenishes HDPE.
+  purpose: You now have a production system, not just a machine collection. Next, use its power, fluid and control networks to make nuclear fuel and handle waste.
+  prerequisites:
+  - power_budget
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: limited food or decoration

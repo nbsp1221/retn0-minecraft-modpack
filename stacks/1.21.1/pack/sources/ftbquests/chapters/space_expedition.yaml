@@ -1,0 +1,424 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+external_quests:
+  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  freight_network.freight_service: 02C15580A6D6080D
+chapter:
+  key: space_expedition
+  filename: 07_space_expedition
+  group: '2000000000000001'
+  order_index: 6
+  icon:
+    id: stellaris:rocket
+  default_quest_shape: square
+  fields:
+    progression_mode: linear
+  title:
+    ko_kr: 첫 로켓과 달 기지
+    en_us: First Rocket, Lunar Base
+  description:
+    ko_kr: 완성형 로켓과 산소·연료 보급망을 만들어 달에 기지를 세우고 첫 귀환을 마치세요.
+    en_us: Build a complete rocket and its oxygen and fuel supply, establish a lunar base and complete the first return.
+  quests:
+  - key: mission_order
+    position:
+    - 0
+    - 0
+    title:
+      ko_kr: 우주선 공장의 주문서
+      en_us: The Spacecraft Work Order
+    icon:
+      id: stellaris:rocket_station
+    description:
+      ko_kr:
+      - Stellaris 로켓 작업대를 만들고 EMI에서 완성 로켓의 조립 구성을 확인하세요. 제철소의 날개, 화학 공장의 엔진 부품, 회로와 핵분열 부산물로 만든 기수를 한곳에 모읍니다.
+      - 첫 발사뿐 아니라 재급유·산소 충전·추가 로켓 제작이 가능한 공장을 목표로 하세요. 운송망으로 실제 보급품을 들여오세요.
+      en_us:
+      - Build the Stellaris rocket station and inspect the complete rocket assembly in EMI. Bring together fins from the steelworks, engine parts from chemistry, circuits and a nose made with processed fission by-products.
+      - Build for refueling, oxygen replenishment and further rockets as well as the first launch. Bring real supplies through your freight network.
+    dependencies:
+    - quest: nuclear_operations.nuclear_online
+    - quest: freight_network.freight_service
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_station
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.5
+  - key: air_supply
+    position:
+    - -3
+    - 2
+    title:
+      ko_kr: 숨도 공장에서 준비한다
+      en_us: Breathing Is a Supply Job
+    icon:
+      id: stellaris:water_separator
+    description:
+      ko_kr:
+      - Stellaris 물 분리기에 물과 전력을 공급해 산소를 만들고 우주복 흉갑을 산소 출력 슬롯에서 충전하세요. 물 분리기의 수소 출력에도 공간을 마련하세요.
+      - Mekanism 기체 산소와 Stellaris 액체 산소는 같은 이름의 다른 자원입니다. 직접 같은 파이프로 연결된다고 가정하지 말고 Stellaris 충전 경로를 사용하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too.
+      - Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: mission_order
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:water_separator
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: suit
+    position:
+    - -3
+    - 4
+    title:
+      ko_kr: 벗으면 안 되는 작업복
+      en_us: Workwear You Keep On
+    icon:
+      id: stellaris:space_suit_chestplate
+    description:
+      ko_kr:
+      - 우주복 네 부위를 준비하고 흉갑의 산소가 찼는지 확인하세요. 예비 산소, 음식, 공구와 귀환용 연료도 별도로 준비하세요.
+      - 아이템 감지는 소유만 확인합니다. 착용·충전·잔량 확인은 직접 해야 합니다. 출발 전 보급 절차를 지구에서 한 번 시험하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Prepare all four spacesuit pieces and verify that the chestplate contains oxygen. Pack reserve oxygen, food, tools and return fuel separately.
+      - Item detection checks possession only. You must confirm equipment, filling and remaining supply yourself. Rehearse replenishment on Earth before departure.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: air_supply
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:space_suit_helmet
+          count: 1
+        count: 1
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: stellaris:space_suit_chestplate
+          count: 1
+        count: 1
+    - key: part_3
+      type: item
+      fields:
+        item:
+          id: stellaris:space_suit_leggings
+          count: 1
+        count: 1
+    - key: part_4
+      type: item
+      fields:
+        item:
+          id: stellaris:space_suit_boots
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: propellant
+    position:
+    - 0
+    - 4
+    title:
+      ko_kr: 연료와 부산물의 두 출구
+      en_us: Two Outlets at the Refinery
+    icon:
+      id: stellaris:fuel_refinery
+    description:
+      ko_kr:
+      - Stellaris 원유를 연료 정제기에 공급해 로켓 연료와 디젤을 생산하세요. 에너지와 두 액체의 저장·배출 경로를 마련하고 연료 양동이를 채우세요.
+      - 디젤은 기본 로켓의 추진제가 아닙니다. 연료 종류를 확인하고 반복 원정에 필요한 보급 저장고를 두세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
+      - Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: mission_order
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:fuel_bucket
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: airframe
+    position:
+    - 3
+    - 4
+    title:
+      ko_kr: 날개는 프레스에서
+      en_us: Fins from the Press
+    icon:
+      id: stellaris:rocket_fin
+    description:
+      ko_kr:
+      - IE 금속 프레스에 판 금형을 장착하고 강철판으로 로켓 날개 네 개를 생산하세요. 기수에는 AE2 엔지니어링 프로세서, 강철판, 납판과 플루토늄 펠릿이 들어갑니다.
+      - 납판과 펠릿은 차폐한 임무 전원을 추상화합니다. 기본 Stellaris 외형과 완성 로켓 조립은 그대로 사용합니다.
+      en_us:
+      - Use the plate mold in the IE metal press to make four rocket fins from steel plates. The nose uses an AE2 engineering processor, steel and lead plates, and a plutonium pellet.
+      - Lead plates and the pellet abstract a shielded mission power source. The native Stellaris appearance and complete rocket assembly remain in use.
+    dependencies:
+    - quest: mission_order
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_fin
+          count: 1
+        count: 4
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_nose_cone
+          count: 1
+        count: 1
+    rewards: []
+  - key: engine
+    position:
+    - 3
+    - 6
+    title:
+      ko_kr: 공장들이 만나는 엔진
+      en_us: The Engine Brings the Factories Together
+    icon:
+      id: stellaris:rocket_engine
+    description:
+      ko_kr:
+      - 최종 제어 회로, HDPE 시트, 강철 기계 부품과 중금속 블록으로 로켓 엔진을 조립하세요. 중금속은 Stellaris의 기존 가열 경로로 만듭니다.
+      - 주문 후 소모된 회로와 플라스틱이 다시 생산되는지 확인하세요. 첫 엔진을 만들고 생산선을 해체하면 다음 원정도 처음부터입니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal.
+      - Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: airframe
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_engine
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: rocket
+    position:
+    - 0
+    - 8
+    title:
+      ko_kr: 부품이 아닌 우주선
+      en_us: A Spacecraft, Fully Assembled
+    icon:
+      id: stellaris:rocket
+    description:
+      ko_kr:
+      - 로켓 작업대에서 기수, 날개, 엔진과 강철을 조립해 완성 로켓을 만드세요. 발사대를 설치하고 로켓을 배치한 뒤 연료를 채우세요.
+      - 기본 탱크 용량은 3,000mB입니다. 출발 연료와 귀환 연료는 별개의 예산이며 탑승 인원마다 우주복과 보급품을 확인해야 합니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel.
+      - The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: suit
+    - quest: propellant
+    - quest: engine
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket
+          count: 1
+        count: 1
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_launch_pad
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:golden_carrot
+          count: 1
+        count: 8
+    shape: hexagon
+    size: 1.5
+  - key: moon
+    position:
+    - 0
+    - 10
+    title:
+      ko_kr: '첫 착륙: 달'
+      en_us: 'First Landing: Moon'
+    icon:
+      id: stellaris:moon_stone
+    description:
+      ko_kr:
+      - 연료·산소·귀환 준비를 확인하고 로켓으로 Moon에 착륙하세요. 차원 도착 과제가 착륙 차원을 감지합니다.
+      - 달의 낮은 중력과 산소 소모를 확인하고 착륙 지점을 표시하세요. 아직 보급망이 없는 곳에서는 탐사 거리가 곧 귀환 부담입니다.
+      en_us:
+      - Check fuel, oxygen and return preparation, then land on Moon by rocket. The dimension task detects your arrival dimension.
+      - Check lunar gravity and oxygen use and mark the landing site. Without a supply base, every step away also adds to the return trip.
+    dependencies:
+    - quest: rocket
+    tasks:
+    - key: arrival
+      type: dimension
+      fields:
+        dimension: stellaris:moon
+    rewards: []
+    shape: hexagon
+    size: 1.5
+  - key: moon_depot
+    position:
+    - -3
+    - 12
+    title:
+      ko_kr: 산소와 연료가 기다리는 곳
+      en_us: Where Air and Fuel Wait
+    icon:
+      id: stellaris:oxygen_distributor
+    description:
+      ko_kr:
+      - 달에 닫힌 거주 공간, 산소 분배기, 전력·물·산소 충전과 연료 저장고를 설치하세요. 분배기의 범위와 실제 산소 상태를 확인한 뒤 내부에서 보급을 시험하세요.
+      - 분배기를 소유하는 것으로 기지가 완성되지는 않습니다. 문을 닫은 상태, 재충전, 다음 출발 준비와 예비 보급품까지 직접 확인하세요.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside.
+      - Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: moon
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:oxygen_distributor
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: desh_tank
+    position:
+    - 3
+    - 12
+    title:
+      ko_kr: 연료를 더 싣는 선택
+      en_us: Carry More Fuel
+    icon:
+      id: stellaris:big_fuel_tank_upgrade
+    description:
+      ko_kr:
+      - 달에서 데시를 확보해 대형 연료 탱크 업그레이드를 만드세요. 로켓에 장착한 뒤 용량이 5,000mB인지 확인하세요.
+      - 이동 가능 여부는 연료 종류와 잔량으로 결정되며 큰 탱크도 귀환 연료를 무한히 만들어 주지는 않습니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity.
+      - Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: moon
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:big_fuel_tank_upgrade
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []
+  - key: moon_return
+    position:
+    - 0
+    - 14
+    title:
+      ko_kr: 가까울 때 귀환을 연습
+      en_us: Rehearse the Return Nearby
+    icon:
+      id: minecraft:grass_block
+    description:
+      ko_kr:
+      - 달에서 다시 급유하고 지구로 돌아오세요. 로켓 회수·재배치와 산소 재충전까지 확인하면 더 먼 원정의 보급 절차를 반복할 수 있습니다.
+      - 첫 귀환은 종료가 아니라 시험 비행의 완성입니다. 다음 목표는 Mars입니다.
+      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      en_us:
+      - Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions.
+      - This return completes the test flight, not the campaign. Mars is next.
+      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+    dependencies:
+    - quest: moon_depot
+    - quest: desh_tank
+    tasks:
+    - key: arrival
+      type: dimension
+      fields:
+        dimension: minecraft:overworld
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 설명한 운전 상태를 직접 확인
+        en_us: Confirm the described operating state
+    rewards: []

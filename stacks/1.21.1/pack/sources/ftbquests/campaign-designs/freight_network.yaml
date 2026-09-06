@@ -1,0 +1,64 @@
+schema_version: 1
+chapter: freight_network
+entry: Powered steelworks and plate production.
+exit: Connect local production with Create trains and move bulk freight between settlements with Immersive Railroading.
+external_quests:
+  steel_and_power.works_online: 16CEC8735E222895
+quests:
+- key: route_survey
+  goal: 'Choose two sites that will actually exchange freight: the steelworks and a mine, forestry site or chemical complex. Pick a recurring demand rather than an arbitrary distance.'
+  purpose: Use Create trains for factory and local routes, and Immersive Railroading for bulk freight between sites. Their tracks and rolling stock are not interchangeable.
+  prerequisites:
+  - steel_and_power.works_online
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: local_train
+  goal: Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
+  purpose: Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes.
+  prerequisites:
+  - route_survey
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: rail_workshop
+  goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer.
+  purpose: Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching gauge.
+  prerequisites:
+  - route_survey
+  optional: false
+  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
+  reward_role: none
+- key: rolling_and_casting
+  goal: Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
+  purpose: Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute.
+  prerequisites:
+  - rail_workshop
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: mainline
+  goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
+  purpose: A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point.
+  prerequisites:
+  - rolling_and_casting
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: commission_train
+  goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
+  purpose: Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task.
+  prerequisites:
+  - mainline
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: none
+- key: freight_service
+  goal: Carry real feedstock or intermediates between the steelworks and another site in an IR freight car, then feed them into the receiving process. Try useful return freight such as by-products, fuel or supplies.
+  purpose: Confirm a complete cycle of departure, loading, arrival, unloading and production. Prepare later expedition supplies through this network too. Automated driving is optional; the service must remain manageable alone.
+  prerequisites:
+  - local_train
+  - commission_train
+  optional: false
+  proof: player confirmation plus inventory/arrival where present
+  reward_role: limited food or decoration

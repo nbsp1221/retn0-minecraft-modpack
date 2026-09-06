@@ -1,0 +1,180 @@
+{
+	id: "5117CC95E28C96C8"
+	group: "2000000000000001"
+	order_index: 7
+	filename: "09_planetary_logistics"
+	icon: {
+		id: "stellaris:mercury_stone"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	progression_mode: "linear"
+	quests: [
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "056FD772D4894196"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "stellaris:mars_stone"
+			}
+			dependencies: ["064EB65704F22DB7"]
+			tasks: [{
+				id: "31077334F3D55F89"
+				type: "dimension"
+				dimension: "stellaris:mars"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 2.0d
+			id: "3593546127C0C7E0"
+			icon: {
+				id: "stellaris:tharsite_ingot"
+			}
+			dependencies: ["056FD772D4894196"]
+			tasks: [
+				{
+					id: "3F852EF02911AC36"
+					type: "item"
+					item: {
+						id: "stellaris:tharsite_ingot"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "62A51215FD7254C5"
+					type: "item"
+					item: {
+						id: "stellaris:t1_tank"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "43C4113A9024EAF2"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 4.0d
+			id: "27B5A34F2D1BB688"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "stellaris:venus_stone"
+			}
+			dependencies: ["3593546127C0C7E0"]
+			tasks: [{
+				id: "595C96D9D41297C1"
+				type: "dimension"
+				dimension: "stellaris:venus"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 6.0d
+			id: "23E33B551A8C97A8"
+			icon: {
+				id: "stellaris:corronium_ingot"
+			}
+			dependencies: ["27B5A34F2D1BB688"]
+			tasks: [
+				{
+					id: "5D856F38781661E0"
+					type: "item"
+					item: {
+						id: "stellaris:corronium_ingot"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "311596EB7F5367B8"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 8.0d
+			id: "383E1ABAC9CACD64"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "stellaris:mercury_stone"
+			}
+			dependencies: ["23E33B551A8C97A8"]
+			tasks: [{
+				id: "19600F6BC41DD001"
+				type: "dimension"
+				dimension: "stellaris:mercury"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 10.0d
+			id: "13588063931178E0"
+			icon: {
+				id: "stellaris:solerium"
+			}
+			dependencies: ["383E1ABAC9CACD64"]
+			tasks: [
+				{
+					id: "33D380A55CC624B0"
+					type: "item"
+					item: {
+						id: "stellaris:solerium"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "0854039C22DD0D2E"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 12.0d
+			id: "1350F7AA52E6D25B"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "minecraft:compass"
+			}
+			dependencies: ["13588063931178E0"]
+			tasks: [
+				{
+					id: "7F58B4B6C424E238"
+					type: "dimension"
+					dimension: "minecraft:overworld"
+				}
+				{
+					id: "256CE95080FA3A8E"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "4A1D8CEAF89D229F"
+				type: "item"
+				item: {
+					id: "minecraft:painting"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+	]
+}

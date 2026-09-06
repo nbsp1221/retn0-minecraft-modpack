@@ -2,6 +2,8 @@
 
 This repository develops a Korean-first industrial progression modpack for two to four players, with a solo-completable campaign from early metallurgy to space exploration. The stable gameplay direction and decision boundaries are defined in the [product contract](docs/product-contract.md); the checked-in pack files describe what is implemented today.
 
+The 1.21.1 campaign release candidate connects the foundry to steelworks, freight rail, electricity, digital manufacturing, chemistry, nuclear operations and a complete Stellaris expedition through the Moon, Mars, Venus and Mercury back to Earth. See the [implemented campaign and evidence](docs/campaign-implementation.md) for the physical handoffs, verification results and remaining playtest hypotheses.
+
 Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
 ## Installation
@@ -45,10 +47,12 @@ uv run python -m unittest \
   tests/test_metallurgy_contract.py \
   tests/test_pack_paths.py \
   tests/test_server_tooling.py \
+  tests/test_campaign_evidence.py \
   tests/test_validate_content.py
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
+uv run python scripts/validate-campaign.py --pack "$PACK_ROOT"
 python scripts/validate-mod-knowledge.py "$PACK_ROOT"
 pnpm lint
 docker compose --project-directory "$SERVER_ROOT" -f "$SERVER_ROOT/compose.yaml" config --quiet
@@ -57,10 +61,13 @@ python scripts/server-smoke-test.py \
   --pack "$PACK_ROOT" \
   --server-root "$SERVER_ROOT" \
   --fresh-volume \
+  --restart \
   --destroy-fresh-volume
 ```
 
 `server-smoke-test.py` rejects pack and server roots from different stacks. Use its isolated `--fresh-volume` mode to verify a clean installation without publishing the stack's host port or modifying its bind-mounted `server/data/`.
+
+Add `--restart` to require a normal shutdown with saved dimensions and a healthy restart using the same data. Run large modded server checks sequentially when the host also runs the development server.
 
 Run `python scripts/server-soak-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"` against an already healthy server to test sustained world-generation load and a restart. Its default duration is 30 minutes. The selected pack must provide Chunky. The soak test replaces any existing Chunky task and restarts the server at the end, so never run it against a live play world.
 
