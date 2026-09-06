@@ -10,11 +10,11 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -3.0d
-			y: 0.0d
+			x: -5.0d
+			y: -4.0d
 			id: "3B5ADF95423E6744"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:dynamo"
 			}
@@ -38,14 +38,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 0.0d
+			x: -5.0d
+			y: -1.0d
 			id: "15D5F251AA06D312"
-			shape: "square"
-			size: 1.0d
+			shape: "circle"
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:capacitor_lv"
 			}
+			optional: true
 			tasks: [
 				{
 					id: "79967D0337F4531B"
@@ -64,14 +65,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 0.0d
+			x: -2.0d
+			y: -4.0d
 			id: "61ABD360026F30FA"
-			shape: "square"
-			size: 1.0d
+			shape: "circle"
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:wirecoil_copper"
 			}
+			optional: true
 			tasks: [
 				{
 					id: "1279C89788D90CEF"
@@ -90,11 +92,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 3.0d
-			id: "365F0E72493186B2"
+			x: -2.0d
+			y: 2.0d
+			id: "003D26889F5ED3CA"
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.55d
 			icon: {
 				id: "immersiveengineering:voltmeter"
 			}
@@ -103,17 +105,17 @@
 				type: "checkmark"
 			}]
 			rewards: [{
-				id: "057870B4B2FE9B12"
+				id: "2C48CA804F6B67B8"
 				type: "item"
 				item: {
-					id: "minecraft:lantern"
+					id: "minecraft:cooked_beef"
 					count: 1
 				}
-				count: 2
+				count: 4
 			}]
 		}
 		{
-			x: 0.0d
+			x: -4.0d
 			y: 5.0d
 			id: "128245015967CE51"
 			shape: "circle"
@@ -122,7 +124,7 @@
 				id: "immersiveengineering:capacitor_lv"
 			}
 			optional: true
-			dependencies: ["365F0E72493186B2"]
+			dependencies: ["003D26889F5ED3CA"]
 			tasks: [{
 				id: "19E75F5EE569791A"
 				type: "checkmark"
@@ -131,10 +133,94 @@
 		}
 		{
 			x: -1.0d
-			y: 12.0d
-			id: "037B0C5E698B7B7F"
+			y: 5.0d
+			id: "3D338C56780B3360"
 			shape: "circle"
 			size: 0.85d
+			icon: {
+				id: "minecraft:lever"
+			}
+			optional: true
+			dependencies: ["003D26889F5ED3CA"]
+			tasks: [{
+				id: "76E4872FF14BF6E9"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -4.0d
+			id: "55602FF23883D2FB"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:plantoil_bucket"
+			}
+			optional: true
+			tasks: [{
+				id: "08DADA3867278356"
+				type: "item"
+				item: {
+					id: "immersiveengineering:plantoil_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 7.0d
+			y: -4.0d
+			id: "26EAEB189DA3B098"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:ethanol_bucket"
+			}
+			optional: true
+			tasks: [{
+				id: "484176B64A6F5AC3"
+				type: "item"
+				item: {
+					id: "immersiveengineering:ethanol_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: -1.0d
+			id: "51CEEDEC0AAE5B7D"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:biodiesel_bucket"
+			}
+			optional: true
+			dependencies: [
+				"55602FF23883D2FB"
+				"26EAEB189DA3B098"
+			]
+			tasks: [{
+				id: "65DEC0BBCBA905C6"
+				type: "item"
+				item: {
+					id: "immersiveengineering:biodiesel_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 2.0d
+			id: "037B0C5E698B7B7F"
+			shape: "hexagon"
+			size: 1.55d
 			icon: {
 				id: "immersiveengineering:diesel_generator"
 			}
@@ -155,126 +241,36 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
+			rewards: [{
+				id: "06E001A50BFEA5CF"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
 		}
 		{
-			x: 3.0d
+			x: 5.0d
 			y: 5.0d
-			id: "3D338C56780B3360"
+			id: "6A6714F62960F1FA"
 			shape: "circle"
 			size: 0.85d
 			icon: {
-				id: "minecraft:lever"
+				id: "immersiveengineering:diesel_generator"
 			}
 			optional: true
-			dependencies: ["365F0E72493186B2"]
+			dependencies: ["037B0C5E698B7B7F"]
 			tasks: [{
-				id: "76E4872FF14BF6E9"
+				id: "787D5BD07203FA25"
 				type: "checkmark"
 			}]
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 8.0d
-			id: "55602FF23883D2FB"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "immersiveengineering:plantoil_bucket"
-			}
-			tasks: [{
-				id: "08DADA3867278356"
-				type: "item"
-				item: {
-					id: "immersiveengineering:plantoil_bucket"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 2.0d
-			y: 8.0d
-			id: "26EAEB189DA3B098"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "immersiveengineering:ethanol_bucket"
-			}
-			tasks: [{
-				id: "484176B64A6F5AC3"
-				type: "item"
-				item: {
-					id: "immersiveengineering:ethanol_bucket"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -1.0d
-			y: 10.0d
-			id: "51CEEDEC0AAE5B7D"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "immersiveengineering:biodiesel_bucket"
-			}
-			dependencies: [
-				"55602FF23883D2FB"
-				"26EAEB189DA3B098"
-			]
-			tasks: [{
-				id: "65DEC0BBCBA905C6"
-				type: "item"
-				item: {
-					id: "immersiveengineering:biodiesel_bucket"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -5.0d
-			y: 11.0d
-			id: "5E69329D213550FC"
-			shape: "circle"
-			size: 0.85d
-			icon: {
-				id: "minecraft:wheat_seeds"
-			}
-			optional: true
-			dependencies: ["55602FF23883D2FB"]
-			tasks: [{
-				id: "6834ED789353E843"
-				type: "checkmark"
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 4.0d
-			y: 11.0d
-			id: "5FE89BD74634F485"
-			shape: "circle"
-			size: 0.85d
-			icon: {
-				id: "minecraft:sugar_cane"
-			}
-			optional: true
-			dependencies: ["26EAEB189DA3B098"]
-			tasks: [{
-				id: "4633199AB2FFFFFB"
-				type: "checkmark"
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 1.5d
-			y: 12.0d
+			x: 8.0d
+			y: 4.0d
 			id: "6975241B8A3C33D9"
 			shape: "circle"
 			size: 0.85d
@@ -289,55 +285,27 @@
 			}]
 			rewards: [ ]
 		}
-		{
-			x: 1.0d
-			y: 15.0d
-			id: "3CFE7C6DA5AA4216"
-			shape: "hexagon"
-			size: 1.3d
-			icon: {
-				id: "immersiveengineering:diesel_generator"
-			}
-			optional: true
-			dependencies: [
-				"037B0C5E698B7B7F"
-				"5E69329D213550FC"
-				"5FE89BD74634F485"
-			]
-			tasks: [{
-				id: "787D5BD07203FA25"
-				type: "checkmark"
-			}]
-			rewards: [{
-				id: "3738AEBB9F2D3533"
-				type: "item"
-				item: {
-					id: "minecraft:yellow_banner"
-					count: 1
-				}
-			}]
-		}
 	]
 	images: [
 		{
-			x: 0.0d
-			y: -1.5d
-			width: 12.0d
-			height: 1.0d
+			x: -3.5d
+			y: -6.0d
+			width: 6.0d
+			height: 0.55d
 			rotation: 0.0d
-			id: "5A393C42CB10C563"
+			id: "56D015D44CD14AEC"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: -1.0d
-			y: 6.5d
-			width: 12.0d
-			height: 1.0d
+			x: 5.0d
+			y: -6.0d
+			width: 7.0d
+			height: 0.55d
 			rotation: 0.0d
-			id: "144FC200B37DC3DA"
+			id: "6259AD9F99590919"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true

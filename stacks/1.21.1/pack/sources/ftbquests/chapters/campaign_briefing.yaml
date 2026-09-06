@@ -11,11 +11,11 @@ chapter:
   icon:
     id: minecraft:compass
   title:
-    ko_kr: 공장과 원정의 지도
-    en_us: Factories and Expeditions
+    ko_kr: 공장이 남긴 길
+    en_us: The Roads Our Factory Made
   description:
-    ko_kr: 위에서 아래는 권장 시대 흐름입니다. 연결선은 실제 공정, 원형은 선택 투자, 큰 육각형은 합류와 성과입니다.
-    en_us: Read downward for the suggested eras. Lines show real prerequisites, circles mark optional investments, and large hexagons mark joins and achievements.
+    ko_kr: 위에서 아래는 권장 시대 흐름입니다. 아이콘은 실제 작업으로 이동하는 링크이며 통행증이 아닙니다.
+    en_us: Read down for the suggested eras. Icons link to real jobs; they are not permits.
   default_quest_shape: square
   quests:
   - key: departure_brief
@@ -23,26 +23,23 @@ chapter:
     - 0
     - -4
     title:
-      ko_kr: 진흙에서 궤도까지
-      en_us: From Clay to Orbit
+      ko_kr: 이번에는 공장을 남기자
+      en_us: This Time, Leave a Factory
     icon:
       id: minecraft:compass
     description:
       ko_kr:
-      - 흙과 광석으로 시작한 작업장이 로켓을 출하할 때까지의 이야기입니다. 앞 시대의 공장은 다음 시대의 재료를 계속 만듭니다. 혼자 이어 지어도, 동료와 작업장을 나누어도 됩니다.
+      - 첫 철괴는 손으로 만들 수 있습니다. 다음 공장은 그 철을 판과 부품으로, 회로와 화학 재료로, 마침내 우주선으로 바꿉니다. 끝난 시대를 철거하기보다 다음 주문을 받을 작업장으로 남겨 보세요. 혼자 이어 지어도, 동료와 나누어도 됩니다.
       - ''
-      - 챕터 순서는 길잡이입니다. 선은 실제 공정·능력·필수 학습 관계를 나타내며, 원형은 선택 투자입니다. 철도와 탐험을 끝내야 다음 시대에 들어가는 것은 아닙니다.
+      - 사각형은 작업, 큰 육각형은 설비가 할 수 있는 일이 달라지는 순간입니다. 작은 원은 필요할 때 맡는 투자입니다. 선은 실제 공정·능력·필수 학습의 선행관계만 나타냅니다. 챕터 번호와 나란한 위치는 추천이며 의무가 아닙니다.
       - ''
-      - 아이템 과제는 소유를, 차원 과제는 도착을 확인합니다. 자동화·안전·실제 운전은 자동 판정할 수 없어 직접 확인 과제로 표시합니다. 과제를 읽고 실제로 수행한 뒤 체크하세요.
+      - 아이템 과제는 소유를, 차원 과제는 도착을 확인합니다. 자동화·안전·실제 운전은 자동 판정할 수 없어 직접 확인 과제로 표시합니다. 실제로 수행한 뒤 체크하세요. 팀 완료 표시는 각자의 산소나 장비까지 대신 확인하지 않습니다.
       en_us:
-      - This is the story of a clay-and-ore workshop learning to ship a rocket. Earlier factories keep supplying later ones. Build alone or divide workshops with
-        friends.
+      - Make the first iron by hand. Later workshops turn it into plates, parts, circuits, chemicals and finally a spacecraft. Keep an earlier shop ready for its next customer instead of tearing down a finished age. Build alone or divide the work with friends.
       - ''
-      - Chapter order is a guide. Lines represent processes, capabilities or essential learning; circles mark optional investments. Railway and exploration completion
-        do not grant permission to enter an era.
+      - Squares are jobs; large hexagons mark a change in what the installation can do. Small circles are investments to choose when useful. Lines express actual process, capability or essential-learning prerequisites. Chapter numbers and neighbouring positions are recommendations, not obligations.
       - ''
-      - Item tasks observe possession and dimension tasks observe arrival. Quests cannot automatically verify automation, safety or actual operation; these are labelled
-        manual confirmations. Perform the stated action before checking them.
+      - Item tasks observe possession; dimension tasks observe arrival. Quests cannot automatically verify automation, safety or actual operation, so these tasks are labelled manual confirmations. Perform the action before checking it. Team completion does not inspect everyone’s oxygen or equipment.
     dependencies: []
     tasks:
     - key: commission
@@ -52,195 +49,210 @@ chapter:
         en_us: 'Read: the mission and what quests detect'
     rewards: []
     shape: hexagon
-    size: 1.6
+    size: 1.55
   quest_links:
-  - key: map_0
+  - key: route_0
     quest: manual_metallurgy.cast_create_entry_iron
     position:
     - -3
     - 0
     shape: hexagon
-    size: 1.0
-  - key: map_1
+    size: 1.1
+  - key: route_1
     quest: create_ore_beneficiation.return_to_foundry
     position:
     - 0
     - 0
     shape: hexagon
-    size: 1.0
-  - key: map_2
-    quest: steel_and_power.works_online
+    size: 1.1
+  - key: route_2
+    quest: steel_and_power.metal_press
     position:
     - 3
     - 0
     shape: hexagon
-    size: 1.0
-  - key: map_3
+    size: 1.1
+  - key: route_3
     quest: power_grid.grid_load
     position:
     - -3
-    - 3
+    - 4
     shape: hexagon
-    size: 1.0
-  - key: map_4
-    quest: digital_chemistry.component_orders
+    size: 1.1
+  - key: route_4
+    quest: digital_chemistry.machine_platform
     position:
     - 0
-    - 3
+    - 4
     shape: hexagon
-    size: 1.0
-  - key: map_5
-    quest: factory_network.shared_orders
+    size: 1.1
+  - key: route_5
+    quest: factory_network.order_trial
     position:
     - 3
-    - 3
+    - 4
     shape: hexagon
-    size: 1.0
-  - key: map_6
+    size: 1.1
+  - key: route_6
     quest: polymer_chemistry.polymer
     position:
     - -3
-    - 6
+    - 8
     shape: hexagon
-    size: 1.0
-  - key: map_7
+    size: 1.1
+  - key: route_7
     quest: nuclear_operations.plutonium
     position:
     - 0
-    - 6
+    - 8
     shape: hexagon
-    size: 1.0
-  - key: map_8
+    size: 1.1
+  - key: route_8
     quest: space_expedition.departure
     position:
     - 3
-    - 6
+    - 8
     shape: hexagon
-    size: 1.0
-  - key: map_9
+    size: 1.1
+  - key: route_9
     quest: planetary_logistics.moon
     position:
     - -4.5
-    - 10
-    shape: circle
-    size: 1.0
-  - key: map_10
+    - 12
+    shape: hexagon
+    size: 1.1
+  - key: route_10
     quest: planetary_logistics.mars
     position:
     - -1.5
-    - 10
-    shape: circle
-    size: 1.0
-  - key: map_11
+    - 12
+    shape: hexagon
+    size: 1.1
+  - key: route_11
     quest: planetary_logistics.venus
     position:
     - 1.5
-    - 10
-    shape: circle
-    size: 1.0
-  - key: map_12
+    - 12
+    shape: hexagon
+    size: 1.1
+  - key: route_12
     quest: planetary_logistics.mercury
     position:
     - 4.5
-    - 10
-    shape: circle
-    size: 1.0
-  - key: map_13
+    - 12
+    shape: hexagon
+    size: 1.1
+  - key: route_13
     quest: freight_network.cargo_customer
     position:
     - -4
-    - 13
-    shape: circle
-    size: 1.0
-  - key: map_14
+    - 16
+    shape: hexagon
+    size: 1.1
+  - key: route_14
     quest: planetary_logistics.home
     position:
     - 0
-    - 13
-    shape: circle
-    size: 1.0
-  - key: map_15
-    quest: planetary_logistics.supply_cycle
+    - 16
+    shape: hexagon
+    size: 1.1
+  - key: route_15
+    quest: planetary_logistics.outpost_refuel
     position:
     - 4
-    - 13
-    shape: circle
-    size: 1.0
+    - 16
+    shape: hexagon
+    size: 1.1
   images:
-  - key: band_0
+  - key: era_0
     position:
     - 0
-    - -1.4
+    - -1.5
     size:
-    - 15.6
-    - 0.9
+    - 9
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 흙 · 회전 · 강철
-      en_us: CLAY · MOTION · STEEL
+      ko_kr: 손에서 생산선으로
+      en_us: From handwork to production
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: band_1
+  - key: era_1
     position:
     - 0
-    - 4.6
+    - 2.5
     size:
-    - 15.6
-    - 0.9
+    - 9
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 공정 합류와 우주선 제작
-      en_us: PROCESS JOINS · SPACECRAFT
+      ko_kr: 주문을 받을 작업장
+      en_us: Workshops ready for orders
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: band_2
+  - key: era_2
     position:
     - 0
-    - 8.6
+    - 6.5
     size:
-    - 15.6
-    - 0.9
+    - 9
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 목적지는 선택입니다
-      en_us: CHOOSE YOUR DESTINATIONS
+      ko_kr: 공장들이 만나는 우주선
+      en_us: Factories meet in a spacecraft
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: band_3
+  - key: era_3
     position:
     - 0
-    - 11.6
+    - 10.5
     size:
-    - 15.6
-    - 0.9
+    - 9
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 선택 사업 · 귀환 · 현지 운영
-      en_us: OPTIONAL PROJECTS · HOME · OUTPOSTS
+      ko_kr: 다음 목적지는 여러분 몫
+      en_us: The next destination is yours
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: era_4
+    position:
+    - 0
+    - 14.5
+    size:
+    - 9
+    - 0.55
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 길 위에 남길 것
+      en_us: What to leave along the way
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
 external_quests:
-  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
-  create_ore_beneficiation.return_to_foundry: 10FE10970AF541A1
-  steel_and_power.works_online: 16CEC8735E222895
-  power_grid.grid_load: 365F0E72493186B2
-  digital_chemistry.component_orders: 37826E9145B4B4DF
-  factory_network.shared_orders: 1426B93833EDC74F
-  polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  nuclear_operations.plutonium: 38ED192F96C385DC
-  space_expedition.departure: 36D251DBD679CEC3
-  planetary_logistics.moon: 66C745A7B10FA166
-  planetary_logistics.mars: 056FD772D4894196
-  planetary_logistics.venus: 27B5A34F2D1BB688
-  planetary_logistics.mercury: 383E1ABAC9CACD64
-  freight_network.cargo_customer: 53328302C81BD38C
+  create_ore_beneficiation.return_to_foundry: 1AC2B83D2D3E484B
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  factory_network.order_trial: 25FD9D851B4467BD
+  freight_network.cargo_customer: 7B917F17F5328241
+  manual_metallurgy.cast_create_entry_iron: 72AA5B3B7A5319BA
+  nuclear_operations.plutonium: 4E082107AFC9817F
   planetary_logistics.home: 1350F7AA52E6D25B
-  planetary_logistics.supply_cycle: 77FC5EE36151B313
+  planetary_logistics.mars: 056FD772D4894196
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  planetary_logistics.moon: 66C745A7B10FA166
+  planetary_logistics.outpost_refuel: 74E5DC3F724A9736
+  planetary_logistics.venus: 27B5A34F2D1BB688
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  power_grid.grid_load: 003D26889F5ED3CA
+  space_expedition.departure: 36D251DBD679CEC3
+  steel_and_power.metal_press: 147780A85F09F9C3

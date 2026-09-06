@@ -1,204 +1,126 @@
 schema_version: 1
 chapter: digital_chemistry
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
 external_quests:
   steel_and_power.blast_furnace: 54E22F25F72AF6D3
-  steel_and_power.electron_tubes: 239887FEAFDE1ACB
-  steel_and_power.steel_components: 6262C835700CFE92
+  steel_and_power.electron_tubes: 23470AF86D2729A6
   steel_and_power.engineering_block: 48A76D4680857A60
-  steel_and_power.heated_brass: 4D4AE04305D6905F
+  steel_and_power.heated_brass: 4DE6B3BACCAFBE7D
+  steel_and_power.steel_components: 62C00716E2134C02
 quests:
 - key: processor_workshop
-  goal: Build an inscriber from steel and an electron tube. Print circuitry and silicon separately, then combine them with redstone. Start with the processor your
-    current order needs.
-  purpose: 'First Circuits: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  goal: Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
+  purpose: Keep the Presses — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
   - steel_and_power.blast_furnace
   - steel_and_power.electron_tubes
   optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: silicon
-  goal: Smelt quartz dust into silicon, or use another silicon route shown in EMI. All three processors share the same printed silicon.
-  purpose: 'The Common Base: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: printed_silicon
-  goal: Print silicon with the silicon press. Silicon is consumed; the press stays. Keep tooling out of the finished-product route.
-  purpose: 'Print the Base: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - silicon
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: print_logic
-  goal: Print gold with the matching press. Check the pattern before feeding a valuable ingredient to the wrong order.
-  purpose: 'Logic Print: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  goal: Print silicon with the silicon press. Smelted quartz dust is one supply; other silicon routes work too. All three orders below share this base. Bring the materials for the circuit you need rather than making every kind at once.
+  purpose: A Base Shared Three Ways — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: logic_processor
-  goal: Combine the printed circuit, printed silicon and redstone. This supplies the storage network.
-  purpose: 'Logic Processor: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  goal: Print gold with the logic press, then assemble it with printed silicon and redstone. Storage networks need this processor. Alternate printing and assembly in one machine, or split the jobs when orders pile up.
+  purpose: Logic for Storage — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
-  - print_logic
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: print_calculation
-  goal: Print certus quartz with the matching press. Check the pattern before feeding a valuable ingredient to the wrong order.
-  purpose: 'Calculation Print: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: calculation_processor
-  goal: Combine the printed circuit, printed silicon and redstone. Machine casings will keep ordering these.
-  purpose: 'Calculation Processor: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  goal: Print certus quartz with the calculation press and assemble it with printed silicon and redstone. Every steel casing takes two. The electronics shop now has a recurring customer in machine construction.
+  purpose: Calculation for Casings — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
-  - print_calculation
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: print_engineering
-  goal: Print diamond with the matching press. Check the pattern before feeding a valuable ingredient to the wrong order.
-  purpose: 'Engineering Print: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: engineering_processor
-  goal: Combine the printed circuit, printed silicon and redstone. Rocket guidance and advanced storage share this part.
-  purpose: 'Engineering Processor: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  goal: Print diamond with the engineering press and assemble it with printed silicon and redstone. Advanced ME devices and the rocket nose need it. If neither is on order yet, your diamonds can wait.
+  purpose: Engineering for Flight — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
-  - print_engineering
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: machine_platform
   goal: Combine two calculation processors and four steel mechanical components with glass and osmium. Each new machine sends another order to both workshops.
-  purpose: 'Machinery in a Box: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  purpose: Steel Meets Silicon — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
   - calculation_processor
   - steel_and_power.steel_components
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: tool_copy
-  goal: Copy a needed press onto an iron block. The original is tooling, not feedstock. Parallel inscribers can then stop borrowing the same stamp.
-  purpose: 'Leave the Stamp: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - processor_workshop
-  optional: true
-  proof: 'Confirm: duplicate a needed press'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: infusion
-  goal: Infuse copper with redstone to make infused alloy. This installed recipe uses copper, not iron. Set the item-input and extra-material faces separately.
-  purpose: 'Copper Meets Redstone: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - infuser
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: basic_circuit
-  goal: Infuse osmium with redstone for a basic circuit. It shares infusion material with the alloy recipe, but uses a different item. Keep the input orders distinct.
-  purpose: 'Osmium Learns Logic: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - infuser
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: reinforced_alloy
-  goal: Add diamond infusion to infused alloy. Bootstrap with raw diamond; compare enrichment below when repeat demand makes savings useful.
-  purpose: 'Diamonds on Duty: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - infusion
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: refined_obsidian
-  goal: Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
-  purpose: 'Obsidian, Refined: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - infuser
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: atomic_alloy
-  goal: Infuse reinforced alloy with refined obsidian. Atomic alloy supplies advanced machines and circuit crafting; directly infusing the circuit remains another
-    route.
-  purpose: 'The Final Alloy Layer: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - reinforced_alloy
-  - refined_obsidian
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: advanced_circuit
-  goal: Upgrade a basic circuit. Craft it with alloy or infuse the circuit directly. Compare material and infusion costs for the factory you actually have.
-  purpose: 'Two Ways Up: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - basic_circuit
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: elite_circuit
-  goal: Upgrade advanced to elite circuitry using reinforced alloy or direct diamond infusion. Completing every alloy branch is unnecessary.
-  purpose: 'Diamond Logic: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - advanced_circuit
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: advanced_controls
-  goal: Upgrade an elite circuit with atomic alloy or direct refined-obsidian infusion. Nuclear-fuel machinery and rocket engines share the result; avoid reserving
-    the entire stock for one order.
-  purpose: 'Two Factories Are Waiting: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - elite_circuit
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: enrichment_savings
-  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the
-    first circuit.
-  purpose: 'Make It Last: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - machine_platform
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: separate_infusion
-  goal: 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive,
-    batch orders that use the same material instead.'
-  purpose: 'Keep the Redstone: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - infusion
-  optional: true
-  proof: 'Confirm: dedicated machines or batches avoid discarding infusion material'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: component_orders
-  goal: Produce the next casing and replenish processors and steel components. Improve the slowest returning input so every machine order does not restart at the
-    mine.
-  purpose: 'The Common Order: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
-  prerequisites:
-  - machine_platform
-  optional: true
-  proof: 'Confirm: replenish inputs after dispatching a casing'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: infuser
   goal: Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently.
-  purpose: 'The Infusion Bench: Run three processor lines beside infused circuitry. Machine casings and rockets share their output.'
+  purpose: A Different Kind of Workbench — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
   prerequisites:
   - steel_and_power.engineering_block
   - steel_and_power.heated_brass
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
+- key: infusion
+  goal: Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots.
+  purpose: The Copper Order — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - infuser
+  optional: false
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: basic_circuit
+  goal: Infuse osmium with redstone for a basic circuit. It shares infusion material with the alloy recipe, but uses a different item. Keep the input orders distinct.
+  purpose: The Osmium Order — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - infuser
+  optional: false
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: refined_obsidian
+  goal: Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
+  purpose: Obsidian, Refined — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - infuser
+  optional: false
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: atomic_alloy
+  goal: Infuse the alloy with diamond to make reinforced alloy, then refined obsidian to make atomic alloy. Take this route when machines need the alloys themselves. For circuits alone, direct infusion on the neighbouring branch is another option.
+  purpose: Upgrade the Material — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - infusion
+  - refined_obsidian
+  optional: false
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: advanced_controls
+  goal: Upgrade basic circuits through advanced and elite to ultimate. Choose alloy crafting or direct circuit infusion to suit the shop. Direct infusion uses redstone, diamond and refined obsidian in turn. You need not finish the alloy branch.
+  purpose: Upgrade the Circuit — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - basic_circuit
+  optional: false
+  proof: item observation
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+- key: enrichment_savings
+  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit.
+  purpose: Make the Dust Go Further — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - machine_platform
+  optional: true
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: separate_infusion
+  goal: 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that use the same material instead.'
+  purpose: Stop Throwing Out the Changeover — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  prerequisites:
+  - infusion
+  optional: true
+  proof: 'Confirm: dedicated machines or batches avoid discarding infusion material'
+  reward_role: The useful output or choice is its own reward.

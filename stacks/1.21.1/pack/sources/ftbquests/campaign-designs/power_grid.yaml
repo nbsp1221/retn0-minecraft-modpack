@@ -1,123 +1,99 @@
 schema_version: 1
 chapter: power_grid
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Build generation, storage and distribution, then join them at a real load.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
 external_quests:
   steel_and_power.creosote_workshop: 09FF38F2AA7A5641
 quests:
 - key: generate
   goal: Connect a windmill to a kinetic dynamo to produce FE. If another FE generator already powers your factory, keep using it.
-  purpose: 'Spin into Power: Build generation, storage and distribution, then join them at a real load.'
+  purpose: From Rotation to Power — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
   - steel_and_power.creosote_workshop
   optional: true
   proof: 'item observation; Confirm: observe generated FE'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: buffer
   goal: Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation.
-  purpose: 'Bank the Surplus: Build generation, storage and distribution, then join them at a real load.'
+  purpose: Bank the Surplus — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites: []
-  optional: false
+  optional: true
   proof: 'item observation; Confirm: charge and discharge the capacitor'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: wire
   goal: Join LV connectors and relays with copper wire. Match voltage ratings and keep exposed wires out of walkways. Leave the electrician a way home.
-  purpose: 'Both Ends of a Wire: Build generation, storage and distribution, then join them at a real load.'
+  purpose: Leave a Way to Walk — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites: []
-  optional: false
+  optional: true
   proof: 'item observation; Confirm: connect an LV circuit clear of walkways'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: grid_load
-  goal: Connect a power source to a working machine. Read stored energy while it runs and stops. Any compatible generator can supply this test.
-  purpose: 'A Moving Meter: Build generation, storage and distribution, then join them at a real load.'
+  goal: Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge.
+  purpose: Power Does a Job — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites: []
   optional: false
-  proof: 'Confirm: observe energy while a machine runs'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  proof: 'Confirm: observe stored energy while a machine works'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: power_budget
-  goal: Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered by savings
-    is not a sustainable rate.
-  purpose: 'Living on Savings: Build generation, storage and distribution, then join them at a real load.'
+  goal: Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered by savings is not a sustainable rate.
+  purpose: A Falling Balance — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
   - grid_load
   optional: true
   proof: 'Confirm: compare concurrent load with sustained supply'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: diesel_option
-  goal: Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is available
-    to other workshops.
-  purpose: 'Fields Power Factories: Build generation, storage and distribution, then join them at a real load.'
-  prerequisites:
-  - biodiesel
-  optional: true
-  proof: 'item observation; Confirm: power a load from fuel'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: load_shedding
   goal: Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling or life support.
-  purpose: 'One Line Can Wait: Build generation, storage and distribution, then join them at a real load.'
+  purpose: The Shop That Can Wait — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
   - grid_load
   optional: true
   proof: 'Confirm: disconnect and restore a nonessential load'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: plant_oil
-  goal: Squeeze compatible seeds into plant oil. Compare yield with the crop you can actually grow. You need not divert the entire harvest into fuel.
-  purpose: 'Oil from Seeds: Build generation, storage and distribution, then join them at a real load.'
+  goal: Squeeze plant oil from seeds in the IE squeezer. Reserve the next planting first. Yields vary, so start with what you already grow. A power station should not consume its next harvest before it is planted.
+  purpose: Seeds for the Works — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites: []
-  optional: false
+  optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: ethanol
-  goal: Ferment compatible crops such as cane or potatoes into ethanol. Honey returns glass bottles that need extraction. Recheck yield and outputs when changing
-    ingredients.
-  purpose: 'Ferment the Harvest: Build generation, storage and distribution, then join them at a real load.'
+  goal: Ferment compatible crops such as sugar cane or potatoes into ethanol. Honey returns glass bottles too. A fermenter with perfect plumbing can still be brought down by an empty bottle.
+  purpose: Food for the Fire — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites: []
-  optional: false
+  optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: biodiesel
   goal: Feed equal amounts of plant oil and ethanol to the IE refinery for biodiesel. The slower input sets the plant’s pace, regardless of the fuller tank.
-  purpose: 'Equal Shares: Build generation, storage and distribution, then join them at a real load.'
+  purpose: Meet in Equal Measures — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
   - plant_oil
   - ethanol
-  optional: false
+  optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: seed_replenishment
-  goal: Replenish the pressed seeds through growing, harvesting and transport. Reserve food and planting stock before dispatching the factory’s share.
-  purpose: 'The Seed Shipment: Build generation, storage and distribution, then join them at a real load.'
+  reward_role: The useful output or choice is its own reward.
+- key: diesel_option
+  goal: Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is available to other workshops.
+  purpose: The Fields Move the Gauge — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
-  - plant_oil
+  - biodiesel
   optional: true
-  proof: 'Confirm: resupply seeds while retaining planting stock'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: ethanol_replenishment
-  goal: Harvest and feed another batch of your chosen fermentation crop. Equal fluid volumes can require different harvest sizes; the two fields need not be equally
-    large.
-  purpose: 'Keep the Fermenter Fed: Build generation, storage and distribution, then join them at a real load.'
+  proof: 'item observation; Confirm: power a load from fuel'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+- key: net_power
+  goal: Run oil and ethanol production alongside a real customer machine. Reharvest and replace the consumed crops, then watch fuel and energy storage. If either keeps falling, change the fields, fuel plant or load. Equal-sized fields do not necessarily supply equal volumes.
+  purpose: What the Power Station Leaves — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
-  - ethanol
+  - diesel_option
   optional: true
-  proof: 'Confirm: replenish fermentation feedstock'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'Confirm: replenish crops and check the fuel plant plus customer energy balance'
+  reward_role: The useful output or choice is its own reward.
 - key: black_start
-  goal: Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory
-    that refills it.
-  purpose: 'The Fuel Plant Needs Power Too: Build generation, storage and distribution, then join them at a real load.'
+  goal: Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory that refills it.
+  purpose: Start After a Stop — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   prerequisites:
   - diesel_option
   optional: true
   proof: 'Confirm: restart fuel production from reserve or backup power'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: net_power
-  goal: Run the fuel plant and its customer machines together. Find an operating pattern that does not keep draining fuel and stored energy. Stagger loads or expand
-    the limiting process.
-  purpose: 'Power Left for the Factory: Build generation, storage and distribution, then join them at a real load.'
-  prerequisites:
-  - diesel_option
-  - seed_replenishment
-  - ethanol_replenishment
-  optional: true
-  proof: 'Confirm: supply both the fuel plant and its customer load'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: The useful output or choice is its own reward.

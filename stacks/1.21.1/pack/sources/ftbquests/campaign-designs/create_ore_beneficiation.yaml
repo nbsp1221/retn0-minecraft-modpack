@@ -1,186 +1,111 @@
 schema_version: 1
 chapter: create_ore_beneficiation
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Join crushing and washing, then replenish the materials used to expand the line.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
 external_quests:
-  manual_metallurgy.operate_first_foundry: 1607222F164057EE
+  manual_metallurgy.operate_first_foundry: 7FC739DACD7867A5
 quests:
-- key: make_algal_blend
-  goal: Combine kelp with a clay ball to make algal blend, the first ingredient for andesite alloy.
-  purpose: 'A New Use for Kelp: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: fire_algal_brick
-  goal: Fire the algal blend into a brick. It looks like building material, but this batch is destined for andesite alloy.
-  purpose: 'Algal Bricks: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - make_algal_blend
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
 - key: make_andesite_alloy
-  goal: Combine two algal bricks with two andesite blocks to make two andesite alloy.
-  purpose: 'Andesite Alloy: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - fire_algal_brick
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: learn_rotational_parts
-  goal: Shafts carry rotation straight on; cogwheels pass it to neighboring shafts. Build a simple transmission and use Ponder to see how direction changes.
-  purpose: 'Shafts and Cogwheels: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - make_andesite_alloy
-  optional: false
-  proof: item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: make_andesite_casing
-  goal: Apply andesite alloy to a stripped log to make andesite casing. This interaction creates the shared frame used by the press, millstone, and fan.
-  purpose: 'Andesite Casing: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - make_andesite_alloy
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: build_water_wheel
-  goal: Build a water wheel and expose its paddles to flowing water. It provides continuous rotation without consuming fuel or requiring manual cranking.
-  purpose: 'Water Wheel: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - learn_rotational_parts
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: prove_rotational_power
-  goal: Connect rotation to shafts and cogwheels; use Ponder and goggles to inspect direction, speed and stress. A water wheel is a useful first continuous
-    source. An existing alternative power source is equally valid.
-  purpose: 'Connect Rotational Power: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - learn_rotational_parts
-  optional: false
-  proof: 'Confirm: Connect Rotational Power'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: build_mechanical_press
-  goal: Build the press head from a block of iron. Nine ingots go in at once, but repeated plate orders no longer wear out a hand hammer.
-  purpose: 'Mechanical Press: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - make_andesite_casing
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: press_iron_sheets
-  goal: Prepare four iron sheets. A powered Create press can keep making plates; the IE hammer also handles small batches.
-  purpose: 'Iron Sheets: Join crushing and washing, then replenish the materials used to expand the line.'
+  goal: Mix kelp and clay, fire the algal blend, then combine the bricks with andesite into alloy. Make the first batch by hand. When orders justify keeping the oven busy, build the supply works below.
+  purpose: Alloy from the Sea — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: assemble_propeller
-  goal: Arrange four iron sheets around andesite alloy to make a propeller. This converts the press output into the active part of the washing machine.
-  purpose: 'Propeller: Join crushing and washing, then replenish the materials used to expand the line.'
+  reward_role: The useful output or choice is its own reward.
+- key: prove_rotational_power
+  goal: Transmit rotation through shafts and cogs. A water wheel is a good first source; other sources work too. If adding a machine stops the shaft, check stress capacity before blaming its direction. Ponder shows each part’s connections.
+  purpose: A Shaft That Keeps Turning — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
-  - press_iron_sheets
+  - make_andesite_alloy
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: build_encased_fan
-  goal: Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes
-    through.
-  purpose: 'Encased Fan: Join crushing and washing, then replenish the materials used to expand the line.'
+  proof: 'item observation; item observation; Confirm: transmit rotation to a connected machine'
+  reward_role: The useful output or choice is its own reward.
+- key: build_mechanical_press
+  goal: An IE hammer is enough for a few sheets. For recurring orders, connect a mechanical press to rotation and press iron. Its head costs an iron block; in return, each new sheet stops wearing out your hammer.
+  purpose: When Sheets Become a Habit — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
-  - assemble_propeller
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: build_millstone
-  goal: Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side.
-  purpose: 'Millstone: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - make_andesite_casing
+  - make_andesite_alloy
   optional: true
+  proof: 'item observation; item observation; Confirm: press an iron sheet with rotation'
+  reward_role: The useful output or choice is its own reward.
+- key: build_encased_fan
+  goal: Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine. Water in front turns its airflow into washing; check the direction before giving only yourself a shower.
+  purpose: Put the Air to Work — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
+  prerequisites:
+  - make_andesite_alloy
+  optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: mill_raw_ore
-  goal: Crush raw iron in a powered millstone or crushing wheels. The millstone is a small first machine; use existing wheels if you already have them.
-  purpose: 'Crush Raw Ore: Join crushing and washing, then replenish the materials used to expand the line.'
+  goal: Feed raw iron to a millstone or crushing wheels and collect the crushed ore. A millstone is a small first installation; existing wheels are fine. It is not an ingot yet. Give the airflow on the right a turn.
+  purpose: Rotation Replaces the Hammer — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - prove_rotational_power
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'item observation; Confirm: process raw ore in a powered crusher'
+  reward_role: The useful output or choice is its own reward.
 - key: wash_crushed_ore
-  goal: Blow the fan through water across crushed ore. Each input always becomes one dust and has a one-in-three chance to produce a second dust.
-  purpose: 'Wash Crushed Ore: Join crushing and washing, then replenish the materials used to expand the line.'
+  goal: Wash crushed ore in airflow passing through water and collect the dust. Each input gives one dust, with a one-in-three chance of another. Not two every time. Without collection, the improved yield merely decorates the floor.
+  purpose: Wash for More — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - build_encased_fan
   - mill_raw_ore
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: operate_beneficiation_line
-  goal: Connect raw-ore input, milling, washing, and dust collection so a supplied batch passes through without manual hammering between transformations.
-  purpose: 'The First Ore Line: Join crushing and washing, then replenish the materials used to expand the line.'
+  proof: 'item observation; Confirm: wash crushed ore and collect its dust'
+  reward_role: The useful output or choice is its own reward.
+- key: return_to_foundry
+  goal: Feed a batch through crushing, washing and collection without a hand hammer. Cast the recovered dust in the existing foundry. This turns the mine’s improved yield into usable iron. Replacing molds and casting are still your job.
+  purpose: Dust Becomes Iron — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - wash_crushed_ore
+  - manual_metallurgy.operate_first_foundry
   optional: false
-  proof: 'Confirm: crushing, washing, collection and one observed bottleneck; item observation'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  proof: 'item observation; Confirm: cast dust from the connected crushing, washing and collection line'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: improve_crushing_throughput
-  goal: If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore
-    twice as fast.
-  purpose: 'Increase Throughput: Join crushing and washing, then replenish the materials used to expand the line.'
+  goal: If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast.
+  purpose: When the Intake Backs Up — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
-  - operate_beneficiation_line
+  - mill_raw_ore
   optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: kelp_crop
   goal: Grow kelp and collect its new growth. Leave the bottom plant for the next harvest. Alloy supplies should not demand a fresh diving trip every time.
-  purpose: 'One Last Dive: Join crushing and washing, then replenish the materials used to expand the line.'
+  purpose: One Last Dive — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites: []
   optional: true
   proof: 'item observation; Confirm: collect regrown kelp automatically'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: clay_washing
   goal: Wash sand into clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share.
-  purpose: 'Sediment, Sorted: Join crushing and washing, then replenish the materials used to expand the line.'
+  purpose: Sediment, Sorted — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites: []
   optional: true
   proof: 'item observation; Confirm: collect clay from washing'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: blend_supply
   goal: Feed harvested kelp and washed clay into a mixer. The blend you first made by hand now joins two supply lines.
-  purpose: 'The Algae Mixer: Join crushing and washing, then replenish the materials used to expand the line.'
+  purpose: The Algae Mixer — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - kelp_crop
   - clay_washing
   optional: true
   proof: 'item observation; Confirm: make blend from both supply lines'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: brick_supply
   goal: Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven.
-  purpose: 'The Furnace Shift: Join crushing and washing, then replenish the materials used to expand the line.'
+  purpose: The Furnace Shift — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - blend_supply
   optional: true
   proof: 'item observation; Confirm: collect cooked bricks automatically'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: alloy_supply
-  goal: Mix bricks and andesite to replenish alloy. Mined andesite works well here. Keep the next batch beside the mixer so the machine workshop can place
-    another order.
-  purpose: 'Machines Feed Machines: Join crushing and washing, then replenish the materials used to expand the line.'
+  goal: Mix bricks and andesite to replenish alloy. Mined andesite works well here. Keep the next batch beside the mixer so the machine workshop can place another order.
+  purpose: Alloy for More Machines — Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials.
   prerequisites:
   - brick_supply
   optional: true
   proof: 'item observation; Confirm: replenish alloy after taking a batch'
-  reward_role: Small food, decoration or convenience; no progression parts.
-- key: return_to_foundry
-  goal: Send washed iron dust to the foundry and cast ingots. Power and transport now do the hammering. Give byproducts their own outlet.
-  purpose: 'Mine to Mold: Join crushing and washing, then replenish the materials used to expand the line.'
-  prerequisites:
-  - operate_beneficiation_line
-  - manual_metallurgy.operate_first_foundry
-  optional: false
-  proof: 'item observation; Confirm: cast ingots from washed dust'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.

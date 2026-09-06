@@ -21,17 +21,17 @@ class PlayerRoutesTest(unittest.TestCase):
 
     def test_hidden_railway_gate_is_rejected(self):
         self.quest('digital_chemistry', 'infusion')['dependencies'].append({'quest': 'freight_network.freight_service'})
-        with self.assertRaisesRegex(AssertionError, 'gates rocket'):
+        with self.assertRaisesRegex(AssertionError, 'rocket without optional'):
             campaign.validate_player_routes(self.docs)
 
     def test_return_before_next_planet_is_rejected(self):
-        self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'planetary_logistics.moon_return'})
-        with self.assertRaisesRegex(AssertionError, 'itinerary gates'):
+        self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'planetary_logistics.home'})
+        with self.assertRaisesRegex(AssertionError, 'independent arrival'):
             campaign.validate_player_routes(self.docs)
 
     def test_all_worlds_before_homecoming_is_rejected(self):
         self.quest('planetary_logistics', 'home')['fields']['dependency_requirement'] = 'all_completed'
-        with self.assertRaisesRegex(AssertionError, 'any visited world'):
+        with self.assertRaisesRegex(AssertionError, 'choice after'):
             campaign.validate_player_routes(self.docs)
 
     def test_charcoal_route_is_not_a_coke_project(self):
@@ -41,12 +41,12 @@ class PlayerRoutesTest(unittest.TestCase):
 
     def test_nose_materials_do_not_gate_wing_production(self):
         self.quest('space_expedition', 'airframe')['dependencies'].append({'quest': 'nuclear_operations.plutonium'})
-        with self.assertRaisesRegex(AssertionError, 'independent fin production'):
+        with self.assertRaisesRegex(AssertionError, 'independent wing production'):
             campaign.validate_player_routes(self.docs)
 
     def test_outpost_can_continue_without_returning(self):
         self.quest('planetary_logistics', 'outpost_power')['fields']['dependency_requirement'] = 'all_completed'
-        with self.assertRaisesRegex(AssertionError, 'outpost supply'):
+        with self.assertRaisesRegex(AssertionError, 'choice after'):
             campaign.validate_player_routes(self.docs)
 
     def test_direct_circuit_infusion_needs_no_alloy_checklist(self):
@@ -56,7 +56,17 @@ class PlayerRoutesTest(unittest.TestCase):
 
     def test_energy_acceptor_does_not_need_fluix(self):
         self.quest('factory_network', 'network_power')['dependencies'] = [{'quest': 'fluix'}]
-        with self.assertRaisesRegex(AssertionError, 'energy acceptor'):
+        with self.assertRaisesRegex(AssertionError, 'acceptor without fluix'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_external_processing_needs_no_molecular_assembler(self):
+        self.quest('factory_network', 'processing_pattern')['dependencies'].append({'quest': 'autocrafting'})
+        with self.assertRaisesRegex(AssertionError, 'external processing without a molecular assembler'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_rolling_stock_can_precede_the_mainline(self):
+        self.quest('freight_network', 'commission_train')['dependencies'].append({'quest': 'mainline'})
+        with self.assertRaisesRegex(AssertionError, 'rolling stock before a finished mainline'):
             campaign.validate_player_routes(self.docs)
 
 if __name__ == '__main__':

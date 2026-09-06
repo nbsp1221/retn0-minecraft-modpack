@@ -1,157 +1,77 @@
 schema_version: 1
 chapter: planetary_logistics
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
 external_quests:
   space_expedition.rocket: 7BD9E0EEF7834684
 quests:
 - key: moon
-  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first
-    is fine.
-  purpose: 'Nearby: the Moon: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine.
+  purpose: Moon · Close to Home — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
   - space_expedition.rocket
   optional: false
   proof: dimension observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: mars
   goal: Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home.
-  purpose: 'A Route to Mars: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  purpose: Mars · Plan to Refuel — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
   - space_expedition.rocket
   optional: false
   proof: dimension observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: venus
   goal: Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
-  purpose: 'The Venus Expedition: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  purpose: Venus · Storm Samples — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
   - space_expedition.rocket
   optional: false
   proof: dimension observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: mercury
-  goal: Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route
-    with refueling at an intermediate destination.
-  purpose: 'All the Way to Mercury: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  goal: Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route with refueling at an intermediate destination.
+  purpose: Mercury · Choose the Legs — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
   - space_expedition.rocket
   optional: false
   proof: dimension observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: desh
-  goal: Smelt lunar desh for a larger fuel tank. A short visit can still depart using fuel you brought along.
-  purpose: 'The Moon’s First Ingot: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - moon
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: desh_tank
-  goal: A large fuel tank upgrade made with lunar desh carries 5,000 mB. Invest when you want fewer fuel stops or a longer direct flight.
-  purpose: 'Carry More Fuel: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  goal: Process lunar desh into the big fuel tank upgrade. Its 5,000 mB capacity opens longer direct legs or fewer refuelling stops. The upgrade does not fill itself; check the fuel after fitting it.
+  purpose: Bring Home More Range — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
-  - desh
+  - moon
   optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: tharsite
-  goal: Smelt Martian tharsite. It feeds fluid cells and tanks, joined by steel brought from Earth.
-  purpose: 'Storage from Red Soil: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - mars
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: fluid_cell
-  goal: Build a fluid cell from tharsite, steel and a bucket. Local ore and the old steelworks jointly provide storage capacity.
-  purpose: 'Inside the Tank: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - tharsite
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: mars_materials
-  goal: Build a tank around the fluid cell and test storing and dispensing one needed fluid. Oxygen and fuel need separate tanks.
-  purpose: 'Put Local Resources to Work: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  goal: Make a fluid cell from tharsite, steel and a bucket, then assemble a T1 tank. Store and withdraw a useful fluid. Local ore and the Earth steelworks together increase supply capacity. Keep fuel and oxygen in separate tanks.
+  purpose: Storage Worth Leaving on Mars — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
-  - fluid_cell
-  optional: true
-  proof: 'item observation; Confirm: store and dispense fluid'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: venus_materials
-  goal: Smelt Venusian corronium as a geological sample. It is not a ticket to another world. If you have more work here, choose a shared outpost project below.
-  purpose: 'A Base from the Crates: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - venus
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: solerium
-  goal: Process Mercurian solerium. It expands energy storage rather than generating energy; supply and reserves solve different problems.
-  purpose: 'A Mineral near the Sun: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - mercury
-  optional: true
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: mercury_materials
-  goal: Upgrade an existing bank with solerium to T2, then test charging and discharge. Use it on Earth or locally, wherever it is useful.
-  purpose: 'Power Storage near the Sun: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - solerium
-  optional: true
-  proof: 'item observation; Confirm: charge and discharge the bank'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: moon_return
-  goal: Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried
-    supplies if needed.
-  purpose: 'Home from the Moon: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - moon
-  optional: true
-  proof: 'dimension observation; Confirm: Rehearse the Return Nearby'
-  reward_role: Small food, decoration or convenience; no progression parts.
-- key: outpost_power
-  goal: Provide power and workspace at one outpost you intend to reuse. Stay in the loaded area and run a machine. You need not duplicate a factory on every world.
-  purpose: 'A Powered Bench Far Away: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - moon
   - mars
+  optional: true
+  proof: 'item observation; Confirm: store and withdraw a useful fluid'
+  reward_role: The useful output or choice is its own reward.
+- key: venus_materials
+  goal: Process corronium into an ingot as a Venus specimen. This can be a short expedition. With a sample and enough fuel for the next leg, there is no need to invent more work in a storm.
+  purpose: Something from the Storm — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
+  prerequisites:
   - venus
+  optional: true
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
+- key: mercury_materials
+  goal: Process Mercury’s solerium and upgrade an existing T1 energy bank to T2. Test charging and discharging, then put it where needed. More storage does not mean more generation.
+  purpose: Power Stored Past the Sunlight — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
+  prerequisites:
   - mercury
   optional: true
-  proof: 'Confirm: power a machine at an off-world outpost'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: habitat
-  goal: Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
-  purpose: 'Before Removing the Helmet: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - outpost_power
-  optional: true
-  proof: 'item observation; Confirm: verify the habitat’s oxygen supply'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: outpost_refuel
-  goal: Provide fuel and oxygen charging for the next leg. Use local production or transport you can maintain; consume some supplies and replenish them.
-  purpose: 'Ready for Another Departure: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - outpost_power
-  optional: true
-  proof: 'Confirm: replenish used outpost supplies'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: supply_cycle
-  goal: Leave supplies, location and missing-item notes for the next shift at your working outpost. Solo players have a future self to hand over to. Stay or take
-    another route.
-  purpose: 'Ready for the Next Shift: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
-  prerequisites:
-  - outpost_refuel
-  optional: true
-  proof: 'Confirm: use and replenish outpost supplies for the next job'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  proof: 'item observation; Confirm: charge and discharge the T2 bank'
+  reward_role: The useful output or choice is its own reward.
 - key: home
-  goal: Return to Earth from any off-world destination and dispatch the supplies you need next. No complete set of bases is required, and staying out does not lock
-    other work.
-  purpose: 'Home, Factories Running: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  goal: Return to Earth from any off-world destination and dispatch the supplies you need next. No complete set of bases is required, and staying out does not lock other work.
+  purpose: Back to the Earthworks — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
   prerequisites:
   - moon
   - mars
@@ -159,4 +79,31 @@ quests:
   - mercury
   optional: true
   proof: 'dimension observation; Confirm: Home, with the Factory Still Running'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+- key: outpost_power
+  goal: Provide power and workspace at one outpost you intend to reuse. Stay in the loaded area and run a machine. You need not duplicate a factory on every world.
+  purpose: If You Leave a Workshop Here — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
+  prerequisites:
+  - moon
+  - mars
+  - venus
+  - mercury
+  optional: true
+  proof: 'Confirm: power a machine at an off-world outpost'
+  reward_role: The useful output or choice is its own reward.
+- key: outpost_refuel
+  goal: Provide fuel and oxygen charging at one off-world base. Supply it by local production or transport, use it and refill it. When playing alone, you are leaving the supplies for your own next visit.
+  purpose: A Base for the Next Leg — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
+  prerequisites:
+  - outpost_power
+  optional: true
+  proof: 'Confirm: use the base’s fuel and oxygen services, then replenish them'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+- key: habitat
+  goal: Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
+  purpose: A Room for Taking Off the Helmet — Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival.
+  prerequisites:
+  - outpost_power
+  optional: true
+  proof: 'item observation; Confirm: verify the habitat’s oxygen supply'
+  reward_role: The useful output or choice is its own reward.

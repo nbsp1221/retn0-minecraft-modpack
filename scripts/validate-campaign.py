@@ -30,7 +30,7 @@ spec.loader.exec_module(qt)
 
 
 def validate_player_routes(authored: dict) -> int:
-    """Prevent optional projects or a recommended itinerary becoming permits."""
+    """Protect real alternatives; these scenarios are not a preferred itinerary."""
     quests = {
         f"{chapter}.{quest['key']}": quest
         for chapter, doc in authored.items()
@@ -52,48 +52,38 @@ def validate_player_routes(authored: dict) -> int:
         mode = quests[name].get("fields", {}).get("dependency_requirement", "all_completed")
         return any(result) if mode == "one_completed" else all(result)
 
-    railway = {name for name in quests if name.startswith("freight_network.")}
-    refinements = railway | {
-        "steel_and_power.works_online", "steel_and_power.improved_steel",
-        "factory_network.channels", "factory_network.autocrafting",
-        "factory_network.shared_orders", "nuclear_operations.turbine",
-        "nuclear_operations.nuclear_online", "space_expedition.fuel_reserve",
-    }
-    assert available("space_expedition.rocket", refinements), "optional industrial project gates rocket"
-    assert available("manual_metallurgy.cast_create_entry_iron", {
-        "manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust",
-    }), "bronze or hammer gates raw-iron casting"
-    assert available("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}), "coke gates legal charcoal steel"
-    assert available("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}), "nose materials gate independent fin production"
-    assert available("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}), "infusion gates a casing recipe that does not consume infused alloy"
-    assert available("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform"}), "optional processing equipment gates circuit bootstrap"
-    assert available("nuclear_operations.fissile_fuel", {"polymer_chemistry.water_and_gases"}), "oxygen production gates the direct sulfur-to-acid route"
-    assert available("create_ore_beneficiation.wash_crushed_ore", {
-        "create_ore_beneficiation.build_mechanical_press", "create_ore_beneficiation.build_millstone",
-        "create_ore_beneficiation.build_water_wheel",
-    }), "specific equipment gates legal plate/crushing/power alternatives"
-    destinations = ["planetary_logistics.moon", *[f"planetary_logistics.{planet}" for planet in ("mars", "venus", "mercury")]]
-    stays_and_returns = {name for name in quests if name.startswith(("space_expedition.", "planetary_logistics."))
-                         and name.endswith(("_materials", "_return", "_depot", "desh_tank", ".home"))}
-    for destination in destinations:
-        assert available(destination, (set(destinations) - {destination}) | stays_and_returns | refinements), f"itinerary gates {destination}"
-    assert available("planetary_logistics.moon_return", stays_and_returns - {"planetary_logistics.moon_return"}), "base or upgrade gates lunar return"
-    home = quests["planetary_logistics.home"]
-    assert home.get("fields", {}).get("dependency_requirement") == "one_completed", "homecoming must accept any visited world"
-    assert set(parents("planetary_logistics.home")) == set(destinations), "homecoming must require a prior off-world visit"
-    for destination in destinations:
-        assert available("planetary_logistics.home", set(destinations) - {destination}), f"homecoming rejects {destination} alone"
-        assert available("planetary_logistics.supply_cycle", (set(destinations) - {destination}) | stays_and_returns), f"outpost supply requires an itinerary or return after {destination}"
+    cases = [
+        ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust"}, "raw iron without bronze or hammer"),
+        ("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}, "charcoal steel"),
+        ("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}, "independent wing production"),
+        ("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}, "casing without infused alloy"),
+        ("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform", "digital_chemistry.atomic_alloy", "digital_chemistry.enrichment_savings"}, "direct circuit infusion bootstrap"),
+        ("nuclear_operations.fissile_fuel", {"polymer_chemistry.water_and_gases", "nuclear_operations.acid_line"}, "direct sulfur supply"),
+        ("create_ore_beneficiation.wash_crushed_ore", {"create_ore_beneficiation.build_mechanical_press"}, "hammered sheets for the washing fan"),
+        ("factory_network.network_power", {"factory_network.fluix"}, "acceptor without fluix"),
+        ("factory_network.cpu", {"digital_chemistry.engineering_processor"}, "1k CPU without engineering processor"),
+        ("factory_network.return_path", {"factory_network.autocrafting"}, "external processing without a molecular assembler"),
+        ("freight_network.commission_train", {"freight_network.mainline"}, "rolling stock before a finished mainline"),
+    ]
     optional = {name for name, quest in quests.items() if quest.get("optional", False)}
-    assert available("space_expedition.rocket", optional | railway), "optional project gates rocket"
-    assert available("digital_chemistry.advanced_controls", {
-        "digital_chemistry.reinforced_alloy", "digital_chemistry.atomic_alloy",
-        "digital_chemistry.enrichment_savings",
-    }), "alloy checklist gates direct circuit infusion"
-    assert available("factory_network.network_power", {"factory_network.fluix"}), "fluix gates the metal-and-quartz-glass energy acceptor"
-    assert available("factory_network.cpu", {"digital_chemistry.engineering_processor"}), "engineering processor gates the 1k crafting CPU"
-    return 25
-
+    railway = {name for name in quests if name.startswith("freight_network.")}
+    assert railway <= optional, "railway projects must remain optional"
+    destinations = [f"planetary_logistics.{planet}" for planet in ("moon", "mars", "venus", "mercury")]
+    cases.append(("space_expedition.rocket", optional | railway, "rocket without optional investments"))
+    for destination in destinations:
+        cases.append((destination, (set(destinations) - {destination}) | optional | railway, "independent arrival: " + destination))
+        for target in ("planetary_logistics.home", "planetary_logistics.outpost_refuel", "planetary_logistics.habitat"):
+            exclusions = (set(destinations) - {destination}) | railway
+            if target != "planetary_logistics.home":
+                exclusions.add("planetary_logistics.home")
+            cases.append((target, exclusions, "choice after " + destination))
+    for target, excluded, description in cases:
+        assert available(target, excluded), f"blocked legal route: {description}"
+    home = quests["planetary_logistics.home"]
+    assert home.get("fields", {}).get("dependency_requirement") == "one_completed"
+    assert set(parents("planetary_logistics.home")) == set(destinations)
+    assert not available("planetary_logistics.home", set(destinations)), "homecoming completes before departure"
+    return len(cases) + 3
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
     sources = pack / "sources/ftbquests"

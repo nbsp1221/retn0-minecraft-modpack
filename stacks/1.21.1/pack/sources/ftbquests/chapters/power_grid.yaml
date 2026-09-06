@@ -11,20 +11,20 @@ chapter:
   icon:
     id: immersiveengineering:capacitor_lv
   title:
-    ko_kr: 4 · 전기가 흐르는 공장
-    en_us: 4 · Power Where It Counts
+    ko_kr: 4 · 전력은 잔고가 아니다
+    en_us: 4 · Power Is More Than a Balance
   description:
-    ko_kr: 발전·저장·배전을 나누어 세우고 실제 부하에서 합칩니다.
-    en_us: Build generation, storage and distribution, then join them at a real load.
+    ko_kr: 왼쪽은 첫 전력망, 오른쪽은 연료로 확장하는 선택 사업입니다. 전기가 어디서 와서 어디에 쓰이는지 보세요.
+    en_us: A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
   default_quest_shape: square
   quests:
   - key: generate
     position:
-    - -3
-    - 0
+    - -5
+    - -4
     title:
-      ko_kr: 회전에서 전류로
-      en_us: Spin into Power
+      ko_kr: 회전에서 전기로
+      en_us: From Rotation to Power
     icon:
       id: immersiveengineering:dynamo
     description:
@@ -49,18 +49,15 @@ chapter:
         en_us: 'Confirm: observe generated FE'
     rewards: []
     shape: circle
-    size: 1.0
+    size: 0.85
     optional: true
-    subtitle:
-      ko_kr: 선택 전력·부산물 사업
-      en_us: Optional power/by-product project
     id: 3B5ADF95423E6744
   - key: buffer
     position:
-    - 0
-    - 0
+    - -5
+    - -1
     title:
-      ko_kr: 전기는 저금할 수 있다
+      ko_kr: 남는 전기를 담다
       en_us: Bank the Surplus
     icon:
       id: immersiveengineering:capacitor_lv
@@ -82,15 +79,17 @@ chapter:
       title:
         ko_kr: '직접 확인: 충전과 방전'
         en_us: 'Confirm: charge and discharge the capacitor'
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.85
+    optional: true
+    rewards: []
   - key: wire
     position:
-    - 3
-    - 0
+    - -2
+    - -4
     title:
-      ko_kr: 전선의 두 끝
-      en_us: Both Ends of a Wire
+      ko_kr: 걸어 다닐 길도 남기고
+      en_us: Leave a Way to Walk
     icon:
       id: immersiveengineering:wirecoil_copper
     description:
@@ -111,53 +110,56 @@ chapter:
       title:
         ko_kr: '직접 확인: 안전한 LV 배선'
         en_us: 'Confirm: connect an LV circuit clear of walkways'
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.85
+    optional: true
+    rewards: []
   - key: grid_load
     position:
-    - 0
-    - 3
+    - -2
+    - 2
     title:
-      ko_kr: 계기판이 움직이면
-      en_us: A Moving Meter
+      ko_kr: 전기가 일을 할 때
+      en_us: Power Does a Job
     icon:
       id: immersiveengineering:voltmeter
     description:
       ko_kr:
-      - 전원을 실제 작업 기계에 연결하세요. 가동과 정지 때 저장 전력이 어떻게 바뀌는지 읽습니다. 여기서는 발전기를 하나로 지정하지 않습니다.
+      - 호환 전원으로 실제 기계를 돌리고 가동 전후의 저장량을 읽으세요. 어떤 발전기든 됩니다. 전선과 기계 사이에 변환이 필요하면 그 지점을 확인하세요. 이제 전력의 단위는 밝은 계기판이 아니라 끝난 작업입니다.
       en_us:
-      - Connect a power source to a working machine. Read stored energy while it runs and stops. Any compatible generator can supply this test.
+      - Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge.
     tasks:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 기계 가동 중 전력 변화'
-        en_us: 'Confirm: observe energy while a machine runs'
+        ko_kr: '직접 확인: 실제 기계 가동 중 저장 전력 변화 관찰'
+        en_us: 'Confirm: observe stored energy while a machine works'
     shape: hexagon
-    size: 1.3
+    size: 1.55
     rewards:
-    - key: thanks
+    - key: commissioning_cooked_beef
       type: item
       fields:
         item:
-          id: minecraft:lantern
+          id: minecraft:cooked_beef
           count: 1
-        count: 2
+        count: 4
+    id: 003D26889F5ED3CA
+    dependencies: []
   - key: power_budget
     position:
-    - 0
+    - -4
     - 5
     title:
-      ko_kr: 저금이 줄고 있다
-      en_us: Living on Savings
+      ko_kr: 잔고가 계속 줄어든다면
+      en_us: A Falling Balance
     icon:
       id: immersiveengineering:capacitor_lv
     description:
       ko_kr:
       - 함께 돌릴 생산선을 켜고 저장량 추세를 보세요. 계속 줄면 가동 시간을 나누거나 발전을 늘립니다. 첫 비축 전력으로 성공한 주문을 지속 가능한 생산량으로 착각하지 마세요.
       en_us:
-      - Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered
-        by savings is not a sustainable rate.
+      - Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered by savings is not a sustainable rate.
     tasks:
     - key: operate
       type: checkmark
@@ -169,54 +171,21 @@ chapter:
     optional: true
     dependencies:
     - quest: grid_load
-  - key: diesel_option
-    position:
-    - -1
-    - 12
-    title:
-      ko_kr: 밭이 공장을 돌린다
-      en_us: Fields Power Factories
-    icon:
-      id: immersiveengineering:diesel_generator
-    description:
-      ko_kr:
-      - 바이오디젤을 디젤 발전기에 보내 공장 부하를 공급하세요. 압착기·발효기·정제기도 전력을 쓰므로, 발전량 전부가 다른 공장의 몫은 아닙니다.
-      en_us:
-      - Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is
-        available to other workshops.
-    tasks:
-    - key: diesel_generator
-      type: item
-      fields:
-        item:
-          id: immersiveengineering:diesel_generator
-          count: 1
-        count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 연료로 부하 공급'
-        en_us: 'Confirm: power a load from fuel'
-    shape: circle
-    size: 0.85
-    optional: true
-    dependencies:
-    - quest: biodiesel
+    rewards: []
   - key: load_shedding
     position:
-    - 3
+    - -1
     - 5
     title:
-      ko_kr: 잠깐 쉬어 갈 공정
-      en_us: One Line Can Wait
+      ko_kr: 먼저 쉴 작업장
+      en_us: The Shop That Can Wait
     icon:
       id: minecraft:lever
     description:
       ko_kr:
       - 전력이 부족할 때 먼저 멈춰도 되는 생산선 하나를 정하고 스위치로 분리하세요. 냉각이나 생명 유지 설비보다 장식재 공장이 먼저 쉬는 편이 좋겠죠.
       en_us:
-      - Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling
-        or life support.
+      - Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling or life support.
     tasks:
     - key: operate
       type: checkmark
@@ -228,20 +197,21 @@ chapter:
     optional: true
     dependencies:
     - quest: grid_load
+    rewards: []
   - key: plant_oil
     position:
+    - 3
     - -4
-    - 8
     title:
-      ko_kr: 씨앗에서 기름으로
-      en_us: Oil from Seeds
+      ko_kr: 씨앗의 공장 몫
+      en_us: Seeds for the Works
     icon:
       id: immersiveengineering:plantoil_bucket
     description:
       ko_kr:
-      - 압착기에 호환 씨앗을 넣어 식물성 기름을 짜세요. 씨앗마다 수율이 다르므로 재배량과 함께 비교합니다. 작물을 전부 기름으로 보낼 필요는 없습니다.
+      - IE 압착기로 씨앗에서 기름을 짜세요. 파종할 몫은 남겨 둡니다. 씨앗마다 수율이 다르니 지금 재배하는 작물로 시작하세요. 발전소를 짓겠다고 다음 수확까지 갈아 넣지는 맙시다.
       en_us:
-      - Squeeze compatible seeds into plant oil. Compare yield with the crop you can actually grow. You need not divert the entire harvest into fuel.
+      - Squeeze plant oil from seeds in the IE squeezer. Reserve the next planting first. Yields vary, so start with what you already grow. A power station should not consume its next harvest before it is planted.
     tasks:
     - key: plantoil_bucket
       type: item
@@ -250,23 +220,24 @@ chapter:
           id: immersiveengineering:plantoil_bucket
           count: 1
         count: 1
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.85
+    optional: true
+    rewards: []
   - key: ethanol
     position:
-    - 2
-    - 8
+    - 7
+    - -4
     title:
-      ko_kr: 수확물을 발효하면
-      en_us: Ferment the Harvest
+      ko_kr: 먹을 것에서 탈것으로
+      en_us: Food for the Fire
     icon:
       id: immersiveengineering:ethanol_bucket
     description:
       ko_kr:
-      - 발효기에 사탕수수·감자 같은 호환 작물을 넣어 에탄올을 만드세요. 꿀을 쓴다면 돌아오는 유리병도 빼냅니다. 재료를 바꾸면 생산량과 회수물도 다시 확인하세요.
+      - IE 발효기에 사탕수수·감자 등 호환 원료를 넣어 에탄올을 만드세요. 꿀을 쓰면 유리병도 돌아옵니다. 액체만 연결하고 빈 병 때문에 멈춘 발효기는 꽤 억울할 겁니다.
       en_us:
-      - Ferment compatible crops such as cane or potatoes into ethanol. Honey returns glass bottles that need extraction. Recheck yield and outputs when
-        changing ingredients.
+      - Ferment compatible crops such as sugar cane or potatoes into ethanol. Honey returns glass bottles too. A fermenter with perfect plumbing can still be brought down by an empty bottle.
     tasks:
     - key: ethanol_bucket
       type: item
@@ -275,15 +246,17 @@ chapter:
           id: immersiveengineering:ethanol_bucket
           count: 1
         count: 1
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.85
+    optional: true
+    rewards: []
   - key: biodiesel
     position:
+    - 5
     - -1
-    - 10
     title:
-      ko_kr: 두 액체의 같은 몫
-      en_us: Equal Shares
+      ko_kr: 반반으로 들어오는 연료
+      en_us: Meet in Equal Measures
     icon:
       id: immersiveengineering:biodiesel_bucket
     description:
@@ -299,77 +272,94 @@ chapter:
           id: immersiveengineering:biodiesel_bucket
           count: 1
         count: 1
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.85
     dependencies:
     - quest: plant_oil
     - quest: ethanol
-  - key: seed_replenishment
+    optional: true
+    rewards: []
+  - key: diesel_option
     position:
-    - -5
-    - 11
+    - 5
+    - 2
     title:
-      ko_kr: 씨앗의 출하선
-      en_us: The Seed Shipment
+      ko_kr: 밭이 계기판을 돌린다
+      en_us: The Fields Move the Gauge
     icon:
-      id: minecraft:wheat_seeds
+      id: immersiveengineering:diesel_generator
     description:
       ko_kr:
-      - 기름에 쓴 씨앗을 재배·수확·운송으로 다시 채우세요. 먹을 곡식과 파종할 씨앗을 남긴 뒤 공장 몫을 보냅니다. 다음 수확을 갈아 넣지는 맙시다.
+      - 바이오디젤을 디젤 발전기에 보내 공장 부하를 공급하세요. 압착기·발효기·정제기도 전력을 쓰므로, 발전량 전부가 다른 공장의 몫은 아닙니다.
       en_us:
-      - Replenish the pressed seeds through growing, harvesting and transport. Reserve food and planting stock before dispatching the factory’s share.
+      - Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is available to other workshops.
+    tasks:
+    - key: diesel_generator
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:diesel_generator
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 연료로 부하 공급'
+        en_us: 'Confirm: power a load from fuel'
+    shape: hexagon
+    size: 1.55
+    optional: true
+    dependencies:
+    - quest: biodiesel
+    rewards:
+    - key: commissioning_lantern
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+  - key: net_power
+    position:
+    - 5
+    - 5
+    title:
+      ko_kr: 발전소가 먹고 남긴 몫
+      en_us: What the Power Station Leaves
+    icon:
+      id: immersiveengineering:diesel_generator
+    description:
+      ko_kr:
+      - 기름·에탄올 생산 설비와 실제 고객 기계를 함께 돌리세요. 소비한 작물을 다시 수확해 공급하고 연료·전력 저장량의 추세를 봅니다. 계속 줄어든다면 밭, 연료 공장, 고객 부하 중 어디를 바꿀지 정하세요. 같은 크기의 밭이 같은 양의 액체를 내지는 않습니다.
+      en_us:
+      - Run oil and ethanol production alongside a real customer machine. Reharvest and replace the consumed crops, then watch fuel and energy storage. If either keeps falling, change the fields, fuel plant or load. Equal-sized fields do not necessarily supply equal volumes.
     tasks:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 파종분을 남기고 씨앗 재공급'
-        en_us: 'Confirm: resupply seeds while retaining planting stock'
+        ko_kr: '직접 확인: 작물 재공급 후 연료 공장과 고객 부하의 수지 확인'
+        en_us: 'Confirm: replenish crops and check the fuel plant plus customer energy balance'
     shape: circle
     size: 0.85
     optional: true
     dependencies:
-    - quest: plant_oil
-  - key: ethanol_replenishment
-    position:
-    - 4
-    - 11
-    title:
-      ko_kr: 발효조가 기다리지 않게
-      en_us: Keep the Fermenter Fed
-    icon:
-      id: minecraft:sugar_cane
-    description:
-      ko_kr:
-      - 선택한 발효 원료를 다시 수확해 투입하세요. 기름과 같은 액체 양을 공급할 때 필요한 수확량은 작물에 따라 다릅니다. 밭 크기를 똑같이 맞출 필요는 없습니다.
-      en_us:
-      - Harvest and feed another batch of your chosen fermentation crop. Equal fluid volumes can require different harvest sizes; the two fields need not
-        be equally large.
-    tasks:
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 발효 원료 재공급'
-        en_us: 'Confirm: replenish fermentation feedstock'
-    shape: circle
-    size: 0.85
-    optional: true
-    dependencies:
-    - quest: ethanol
+    - quest: diesel_option
+    rewards: []
+    id: 6A6714F62960F1FA
   - key: black_start
     position:
-    - 1.5
-    - 12
+    - 8
+    - 4
     title:
-      ko_kr: 다시 켤 예비 전원
-      en_us: Black Start
+      ko_kr: 꺼진 뒤에도 다시 켜지게
+      en_us: Start After a Stop
     icon:
       id: immersiveengineering:capacitor_lv
     description:
       ko_kr:
       - 발전기를 멈춘 뒤 비축 전력이나 다른 발전기로 연료 생산을 다시 시작해 보세요. 저장 연료가 바닥나면 연료 공장도 꺼지는 고리를 여기서 끊습니다.
       en_us:
-      - Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts
-        down the factory that refills it.
+      - Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory that refills it.
     tasks:
     - key: operate
       type: checkmark
@@ -381,71 +371,38 @@ chapter:
     optional: true
     dependencies:
     - quest: diesel_option
-  - key: net_power
-    position:
-    - 1
-    - 15
-    title:
-      ko_kr: 공장에 남는 전력
-      en_us: Power Left for the Factory
-    icon:
-      id: immersiveengineering:diesel_generator
-    description:
-      ko_kr:
-      - 연료 생산 설비와 실제 고객 기계를 함께 돌리세요. 연료와 축전량이 계속 줄지 않는 운전 조건을 찾습니다. 부하를 나누거나 앞 공정을 늘리는 선택은 여러분의 몫입니다.
-      en_us:
-      - Run the fuel plant and its customer machines together. Find an operating pattern that does not keep draining fuel and stored energy. Stagger loads
-        or expand the limiting process.
-    tasks:
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 연료 공장과 고객 부하를 함께 공급'
-        en_us: 'Confirm: supply both the fuel plant and its customer load'
-    shape: hexagon
-    size: 1.3
-    optional: true
-    dependencies:
-    - quest: diesel_option
-    - quest: seed_replenishment
-    - quest: ethanol_replenishment
-    rewards:
-    - key: thanks
-      type: item
-      fields:
-        item:
-          id: minecraft:yellow_banner
-          count: 1
+    rewards: []
   images:
-  - key: role_0
+  - key: first_grid
     position:
-    - 0
-    - -1.5
+    - -3.5
+    - -6
     size:
-    - 12
-    - 1
+    - 6
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 처음 전기를 쓰는 작업장
-      en_us: THE FIRST POWERED WORKSHOP
+      ko_kr: 첫 전원 · 어떤 발전기든
+      en_us: First power · any suitable source
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: role_1
+  - key: fuel_business
     position:
-    - -1
-    - 6.5
+    - 5
+    - -6
     size:
-    - 12
-    - 1
+    - 7
+    - 0.55
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 선택 발전 사업 · 두 원료의 합류
-      en_us: OPTIONAL POWER PLANT · TWO FEEDS JOIN
+      ko_kr: 선택 확장 · 밭에서 발전소로
+      en_us: Optional expansion · fields to power
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
+  quest_links: []
 external_quests:
   steel_and_power.creosote_workshop: 09FF38F2AA7A5641

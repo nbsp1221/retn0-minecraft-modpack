@@ -1,0 +1,1037 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-09-07",
+  "pack_version": "0.2.0-rc6",
+  "baseline_commit": "89f5536",
+  "scope": "All twelve nonprotected main/map/optional rail chapters. Twilight Forest, Bounty Hunter and physical early metallurgy preserved.",
+  "pack_files": [
+    {
+      "path": "stacks/1.21.1/pack/pack.toml",
+      "sha256": "3cab901553940ab0a78e1797ec2bfd905513673a653b716e0b00e6b7497d44c0",
+      "bytes": 283
+    },
+    {
+      "path": "stacks/1.21.1/pack/index.toml",
+      "sha256": "fa80e1d3ccafcb7b4752298eb4fec195bc25ee7d159f160b0576a0130e47e9db",
+      "bytes": 53449
+    },
+    {
+      "path": "stacks/1.21.1/pack/config/bcc-common.toml",
+      "sha256": "d1902b227d308149ac493d7b7ad860e61e434e4b2bfa09bb02b42ed7d97afa8e",
+      "bytes": 394
+    }
+  ],
+  "authored_sources": {
+    "campaign-designs/campaign_briefing.yaml": "a4d1e3b6ae155e2c1f77e8805bdd3be95eeed502b7c8764a573457732d2ce4c1",
+    "campaign-designs/create_ore_beneficiation.yaml": "b8f051412011fefc9a106a3d2d86d3cbeada9ee083493461954444cc624c130e",
+    "campaign-designs/digital_chemistry.yaml": "38af5c60ed0a3d6647f75348464ba2e892a3f53be93ac35987579ab485936f12",
+    "campaign-designs/factory_network.yaml": "44aaad3d6df33a20d08c0e3b84fff16ae6188aa1552f24cc6b5dd7d5d1d29761",
+    "campaign-designs/freight_network.yaml": "f9d5faab176b7c51c45290b4a419958cf695f0d562918d869c61683de191568e",
+    "campaign-designs/manual_metallurgy.yaml": "fdb72ea2d1fbc303e768aa61c349fd16e3687d03958935a99c84a665482dd1aa",
+    "campaign-designs/nuclear_operations.yaml": "7b69a3fc3268b1dbb5203a2048736a11fa72bacd7e2d1c0d22f9ac0fc8672892",
+    "campaign-designs/planetary_logistics.yaml": "33c722e0c852cd4cb7061035394d9a33f421c8f3b7855b39a0c4aa7eda431d4a",
+    "campaign-designs/polymer_chemistry.yaml": "b9ae6d1b55e2cec2a012e238f5880a0dfbb8e740ec0d8332bdf75dc94c3766a2",
+    "campaign-designs/power_grid.yaml": "d5b8d947ffab86eebe69d76c7924b6196f3f027ad337928e52033b83a27ebbf8",
+    "campaign-designs/space_expedition.yaml": "8b22f9aca37fad4aea3537ae7d6960b8800c1dd5f5cea862dc88e0dde3b69142",
+    "campaign-designs/steel_and_power.yaml": "4dce710e0b74f7144411450652f76f506df836c7bb5177a08981edb31e6a4439",
+    "chapters/bounty_hunter.yaml": "e5ab7d6fd15b2658fd14cfae298abfc06e4bd04f90032f259b8141422fed80f5",
+    "chapters/campaign_briefing.yaml": "36287394be996f9051de6fc9d09306870d65d81f97da112dd21df90bf6a331b8",
+    "chapters/create_ore_beneficiation.yaml": "9b1c117c23e1a5b5e9d60094c63a6c6a3c5fdf1de4d57f7ee9f8b867bb2f444b",
+    "chapters/digital_chemistry.yaml": "6286e36c58ea43e41ee409e015feb689fd5b55f8bd684c1c06ac26f153896686",
+    "chapters/factory_network.yaml": "74379a8d2160aca5f1db1fc389324075736cd0d840f41f9f410b05ffc389602f",
+    "chapters/freight_network.yaml": "14f60dab055e950d60a91cac8e59d40fde71e20de78db3599ccc5540f11cd729",
+    "chapters/manual_metallurgy.yaml": "f361bc3f4ca69cf81e6bb770962d53e66e8713e57b10176a92fb73af35ac12af",
+    "chapters/nuclear_operations.yaml": "5ed8ee0825ed720a51d2c2a570e54207d0804918ed61279b06a2bf0300757f72",
+    "chapters/planetary_logistics.yaml": "08ba6f057bc506cea32d4087788862b8854af55f5cda52e6ce70119a313a2097",
+    "chapters/polymer_chemistry.yaml": "96999217bcae23df1be3ea9226eb76847f7651156d3c8ab8b368356a9c98ef9a",
+    "chapters/power_grid.yaml": "44db6bc19a4478bb6e458e56225933d3410dbc1880e4b71142beadebc33c0e34",
+    "chapters/space_expedition.yaml": "d9ce20f66cb8e6cb990ea72124b036eb564f33fc96e25cb5365b1d110bf84b15",
+    "chapters/steel_and_power.yaml": "4e3a6bef3283261fec408c68eb219d07d0fcc8fd61df36a3e453a592e7a92ac0",
+    "chapters/twilight_expedition.yaml": "ec527bdfc338c0ba77fbc156f800aa1c7124373471f5d72ad028cfa1084622bb",
+    "dependency-evidence.yaml": "6eb251f926e36380fcc63c773337c86e7d618619ace6acf9dc2108e1fb16a230",
+    "designs/bounty_hunter.yaml": "b043fcbc2f2ba0532479f061c4c8b1609d7be4945f77bc3926f78098a8efc6be",
+    "designs/twilight_expedition.yaml": "6dc9ecce2b3771f5636bf36dfb31e59e4f44402c5ad8579094ce0dc57a7537f9"
+  },
+  "installed_quest_files": {
+    "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+    "chapters/00_campaign_briefing.snbt": "5c4be6620b4e232873bfc7e8fd0e1ff37ec291f3d6f693ea6c00ffaab5dbb25e",
+    "chapters/01_manual_metallurgy.snbt": "111531c416110470afb96caa38db9d1ef6b15b7b8765b86d8c67aef3042b476a",
+    "chapters/02_create_ore_beneficiation.snbt": "4fdfd5191a3675e5af63275040fc1b773b8b9dccddb32784339bffa14439b38b",
+    "chapters/03_steel_and_power.snbt": "0e5b975bd254a9f732c681c638ba1891cb9ea81cf49e4d17310287195e6fc9c8",
+    "chapters/04_freight_network.snbt": "82a598ee9357b2c1e163828a2afebfcda5f05479676d884b40689296ebdf643e",
+    "chapters/04_power_grid.snbt": "d0951ff90c38af529c4553fa0d52536e58bc1395f136aa1b06a68d2573fc0db0",
+    "chapters/05_digital_chemistry.snbt": "e3539e5a83cf5d4d578d6f69b2815e5a76501046ba7955a00e6ebcce6df3c3d6",
+    "chapters/05b_factory_network.snbt": "80c33d7d543f0c315dbfe8d7064161bb42e88d5bdbc91278d4a14e8ece6e2242",
+    "chapters/05c_polymer_chemistry.snbt": "2140373be65b82d36a23361efe43e6a3bcb8e768091a6c0c0e6a41ba306b2091",
+    "chapters/06_nuclear_operations.snbt": "b20ee715c0bc35ca42b67092cc6b39581261fda42950d61d993626fddd5a1410",
+    "chapters/07_space_expedition.snbt": "c83619614d6d20ed5c8d3a49f5b6ba275c3e7da187bc7e291b10d4bd9bf1e9b0",
+    "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+    "chapters/09_planetary_logistics.snbt": "1ec6595af57113e1b541d856c1fb14f5dd20b06bb3b3c846f046712d45cb1b2b",
+    "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+    "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+    "lang/en_us.snbt": "85323a012c924e0c432d07b851c4ce1c32d5f94645ed6be7599148959afc1976",
+    "lang/ko_kr.snbt": "c483730782657caaac479c85e86d3f8989d40ac76789ee2b1fe901309295f809"
+  },
+  "distribution": {
+    "path": ".cache/questbook-rc6/retn0-1.21.1-0.2.0-rc6.mrpack",
+    "sha256": "6889f31fff60c44ac0a9acde14380359d2f4106de5d72b02956c881052c2a725",
+    "bytes": 457645868
+  },
+  "integrity": {
+    "errors": [],
+    "warnings": [
+      "potential label overlaps in .cache/questbook-rc6/release/chapters/08_twilight_expedition.snbt: 1"
+    ],
+    "summary": {
+      "parsed_files": 18,
+      "chapters": 14,
+      "quests": 243,
+      "tasks": 356,
+      "rewards": 162,
+      "roots": 56,
+      "max_depth": 15,
+      "runtime_unloadable_ids": 0,
+      "runtime_orphaned_titles": 0,
+      "intended_dependencies": 228,
+      "runtime_loadable_dependencies": 228,
+      "runtime_predicted_roots": 56,
+      "edges": 228,
+      "leaves": 109,
+      "checkmark_only_quests": 29,
+      "checkmark_only_ratio": 0.11934156378600823,
+      "observable_quests": 214,
+      "observable_quest_ratio": 0.8806584362139918,
+      "tasks_per_quest": 1.4650205761316872
+    }
+  },
+  "identity": {
+    "protected_chapters_byte_and_object_equal": [
+      "08_twilight_expedition.snbt",
+      "10_bounty_hunter.snbt"
+    ],
+    "workbench_source_files_equal_installed": 18,
+    "quests_retained": 199,
+    "quests_retired": [
+      "0045B5E9A69D66E0",
+      "01553F5CC8234548",
+      "03D9BB9DFAC1A2D0",
+      "04696F917DE35D77",
+      "064EB65704F22DB7",
+      "07714859DC5F0D5E",
+      "07825EFAEA120371",
+      "08F4C77B97662B30",
+      "0A09F9DE68C46E2D",
+      "10FE10970AF541A1",
+      "115ED305431A2646",
+      "13588063931178E0",
+      "13F01B2F6978C8DE",
+      "1403E964D20601D9",
+      "1426B93833EDC74F",
+      "1516EA78CBF36B9A",
+      "1607222F164057EE",
+      "16CEC8735E222895",
+      "16D2DFA91C138161",
+      "1791DD4DCDFE3BED",
+      "18029955D3182362",
+      "19089CBF68744E65",
+      "191FB8B641BE8806",
+      "19A41CDCCB56BFF5",
+      "19FBD4F25C4B1BD0",
+      "1ADF55B0E259F417",
+      "1BD77F58EF2D3ED5",
+      "201AF4E7BA6AA589",
+      "205AFFB9F96CABF8",
+      "215715608CD20421",
+      "22280DB93FF4F31C",
+      "22FD20A853293533",
+      "239887FEAFDE1ACB",
+      "23E12C6C457BB17E",
+      "268ACE613EDCF83B",
+      "29317A354F8D9965",
+      "298444847A956C2C",
+      "2C1F1B075B2759D3",
+      "2C9F94E7B393AC65",
+      "2F4330ED5EA9CB4F",
+      "309F790619302F4D",
+      "35500E82464BEB54",
+      "3593546127C0C7E0",
+      "3619F756FE34CE7E",
+      "365F0E72493186B2",
+      "37826E9145B4B4DF",
+      "386AFF612B59E344",
+      "38ED192F96C385DC",
+      "39B8EA07D88071B6",
+      "39BB575CB72A8F75",
+      "3AC7B4211FF2458E",
+      "3CFE7C6DA5AA4216",
+      "3F1C3FC33E75350F",
+      "415B3B6A2742F58D",
+      "41AB7FFBE21A42FD",
+      "41B0AEF464B0FD88",
+      "433DDC33D2847B02",
+      "43D6B40A8499EEB9",
+      "46C704B57AE75DE7",
+      "489B34269BFB76B1",
+      "48FF2E8B8B7519C2",
+      "4A155311E2794427",
+      "4D4AE04305D6905F",
+      "506F1201A3EAFF91",
+      "5118D16CF8089671",
+      "51B23D363AF1C93E",
+      "53328302C81BD38C",
+      "53B732604CCF44EA",
+      "54C1137EFF8C8084",
+      "58309E8E561A9EF6",
+      "594CD94392482F77",
+      "59C3147E1CC122F5",
+      "59C7A0ADA5804D40",
+      "5A2A593C987C268B",
+      "5CF28DB5555CA1CD",
+      "5E69329D213550FC",
+      "5F39A884181BA66E",
+      "5FE89BD74634F485",
+      "6262C835700CFE92",
+      "636388786967D30D",
+      "63983961B1281D1D",
+      "660EC512EBF5FB33",
+      "69229ED2A108FA76",
+      "695EFD562C889415",
+      "6A54C26B4C23681E",
+      "6C108AD24ED43AA0",
+      "6E5410D1780EFBB8",
+      "6F888B73A871E762",
+      "6FE1A520D485F5E3",
+      "730D4829EF2C607E",
+      "75932F27F91111CC",
+      "76700A23969AE7FA",
+      "76B4F95F1A680563",
+      "77FC5EE36151B313",
+      "780B121CFE44F01A",
+      "7836715B1C22DEA3",
+      "7A8256374F75CD8B",
+      "7BB8A1B23FAD6F96",
+      "7CC03100E11BA917"
+    ],
+    "quests_new": [
+      "003D26889F5ED3CA",
+      "084CEA3986BCD563",
+      "08EEF12E66719CAF",
+      "0B924538B4A521C4",
+      "0BD0293AC6217712",
+      "1134CED5D387ECAA",
+      "1185139CB58652EE",
+      "1A954D527C8BB524",
+      "1AC2B83D2D3E484B",
+      "2049A23E8C5ED2D4",
+      "23470AF86D2729A6",
+      "25FD9D851B4467BD",
+      "275D67ABBD334FBE",
+      "297C64061FE975E2",
+      "2CCBFAD0CE4643BD",
+      "356960627CFA395D",
+      "37C94649FAB6C306",
+      "3D4434940ABF72AA",
+      "401490C757C194BE",
+      "42E0227642AA8E0C",
+      "42E11D9EE910899C",
+      "4405CCBB8B0A670D",
+      "4663CB8701618DA2",
+      "47F00D8FC6A97A09",
+      "4A7D89DC41D0DCE0",
+      "4D39FA7A15D6A96D",
+      "4DE6B3BACCAFBE7D",
+      "4E082107AFC9817F",
+      "5F1323C1A7EA02CC",
+      "626F84F86D345A0A",
+      "62C00716E2134C02",
+      "645014D2E77917C8",
+      "67E8F18672FDB133",
+      "6818BC8C94D85319",
+      "6A6714F62960F1FA",
+      "6A8D6542F0CC7376",
+      "6E403D0091DA0A7A",
+      "72AA5B3B7A5319BA",
+      "74E5DC3F724A9736",
+      "765B7D129E774212",
+      "7B917F17F5328241",
+      "7DE73AEAF286172D",
+      "7FC739DACD7867A5",
+      "7FE544363F6A8170"
+    ]
+  },
+  "migration": "Equivalent completion identities retained after redesign. Changed completion meanings receive new IDs; obsolete objectives retired. No world/player reset or progress migration performed. Fresh campaign recommended for acceptance playtesting.",
+  "campaign_validation": {
+    "campaign_quests": 138,
+    "explained_dependencies": 149,
+    "player_route_checks": 31,
+    "external_references": 36,
+    "runtime_resource_checks": 284,
+    "runtime_recipe_handoffs": 9
+  },
+  "tests": {
+    "compiler": 39,
+    "design": 17,
+    "visual_assets": 6,
+    "project": 51,
+    "result": "passed",
+    "roundtrip": {
+      "files": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "installed_profile": {
+      "profile": "2101.1.33",
+      "artifact": "mods/ftb-quests-forge.pw.toml",
+      "filename": "ftb-quests-neoforge-2101.1.33.jar",
+      "quest_root": "/home/retn0/repositories/nbsp1221/retn0-minecraft-modpack/stacks/1.21.1/pack/config/ftbquests/quests",
+      "parsed_files": 18,
+      "chapters": 14,
+      "quests": 243,
+      "tasks": 356,
+      "rewards": 162,
+      "roots": 56,
+      "max_depth": 15,
+      "runtime_unloadable_ids": 0,
+      "runtime_orphaned_titles": 0,
+      "intended_dependencies": 228,
+      "runtime_loadable_dependencies": 228,
+      "runtime_predicted_roots": 56,
+      "edges": 228,
+      "leaves": 109,
+      "checkmark_only_quests": 29,
+      "checkmark_only_ratio": 0.11934156378600823,
+      "observable_quests": 214,
+      "observable_quest_ratio": 0.8806584362139918,
+      "tasks_per_quest": 1.4650205761316872
+    },
+    "pack": "metadata=144 indexed_runtime=356 projects=144 sides={'both': 112, 'client': 21, 'server': 11} errors=0",
+    "content": "scripts=8 custom_items=2 process_supplements=1 progression_contracts=1 chapters=14 quests=243 quest_sources=14 errors=0",
+    "mod_metadata": "entities=269 relations=108 unresolved=0 pack_projects=144 errors=0 warnings=0",
+    "export": "artifacts=144/144 overrides=212 sides={'client': 21, 'both': 112, 'server': 11} client=133 server=123 errors=0",
+    "compose_lint": "passed"
+  },
+  "mechanics": {
+    "unchanged_gameplay_files": 328,
+    "gameplay_hashes": {
+      "path": ".cache/questbook-rc6/gameplay-hashes.json",
+      "sha256": "f768b649fd540ff80a49b4ef1838b7b2039c055621f1925ee4dea157295d2b17",
+      "bytes": 46582
+    },
+    "exact_selected_processes": {
+      "path": ".cache/questbook-rc6/exact-processes.json",
+      "sha256": "8b523afcae2e69df97e5232d607066cf507a5491fe7157349f90dea6b0ea3305",
+      "bytes": 7467
+    },
+    "item_registry": {
+      "path": ".cache/campaign/rc-runtime/registries/item.json",
+      "sha256": "80d1774f5e3748255d48feec4e8006b7ef9cedb2280ec5edc7dbb7483d325995",
+      "bytes": 1029644
+    },
+    "recipe_graph": {
+      "path": ".cache/campaign/rc-graph/graph-chemical.json",
+      "sha256": "cbc7ce0176409e56f3a5264763d3ad928042af629463ab50cb032080e4b792be",
+      "bytes": 19533401
+    },
+    "reuse_boundary": "Only physical recipes/resource identities unchanged from baseline reuse the prior exact runtime graph. This is not a current whole-pack fingerprint. Final FTB data is independently loaded and serialized by the fresh rc6 server."
+  },
+  "references": [
+    {
+      "id": "cabin",
+      "revision": "10bf2d88cc072851ebe45acaf5a56c879a601bb8",
+      "chapters": 13,
+      "quests": 486,
+      "source_sha256": "81b9a96aed14335204da77714b893b745188b79cda1b0b0a31371a28279a0de4"
+    },
+    {
+      "id": "statech",
+      "revision": "45057014b17f0bf884511f842e7dfdd051c94c4a",
+      "chapters": 14,
+      "quests": 1389,
+      "source_sha256": "852a9c95e6855826851209a2a1b7e4a49e44e765db081665e41d80d30ff2161b"
+    },
+    {
+      "id": "atm10",
+      "revision": "2aa4377517a1c55b87790566e564ec08e3a8b96f",
+      "chapters": 65,
+      "quests": 4770,
+      "source_sha256": "b5f0c1925becfa38541a996a2c00e4e5bdfd4346db97321617fad0acd0bdd30e"
+    }
+  ],
+  "workbench": {
+    "revision": "c7d98f7d1165bc7f197a6ff713d5549238106a38",
+    "metrics_base": "2b5d3b5",
+    "url": "http://localhost:52830/",
+    "changes_this_task": "None. Existing importer, graph renderer, bilingual details, native links, comparison and metrics used.",
+    "data": {
+      "path": "/home/retn0/repositories/nbsp1221/modpack-workbench/.local/current-quest-review/quest-data.json",
+      "sha256": "c3003e7c08068692a3ff0f8c0287503c563bfe72c412a0ed24947ee9cb8c9724",
+      "bytes": 12056312
+    },
+    "source_files_equal_installed": 18,
+    "browser": {
+      "chapters": [
+        "ko_kr:00_campaign_briefing.snbt",
+        "ko_kr:01_manual_metallurgy.snbt",
+        "ko_kr:02_create_ore_beneficiation.snbt",
+        "ko_kr:03_steel_and_power.snbt",
+        "ko_kr:04_power_grid.snbt",
+        "ko_kr:05_digital_chemistry.snbt",
+        "ko_kr:05b_factory_network.snbt",
+        "ko_kr:05c_polymer_chemistry.snbt",
+        "ko_kr:06_nuclear_operations.snbt",
+        "ko_kr:07_space_expedition.snbt",
+        "ko_kr:09_planetary_logistics.snbt",
+        "ko_kr:04_freight_network.snbt",
+        "en_us:00_campaign_briefing.snbt",
+        "en_us:01_manual_metallurgy.snbt",
+        "en_us:02_create_ore_beneficiation.snbt",
+        "en_us:03_steel_and_power.snbt",
+        "en_us:04_power_grid.snbt",
+        "en_us:05_digital_chemistry.snbt",
+        "en_us:05b_factory_network.snbt",
+        "en_us:05c_polymer_chemistry.snbt",
+        "en_us:06_nuclear_operations.snbt",
+        "en_us:07_space_expedition.snbt",
+        "en_us:09_planetary_logistics.snbt",
+        "en_us:04_freight_network.snbt"
+      ],
+      "dependencyClicks": 298,
+      "failures": [],
+      "linkClicks": 32,
+      "locales": [
+        "ko_kr",
+        "en_us"
+      ],
+      "nodes": 276,
+      "rewards": 52,
+      "tasks": 414
+    },
+    "metrics_browser": {
+      "comparisons": [
+        {
+          "id": "cabin",
+          "rendered": 634,
+          "selected": "cabin"
+        },
+        {
+          "id": "statech",
+          "rendered": 652,
+          "selected": "statech"
+        },
+        {
+          "id": "atm10",
+          "rendered": 641,
+          "selected": "atm10"
+        },
+        {
+          "id": "rc5",
+          "rendered": 624,
+          "selected": "rc5"
+        }
+      ],
+      "navigation": true,
+      "packs": [
+        "retn0",
+        "rc5",
+        "cabin",
+        "statech",
+        "atm10"
+      ]
+    },
+    "role_comparison": {
+      "primary": "02_create_ore_beneficiation.snbt",
+      "reference": "cabin/stage_1.snbt",
+      "verified": true
+    },
+    "metrics": {
+      "path": ".cache/questbook-rc6/metrics-final.json",
+      "sha256": "093a102d8532b4c9cf11d7571abc3ef74c09ac98036a2498e11a05f49bef39ec",
+      "bytes": 210105
+    },
+    "viewport": [
+      1600,
+      1000
+    ],
+    "review": "All twelve changed chapters directly inspected in both locales at overview and working zoom, plus twelve side-by-side reference views, three additional role comparisons and metrics. Repeated after discovered corrections; final electronics and spacecraft were recaptured after title/spacing fixes. Other final captures retain identical chapter and localized-object data.",
+    "captures": [
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-campaign_briefing-overview.png",
+        "sha256": "fcb79611b76f548f98e2c716d0754a4f69899d92a1945f706a5729ef9572ed6d",
+        "bytes": 400080
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-campaign_briefing-working.png",
+        "sha256": "e3871ca755fbbec0607dbdb4d243d264af819bdde7df7d9ed299e6d4d2f13c06",
+        "bytes": 437395
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-campaign_briefing-overview.png",
+        "sha256": "4430dd46c2c196fa12c8cccb48b3cb193948c09128b17cb9c026d066eca5e162",
+        "bytes": 433135
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-campaign_briefing-working.png",
+        "sha256": "be9c6cc834d0373e17793f899f61d436711662a169b8edb0b5167d86fea67029",
+        "bytes": 480626
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-campaign_briefing.png",
+        "sha256": "1eee2b7865e3430741266422fa235235991696c88d3f2e712a28c6522254a0e6",
+        "bytes": 483064
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-manual_metallurgy-overview.png",
+        "sha256": "dc8a5d2684cf8b4a073af4845e4346dc01d57d6e3aae0c7e4a5efb9e4d000f8c",
+        "bytes": 418789
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-manual_metallurgy-working.png",
+        "sha256": "f32703f752c1051487129f5c31f434ace3e3c3702c6e1e90f7efe56dfad2fae5",
+        "bytes": 486064
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-manual_metallurgy-overview.png",
+        "sha256": "6ebef6655c803b9f0d394e546717a31b57c33cb887d3fabbd9109da1d774c3a9",
+        "bytes": 453193
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-manual_metallurgy-working.png",
+        "sha256": "472f3ce7f32599e0b1fd4c43bbaacdee26c1c2e43b3fece085345abc463eabb7",
+        "bytes": 516082
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-manual_metallurgy.png",
+        "sha256": "eef82b9da702a5a65dafffe82831b1797152116cc06e4e763fa376e5fd8ee0e2",
+        "bytes": 494011
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-create_ore_beneficiation-overview.png",
+        "sha256": "364bd9880640512818ae65370d6b7e74674ff07e1d65b072cd887ea92f353838",
+        "bytes": 381215
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-create_ore_beneficiation-working.png",
+        "sha256": "4e403db507f4039848000bc6fc8a3178ba773aabe90fc1ad9dea7b832ee83a36",
+        "bytes": 481868
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-create_ore_beneficiation-overview.png",
+        "sha256": "a344709be4c582ce3e4ac08a0b341be72cdfeded7e81de305c44450416bd856e",
+        "bytes": 412891
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-create_ore_beneficiation-working.png",
+        "sha256": "007e7360a67e32e5eafbee2f5b96a76ce9658f7e1c21e19b854aaecf37335bfa",
+        "bytes": 526617
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-create_ore_beneficiation.png",
+        "sha256": "d60b5ef917a86f73e5889113ac3485a3697d148f6c82bf7663d599017e3f9bd0",
+        "bytes": 582464
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-steel_and_power-overview.png",
+        "sha256": "866bcb987fb226f83d3af3f22b570dc84122b81a1b08496460691668c115084c",
+        "bytes": 460335
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-steel_and_power-working.png",
+        "sha256": "e229a961da8aba8811d8ee99731e0ba7b8aeaf6348e4a6073354794331ed5fc4",
+        "bytes": 486098
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-steel_and_power-overview.png",
+        "sha256": "9a8d521a97b04daf106afb1c3554a94e9d92e508ef87bbcaebb9913c894ce47f",
+        "bytes": 484871
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-steel_and_power-working.png",
+        "sha256": "e4f7a067a11afd8e02661345de47fd140983af9d5958227adfa1812026a37a93",
+        "bytes": 520584
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-steel_and_power.png",
+        "sha256": "5d2f603e95c27afd7733f126615628741f52185d44b52d697cd6efcb2ae1113f",
+        "bytes": 542528
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-power_grid-overview.png",
+        "sha256": "3c5d2c12f5fd67a6aad8a0c25128193f55d7309e0aab854c797a48b90a7bf2b2",
+        "bytes": 427235
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-power_grid-working.png",
+        "sha256": "cc1b5e14229d945066cfa9584e15ef08c18a77c79c9b666a17d2487d34a3820e",
+        "bytes": 435752
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-power_grid-overview.png",
+        "sha256": "a112e5e69a7183cd5cafb2db213dbc2ff98b289a64abbf378a4d0ac18b5b5855",
+        "bytes": 458141
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-power_grid-working.png",
+        "sha256": "8d44f34cceb1cdde0d9cb59fab6917ac8e9be6ec79baad028a35f6e48ff6f803",
+        "bytes": 470291
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-power_grid.png",
+        "sha256": "28071d7ae0aa27d49815563844169e1567183935c44ecce84e6a865088a88b4c",
+        "bytes": 563470
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-digital_chemistry-overview.png",
+        "sha256": "c7ae0014890666f1ed1f9655dfff29be48837d056ef4db47b7e02cf490c4bef0",
+        "bytes": 453652
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-digital_chemistry-working.png",
+        "sha256": "7ca58cbc10e0d34a79cb36883416179a22e1f2f979970fe82efd9e521412b899",
+        "bytes": 451136
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-digital_chemistry-overview.png",
+        "sha256": "edad9df44d0e7a532e0dfb7b831250f614098716cd3ee4800915d3e7dd6b0989",
+        "bytes": 488000
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-digital_chemistry-working.png",
+        "sha256": "8bfe9624031d97bcf586fdbbb115eb921e176d6df4c09d00c87ef047b1f146be",
+        "bytes": 484589
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-digital_chemistry.png",
+        "sha256": "dceea3a4380bc0093b45b64a70fe91a4c9816c90d7ad2aef52a1653fa4c1738f",
+        "bytes": 532000
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-factory_network-overview.png",
+        "sha256": "261445ad75c8049de79c4a91a33c046bdef9e38682c66ff7dfa6908a54387f29",
+        "bytes": 409224
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-factory_network-working.png",
+        "sha256": "1aca1a8cc840c4c47700e71e65a0a815da3f318004971fd5f194ad1f52128e5f",
+        "bytes": 422181
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-factory_network-overview.png",
+        "sha256": "f803ea31474ccc36c622fd072ce7f4e791239db248b6c335c7c0410ca8c0ee55",
+        "bytes": 440022
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-factory_network-working.png",
+        "sha256": "c91c69947a986d5b72a36437b27095a0a5709eb476488ccdb2300bc19f1e517d",
+        "bytes": 457759
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-factory_network.png",
+        "sha256": "0a262b41cda36148cc9641ed1db73bf4994a57706ee087046e96079da50f9e4a",
+        "bytes": 486483
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-polymer_chemistry-overview.png",
+        "sha256": "3734400212f23cf73e6627d0dfc2c06f55d9a37d8e2add68bab3f58e724afc52",
+        "bytes": 403928
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-polymer_chemistry-working.png",
+        "sha256": "cf2c9fc1ac18ab2a0526fb5e3a1509489874f82a9fee466dec7104bad47f22d4",
+        "bytes": 485492
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-polymer_chemistry-overview.png",
+        "sha256": "ba50f2acc5eb46c308dbade0ab70d2045af8eb942e4219d1b76416d31a166638",
+        "bytes": 437020
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-polymer_chemistry-working.png",
+        "sha256": "6a99f6d935f29806b0b4a48a0793cc62f6e232a55c7358826a4c1ddfab65b8ac",
+        "bytes": 522636
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-polymer_chemistry.png",
+        "sha256": "747d78e0de0acf5112f79684e67a2ea8c65880d933a01eeb42b4052bb7b554a8",
+        "bytes": 581121
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-nuclear_operations-overview.png",
+        "sha256": "7900f9448367e661fc95c8dc618508caf527f6fc5c19479628cdf043a6cea2ca",
+        "bytes": 456779
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-nuclear_operations-working.png",
+        "sha256": "0afda2791ff6bd2e6ccdce768de62c222d0c3682547b96c45ad75a6cbc586718",
+        "bytes": 459342
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-nuclear_operations-overview.png",
+        "sha256": "cbed1fe24d366922fa2dc08a9f824091a9b8d8210dfe96b4095305a3aef7de7c",
+        "bytes": 487115
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-nuclear_operations-working.png",
+        "sha256": "beb30b47be053830547a164c286fd41b4c34b7274034501528dd633b12575695",
+        "bytes": 491271
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-nuclear_operations.png",
+        "sha256": "2990f2a776a0d1512bdcd6a0dfe1889153d1e8ec46100da2173c36e9338b888d",
+        "bytes": 524295
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-space_expedition-overview.png",
+        "sha256": "065af483791262a6e6e352e070cb35e2f3de2c0d3e0df95fb89fca3cef9a8e33",
+        "bytes": 437486
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-space_expedition-working.png",
+        "sha256": "3d09998359553c9eaaa1fd707d0388e4c879cbc22fb4756edea4d29d52316c07",
+        "bytes": 530414
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-space_expedition-overview.png",
+        "sha256": "3171fb3ad7669f15012ee9c2119e41e5515283fcb974206bd582ef0a9071b8e9",
+        "bytes": 472375
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-space_expedition-working.png",
+        "sha256": "af73ebb71b94b4c18965b252700e4d4c52a2010c7fbc4ddfb22856b903ae30c6",
+        "bytes": 563854
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-space_expedition.png",
+        "sha256": "9dd598d7f47ed04fcd2033abb2f286eca8d2dbfecacb0eef6916b5658e8cc13c",
+        "bytes": 465263
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-planetary_logistics-overview.png",
+        "sha256": "56d544d605bf82f9fb120e0f447349c24835445b1f0276f0a20e39ebe9a6f129",
+        "bytes": 436507
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-planetary_logistics-working.png",
+        "sha256": "411e775b19a71d2add62849328333edbb8253973e49c0e5cd3bc437a31146f81",
+        "bytes": 433987
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-planetary_logistics-overview.png",
+        "sha256": "91c981abc228778ffcd6db41a05ca4c09be52e5c81cf97b4dfcaa1424815b6ad",
+        "bytes": 466812
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-planetary_logistics-working.png",
+        "sha256": "8e61ac00dcd17c13df319d5b5f8a0c941730643e18812ca0e5af418a4c8155e6",
+        "bytes": 472287
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-planetary_logistics.png",
+        "sha256": "97ad6935530f68b7253c323c1f4b1712b9ca123c228431e1d939112eaddf8e02",
+        "bytes": 521001
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-freight_network-overview.png",
+        "sha256": "1097e66a700b1ccae0afa8984543ad59865b420be6382980b1fe980012d57550",
+        "bytes": 420541
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/ko_kr-freight_network-working.png",
+        "sha256": "cbbac1831ce698a168b798cf7f622caddb8b9aba668d3ad33672519637bf7f8f",
+        "bytes": 426180
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-freight_network-overview.png",
+        "sha256": "b76f41eb16e381eb05dbdf041fc87abc5528e30f8ff42767b77860c2df8864ca",
+        "bytes": 454713
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/en_us-freight_network-working.png",
+        "sha256": "5ee7e3c9c89faf1532c16ba26d266d72fc912fcebc9837a7428b75e9cf82264b",
+        "bytes": 465104
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/comparison-freight_network.png",
+        "sha256": "4eda41bb4326136b3784fe000d9dad4ce5d8206859efd63906ac2661e530b8eb",
+        "bytes": 516039
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/supplement-factory_network-atm10.png",
+        "sha256": "c1b1a638659e3183fcd5ead13b681e9f9374e73453574ca5307611ba3fb3aa78",
+        "bytes": 497743
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/supplement-nuclear_operations-statech.png",
+        "sha256": "c8582b8d2bb5bf7440aeac13df690188aaad1881a1d0042ad0cd610bf3b591d5",
+        "bytes": 503684
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/supplement-power_grid-atm10.png",
+        "sha256": "b867df9261031ff3c6a811730440767160c548792e069aefc484f4d9bece9abd",
+        "bytes": 463206
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc6/metrics.png",
+        "sha256": "279a908c60123000fbe8dbf10732d75c4ef18b80b6fc594a9bc0f03c48681854",
+        "bytes": 240169
+      }
+    ],
+    "geometry": [
+      {
+        "chapter": "00_campaign_briefing.snbt",
+        "diagnostics": {
+          "asset": 8
+        }
+      },
+      {
+        "chapter": "01_manual_metallurgy.snbt",
+        "diagnostics": {
+          "asset": 4
+        }
+      },
+      {
+        "chapter": "02_create_ore_beneficiation.snbt",
+        "diagnostics": {
+          "external": 1
+        }
+      },
+      {
+        "chapter": "03_steel_and_power.snbt",
+        "diagnostics": {
+          "asset": 3
+        }
+      },
+      {
+        "chapter": "04_power_grid.snbt",
+        "diagnostics": {
+          "external": 1,
+          "asset": 7
+        }
+      },
+      {
+        "chapter": "05_digital_chemistry.snbt",
+        "diagnostics": {
+          "external": 5
+        }
+      },
+      {
+        "chapter": "05b_factory_network.snbt",
+        "diagnostics": {
+          "external": 5
+        }
+      },
+      {
+        "chapter": "05c_polymer_chemistry.snbt",
+        "diagnostics": {
+          "external": 2
+        }
+      },
+      {
+        "chapter": "06_nuclear_operations.snbt",
+        "diagnostics": {
+          "external": 3
+        }
+      },
+      {
+        "chapter": "07_space_expedition.snbt",
+        "diagnostics": {
+          "asset": 6,
+          "external": 5
+        }
+      },
+      {
+        "chapter": "09_planetary_logistics.snbt",
+        "diagnostics": {
+          "external": 4,
+          "asset": 9,
+          "crossing": 7,
+          "through-node": 1
+        }
+      },
+      {
+        "chapter": "08_twilight_expedition.snbt",
+        "diagnostics": {
+          "overlap": 18,
+          "crossing": 47,
+          "through-node": 45
+        }
+      },
+      {
+        "chapter": "04_freight_network.snbt",
+        "diagnostics": {
+          "asset": 7
+        }
+      },
+      {
+        "chapter": "10_bounty_hunter.snbt",
+        "diagnostics": {
+          "asset": 7
+        }
+      }
+    ],
+    "geometry_interpretation": "No error diagnostics. Main visible layouts have no node-overlap or edge-through-node observations. The planetary chapter reports seven crossings and one through-node involving deliberately hidden OR edges; confirmed by raw flags and visual inspection. Protected chapter geometry preserved. Asset fallback and external prerequisite messages are informational.",
+    "limitations": [
+      "Fonts/rich text and simulated states are approximations of Minecraft client rendering.",
+      "Exact installed item references may use atlas fallbacks for custom/animated/layered models.",
+      "No client screenshot or live player-state parity claim.",
+      "Reference quality judgments are design judgments, not metric-derived or human-playtested facts."
+    ]
+  },
+  "server": {
+    "fresh_install": true,
+    "ready": true,
+    "strict_log_audit": "passed with existing exact upstream diagnostic classifications",
+    "quest_serialization": "equivalent",
+    "normal_shutdown": true,
+    "same_data_restart": true,
+    "final_cleanup": "All owned test containers exited 0 with no OOM and no remaining process; saved world preserved.",
+    "project": "minecraft-server-check-1617029",
+    "containers": [
+      {
+        "name": "/minecraft-server-check-1617029-minecraft-server-1",
+        "status": "exited",
+        "running": false,
+        "pid": 0,
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "name": "/minecraft-server-check-1617029-packwiz-server-1",
+        "status": "exited",
+        "running": false,
+        "pid": 0,
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "runtime_saved_files": {
+      "chapter_groups.snbt": "11b1f4de72d6ae7f4ae44b5d9d9b721d121a3a11297b12c3e7ae7986172701eb",
+      "chapters/00_campaign_briefing.snbt": "80d6493824b0467cc364678d420ba61007126cc3a15bec4248fc8bbf91428788",
+      "chapters/01_manual_metallurgy.snbt": "b09e0fb269f5773a8c63687bae44a37c710a13c934b880e07688d1acfa957e1f",
+      "chapters/02_create_ore_beneficiation.snbt": "def48203172b614796aee1fe00bff1227a5784abbdbc777d7c18f825ca2c8345",
+      "chapters/03_steel_and_power.snbt": "2b54a8409bb85de2f2fbfc79494ad6eae61979d14485a9c16e8491fe618a6df5",
+      "chapters/04_freight_network.snbt": "63281c4181926e8df88ecb6e0f92f245c84d3a81d5f92c259916adb2e7437255",
+      "chapters/04_power_grid.snbt": "cc882572f35123f31ebf731e4f449ac03ade9a98f527a3af102a58be4807a066",
+      "chapters/05_digital_chemistry.snbt": "86b8de4908d9a3c3cc4bedf7efdace821091c5119391f5bbf1cc22bd90653d83",
+      "chapters/05b_factory_network.snbt": "7b0b029bca15f455b071306e2290e4668f1146c661bfbb91ed0e3d2ab4f3ce0c",
+      "chapters/05c_polymer_chemistry.snbt": "7508b3f981df50e29b007b0e86e2984fe19a311a53be45cfebef314f07483c62",
+      "chapters/06_nuclear_operations.snbt": "e588d9294ec71cee9016914c71274dbe44962976c402e862e372ce49ec3834a4",
+      "chapters/07_space_expedition.snbt": "77d8aa4588f52efd4c2613e94c7207fd3bee6451521152965b147bc737be5cdd",
+      "chapters/08_twilight_expedition.snbt": "231229fd4c6280d05d4d7beee3376b6082ca9bd7fd0ec6b5f3aaefa5a7ac9401",
+      "chapters/09_planetary_logistics.snbt": "5dd1e01020beab8000a26c051c40ead4e07bb94188943a7ee61fcdaf8954daa5",
+      "chapters/10_bounty_hunter.snbt": "cb30acd5ea73ccaecc1510b543fd27ea59dea96b05cab910c3c7f707d35b2584",
+      "data.snbt": "a4dfffe773511a7c415d042d121a77da9e1947fc58e5e6da8252bba1f0821c15",
+      "lang/en_us.snbt": "85323a012c924e0c432d07b851c4ce1c32d5f94645ed6be7599148959afc1976",
+      "lang/ko_kr.snbt": "c483730782657caaac479c85e86d3f8989d40ac76789ee2b1fe901309295f809"
+    },
+    "attempts": "First run passed quest serialization and restart but preceded bcc version-label synchronization. Second fresh installation is final evidence; both runs stopped normally.",
+    "known_diagnostics": "Exact existing YUNG stronghold palette float-overflow classification retained. AllTheLeaks shutdown watcher reports lingering pool threads before exit; all dimensions save and container exits 0 without OOM or Docker timeout kill. No broad new log allowlist or world-generation change."
+  },
+  "logs": [
+    {
+      "path": ".cache/questbook-rc6/compiler-tests.log",
+      "sha256": "efd91d813f2044a6969282c561e2be2d83bc4b4d25e80bb7085ccf2ead5e58c6",
+      "bytes": 138
+    },
+    {
+      "path": ".cache/questbook-rc6/design-tests.log",
+      "sha256": "7ca2e8b6fddca26de9cb7248dd537c5c30d717a4572e4516e9a9607f667cfa52",
+      "bytes": 116
+    },
+    {
+      "path": ".cache/questbook-rc6/visual-assets-tests.log",
+      "sha256": "b52fd2030bf92de4dd39dd804082b2d46694302b3e58cf9795e8231d2f98f7c2",
+      "bytes": 104
+    },
+    {
+      "path": ".cache/questbook-rc6/project-tests-final.log",
+      "sha256": "6d171b9f232d407d982c302e214acfedca176ac928b1d05dcbf6eda66303256e",
+      "bytes": 7974
+    },
+    {
+      "path": ".cache/questbook-rc6/validate-pack.log",
+      "sha256": "0ae9c82597236060817815763d60403b95d3a2ef7f8eff7d3b993f3e5af40464",
+      "bytes": 103
+    },
+    {
+      "path": ".cache/questbook-rc6/validate-content.log",
+      "sha256": "f4d00e7476323b17912e1bf531e8ac61230fef1b1489703a1f62353a8f6c9658",
+      "bytes": 120
+    },
+    {
+      "path": ".cache/questbook-rc6/validate-mod-knowledge.log",
+      "sha256": "af742faf03f231cc7f284ff966e0c2e6061067b9af81b5f317284c577c16a019",
+      "bytes": 78
+    },
+    {
+      "path": ".cache/questbook-rc6/campaign-final.log",
+      "sha256": "2661582c888e5806d58457ce393021e77c93aa71cb29662bba7b173f1749bc89",
+      "bytes": 209
+    },
+    {
+      "path": ".cache/questbook-rc6/compile-release.log",
+      "sha256": "6f6704b17a018bc82142004adacf2750fd68ffce1236c855eefb94c67c73f1b6",
+      "bytes": 721
+    },
+    {
+      "path": ".cache/questbook-rc6/roundtrip.log",
+      "sha256": "3b617567a0f902cc24f8b85551c03db271c2ce37cbcc6cc35e8ae3411197cf33",
+      "bytes": 49
+    },
+    {
+      "path": ".cache/questbook-rc6/export-validation.log",
+      "sha256": "c129715c760c2eb0bf1aa830ab4a07fd13e4d5db5d0185a6e8c4e4e8ca7a1b76",
+      "bytes": 111
+    },
+    {
+      "path": ".cache/questbook-rc6/lint.log",
+      "sha256": "afd085bdad7c949184867d3991fc6bc0a97b9e141d0ec600f0fd2c056f891eb1",
+      "bytes": 139
+    },
+    {
+      "path": ".cache/questbook-rc6/browser-check.json",
+      "sha256": "77149ebdf16b50014b2748ea443e42e5da832d8041ca08b62aa9bde5c5f1ccb9",
+      "bytes": 1114
+    },
+    {
+      "path": ".cache/questbook-rc6/metrics-browser-check.json",
+      "sha256": "7092f8088363dc3c0c816f2c3b40e65dcb9194d15d35f833143b375a168dd7f3",
+      "bytes": 462
+    },
+    {
+      "path": ".cache/questbook-rc6/metrics-role-check.json",
+      "sha256": "7cc9d1da73ed3f49076bf1c6608d5b197b6f223be893926a539c794e66fbefbd",
+      "bytes": 1397
+    },
+    {
+      "path": ".cache/questbook-rc6/geometry-final.json",
+      "sha256": "4f6f21381856ca576975d9eacf6b3de2303769248c8eec5478890c448bc7e02b",
+      "bytes": 61310
+    },
+    {
+      "path": ".cache/questbook-rc6/identity-check.json",
+      "sha256": "8fb93fdde765479644d24f12b449d18262a42dfa7c36f063789fedd170727102",
+      "bytes": 3672
+    },
+    {
+      "path": ".cache/questbook-rc6/server-smoke.log",
+      "sha256": "b5fd68e3a65d9be512cfce45c5e7948ac7ba3dd17ef84478a059c0ebae722caf",
+      "bytes": 3624
+    },
+    {
+      "path": ".cache/questbook-rc6/server-full.log",
+      "sha256": "5751f39caaedd93f998a1f4b81bcb36c111f2448e8491c8ba6a898226afcf874",
+      "bytes": 790154
+    },
+    {
+      "path": ".cache/questbook-rc6/server-stopped.json",
+      "sha256": "ace31c0fc5627e945253cb67cd3b634fd7e1ebbf64aec3dcc649c0d185c6b2d3",
+      "bytes": 3879
+    }
+  ],
+  "unverified_player_hypotheses": [
+    "Roughly one month of actual team play and difficulty above CABIN",
+    "Fun, comprehension and long-term fatigue",
+    "Practical value of automation, recurring customers, byproduct management and outposts",
+    "Solo pacing, throughput balance and two-to-four-player division of work"
+  ]
+}

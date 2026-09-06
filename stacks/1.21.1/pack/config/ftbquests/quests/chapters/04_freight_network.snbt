@@ -11,10 +11,10 @@
 	quests: [
 		{
 			x: 0.0d
-			y: -3.0d
+			y: -4.0d
 			id: "3A502881EDE92253"
 			shape: "circle"
-			size: 1.5d
+			size: 0.85d
 			icon: {
 				id: "minecraft:map"
 			}
@@ -27,17 +27,17 @@
 		}
 		{
 			x: -4.0d
-			y: 0.0d
-			id: "309F790619302F4D"
+			y: -1.0d
+			id: "3D4434940ABF72AA"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "create:track_station"
 			}
 			optional: true
 			tasks: [
 				{
-					id: "2DE30497E7547E8E"
+					id: "77C8FFD0F1CBD3B0"
 					type: "item"
 					item: {
 						id: "create:track_station"
@@ -46,16 +46,7 @@
 					count: 1L
 				}
 				{
-					id: "3E3BE703415584FF"
-					type: "item"
-					item: {
-						id: "create:schedule"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "5A638F97CD13CC8C"
+					id: "7A506D56961EFCA4"
 					type: "checkmark"
 				}
 			]
@@ -63,15 +54,15 @@
 		}
 		{
 			x: -4.0d
-			y: 3.0d
+			y: 2.0d
 			id: "60675E4A60A147FD"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "create:portable_storage_interface"
 			}
 			optional: true
-			dependencies: ["309F790619302F4D"]
+			dependencies: ["3D4434940ABF72AA"]
 			tasks: [
 				{
 					id: "20A99C4962808F4B"
@@ -90,11 +81,47 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 0.0d
+			x: -4.0d
+			y: 5.0d
+			id: "7B917F17F5328241"
+			shape: "hexagon"
+			size: 1.55d
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			optional: true
+			dependencies: ["60675E4A60A147FD"]
+			tasks: [
+				{
+					id: "0729B6B60B29CA6A"
+					type: "item"
+					item: {
+						id: "create:schedule"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "64999DE76EB5B841"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "5572816E6DAEDA86"
+				type: "item"
+				item: {
+					id: "minecraft:bread"
+					count: 1
+				}
+				count: 6
+			}]
+		}
+		{
+			x: 4.0d
+			y: -1.0d
 			id: "15592EA4AB975EEA"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "immersiverailroading:item_manual"
 			}
@@ -122,11 +149,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
+			x: 2.0d
 			y: 2.0d
 			id: "1928FF198912A249"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "immersiverailroading:item_cast_rail"
 			}
@@ -159,11 +186,39 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 6.0d
+			y: 2.0d
+			id: "5A878ABA38D47639"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiverailroading:item_hook"
+			}
+			optional: true
+			dependencies: ["15592EA4AB975EEA"]
+			tasks: [
+				{
+					id: "308DA1AA93BDEB72"
+					type: "item"
+					item: {
+						id: "immersiverailroading:item_hook"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "540A561336939666"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 5.0d
 			id: "3C3FFB0E387245E4"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "immersiverailroading:item_rail"
 			}
@@ -187,64 +242,39 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 6.0d
-			id: "5A878ABA38D47639"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "immersiverailroading:item_hook"
-			}
-			optional: true
-			dependencies: ["3C3FFB0E387245E4"]
-			tasks: [
-				{
-					id: "308DA1AA93BDEB72"
-					type: "item"
-					item: {
-						id: "immersiverailroading:item_hook"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "540A561336939666"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 3.0d
+			x: 4.0d
 			y: 8.0d
 			id: "02C15580A6D6080D"
-			shape: "circle"
-			size: 1.5d
+			shape: "hexagon"
+			size: 1.55d
 			icon: {
 				id: "minecraft:chest"
 			}
 			optional: true
-			dependencies: ["5A878ABA38D47639"]
+			dependencies: [
+				"3C3FFB0E387245E4"
+				"5A878ABA38D47639"
+			]
 			tasks: [{
 				id: "54F82ECA6FA827C1"
 				type: "checkmark"
 			}]
 			rewards: [{
-				id: "7C133235819AAE89"
+				id: "18A760649915791D"
 				type: "item"
 				item: {
-					id: "minecraft:lantern"
+					id: "minecraft:painting"
 					count: 1
 				}
-				count: 4
+				count: 2
 			}]
 		}
 		{
-			x: 6.0d
+			x: 7.0d
 			y: 8.0d
 			id: "3EE8F275943B523D"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
 				id: "immersiverailroading:item_hook"
 			}
@@ -256,80 +286,27 @@
 			}]
 			rewards: [ ]
 		}
-		{
-			x: -4.0d
-			y: 6.0d
-			id: "3619F756FE34CE7E"
-			shape: "circle"
-			size: 0.85d
-			icon: {
-				id: "create:schedule"
-			}
-			optional: true
-			dependencies: ["60675E4A60A147FD"]
-			tasks: [
-				{
-					id: "335403AE13A7F836"
-					type: "item"
-					item: {
-						id: "create:schedule"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "0C4E602982295E16"
-					type: "checkmark"
-				}
-			]
-			rewards: [{
-				id: "4AF2E7B1FF2314EA"
-				type: "item"
-				item: {
-					id: "minecraft:lantern"
-					count: 1
-				}
-				count: 2
-			}]
-		}
-		{
-			x: -4.0d
-			y: 8.0d
-			id: "53328302C81BD38C"
-			shape: "hexagon"
-			size: 1.3d
-			icon: {
-				id: "create:portable_storage_interface"
-			}
-			optional: true
-			dependencies: ["3619F756FE34CE7E"]
-			tasks: [{
-				id: "64999DE76EB5B841"
-				type: "checkmark"
-			}]
-			rewards: [ ]
-		}
 	]
 	images: [
 		{
 			x: -4.0d
-			y: -1.5d
-			width: 12.0d
-			height: 1.0d
+			y: -3.0d
+			width: 5.0d
+			height: 0.55d
 			rotation: 0.0d
-			id: "2C88C70950CAB8CC"
+			id: "6229DC4CC06B2BB1"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: 3.0d
-			y: -1.5d
-			width: 12.0d
-			height: 1.0d
+			x: 4.0d
+			y: -3.0d
+			width: 5.0d
+			height: 0.55d
 			rotation: 0.0d
-			id: "27480B47CBC67035"
+			id: "383703ADDA9DEDD7"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true

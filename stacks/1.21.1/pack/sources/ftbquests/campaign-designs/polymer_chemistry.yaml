@@ -1,116 +1,83 @@
 schema_version: 1
 chapter: polymer_chemistry
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: React crops, water and gases; liquefy and react again to make sheet material.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
 external_quests:
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
 quests:
 - key: biofuel
   goal: Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI.
-  purpose: 'The Factory Wants a Harvest: React crops, water and gases; liquefy and react again to make sheet material.'
+  purpose: Another Customer for the Fields — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: water_feed
-  goal: Supply water continuously to the electrolytic separator. Fluid pipes and chemical tubes do different jobs.
-  purpose: 'Water In: React crops, water and gases; liquefy and react again to make sheet material.'
-  prerequisites: []
-  optional: false
-  proof: 'Confirm: feed water into the separator'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: water_and_gases
-  goal: Split water into hydrogen and oxygen. Give each gas its own outlet; a full output can halt the other one too.
-  purpose: 'Water into Gases: React crops, water and gases; liquefy and react again to make sheet material.'
+  goal: Supply water and power to the separator for hydrogen and oxygen. Hydrogen feeds the first reaction; oxygen feeds HDPE. A full tank on the other side can stop the gas you need. This installation has two outlets to watch.
+  purpose: Even If You Only Need H₂ — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
-  - water_feed
   - digital_chemistry.infusion
   optional: false
-  proof: 'item observation; Confirm: Two Gases from Water'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: hydrogen_feed
-  goal: Send hydrogen to the pressurized reaction chamber. Reserve or consume oxygen for the later polymer reaction so electrolysis can keep running.
-  purpose: 'Hydrogen to the Reactor: React crops, water and gases; liquefy and react again to make sheet material.'
-  prerequisites:
-  - water_and_gases
-  optional: false
-  proof: 'Confirm: deliver hydrogen to the reaction chamber'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: oxygen_feed
-  goal: Prepare a separate oxygen route for the HDPE reactor. It cannot share the hydrogen tank. Check what actually reaches the pipe’s end.
-  purpose: 'Oxygen for the Next Join: React crops, water and gases; liquefy and react again to make sheet material.'
-  prerequisites:
-  - water_and_gases
-  optional: false
-  proof: 'Confirm: deliver oxygen to the HDPE reactor'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'item observation; Confirm: produce hydrogen and oxygen from water and separate both outputs'
+  reward_role: The useful output or choice is its own reward.
 - key: ethylene
   goal: React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish.
-  purpose: 'Crops into Chemistry: React crops, water and gases; liquefy and react again to make sheet material.'
+  purpose: A Harvest for Chemistry — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - biofuel
-  - hydrogen_feed
+  - water_and_gases
   - digital_chemistry.machine_platform
   optional: false
-  proof: 'item observation; Confirm: Crops into Chemical Feedstock'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'item observation; Confirm: produce ethylene and substrate together'
+  reward_role: The useful output or choice is its own reward.
 - key: substrate_buffer
   goal: Collect substrate for the next reactor. Keep the solid outlet clear so a full buffer does not stop ethylene production.
-  purpose: 'Keep the Other Product: React crops, water and gases; liquefy and react again to make sheet material.'
+  purpose: Keep the Substrate — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - ethylene
   optional: false
   proof: 'item observation; Confirm: connect substrate recovery'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: liquid_ethene
   goal: Set the rotary condensentrator to gas-to-fluid mode and liquefy ethylene. Use fluid transport on the output; the shared name does not make the pipes interchangeable.
-  purpose: 'A Change of State: React crops, water and gases; liquefy and react again to make sheet material.'
+  purpose: This Time, Liquid Ethylene — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - ethylene
   optional: false
   proof: 'Confirm: produce liquid ethylene'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: hdpe_pellet
-  goal: React substrate, liquid ethylene and oxygen into HDPE pellets. Any missing input holds the other two. Arrange the feeds so each can be traced.
-  purpose: 'Three Streams, One Pellet: React crops, water and gases; liquefy and react again to make sheet material.'
+  goal: React substrate, liquid ethylene and oxygen into HDPE pellets. Both outputs of the first reaction reunite with the oxygen saved earlier. Seeing which input runs short tells you where the upstream works need to grow.
+  purpose: The Two Outputs Reunite — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - substrate_buffer
   - liquid_ethene
-  - oxygen_feed
+  - water_and_gases
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: polymer
-  goal: Enrich three pellets into an HDPE sheet. This represents insulation and plumbing material for the rocket engine, not a plastic combustion chamber.
-  purpose: 'Gas to Sheet: React crops, water and gases; liquefy and react again to make sheet material.'
+  goal: Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber. The neighbouring rod order uses the same pellet stock.
+  purpose: HDPE for the Engine — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - hdpe_pellet
   optional: false
   proof: item observation
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: The useful output or choice is its own reward.
 - key: pellet_customer
   goal: 'An optional order: make HDPE rods for building or further crafting. A second pellet customer changes how you divide the intermediate stock.'
-  purpose: 'Another Customer for Pellets: React crops, water and gases; liquefy and react again to make sheet material.'
+  purpose: Pellets into Rods — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - hdpe_pellet
   optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: balanced_run
-  goal: Dispatch sheets and replenish them while watching all three final inputs and both initial outputs. Fix the first shortage or blockage. A larger tank alone
-    only delays it.
-  purpose: 'Beyond the First Tankful: React crops, water and gases; liquefy and react again to make sheet material.'
+  reward_role: The useful output or choice is its own reward.
+- key: polymer_supply
+  goal: Send sheets to the engine workshop, then let production resume. Check where a full substrate store or oxygen outlet stops the line; clear the outlet and restart this non-radioactive process. A factory that recovers is more useful than one fast reactor.
+  purpose: The Reactor After Collection — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
   prerequisites:
   - polymer
   optional: true
-  proof: 'Confirm: improve a bottleneck during replenishment'
-  reward_role: Small food, decoration or convenience; no progression parts.
-- key: crop_replenishment
-  goal: Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate.
-  purpose: 'The Field’s Loading Bay: React crops, water and gases; liquefy and react again to make sheet material.'
-  prerequisites:
-  - biofuel
-  optional: true
-  proof: 'Confirm: replenish biofuel inputs from harvests'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'Confirm: collect sheets, clear a backed-up output and resume production'
+  reward_role: The useful output or choice is its own reward.

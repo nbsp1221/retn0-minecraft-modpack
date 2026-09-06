@@ -1,125 +1,78 @@
 schema_version: 1
 chapter: manual_metallurgy
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Build the works from clay, then cast iron and bronze at the same table.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Build above, melt in the middle. Iron and bronze below share one casting station.
 external_quests: {}
 quests:
 - key: recognize_furnace_boundary
-  goal: Copper, tin and lead can be smelted in a furnace; geological iron, gold, silver and zinc need foundry melting and casting. Metals acquired from loot or trades
-    are also usable.
-  purpose: 'Furnaces Are Not Enough: Build the works from clay, then cast iron and bronze at the same table.'
+  goal: Copper, tin and lead can use a furnace; iron, gold, silver and zinc minerals go through the foundry. Looted and traded metals are welcome too. We need a workshop for the next ingot, not a complete collection.
+  purpose: Furnaces Are Not Enough — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites: []
   optional: true
   proof: 'Read: the first metalworking routes'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: make_fire_clay
-  goal: Combine clay balls and sand to make fire clay. You will use it for the foundry walls and your first disposable molds.
-  purpose: 'Fire Clay: Build the works from clay, then cast iron and bronze at the same table.'
+  reward_role: The useful output or choice is its own reward.
+- key: fire_refractory_bricks
+  goal: Mix clay and sand into fire clay, fire it, then assemble black fire bricks. The equipment below shares this material. A factory can start with dirt, provided the walls can take the heat.
+  purpose: Walls for the Heat — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: fire_refractory_bricks
-  goal: Fire the clay into fire bricks, then assemble black fire bricks. Prepare a generous batch because every foundry component uses them.
-  purpose: 'Refractory Bricks: Build the works from clay, then cast iron and bronze at the same table.'
-  prerequisites:
-  - make_fire_clay
-  optional: false
-  proof: item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: craft_foundry_controller
-  goal: Surround a furnace with fire bricks to make the foundry controller. Insert materials here and use its display to check the structure.
-  purpose: 'Controller: Build the works from clay, then cast iron and bronze at the same table.'
+  reward_role: The useful output or choice is its own reward.
+- key: hot_core
+  goal: Prepare a controller, liquid heating coils and a black foundry tank. The controller sits in the wall; coils cover the inner floor. Leave access for liquid fuel—the tank is more than a window.
+  purpose: The Hot Side — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites:
   - fire_refractory_bricks
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: craft_heating_coil
-  goal: Make a liquid heating coil. Heating coils must cover the entire inner floor of the foundry.
-  purpose: 'Heating Coil: Build the works from clay, then cast iron and bronze at the same table.'
+  proof: item observation; item observation; item observation
+  reward_role: The useful output or choice is its own reward.
+- key: casting_front
+  goal: Put a tap on the outside of the drain and a casting table directly beneath it. This is the short route from melt to mold. Arrange it so collecting an ingot does not require a tour around the hot side.
+  purpose: The Pouring Side — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites:
   - fire_refractory_bricks
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: craft_fuel_tank
-  goal: Build a black foundry tank and fill it with a liquid fuel such as lava. The foundry needs both the tank and fuel to operate.
-  purpose: 'Fuel Tank: Build the works from clay, then cast iron and bronze at the same table.'
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  proof: item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: craft_drain_and_tap
-  goal: Build a foundry drain and attach a foundry tap to its outer face. Use the tap to pour molten metal from the drain.
-  purpose: 'Drain and Tap: Build the works from clay, then cast iron and bronze at the same table.'
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  proof: item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: craft_casting_table
-  goal: Place a casting table directly below the tap. A mold on the table cools 90 mB of molten metal into one ingot.
-  purpose: 'Casting Table: Build the works from clay, then cast iron and bronze at the same table.'
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: item observation; item observation; item observation
+  reward_role: The useful output or choice is its own reward.
 - key: operate_first_foundry
-  goal: Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners
-    are optional.
-  purpose: 'Build the First Foundry: Build the works from clay, then cast iron and bronze at the same table.'
+  goal: Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
+  purpose: Fire in the Foundry — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites:
-  - craft_foundry_controller
-  - craft_heating_coil
-  - craft_fuel_tank
-  - craft_drain_and_tap
-  - craft_casting_table
+  - hot_core
+  - casting_front
   optional: false
-  proof: 'Confirm: Build the First Foundry'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'Confirm: recognize the structure, supply fuel and melt feedstock'
+  reward_role: The useful output or choice is its own reward.
 - key: stamp_consumable_mold
-  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping item remains; the mold is consumed by one cast. Start with
-    one mold.
-  purpose: 'Shape an Ingot Mold: Build the works from clay, then cast iron and bronze at the same table.'
+  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping item remains; the mold is consumed by one cast. Start with one mold.
+  purpose: An Ingot-Shaped Hollow — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites:
-  - craft_casting_table
+  - casting_front
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: cast_first_bronze
-  goal: Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
-  purpose: 'Cast Bronze: Build the works from clay, then cast iron and bronze at the same table.'
-  prerequisites:
-  - operate_first_foundry
-  - stamp_consumable_mold
-  optional: true
-  proof: item observation
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: The useful output or choice is its own reward.
 - key: hammer_iron_to_dust
   goal: Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB.
-  purpose: 'Grind Raw Iron by Hand: Build the works from clay, then cast iron and bronze at the same table.'
+  purpose: Spend Wear, Save Ore — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites: []
   optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: cast_create_entry_iron
-  goal: Cast your first iron ingot. Raw ore melts to 45 mB, dust to 90 mB; an ingot takes 90 mB. Choose extra mining or hammering.
-  purpose: 'Iron, at Last: Build the works from clay, then cast iron and bronze at the same table.'
+  goal: Cast the first iron ingot, replace the spent mold and cast the next. The mold is consumed; the stamping tool remains. Raw ore melts into 45 mB and dust into 90 mB; an ingot takes 90 mB. Choose hammering or more mining to suit the workshop.
+  purpose: The First Iron Cools — Build above, melt in the middle. Iron and bronze below share one casting station.
   prerequisites:
   - operate_first_foundry
   - stamp_consumable_mold
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: casting_shift
-  goal: Cast another item after removing the first. Replace the spent clay mold and replenish fuel. A good workshop makes the second job easier.
-  purpose: 'The Next Casting: Build the works from clay, then cast iron and bronze at the same table.'
+  proof: 'item observation; Confirm: replace the spent mold and cast the next iron ingot'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+- key: cast_first_bronze
+  goal: Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
+  purpose: 'Bronze: Three Plus One — Build above, melt in the middle. Iron and bronze below share one casting station.'
   prerequisites:
   - operate_first_foundry
   - stamp_consumable_mold
   optional: true
-  proof: 'Confirm: replace a mold and cast again'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.

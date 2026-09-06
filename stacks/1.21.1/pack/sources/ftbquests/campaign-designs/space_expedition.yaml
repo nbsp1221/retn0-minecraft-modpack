@@ -1,159 +1,127 @@
 schema_version: 1
 chapter: space_expedition
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
 external_quests:
-  steel_and_power.metal_press: 147780A85F09F9C3
-  nuclear_operations.plutonium: 38ED192F96C385DC
-  digital_chemistry.engineering_processor: 75932F27F91111CC
+  digital_chemistry.advanced_controls: 6818BC8C94D85319
+  digital_chemistry.engineering_processor: 626F84F86D345A0A
+  nuclear_operations.plutonium: 4E082107AFC9817F
   polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  digital_chemistry.advanced_controls: 730D4829EF2C607E
+  steel_and_power.metal_press: 147780A85F09F9C3
 quests:
 - key: mission_order
   goal: Place a rocket station and open its assembly recipe. Fins, nose and engine are orders for different workshops.
-  purpose: 'Rocket Orders: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  purpose: An Order for Each Workshop — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites: []
-  optional: false
+  optional: true
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: airframe
   goal: Feed steel plates to an IE metal press fitted with the plate mold. Each rocket fin takes four plates.
-  purpose: 'Fins from the Press: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  purpose: Steelworks Wings — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - steel_and_power.metal_press
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: mission_nose
-  goal: Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at
-    the rocket station.
-  purpose: 'Mission Power: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  goal: Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at the rocket station.
+  purpose: Power in the Nose — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - nuclear_operations.plutonium
   - digital_chemistry.engineering_processor
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: heavy_metal
-  goal: Use Stellaris’s heating recipe to turn iron into heavy metal. Its block is an engine input. This is the mod’s abstraction, not a new ore to hunt.
-  purpose: 'Iron, Heated Further: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: engine
-  goal: Build the engine from ultimate circuits, HDPE sheet, steel components and heavy metal. Factories from three eras meet in one part, with supply lines ready
-    for another.
-  purpose: 'An Industrial Engine: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  goal: Heat iron through the Stellaris process into heavy metal. Combine its block with ultimate circuits, HDPE sheet and steel components for the engine. A missing part sends you back to a supplier’s crate, not into another era.
+  purpose: The Engine Order — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - polymer_chemistry.polymer
   - digital_chemistry.advanced_controls
-  - heavy_metal
   optional: false
   proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: rocket
-  goal: Assemble the nose, engine, four fins and steel at the rocket station. The first foundry finally ships a spacecraft. Fuel and crew preparation belong to the
-    adjacent workshops.
-  purpose: 'A Rocket, Assembled: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  goal: Assemble the nose, engine, four fins and steel at the rocket station. The first foundry finally ships a spacecraft. Fuel and crew preparation belong to the adjacent workshops.
+  purpose: One Complete Rocket — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
-  - mission_order
   - airframe
   - mission_nose
   - engine
   optional: false
   proof: item observation
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: launch_pad
   goal: Place a launch pad and deploy the rocket. Leave room for refuelling and placing it again after retrieval. This workshop need not close after one launch.
-  purpose: 'A Place to Stand: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  purpose: A Pad Worth Keeping — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - rocket
   optional: false
   proof: 'item observation; Confirm: place the rocket on its pad'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: oil_feed
-  goal: Acquire Stellaris oil and transfer it to the refinery. Check the recipe input; another mod’s black fluid is not automatically the same oil.
-  purpose: 'Fuel Starts Underground: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  reward_role: The useful output or choice is its own reward.
+- key: suit
+  goal: Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach.
+  purpose: Keep Your Work Clothes On — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites: []
   optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: refinery
-  goal: Supply oil and power to the fuel refinery. It produces rocket fuel and diesel together. Both need somewhere to go.
-  purpose: 'One Feed, Two Fluids: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites:
-  - oil_feed
+  proof: item observation; item observation; item observation; item observation
+  reward_role: The useful output or choice is its own reward.
+- key: air_supply
+  goal: Supply water and power to the Stellaris separator. It makes liquid oxygen and hydrogen; this charging system is distinct from Mekanism’s chemical oxygen.
+  purpose: Air for the Chestplate — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
+  prerequisites: []
   optional: false
-  proof: 'item observation; Confirm: observe both refinery outputs'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'item observation; Confirm: observe both separator outputs'
+  reward_role: The useful output or choice is its own reward.
+- key: oxygen_charge
+  goal: Fill the chestplate in the separator’s oxygen output slot and wear all four suit pieces. Clear the hydrogen outlet too. Each traveller must check oxygen and supplies; a team quest tick does not refill a friend’s suit.
+  purpose: Wear It, Fill It, Check It — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
+  prerequisites:
+  - suit
+  - air_supply
+  optional: false
+  proof: 'Confirm: check every traveller’s worn suit and filled chestplate'
+  reward_role: The useful output or choice is its own reward.
+- key: refinery
+  goal: Supply Stellaris oil and power to its fuel refinery. Rocket fuel and diesel emerge together. Another mod’s equally black liquid is not necessarily the same feedstock. There is a reason to leave room for two output tanks.
+  purpose: One Oil Feed, Two Outlets — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
+  prerequisites: []
+  optional: false
+  proof: 'item observation; Confirm: feed the correct oil to the refinery and produce both outputs'
+  reward_role: The useful output or choice is its own reward.
+- key: propellant
+  goal: Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet space.
+  purpose: Rocket Fuel — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
+  prerequisites:
+  - refinery
+  optional: false
+  proof: item observation
+  reward_role: The useful output or choice is its own reward.
 - key: diesel_outlet
   goal: Extract diesel separately; it is not fuel for the basic rocket. Use a compatible consumer or sufficient storage to keep rocket-fuel production moving.
-  purpose: 'The Other Product: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  purpose: The Other Tank — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - refinery
   optional: false
   proof: 'item observation; Confirm: extract diesel separately'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: propellant
-  goal: Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet
-    space.
-  purpose: 'Two Outlets at the Refinery: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites:
-  - refinery
-  optional: false
-  proof: item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: fuel_reserve
-  goal: Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another
-    shipment.
-  purpose: 'Set Aside the Return Fuel: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  goal: Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another shipment.
+  purpose: The Refinery After a Shipment — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - propellant
   - diesel_outlet
   optional: true
   proof: 'Confirm: withdraw departure fuel and replenish the store'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: suit
-  goal: Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach.
-  purpose: 'Workwear You Keep On: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites: []
-  optional: false
-  proof: item observation; item observation; item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: air_supply
-  goal: Supply water and power to the Stellaris separator. It makes liquid oxygen and hydrogen; this charging system is distinct from Mekanism’s chemical oxygen.
-  purpose: 'Breathing Is a Supply Job: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites: []
-  optional: false
-  proof: 'item observation; Confirm: observe both separator outputs'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: oxygen_charge
-  goal: Charge the chestplate in the separator’s oxygen output slot. Keep hydrogen moving too. Each wearer has their own oxygen reserve.
-  purpose: 'Air in the Chestplate: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites:
-  - suit
-  - air_supply
-  optional: false
-  proof: 'Confirm: charge the chestplate with oxygen'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: ground_rehearsal
-  goal: Rehearse wearing the equipment and retrieving supplies on Earth. A shared quest completion does not charge a teammate’s chestplate. Check each person’s oxygen,
-    tools and food.
-  purpose: 'Rehearse on the Ground: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
-  prerequisites:
-  - oxygen_charge
-  optional: true
-  proof: 'Confirm: each traveler checks equipment, charge and supplies'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: departure
-  goal: Fuel the installed engine and check the actual route cost. A short lunar round trip and an expedition to another world are both valid. Choose a destination
-    in the next chapter.
-  purpose: 'When the Factory Looks Up: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  goal: Load fuel compatible with the installed engine and check the cost to your destination. Pack oxygen, food, tools and fuel for after landing. Choose a Moon round trip or another planetary route in the next chapter. This factory has made a rocket—and the ability to ship again.
+  purpose: Choose the Next Route — Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
   prerequisites:
   - launch_pad
   - propellant
   - oxygen_charge
   optional: false
   proof: 'Confirm: check fuel and departure equipment'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.

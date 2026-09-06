@@ -1,96 +1,84 @@
 schema_version: 1
 chapter: freight_network
-entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
-exit: Build the route you need. Neither railway is a condition for reaching space.
+entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
+exit: Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
 external_quests: {}
 quests:
 - key: route_survey
-  goal: Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a
-    prerequisite for building a rocket.
-  purpose: 'A Destination before a Track: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building a rocket.
+  purpose: Find the Customer First — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites: []
   optional: true
   proof: 'Confirm: A Destination before a Track'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: local_train
-  goal: Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
-  purpose: 'The Factory Shuttle: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: Build Create stations and a train, then travel between two stops. Test stopping and turning with an empty train first. One driver is enough cargo for this test; loading comes after the station work below.
+  purpose: A Shuttle That Can Run — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites: []
   optional: true
-  proof: 'item observation; item observation; Confirm: The Factory Shuttle'
-  reward_role: 'No reward: the output or new capability is the result.'
+  proof: 'item observation; Confirm: run a train between two stops and back'
+  reward_role: The useful output or choice is its own reward.
 - key: loading_depot
-  goal: Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store;
-    the train should leave when its waiting condition is satisfied.
-  purpose: 'The Station Does the Work: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave when its waiting condition is satisfied.
+  purpose: Arrival Is Half a Delivery — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites:
   - local_train
   optional: true
   proof: 'item observation; Confirm: loading, waiting and unloading on the branch line'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
+- key: cargo_customer
+  goal: Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time.
+  purpose: Materials on a Schedule — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  prerequisites:
+  - loading_depot
+  optional: true
+  proof: 'item observation; Confirm: supply a customer machine with automatically scheduled cargo'
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: rail_workshop
-  goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling,
-    plate rolling and the steam hammer.
-  purpose: 'The Rail Workshop: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer.
+  purpose: The Rail Workshop — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites: []
   optional: true
   proof: item observation; item observation
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: rolling_and_casting
   goal: Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
-  purpose: 'Cast, Roll, Finish: Build the route you need. Neither railway is a condition for reaching space.'
+  purpose: Cast, Roll, Finish — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites:
   - rail_workshop
   optional: true
   proof: 'item observation; item observation; Confirm: Cast, Roll and Finish'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
+- key: commission_train
+  goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
+  purpose: Build What Will Carry It — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  prerequisites:
+  - rail_workshop
+  optional: true
+  proof: 'item observation; Confirm: A Locomotive Is Not a Delivery'
+  reward_role: The useful output or choice is its own reward.
 - key: mainline
-  goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test
-    it with empty stock.
-  purpose: 'A Freight Route: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
+  purpose: A Freight Route — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites:
   - rolling_and_casting
   optional: true
   proof: 'item observation; Confirm: A Route for the Load'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: commission_train
-  goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
-  purpose: 'Couple the Train: Build the route you need. Neither railway is a condition for reaching space.'
-  prerequisites:
-  - mainline
-  optional: true
-  proof: 'item observation; Confirm: A Locomotive Is Not a Delivery'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
 - key: freight_service
   goal: Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
-  purpose: 'Freight Delivered: Build the route you need. Neither railway is a condition for reaching space.'
+  purpose: First Delivery to the Works — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites:
+  - mainline
   - commission_train
   optional: true
   proof: 'Confirm: This Load Builds the Next Factory'
-  reward_role: Small food, decoration or convenience; no progression parts.
+  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
 - key: return_load
-  goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an
-    empty return is fine.'
-  purpose: 'Make the Return Trip Count: Build the route you need. Neither railway is a condition for reaching space.'
+  goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
+  purpose: Make the Return Trip Count — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
   prerequisites:
   - commission_train
   optional: true
   proof: 'Confirm: a return load is received and used'
-  reward_role: 'No reward: the output or new capability is the result.'
-- key: scheduled_delivery
-  goal: Give a Create train a schedule between loading and unloading stations. Match waiting conditions to cargo work. An empty train arriving on time is not a delivery.
-  purpose: 'Without a Driver: Build the route you need. Neither railway is a condition for reaching space.'
-  prerequisites:
-  - loading_depot
-  optional: true
-  proof: 'item observation; Confirm: run a scheduled freight round trip'
-  reward_role: Small food, decoration or convenience; no progression parts.
-- key: cargo_customer
-  goal: Connect unloaded cargo to its consuming machine. Observe the stock needed between deliveries and fix a full station that leaves the factory hungry.
-  purpose: 'The Station Ends at a Machine: Build the route you need. Neither railway is a condition for reaching space.'
-  prerequisites:
-  - scheduled_delivery
-  optional: true
-  proof: 'Confirm: feed delivered cargo to its consuming machine'
-  reward_role: 'No reward: the output or new capability is the result.'
+  reward_role: The useful output or choice is its own reward.
