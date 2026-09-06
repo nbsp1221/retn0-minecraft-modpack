@@ -1,35 +1,31 @@
 schema_version: 1
 chapter: campaign_briefing
-entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
-exit: The upper row suggests an industrial route; lower rows show optional projects and destinations. Map icons are shortcuts, not additional completion requirements.
+entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
+exit: Read downward for the suggested eras. Lines show real prerequisites, circles mark optional investments, and large hexagons mark joins and achievements.
 external_quests:
-  create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
-  digital_chemistry.chemical_orders: 71279875EB66EA4B
-  digital_chemistry.polymer: 14E7FAE4FF2323A9
-  freight_network.freight_service: 02C15580A6D6080D
   manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
-  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  create_ore_beneficiation.return_to_foundry: 10FE10970AF541A1
+  steel_and_power.works_online: 16CEC8735E222895
+  power_grid.grid_load: 365F0E72493186B2
+  digital_chemistry.component_orders: 37826E9145B4B4DF
+  factory_network.shared_orders: 1426B93833EDC74F
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
   nuclear_operations.plutonium: 38ED192F96C385DC
-  planetary_logistics.home: 1350F7AA52E6D25B
+  space_expedition.departure: 36D251DBD679CEC3
+  planetary_logistics.moon: 66C745A7B10FA166
   planetary_logistics.mars: 056FD772D4894196
-  planetary_logistics.mercury: 383E1ABAC9CACD64
   planetary_logistics.venus: 27B5A34F2D1BB688
-  space_expedition.moon: 66C745A7B10FA166
-  space_expedition.rocket: 7BD9E0EEF7834684
-  steel_and_power.metal_press: 147780A85F09F9C3
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  freight_network.cargo_customer: 53328302C81BD38C
+  planetary_logistics.home: 1350F7AA52E6D25B
   planetary_logistics.supply_cycle: 77FC5EE36151B313
 quests:
 - key: departure_brief
-  goal: One day this workshop will build a spacecraft. For now, it starts with clay and a few pieces of iron. Melt metal, borrow a little rotation, then connect wires
-    and pipes until your factories can build a rocket.
-  purpose: The upper map follows industry, the middle offers factory projects, and the bottom opens expedition destinations. Click an icon to visit its quest. Inside
-    chapters, small squares mark parts and processes, large hexagons mark working systems, and circles mark projects to choose when useful. Working alone? Build the
-    next machine while the last one runs. In a team, agree on the goods and the receiving chest before dividing the work. Build a railway when a recurring cargo gives
-    it a job. Once in space, your equipment, fuel and plans decide where to stay or travel next. Item tasks check possession without taking the goods. Confirm tasks
-    record tests you perform yourself; the questbook cannot automatically verify connected pipes or sustained operation. Shared completion does not fill each traveler’s
-    oxygen tank. Use EMI for ingredients, Ponder for moving machinery and the mod manuals for structures. Check the outlet, too. A surprisingly common factory problem
-    is being too full to work.
+  goal: This is the story of a clay-and-ore workshop learning to ship a rocket. Earlier factories keep supplying later ones. Build alone or divide workshops with
+    friends.
+  purpose: 'From Clay to Orbit: Read downward for the suggested eras. Lines show real prerequisites, circles mark optional investments, and large hexagons mark joins
+    and achievements.'
   prerequisites: []
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'Read: the mission and what quests detect'
+  reward_role: 'No reward: the output or new capability is the result.'

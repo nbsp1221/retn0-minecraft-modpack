@@ -1,12 +1,12 @@
 name = "retn0 Minecraft Modpack"
 author = "retn0"
-version = "0.2.0-rc4"
+version = "0.2.0-rc5"
 pack-format = "packwiz:1.1.0"
 
 [index]
 file = "index.toml"
 hash-format = "sha256"
-hash = "619a765f9f4113fabe6451ec3c008c766344d1c8df97bae1e8daf72e6763daee"
+hash = "88d4461f5dc2d0f08625f9d330ea3ca0ca74022fd003c05b9166fcaafb6451c1"
 
 [versions]
 minecraft = "1.21.1"

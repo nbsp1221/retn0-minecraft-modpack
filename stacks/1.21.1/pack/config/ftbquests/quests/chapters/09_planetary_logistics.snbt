@@ -1,17 +1,33 @@
 {
 	id: "5117CC95E28C96C8"
 	group: "2000000000000001"
-	order_index: 7
+	order_index: 10
 	filename: "09_planetary_logistics"
 	icon: {
-		id: "stellaris:mercury_stone"
+		id: "stellaris:rocket"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [
 		{
-			x: -1.95d
+			x: -6.0d
+			y: 0.0d
+			id: "66C745A7B10FA166"
+			shape: "octagon"
+			size: 1.5d
+			icon: {
+				id: "stellaris:moon_stone"
+			}
+			dependencies: ["7BD9E0EEF7834684"]
+			tasks: [{
+				id: "32A3432160B0596B"
+				type: "dimension"
+				dimension: "stellaris:moon"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
 			y: 0.0d
 			id: "056FD772D4894196"
 			shape: "hexagon"
@@ -28,44 +44,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.95d
-			y: 2.6d
-			id: "3593546127C0C7E0"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "stellaris:tharsite_ingot"
-			}
-			optional: true
-			dependencies: ["056FD772D4894196"]
-			tasks: [
-				{
-					id: "3F852EF02911AC36"
-					type: "item"
-					item: {
-						id: "stellaris:tharsite_ingot"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "62A51215FD7254C5"
-					type: "item"
-					item: {
-						id: "stellaris:t1_tank"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "43C4113A9024EAF2"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 1.95d
+			x: 2.0d
 			y: 0.0d
 			id: "27B5A34F2D1BB688"
 			shape: "hexagon"
@@ -82,35 +61,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.95d
-			y: 2.6d
-			id: "23E33B551A8C97A8"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "stellaris:corronium_ingot"
-			}
-			optional: true
-			dependencies: ["27B5A34F2D1BB688"]
-			tasks: [
-				{
-					id: "5D856F38781661E0"
-					type: "item"
-					item: {
-						id: "stellaris:corronium_ingot"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "311596EB7F5367B8"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 5.85d
+			x: 6.0d
 			y: 0.0d
 			id: "383E1ABAC9CACD64"
 			shape: "hexagon"
@@ -127,8 +78,168 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.85d
-			y: 2.6d
+			x: -6.0d
+			y: 2.0d
+			id: "1516EA78CBF36B9A"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:desh_ingot"
+			}
+			optional: true
+			dependencies: ["66C745A7B10FA166"]
+			tasks: [{
+				id: "3B2A01F7419D6108"
+				type: "item"
+				item: {
+					id: "stellaris:desh_ingot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: 4.0d
+			id: "594CD94392482F77"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "stellaris:big_fuel_tank_upgrade"
+			}
+			optional: true
+			dependencies: ["1516EA78CBF36B9A"]
+			tasks: [{
+				id: "7517BECD07E7860C"
+				type: "item"
+				item: {
+					id: "stellaris:big_fuel_tank_upgrade"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 2.0d
+			id: "59C3147E1CC122F5"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:tharsite_ingot"
+			}
+			optional: true
+			dependencies: ["056FD772D4894196"]
+			tasks: [{
+				id: "5E755F93DDF95ACE"
+				type: "item"
+				item: {
+					id: "stellaris:tharsite_ingot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 4.0d
+			id: "35500E82464BEB54"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:fluid_cell"
+			}
+			optional: true
+			dependencies: ["59C3147E1CC122F5"]
+			tasks: [{
+				id: "10B163CFA8F60D38"
+				type: "item"
+				item: {
+					id: "stellaris:fluid_cell"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 6.0d
+			id: "3593546127C0C7E0"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "stellaris:tharsite_ingot"
+			}
+			optional: true
+			dependencies: ["35500E82464BEB54"]
+			tasks: [
+				{
+					id: "0A5D4B50C79D2C0E"
+					type: "item"
+					item: {
+						id: "stellaris:t1_tank"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6B7997143D9AD163"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 2.0d
+			id: "23E33B551A8C97A8"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "stellaris:corronium_ingot"
+			}
+			optional: true
+			dependencies: ["27B5A34F2D1BB688"]
+			tasks: [{
+				id: "29E9951455FB40E4"
+				type: "item"
+				item: {
+					id: "stellaris:corronium_ingot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 2.0d
+			id: "39B8EA07D88071B6"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:solerium"
+			}
+			optional: true
+			dependencies: ["383E1ABAC9CACD64"]
+			tasks: [{
+				id: "5DB21768C675BA94"
+				type: "item"
+				item: {
+					id: "stellaris:solerium"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 4.0d
 			id: "13588063931178E0"
 			shape: "circle"
 			size: 1.0d
@@ -136,19 +247,10 @@
 				id: "stellaris:solerium"
 			}
 			optional: true
-			dependencies: ["383E1ABAC9CACD64"]
+			dependencies: ["39B8EA07D88071B6"]
 			tasks: [
 				{
-					id: "33D380A55CC624B0"
-					type: "item"
-					item: {
-						id: "stellaris:solerium"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "2254941AAC9482B0"
+					id: "080D45BB99FD8457"
 					type: "item"
 					item: {
 						id: "stellaris:t2_bank"
@@ -157,15 +259,143 @@
 					count: 1L
 				}
 				{
-					id: "0854039C22DD0D2E"
+					id: "11554B6C8979A72B"
 					type: "checkmark"
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: -2.6d
-			y: 5.85d
+			x: -9.0d
+			y: 3.0d
+			id: "064EB65704F22DB7"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "minecraft:grass_block"
+			}
+			optional: true
+			dependencies: ["66C745A7B10FA166"]
+			progression_mode: "linear"
+			tasks: [
+				{
+					id: "415253E2891AAB6D"
+					type: "dimension"
+					dimension: "minecraft:overworld"
+				}
+				{
+					id: "04BBD3D966F15890"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "2BD5BA011A5D14E7"
+				type: "item"
+				item: {
+					id: "minecraft:blue_banner"
+					count: 1
+				}
+				count: 1
+			}]
+		}
+		{
+			x: 3.0d
+			y: 9.0d
+			id: "7AC4D96AAC71F5B8"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:t1_bank"
+			}
+			optional: true
+			dependencies: [
+				"66C745A7B10FA166"
+				"056FD772D4894196"
+				"27B5A34F2D1BB688"
+				"383E1ABAC9CACD64"
+			]
+			dependency_requirement: "one_completed"
+			hide_dependency_lines: true
+			tasks: [{
+				id: "39D9640BD9B4DBA6"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 11.0d
+			id: "2D8D6957C3EAF68F"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:oxygen_distributor"
+			}
+			optional: true
+			dependencies: ["7AC4D96AAC71F5B8"]
+			tasks: [
+				{
+					id: "6A0CCBF595ACCEF1"
+					type: "item"
+					item: {
+						id: "stellaris:oxygen_distributor"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3CD5190769CD85AF"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 11.0d
+			id: "489B34269BFB76B1"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "stellaris:fuel_bucket"
+			}
+			optional: true
+			dependencies: ["7AC4D96AAC71F5B8"]
+			tasks: [{
+				id: "6507168882542B37"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 13.0d
+			id: "77FC5EE36151B313"
+			shape: "circle"
+			size: 1.5d
+			icon: {
+				id: "stellaris:oxygen_distributor"
+			}
+			optional: true
+			dependencies: ["489B34269BFB76B1"]
+			hide_dependency_lines: false
+			tasks: [{
+				id: "456187F6CC751025"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "48C46839078A93C5"
+				type: "item"
+				item: {
+					id: "minecraft:orange_banner"
+					count: 1
+				}
+				count: 1
+			}]
+		}
+		{
+			x: -4.0d
+			y: 11.0d
 			id: "1350F7AA52E6D25B"
 			shape: "circle"
 			size: 1.8d
@@ -180,8 +410,8 @@
 				"383E1ABAC9CACD64"
 			]
 			dependency_requirement: "one_completed"
-			progression_mode: "linear"
 			hide_dependency_lines: true
+			progression_mode: "linear"
 			tasks: [
 				{
 					id: "7F58B4B6C424E238"
@@ -203,77 +433,27 @@
 				count: 1
 			}]
 		}
-		{
-			x: 4.55d
-			y: 5.85d
-			id: "77FC5EE36151B313"
-			shape: "circle"
-			size: 1.5d
-			icon: {
-				id: "stellaris:oxygen_distributor"
-			}
-			optional: true
-			dependencies: [
-				"66C745A7B10FA166"
-				"056FD772D4894196"
-				"27B5A34F2D1BB688"
-				"383E1ABAC9CACD64"
-			]
-			dependency_requirement: "one_completed"
-			hide_dependency_lines: true
-			tasks: [{
-				id: "456187F6CC751025"
-				type: "checkmark"
-			}]
-			rewards: [{
-				id: "48C46839078A93C5"
-				type: "item"
-				item: {
-					id: "minecraft:orange_banner"
-					count: 1
-				}
-				count: 1
-			}]
-		}
-	]
-	quest_links: [
-		{
-			id: "2A712FEA7C414A49"
-			linked_quest: "66C745A7B10FA166"
-			x: -5.85d
-			y: 0.0d
-			shape: "hexagon"
-			size: 1.5d
-		}
-		{
-			id: "21F5FF5EC55217C8"
-			linked_quest: "12E80C4C4D1E9A66"
-			x: -5.85d
-			y: 2.6d
-			shape: "circle"
-			size: 1.0d
-		}
 	]
 	images: [
 		{
-			x: 0.975d
-			y: 4.55d
-			width: 13.0d
-			height: 0.9d
+			x: 0.0d
+			y: -2.0d
+			width: 12.0d
+			height: 1.0d
 			rotation: 0.0d
-			id: "19B712C3580C9A5C"
+			id: "6E89D8B2545FF3C0"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: 0.0d
-			y: -1.3d
-			width: 13.0d
-			height: 0.9d
+			x: 2.0d
+			y: 7.5d
+			width: 12.0d
+			height: 1.0d
 			rotation: 0.0d
-			id: "3F2459AF027369A9"
+			id: "65E1FD4B2D10FE0C"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true

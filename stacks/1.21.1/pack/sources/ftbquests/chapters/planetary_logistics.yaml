@@ -3,31 +3,56 @@ namespace: retn0-minecraft-modpack
 locales:
 - ko_kr
 - en_us
-external_quests:
-  space_expedition.moon: 66C745A7B10FA166
-  space_expedition.rocket: 7BD9E0EEF7834684
-  space_expedition.moon_depot: 12E80C4C4D1E9A66
 chapter:
   key: planetary_logistics
   filename: 09_planetary_logistics
   group: '2000000000000001'
-  order_index: 7
+  order_index: 10
   icon:
-    id: stellaris:mercury_stone
-  default_quest_shape: square
-  fields:
-    progression_mode: flexible
+    id: stellaris:rocket
   title:
-    ko_kr: 내가 고르는 원정
-    en_us: Expeditions of Your Choosing
+    ko_kr: 10 · 항로는 우리가 정한다
+    en_us: 10 · We Choose the Route
   description:
-    ko_kr: 목적지는 연료·장비·이번 원정의 목적에 맞춰 고르세요. 도착 아래의 현지 사업과 귀환은 다음 행성의 게이트가 아닙니다.
-    en_us: Choose destinations for your fuel, equipment and purpose. Local projects and homecoming do not gate the next planet.
+    ko_kr: 방문·귀환·거점 유지가 함께 열립니다. 네 목적지를 차례대로 끝낼 필요는 없습니다.
+    en_us: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.
+  default_quest_shape: square
   quests:
+  - key: moon
+    position:
+    - -6
+    - 0
+    title:
+      ko_kr: 가까운 목적지 · 달
+      en_us: 'Nearby: the Moon'
+    icon:
+      id: stellaris:moon_stone
+    description:
+      ko_kr:
+      - 로켓으로 달에 도착하세요. 가까운 거리에서 산소 소모와 로켓 회수·재배치를 익힐 수 있어 첫 비행으로 권합니다. 화성이나 금성을 먼저 방문했어도 괜찮습니다.
+      - ''
+      - 착륙지를 표시한 뒤 지금 할 일을 고르세요. 가져온 보급품으로 돌아가거나 다음 목적지로 떠날 수 있고, 오래 머무를 생각이면 기지를 지을 수 있습니다.
+      en_us:
+      - Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first
+        is fine.
+      - ''
+      - Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
+    dependencies:
+    - quest: space_expedition.rocket
+    tasks:
+    - key: arrival
+      type: dimension
+      fields:
+        dimension: stellaris:moon
+      id: 32A3432160B0596B
+    rewards: []
+    shape: octagon
+    size: 1.5
+    id: 66C745A7B10FA166
   - key: mars
     position:
-    - -1.95
-    - 0.0
+    - -2
+    - 0
     title:
       ko_kr: 화성으로 향하는 보급선
       en_us: A Route to Mars
@@ -53,58 +78,10 @@ chapter:
     rewards: []
     shape: hexagon
     size: 1.5
-  - key: mars_materials
-    position:
-    - -1.95
-    - 2.6
-    title:
-      ko_kr: 현지 자원을 생산에 넣기
-      en_us: Put Local Resources to Work
-    icon:
-      id: stellaris:tharsite_ingot
-    description:
-      ko_kr:
-      - 화성의 타사이트를 주괴로 만들고, 유체 셀을 거쳐 Stellaris 저장 탱크를 제작하세요. 산소와 연료를 서로 다른 저장고에 두고 재급유를 시험합니다.
-      - ''
-      - 화성의 작업은 다음 원정의 보급 용량을 늘리는 것입니다. 광산에서 얻을 품목과 지구에서 가져올 품목을 나누면 모든 공장을 행성마다 복제할 필요가 없습니다.
-      en_us:
-      - Process Martian tharsite into ingots, then make a fluid cell and a Stellaris storage tank. Give oxygen and fuel separate stores and test refueling.
-      - ''
-      - Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on every
-        planet.
-    dependencies:
-    - quest: mars
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:tharsite_ingot
-          count: 1
-        count: 1
-    - key: part_2
-      type: item
-      fields:
-        item:
-          id: stellaris:t1_tank
-          count: 1
-        count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 현지 자원을 생산에 넣기'
-        en_us: 'Confirm: Put Local Resources to Work'
-    rewards: []
-    shape: circle
-    size: 1.0
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
   - key: venus
     position:
-    - 1.95
-    - 0.0
+    - 2
+    - 0
     title:
       ko_kr: 금성 탐사
       en_us: The Venus Expedition
@@ -129,52 +106,10 @@ chapter:
     rewards: []
     shape: hexagon
     size: 1.5
-  - key: venus_materials
-    position:
-    - 1.95
-    - 2.6
-    title:
-      ko_kr: 한 상자로 다시 세우는 기지
-      en_us: A Base from the Crates
-    icon:
-      id: stellaris:corronium_ingot
-    description:
-      ko_kr:
-      - 코로늄 주괴를 지질 표본으로 남기고, 계속 방문할 가치가 있다면 가져온 전력·산소 충전·연료 설비를 금성에 다시 세워 보세요. 이곳은 선택하는 현장 사업입니다.
-      - ''
-      - 충전과 재급유를 실제로 시험하고 빠뜨린 부품을 다음 보급 상자에 넣으세요. 코로늄 표본은 탐사의 기록입니다. 새 노선에 꼭 필요한 자원이라고 생각해 무리하게 캐 갈 필요는 없습니다.
-      en_us:
-      - Keep a corronium ingot as a geological sample. If you intend to return, redeploy carried power, oxygen-filling and fuel equipment on Venus. This is an optional
-        field project.
-      - ''
-      - Actually recharge and refuel, then add missing parts to the next supply crate. Corronium is a record of the expedition here; there is no need to mine a large
-        shipment for the next route.
-    dependencies:
-    - quest: venus
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:corronium_ingot
-          count: 1
-        count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 표본 가공과 현지 보급 설비 재설치'
-        en_us: 'Confirm: process a sample and redeploy working supplies'
-    rewards: []
-    shape: circle
-    size: 1.0
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
   - key: mercury
     position:
-    - 5.85
-    - 0.0
+    - 6
+    - 0
     title:
       ko_kr: 수성까지
       en_us: All the Way to Mercury
@@ -201,46 +136,62 @@ chapter:
     rewards: []
     shape: hexagon
     size: 1.5
-  - key: mercury_materials
+  - key: desh
     position:
-    - 5.85
-    - 2.6
+    - -6
+    - 2
     title:
-      ko_kr: 태양 가까이의 전력 저장
-      en_us: Power Storage near the Sun
+      ko_kr: 달의 첫 주괴
+      en_us: The Moon’s First Ingot
     icon:
-      id: stellaris:solerium
+      id: stellaris:desh_ingot
     description:
       ko_kr:
-      - 수성의 솔레륨으로 Stellaris 에너지 저장고를 한 단계 올리고 충전 설비에 연결하세요. 현지에 둘지 지구 공장에 가져갈지는 여러분의 선택입니다.
-      - ''
-      - 발전기가 멈춘 동안 저장 전력으로 필요한 기계를 돌려 보세요. 저장고는 에너지를 만들지 않으므로 실제 부하와 충전 수단을 함께 마련해야 합니다.
+      - 달의 데시를 제련하세요. 더 큰 연료 탱크를 만드는 재료입니다. 짧은 방문이라면 가지고 온 연료로 떠나도 됩니다.
       en_us:
-      - Use Mercurian solerium to upgrade a Stellaris energy bank and connect it to a charging setup. Keep it locally or take it to the Earth factory as you prefer.
-      - ''
-      - Run a needed machine from stored energy while generation is stopped. A bank does not produce energy; give it a real load and a way to recharge.
+      - Smelt lunar desh for a larger fuel tank. A short visit can still depart using fuel you brought along.
+    tasks:
+    - key: desh_ingot
+      type: item
+      fields:
+        item:
+          id: stellaris:desh_ingot
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
     dependencies:
-    - quest: mercury
+    - quest: moon
+  - key: desh_tank
+    position:
+    - -6
+    - 4
+    title:
+      ko_kr: 연료를 더 싣는 선택
+      en_us: Carry More Fuel
+    icon:
+      id: stellaris:big_fuel_tank_upgrade
+    description:
+      ko_kr:
+      - 달의 데시로 대형 연료 탱크 업그레이드를 만들면 5,000mB를 실을 수 있습니다. 중간 급유를 줄이거나 긴 직항을 계획할 때 투자하세요.
+      - ''
+      - 공간이 늘어도 연료는 채워야 합니다. 업그레이드를 장착한 뒤 출발지와 목적지 사이의 소모량, 착륙 후 쓸 연료를 함께 계산하세요.
+      en_us:
+      - A large fuel tank upgrade made with lunar desh carries 5,000 mB. Invest when you want fewer fuel stops or a longer direct flight.
+      - ''
+      - More room still needs filling. After fitting the upgrade, check the fuel for this leg and the supply you will need after landing.
+    dependencies:
+    - quest: desh
     tasks:
     - key: part_1
       type: item
       fields:
         item:
-          id: stellaris:solerium
+          id: stellaris:big_fuel_tank_upgrade
           count: 1
         count: 1
-    - key: energy_bank
-      type: item
-      fields:
-        item:
-          id: stellaris:t2_bank
-          count: 1
-        count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 마지막 착륙지의 작업장'
-        en_us: 'Confirm: A Workshop at the Last Landing'
+      id: 7517BECD07E7860C
     rewards: []
     shape: circle
     size: 1.0
@@ -248,32 +199,390 @@ chapter:
     subtitle:
       ko_kr: 선택 프로젝트
       en_us: Optional project
+    id: 594CD94392482F77
+  - key: tharsite
+    position:
+    - -2
+    - 2
+    title:
+      ko_kr: 붉은 땅의 저장 재료
+      en_us: Storage from Red Soil
+    icon:
+      id: stellaris:tharsite_ingot
+    description:
+      ko_kr:
+      - 화성의 타사이트를 주괴로 만드세요. 다음 유체 셀과 탱크에 쓰입니다. 지구에서 들고 온 강철도 다시 쓸 차례입니다.
+      en_us:
+      - Smelt Martian tharsite. It feeds fluid cells and tanks, joined by steel brought from Earth.
+    tasks:
+    - key: tharsite_ingot
+      type: item
+      fields:
+        item:
+          id: stellaris:tharsite_ingot
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: mars
+  - key: fluid_cell
+    position:
+    - -2
+    - 4
+    title:
+      ko_kr: 액체를 담을 속
+      en_us: Inside the Tank
+    icon:
+      id: stellaris:fluid_cell
+    description:
+      ko_kr:
+      - 타사이트·강철·양동이로 유체 셀을 만드세요. 현지 광물과 기존 제철소의 산출물이 함께 저장 용량을 만듭니다.
+      en_us:
+      - Build a fluid cell from tharsite, steel and a bucket. Local ore and the old steelworks jointly provide storage capacity.
+    tasks:
+    - key: fluid_cell
+      type: item
+      fields:
+        item:
+          id: stellaris:fluid_cell
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: tharsite
+  - key: mars_materials
+    position:
+    - -2
+    - 6
+    title:
+      ko_kr: 현지 자원을 생산에 넣기
+      en_us: Put Local Resources to Work
+    icon:
+      id: stellaris:tharsite_ingot
+    description:
+      ko_kr:
+      - 유체 셀로 탱크를 만들고 필요한 액체 하나의 저장·출고를 시험하세요. 산소와 연료에는 각각 별도 탱크를 씁니다.
+      en_us:
+      - Build a tank around the fluid cell and test storing and dispensing one needed fluid. Oxygen and fuel need separate tanks.
+    dependencies:
+    - quest: fluid_cell
+    tasks:
+    - key: t1_tank
+      type: item
+      fields:
+        item:
+          id: stellaris:t1_tank
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 탱크 저장과 출고'
+        en_us: 'Confirm: store and dispense fluid'
+    rewards: []
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  - key: venus_materials
+    position:
+    - 2
+    - 2
+    title:
+      ko_kr: 금성의 표본
+      en_us: A Venusian Sample
+    icon:
+      id: stellaris:corronium_ingot
+    description:
+      ko_kr:
+      - 금성의 코로늄을 주괴로 만들어 표본으로 남기세요. 이 재료가 다음 행성 입장권은 아닙니다. 여기서 더 할 일이 있다면 아래의 공통 거점 작업을 골라 보세요.
+      en_us:
+      - Smelt Venusian corronium as a geological sample. It is not a ticket to another world. If you have more work here, choose a shared outpost project below.
+    dependencies:
+    - quest: venus
+    tasks:
+    - key: corronium_ingot
+      type: item
+      fields:
+        item:
+          id: stellaris:corronium_ingot
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  - key: solerium
+    position:
+    - 6
+    - 2
+    title:
+      ko_kr: 가까운 태양의 광물
+      en_us: A Mineral near the Sun
+    icon:
+      id: stellaris:solerium
+    description:
+      ko_kr:
+      - 수성의 솔레륨을 가공하세요. 발전기가 아니라 더 큰 저장고에 쓰이는 재료입니다. 공급과 비축은 서로 다른 문제입니다.
+      en_us:
+      - Process Mercurian solerium. It expands energy storage rather than generating energy; supply and reserves solve different problems.
+    tasks:
+    - key: solerium
+      type: item
+      fields:
+        item:
+          id: stellaris:solerium
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: mercury
+  - key: mercury_materials
+    position:
+    - 6
+    - 4
+    title:
+      ko_kr: 더 큰 전력 저장고
+      en_us: A Larger Energy Bank
+    icon:
+      id: stellaris:solerium
+    description:
+      ko_kr:
+      - 솔레륨과 기존 저장고로 T2 에너지 저장고를 만들고 충·방전을 시험하세요. 지구나 현지 중 필요한 곳에서 사용하면 됩니다.
+      en_us:
+      - Upgrade an existing bank with solerium to T2, then test charging and discharge. Use it on Earth or locally, wherever it is useful.
+    dependencies:
+    - quest: solerium
+    tasks:
+    - key: t2_bank
+      type: item
+      fields:
+        item:
+          id: stellaris:t2_bank
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 저장고 충전과 방전'
+        en_us: 'Confirm: charge and discharge the bank'
+    rewards: []
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  - key: moon_return
+    position:
+    - -9
+    - 3
+    title:
+      ko_kr: 달에서 돌아오는 길
+      en_us: Home from the Moon
+    icon:
+      id: minecraft:grass_block
+    description:
+      ko_kr:
+      - 달에서 귀환에 필요한 연료와 산소를 마련하고 지구로 돌아오세요. 짧은 왕복에는 현지 기지나 대형 탱크가 필요하지 않습니다. 가져온 연료로 재급유해도 됩니다.
+      - ''
+      - 이 귀환은 선택하는 시험 비행입니다. 달에서 기지를 짓거나 바로 다른 행성으로 가는 길도 열려 있습니다. 실제 비행 가능 여부는 출발지·목적지·연료 잔량과 장비를 확인하세요.
+      en_us:
+      - Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried
+        supplies if needed.
+      - ''
+      - This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination,
+        fuel remaining and equipment for each leg.
+    dependencies:
+    - quest: moon
+    tasks:
+    - key: arrival
+      type: dimension
+      fields:
+        dimension: minecraft:overworld
+      id: 415253E2891AAB6D
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 가까울 때 귀환을 연습'
+        en_us: 'Confirm: Rehearse the Return Nearby'
+      id: 04BBD3D966F15890
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blue_banner
+          count: 1
+        count: 1
+      title:
+        ko_kr: 달 기지의 깃발
+        en_us: A flag for the lunar depot
+      id: 2BD5BA011A5D14E7
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+    fields:
+      progression_mode: linear
+    id: 064EB65704F22DB7
+  - key: outpost_power
+    position:
+    - 3
+    - 9
+    title:
+      ko_kr: 멀리서도 켜지는 작업대
+      en_us: A Powered Bench Far Away
+    icon:
+      id: stellaris:t1_bank
+    description:
+      ko_kr:
+      - 계속 쓸 외계 거점 하나에 전원과 작업 공간을 마련하세요. 설비가 있는 지역에 머물러 실제로 기계를 돌려 봅니다. 행성마다 공장을 복제할 필요는 없습니다.
+      en_us:
+      - Provide power and workspace at one outpost you intend to reuse. Stay in the loaded area and run a machine. You need not duplicate a factory on every world.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 외계 거점의 기계에 전력 공급'
+        en_us: 'Confirm: power a machine at an off-world outpost'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: moon
+    - quest: mars
+    - quest: venus
+    - quest: mercury
+    fields:
+      dependency_requirement: one_completed
+      hide_dependency_lines: true
+  - key: habitat
+    position:
+    - 5
+    - 11
+    title:
+      ko_kr: 헬멧을 벗기 전에
+      en_us: Before Removing the Helmet
+    icon:
+      id: stellaris:oxygen_distributor
+    description:
+      ko_kr:
+      - 닫힌 거주 공간과 산소 분배기를 준비하고 실제 산소 상태를 확인하세요. 장비를 소유하는 것과 방 안에서 숨쉴 수 있는 것은 다른 일입니다.
+      en_us:
+      - Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
+    tasks:
+    - key: oxygen_distributor
+      type: item
+      fields:
+        item:
+          id: stellaris:oxygen_distributor
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 거주 공간의 산소 공급'
+        en_us: 'Confirm: verify the habitat’s oxygen supply'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: outpost_power
+  - key: outpost_refuel
+    position:
+    - 1
+    - 11
+    title:
+      ko_kr: 다음 출발을 위한 선반
+      en_us: Ready for Another Departure
+    icon:
+      id: stellaris:fuel_bucket
+    description:
+      ko_kr:
+      - 거점에 다음 항로용 연료와 산소 충전 수단을 마련하세요. 현지 생산이나 운송 중 실제로 유지할 수 있는 방식을 쓰고, 한번 사용한 뒤 보충해 봅니다.
+      en_us:
+      - Provide fuel and oxygen charging for the next leg. Use local production or transport you can maintain; consume some supplies and replenish them.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 거점 보급 사용 후 보충'
+        en_us: 'Confirm: replenish used outpost supplies'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: outpost_power
+  - key: supply_cycle
+    position:
+    - 3
+    - 13
+    title:
+      ko_kr: 다음 교대조가 도착할 때
+      en_us: Ready for the Next Shift
+    description:
+      ko_kr:
+      - 운영한 거점에 다음 사람이 쓸 보급품과 위치·빠진 품목을 남기세요. 혼자라면 미래의 자신이 다음 교대조입니다. 현지에서 계속 일하거나 다음 항로로 떠나도 됩니다.
+      en_us:
+      - Leave supplies, location and missing-item notes for the next shift at your working outpost. Solo players have a future self to hand over to. Stay or take
+        another route.
+    icon:
+      id: stellaris:oxygen_distributor
+    shape: circle
+    size: 1.5
+    optional: true
+    fields:
+      hide_dependency_lines: false
+    dependencies:
+    - quest: outpost_refuel
+    tasks:
+    - key: outpost_cycle
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 거점에서 보급품 사용·재충전·다음 작업 준비'
+        en_us: 'Confirm: use and replenish outpost supplies for the next job'
+    rewards:
+    - key: outpost_marker
+      type: item
+      fields:
+        item:
+          id: minecraft:orange_banner
+          count: 1
+        count: 1
+      title:
+        ko_kr: 새 작업장의 깃발
+        en_us: A Flag for the New Workshop
   - key: home
     position:
-    - -2.6
-    - 5.85
+    - -4
+    - 11
     title:
-      ko_kr: 귀환, 그리고 계속 도는 공장
-      en_us: Home, Factories Running
+      ko_kr: 귀환과 재출고
+      en_us: Home and Resupplied
     icon:
       id: minecraft:compass
     description:
       ko_kr:
-      - 달·화성·금성·수성 중 한 곳 이상을 방문한 뒤 지구로 돌아와 보급망을 다시 가동해 보세요. 모든 행성의 기지나 표본을 모을 필요는 없습니다. 실제로 다녀온 원정과 다음에 필요한 물자를 정합니다.
-      - ''
-      - 짧은 탐사도, 여러 행성을 거친 긴 여정도 하나의 완결된 원정입니다. 돌아온 공장이 다음 보급품을 만들어 준다면 그 공장은 계속 살아갈 이유를 얻었습니다. 팀이라면 아직 밖에 있는 동료의 계획도 확인하세요.
-      - ''
-      - 다음에는 더 멀리 갈 수도, 남겨 둔 기지를 키울 수도 있습니다. 처음 구운 내화 벽돌 하나를 기념으로 남기는 일은 어떤가요.
+      - 어느 외계 목적지에서든 지구로 돌아와 필요한 보급품을 다시 출고하세요. 모든 거점을 완성할 필요는 없습니다. 돌아오지 않고 계속 원정해도 다른 작업은 잠기지 않습니다.
       en_us:
-      - After visiting at least one of the Moon, Mars, Venus or Mercury, return to Earth and put the supply network back to work. You need not collect every sample
-        or build on every planet. Name the expedition you actually made and the supplies you need next.
-      - ''
-      - A short survey and a journey through several planets can each be a complete expedition. If the factory makes the next supplies, it has a continuing purpose.
-        In a team, check the plans of anyone still away.
-      - ''
-      - Next time you might travel farther or expand a base you left behind. Perhaps keep one of those first refractory bricks to remember where it began.
+      - Return to Earth from any off-world destination and dispatch the supplies you need next. No complete set of bases is required, and staying out does not lock
+        other work.
     dependencies:
-    - quest: space_expedition.moon
+    - quest: moon
     - quest: mars
     - quest: venus
     - quest: mercury
@@ -302,107 +611,42 @@ chapter:
     size: 1.8
     fields:
       dependency_requirement: one_completed
-      progression_mode: linear
       hide_dependency_lines: true
+      progression_mode: linear
     optional: true
     subtitle:
       ko_kr: 선택 프로젝트
       en_us: Optional project
-  - key: supply_cycle
-    position:
-    - 4.55
-    - 5.85
-    title:
-      ko_kr: 다음 교대조가 도착할 때
-      en_us: Ready for the Next Shift
-    description:
-      ko_kr:
-      - 계속 쓰고 싶은 외계 거점 하나를 골라 산소 충전, 전력, 연료와 작업 공간을 갖추세요. 가져온 비축품으로 작업한 뒤, 줄어든 보급품을 현지 생산이나 운송으로 다시 채웁니다.
-      - ''
-      - 시험 중에는 설비가 있는 지역에 머물러 실제 생산과 소비를 지켜보세요. 다음 원정에 필요한 만큼 회복되면 보급 상자에 빠진 품목과 기지 위치를 남겨 다른 사람도 이어 쓸 수 있게 합니다. 혼자라면 미래의 자신이 다음 교대조입니다.
-      - ''
-      - 행성을 전부 방문하거나 지구로 귀환할 필요는 없습니다. 이 기지가 광산, 중간 급유소, 새 공장 중 어떤 일을 맡을지 정하세요. 오래 남을 이유는 그 일에서 생깁니다.
-      en_us:
-      - Choose an off-world outpost worth keeping. Provide oxygen charging, power, fuel and a work area. Work from its stores, then replace the supplies through local
-        production or transport.
-      - ''
-      - Stay in the loaded area during the test and watch actual consumption and production. Once supplies recover enough for the next expedition, leave the location
-        and missing supply items for the next operator. Playing solo? Your future self is the next shift.
-      - ''
-      - You need neither every destination nor a return to Earth. Decide whether this outpost is a mine, fuel stop or new factory. Its job gives you a reason to stay.
-    icon:
-      id: stellaris:oxygen_distributor
-    shape: circle
-    size: 1.5
-    optional: true
-    fields:
-      dependency_requirement: one_completed
-      hide_dependency_lines: true
-    dependencies:
-    - quest: space_expedition.moon
-    - quest: mars
-    - quest: venus
-    - quest: mercury
-    tasks:
-    - key: outpost_cycle
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 거점에서 보급품 사용·재충전·다음 작업 준비'
-        en_us: 'Confirm: use and replenish outpost supplies for the next job'
-    rewards:
-    - key: outpost_marker
-      type: item
-      fields:
-        item:
-          id: minecraft:orange_banner
-          count: 1
-        count: 1
-      title:
-        ko_kr: 새 작업장의 깃발
-        en_us: A Flag for the New Workshop
   images:
-  - key: return_choice
+  - key: role_0
     position:
-    - 0.975
-    - 4.55
+    - 0
+    - -2
     size:
-    - 13.0
-    - 0.9
+    - 12
+    - 1
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 한 곳을 다녀왔다면 · 돌아갈 공장 또는 남을 거점
-      en_us: After any destination · a factory to return to, an outpost to keep
+      ko_kr: 네 목적지 · 정해진 방문 순서 없음
+      en_us: FOUR DESTINATIONS · NO FIXED ITINERARY
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: field_projects
+  - key: role_1
     position:
-    - 0.0
-    - -1.3
+    - 2
+    - 7.5
     size:
-    - 13.0
-    - 0.9
+    - 12
+    - 1
     image: ftbquests:textures/gui/alert.png
     title:
-      ko_kr: 목적지는 자유롭게 · 아래는 선택 현지 사업
-      en_us: Choose a destination · optional local projects below
+      ko_kr: 어디든 한 곳을 방문하면 · 귀환과 현지 작업
+      en_us: AFTER ANY VISIT · HOME OR OUTPOST WORK
     fields:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  quest_links:
-  - key: moon
-    quest: space_expedition.moon
-    position:
-    - -5.85
-    - 0.0
-    shape: hexagon
-    size: 1.5
-  - key: lunar_base
-    quest: space_expedition.moon_depot
-    position:
-    - -5.85
-    - 2.6
-    shape: circle
-    size: 1
+external_quests:
+  space_expedition.rocket: 7BD9E0EEF7834684

@@ -3,36 +3,25 @@ namespace: retn0-minecraft-modpack
 locales:
 - ko_kr
 - en_us
-external_quests:
-  digital_chemistry.advanced_controls: 730D4829EF2C607E
-  digital_chemistry.polymer: 14E7FAE4FF2323A9
-  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
-  nuclear_operations.plutonium: 38ED192F96C385DC
-  planetary_logistics.mars: 056FD772D4894196
-  planetary_logistics.mercury: 383E1ABAC9CACD64
-  planetary_logistics.venus: 27B5A34F2D1BB688
-  steel_and_power.metal_press: 147780A85F09F9C3
 chapter:
   key: space_expedition
   filename: 07_space_expedition
   group: '2000000000000001'
-  order_index: 6
+  order_index: 9
   icon:
     id: stellaris:rocket
-  default_quest_shape: square
-  fields:
-    progression_mode: flexible
   title:
-    ko_kr: 로켓 제작과 첫 항로
-    en_us: Rocket Works and First Routes
+    ko_kr: 9 · 지상의 마지막 조립
+    en_us: 9 · Final Assembly on Earth
   description:
-    ko_kr: 부품 제작과 생명 유지 준비를 병행하세요. 달은 가까운 시험 목적지이며, 기지·귀환·다음 원정은 서로 다른 선택입니다.
-    en_us: Build spacecraft parts alongside life support. The Moon is a nearby test destination; a base, a return and further travel are separate choices.
+    ko_kr: 강철 날개·핵전원 기수·고분자 엔진을 조립하고, 연료와 생명 유지를 따로 준비합니다.
+    en_us: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.
+  default_quest_shape: square
   quests:
   - key: mission_order
     position:
-    - -1.3
-    - -3.9
+    - 1
+    - -3
     title:
       ko_kr: 우주선 공장의 주문서
       en_us: Rocket Orders
@@ -59,45 +48,343 @@ chapter:
     rewards: []
     shape: hexagon
     size: 1.1
-  - key: air_supply
+  - key: airframe
     position:
-    - -5.2
-    - -3.9
+    - -4
+    - 0
     title:
-      ko_kr: 숨도 공장에서 준비한다
-      en_us: Breathing Is a Supply Job
+      ko_kr: 프레스에서 날개로
+      en_us: Pressed Fins
     icon:
-      id: stellaris:water_separator
+      id: stellaris:rocket_fin
     description:
       ko_kr:
-      - Stellaris 물 분리기에서 물을 산소와 수소로 나누세요. 산소 출력 슬롯에 우주복 흉갑을 넣어 충전하고, 수소도 나갈 곳을 마련하세요.
+      - 판 금형을 장착한 IE 금속 프레스에 강철판을 넣어 로켓 날개를 만드세요. 날개 하나에 강철판 네 장이 들어갑니다.
       - ''
-      - 여기서는 Stellaris의 액체 산소를 씁니다. Mekanism의 기체 산소 탱크를 가득 채웠더라도 이 충전 설비는 따로 준비해야 합니다.
+      - 핵연료 공장이 돌아가는 동안 제철소에서 맡을 수 있는 주문입니다. 완성한 날개는 로켓 작업대 옆 부품함에 모아 두세요.
       en_us:
-      - Split water into oxygen and hydrogen in the Stellaris water separator. Charge the suit chestplate in its oxygen output slot and give hydrogen an outlet too.
+      - Feed steel plates to an IE metal press fitted with the plate mold. Each rocket fin takes four plates.
       - ''
-      - This equipment uses Stellaris liquid oxygen. A full tank of Mekanism chemical oxygen does not replace this charging setup.
-    dependencies: []
+      - This is a job the steelworks can fill while the nuclear plant runs. Store the finished fins beside the rocket station.
+    dependencies:
+    - quest: steel_and_power.metal_press
     tasks:
     - key: part_1
       type: item
       fields:
         item:
-          id: stellaris:water_separator
+          id: stellaris:rocket_fin
           count: 1
-        count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 숨도 공장에서 준비한다'
-        en_us: 'Confirm: Breathing Is a Supply Job'
+        count: 4
     rewards: []
     shape: square
     size: 1.0
+  - key: mission_nose
+    position:
+    - -1
+    - 0
+    title:
+      ko_kr: 임무 전원의 기수
+      en_us: The Powered Nose
+    description:
+      ko_kr:
+      - 엔지니어링 프로세서와 플루토늄 펠릿을 강철판·납판으로 감싸 기수를 만드세요. 제철소에서 만든 날개와 이곳의 임무 전원이 로켓 작업대에서 만납니다.
+      - ''
+      - 납과 펠릿은 차폐된 임무 전원을 나타냅니다. 폐기물을 펠릿으로 바꾸는 동안 날개와 엔진을 따로 준비해 두면 조립할 때 기다릴 일이 줄어듭니다.
+      en_us:
+      - Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at
+        the rocket station.
+      - ''
+      - Lead and pellets represent a shielded mission power source. Prepare wings and engines while waste becomes pellets, so the assembly bench spends less time
+        waiting.
+    icon:
+      id: stellaris:rocket_nose_cone
+    shape: square
+    size: 1.0
+    tasks:
+    - key: part_2
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_nose_cone
+          count: 1
+        count: 1
+      id: 00C45910C2DB79BB
+    dependencies:
+    - quest: nuclear_operations.plutonium
+    - quest: digital_chemistry.engineering_processor
+  - key: heavy_metal
+    position:
+    - 4
+    - -4
+    title:
+      ko_kr: 열을 더 받은 철
+      en_us: Iron, Heated Further
+    icon:
+      id: stellaris:heavy_metal_ingot
+    description:
+      ko_kr:
+      - Stellaris의 가열 레시피로 철을 중금속으로 가공하세요. 중금속 블록은 엔진의 재료입니다. 이 팩이 사용하는 모드의 추상화이며 별도의 새 광석을 찾는 단계가 아닙니다.
+      en_us:
+      - Use Stellaris’s heating recipe to turn iron into heavy metal. Its block is an engine input. This is the mod’s abstraction, not a new ore to hunt.
+    tasks:
+    - key: heavy_metal_ingot
+      type: item
+      fields:
+        item:
+          id: stellaris:heavy_metal_ingot
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+  - key: engine
+    position:
+    - 4
+    - 0
+    title:
+      ko_kr: 공장들이 만나는 엔진
+      en_us: An Industrial Engine
+    icon:
+      id: stellaris:rocket_engine
+    description:
+      ko_kr:
+      - 최종 회로·HDPE 시트·강철 부품·중금속 블록으로 엔진을 만드세요. 세 시대의 공장이 한 부품에서 만납니다. 두 번째 엔진이 필요해져도 다시 만들 수 있는 공급선이 남습니다.
+      en_us:
+      - Build the engine from ultimate circuits, HDPE sheet, steel components and heavy metal. Factories from three eras meet in one part, with supply lines ready
+        for another.
+    dependencies:
+    - quest: polymer_chemistry.polymer
+    - quest: digital_chemistry.advanced_controls
+    - quest: heavy_metal
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_engine
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1.0
+  - key: rocket
+    position:
+    - 0
+    - 3
+    title:
+      ko_kr: 부품이 아닌 우주선
+      en_us: A Rocket, Assembled
+    icon:
+      id: stellaris:rocket
+    description:
+      ko_kr:
+      - 작업대에서 기수·엔진·날개 네 개와 강철로 로켓을 조립하세요. 첫 제련소가 드디어 우주선 한 대를 출하합니다. 연료와 탑승 준비는 옆의 두 작업장에서 맡습니다.
+      en_us:
+      - Assemble the nose, engine, four fins and steel at the rocket station. The first foundry finally ships a spacecraft. Fuel and crew preparation belong to the
+        adjacent workshops.
+    dependencies:
+    - quest: mission_order
+    - quest: airframe
+    - quest: mission_nose
+    - quest: engine
+    tasks:
+    - key: rocket
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket
+          count: 1
+        count: 1
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:golden_carrot
+          count: 1
+        count: 8
+    shape: hexagon
+    size: 1.7
+  - key: launch_pad
+    position:
+    - 0
+    - 5
+    title:
+      ko_kr: 로켓이 서 있을 자리
+      en_us: A Place to Stand
+    icon:
+      id: stellaris:rocket_launch_pad
+    description:
+      ko_kr:
+      - 발사대를 놓고 로켓을 배치하세요. 회수 뒤 다시 세울 자리와 급유 공간도 남깁니다. 이 공장은 발사 한 번으로 철거할 필요가 없습니다.
+      en_us:
+      - Place a launch pad and deploy the rocket. Leave room for refuelling and placing it again after retrieval. This workshop need not close after one launch.
+    tasks:
+    - key: rocket_launch_pad
+      type: item
+      fields:
+        item:
+          id: stellaris:rocket_launch_pad
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 발사대에 로켓 배치'
+        en_us: 'Confirm: place the rocket on its pad'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: rocket
+  - key: oil_feed
+    position:
+    - 7
+    - -4
+    title:
+      ko_kr: 연료는 땅에서 온다
+      en_us: Fuel Starts Underground
+    icon:
+      id: stellaris:oil_bucket
+    description:
+      ko_kr:
+      - Stellaris 원유를 확보해 정제기로 옮기세요. 다른 모드의 비슷한 검은 액체를 같은 원유로 생각하지 말고 레시피 입력을 확인합니다.
+      en_us:
+      - Acquire Stellaris oil and transfer it to the refinery. Check the recipe input; another mod’s black fluid is not automatically the same oil.
+    tasks:
+    - key: oil_bucket
+      type: item
+      fields:
+        item:
+          id: stellaris:oil_bucket
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+  - key: refinery
+    position:
+    - 7
+    - -2
+    title:
+      ko_kr: 한 입력, 두 액체
+      en_us: One Feed, Two Fluids
+    icon:
+      id: stellaris:fuel_refinery
+    description:
+      ko_kr:
+      - 연료 정제기에 전력과 원유를 공급하세요. 로켓 연료와 디젤이 함께 나옵니다. 둘 다 나갈 곳이 필요합니다.
+      en_us:
+      - Supply oil and power to the fuel refinery. It produces rocket fuel and diesel together. Both need somewhere to go.
+    tasks:
+    - key: fuel_refinery
+      type: item
+      fields:
+        item:
+          id: stellaris:fuel_refinery
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 정제기의 두 출력 확인'
+        en_us: 'Confirm: observe both refinery outputs'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: oil_feed
+  - key: diesel_outlet
+    position:
+    - 9
+    - 0
+    title:
+      ko_kr: 디젤 배출
+      en_us: Diesel Out
+    icon:
+      id: stellaris:diesel_bucket
+    description:
+      ko_kr:
+      - 디젤을 별도 저장고로 빼세요. 기본 로켓에는 넣지 않습니다. 호환되는 소비처를 쓰거나 저장 여유를 마련해 연료 출하가 막히지 않게 하세요.
+      en_us:
+      - Extract diesel separately; it is not fuel for the basic rocket. Use a compatible consumer or sufficient storage to keep rocket-fuel production moving.
+    tasks:
+    - key: diesel_bucket
+      type: item
+      fields:
+        item:
+          id: stellaris:diesel_bucket
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 디젤을 별도로 배출'
+        en_us: 'Confirm: extract diesel separately'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: refinery
+  - key: propellant
+    position:
+    - 7
+    - 2
+    title:
+      ko_kr: 로켓 연료
+      en_us: Rocket Fuel
+    icon:
+      id: stellaris:fuel_refinery
+    description:
+      ko_kr:
+      - 정제기에서 로켓 연료를 꺼내세요. 출력 이름과 장착 엔진의 허용 연료를 맞춥니다. 양동이를 채운 뒤 정제기가 계속 일할 출구 여유도 확인하세요.
+      en_us:
+      - Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet
+        space.
+    dependencies:
+    - quest: refinery
+    tasks:
+    - key: fuel_bucket
+      type: item
+      fields:
+        item:
+          id: stellaris:fuel_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1.0
+  - key: fuel_reserve
+    position:
+    - 7
+    - 5
+    title:
+      ko_kr: 돌아올 몫은 따로
+      en_us: Set Aside the Return Fuel
+    icon:
+      id: stellaris:fuel_bucket
+    shape: circle
+    size: 1.0
+    description:
+      ko_kr:
+      - 출발용 연료를 꺼낸 뒤 같은 양을 다시 생산하세요. 귀환용 비축분은 따로 남깁니다. 디젤 출구가 찼다면 그쪽부터 비워야 두 번째 출하가 옵니다.
+      en_us:
+      - Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another
+        shipment.
+    dependencies:
+    - quest: propellant
+    - quest: diesel_outlet
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 출발용 연료를 꺼내고 저장고 재보충'
+        en_us: 'Confirm: withdraw departure fuel and replenish the store'
+    rewards: []
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: suit
     position:
-    - -7.15
-    - -1.3
+    - -8
+    - -2
     title:
       ko_kr: 벗으면 안 되는 작업복
       en_us: Workwear You Keep On
@@ -145,353 +432,66 @@ chapter:
     rewards: []
     shape: square
     size: 1.0
-  - key: propellant
+  - key: air_supply
     position:
-    - 7.8
-    - -1.3
+    - -6
+    - -4
     title:
-      ko_kr: 연료와 부산물의 두 출구
-      en_us: Two Outlets at the Refinery
+      ko_kr: 물에서 산소로
+      en_us: Water to Oxygen
     icon:
-      id: stellaris:fuel_refinery
+      id: stellaris:water_separator
     description:
       ko_kr:
-      - Stellaris 원유를 연료 정제기에 공급해 로켓 연료와 디젤을 생산하세요. 에너지와 두 액체의 저장·배출 경로를 마련하고 연료 양동이를 채우세요.
-      - ''
-      - 디젤은 기본 로켓의 추진제가 아닙니다. 연료 종류를 확인하고 반복 원정에 필요한 보급 저장고를 두세요.
+      - Stellaris 물 분리기에 물과 전력을 공급하세요. 이 설비는 액체 산소와 수소를 만듭니다. Mekanism의 기체 산소와는 충전 계통이 다릅니다.
       en_us:
-      - Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
-      - ''
-      - Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
+      - Supply water and power to the Stellaris separator. It makes liquid oxygen and hydrogen; this charging system is distinct from Mekanism’s chemical oxygen.
     dependencies: []
     tasks:
-    - key: part_1
+    - key: water_separator
       type: item
       fields:
         item:
-          id: stellaris:fuel_bucket
+          id: stellaris:water_separator
           count: 1
         count: 1
-    - key: commission
+    - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 연료와 부산물의 두 출구'
-        en_us: 'Confirm: Two Outlets at the Refinery'
+        ko_kr: '직접 확인: 물 분리기의 두 출력 확인'
+        en_us: 'Confirm: observe both separator outputs'
     rewards: []
     shape: square
     size: 1.0
-  - key: airframe
+  - key: oxygen_charge
     position:
-    - 1.3
-    - -3.9
+    - -6
+    - 0
     title:
-      ko_kr: 날개는 프레스에서
-      en_us: Fins from the Press
+      ko_kr: 흉갑 안의 공기
+      en_us: Suit Oxygen
     icon:
-      id: stellaris:rocket_fin
+      id: stellaris:space_suit_chestplate
     description:
       ko_kr:
-      - 판 금형을 장착한 IE 금속 프레스에 강철판을 넣어 로켓 날개를 만드세요. 날개 하나에 강철판 네 장이 들어갑니다.
-      - ''
-      - 핵연료 공장이 돌아가는 동안 제철소에서 맡을 수 있는 주문입니다. 완성한 날개는 로켓 작업대 옆 부품함에 모아 두세요.
+      - 물 분리기의 산소 출력 슬롯에서 흉갑을 충전하세요. 수소 출구도 비워 분리가 멈추지 않게 합니다. 입을 사람마다 산소 잔량이 따로 있습니다.
       en_us:
-      - Feed steel plates to an IE metal press fitted with the plate mold. Each rocket fin takes four plates.
-      - ''
-      - This is a job the steelworks can fill while the nuclear plant runs. Store the finished fins beside the rocket station.
-    dependencies:
-    - quest: steel_and_power.metal_press
+      - Charge the chestplate in the separator’s oxygen output slot. Keep hydrogen moving too. Each wearer has their own oxygen reserve.
     tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:rocket_fin
-          count: 1
-        count: 4
-    rewards: []
-    shape: square
-    size: 1.0
-  - key: mission_nose
-    position:
-    - 3.9
-    - -3.9
-    title:
-      ko_kr: 항로를 맡길 기수
-      en_us: Mission Power
-    description:
-      ko_kr:
-      - 엔지니어링 프로세서와 플루토늄 펠릿을 강철판·납판으로 감싸 기수를 만드세요. 제철소에서 만든 날개와 이곳의 임무 전원이 로켓 작업대에서 만납니다.
-      - ''
-      - 납과 펠릿은 차폐된 임무 전원을 나타냅니다. 폐기물을 펠릿으로 바꾸는 동안 날개와 엔진을 따로 준비해 두면 조립할 때 기다릴 일이 줄어듭니다.
-      en_us:
-      - Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at
-        the rocket station.
-      - ''
-      - Lead and pellets represent a shielded mission power source. Prepare wings and engines while waste becomes pellets, so the assembly bench spends less time
-        waiting.
-    icon:
-      id: stellaris:rocket_nose_cone
-    shape: square
-    size: 1.0
-    tasks:
-    - key: part_2
-      type: item
-      fields:
-        item:
-          id: stellaris:rocket_nose_cone
-          count: 1
-        count: 1
-      id: 00C45910C2DB79BB
-    dependencies:
-    - quest: nuclear_operations.plutonium
-    - quest: digital_chemistry.processor_workshop
-  - key: engine
-    position:
-    - 6.5
-    - -3.9
-    title:
-      ko_kr: 공장들이 만나는 엔진
-      en_us: An Industrial Engine
-    icon:
-      id: stellaris:rocket_engine
-    description:
-      ko_kr:
-      - 최종 제어 회로, HDPE 시트, 강철 기계 부품과 중금속 블록으로 로켓 엔진을 조립하세요. 중금속은 Stellaris의 기존 가열 경로로 만듭니다.
-      - ''
-      - 반복 원정이나 추가 로켓이 필요해지면 회로와 플라스틱의 재생산을 준비하세요. 첫 엔진을 만드는 동안 모든 공급을 자동화할 필요는 없습니다.
-      en_us:
-      - Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating
-        route for heavy metal.
-      - ''
-      - Prepare repeated circuit and plastic supply when further rockets are needed. Every supplier need not be automated before the first engine.
-    dependencies:
-    - quest: digital_chemistry.polymer
-    - quest: digital_chemistry.advanced_controls
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:rocket_engine
-          count: 1
-        count: 1
-    rewards: []
-    shape: square
-    size: 1.0
-  - key: rocket
-    position:
-    - 2.6
-    - -1.3
-    title:
-      ko_kr: 부품이 아닌 우주선
-      en_us: A Rocket, Assembled
-    icon:
-      id: stellaris:rocket
-    description:
-      ko_kr:
-      - 작업대에 모은 부품과 강철로 로켓을 조립하고 발사대에 올리세요. 첫 제련소가 드디어 우주선 한 대를 출하합니다.
-      - ''
-      - 출발 전에는 탑승자마다 우주복·산소를 확인하고 장착 엔진에 맞는 연료를 넣으세요. 기본 탱크는 3,000mB입니다. 아래에서 짧은 달 비행을 고르거나, 원정 지도에서 다른 항로의 거리와 보급을 확인하세요.
-      en_us:
-      - Assemble the collected parts and steel into a rocket and place it on the launch pad. Your first foundry has finally shipped a spacecraft.
-      - ''
-      - Before departure, each traveler checks their suit and oxygen, then loads fuel compatible with the fitted engine. The basic tank holds 3,000 mB. Choose a short
-        lunar flight below or check distances and supplies for another route on the expedition map.
-    dependencies:
-    - quest: mission_order
-    - quest: airframe
-    - quest: mission_nose
-    - quest: engine
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:rocket
-          count: 1
-        count: 1
-    - key: part_2
-      type: item
-      fields:
-        item:
-          id: stellaris:rocket_launch_pad
-          count: 1
-        count: 1
-    - key: commission
+    - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 완성 로켓과 발사대 준비'
-        en_us: 'Confirm: complete rocket and launch pad prepared'
-    rewards:
-    - key: supplies
-      type: item
-      fields:
-        item:
-          id: minecraft:golden_carrot
-          count: 1
-        count: 8
-    shape: hexagon
-    size: 1.7
-  - key: moon
-    position:
-    - 2.6
-    - 1.95
-    title:
-      ko_kr: 가까운 목적지 · 달
-      en_us: 'Nearby: the Moon'
-    icon:
-      id: stellaris:moon_stone
-    description:
-      ko_kr:
-      - 로켓으로 달에 도착하세요. 가까운 거리에서 산소 소모와 로켓 회수·재배치를 익힐 수 있어 첫 비행으로 권합니다. 화성이나 금성을 먼저 방문했어도 괜찮습니다.
-      - ''
-      - 착륙지를 표시한 뒤 지금 할 일을 고르세요. 가져온 보급품으로 돌아가거나 다음 목적지로 떠날 수 있고, 오래 머무를 생각이면 기지를 지을 수 있습니다.
-      en_us:
-      - Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first
-        is fine.
-      - ''
-      - Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
-    dependencies:
-    - quest: rocket
-    tasks:
-    - key: arrival
-      type: dimension
-      fields:
-        dimension: stellaris:moon
-    rewards: []
-    shape: octagon
-    size: 1.5
-  - key: moon_depot
-    position:
-    - 2.6
-    - 4.55
-    title:
-      ko_kr: 산소와 연료가 기다리는 곳
-      en_us: Where Air and Fuel Wait
-    icon:
-      id: stellaris:oxygen_distributor
-    description:
-      ko_kr:
-      - 달에 닫힌 거주 공간, 산소 분배기, 전력·물·산소 충전과 연료 저장고를 설치하세요. 분배기의 범위와 실제 산소 상태를 확인한 뒤 내부에서 보급을 시험하세요.
-      - ''
-      - 분배기를 소유하는 것으로 기지가 완성되지는 않습니다. 문을 닫은 상태, 재충전, 다음 출발 준비와 예비 보급품까지 직접 확인하세요.
-      en_us:
-      - Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status,
-        then test replenishment inside.
-      - ''
-      - Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
-    dependencies:
-    - quest: moon
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:oxygen_distributor
-          count: 1
-        count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 산소와 연료가 기다리는 곳'
-        en_us: 'Confirm: Where Air and Fuel Wait'
-    rewards: []
-    shape: circle
+        ko_kr: '직접 확인: 흉갑 산소 충전'
+        en_us: 'Confirm: charge the chestplate with oxygen'
+    shape: square
     size: 1.0
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
-  - key: desh_tank
-    position:
-    - 5.85
-    - 4.55
-    title:
-      ko_kr: 연료를 더 싣는 선택
-      en_us: Carry More Fuel
-    icon:
-      id: stellaris:big_fuel_tank_upgrade
-    description:
-      ko_kr:
-      - 달의 데시로 대형 연료 탱크 업그레이드를 만들면 5,000mB를 실을 수 있습니다. 중간 급유를 줄이거나 긴 직항을 계획할 때 투자하세요.
-      - ''
-      - 공간이 늘어도 연료는 채워야 합니다. 업그레이드를 장착한 뒤 출발지와 목적지 사이의 소모량, 착륙 후 쓸 연료를 함께 계산하세요.
-      en_us:
-      - A large fuel tank upgrade made with lunar desh carries 5,000 mB. Invest when you want fewer fuel stops or a longer direct flight.
-      - ''
-      - More room still needs filling. After fitting the upgrade, check the fuel for this leg and the supply you will need after landing.
     dependencies:
-    - quest: moon
-    tasks:
-    - key: part_1
-      type: item
-      fields:
-        item:
-          id: stellaris:big_fuel_tank_upgrade
-          count: 1
-        count: 1
-    rewards: []
-    shape: circle
-    size: 1.0
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
-  - key: moon_return
-    position:
-    - -0.65
-    - 4.55
-    title:
-      ko_kr: 달에서 돌아오는 길
-      en_us: Home from the Moon
-    icon:
-      id: minecraft:grass_block
-    description:
-      ko_kr:
-      - 달에서 귀환에 필요한 연료와 산소를 마련하고 지구로 돌아오세요. 짧은 왕복에는 현지 기지나 대형 탱크가 필요하지 않습니다. 가져온 연료로 재급유해도 됩니다.
-      - ''
-      - 이 귀환은 선택하는 시험 비행입니다. 달에서 기지를 짓거나 바로 다른 행성으로 가는 길도 열려 있습니다. 실제 비행 가능 여부는 출발지·목적지·연료 잔량과 장비를 확인하세요.
-      en_us:
-      - Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried
-        supplies if needed.
-      - ''
-      - This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination,
-        fuel remaining and equipment for each leg.
-    dependencies:
-    - quest: moon
-    tasks:
-    - key: arrival
-      type: dimension
-      fields:
-        dimension: minecraft:overworld
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 가까울 때 귀환을 연습'
-        en_us: 'Confirm: Rehearse the Return Nearby'
-    rewards:
-    - key: supplies
-      type: item
-      fields:
-        item:
-          id: minecraft:blue_banner
-          count: 1
-        count: 1
-      title:
-        ko_kr: 달 기지의 깃발
-        en_us: A flag for the lunar depot
-    shape: circle
-    size: 1.0
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
-    fields:
-      progression_mode: linear
+    - quest: suit
+    - quest: air_supply
   - key: ground_rehearsal
     position:
-    - -5.2
-    - 1.95
+    - -6
+    - 3
     title:
       ko_kr: 발사하지 않는 발사 연습
       en_us: Rehearse on the Ground
@@ -501,17 +501,12 @@ chapter:
     size: 1.0
     description:
       ko_kr:
-      - 선택 점검입니다. 지구에서 실제 원정 장비를 착용하고, 보급 상자에서 산소·음식·공구·예비 연료를 꺼내 다시 정리해 보세요. 돌아온 뒤 로켓에 연료를 넣는 절차도 여기서 연습할 수 있습니다.
-      - ''
-      - 팀 진행 표시가 같아도 각자의 흉갑 산소는 따로 확인해야 합니다. 체크 하나가 전원의 생명 유지 장치를 채워 주지는 않습니다.
+      - 지구에서 장비를 입고 보급품을 꺼내 보는 연습을 하세요. 팀 퀘스트가 완료돼도 동료의 흉갑까지 충전되지는 않습니다. 산소·공구·음식은 각자 확인합니다.
       en_us:
-      - 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling
-        procedure here as well.'
-      - ''
-      - Shared quest progress does not fill every traveler’s chestplate. Check each person’s oxygen separately before departure.
+      - Rehearse wearing the equipment and retrieving supplies on Earth. A shared quest completion does not charge a teammate’s chestplate. Check each person’s oxygen,
+        tools and food.
     dependencies:
-    - quest: suit
-    - quest: air_supply
+    - quest: oxygen_charge
     tasks:
     - key: commission
       type: checkmark
@@ -523,90 +518,47 @@ chapter:
     subtitle:
       ko_kr: 선택 프로젝트
       en_us: Optional project
-  - key: fuel_reserve
+  - key: departure
     position:
-    - 7.8
-    - 1.95
+    - 0
+    - 8
     title:
-      ko_kr: 돌아올 몫은 따로
-      en_us: Set Aside the Return Fuel
+      ko_kr: 공장이 하늘을 향할 때
+      en_us: When the Factory Looks Up
     icon:
-      id: stellaris:fuel_bucket
-    shape: circle
-    size: 1.0
+      id: stellaris:rocket
     description:
       ko_kr:
-      - 로켓에 넣을 연료와 귀환 때 넣을 연료를 따로 보관하세요. 정제기의 디젤 출구가 가득 찬 상태에서도 연료가 계속 나올 것이라고 기대하면 안 됩니다.
+      - 로켓에 장착 엔진용 연료를 넣고 실제 항로의 필요량을 확인하세요. 짧은 달 왕복도, 다른 행성으로 향하는 원정도 가능합니다. 다음 장에서 목적지를 고르세요.
       - ''
-      - 발사대 옆 저장고에서 출발용 용기에 연료를 옮기고, 꺼낸 만큼 다시 보충해 보세요. 귀환용 비축분은 그대로 남아 있어야 합니다. 로켓을 조립한 뒤에는 이 저장고에서 급유합니다.
+      - 완성한 로켓 옆에 여러분의 깃발을 세워도 좋겠습니다. 처음 만든 철괴가 꽤 멀리 왔네요.
       en_us:
-      - Store departure fuel separately from the fuel you will load for the return. The refinery cannot keep producing fuel indefinitely against a full diesel outlet.
+      - Fuel the installed engine and check the actual route cost. A short lunar round trip and an expedition to another world are both valid. Choose a destination
+        in the next chapter.
       - ''
-      - Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is assembled,
-        this store will supply its fuel.
-    dependencies:
-    - quest: propellant
+      - Perhaps put your own flag beside the rocket. That first iron ingot has come a long way.
     tasks:
-    - key: commission
+    - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 출발용 연료를 꺼내고 저장고 재보충'
-        en_us: 'Confirm: withdraw departure fuel and replenish the store'
-    rewards: []
-    optional: true
-    subtitle:
-      ko_kr: 선택 프로젝트
-      en_us: Optional project
-  quest_links:
-  - key: route_mars
-    quest: planetary_logistics.mars
-    position:
-    - -1.95
-    - 7.15
+        ko_kr: '직접 확인: 급유와 출발 장비 확인'
+        en_us: 'Confirm: check fuel and departure equipment'
     shape: hexagon
-    size: 1.2
-  - key: route_venus
-    quest: planetary_logistics.venus
-    position:
-    - 1.3
-    - 7.15
-    shape: hexagon
-    size: 1.2
-  - key: route_mercury
-    quest: planetary_logistics.mercury
-    position:
-    - 4.55
-    - 7.15
-    shape: hexagon
-    size: 1.2
-  images:
-  - key: first_flight
-    position:
-    - 0.0
-    - 0.65
-    size:
-    - 5.2
-    - 0.9
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 추천 첫 비행 · 달
-      en_us: Suggested first flight · Moon
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
-  - key: other_routes
-    position:
-    - 1.3
-    - 5.85
-    size:
-    - 11.7
-    - 0.9
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 다른 목적지 · 달 귀환 없이도 출발 가능
-      en_us: Other destinations · no lunar return required
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
+    size: 1.3
+    dependencies:
+    - quest: launch_pad
+    - quest: propellant
+    - quest: oxygen_charge
+    rewards:
+    - key: thanks
+      type: item
+      fields:
+        item:
+          id: minecraft:white_banner
+          count: 1
+external_quests:
+  steel_and_power.metal_press: 147780A85F09F9C3
+  nuclear_operations.plutonium: 38ED192F96C385DC
+  digital_chemistry.engineering_processor: 75932F27F91111CC
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  digital_chemistry.advanced_controls: 730D4829EF2C607E

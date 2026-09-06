@@ -1,5 +1,7 @@
 # Campaign questbook — 0.2.0-rc4
 
+Historical rc4 record. The current implementation and verification are documented in [rc5](questbook-campaign-rc5.md); the old ID-preservation approach does not constrain the rebuilt campaign.
+
 This revision turns the rc3 sandbox graph into a more legible set of workshop jobs and expeditions. It preserves the installed industrial processes and all 205 existing quest IDs, adds separate rocket-nose and sustained-outpost objectives, and retains the approved Twilight Forest and Bounty Hunter chapters. The current [product contract](product-contract.md) replaces the old hour estimates with the user's target of roughly one month of actual team play. That duration and difficulty above CABIN remain playtest targets, not conclusions from the quest count or server startup.
 
 ## Decisions from actual references

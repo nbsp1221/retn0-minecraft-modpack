@@ -1,0 +1,386 @@
+{
+	id: "5AECA806391DDB97"
+	group: "2000000000000001"
+	order_index: 6
+	filename: "05b_factory_network"
+	icon: {
+		id: "ae2:pattern_provider"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -5.0d
+			y: -3.0d
+			id: "0045B5E9A69D66E0"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:charged_certus_quartz_crystal"
+			}
+			tasks: [{
+				id: "112AE9F1A90965D4"
+				type: "item"
+				item: {
+					id: "ae2:charged_certus_quartz_crystal"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: -1.0d
+			id: "7836715B1C22DEA3"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:fluix_crystal"
+			}
+			dependencies: ["0045B5E9A69D66E0"]
+			tasks: [{
+				id: "1A2B0C276EF62E3E"
+				type: "item"
+				item: {
+					id: "ae2:fluix_crystal"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -1.0d
+			id: "07E486E077F411FC"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:energy_acceptor"
+			}
+			tasks: [{
+				id: "1C2900C83F2D1335"
+				type: "item"
+				item: {
+					id: "ae2:energy_acceptor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 1.0d
+			id: "298444847A956C2C"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:fluix_glass_cable"
+			}
+			dependencies: ["7836715B1C22DEA3"]
+			tasks: [{
+				id: "1C53E96475B104ED"
+				type: "item"
+				item: {
+					id: "ae2:fluix_glass_cable"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 3.0d
+			id: "6AE278F094AE07C3"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "ae2:storage_bus"
+			}
+			optional: true
+			dependencies: ["201AF4E7BA6AA589"]
+			tasks: [{
+				id: "31A351CF06050009"
+				type: "item"
+				item: {
+					id: "ae2:storage_bus"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 3.0d
+			id: "3F445EA3EFD2F03F"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "ae2:item_storage_cell_1k"
+			}
+			optional: true
+			dependencies: ["201AF4E7BA6AA589"]
+			tasks: [{
+				id: "60E8765907291870"
+				type: "item"
+				item: {
+					id: "ae2:item_storage_cell_1k"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 1.0d
+			id: "470F8C4ACC40F6C9"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:terminal"
+			}
+			dependencies: [
+				"07E486E077F411FC"
+				"298444847A956C2C"
+				"201AF4E7BA6AA589"
+			]
+			tasks: [
+				{
+					id: "24AE2A1BEA3312E3"
+					type: "item"
+					item: {
+						id: "ae2:terminal"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1A4B0CB2DC76BBD6"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 3.0d
+			id: "586B05C28A4F59C3"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:pattern_encoding_terminal"
+			}
+			dependencies: ["470F8C4ACC40F6C9"]
+			tasks: [{
+				id: "07C209144C6EABDE"
+				type: "item"
+				item: {
+					id: "ae2:pattern_encoding_terminal"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 5.0d
+			id: "44AD80FF83A45B52"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:1k_crafting_storage"
+			}
+			dependencies: [
+				"7CC03100E11BA917"
+				"201AF4E7BA6AA589"
+			]
+			tasks: [{
+				id: "29E039DD5DDC76FA"
+				type: "item"
+				item: {
+					id: "ae2:1k_crafting_storage"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 3.0d
+			id: "18029955D3182362"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:molecular_assembler"
+			}
+			dependencies: ["586B05C28A4F59C3"]
+			tasks: [
+				{
+					id: "52BFAD97423096BD"
+					type: "item"
+					item: {
+						id: "ae2:molecular_assembler"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4D3FFFA270E01F27"
+					type: "item"
+					item: {
+						id: "ae2:pattern_provider"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 7.0d
+			id: "7A8256374F75CD8B"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			optional: true
+			dependencies: [
+				"18029955D3182362"
+				"44AD80FF83A45B52"
+			]
+			tasks: [{
+				id: "63DAA5E73631D3D1"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 8.0d
+			id: "268ACE613EDCF83B"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			optional: true
+			dependencies: ["7A8256374F75CD8B"]
+			tasks: [{
+				id: "087278B8C210FFED"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 10.0d
+			id: "215715608CD20421"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "ae2:import_bus"
+			}
+			optional: true
+			dependencies: ["268ACE613EDCF83B"]
+			tasks: [{
+				id: "438A3F28DE01AD14"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 10.0d
+			id: "22FD20A853293533"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ae2:pattern_provider"
+			}
+			optional: true
+			dependencies: ["215715608CD20421"]
+			tasks: [{
+				id: "0D55E6C72CADA221"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "17FC02205419F4BA"
+				type: "item"
+				item: {
+					id: "minecraft:name_tag"
+					count: 1
+				}
+				count: 1
+			}]
+		}
+		{
+			x: -6.0d
+			y: 5.0d
+			id: "359B3DEEA8AC5D26"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ae2:controller"
+			}
+			optional: true
+			dependencies: ["470F8C4ACC40F6C9"]
+			dep_control_pts: {
+				470F8C4ACC40F6C9: [
+					-1.0d
+					5.0d
+					-4.0d
+					5.0d
+				]
+			}
+			tasks: [
+				{
+					id: "4FC1A0DD54E0E10F"
+					type: "item"
+					item: {
+						id: "ae2:controller"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "508CD82B96773021"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 12.0d
+			id: "1426B93833EDC74F"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "ae2:crafting_terminal"
+			}
+			optional: true
+			dependencies: ["215715608CD20421"]
+			tasks: [{
+				id: "609640C662235782"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "6FC7218839BB2EA3"
+				type: "item"
+				item: {
+					id: "minecraft:painting"
+					count: 1
+				}
+			}]
+		}
+	]
+}

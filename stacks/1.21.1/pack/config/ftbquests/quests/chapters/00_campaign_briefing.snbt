@@ -1,17 +1,16 @@
 {
 	id: "5761727DE401EC58"
 	group: "2000000000000001"
-	order_index: -1
+	order_index: 0
 	filename: "00_campaign_briefing"
 	icon: {
 		id: "minecraft:compass"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [{
-		x: -7.8d
-		y: -1.95d
+		x: 0.0d
+		y: -4.0d
 		id: "38C4C1840E4A4C33"
 		shape: "hexagon"
 		size: 1.6d
@@ -26,170 +25,178 @@
 	}]
 	quest_links: [
 		{
-			id: "2A9273F1D7D8F7D3"
+			id: "3DB94933EE4E40B1"
 			linked_quest: "433DDC33D2847B02"
-			x: -5.2d
-			y: -1.95d
+			x: -3.0d
+			y: 0.0d
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "45130C7D8DFC149E"
-			linked_quest: "6A54C26B4C23681E"
-			x: -2.6d
-			y: -1.95d
-			shape: "hexagon"
-			size: 1.3d
-		}
-		{
-			id: "5E74EE5CCFBC8121"
-			linked_quest: "147780A85F09F9C3"
+			id: "42590DE81C61CF7A"
+			linked_quest: "10FE10970AF541A1"
 			x: 0.0d
-			y: -1.95d
+			y: 0.0d
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "6CD38AE34F8E6CE6"
+			id: "427A35787118FD6E"
+			linked_quest: "16CEC8735E222895"
+			x: 3.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			id: "409C5B0D815ED11F"
+			linked_quest: "365F0E72493186B2"
+			x: -3.0d
+			y: 3.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			id: "7BE389A76D247E13"
+			linked_quest: "37826E9145B4B4DF"
+			x: 0.0d
+			y: 3.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			id: "267005C041E8C298"
+			linked_quest: "1426B93833EDC74F"
+			x: 3.0d
+			y: 3.0d
+			shape: "hexagon"
+			size: 1.0d
+		}
+		{
+			id: "322892FE2C038CF9"
 			linked_quest: "14E7FAE4FF2323A9"
-			x: 2.6d
-			y: -1.95d
+			x: -3.0d
+			y: 6.0d
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "51AD423B22DC80AF"
+			id: "1646F966762E2485"
 			linked_quest: "38ED192F96C385DC"
-			x: 5.2d
-			y: -1.95d
+			x: 0.0d
+			y: 6.0d
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "64E7E02A194A20D1"
-			linked_quest: "7BD9E0EEF7834684"
-			x: 7.8d
-			y: -1.95d
+			id: "5D6E8583673EE56C"
+			linked_quest: "36D251DBD679CEC3"
+			x: 3.0d
+			y: 6.0d
 			shape: "hexagon"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "72FF4FF05E7EBCEF"
-			linked_quest: "02C15580A6D6080D"
-			x: -5.2d
-			y: 1.3d
-			shape: "circle"
-			size: 1.3d
-		}
-		{
-			id: "00E56C29C80CC189"
-			linked_quest: "71279875EB66EA4B"
-			x: -1.95d
-			y: 1.3d
-			shape: "circle"
-			size: 1.3d
-		}
-		{
-			id: "16F3E249CCB351D3"
-			linked_quest: "1E54E6F81CC433AB"
-			x: 1.3d
-			y: 1.3d
-			shape: "circle"
-			size: 1.3d
-		}
-		{
-			id: "4D973FE00D60256A"
+			id: "7330E766C0AD638F"
 			linked_quest: "66C745A7B10FA166"
-			x: -5.2d
-			y: 4.55d
-			shape: "hexagon"
-			size: 1.3d
+			x: -4.5d
+			y: 10.0d
+			shape: "circle"
+			size: 1.0d
 		}
 		{
-			id: "63ED22F74BB0B753"
+			id: "31C9EEC2CD1FCD60"
 			linked_quest: "056FD772D4894196"
-			x: -1.95d
-			y: 4.55d
-			shape: "hexagon"
-			size: 1.3d
+			x: -1.5d
+			y: 10.0d
+			shape: "circle"
+			size: 1.0d
 		}
 		{
-			id: "76EE0D200897B993"
+			id: "6AB0001ACA53253F"
 			linked_quest: "27B5A34F2D1BB688"
-			x: 1.3d
-			y: 4.55d
-			shape: "hexagon"
-			size: 1.3d
+			x: 1.5d
+			y: 10.0d
+			shape: "circle"
+			size: 1.0d
 		}
 		{
-			id: "2BAAEDDA1008862B"
+			id: "384EAA5EDF2446BF"
 			linked_quest: "383E1ABAC9CACD64"
-			x: 4.55d
-			y: 4.55d
-			shape: "hexagon"
-			size: 1.3d
+			x: 4.5d
+			y: 10.0d
+			shape: "circle"
+			size: 1.0d
 		}
 		{
-			id: "2466E11397260B3C"
+			id: "716ECD4851DC1E41"
+			linked_quest: "53328302C81BD38C"
+			x: -4.0d
+			y: 13.0d
+			shape: "circle"
+			size: 1.0d
+		}
+		{
+			id: "67B255F75AFA88FA"
 			linked_quest: "1350F7AA52E6D25B"
-			x: -1.95d
-			y: 7.8d
+			x: 0.0d
+			y: 13.0d
 			shape: "circle"
-			size: 1.3d
+			size: 1.0d
 		}
 		{
-			id: "38F2D5C34C64D23D"
+			id: "56F6AF6D00924DE2"
 			linked_quest: "77FC5EE36151B313"
-			x: 3.25d
-			y: 7.8d
+			x: 4.0d
+			y: 13.0d
 			shape: "circle"
-			size: 1.3d
+			size: 1.0d
 		}
 	]
 	images: [
 		{
 			x: 0.0d
-			y: -3.445d
+			y: -1.4d
 			width: 15.6d
 			height: 0.9d
 			rotation: 0.0d
-			id: "06783147632EFD18"
+			id: "450A69404814A12B"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: -1.95d
-			y: 0.0d
-			width: 13.0d
+			x: 0.0d
+			y: 4.6d
+			width: 15.6d
 			height: 0.9d
 			rotation: 0.0d
-			id: "5BDF20849BB1FA08"
+			id: "452EEB752ED87A07"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: 1.3d
-			y: 3.25d
-			width: 16.25d
+			x: 0.0d
+			y: 8.6d
+			width: 15.6d
 			height: 0.9d
 			rotation: 0.0d
-			id: "1C05A10FA4D8A832"
+			id: "2275ABCF4A2D9A56"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true
 			text_shadow: true
 		}
 		{
-			x: 0.65d
-			y: 6.4d
-			width: 14.0d
+			x: 0.0d
+			y: 11.6d
+			width: 15.6d
 			height: 0.9d
 			rotation: 0.0d
-			id: "3E7965E9C7390E12"
+			id: "2F63619FC88AF1FD"
 			image: "ftbquests:textures/gui/alert.png"
 			alpha: 0
 			text_on_image: true

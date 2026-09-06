@@ -1,138 +1,159 @@
 schema_version: 1
 chapter: space_expedition
-entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
-exit: Build spacecraft parts alongside life support. The Moon is a nearby test destination; a base, a return and further travel are separate choices.
+entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
+exit: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.
 external_quests:
-  digital_chemistry.advanced_controls: 730D4829EF2C607E
-  digital_chemistry.polymer: 14E7FAE4FF2323A9
-  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
-  nuclear_operations.plutonium: 38ED192F96C385DC
-  planetary_logistics.mars: 056FD772D4894196
-  planetary_logistics.mercury: 383E1ABAC9CACD64
-  planetary_logistics.venus: 27B5A34F2D1BB688
   steel_and_power.metal_press: 147780A85F09F9C3
+  nuclear_operations.plutonium: 38ED192F96C385DC
+  digital_chemistry.engineering_processor: 75932F27F91111CC
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  digital_chemistry.advanced_controls: 730D4829EF2C607E
 quests:
 - key: mission_order
   goal: Place a rocket station and open its assembly recipe. Fins, nose and engine are orders for different workshops.
-  purpose: Put a parts chest beside the station and divide the orders with your team. Alone, start the slower process before working on the next component.
+  purpose: 'Rocket Orders: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites: []
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: air_supply
-  goal: Split water into oxygen and hydrogen in the Stellaris water separator. Charge the suit chestplate in its oxygen output slot and give hydrogen an outlet too.
-  purpose: This equipment uses Stellaris liquid oxygen. A full tank of Mekanism chemical oxygen does not replace this charging setup.
-  prerequisites: []
-  optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: suit
-  goal: Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach.
-  purpose: A suit packed in a bag is still only luggage in space. Make wearing it and checking its oxygen a habit before departure.
-  prerequisites: []
-  optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: propellant
-  goal: Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
-  purpose: Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
-  prerequisites: []
-  optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: airframe
   goal: Feed steel plates to an IE metal press fitted with the plate mold. Each rocket fin takes four plates.
-  purpose: This is a job the steelworks can fill while the nuclear plant runs. Store the finished fins beside the rocket station.
+  purpose: 'Fins from the Press: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
   - steel_and_power.metal_press
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: mission_nose
   goal: Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at
     the rocket station.
-  purpose: Lead and pellets represent a shielded mission power source. Prepare wings and engines while waste becomes pellets, so the assembly bench spends less time
-    waiting.
+  purpose: 'Mission Power: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
   - nuclear_operations.plutonium
-  - digital_chemistry.processor_workshop
+  - digital_chemistry.engineering_processor
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: heavy_metal
+  goal: Use Stellaris’s heating recipe to turn iron into heavy metal. Its block is an engine input. This is the mod’s abstraction, not a new ore to hunt.
+  purpose: 'Iron, Heated Further: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: engine
-  goal: Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating
-    route for heavy metal.
-  purpose: Prepare repeated circuit and plastic supply when further rockets are needed. Every supplier need not be automated before the first engine.
+  goal: Build the engine from ultimate circuits, HDPE sheet, steel components and heavy metal. Factories from three eras meet in one part, with supply lines ready
+    for another.
+  purpose: 'An Industrial Engine: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
-  - digital_chemistry.polymer
+  - polymer_chemistry.polymer
   - digital_chemistry.advanced_controls
+  - heavy_metal
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: rocket
-  goal: Assemble the collected parts and steel into a rocket and place it on the launch pad. Your first foundry has finally shipped a spacecraft.
-  purpose: Before departure, each traveler checks their suit and oxygen, then loads fuel compatible with the fitted engine. The basic tank holds 3,000 mB. Choose
-    a short lunar flight below or check distances and supplies for another route on the expedition map.
+  goal: Assemble the nose, engine, four fins and steel at the rocket station. The first foundry finally ships a spacecraft. Fuel and crew preparation belong to the
+    adjacent workshops.
+  purpose: 'A Rocket, Assembled: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
   - mission_order
   - airframe
   - mission_nose
   - engine
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: Small food, light or commemorative decoration; no technical shortcut.
-- key: moon
-  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first
-    is fine.
-  purpose: Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
+  proof: item observation
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: launch_pad
+  goal: Place a launch pad and deploy the rocket. Leave room for refuelling and placing it again after retrieval. This workshop need not close after one launch.
+  purpose: 'A Place to Stand: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
   - rocket
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: moon_depot
-  goal: Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status,
-    then test replenishment inside.
-  purpose: Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
+  proof: 'item observation; Confirm: place the rocket on its pad'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: oil_feed
+  goal: Acquire Stellaris oil and transfer it to the refinery. Check the recipe input; another mod’s black fluid is not automatically the same oil.
+  purpose: 'Fuel Starts Underground: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: refinery
+  goal: Supply oil and power to the fuel refinery. It produces rocket fuel and diesel together. Both need somewhere to go.
+  purpose: 'One Feed, Two Fluids: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
-  - moon
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: desh_tank
-  goal: A large fuel tank upgrade made with lunar desh carries 5,000 mB. Invest when you want fewer fuel stops or a longer direct flight.
-  purpose: More room still needs filling. After fitting the upgrade, check the fuel for this leg and the supply you will need after landing.
+  - oil_feed
+  optional: false
+  proof: 'item observation; Confirm: observe both refinery outputs'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: diesel_outlet
+  goal: Extract diesel separately; it is not fuel for the basic rocket. Use a compatible consumer or sufficient storage to keep rocket-fuel production moving.
+  purpose: 'The Other Product: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
-  - moon
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: moon_return
-  goal: Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried
-    supplies if needed.
-  purpose: This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination,
-    fuel remaining and equipment for each leg.
+  - refinery
+  optional: false
+  proof: 'item observation; Confirm: extract diesel separately'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: propellant
+  goal: Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet
+    space.
+  purpose: 'Two Outlets at the Refinery: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
-  - moon
+  - refinery
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: fuel_reserve
+  goal: Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another
+    shipment.
+  purpose: 'Set Aside the Return Fuel: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites:
+  - propellant
+  - diesel_outlet
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: Small food, light or commemorative decoration; no technical shortcut.
-- key: ground_rehearsal
-  goal: 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling
-    procedure here as well.'
-  purpose: Shared quest progress does not fill every traveler’s chestplate. Check each person’s oxygen separately before departure.
+  proof: 'Confirm: withdraw departure fuel and replenish the store'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: suit
+  goal: Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach.
+  purpose: 'Workwear You Keep On: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites: []
+  optional: false
+  proof: item observation; item observation; item observation; item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: air_supply
+  goal: Supply water and power to the Stellaris separator. It makes liquid oxygen and hydrogen; this charging system is distinct from Mekanism’s chemical oxygen.
+  purpose: 'Breathing Is a Supply Job: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites: []
+  optional: false
+  proof: 'item observation; Confirm: observe both separator outputs'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: oxygen_charge
+  goal: Charge the chestplate in the separator’s oxygen output slot. Keep hydrogen moving too. Each wearer has their own oxygen reserve.
+  purpose: 'Air in the Chestplate: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
   - suit
   - air_supply
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: fuel_reserve
-  goal: Store departure fuel separately from the fuel you will load for the return. The refinery cannot keep producing fuel indefinitely against a full diesel outlet.
-  purpose: Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is
-    assembled, this store will supply its fuel.
+  optional: false
+  proof: 'Confirm: charge the chestplate with oxygen'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: ground_rehearsal
+  goal: Rehearse wearing the equipment and retrieving supplies on Earth. A shared quest completion does not charge a teammate’s chestplate. Check each person’s oxygen,
+    tools and food.
+  purpose: 'Rehearse on the Ground: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
   prerequisites:
-  - propellant
+  - oxygen_charge
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'Confirm: each traveler checks equipment, charge and supplies'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: departure
+  goal: Fuel the installed engine and check the actual route cost. A short lunar round trip and an expedition to another world are both valid. Choose a destination
+    in the next chapter.
+  purpose: 'When the Factory Looks Up: Assemble steel fins, nuclear-powered guidance and polymer-equipped engines; prepare fuel and life support alongside them.'
+  prerequisites:
+  - launch_pad
+  - propellant
+  - oxygen_charge
+  optional: false
+  proof: 'Confirm: check fuel and departure equipment'
+  reward_role: Small food, decoration or convenience; no progression parts.

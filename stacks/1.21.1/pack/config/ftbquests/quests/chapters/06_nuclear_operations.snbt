@@ -1,81 +1,165 @@
 {
 	id: "1E558E4FFABBCAB6"
 	group: "2000000000000001"
-	order_index: 5
+	order_index: 8
 	filename: "06_nuclear_operations"
 	icon: {
 		id: "mekanismgenerators:fission_reactor_casing"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [
 		{
-			x: -3.9d
-			y: -3.9d
+			x: -7.0d
+			y: -4.0d
+			id: "29317A354F8D9965"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:yellow_cake_uranium"
+			}
+			tasks: [{
+				id: "7FA2D9D969166C91"
+				type: "item"
+				item: {
+					id: "mekanism:yellow_cake_uranium"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.0d
+			y: -2.0d
 			id: "7BB8A1B23FAD6F96"
-			shape: "hexagon"
+			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:chemical_oxidizer"
 			}
-			dependencies: ["4DF325A67478754A"]
-			tasks: [
-				{
-					id: "729EAD8C9A158D70"
-					type: "item"
-					item: {
-						id: "mekanism:chemical_oxidizer"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "6ED8F551D463FC1F"
-					type: "item"
-					item: {
-						id: "mekanism:yellow_cake_uranium"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "15C7491B5228026B"
-					type: "checkmark"
-				}
-			]
+			dependencies: ["29317A354F8D9965"]
+			tasks: [{
+				id: "634A4200A90437EE"
+				type: "checkmark"
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: -3.9d
+			x: -4.0d
+			y: -4.0d
+			id: "660EC512EBF5FB33"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:dust_sulfur"
+			}
+			tasks: [{
+				id: "4AD6F4D221A0A552"
+				type: "item"
+				item: {
+					id: "mekanism:dust_sulfur"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: -4.0d
+			id: "1CC496FB74EC07EB"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mekanism:chemical_oxidizer"
+			}
+			optional: true
+			tasks: [{
+				id: "169C390DF20C96B2"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: -2.0d
+			id: "6E9A7B466DEC4899"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			optional: true
+			dependencies: [
+				"1CC496FB74EC07EB"
+				"03D9BB9DFAC1A2D0"
+			]
+			tasks: [{
+				id: "2F6E8DDDF6104653"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: -4.0d
+			id: "1ADF55B0E259F417"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mekanism:rotary_condensentrator"
+			}
+			optional: true
+			tasks: [{
+				id: "664D2E22D6A0C77D"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 0.0d
+			id: "2C9F94E7B393AC65"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			optional: true
+			dependencies: [
+				"6E9A7B466DEC4899"
+				"1ADF55B0E259F417"
+			]
+			tasks: [{
+				id: "26788E88797D9CA7"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 1.0d
 			id: "415B3B6A2742F58D"
 			shape: "square"
 			size: 1.0d
 			icon: {
-				id: "mekanism:chemical_infuser"
+				id: "mekanism:chemical_dissolution_chamber"
 			}
-			tasks: [
-				{
-					id: "7C03BD85501195A2"
-					type: "item"
-					item: {
-						id: "mekanism:chemical_infuser"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-				{
-					id: "48C1DB6E79416A85"
-					type: "checkmark"
-				}
+			dependencies: [
+				"660EC512EBF5FB33"
+				"2C9F94E7B393AC65"
 			]
+			dependency_requirement: "one_completed"
+			tasks: [{
+				id: "4A15E4F91835F92F"
+				type: "checkmark"
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: -1.3d
+			x: -3.0d
+			y: 3.0d
 			id: "14BFD7A145E54D50"
 			shape: "square"
 			size: 1.0d
@@ -105,8 +189,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.9d
-			y: 1.3d
+			x: -6.0d
+			y: 5.0d
 			id: "22CB734D2C0A69D6"
 			shape: "square"
 			size: 1.0d
@@ -124,8 +208,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.9d
-			y: 3.9d
+			x: -6.0d
+			y: 7.0d
 			id: "2D3FCF6457348EDB"
 			shape: "square"
 			size: 1.0d
@@ -151,14 +235,41 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.25d
-			y: -3.9d
+			x: 5.0d
+			y: -3.0d
+			id: "5F9B6E6F0663FC37"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanismgenerators:fission_reactor_casing"
+			}
+			tasks: [
+				{
+					id: "49B4CD9C6295153E"
+					type: "item"
+					item: {
+						id: "mekanismgenerators:fission_reactor_casing"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "682275FE9AFEFF96"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 0.0d
 			id: "6799C6D7FFA5EB91"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:fission_reactor_port"
 			}
+			dependencies: ["5F9B6E6F0663FC37"]
 			tasks: [
 				{
 					id: "681B33B4416C0997"
@@ -177,14 +288,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.5d
-			y: -3.9d
+			x: 7.0d
+			y: 0.0d
 			id: "0A620B0C683343FA"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:radioactive_waste_barrel"
 			}
+			dependencies: ["5F9B6E6F0663FC37"]
 			tasks: [
 				{
 					id: "2F6A810862A31768"
@@ -243,8 +355,35 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.875d
-			y: 0.0d
+			x: 5.0d
+			y: 2.0d
+			id: "54C1137EFF8C8084"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanismgenerators:fission_reactor_logic_adapter"
+			}
+			dependencies: ["5F9B6E6F0663FC37"]
+			tasks: [
+				{
+					id: "4E106025469D169B"
+					type: "item"
+					item: {
+						id: "mekanismgenerators:fission_reactor_logic_adapter"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "70ACF0A9B745A7C7"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 4.0d
 			id: "5CF28DB5555CA1CD"
 			shape: "hexagon"
 			size: 1.5d
@@ -254,6 +393,7 @@
 			dependencies: [
 				"6799C6D7FFA5EB91"
 				"0A620B0C683343FA"
+				"54C1137EFF8C8084"
 			]
 			tasks: [
 				{
@@ -273,8 +413,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.3d
-			y: 3.9d
+			x: 0.0d
+			y: 7.0d
 			id: "11030972241E8AF1"
 			shape: "hexagon"
 			size: 1.6d
@@ -292,8 +432,86 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.95d
-			y: 6.5d
+			x: -2.0d
+			y: 9.0d
+			id: "310D9A41FFFD3413"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:isotopic_centrifuge"
+			}
+			dependencies: ["11030972241E8AF1"]
+			tasks: [{
+				id: "002B43FEC45365A3"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: 11.0d
+			id: "13F01B2F6978C8DE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:radioactive_waste_barrel"
+			}
+			dependencies: ["310D9A41FFFD3413"]
+			tasks: [{
+				id: "7295888EDF53A044"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: 12.0d
+			id: "38ED192F96C385DC"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "mekanism:pellet_plutonium"
+			}
+			dependencies: [
+				"310D9A41FFFD3413"
+				"13F01B2F6978C8DE"
+			]
+			tasks: [{
+				id: "7EF2C966A7988767"
+				type: "item"
+				item: {
+					id: "mekanism:pellet_plutonium"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 10.0d
+			id: "18F8713E8965B00E"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanism:pellet_polonium"
+			}
+			optional: true
+			dependencies: ["11030972241E8AF1"]
+			tasks: [{
+				id: "675617AE431AECEF"
+				type: "item"
+				item: {
+					id: "mekanism:pellet_polonium"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 8.0d
 			id: "3CFD1D0704CBA04E"
 			shape: "circle"
 			size: 1.0d
@@ -320,51 +538,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.3d
-			y: 6.5d
-			id: "38ED192F96C385DC"
-			shape: "hexagon"
-			size: 1.4d
-			icon: {
-				id: "mekanism:pellet_plutonium"
-			}
-			dependencies: ["11030972241E8AF1"]
-			tasks: [{
-				id: "7EF2C966A7988767"
-				type: "item"
-				item: {
-					id: "mekanism:pellet_plutonium"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 4.55d
-			y: 6.5d
-			id: "18F8713E8965B00E"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "mekanism:pellet_polonium"
-			}
-			optional: true
-			dependencies: ["11030972241E8AF1"]
-			tasks: [{
-				id: "675617AE431AECEF"
-				type: "item"
-				item: {
-					id: "mekanism:pellet_polonium"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -1.95d
-			y: 9.1d
+			x: 6.0d
+			y: 11.0d
 			id: "1E54E6F81CC433AB"
 			shape: "circle"
 			size: 1.5d

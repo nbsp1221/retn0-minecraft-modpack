@@ -1,0 +1,3430 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-09-07",
+  "pack_version": "0.2.0-rc5",
+  "baseline_commit": "96776e7",
+  "scope": "All twelve nonprotected chapters, including the campaign map and optional railway; ten industrial/expedition chapters. Twilight and Bounty unchanged.",
+  "pack_files": [
+    {
+      "path": "stacks/1.21.1/pack/pack.toml",
+      "sha256": "6895177623f9fd8d91d2d2a832a0663befe3406df39b5a50f5e85869b8a36cb3",
+      "bytes": 283
+    },
+    {
+      "path": "stacks/1.21.1/pack/index.toml",
+      "sha256": "88d4461f5dc2d0f08625f9d330ea3ca0ca74022fd003c05b9166fcaafb6451c1",
+      "bytes": 53449
+    },
+    {
+      "path": "stacks/1.21.1/pack/config/bcc-common.toml",
+      "sha256": "7791ad3df887f8d8f66d7cc0c12a24d9de79dc2644efa9d51c077a304c4c4678",
+      "bytes": 394
+    }
+  ],
+  "authored_sources": {
+    "campaign-designs/campaign_briefing.yaml": "28bc25c8a393cad80d899992b93f0a462cfe79cadab106497a830779f1c21f98",
+    "campaign-designs/create_ore_beneficiation.yaml": "ee6d53dadf7b3db04e1e707d14dadd89a573edea0d15d445c37570f69c1541a7",
+    "campaign-designs/digital_chemistry.yaml": "247d189402e53db9ff2ecee7e5301e57a69cad5c95d53c3f9e110ebcb3977864",
+    "campaign-designs/factory_network.yaml": "4d9d74f959dae44d0f08ec9041da753d94601e727583718db432d83c4118f815",
+    "campaign-designs/freight_network.yaml": "0d6756e32c54ac77759478a26e92d33a0d7918df9939fcf34b930b8872039c48",
+    "campaign-designs/manual_metallurgy.yaml": "d564fafb255439201dc6ff5b87a8c2090c895a11174206c33aa33705c5c69e0b",
+    "campaign-designs/nuclear_operations.yaml": "cd493456b5118daff8ed969f169f97fe0ccc13df15c135650f62b93d0cd698ec",
+    "campaign-designs/planetary_logistics.yaml": "0c9ddd49e95299b7b9997606ae598c9fb05b56e26dad196b5c3f4f4836c54913",
+    "campaign-designs/polymer_chemistry.yaml": "4f288f6714960e6819c222e72d24448e7dabb8c0ef03576ed981ae83b5842774",
+    "campaign-designs/power_grid.yaml": "7c7e81e0c33344b3870ed50e8fbeed1b3f30f88000f959bee71f917231463655",
+    "campaign-designs/space_expedition.yaml": "74ce2668b1a838a23698c7aa57c6e7b00e0b3c6f61539a068f49df90f1d72126",
+    "campaign-designs/steel_and_power.yaml": "a5f849eefeed96fd25c795a8255d39fe1813cc52f0cb19faf9a2b89fd00bf533",
+    "chapters/bounty_hunter.yaml": "e5ab7d6fd15b2658fd14cfae298abfc06e4bd04f90032f259b8141422fed80f5",
+    "chapters/campaign_briefing.yaml": "31314a5f549943d3769f20dfa0ad8736a0e30e6a8cd96e6b866554ea953c6ca4",
+    "chapters/create_ore_beneficiation.yaml": "ac56fa8b0a3de38f6c04bc589797e94e54de2bd75359411b77ea3ebe49d99a08",
+    "chapters/digital_chemistry.yaml": "5a9332c6b2e408c15d53a911eb52cb7c38de2d4f0d403eacf42b130c2cff8702",
+    "chapters/factory_network.yaml": "2c0a8f73c3942281de478439ba3a2f11832615cc6728043bf0b6b95517dede7d",
+    "chapters/freight_network.yaml": "bc7d81e4f8720f6526a382e6e5c6995d33222a3b330c6d90a77c787d9ff2a3ea",
+    "chapters/manual_metallurgy.yaml": "c031227ebd92e51ae67a28373d91cb4b4ea19f22ef91544d0ae695982acc460d",
+    "chapters/nuclear_operations.yaml": "a04577f0625fa38ddf116c38e31a3868628a72c93b77a76c986e07a1ab44404b",
+    "chapters/planetary_logistics.yaml": "d7ea0ee165df06c0fbb3a37ab1d5760aaf55fd1e9088d51c25fbdcb4f060afd6",
+    "chapters/polymer_chemistry.yaml": "9e46c67ad805dc1a9d2f9fcbb77535c493c2190586841d85f6780720ce791469",
+    "chapters/power_grid.yaml": "b94466aade1ad14ccb5aed48d2d7e625d52a472baecccbdc83760548d71e4f92",
+    "chapters/space_expedition.yaml": "fc871d6361ef91f7a476a3521ce66d6f0843919b324f1e9770dad076437e837c",
+    "chapters/steel_and_power.yaml": "7526cab71cc511b65a7745821ecc6260f8608be38ff57cd006ea6eac778212e5",
+    "chapters/twilight_expedition.yaml": "ec527bdfc338c0ba77fbc156f800aa1c7124373471f5d72ad028cfa1084622bb",
+    "dependency-evidence.yaml": "6a46a5de3b04f65bb084aa86d18eb0f570d95c859329fc533865c6ce10f1cba9",
+    "designs/bounty_hunter.yaml": "b043fcbc2f2ba0532479f061c4c8b1609d7be4945f77bc3926f78098a8efc6be",
+    "designs/twilight_expedition.yaml": "6dc9ecce2b3771f5636bf36dfb31e59e4f44402c5ad8579094ce0dc57a7537f9"
+  },
+  "installed_quest_files": {
+    "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+    "chapters/00_campaign_briefing.snbt": "5d8825ba03491ddefdccb099b61fb751ad259616917a34a0c9a313dd77b946c2",
+    "chapters/01_manual_metallurgy.snbt": "c17af0487c58e22a68f09311d9227b1ca992b590ef6b3537fd28854cc6332e98",
+    "chapters/02_create_ore_beneficiation.snbt": "2ea2d1b7925c4af97b791f560a79098218c9b506818e772eddd8a624fb47ab2f",
+    "chapters/03_steel_and_power.snbt": "79c9f1b4eddcf7186edf2ad0486c92891be0c1950862c430aa8f9a3a863a036e",
+    "chapters/04_freight_network.snbt": "d0baa2eeb42a079343d821b5eda52f7e136db7fd13b3bd18e24909b07ef49be9",
+    "chapters/04_power_grid.snbt": "b62da0a1f5e4fdc2a422a8e344a0620019948103ae02047062cbf0f4af8bad1a",
+    "chapters/05_digital_chemistry.snbt": "7a7d934e5685a68e43c6201616cd257e008c5b75971b53879e802d3ef04e1baa",
+    "chapters/05b_factory_network.snbt": "a0d9d5b30dad55ca27ba42abef7174dca1cab983301c12b9bced443ce849f193",
+    "chapters/05c_polymer_chemistry.snbt": "7bc71227722460b4ff35b4e6583cdec6477c8a8b987b7b3188dadd76a3688871",
+    "chapters/06_nuclear_operations.snbt": "943d7fb5492f6ed8d601568837a5d70a4e502cced9318dc9f4acdb9acbab2e42",
+    "chapters/07_space_expedition.snbt": "35b20cded38da30aba7f9b7828f4cc2c5b33ab27daba7d2339d6e2e0879d1f9e",
+    "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+    "chapters/09_planetary_logistics.snbt": "867bd0875c8c1ebc9328d26454ad1265b03fd8fd4ac1865f6ecda0a3fe9fae0c",
+    "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+    "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+    "lang/en_us.snbt": "86d6be8441b7a0c74830def456e9f4ad0c7c6f904193ba5b79369eacf5e49ca3",
+    "lang/ko_kr.snbt": "6fad7f753669157d052e1d7f4188084ed7a7bafdaa29cfc1590d83f5bbc13abe"
+  },
+  "distribution": {
+    "path": ".cache/questbook-rc5/retn0-1.21.1-0.2.0-rc5.mrpack",
+    "sha256": "f2b519eb1cc6dc354cd717d60ab9e9f0916d6b81a251a24e21fbc95f59f42d54",
+    "bytes": 457634938
+  },
+  "integrity": {
+    "errors": [],
+    "warnings": [
+      "potential label overlaps in .cache/questbook-rc5/final/chapters/08_twilight_expedition.snbt: 1"
+    ],
+    "summary": {
+      "parsed_files": 18,
+      "chapters": 14,
+      "quests": 298,
+      "tasks": 404,
+      "rewards": 158,
+      "roots": 64,
+      "max_depth": 22,
+      "runtime_unloadable_ids": 0,
+      "runtime_orphaned_titles": 0,
+      "intended_dependencies": 291,
+      "runtime_loadable_dependencies": 291,
+      "runtime_predicted_roots": 64,
+      "edges": 291,
+      "leaves": 115,
+      "checkmark_only_quests": 50,
+      "checkmark_only_ratio": 0.16778523489932887,
+      "observable_quests": 248,
+      "observable_quest_ratio": 0.8322147651006712,
+      "tasks_per_quest": 1.3557046979865772
+    }
+  },
+  "identity": {
+    "before": 668,
+    "after": 860,
+    "retained": 623,
+    "added": {
+      "002B43FEC45365A3": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "0045B5E9A69D66E0": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "01553F5CC8234548": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "037B0C5E698B7B7F": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "03865F3319BEE762": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "04F826625E2B7ABF": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "057870B4B2FE9B12": {
+        "kind": "reward",
+        "chapter": "04_power_grid.snbt"
+      },
+      "059C67BF91749241": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "06885B4C652A55D7": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "06BD4EFED04BC614": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "07C209144C6EABDE": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "07E486E077F411FC": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "080D45BB99FD8457": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "087278B8C210FFED": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "08DADA3867278356": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "08F4C77B97662B30": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "090BBA58DF65CEFD": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "0945952E8AFEAE2A": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "0A41D9E3D866C37D": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "0A48B56A8F43E58E": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "0A5D4B50C79D2C0E": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "0BA6D5D417811A26": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "0C4E602982295E16": {
+        "kind": "task",
+        "chapter": "04_freight_network.snbt"
+      },
+      "0F4AD739D8081874": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "104C0285267851A8": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "10B163CFA8F60D38": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "10FDAFB6FBA8BB35": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "10FE10970AF541A1": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "112AE9F1A90965D4": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "11554B6C8979A72B": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "123D08DD681BAB0D": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "1279C89788D90CEF": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "128245015967CE51": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "13F01B2F6978C8DE": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "13F7A6B7EC7DD0D1": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "1403E964D20601D9": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "1426B93833EDC74F": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "14B49BB9F67405FD": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "14D29171235D7957": {
+        "kind": "reward",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "1516EA78CBF36B9A": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "15D5F251AA06D312": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "169C390DF20C96B2": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "18029955D3182362": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "1813361E93B814BB": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "1902999B26CB42D6": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "19089CBF68744E65": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "191FB8B641BE8806": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "19A41CDCCB56BFF5": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "19E75F5EE569791A": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "19FBD4F25C4B1BD0": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "1A2B0C276EF62E3E": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "1ADF55B0E259F417": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "1B00942A6948F0A8": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "1B61AB47F1C1D06B": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "1BD50AA83CF7C4DA": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "1BD77F58EF2D3ED5": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "1C2900C83F2D1335": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "1C53E96475B104ED": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "1CC496FB74EC07EB": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "1F5363DDDDF42917": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "1F8A4D690DEFA2CC": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "201AF4E7BA6AA589": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "205AFFB9F96CABF8": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "20764D71631F34E0": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "215715608CD20421": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "21D2AD9A5607E1FC": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "22280DB93FF4F31C": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "239887FEAFDE1ACB": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "23E12C6C457BB17E": {
+        "kind": "quest",
+        "chapter": "01_manual_metallurgy.snbt"
+      },
+      "23F92601A9CE5DEB": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "249B407000614968": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "24F5DA285BF85EC5": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "25086A99F2256032": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "26788E88797D9CA7": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "268ACE613EDCF83B": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "26C53F6DE2EC1F41": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "26EAEB189DA3B098": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "26F2B32DDD751FB1": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "29317A354F8D9965": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "298444847A956C2C": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "29E039DD5DDC76FA": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "29E9951455FB40E4": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "2A5799966B5942ED": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "2A6AD902B81FBCA5": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "2B4BB649D5638A1D": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "2B7FB9E3EFAAD1D0": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "2C1F1B075B2759D3": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "2C835EA3EF3FC980": {
+        "kind": "task",
+        "chapter": "01_manual_metallurgy.snbt"
+      },
+      "2C9F94E7B393AC65": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "2CDD5ED9DDCD84E6": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "2D8D6957C3EAF68F": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "2DD2FE82D27F78BF": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "2E946D7DF0D7624B": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "2EB661DE39361C21": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "2F6E8DDDF6104653": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "30A19DD46288A5E7": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "30BB6285C5BAA9CF": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "310D9A41FFFD3413": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "31A351CF06050009": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "31C5F68683691B33": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "326BF89DABAF48E9": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "335403AE13A7F836": {
+        "kind": "task",
+        "chapter": "04_freight_network.snbt"
+      },
+      "33759569148794AB": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "33E9823624A8CBFA": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "3443E86A448162D2": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "35272A66513EAD32": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "3545E235375CEE8E": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "35500E82464BEB54": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "3619F756FE34CE7E": {
+        "kind": "quest",
+        "chapter": "04_freight_network.snbt"
+      },
+      "365F0E72493186B2": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "36D251DBD679CEC3": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "36F936644F21B735": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "3738AEBB9F2D3533": {
+        "kind": "reward",
+        "chapter": "04_power_grid.snbt"
+      },
+      "3744CC2A41E09010": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "37826E9145B4B4DF": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "37A765B5954B590A": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "3879C3A0D1D7A550": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "389B185E7DDEF04A": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "389F6FE668A9AC9E": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "39B8EA07D88071B6": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "39D9640BD9B4DBA6": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "3AC7B4211FF2458E": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "3B2A01F7419D6108": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "3CD5190769CD85AF": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "3CF0E0EE8A6B510C": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "3CFE7C6DA5AA4216": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "3D338C56780B3360": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "3F445EA3EFD2F03F": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "408E46F90EB5E534": {
+        "kind": "reward",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "40AD7082CCD5A37A": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "41AB7FFBE21A42FD": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "41B0AEF464B0FD88": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "432B03D3D125A3DA": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "43317BB76E38A675": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "43775A94B10D2832": {
+        "kind": "reward",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "438A3F28DE01AD14": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "43D6B40A8499EEB9": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "44AD80FF83A45B52": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "44F90E03661B399F": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "4633199AB2FFFFFB": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "484176B64A6F5AC3": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "489B34269BFB76B1": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "48A76D4680857A60": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "492F62FAE47AF3C0": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "49B4CD9C6295153E": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "4A155311E2794427": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "4A15E4F91835F92F": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "4AD6F4D221A0A552": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "4AEC9AF4964F414D": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "4AF2E7B1FF2314EA": {
+        "kind": "reward",
+        "chapter": "04_freight_network.snbt"
+      },
+      "4D3FFFA270E01F27": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "4D57A66C789707D1": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "4E106025469D169B": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "506F1201A3EAFF91": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "509DF8442865BF77": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "5118D16CF8089671": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "518AED5BE3448DA1": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "51CEEDEC0AAE5B7D": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "522F7CCF32EAB573": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "52BFAD97423096BD": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "53328302C81BD38C": {
+        "kind": "quest",
+        "chapter": "04_freight_network.snbt"
+      },
+      "5360B0823B9FF8FD": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "538AD03325302A0C": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "54C1137EFF8C8084": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "55602FF23883D2FB": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "55F5D794994D29F5": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "5738277DDADEC4F4": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "573E5B183D007E32": {
+        "kind": "reward",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "57DCFDA3A5E9246F": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "58013414C1E8D1D1": {
+        "kind": "reward",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "586B05C28A4F59C3": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "59C3147E1CC122F5": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "5A0CDF8E908EB3DD": {
+        "kind": "reward",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "5A2A593C987C268B": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "5A9AC065E64A8835": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "5CC4B6B7FCC2C0B4": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "5DB21768C675BA94": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "5E69329D213550FC": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "5E755F93DDF95ACE": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "5F39A884181BA66E": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "5F9B6E6F0663FC37": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "5FE89BD74634F485": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "609640C662235782": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "60E8765907291870": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "6146E52AE15C1720": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "61ABD360026F30FA": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "6203DD40FD3BD6C1": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "6255ED807DF03946": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "634A4200A90437EE": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "63DAA5E73631D3D1": {
+        "kind": "task",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "64999DE76EB5B841": {
+        "kind": "task",
+        "chapter": "04_freight_network.snbt"
+      },
+      "6507168882542B37": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "65DEC0BBCBA905C6": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "660EC512EBF5FB33": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "664D2E22D6A0C77D": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "682275FE9AFEFF96": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "6834ED789353E843": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "69229ED2A108FA76": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "695EFD562C889415": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "6975241B8A3C33D9": {
+        "kind": "quest",
+        "chapter": "04_power_grid.snbt"
+      },
+      "6A0CCBF595ACCEF1": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "6A2ED95C76A57C9B": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "6A37E265A12F8497": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "6AE278F094AE07C3": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "6B7997143D9AD163": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "6B8E47BF61A68083": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "6E9A7B466DEC4899": {
+        "kind": "quest",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "6FC7218839BB2EA3": {
+        "kind": "reward",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "6FF85DBCBA20F9F4": {
+        "kind": "quest",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "70ACF0A9B745A7C7": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "7158872E3C4CD91C": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "719D9CF7A087F0AD": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "71E8D08D3ADD5184": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "7295888EDF53A044": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "738FB63A5D3E6B8C": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "73CF2B90A2450A01": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "73EA8F3A52F4F7A8": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "746EB0A0C113CDDA": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "752B125FDEB58620": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "758A3F665E2EF6D7": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "75932F27F91111CC": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "76700A23969AE7FA": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "76B4F95F1A680563": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "76B897449BDB4D3E": {
+        "kind": "quest",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "76E4872FF14BF6E9": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "776C60B363A3010A": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "7836715B1C22DEA3": {
+        "kind": "quest",
+        "chapter": "05b_factory_network.snbt"
+      },
+      "787D5BD07203FA25": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "78F61BC25EA53CDE": {
+        "kind": "task",
+        "chapter": "05c_polymer_chemistry.snbt"
+      },
+      "79967D0337F4531B": {
+        "kind": "task",
+        "chapter": "04_power_grid.snbt"
+      },
+      "7AC4D96AAC71F5B8": {
+        "kind": "quest",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "7AD40DB18B120460": {
+        "kind": "reward",
+        "chapter": "01_manual_metallurgy.snbt"
+      },
+      "7B436E19AEF73CF4": {
+        "kind": "task",
+        "chapter": "02_create_ore_beneficiation.snbt"
+      },
+      "7CC03100E11BA917": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "7E3C5416D83A6CC2": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "7EC209F708998F1E": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "7FA2D9D969166C91": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      }
+    },
+    "retired": {
+      "01D3A95E45682FB7": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "040C7566F2F9FB1E": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "0854039C22DD0D2E": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "099A08E112ECAA8F": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "09E52EB264F0D62E": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "0BDD3F601CC5E190": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "12E80C4C4D1E9A66": {
+        "kind": "quest",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "15591F9A71232410": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "15C7491B5228026B": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "1819117AD0AB4F49": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "2254941AAC9482B0": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "25782C60DA6A3E5D": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "28F8235C212ABA2D": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "29A01BEF09FFF8DA": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "2A51703300E53788": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "2B2529B70D5E2BF0": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "2C0A768DBB0B11B5": {
+        "kind": "quest",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "2D91FBC2F6BFEBB1": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "311596EB7F5367B8": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "33D380A55CC624B0": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "39497BEA5FCF77D7": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "3F852EF02911AC36": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "3FC12E437185C387": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "43C4113A9024EAF2": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "46F91AEBCD831668": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "48C1DB6E79416A85": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "4A63774119877A46": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "4EEE4CF2CE02CF58": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "516693C9D93E150E": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "534408F6012E3D21": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "56EDAA9A24FB386C": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "5C98952EC62B82CA": {
+        "kind": "task",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "5D856F38781661E0": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "5E8E32841D142134": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "5F0FB7A9D4CA0EC2": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "60E96D0400FA3AA1": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "62A51215FD7254C5": {
+        "kind": "task",
+        "chapter": "09_planetary_logistics.snbt"
+      },
+      "644E1F76DDA04884": {
+        "kind": "reward",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "6ED8F551D463FC1F": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "6F3168A812564ADB": {
+        "kind": "task",
+        "chapter": "03_steel_and_power.snbt"
+      },
+      "7107F76FF092B54E": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "71279875EB66EA4B": {
+        "kind": "quest",
+        "chapter": "05_digital_chemistry.snbt"
+      },
+      "729EAD8C9A158D70": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      },
+      "7B69EC3CF377AFEA": {
+        "kind": "task",
+        "chapter": "07_space_expedition.snbt"
+      },
+      "7C03BD85501195A2": {
+        "kind": "task",
+        "chapter": "06_nuclear_operations.snbt"
+      }
+    },
+    "moved": {
+      "6F7C069668615BE6": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "21628946B332F880": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "594CD94392482F77": {
+        "from": {
+          "kind": "quest",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "470F8C4ACC40F6C9": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "22FD20A853293533": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "66C745A7B10FA166": {
+        "from": {
+          "kind": "quest",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "3B5ADF95423E6744": {
+        "from": {
+          "kind": "quest",
+          "chapter": "03_steel_and_power.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "04_power_grid.snbt"
+        }
+      },
+      "17FC02205419F4BA": {
+        "from": {
+          "kind": "reward",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "reward",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "14E7FAE4FF2323A9": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "73D0EAB978558C6F": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "1A4B0CB2DC76BBD6": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "7A8256374F75CD8B": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "4FC1A0DD54E0E10F": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "0D55E6C72CADA221": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "508CD82B96773021": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "32A3432160B0596B": {
+        "from": {
+          "kind": "task",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "2BD5BA011A5D14E7": {
+        "from": {
+          "kind": "reward",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "reward",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "67BE9C9EC6AF5FB0": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "03D9BB9DFAC1A2D0": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "24AE2A1BEA3312E3": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "7517BECD07E7860C": {
+        "from": {
+          "kind": "task",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "215B11B14CB01B80": {
+        "from": {
+          "kind": "reward",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "reward",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "415253E2891AAB6D": {
+        "from": {
+          "kind": "task",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "32928301AC9A3178": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      },
+      "04BBD3D966F15890": {
+        "from": {
+          "kind": "task",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "359B3DEEA8AC5D26": {
+        "from": {
+          "kind": "quest",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "05b_factory_network.snbt"
+        }
+      },
+      "064EB65704F22DB7": {
+        "from": {
+          "kind": "quest",
+          "chapter": "07_space_expedition.snbt"
+        },
+        "to": {
+          "kind": "quest",
+          "chapter": "09_planetary_logistics.snbt"
+        }
+      },
+      "62DB09D8FFD9A03C": {
+        "from": {
+          "kind": "task",
+          "chapter": "05_digital_chemistry.snbt"
+        },
+        "to": {
+          "kind": "task",
+          "chapter": "05c_polymer_chemistry.snbt"
+        }
+      }
+    },
+    "protected_object_ids_unchanged": 390,
+    "protected_locales_unchanged": [
+      "ko_kr",
+      "en_us"
+    ]
+  },
+  "semantic_relocations": {
+    "steel_and_power.generate": "power_grid.generate",
+    "digital_chemistry.first_network": "factory_network.first_network",
+    "digital_chemistry.autocrafting": "factory_network.autocrafting",
+    "digital_chemistry.order_trial": "factory_network.order_trial",
+    "digital_chemistry.channels": "factory_network.channels",
+    "digital_chemistry.water_and_gases": "polymer_chemistry.water_and_gases",
+    "digital_chemistry.ethylene": "polymer_chemistry.ethylene",
+    "digital_chemistry.polymer": "polymer_chemistry.polymer",
+    "space_expedition.moon": "planetary_logistics.moon",
+    "space_expedition.desh_tank": "planetary_logistics.desh_tank",
+    "space_expedition.moon_return": "planetary_logistics.moon_return",
+    "digital_chemistry.chemical_orders": "factory_network.shared_orders",
+    "steel_and_power.distribution": "power_grid.grid_load",
+    "space_expedition.moon_depot": "planetary_logistics.habitat"
+  },
+  "task_migration_note": "Equivalent moved objectives retain IDs. Splits and new transformations receive new IDs; obsolete omnibus objects retire. No player data reset/migration performed. Existing-team progress does not establish completion of new tasks; fresh campaign recommended for acceptance playtesting.",
+  "campaign_validation": {
+    "campaign_quests": 193,
+    "explained_dependencies": 212,
+    "player_route_checks": 25,
+    "external_references": 36,
+    "runtime_resource_checks": 367,
+    "runtime_recipe_handoffs": 9
+  },
+  "tests": {
+    "quest_compiler": 39,
+    "quest_design": 17,
+    "project": 49,
+    "visual_assets": 6,
+    "workbench": 79,
+    "result": "passed",
+    "roundtrip": {
+      "files": 18,
+      "passed": 18,
+      "failed": 0
+    },
+    "installed_profile": {
+      "profile": "2101.1.33",
+      "artifact": "mods/ftb-quests-forge.pw.toml",
+      "filename": "ftb-quests-neoforge-2101.1.33.jar",
+      "quest_root": "/home/retn0/repositories/nbsp1221/retn0-minecraft-modpack/stacks/1.21.1/pack/config/ftbquests/quests",
+      "parsed_files": 18,
+      "chapters": 14,
+      "quests": 298,
+      "tasks": 404,
+      "rewards": 158,
+      "roots": 64,
+      "max_depth": 22,
+      "runtime_unloadable_ids": 0,
+      "runtime_orphaned_titles": 0,
+      "intended_dependencies": 291,
+      "runtime_loadable_dependencies": 291,
+      "runtime_predicted_roots": 64,
+      "edges": 291,
+      "leaves": 115,
+      "checkmark_only_quests": 50,
+      "checkmark_only_ratio": 0.16778523489932887,
+      "observable_quests": 248,
+      "observable_quest_ratio": 0.8322147651006712,
+      "tasks_per_quest": 1.3557046979865772
+    },
+    "content": "scripts=8 custom_items=2 process_supplements=1 progression_contracts=1 chapters=14 quests=298 quest_sources=14 errors=0",
+    "pack": "metadata=144 indexed_runtime=356 projects=144 sides={'both': 112, 'client': 21, 'server': 11} errors=0",
+    "export": "artifacts=144/144 overrides=212 sides={'client': 21, 'both': 112, 'server': 11} client=133 server=123 errors=0",
+    "compose_lint": "passed"
+  },
+  "mechanics": {
+    "unchanged_gameplay_files": 328,
+    "gameplay_path_hash_aggregate": "fc5ba1a4feff380bd2428858a7a3fa7239dc526b7a31dcf80020f3d201993d9d",
+    "item_registry": {
+      "path": ".cache/campaign/rc-runtime/registries/item.json",
+      "sha256": "80d1774f5e3748255d48feec4e8006b7ef9cedb2280ec5edc7dbb7483d325995",
+      "bytes": 1029644
+    },
+    "graph": {
+      "path": ".cache/campaign/rc-graph/graph-chemical.json",
+      "sha256": "cbc7ce0176409e56f3a5264763d3ad928042af629463ab50cb032080e4b792be",
+      "bytes": 19533401
+    },
+    "reuse_boundary": "Prior runtime graph is reused only for unchanged physical recipes and resource identities, proven against baseline gameplay bytes. It does not claim a current whole-pack fingerprint. Exact final quest data is independently serialized by the clean rc5 server.",
+    "exact_dissolution_bytecode": {
+      "path": ".cache/questbook-rc4/dissolution-bytecode.txt",
+      "sha256": "f1014e8daed647286564323e439f572c14d2ed34924e386cf11f044e1e07cdae",
+      "bytes": 39134
+    },
+    "stock_palette_diagnostic": {
+      "jars": [
+        {
+          "path": "stacks/1.21.1/server/data/mods/YungsApi-1.21.1-NeoForge-5.1.8.jar",
+          "sha256": "bacd2385965bcfa4adcc0841656110b8e21ee024407a5ee706d30929f7c240cc",
+          "bytes": 389834
+        },
+        {
+          "path": "stacks/1.21.1/server/data/mods/YungsBetterStrongholds-1.21.1-NeoForge-5.1.3.jar",
+          "sha256": "a9cab2fc01538368862365691f7d215309801aed0b390351681b6b60a1db7b58",
+          "bytes": 461244
+        }
+      ],
+      "api_bytecode": {
+        "path": ".cache/questbook-rc5/yungs-randomizer-bytecode.txt",
+        "sha256": "fef475c9d9ad93f7be85b0ca579e83e8ea928844ba814fe2c0c564cd4f18c801",
+        "bytes": 31146
+      },
+      "strongholds_bytecode": {
+        "path": ".cache/questbook-rc5/yungs-ore-bytecode.txt",
+        "sha256": "dcecbf6cd79c2ed6d3b4791abc4244115cb6d47ebb8cd389d2d15fa9a970c9d9",
+        "bytes": 7037
+      },
+      "float_reproduction": {
+        "weights": [
+          0.2,
+          0.2,
+          0.2,
+          0.15,
+          0.15,
+          0.05,
+          0.05
+        ],
+        "distinct_orders": 210,
+        "overflow_orders": 30,
+        "first_overflow": {
+          "order": [
+            0.15,
+            0.2,
+            0.05,
+            0.05,
+            0.2,
+            0.15,
+            0.2
+          ],
+          "accepted_sum": 0.8000000715255737,
+          "rejected": [
+            0.2
+          ]
+        }
+      },
+      "effect": "Order-dependent float overflow skips the final stock stronghold ore entry, using fallback coal for its share. Localized upstream palette defect, not fixed; exact diagnostic classified, no world-generation changes."
+    }
+  },
+  "references": [
+    {
+      "id": "cabin",
+      "revision": "10bf2d88cc072851ebe45acaf5a56c879a601bb8",
+      "chapters": 13,
+      "quests": 486,
+      "source_files": {
+        "chapter_groups.snbt": "714e5dc27dfdc591a93c8aa5fb4439f36579f123da9c408a45550a1b167e1dc4",
+        "chapters/lifesavers.snbt": "e88c2b9facca89477608a964c1be5047fd7554d23909fa10e4a99a1793084d22",
+        "chapters/market.snbt": "719bd50ad733f24a8e8475c4250f4afd4a36365170abe4dc4b7c4cd48f8623ee",
+        "chapters/metallurgy.snbt": "04bda347c709faea65e40babfec59d17d6f6a769e57e0d53e84b274988e2a2c4",
+        "chapters/overview.snbt": "ed7a44aad123d94f915ab7edd8a7fa214caa691e38ccd09b3052d4ba99f7a27c",
+        "chapters/professions.snbt": "2a99345286028477e790415d8f3b564b041940a1b3f341bd7a973e375f0e254d",
+        "chapters/shipments.snbt": "7b7462becb69adcf346d6e1fe9ceed005beef16897235e802c36773c7e171b26",
+        "chapters/stage_1.snbt": "bdc0a15ed4b7d30cb3d93a2b8f146a29dc1e3d229e25180b00c646df246ac2ac",
+        "chapters/stage_2.snbt": "5d7696134e3bd794686cc5a6ebf5f62c591723af04e175e52222da93632c1cf7",
+        "chapters/stage_3.snbt": "4a643fa1a012d553ff583e34fce397fc0503903e071b119747eeb8dff5eff06b",
+        "chapters/stage_4.snbt": "ee31f5e87698b93bec2d64493a2df2cfc13262e021210905c380dfd889535a45",
+        "chapters/stage_4b.snbt": "808f0a5413c521c97a82e091a40a0e38d4ca02b84d6c115b96eac78af5eef7f9",
+        "chapters/stage_5.snbt": "f375ff7f638a79edc662c25c78e2aaeefa012a1253355c1aef5370d17890aa6b",
+        "chapters/welcome.snbt": "f3049bd51ef256ab0f6bbeb0f4cd5ee73f3b30a29ccb692a01b78c9acfdff218",
+        "data.snbt": "bdc7813b075c2c10217d64fa0b2372858c036024fffa66c67b0c65726bd957df"
+      }
+    },
+    {
+      "id": "statech",
+      "revision": "45057014b17f0bf884511f842e7dfdd051c94c4a",
+      "chapters": 14,
+      "quests": 1389,
+      "source_files": {
+        "chapter_groups.snbt": "52182908f816c899214e4db9f0ebcc2c969fe281d30d42b35f668c2a7c9432a6",
+        "chapters/1__getting_started.snbt": "fefdd3383d112755194d52b435df4c02f417bc7b5ed4d96ad6efeba1ac1349bb",
+        "chapters/2__steam_age.snbt": "8d53f425761e2cd3e603c9252386078da2f8d2575760bbbe20cb24b13710ad29",
+        "chapters/3__electrical_age.snbt": "5bc700f3de3ba691c3fe30f87a9f60348dfd4f7ce8da2802effd0234761cbc0c",
+        "chapters/4__adv_electronics.snbt": "b69e5e261c8a013c1d86871a93cb405a7311ae4f83c602d406c94beaa05ed99a",
+        "chapters/5__digital_age.snbt": "c2fa0ead7ea61df62fbef1b21854adaa19d96b6f624c991d4215a5c890bb4fe1",
+        "chapters/6__space_age.snbt": "a1469f904f1d660a7fd9c47100b0184ec1f1f26107aa725bd6f695cabcdbd509",
+        "chapters/7__nuclear_age.snbt": "ea617d331193c87922ea4e745613df1ab4a8578b6003ec32c71558d4dba0948a",
+        "chapters/8__quantum_age.snbt": "ce0c23ea6d47e4eaa3a292bb070ecdc1978123e77674d7b6503579d8d7bc1ef7",
+        "chapters/artifacts.snbt": "d8da745cd9bc546d5192c0961619d5c702e0fb780dfadb73030b3f6bea80ccca",
+        "chapters/create.snbt": "b8813f94ca887e19ecf3db6c13a774d306da89b2e9c077958282ad8f3acecf3e",
+        "chapters/spectrum.snbt": "9abaa6bfb4636078c84c436530c59cdb089775548aad5daae9f5db0a186495b3",
+        "chapters/utilities.snbt": "0d611add1b3736160ede0ac049d705acbaed9c52ea07a3ada65dfbd212f5d5d1",
+        "chapters/welcome.snbt": "98bac51045544f74df652f2eb7f13e91151df24c4e41207459bebf3ef8cbe88c",
+        "chapters/world_of_food.snbt": "78f6ed5efda578aa51625c58907cfc576bb49c509c4cb0080b15282de324fca2",
+        "data.snbt": "4061415b2b28a9009ace7c24e566c68c6cb325ce7ef8a7d6dbe77f89180d3d08",
+        "lang/en_us.snbt": "d475253ab9e6295e50aaedb59ca57cab8396ae1592db8a69002b18cd4ec36ba3",
+        "reward_tables/0542C9BA02BA96DC.snbt": "e98a082bfb4bd709b3fdaa148b0f35a5b6f5d399cfcc26acc475e7333aaf52e4",
+        "reward_tables/0A6132BE8A6F09B2.snbt": "72f5618d306eb558c5417662419ace7fddd71ac663915b9ba2be483a0bb94354",
+        "reward_tables/18F2AF94B48D4DF8.snbt": "2f377e5bc5ab49b46dc34a9f602349a9f2cdf8b6e7809cd847ba39d6869b786b",
+        "reward_tables/2255F034A97A6FB8.snbt": "ce8fe1b1bad155930309ca4ba7754800da77332234b2ac8299172d668385e896",
+        "reward_tables/2F502BDF8D994F1C.snbt": "7f94f715319e8247ff64bfd31df8b4517cd055fcc1e0dd45c9275118656bc2e2",
+        "reward_tables/3F2D2002330BF061.snbt": "0ffeeb28a23f23cf551a0db6e43ea159398ae57c0c8d3a17d3ece2e047f80c39",
+        "reward_tables/40FCC69B94987C7D.snbt": "94496598f03c619c3a3e30b05a45b6af298202920f4b8913b656dd1f056cdb2d",
+        "reward_tables/41DD2BDE1565DF69.snbt": "78289d4c868fc44fab57007f851d92825bca911d843b89395cc7e16b30f19fe3",
+        "reward_tables/4464DD5400E19514.snbt": "4e2e1a4bbf317b9cad919e6a3194e0881218ede8aaa78e02fd4b47de9e1aac6e",
+        "reward_tables/4F2FDA050E3198FB.snbt": "69de17c83417e22dda6e82172070a61ce936fffa80f8981b9e4477f7f1a343fd",
+        "reward_tables/4FF996FCA60C84B1.snbt": "d1b5ad73af5ce3b63e45bf2d5dd9afa22f640c47ad15b1c32800c128aed16dee",
+        "reward_tables/5233A62137234078.snbt": "a9ea47dd42ff5a8d4880c4458be0de5173d0e4813f81cd9ddb521184c558698d",
+        "reward_tables/53065BFDF3919B03.snbt": "7bcd064a2ac28389ce1af21ce2f676653b8fbba8ded498c099b8dd929a4b0b2c",
+        "reward_tables/5ACDBEDB4781E427.snbt": "42bbe097bb3647867090c381375422887d5f45f1929397f350772cc078b267ea",
+        "reward_tables/6289A7DB88067807.snbt": "1a64ccd9ff8f8a65d8a30af57a5a16281420a906e14c46dad29da6003fcbb394",
+        "reward_tables/736BA46BEFDC2345.snbt": "8ac27cec70a9d79dba72d2007f2c6574095da596cad31dc234f5914f213edc44",
+        "reward_tables/7A477A4581AD9876.snbt": "2b9de78fbbced21a01f506744297fbe9413b412fae02d3fbafdad720e7e5dcf1",
+        "reward_tables/7B2CF4DBF160E6E2.snbt": "b95b17764d8e8c3949d156d103abd3a537062ef301db2adafefcf5145d47b8fb"
+      }
+    },
+    {
+      "id": "atm10",
+      "revision": "2aa4377517a1c55b87790566e564ec08e3a8b96f",
+      "chapters": 65,
+      "quests": 4770,
+      "source_files": {
+        "chapter_groups.snbt": "72fb912b25e10631f31f6133c99fe31e558ded14db7d7ab19f13a88177ac030d",
+        "chapters/achapter_2r_6the_atm_star.snbt": "da190c407cce1a9dcf2c31f9f179ee564e71b1fcab0f34f79880d0bece197cf2",
+        "chapters/aether.snbt": "b9f3076d268d208fe4fd1e9fc36d3039c1c543b9d1123f3b8da9b8979a855257",
+        "chapters/allthemodium.snbt": "3a3aab0d12532fcd9ff888112de3dd1807b47f9f8babb750ec7fec2dfddc629b",
+        "chapters/apotheosis_2.snbt": "600cd341463cfafdabf9b1e6366006f953a44bb53f7e90fbbde9ef33d2bc7720",
+        "chapters/apotheosis_gear.snbt": "85b3b35e7ac6b29fac0702ff61dd7076fe418d917813daae545756a4fa7babad",
+        "chapters/apothic_enchanting.snbt": "49de613a532277b35885a67699f6e92ce039863d678536d00b5fa6e3c92b5047",
+        "chapters/applied_energistics_2.snbt": "e78f84a3159c4eab7de42c0d840d98ffc787d6147268ec84ec0ad169dca4cc44",
+        "chapters/ars_nouveau.snbt": "e20199a07999a76d547874a0b2fdb5819cca57beee00fe89f2acfd275e367f40",
+        "chapters/artifacts.snbt": "33c332617e8bd249a490baf61abe397229e86ae48627e94d247dc12839b43e7a",
+        "chapters/basic_armor.snbt": "a018cbc05568e61539a7c8e0122d0b3fe63183f0b34ee7f31593de9eaed3d905",
+        "chapters/basic_logistics.snbt": "12df920bb3ed4036c7e4a349958a4000c3426428a51767c8732ab9a0356018d3",
+        "chapters/basic_power.snbt": "6b6544ff125c05ffe3b140038870547599b74ff8c8f3fe5daae2b1fb7ad278bb",
+        "chapters/basic_tools.snbt": "4e3499bfa3348c6d0a5f0fc1f9ecda69c5426f7972a154fa5dbfc24e956ef3e0",
+        "chapters/bounty_board.snbt": "5d64baa37fe4b671893b8b0395661a473c743ff1c5b7e310179492a0bc7cc204",
+        "chapters/building_tips.snbt": "6e43a07eecdbebe2fdcfd43e0b2063d1c64c6b4df3ab431e2b1043cf7128aedc",
+        "chapters/bumblezone.snbt": "5a394bc13d5a59e43b9ea93af7a3da376a303050eb762dd36c1bb419710556b4",
+        "chapters/cataclysm.snbt": "ecad995f40c7e6c0e98d9d80bab5f13b955fa7f560687c20548d4ac7016655e7",
+        "chapters/chapter_2_the_star.snbt": "37fb530d15d70ac756d3e1525161b66e37e9b8c399ae026b7a7478de00b1c042",
+        "chapters/create.snbt": "0436ee6fa561eee93fd651afb40e8f5791b84ed546c1d86cd614a4f0c851440d",
+        "chapters/deeper_and_darker.snbt": "6b6efba314f30c09cc9c4b2f16d3f7c5c0c0aa0c12c5b55afbf0fb2de67a6f89",
+        "chapters/draconic_evolution.snbt": "c0b11a33d72ea301fcb9518ed52f1b600f85d0ce436457fe8230e91d3c3294e4",
+        "chapters/elmystical_agriculturerr.snbt": "9e63a8dc0431b67db2f3665f60956f9226556eb46c7b785e4c1fbe40ca37bbc3",
+        "chapters/eternal_starlight.snbt": "0817809769cbedd5b560adea406e323271381dbd1fb8160c1c7efe7ad9cd5853",
+        "chapters/evilcraft.snbt": "cc55d37b26bb2855eb2194752f8a75531198393290791f5448bee3c9cf2999a4",
+        "chapters/extended__advanced_ae.snbt": "4b12708fe538a45a527b394a1e4f498383a5f81ed7930cc8b6dc1175e7c47c00",
+        "chapters/extreme_reactors.snbt": "6ff4edf5c8c24c8cb8ffd3fb4d88cf6d7431e79f186668fa9d2f2b7fe2a56100",
+        "chapters/food_and_farming.snbt": "7daa44817120ce699fa810acb801a2af93de04f1645def88589af0023a1f2293",
+        "chapters/forbidden__arcanus.snbt": "e5ea796b3e54383a6d944c53327437acb310a52f07f4bde6a376b08d521cf15a",
+        "chapters/generators.snbt": "4a1799ff2534a123c56ab72d8954a053d5e253cddaed3e7b356e1f513eb90713",
+        "chapters/hostile_neural_networks.snbt": "15a7b7c8aa4910bfab32ff03f02bce1255cd8dd781ae24a2588e926718a1c6b7",
+        "chapters/ice__fire.snbt": "ea6c381a68fb2bd5b850e00ea733533619ba81e2d4367a76f4070e47c74d04f3",
+        "chapters/immersive_engineering.snbt": "fbec362ae58e5a352b2789ad9e3a91a194882ee8365517e074ba0f153536eca1",
+        "chapters/industrial_foregoing.snbt": "623d0a3514f3b77b18be4e5605eebf622bf01a071dab81e21472fd8fbf679c38",
+        "chapters/integrated_dynamics.snbt": "232d6ed55911ce8b8b5665e7c3d0932d3287c884f531f3ca35123c7b40f16c0c",
+        "chapters/iron_spells_and_spellbooks.snbt": "5cbce9c4083b2df98b5711526ca2280914e512f44ac981dae94b908045c9f1e0",
+        "chapters/justdirethings.snbt": "55dc88e23edb2bf68e259fcf26018a55c133b8ffa9c52c42c1d5ba8fede9ee7c",
+        "chapters/mahou_tsukai.snbt": "4a1be34fb62d51af26bb49936fc441376d4bb9436f0177d0804dea170e397d9d",
+        "chapters/mainquestline_part_1.snbt": "8547e22ad396d527616345f3ca93dd144950444cb41700fa44d12eadbc5aa199",
+        "chapters/mekanism.snbt": "271ec13f8285feecf1bdd574e5c2d2120ad553e26e878b7cc5de80150bc2c673",
+        "chapters/mekanism_reactors.snbt": "5de92e9c4772b10bc86ec7f13f0cf1b24f93926a4a2e05521a4e61c7ee1a91fb",
+        "chapters/mi_digital.snbt": "c839df69d63e6b525f9c1d5255be197a4c2ca56c9eae256c7489bbda80b4b5e2",
+        "chapters/mi_electric.snbt": "c2e7c4bd0750226bfff20bb5d5d5a8985f25c80d972d26696c39fcf6d05edfde",
+        "chapters/mi_endgame.snbt": "f9e726236d3b5b86f213ddf8e91a7b0ee4f9aee0920b34af9996f1875d29a24c",
+        "chapters/mi_steam.snbt": "64a32323f393238e5ae4682048080b9ce744cbcc081a6a72e4f32f0471986e4e",
+        "chapters/modular_router.snbt": "d45d5612ef6cc37b4c52d341d1c15a293c756bf64b65ba101769335ce58af682",
+        "chapters/natures_aura.snbt": "d3264f7b576ed3042d384bd4aa666990d0b089684fe82ada7a840e27e6b72cc8",
+        "chapters/neo_vitae.snbt": "68eee74b333ac9a5cd1d5015d3c5adddc5869b8d9d82437dd0212380eceb0d87",
+        "chapters/occultism.snbt": "166eba2e7de29c6552fa2449d363ef628b66da64163e80fd0e6aabdca14cb7ae",
+        "chapters/oritech.snbt": "d9cd9625b130f4c6fddfb4bb0683c008d6f3393acb2b11c4ff5acc8d40bc6215",
+        "chapters/pneumaticcraft.snbt": "c5dfd2500641122e6350620407ca551675e09d890599e4f0451b8bb77b98addf",
+        "chapters/powah.snbt": "dc70024110cb4ac84124481baa236c9767e40b7bbcac2a40ef0ad1bbabf702a4",
+        "chapters/productive_bees.snbt": "ec1e1741e5062abbc711947821b5851c669d9abf8e687d4b8c4c6b76ba18ec90",
+        "chapters/productive_trees.snbt": "38a61201cf1e3d0d0e97fba387d19c8491776a1b38d5e274ea995f312415f40a",
+        "chapters/pylons.snbt": "4f4a3d10341ca5e3ce372fe8403bbb7e052f3cc292b5aaae4251fefc6bf600dc",
+        "chapters/railcraft.snbt": "ccfd95e999f92c43723929023eb95596b92a4652628b7167285a77772e2f1688",
+        "chapters/refined_storage.snbt": "4db5aa9ef5e12a1009267d030c41ae133456f043b2f1306f6c8453a2134dd7b2",
+        "chapters/relics.snbt": "82bf154b8e59ee42b61440377e43bb79fe5ed7ec667ea6ec1aa34e61804bc2d2",
+        "chapters/silent_gear.snbt": "7a87803f16db81759e62ba8dc43e804f1adfdfefc35993d2cb9e1a18951d98b5",
+        "chapters/storage.snbt": "4cf849f22a13697bf55289c77856725694beb9d413c8beae714e8273bf9bee02",
+        "chapters/theurgy.snbt": "ea73672bef057bda6f90b562771da38d06eff92c08bc411ec7d90bf8b59256ed",
+        "chapters/tips_and_tricks.snbt": "13f70503b3df6076884bcbdbe82f17bc9c8d9651d25e8dea677a5b3b7315fc38",
+        "chapters/twilight_forest.snbt": "cee953fc475a996a8c2c340df11514a432933a5bfe1a152d2e8ef938eb94143b",
+        "chapters/undergarden.snbt": "94b21a6c16f2cc9d210990e72f5809d4bb44a7607ddba076620c0067320c1d02",
+        "chapters/welcome.snbt": "38d53459a9066509dfc74ab25d0e2bbef7177072318273b97061150498934bbe",
+        "chapters/xycraft.snbt": "275af9c78636a4e1eaacf6ee0ce0d0e3a774d2da0918f8c64c4ce477ed08dabd",
+        "data.snbt": "1aa39fd1e3a755a9a93afd99269043cd27c21828d3bf08f68d1e8f8cf633c91f",
+        "lang/el_gr/chapter_group.snbt": "d8a206ee5989f322e148d1adcda7295d95bc79b9a0994376e278ca67fea4e22c",
+        "lang/el_gr/chapters/achapter_2r_6the_atm_star.snbt": "6bd501bab5da4a5e1e6fe453bccbc596312bd614fca062c742b9f9dc0ebf0ae2",
+        "lang/en_us/chapter.snbt": "6e03d2460ffcd2c8bae50d2dca9b2fabd2dd6c2bc94d3745c194e21ea96e3951",
+        "lang/en_us/chapter_group.snbt": "ebcb21f28d539548b230846d12c5c0f142f6ee6922c0ee94ec972d0a9879f19b",
+        "lang/en_us/chapters/achapter_2r_6the_atm_star.snbt": "fc18465bf060714d81a93c5e07319f20765a37c630f0fc7dce582d2acc5bfad1",
+        "lang/en_us/chapters/aether.snbt": "b4718110288446a85cb1cfdc328983ee4a38b62b4a25aa62948c2e98dbe7dc67",
+        "lang/en_us/chapters/allthemodium.snbt": "5f5d94b264b9bad216dfe890f8fa4b1f80556b6df56fbec74b65a0f65eeaac43",
+        "lang/en_us/chapters/apotheosis_2.snbt": "408d31267984193f6d117375f2c94af963d14c76f6d4e88566d3f1977dc0d57e",
+        "lang/en_us/chapters/apotheosis_gear.snbt": "4e035d99684f4d8a6633f8aa10adbbff2f1b5d6d41028f997e46e96a79fcb468",
+        "lang/en_us/chapters/apothic_enchanting.snbt": "95aa11e16fb5a0c0b6d44b1a4431c2fc8c23fbd6019a15708026f2db59091056",
+        "lang/en_us/chapters/applied_energistics_2.snbt": "3d065ace89dbbb337c8b67cc46b8b7d4104e2acfa3d987b062904cedb951a001",
+        "lang/en_us/chapters/ars_nouveau.snbt": "60beacccd626db6f613ebf3aa479189efd5e82d7ea059ca96ccd18f16bfb2445",
+        "lang/en_us/chapters/artifacts.snbt": "c8d5509f1f9e70a0a872e7fe4f67b5f42b1b6c988f2a2eb22abe1e9de863aa5e",
+        "lang/en_us/chapters/basic_armor.snbt": "e4224ecc5c5fd3891b49c60cbdb0f6b49394246825b1a1d98d93a24cabda7d42",
+        "lang/en_us/chapters/basic_logistics.snbt": "3eaf466ac30d1cc9ae1830a6d6581338337cf868c358bd43861039b29b5a7273",
+        "lang/en_us/chapters/basic_power.snbt": "61501945ffb151289e3422e69a0022408b00565bc6d3af98bc7b35e745b7c96a",
+        "lang/en_us/chapters/basic_tools.snbt": "94ac3581515bb580ee28113c983ebeeadb67c77fc4cbb38388129f389db6f730",
+        "lang/en_us/chapters/bounty_board.snbt": "47af715179983cde7a82c276a3b313b75951eef211a0315b48dcbc4d0d709056",
+        "lang/en_us/chapters/building_tips.snbt": "b0b13ba731bec14f4163868bce96164ee3cfe17a0ba0d8e6ddb2954e05aee91b",
+        "lang/en_us/chapters/bumblezone.snbt": "154017840077a294df5509ad46a689dd3ba898d8e59515d3610d17c9f419e026",
+        "lang/en_us/chapters/cataclysm.snbt": "a429e7249a99fb20b65e6efa489afe073595d17f563bf0e3e180f691a285dcca",
+        "lang/en_us/chapters/chapter_2_the_star.snbt": "0fc690d4eca2ae46a613dba637cccbff1f5fc6289aa05bb8214b9c7fa0f8a483",
+        "lang/en_us/chapters/create.snbt": "9f0b1344083f706af1ccfab1c0fc7a0923ff3eeb69945c125a5fffea42a9f579",
+        "lang/en_us/chapters/deeper_and_darker.snbt": "3d73f404634ecece6ba03a89dd4b1aea378aed8d16074da7232bb8e0a96fcecd",
+        "lang/en_us/chapters/draconic_evolution.snbt": "c9961389782ee29f7acd9f8eea37e0670c18e1986f0f18e54adb5426ba47fe24",
+        "lang/en_us/chapters/elmystical_agriculturerr.snbt": "1c5da71123b0bcf616c7b8c273e1612f06ba366c765d6618b43d96c9ae6e1af0",
+        "lang/en_us/chapters/eternal_starlight.snbt": "fe8c13b84c7b986c24f35a57b67806244ae01043833787fe4676252fb54a560a",
+        "lang/en_us/chapters/evilcraft.snbt": "432719c944ac2a58d13468bd91609f1d5ce4849d8ccc5e66ca2a3c4269e7f370",
+        "lang/en_us/chapters/extended__advanced_ae.snbt": "7d37df42a027bf68649fb3f93ce8ce86ab4f10432bbea3b9113bbf0bb8a3351f",
+        "lang/en_us/chapters/extreme_reactors.snbt": "3973f72edcd0df044516f4ebbd1642149694f845e3849ced79a79875b028f074",
+        "lang/en_us/chapters/food_and_farming.snbt": "7a863652b4de69a57a504357381370d0b0f3bb39d57cdd9d66de100bbd8bd9e2",
+        "lang/en_us/chapters/forbidden__arcanus.snbt": "6e21b03c5a8fad0a808cbc377d6809a4f698fc0e615b0a76425a33728dcbe1f1",
+        "lang/en_us/chapters/generators.snbt": "9864e911ce09bef9fd2af8bf2464fc5db5e170060960761af6544bbaee28240b",
+        "lang/en_us/chapters/hostile_neural_networks.snbt": "6206940ac81d15c7a55e1647cddb398790f0a9f158247eea7be0158425846c40",
+        "lang/en_us/chapters/ice__fire.snbt": "0e64f966ec2055ae695036c7072b84f6514848aea9074601864bdbc18ea6b93f",
+        "lang/en_us/chapters/immersive_engineering.snbt": "d184e026bfcdcf0bb5be3f2914686cf1a2615f3919befadde8fc581691266cf9",
+        "lang/en_us/chapters/industrial_foregoing.snbt": "ecfcfee546395bcd42893e53c9e41202aeec22e56f923700bcb5cb08e4a07f2f",
+        "lang/en_us/chapters/integrated_dynamics.snbt": "9af4f5f1841be7ecda0a8d86aa2c4b5608f2486fe165eda132269d75d410bd3c",
+        "lang/en_us/chapters/iron_spells_and_spellbooks.snbt": "011b7273166c0ae7b9e249d4ff4c5583dee6a5b9a1aa5511ffc4102ceb937cdb",
+        "lang/en_us/chapters/justdirethings.snbt": "b25b90c83b3f9fa88bd38a6cb3d0072c2531d3820ed78ff048ec003af85bcdba",
+        "lang/en_us/chapters/mahou_tsukai.snbt": "3663fba17a5befeabf3a4a647b4fd561c511008310517e3543763c3b04666c4a",
+        "lang/en_us/chapters/mainquestline_part_1.snbt": "439a2456683815f331c581cdff11a3179a5c5dbd4824520857bf00953f876dee",
+        "lang/en_us/chapters/mekanism.snbt": "ba4d9e613c656ee5a3d59c3266c86740b6aad60e4c63c53006e540c629962e98",
+        "lang/en_us/chapters/mekanism_reactors.snbt": "54d0036940d2c9a223ff7964f94d9ebb0f0716b660996cd026f52c145bb00705",
+        "lang/en_us/chapters/mi_digital.snbt": "5c3bd2638171966e9f25a931be4bb23c38dbb7016443061eaba449542477abcb",
+        "lang/en_us/chapters/mi_electric.snbt": "195be8e387e88f046973753b6e10f6dadb02f2c2e9ef7d39317869d4997eba43",
+        "lang/en_us/chapters/mi_endgame.snbt": "101ad45606a0af72e5e68c17ec5da9ce919bd5700919acb826394f2c4401f42e",
+        "lang/en_us/chapters/mi_steam.snbt": "e9a73d2f912bf15576c5217a3ea342920d7b63ce2f2e995cbc958e30888926d2",
+        "lang/en_us/chapters/modular_router.snbt": "df4a9f0baf04fb1fb76ac0e04842ded2121461f353a09fef13a5c441e48c0b94",
+        "lang/en_us/chapters/natures_aura.snbt": "1635bad6953c0d98cfa9d9cef2066d436bf44156fa717cf4caf18f83f53ddf3d",
+        "lang/en_us/chapters/neo_vitae.snbt": "b474c268f03d52f37f94b301d76c5c5c76ea5ffb561fdccd59d900b5b1470aad",
+        "lang/en_us/chapters/occultism.snbt": "b5d0f5c751b548360769d34038d50346c2c97904a7f8766b187949aaa1f4e6b2",
+        "lang/en_us/chapters/oritech.snbt": "20f20be11332e0089f3c71de8b8ae371701a774a8b1fb689e5bb3ece210d6983",
+        "lang/en_us/chapters/pneumaticcraft.snbt": "6ea8661e4c16c10d9a1c26fde64bd2178669aa878a8517e5726d98cad20063c3",
+        "lang/en_us/chapters/powah.snbt": "32fc56c4497f50211ff011104e2ffc22e4bc519cecb8b3526514e1158c0bad2c",
+        "lang/en_us/chapters/productive_bees.snbt": "7a26205aa0ade423055dd75450209aa7e9c9f88f4c60ae9a10c866156f22de97",
+        "lang/en_us/chapters/productive_trees.snbt": "078374ae05c5b6bd9c5e9787830802d5024b61e2f0722d07d624b5192ccb4a26",
+        "lang/en_us/chapters/pylons.snbt": "508ec45b4b45dc30af4eecd06633ccd8b818b301a9cfb6d1888b57efd2a722c6",
+        "lang/en_us/chapters/railcraft.snbt": "b17e0e4b81e2ed2a4c3bc39726fe2e6be1f05d4e8fcb2dd91b991b597e8e116f",
+        "lang/en_us/chapters/refined_storage.snbt": "3a58b5e7a967104fc9dd90df8f4372c0176552e97d852d34c27bc51e52d3ec4d",
+        "lang/en_us/chapters/relics.snbt": "e98f622cb646f7c615a3384507246c84d4f61cb3710184b757f810ee3f44e94f",
+        "lang/en_us/chapters/silent_gear.snbt": "0833eae4c0aaebf0cddd39030ec4841a6d9b5d97c3a9b52bddc4ab9c8cc32fc1",
+        "lang/en_us/chapters/storage.snbt": "71f946af709035a223eab0be147edb41723e39d45ed925500f95571ce5ea90d8",
+        "lang/en_us/chapters/theurgy.snbt": "8369ede0a07b0e1820dcb505501a1dd7cebb921f8843ddeba43605d2024ae7cd",
+        "lang/en_us/chapters/tips_and_tricks.snbt": "20fe3395dbb52f9bf4dcd0498fb05778d170e47b4f34fccbf9384001d68637ec",
+        "lang/en_us/chapters/twilight_forest.snbt": "1e4ba7a24c9f102c8c423bf4fae6b590c1e10f1aac5683a0384efd998d67f95b",
+        "lang/en_us/chapters/undergarden.snbt": "0b58d77ca8508d527fd86e395ed0d5e5e681692d76a6d48abb9ff072f6502cc7",
+        "lang/en_us/chapters/welcome.snbt": "71ef8ef8e9c7ede8208bad3b37c666077e5656a267299670d2a5312b7465e1ee",
+        "lang/en_us/chapters/xycraft.snbt": "ae66dd18af89a4f7f9e5c3fbe7eb0b5b63dc272c4b1a3cb7e31840bf2c761a62",
+        "lang/en_us/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/en_us/reward_table.snbt": "f97132273fc7226d03dc01331810d24767b5a59aa8862d3d778af382af72bd50",
+        "lang/es_es/chapter.snbt": "ec305e0e0b95f303fd9bc181dfadf34a4d055333a403594ede70287bb59e9bcb",
+        "lang/es_es/chapter_group.snbt": "781c88b703b7b16f7b260cfa061c92f2b86bed8bedb40b54b5de6fe9a2581269",
+        "lang/es_es/chapters/achapter_2r_6the_atm_star.snbt": "9ff2fe4704525692f060c529ee1d91291a3da3a40bd7ffa34ef1ce5d6498321c",
+        "lang/es_es/chapters/allthemodium.snbt": "1273c7ee0930c9130e00450c8371c1587bfd8fc6e80b730cc58d57079cfd5bf3",
+        "lang/es_es/chapters/apotheosis_2.snbt": "bdbac1f42b850096499819d8e9652a95e3d447998aef0721d6a145200ce45fdb",
+        "lang/es_es/chapters/apothic_enchanting.snbt": "7010360d76798f87ec6d3021be37a573fb35b08219ca1bb80d56ea74772e03a3",
+        "lang/es_es/chapters/applied_energistics_2.snbt": "f759ff10e161db8c79e2338349ac1f55486ec3c0fe868fb564d4e38b6f11b308",
+        "lang/es_es/chapters/ars_nouveau.snbt": "847537521e83d09dc404734b0a779e91ea57ef8da6246d4643449dc7d1e3076c",
+        "lang/es_es/chapters/artifacts.snbt": "94ca030468e59259c5f2e56c245a16ac0d3607e0951019c7972762e17b95df45",
+        "lang/es_es/chapters/basic_armor.snbt": "b18592dfacb0fe0ca9e064067d44a3afb7697b8c60142937183111cbe7b3b9aa",
+        "lang/es_es/chapters/basic_logistics.snbt": "69225a7a4070f985d0ea8defb48065d88f6cc4d7627f6d6801df67e61a2b2059",
+        "lang/es_es/chapters/basic_power.snbt": "225647520e4dab93263ede6e700702fb68e54e5269dbe53f2fa4d3631a4370b4",
+        "lang/es_es/chapters/basic_tools.snbt": "3ba3a9a5290d1ea932ee13fc3be773f19d4695bf00675d2c738c82ca04c4da8b",
+        "lang/es_es/chapters/bounty_board.snbt": "6d6c8c9544609a956a8e35e79d8f4ed771e1d71413aae07721dedcc3665e552e",
+        "lang/es_es/chapters/building_tips.snbt": "de8bc5d129b05603831a9d0292b27b694bce2a3f3350405e3f987604adf3e0df",
+        "lang/es_es/chapters/bumblezone.snbt": "382dffc1536d1d389f4a14e20e620ff424c7a820d0ffacc76a8365f6f48928a9",
+        "lang/es_es/chapters/cataclysm.snbt": "505be23d465a12dd5493ce2a5b91bd85fe5a3e3fbe65e793ff65a617049f9526",
+        "lang/es_es/chapters/chapter_2_the_star.snbt": "fe7fc3a7be29112a1b03fc530eef7cb7fa63e79bfb2ce407abe07f7cdc8e9aee",
+        "lang/es_es/chapters/create.snbt": "ef64cfc2967370465cfcd3c64474bbf94b45a4fa9c5294d2e3a07def7998f601",
+        "lang/es_es/chapters/elmystical_agriculturerr.snbt": "ca7a7f62ee7db20065cc0abb783f6200091018eb68427068af7e716774d0c544",
+        "lang/es_es/chapters/eternal_starlight.snbt": "ff1d84c34fcc1b588f3c3684b6dd32d0adb6a19d1cffe5725ba4c209d32f1ef0",
+        "lang/es_es/chapters/evilcraft.snbt": "d9ee4f1259b61dea332d62b202de14e8a5d196ead606abda8b20c05e77e35b80",
+        "lang/es_es/chapters/extreme_reactors.snbt": "46488268b421983889c545037a1da68c010692726f0044380128bf66b9555773",
+        "lang/es_es/chapters/food_and_farming.snbt": "6204b4d4c6dd8118f5206725f2b4c28dc86be2c0268bed148f30b89e56d8a902",
+        "lang/es_es/chapters/forbidden__arcanus.snbt": "489c0d8f6d9dda9c7cdf36757067d89d426ae0d6c87ad9df0779812efaa50052",
+        "lang/es_es/chapters/generators.snbt": "7c6de08d6cd3f97a156d2b01a9d937a480b3b06bcd0af924f9cda36a6b585114",
+        "lang/es_es/chapters/hostile_neural_networks.snbt": "062e43f27e7f3e8522e8f1ea653ebc0ac0a4d5ad2f2b6c8cf701d6a1b21b101e",
+        "lang/es_es/chapters/immersive_engineering.snbt": "e88ce70adf4033c3e80ae895ff0683d136b646260e1cf88da488cf7bfb87123b",
+        "lang/es_es/chapters/industrial_foregoing.snbt": "bab6aaf622fd4c6a274832c995df8904270c13631e35518f834407f0f2056d2a",
+        "lang/es_es/chapters/integrated_dynamics.snbt": "495453f353e1bd4fda30ea9572f711692a6073650c4214713ffc0af9d4066f94",
+        "lang/es_es/chapters/iron_spells_and_spellbooks.snbt": "ea17866accc83c4ac5a5e27c8ed88dc8b34d927021c30eed670ec198a32a6543",
+        "lang/es_es/chapters/justdirethings.snbt": "60af57efd9c0820b3a6baae25ac44afaa19e903c5f06a7319c91335b6e9a74a9",
+        "lang/es_es/chapters/mahou_tsukai.snbt": "c9d3721c8c6e8b708986cc77ab24851f310fda950280209f093a57a50fe25655",
+        "lang/es_es/chapters/mainquestline_part_1.snbt": "9c3803aed35706779fc33faccf698afbd5ca89d59d072cf218db1cf5f4457e2c",
+        "lang/es_es/chapters/mekanism.snbt": "ff0c63007d344aaa4e1da2b44c20e5c61fdad71c19d5864cd8b6d0e134e17b91",
+        "lang/es_es/chapters/mekanism_reactors.snbt": "ec61aa2bb87f88ad2e1ce5cbbf9c7705ca998518ba795b5348987670e9a40fe9",
+        "lang/es_es/chapters/modular_router.snbt": "302ff5267ea32b32c344dbf47e4b5098098a3495bd7876068406b1cce83aae6a",
+        "lang/es_es/chapters/natures_aura.snbt": "1c9afb1a580495f9d4584f693df423ac4f768b797ee08142d5e2ca1780882c67",
+        "lang/es_es/chapters/occultism.snbt": "4b64e17b992c9c3c3e150a6fff4f0d9b154703eb1ec6b732063cea7e0fbdd033",
+        "lang/es_es/chapters/pneumaticcraft.snbt": "0d592f881993eff4d92d5d0c82a233d11273d99648f42499119dd4939f6d8840",
+        "lang/es_es/chapters/powah.snbt": "be24909a84c96b3865b54e940f51f18932794de6eeb4bf966db1eb0a64336173",
+        "lang/es_es/chapters/productive_bees.snbt": "57c7e774ba3a5e7165f2aba52ea1f1517c2e740f3b6e9b3b7a2ced7712e27190",
+        "lang/es_es/chapters/productive_trees.snbt": "4bcae658f158f27491b2d8cbbccb2d1e43192c5288f9fd9f30cf2051abf3d9dd",
+        "lang/es_es/chapters/pylons.snbt": "516d2ae56731fd9d1c5403f965ac5792a65f48dea6bfbe1a7df937c26c1fc0f2",
+        "lang/es_es/chapters/railcraft.snbt": "ff6270de521748e9335d74ea2f5d517fefe796e8edbe4287e6f4104c25cfe070",
+        "lang/es_es/chapters/relics.snbt": "3b9abd049d9ffe6f27546be9a0d58d50fc2968414fcf8f10bf8682529b1177a4",
+        "lang/es_es/chapters/rust_free_and_oiled.snbt": "ee5a62135fd9fe391f118c86dad9f08f11e35e07b7ab115bd90a679ab63e15f0",
+        "lang/es_es/chapters/silent_gear.snbt": "0b5482facf8255a7216a3fc6d130f6110b15dfc635613b92e9ff3430e743ee56",
+        "lang/es_es/chapters/steam_age.snbt": "240a0234a4ba27c2bbdd56dce7242f4153ac7f5fe9fed056141ac61aab8d3be9",
+        "lang/es_es/chapters/storage.snbt": "e50af8c8b05c9888ddf031dfe90d5a40536be929a8236eac01fe40d7e1dd621c",
+        "lang/es_es/chapters/the_electric_age.snbt": "68efd9f275a46d3871cb0d6e4e6fa93ad7112651db2d23ae5fa88b6d8d7d6d98",
+        "lang/es_es/chapters/theurgy.snbt": "7e985fcb6dfbd7e1942f120dc661772e807e66350b4dc2dc97e78d91e3ad0e5e",
+        "lang/es_es/chapters/tips_and_tricks.snbt": "e2650ae9038d68ad5f2a8019fb1d5fc08fe10b184f9d33434f0601b039e7f955",
+        "lang/es_es/chapters/twilight_forest.snbt": "be547771e3181f150798d8e83d925a5dc86423f67db318f914c0485d885919dd",
+        "lang/es_es/chapters/undergarden.snbt": "fd1218eef822341913fcdac0bb39e371c04af1a26132562931460abfae7f682b",
+        "lang/es_es/chapters/welcome.snbt": "6d6e7c53d58090dbb96f0484531c49f6a8723d50bd64877a99bef3a19f7da44b",
+        "lang/es_es/chapters/xycraft.snbt": "bbe21383da5e1b7c405eeee9ec3d6b1a96bd552ae6d0c5e594d92d759d1b853f",
+        "lang/es_es/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/es_es/reward_table.snbt": "e16c5bc7e64f14b4ae830e209ecac0ca224fa965321796e6d70d31ec4de1425f",
+        "lang/fr_fr/chapter.snbt": "6293b99119e424fceeef5116844756d570c65a461e2f473e2dfbb5c5294f4911",
+        "lang/fr_fr/chapter_group.snbt": "f169123281f83391ac5e6680b0928192569d768d1b156c8a76e21a86e2af04d3",
+        "lang/fr_fr/chapters/apotheosis_2.snbt": "b0c2c22d649aa6170d78fb476deaaa2d9c8692104b333731ba4903044c231aa6",
+        "lang/fr_fr/chapters/basic_logistics.snbt": "82081ed0f869adf867a0c603e3f0ad86033b6864fd73cb664712a5477b90bbfc",
+        "lang/fr_fr/chapters/bounty_board.snbt": "2b7f4ae2b1bfe0c26776076713e234e807a5d4f26ac39bd480fb6ea25fccdabc",
+        "lang/fr_fr/chapters/elmystical_agriculturerr.snbt": "e08f54f3cf2d1fcaac501dbf348b49f7d5f2f7ff1d02892680f161584573919e",
+        "lang/fr_fr/chapters/food_and_farming.snbt": "71c6584ee48e70b0aa4874f4d4b13631d02e316090167803adc0e4412e6d4495",
+        "lang/fr_fr/chapters/mainquestline_part_1.snbt": "0b1d94815b92b4d166b53fe4a48eaa3e5b7c129c9d8b9d1ad2951b5805db9e74",
+        "lang/fr_fr/chapters/modular_router.snbt": "9e7aa9c73235cdb763dbf71a4e25c06ef1cd059ff1300bbb7ce2e2de75cedff6",
+        "lang/fr_fr/chapters/occultism.snbt": "b544cf2b7c5cd9109e2bad8333d424896013c024dec26f17d50dea8c6484e190",
+        "lang/fr_fr/chapters/powah.snbt": "4bb7c39c3d22c26ade287106700ba7f28586f7920e67f55ecb70b3294105fc91",
+        "lang/fr_fr/chapters/storage.snbt": "7a168d9a275fe17601342f55992f68882cd314d425fb2c8b822bdcf8c8b1c64d",
+        "lang/fr_fr/chapters/tips_and_tricks.snbt": "1faa255192fef0b057e9018687cbce3f3f4860e3beae470edef10250e8384663",
+        "lang/fr_fr/chapters/welcome.snbt": "43b95b25e4b3f09fafdd20a2df9bea89ece6b695c0def6e2709bf61d50af3400",
+        "lang/fr_fr/file.snbt": "fb76619d8b0115df64d2ebe5a519217c4c4692d6c81d83ab1afa32eacb721ca9",
+        "lang/fr_fr/reward_table.snbt": "0b4e4ad776ebc0199b5db6eaeefa9d8d100f512a6a0563db8ebd6635454761a3",
+        "lang/id_id/chapter.snbt": "49714e1759627fe794246dee4aed7f5abfbc1ef47ef7361fddf20822db6f994c",
+        "lang/id_id/chapter_group.snbt": "bc268e1e9706c175e6bb9aa91c85ceccf343fad4b49d811338f6fe1d6c8a5e1d",
+        "lang/id_id/chapters/achapter_2r_6the_atm_star.snbt": "02ab5dadff70cc9babebfdef9160c24109cdad9db979753b76f85392cd66b002",
+        "lang/id_id/chapters/allthemodium.snbt": "6bd64bfc664c0127b7b272bff9225a350894991477e30e48e61745adb0d9beb6",
+        "lang/id_id/chapters/apotheosis_2.snbt": "6c7a2ce2b6bd0f872071060b001c1d3673906204b46e4eae14f2dc4813dc1d85",
+        "lang/id_id/chapters/apotheosis_gear.snbt": "0854cc69aa32fc93ebd9cfbe5314010b7ab547badb8f9b820775dd4d35b40ef4",
+        "lang/id_id/chapters/apothic_enchanting.snbt": "72bc4729d02563f636db02ebb02961a68828b2233c2e002cccc0077d4452bf04",
+        "lang/id_id/chapters/applied_energistics_2.snbt": "d342353222e021f6501bde350560c9a8980b4a10a453d08d5ff2133a716f1aca",
+        "lang/id_id/chapters/ars_nouveau.snbt": "fb86e89145557af4a2f1fc3d01e6500dd8f7c3f55bb93f33f151d65573dc7324",
+        "lang/id_id/chapters/artifacts.snbt": "01c019415efaf11a6f14735f90ff134baef5960c215d2a72146c281fb94b9dfc",
+        "lang/id_id/chapters/basic_armor.snbt": "e3344f490f2057286cf1b406124574d8d878e5e764e01f5659185ccd7a53bcac",
+        "lang/id_id/chapters/basic_logistics.snbt": "47275074442f3ef36795ec6fe1e067ead63061958b5f0fde454dacbbfa65ee84",
+        "lang/id_id/chapters/basic_power.snbt": "288a364be8c2e46bc3815bf0a3ee3a319e67ba25473fda9ca8446d6f2929918a",
+        "lang/id_id/chapters/basic_tools.snbt": "77ab1d2835d5f122a46680777f3f0d37ee3094d031d5465afc53df44b81c4885",
+        "lang/id_id/chapters/bounty_board.snbt": "37911e7d4ac21c3a7c1a3089a6e7299f997962cbb395384a7ab7aaf061cad4b5",
+        "lang/id_id/chapters/building_tips.snbt": "014d0d4406970b2ccacaaffbd1f95ca41ba06f7b35c17c2d6f1fada929f54b0b",
+        "lang/id_id/chapters/bumblezone.snbt": "ee96bcabadd808523cfbef183e77fce044bc09878b32234bc0b33cb704cabf3a",
+        "lang/id_id/chapters/cataclysm.snbt": "eae7254c782e6d142cdbbfd49b6514125d75f2fbfb0eeb2a0f130460824c6a0e",
+        "lang/id_id/chapters/chapter_2_the_star.snbt": "8023d294fe7b5ed8d1797c37e0c8507ec298f456979479216248b6be6783d364",
+        "lang/id_id/chapters/create.snbt": "13e4e1007a67607e4030bf5ae1b99297615240188ea59934ea0647e8c9cb95e3",
+        "lang/id_id/chapters/deeper_and_darker.snbt": "6dd6a9936d60cca1efd6061274225a1d82b0fcea9e11d3e783347dee344cbb05",
+        "lang/id_id/chapters/draconic_evolution.snbt": "f5da8a71008f3f2cf31ca7f036dc267962c06b03220683a48e0163d7728de86a",
+        "lang/id_id/chapters/elmystical_agriculturerr.snbt": "79663e33c79cc6ceb9f97d1dab95a801bcb0c8aa69035da9ea7adfc37966709d",
+        "lang/id_id/chapters/eternal_starlight.snbt": "00c6398f0810c2f9315661ab23741133e753955b17153bea934d9a2f459518cc",
+        "lang/id_id/chapters/evilcraft.snbt": "bc01a0aad35e8fd448413f0a2679538f013113194acc186d5c0554ffdb911b57",
+        "lang/id_id/chapters/extended__advanced_ae.snbt": "57495d3d4c55e32e534b5af918b33a374e684fe17743d10caa34e2001ed412c1",
+        "lang/id_id/chapters/extreme_reactors.snbt": "7046f9231ff89ad6a2001b15e26e9c750830ad3fafb222b79a5a3cda1c5c9d45",
+        "lang/id_id/chapters/food_and_farming.snbt": "d71c3187c40b53f8e16bd0e5544ae995e4f5d9feea9ffde2d49ce6e3dcd4ba0b",
+        "lang/id_id/chapters/forbidden__arcanus.snbt": "72ec69762c8bb5990f9f2e26ed2d528447f5ae83e3c7edb4af0f7050dbe62bcb",
+        "lang/id_id/chapters/generators.snbt": "f54aa1f72554cb7000b0852b869d54a83a365c9d2bdacdc74294e6206f4b2f0a",
+        "lang/id_id/chapters/hostile_neural_networks.snbt": "e22f8ffc0092dd96155e09edc3626fb12bb4107c93d9f22ad0b9dfa06b05851f",
+        "lang/id_id/chapters/ice__fire.snbt": "d89a39230239beee759d6932edfd8caeaee9d0130c5aa29099633779ab1bd27d",
+        "lang/id_id/chapters/immersive_engineering.snbt": "a3d94437810124e43eb6eb7ca0c8d367e773b352ceb5a21bafe288542019a367",
+        "lang/id_id/chapters/industrial_foregoing.snbt": "9276297071428bc88e508411285c23473a7119b105b608b867386875191e0207",
+        "lang/id_id/chapters/integrated_dynamics.snbt": "1e4fb49d6cad9a2084308e9772da235d3fc7d880857580122da424eb0398c7b3",
+        "lang/id_id/chapters/iron_spells_and_spellbooks.snbt": "6ead598559ffd5a23923f40d6e8b32b409e5e9a608fec09d3281adb27c5dc2d7",
+        "lang/id_id/chapters/justdirethings.snbt": "dfdc035b6958950d2ad53f604a4907a4dc1ae6e6c22aedf5e2ea88c29f81a8e7",
+        "lang/id_id/chapters/mahou_tsukai.snbt": "2063b8fc680a5d5e8b605159ada7a19ea86c1b1af0b70f02ad82043c186cafcb",
+        "lang/id_id/chapters/mainquestline_part_1.snbt": "f6aa42a3104831b33d55728c9c20f9702f5ed7eea7bc7a7f392cd45d0b8c0a49",
+        "lang/id_id/chapters/mekanism.snbt": "97816d29486e384aee0f1721b60717aec025ad9f7e366f9cf1aa122e4be3cc97",
+        "lang/id_id/chapters/mekanism_reactors.snbt": "0f72b612e1d01fb73fca8083bcbb98fd555e9ad0b3ab3bb51a3b716749cb3412",
+        "lang/id_id/chapters/mi_digital.snbt": "37a72d564dd6b437231f7f44ee9c9be5146060183f7c8cdd659f668534401d3a",
+        "lang/id_id/chapters/mi_electric.snbt": "ee5d1c456b543352fe9b0d1842a3061524c5b951139c48c8d55667598f250517",
+        "lang/id_id/chapters/mi_endgame.snbt": "3daf4d8dc9bcdb749a6a4a490fd888b464cc649947ebd728618d7a0807302746",
+        "lang/id_id/chapters/mi_steam.snbt": "72e2a5c339795bd455a88a77e2ec6d0cf8d4ddad0777ae2dabb5e7fee40195d6",
+        "lang/id_id/chapters/modular_router.snbt": "5ae500f7d8bfe11da7230969e43a63fbeb3e6d065e56ffacc8c741ac1dda303b",
+        "lang/id_id/chapters/natures_aura.snbt": "e336c9d6b4584181e9bca04664b98abc78c7cf6ac90bcdc77dc841e39673a337",
+        "lang/id_id/chapters/occultism.snbt": "ebaa9dc8191fcb2c58368b92e9f77d8cfb1387cfb2d727e924ab2f7e146bdabd",
+        "lang/id_id/chapters/oritech.snbt": "e26f2b4bd813f8cd4673c819e6f7d31aff29dd81aafe11d9ae2f59c91d7362aa",
+        "lang/id_id/chapters/pneumaticcraft.snbt": "901da71fc2b83e7b69a5683eca46dcf8f89f2f80d2549ab7214d27371d181cb6",
+        "lang/id_id/chapters/powah.snbt": "caaacc496cbfd31893fcf91b9bc35331354953e2243f764dc1bb7886156e25db",
+        "lang/id_id/chapters/productive_bees.snbt": "b9acda165b4fe938d22573018f501b8f788256ff45c5fe475075ffe84256d9dc",
+        "lang/id_id/chapters/productive_trees.snbt": "fc712cfb3bcb2ded91752a2be9d791ec7a0ec789a9992cfbb7cd94f29fd6ea74",
+        "lang/id_id/chapters/pylons.snbt": "db94194b64f963da0212030e89456043bbc315fb5ee824992895d09da6a6888d",
+        "lang/id_id/chapters/railcraft.snbt": "f9261826fcbd8612caa9a3a4b124cf81bb25de10fae91c5e5bbfe70a82e46140",
+        "lang/id_id/chapters/refined_storage.snbt": "500c7412e1086fa760f205ffd1ed20140bcebf84a2b87aba3fc418ae41c2cf8d",
+        "lang/id_id/chapters/relics.snbt": "69f385fc18f15bb996efa777359945a98213d0c1f93beca1a56c4170cc328a27",
+        "lang/id_id/chapters/silent_gear.snbt": "d153b8ce7f12dce2623e94962e24e1d0ff749c5112a0682a953fca2d8c0a2288",
+        "lang/id_id/chapters/storage.snbt": "85d7568ba72ff1fdfc3b5aa46deda281f1e15ab0c1e2062299051bb791bf7a9b",
+        "lang/id_id/chapters/theurgy.snbt": "a9e040cdf0e9a3ab2aa0c4166e52953d33ff07aaa925cc74828522c21166b8ee",
+        "lang/id_id/chapters/tips_and_tricks.snbt": "c9ba9c45221d272493e7276860c3d2f9d110af10e161305b08ed9474d301d5a2",
+        "lang/id_id/chapters/twilight_forest.snbt": "f66c0e0545ffd9453bad8f71d7e60afc78cd2cd4c34f8e9ede38e2c6513c4cff",
+        "lang/id_id/chapters/undergarden.snbt": "46bd5934a9ffab9207e2d3c8e0866ecb26536643e235e1f8e9cdc684f9c3b49c",
+        "lang/id_id/chapters/welcome.snbt": "97bf09b2708c913e296437fe1642970a996bdf9a58d63c60acd566093e416f1a",
+        "lang/id_id/chapters/xycraft.snbt": "b2da85892548c6c57410d3275e7c21bab5a062fcdbd62e92c932a7a61e9b3bc4",
+        "lang/id_id/file.snbt": "b657ff7d13ecc9c1ffc83500ea9f0f4b2027a1b079146a10991faa5460c1fd06",
+        "lang/id_id/reward_table.snbt": "3d399a4e0bd445c186264f07fa2dbc33483fa6b41798b4f4f089c1175c96a53e",
+        "lang/it_it/chapter.snbt": "20b7adb10de6998c19c19aceb32835207b5fdff7bf65a9bc6ec99e800ad5e703",
+        "lang/it_it/chapter_group.snbt": "ea605e34573767f2897e56972b9f4553e03065a2865ed82fd627331f7321dbb2",
+        "lang/it_it/chapters/achapter_2r_6the_atm_star.snbt": "a82e32ed34685a9a9ee028a6fddb56283cd171e774eab0b1808a75eac4be7ef6",
+        "lang/it_it/chapters/allthemodium.snbt": "706c499cd48643cdf02d40e8394e59a5e362973a08d525154babc9ab0eed3086",
+        "lang/it_it/chapters/apotheosis_2.snbt": "39a45e6f7e75f8772a995d1cbfbf5832a04519ffb61d042f5ddb25ea20e4d7f9",
+        "lang/it_it/chapters/apotheosis_gear.snbt": "79ba7bfec567503fcad4a6a7cdc5e170ca7e6ede8857001fe7bdeaeb83c2112f",
+        "lang/it_it/chapters/apothic_enchanting.snbt": "c1bfcec5e68327496b7366dbe3e4be7b1fc914b9f1612d57a5a3a4f117014281",
+        "lang/it_it/chapters/applied_energistics_2.snbt": "f4a2106a136108bf49dab031ae32d77fe7d4a54dbdcb13847428159f852aae7c",
+        "lang/it_it/chapters/ars_nouveau.snbt": "cff74576a1d9490aff3fc6aa0ad2cc95fef61fad50975dcfd3dbdbb675e4f822",
+        "lang/it_it/chapters/artifacts.snbt": "1866f8d922f4436a0cb989416404015f04f02287f0a021a7a56d7d08eb700c78",
+        "lang/it_it/chapters/basic_armor.snbt": "17a9c792108d06e0c5dd98be31619346262555dfeb8744ec163ca08c00acd066",
+        "lang/it_it/chapters/basic_logistics.snbt": "ede89be0d3602f9a76493033c5fb981dff22bc5897fff543fca3896ffd2c9e3e",
+        "lang/it_it/chapters/basic_power.snbt": "3f693e18630ceae85992b44bfcac2e62ea876d959103537740c5b92f99270fae",
+        "lang/it_it/chapters/basic_tools.snbt": "c8f7d33867439fbd0024e8faa5e7468f7417f62abc492e0d3a829475bb836985",
+        "lang/it_it/chapters/bounty_board.snbt": "62ef16dcd3245ea4af9fb47a67cc0513ee52eefd93b4eb1505fe0d6ad324a9ef",
+        "lang/it_it/chapters/building_tips.snbt": "820c64e91f512225d3b2818f8f952cfb713b9890c6681e76ee527b3d46e9e843",
+        "lang/it_it/chapters/bumblezone.snbt": "d30add92845b1f51d056e8454df1578c66d5ee001361d7ae9f5f4b4d561db0b5",
+        "lang/it_it/chapters/cataclysm.snbt": "63bdb73c1993d5e8557838a9705bb08eff4cef801f137b53ed4be4100d67847e",
+        "lang/it_it/chapters/chapter_2_the_star.snbt": "9236e74c83e6bde035434908fea3c64c65cb97eb2bfd04e5e1d573080743b4bc",
+        "lang/it_it/chapters/create.snbt": "61cd6ccd1b4932bf8afc80779949abf12801d1a7527e35d5bfda2afeabb53647",
+        "lang/it_it/chapters/deeper_and_darker.snbt": "80764cf42295dc4b02fc000a96b6483c7904368163c865fa797ee8fa6e83bd88",
+        "lang/it_it/chapters/draconic_evolution.snbt": "598231067b6a1cb07f82592bbf88370a8d0e62adbae53a3ab70cad951a3bbc86",
+        "lang/it_it/chapters/elmystical_agriculturerr.snbt": "3f8bb4789244093a17e503478fbdfec95f910036f1d89b20b12b750ef89dbb4a",
+        "lang/it_it/chapters/eternal_starlight.snbt": "ce8e6bc2c93272cc5166a1aa870fb1de44919cd38c6edb5d6cc568818cfb266f",
+        "lang/it_it/chapters/evilcraft.snbt": "7eee318b3c51e0a73b956c356e04491684eb3d0aa8e03cbe965a4784ee77fdda",
+        "lang/it_it/chapters/extended__advanced_ae.snbt": "c448ff488aaee0892670450de1ef3496c196d260bff111621453e0690b26eac5",
+        "lang/it_it/chapters/extreme_reactors.snbt": "505dad590cabc40ebb86a3ec02bdcf2cdfb2699d2daeb130cd819efff24459a1",
+        "lang/it_it/chapters/food_and_farming.snbt": "636a39958e7506596267e2e1c14288f492d4d488c4923c5b0684840abc1a5c4e",
+        "lang/it_it/chapters/forbidden__arcanus.snbt": "a254962ce74477de6a82d8de8933336ccfb0f9bb609cf7d765c4aba54e205337",
+        "lang/it_it/chapters/generators.snbt": "24667849b450eaa4a29891fc9df6543e981cc7ac4522acdb3488d825c2dc7552",
+        "lang/it_it/chapters/hostile_neural_networks.snbt": "7245fc572f6c7d1b39dcec72df5dc28caf8db483cfcb08e6d57d2ef85fd73eff",
+        "lang/it_it/chapters/ice__fire.snbt": "575f73d68350b5448a8a5f094f055298944ffad95b72b4f6bb6dcac59a462d99",
+        "lang/it_it/chapters/immersive_engineering.snbt": "b4dc8332685c9039f5ad2ad8f9f0028b5d26ebb0d8a6ce17d896b9dfb26dd7ee",
+        "lang/it_it/chapters/industrial_foregoing.snbt": "2cb483302e9b3c1017d8a77c04f336183e49ed65abb8bed674a16cbed0e4faf8",
+        "lang/it_it/chapters/integrated_dynamics.snbt": "1c17964d3ba77ae1c18413e04ef7df9234e9484004d297aeb230c3b152b8c733",
+        "lang/it_it/chapters/iron_spells_and_spellbooks.snbt": "1392d5ba51c0ee15fc9d6cfa609c878b5b2611c48fa272be84b74b09309e37d3",
+        "lang/it_it/chapters/justdirethings.snbt": "d49ecd11dee9c8e767ac40465c6d212794dca5936367b75ec2bbac192dbe7083",
+        "lang/it_it/chapters/mahou_tsukai.snbt": "15ec499722e9e1616c5b783db170cf5120a9c2b68ab90c5fbc85380670d3d622",
+        "lang/it_it/chapters/mainquestline_part_1.snbt": "37f79663957b70d1ee64bcbc805457d9645763840b0f8eac327a84120d4d9f1e",
+        "lang/it_it/chapters/mekanism.snbt": "8817f6635ab085dda085efe35ce89147530f4acfca503057ead5bd0bf9837f65",
+        "lang/it_it/chapters/mekanism_reactors.snbt": "2da0b80034416a7176a48e82e41b1751dff06af8c587aed9faa83a2d1569dde5",
+        "lang/it_it/chapters/mi_digital.snbt": "bed56b4b55b915861fd6b96d2d2643e62eadc3ac285102afa40b27b6160f598e",
+        "lang/it_it/chapters/mi_electric.snbt": "fb976a561303ff2f0f356829120edc8a077793eb2af00f0288c39e74456e6929",
+        "lang/it_it/chapters/mi_endgame.snbt": "97e4304ea95ed0072630895934921a38f297e43521a545ea95e3d7292da01a3f",
+        "lang/it_it/chapters/mi_steam.snbt": "23d27dc8f2c51caba8db9671df908fc5fb4f6908e2aee4c2a74347ce7d1ba9a6",
+        "lang/it_it/chapters/modular_router.snbt": "8bda1be3232d21a28cd097f172803fc79d7fa98ed98ca33fc4500acfd2c1feed",
+        "lang/it_it/chapters/natures_aura.snbt": "d725e21edbd6ff6cfcdd2524107062fb2c512f4b983f2f5bc545a42b4cc450c7",
+        "lang/it_it/chapters/occultism.snbt": "a810369370dae371351f1913f4a6cace2386f2ebcb0e3853183d2fa2bdbdc3af",
+        "lang/it_it/chapters/oritech.snbt": "0f0c461e3aa76a913d5f2af88804027631848383cff44f77683807f414e0d60a",
+        "lang/it_it/chapters/pneumaticcraft.snbt": "5ee85b15ab28972705e5fe73d93fde66b2c48301bad7ad79a180f691735e8f6c",
+        "lang/it_it/chapters/powah.snbt": "7e7557edf7cbed1edf0c05a8e7b8aa03bec8cc751ec9302b1d50f90c35b1c79a",
+        "lang/it_it/chapters/productive_bees.snbt": "4b48bccb17718d292bcca84bbf4b3f3ae4632871465a22dc566fed1c24ba6601",
+        "lang/it_it/chapters/productive_trees.snbt": "370c214162a25711948cc267e2ac45156fc37c6f65e8278536133bbbaf9923bb",
+        "lang/it_it/chapters/pylons.snbt": "2e4787b6055ff80f7d9a9745b082a75f44b78d10f816ec9fa9889ed0b456c33c",
+        "lang/it_it/chapters/railcraft.snbt": "7c2d6207bd76f7041510a462f502b0240e3e000de12bdcd49f39c3c98f7457f3",
+        "lang/it_it/chapters/refined_storage.snbt": "e32a0d56e9f9579a4607a770bc743ded4564e1836eb380e5d2ea26f07627fd8f",
+        "lang/it_it/chapters/relics.snbt": "3696e05f31996eabdf3111d54eebd173efd29f9316023c963a0285c77b58e344",
+        "lang/it_it/chapters/silent_gear.snbt": "a95c187801cd722598b43e4e4c03ef9724e7fa096372e6717bb45f07395158ce",
+        "lang/it_it/chapters/storage.snbt": "aaa6ffc64788d450a07d34ff82b0925334977e77c86fa26a05aa50da4934cd1b",
+        "lang/it_it/chapters/theurgy.snbt": "03a4031cd22fa50c0a1dc15178db8968c4bbff4f16d55adbd615de61a8454463",
+        "lang/it_it/chapters/tips_and_tricks.snbt": "a627349d3610836284466d91a107012be037e61338971bcd548c69ee156ece45",
+        "lang/it_it/chapters/twilight_forest.snbt": "08ff35eb154c358581a65bf11e42438516404fbeb8417d2a1d3fa8766fe8b2c0",
+        "lang/it_it/chapters/undergarden.snbt": "ba30e6d2beff439aff9fdb3ef459ee0468651635cfe8633973be8b7fcc89579d",
+        "lang/it_it/chapters/welcome.snbt": "00a668ab764db2c1786304eaf4bebc7b5f55c032f43de74a3c25b631c49cc4ec",
+        "lang/it_it/chapters/xycraft.snbt": "4f12ab9c14a7944b714de3adfcc26603ba1c5497c8e89cf44932bb8f4a2506db",
+        "lang/it_it/file.snbt": "b657ff7d13ecc9c1ffc83500ea9f0f4b2027a1b079146a10991faa5460c1fd06",
+        "lang/it_it/reward_table.snbt": "d578c52550f746545450c6296a62ce3356fa0f981d533b1acfa12d141c4b5d55",
+        "lang/ja_jp/chapter.snbt": "95094e45db98683289fab1b1da0da60a73b8ce0dc8595f5f36d848da5a511c9c",
+        "lang/ja_jp/chapter_group.snbt": "b36777a1dbeb7491659c46a6401fc810598b5250970a491dcf70fadcef4babc0",
+        "lang/ja_jp/chapters/achapter_2r_6the_atm_star.snbt": "2a076cf04e9864cf2f7cb1a50fc415873a73374dbad238f62eb98ede420831b5",
+        "lang/ja_jp/chapters/allthemodium.snbt": "d821dada665e25482bd6b9fd3fa5ad5ad9f8414a66f74c0190bac33ab150f737",
+        "lang/ja_jp/chapters/apotheosis_2.snbt": "1de3df5828515a04212789560d1b6fbbe09182ba2fc29954044869db587a7fdf",
+        "lang/ja_jp/chapters/apothic_enchanting.snbt": "0d3582809410ce88ae3b5d3a45b18a7afee4a01a332c141ea4d0827688785618",
+        "lang/ja_jp/chapters/applied_energistics_2.snbt": "a88e7b525c9edf5a92a50a745eaa5e5b73440719ae8744cde531a1434e9d65c3",
+        "lang/ja_jp/chapters/ars_nouveau.snbt": "b1a9aa2fcbd6cad3cdb42f097481fa63733f730892057a3d7b6017e7b0a59cde",
+        "lang/ja_jp/chapters/artifacts.snbt": "cb21080e77204a843f2ad85beb87461cb36fa567d0676da045e0f38238ca5257",
+        "lang/ja_jp/chapters/basic_armor.snbt": "b67cea27bbf1f070d12e106dd842ffc1956e1a19d0229165d11e3e4260b5ecdb",
+        "lang/ja_jp/chapters/basic_logistics.snbt": "daf6e1e0ec14b34a269d90b2d779872320eca3e786d8716874147c84059bb36d",
+        "lang/ja_jp/chapters/basic_power.snbt": "bfa57afe6c35c4d69f1a584316d2d330a0458f43b9bddf43708cc0fc5ceb95b8",
+        "lang/ja_jp/chapters/basic_tools.snbt": "0f82e569c44c5abf8172d78de7316528fab5c305c6e1a35fff529b8e75ded4ad",
+        "lang/ja_jp/chapters/bounty_board.snbt": "8bdf60a24ddcb5131024b3036a637f8489e2cc4ce0178205fa476ffff996a2d6",
+        "lang/ja_jp/chapters/building_tips.snbt": "df8d0a757157cbcfeca80338c3baf75a2bd72f9d01ebdd248e804cf0961c53ea",
+        "lang/ja_jp/chapters/bumblezone.snbt": "06da4cc1d1e75eba85a8b1047ad212f8d7b8617032b6d84d84ffb183f322415e",
+        "lang/ja_jp/chapters/cataclysm.snbt": "549f127258b37fcf061c40b8c9114004ddf2bf191bb03d5c691ccbaed60e693f",
+        "lang/ja_jp/chapters/chapter_2_the_star.snbt": "df2c225f4a395bec95631b93d0cb4b1a9ef662bb504d78292a7c17489b2a4ecd",
+        "lang/ja_jp/chapters/create.snbt": "3c161dc229ebbe2b24ca252762665b878149f73bccb8c6f21e7e4120c04eb101",
+        "lang/ja_jp/chapters/elmystical_agriculturerr.snbt": "6eb97ac87ee9a76d328c102690867eb30e07ec0ae259f9d1280e0bb6992fdda4",
+        "lang/ja_jp/chapters/eternal_starlight.snbt": "075d0751ebefe0ec7afe9dd473cc54f73e846a5a26cc6c1ea1254b46ceb32779",
+        "lang/ja_jp/chapters/evilcraft.snbt": "4fa32d144157fd98bfed3bc1c5e447362e774182df9a91fa582d3fc2f955832c",
+        "lang/ja_jp/chapters/extreme_reactors.snbt": "c76c6b57823674f5afe1e698bdb5a15d73d26ce75445cdf26cfd62dd123802fc",
+        "lang/ja_jp/chapters/food_and_farming.snbt": "0834e7c9541d34423f719fe8bbbcae93bf6d040488cf898423229fc4cdb2b1ab",
+        "lang/ja_jp/chapters/forbidden__arcanus.snbt": "957420098a3b44038bb708f716cedf8bd6a76ceccdc46eb8f531ec9a3e1d71ee",
+        "lang/ja_jp/chapters/generators.snbt": "1aa5792b4669a9ffcc8d42390db0aeb070ae32ad6ed731553e2489a0bee60bfb",
+        "lang/ja_jp/chapters/hostile_neural_networks.snbt": "e462650c8c82ef8c2078b9f8f6ae068a4813fd0d6810b18b2bd5561a4d14222e",
+        "lang/ja_jp/chapters/ice__fire.snbt": "f5160121fffc3d9aa7ff6db934b49440dede6b9c190409234f299a2131388183",
+        "lang/ja_jp/chapters/immersive_engineering.snbt": "0e7b4c586d71f22fa63b192ec8fe27ad82b34547b4e968392c310a09d93af61c",
+        "lang/ja_jp/chapters/industrial_foregoing.snbt": "d9ff08cd3a99eca1d088928bdbcc42e265f286990140de7b4e2a00683b726670",
+        "lang/ja_jp/chapters/integrated_dynamics.snbt": "ef82b597cadfdbe339516ba7dc11109c12a272d30cd40ade90e7438ffaf121b4",
+        "lang/ja_jp/chapters/iron_spells_and_spellbooks.snbt": "8e9aaaee266d5e4de0d98a03e0c0de0106481a9b4186e772fcb5b574aa002b97",
+        "lang/ja_jp/chapters/justdirethings.snbt": "0fde984184103708b1b362d4461f0c42adda48df237bf84d6334a21a8e2a225a",
+        "lang/ja_jp/chapters/mahou_tsukai.snbt": "270d3e43292b8a7eb71b7bf51d67bd2fded3583e46ce34bd57d9eed4a089be37",
+        "lang/ja_jp/chapters/mainquestline_part_1.snbt": "e9cb422426080b0a880604fa5de628ca2cab5fad2a3bf4636224b7be4e040710",
+        "lang/ja_jp/chapters/mekanism.snbt": "078db8c1073c786678bd04214e8494c2677e04269a3b0ba6c95b3dcf3aa3b8f0",
+        "lang/ja_jp/chapters/mekanism_reactors.snbt": "a36a631bab14841d62d455306a532f2bd073167d4df9944cde49965782ae7483",
+        "lang/ja_jp/chapters/modular_router.snbt": "e268d62769b4f1b6bda13aea473978abdc9a14a3ab79318acf6ca2e3aa3ea0af",
+        "lang/ja_jp/chapters/natures_aura.snbt": "ceadc8e51387f36d7da8efd3c498b6ded6ccf7850b34e664625a424437c7c701",
+        "lang/ja_jp/chapters/occultism.snbt": "70e75efdee79a19590bb57bb42481cc5f1adeebfc6ff5ea93d10e60d68606cd8",
+        "lang/ja_jp/chapters/oritech.snbt": "ed5ce221f477f1e04dd8c909530859af3757c462a72d9693c4b13b23b4734446",
+        "lang/ja_jp/chapters/pneumaticcraft.snbt": "5b3b5b1b1062f50bdc6750dd2e4a9759b1ee1b08f1bdaa43d79884c48b910042",
+        "lang/ja_jp/chapters/powah.snbt": "171f35a19c097efe2cad14e93bc410abececd35f80db924b716694aefb90b1fa",
+        "lang/ja_jp/chapters/productive_bees.snbt": "68567b27651facce5ff12320d744cccfac93f6e837ef23e6742ce0b6d6fdeb39",
+        "lang/ja_jp/chapters/productive_trees.snbt": "eb1a72fa2ffb25d8b3fbc4f26df248e13d6def8dfd089b13c9c070fbaf60ba88",
+        "lang/ja_jp/chapters/pylons.snbt": "fc87669ec788c62465df4303d08aa42f4e9ed5e4e7fe4ddb67679916703c74f3",
+        "lang/ja_jp/chapters/railcraft.snbt": "a2b4548d603c8faded2f39ebdee9f82b1d79c0bb42d7b16a5849544cb0ba16b0",
+        "lang/ja_jp/chapters/relics.snbt": "48b755c39d48a129c6fa2e1b36b7e28346900f640baeac45d861926144ffdc59",
+        "lang/ja_jp/chapters/rust_free_and_oiled.snbt": "1afc9942e83a374016695bdc598a214e15784458f5b37cdc86e77e6b5e6a728a",
+        "lang/ja_jp/chapters/silent_gear.snbt": "98682e5cbb86c0f8ca9c1420d3a967ff5ee9ab1ed822672bdbab1d933064638a",
+        "lang/ja_jp/chapters/steam_age.snbt": "907a580b11a55689869f8db5459add86524ede9effb7fe5ff05a3b5e3ffd7bf4",
+        "lang/ja_jp/chapters/storage.snbt": "ef334911ff760f9614fbb90bb6a5b94a52f08d0b1ddc43c4db415be3d0e9635a",
+        "lang/ja_jp/chapters/the_electric_age.snbt": "7786047edbccaf6bb8d0483c8986d7923078edd1f3a51c2d4c16399df97b035d",
+        "lang/ja_jp/chapters/theurgy.snbt": "7f2cd9fe9b6a37d66d100c06355211c8ac24b4e16a868f4066f6eafa24c58211",
+        "lang/ja_jp/chapters/tips_and_tricks.snbt": "6db7b214bb9559f87789e503097c13dc6779b940bc7d2d86114cd57c8abfff2a",
+        "lang/ja_jp/chapters/twilight_forest.snbt": "1d60ca7fc56f1220627ba786403a4051ccc4c09a10c62d6eb60d15e5d85b482f",
+        "lang/ja_jp/chapters/undergarden.snbt": "fa1e4649934a62de6c97893f6101165f36930a5429e1337989d296a7b069851f",
+        "lang/ja_jp/chapters/welcome.snbt": "0e3491e25abd28dec56fba105c82ebf09adedfa49404377d8f5c93ce667c6265",
+        "lang/ja_jp/chapters/xycraft.snbt": "40c26ff4cf47fb85554ad64abc3aae13ab63d141ff44896930c6a9c56f68ec34",
+        "lang/ja_jp/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/ja_jp/reward_table.snbt": "6e7e44c43165752805e5e21d4e89e1b31e4d5f0dfbcb0a26835b468d04d4d7fd",
+        "lang/ko_kr/chapter.snbt": "ad223f1ddd670eba70ded58e7ee63de10a11ad9a7985b28e034bcbbda2e9578a",
+        "lang/ko_kr/chapter_group.snbt": "51cd474395d26fa5275ee5760d9b3c827d6ddf155a8c658655cd54eb873a01b8",
+        "lang/ko_kr/chapters/achapter_2r_6the_atm_star.snbt": "2cfd3b375c1387ae92321f960da4e28b3ec4a1b9ce21d0773d9d7a4a711343f0",
+        "lang/ko_kr/chapters/allthemodium.snbt": "ef7f34dca010e6e9ee0c981afb22a78b2479f276dbe3636fc3dbba9db95a7783",
+        "lang/ko_kr/chapters/apotheosis_2.snbt": "86abdf5711690b2ba744cec69714adf4e295d758662802cda503f141c16d9563",
+        "lang/ko_kr/chapters/apothic_enchanting.snbt": "72376d1a7714b8bd3a36284914d657c6cfa6a48540cfc8889351a8f2fbbee424",
+        "lang/ko_kr/chapters/applied_energistics_2.snbt": "b9765805d9420c64c32bb867a3b9f698f72716f5fe57114954dfaffc739e8379",
+        "lang/ko_kr/chapters/ars_nouveau.snbt": "05ee225fbaf231fbda671a247b1ab4a018923954ec8558d1c97cedc97710cdc6",
+        "lang/ko_kr/chapters/artifacts.snbt": "a660537b7e8e0034f4cb4f253e43789b7aa42348c73eb80839ce8702ebd5ad75",
+        "lang/ko_kr/chapters/basic_armor.snbt": "00257059d799cfc9ef32bbdfe46c579ee146369505b6e350884d2fbff2ed6720",
+        "lang/ko_kr/chapters/basic_logistics.snbt": "4945c17a696b267559da1f30998509f0b8ee6a690e7e0b42ab95f8de1ce82e2b",
+        "lang/ko_kr/chapters/basic_power.snbt": "e99a46c0dc34b08d8817873e47cfb97af717648abaabb58c44891e44a6aec758",
+        "lang/ko_kr/chapters/basic_tools.snbt": "01900d718d4c5a5832f25d8092fb02ef440bae75effb34b716240e6b784c14a3",
+        "lang/ko_kr/chapters/bounty_board.snbt": "90c7c6623dfe49313a2134e2498895ae0c222d5541aa7751dd7657e527d68a9d",
+        "lang/ko_kr/chapters/building_tips.snbt": "11627a75ae1d812a9a1fb625038f610e4aa72bc74bfd010f21d014bd4055c1d3",
+        "lang/ko_kr/chapters/bumblezone.snbt": "562879767fdaa5e649a6945ad6fc58545fcc1fe6d92eb4338f384819b40dc52a",
+        "lang/ko_kr/chapters/cataclysm.snbt": "a54748ffd8d057ba6b164c8820004119e94f179710e7383d85106678ea1aa931",
+        "lang/ko_kr/chapters/chapter_2_the_star.snbt": "6857b7ab027c2075a482385e52537dcd520ee9dfd45488266c111042d9bda715",
+        "lang/ko_kr/chapters/create.snbt": "5c5180e7819f65afd67e249a87001e3ffe18c6850c2d603a6674a829f7414774",
+        "lang/ko_kr/chapters/elmystical_agriculturerr.snbt": "da2116d38f33bed9f1830296869bbd27fbdd86406cdfceb1dd11152f49fa69b2",
+        "lang/ko_kr/chapters/eternal_starlight.snbt": "54c695e368e685ca7edbfcef8237444c75a8f2938b967c9730bac7e9fdd6e0fa",
+        "lang/ko_kr/chapters/evilcraft.snbt": "57495ff553eceed80102daec4cc782e51e78c18ea61c7c3eba260a69ffe27aaf",
+        "lang/ko_kr/chapters/extreme_reactors.snbt": "9c54e7777638b7753452edd7100c84c70c4dd7ed1938cc13558cd9fbeebffc11",
+        "lang/ko_kr/chapters/food_and_farming.snbt": "22e3229b3ba8c222aefb6bb57c096b6bc8333eeb5518c28f01c22d81610d728e",
+        "lang/ko_kr/chapters/forbidden__arcanus.snbt": "f56dc1028ea4d07aa88affe684405410084cad0f6bc7d87ef698d4d2e0e36978",
+        "lang/ko_kr/chapters/generators.snbt": "c561655f5ddf4aaebb31e466715890e82380b295e2bcf4564cae0f967db6f03f",
+        "lang/ko_kr/chapters/hostile_neural_networks.snbt": "fffa962122b6f3652c402788e9f11dcf58c23c2bce578eac85892f91c2da356f",
+        "lang/ko_kr/chapters/immersive_engineering.snbt": "e5c40fb7aeeb55572dd7af15f8108e5ff3280f0fe0a8280270dbb5e8159bb59f",
+        "lang/ko_kr/chapters/industrial_foregoing.snbt": "0912e02c265f2513f9fc966255f9e19862b211adf382f64e37c81e473e4b8be4",
+        "lang/ko_kr/chapters/integrated_dynamics.snbt": "6d0a1e04e39a774d4d89b604336e5699a4984fd555c931a4de9b49f9784d5205",
+        "lang/ko_kr/chapters/iron_spells_and_spellbooks.snbt": "6b03c1c3dc7b54637e43aee27797a1367e170f4f8f0fabb45138f75b3d81ffcc",
+        "lang/ko_kr/chapters/justdirethings.snbt": "88a5b9300d76457cdf462b2cf983f424fce35159555adb492c482593b92a6f77",
+        "lang/ko_kr/chapters/mahou_tsukai.snbt": "fa0e0c22ce5f8bf9d29d267f88f3fce4262c34d276d85f9aa2d224308fd1d762",
+        "lang/ko_kr/chapters/mainquestline_part_1.snbt": "55068b27f1f0892904251b8a05fdb3add2b8d2bf03331498f822605ee6b6c134",
+        "lang/ko_kr/chapters/mekanism.snbt": "5a4fd4288a0d6c6e08388d0f51d11c6910bfb590a58544bed2f0ebe8b9f62b82",
+        "lang/ko_kr/chapters/mekanism_reactors.snbt": "cec7fe94872bf546b8a66bcbc9eb1d610740027124566fa5171e2ba33a028aa2",
+        "lang/ko_kr/chapters/modular_router.snbt": "bfd51e0d1e746b8e94147ca56f8a467e37ee19294d0652abbabba00ad73ae7f8",
+        "lang/ko_kr/chapters/natures_aura.snbt": "7a3f03b6b6b8a5760ed9f46b00b251ee6d5c3df5a9d97cd82611b90671dc6d28",
+        "lang/ko_kr/chapters/occultism.snbt": "74a67b84da06ff3f783e63b631080a05393b2d95d07e786b3e66f94095bdb927",
+        "lang/ko_kr/chapters/pneumaticcraft.snbt": "6fa45e42f0d6ac11810596d165fc870c7705d0c89d708311246ee56523b8f210",
+        "lang/ko_kr/chapters/powah.snbt": "f09ce7234d450deb987c8503f479abe059439c1e16740b592a06bf8b59c09daa",
+        "lang/ko_kr/chapters/productive_bees.snbt": "1bdb3fe0139aff11faa63f7e4de66be7815299d5ab57734ab1e6c7b5577d5a2e",
+        "lang/ko_kr/chapters/productive_trees.snbt": "4226e861ab2119482a1472eaceb5cab07b498da0a28f820fd659ebff020808e1",
+        "lang/ko_kr/chapters/pylons.snbt": "de50a36dc6f40f9e8724cf7ccb3e23eab010ab4d163f0982ef85c2e1650bf519",
+        "lang/ko_kr/chapters/railcraft.snbt": "d363626fbfd35311150fa175a17c0bf762b050095d4d352dc7d2769e223da24a",
+        "lang/ko_kr/chapters/relics.snbt": "b8fed03af07984fa853cad86ae3f73458597209d433b664b3ab9702645e358c0",
+        "lang/ko_kr/chapters/rust_free_and_oiled.snbt": "422aa0c42505cc07e22adbce040860da80b50292b0c9f12ed73e421c2f845cb7",
+        "lang/ko_kr/chapters/silent_gear.snbt": "1adf75aa0351319576eea4a7d72acd08f26a9aec23adfadfa3914540bef44517",
+        "lang/ko_kr/chapters/steam_age.snbt": "07c86615e18c1ca354cbccc4e6a9e87794290a1a3945c2bec0b2ffa196b0fd1b",
+        "lang/ko_kr/chapters/storage.snbt": "0d71dd81b1c09bde26710edcc92f7067e4f79c8202c8d614091485e1b8296ef1",
+        "lang/ko_kr/chapters/the_electric_age.snbt": "a87f2062d72066bac68092ae9b4434560f2474c8c063b0b3d6a7419183d0d948",
+        "lang/ko_kr/chapters/theurgy.snbt": "5ed1f3f429f8aebebfe1889afd7b61e6a0ee36c3ae10d979e1d2e37240979b3a",
+        "lang/ko_kr/chapters/tips_and_tricks.snbt": "829c7c246986bdc4525f8a2b6b9a1d0b0e7c71c0d04bc7e52c137ed15af3a9dc",
+        "lang/ko_kr/chapters/twilight_forest.snbt": "0450bd825af17acf65eefa0cdd6273cc82ab189086fe7ff5a70b3d0c28f071a5",
+        "lang/ko_kr/chapters/undergarden.snbt": "62d8d25dea68dff68dac81bd4e63bdba8f7364d765ee85a7350bc594a7ee76cf",
+        "lang/ko_kr/chapters/welcome.snbt": "0f63f9163f9684f459c1095bd82e3a8824cfaf6c35d8977edc71d4e5fec58704",
+        "lang/ko_kr/chapters/xycraft.snbt": "c07a513b8a24771078a4c1549ce83f1c9c2761290e48b9da8ffeb17c1e358319",
+        "lang/ko_kr/file.snbt": "e7b836feb3819cc1014a1b32f83bdf5c2d3fd9807558b2e923a8762e27f9ac03",
+        "lang/ko_kr/reward_table.snbt": "6c4b707dba24b5cad37691c8c6e972605a24a9e42ba10868bac9d606b7a37d48",
+        "lang/nb_no/chapter.snbt": "09c8d7c868d2a0777aa1574d0bd1328868a82edd611d17379a3f28e22390e432",
+        "lang/nb_no/chapter_group.snbt": "6452ac0c5ec712b57405d43fb903e8031ee5c46147bab2f3592bddda322fd414",
+        "lang/nb_no/chapters/apotheosis_2.snbt": "1dbb3b738d134308847693366d99da920d619d5a3b0c477330afe5e92bc496c3",
+        "lang/nb_no/chapters/applied_energistics_2.snbt": "72a83eaaf2566c573d9585f1542a750e9a10877ae00a7b1ba91e5c4843116cfc",
+        "lang/nb_no/chapters/ars_nouveau.snbt": "fcec6dbd04d1b042fb08c0bf4956ddaac66c0b471681d45b6bf889424fbcdbe8",
+        "lang/nb_no/chapters/basic_power.snbt": "5c871866afc09c89dc5d5ede5d24970f2db88e0ec0e0318dcb5443d8c68be910",
+        "lang/nb_no/chapters/basic_tools.snbt": "7979c443ce8b09e17f1348af73183ca76d142fed4f514f3da5018ee7185d5193",
+        "lang/nb_no/chapters/bounty_board.snbt": "f01c81e718c89b81ec6d997e44613ec916dc312d06550e509cfd7643abf8ea61",
+        "lang/nb_no/chapters/cataclysm.snbt": "5dc34b642c58ae9cc3ba5a648846a3b2fcf52948dd73bb5e535bf5deee9aedf3",
+        "lang/nb_no/chapters/create.snbt": "5b38e1f8a0a613b6221afdb2d0d7e061a8ad0059fa4af49c0a1eab854d7a391e",
+        "lang/nb_no/chapters/elmystical_agriculturerr.snbt": "b4e1c6554a3878a26e9622b8abdb696246f4765de6bc112916c051ccf3a44605",
+        "lang/nb_no/chapters/evilcraft.snbt": "1eef5b22a506a70f2d2f87dc6ca2220654c0687fccfcd47d5dda214065b4bcba",
+        "lang/nb_no/chapters/extreme_reactors.snbt": "a74a118ec6138bf9c33944d20269310bff4c4da9cb206f9687f6001c955a8720",
+        "lang/nb_no/chapters/food_and_farming.snbt": "e0605224d92a2c45d8042466914700135b84710082e4d7456f6d19d24fdc5df8",
+        "lang/nb_no/chapters/hostile_neural_networks.snbt": "ece9731181a015f39a17801a6d063f605bb0612177dc45647b7c7d5bb3a0cced",
+        "lang/nb_no/chapters/industrial_foregoing.snbt": "a54629e9a8ca98b70b5706000627202506d91754902288caa31522cdb75d82d5",
+        "lang/nb_no/chapters/mainquestline_part_1.snbt": "d3837fc868f5f9a8f37ad11e26e0a02b3d21b5c25b5b28a6e69003596888eeb4",
+        "lang/nb_no/chapters/mekanism.snbt": "7b39be5ee28c1668b42e67cd56705f778fc0571a8c3dc27c37f9afd21cd5483f",
+        "lang/nb_no/chapters/mekanism_reactors.snbt": "925dabf4ba24ca0cffad840daa3483caf63e84e106febbdf4d7181985d6ed81c",
+        "lang/nb_no/chapters/occultism.snbt": "358aea67118afc41971c32a84ce9d0593dd545d35e94c834b29dd5c8dea45f4a",
+        "lang/nb_no/chapters/powah.snbt": "bac8f6c351bad41d1cbeaeb356182692368f08e0457e3487e56b2e51d1268154",
+        "lang/nb_no/chapters/productive_bees.snbt": "fe0e6ad8f059b7843d88e39445b9c52bd51d87c2bbee697e619b76ed6ff4675f",
+        "lang/nb_no/chapters/silent_gear.snbt": "0b2cee1c8c22879501c44d4ba844b0ca122abad530f72de4729a6adf8843d277",
+        "lang/nb_no/chapters/storage.snbt": "c9cb4ac5c8f52ae6fb2c5b12d0d7a3f3ae3e4c519028ccb6b6c882e508231527",
+        "lang/nb_no/chapters/tips_and_tricks.snbt": "e00283f6e46ec4894098e0874f75937202b0f46eb636fccf9b6a1e8e18b9eedc",
+        "lang/nb_no/chapters/twilight_forest.snbt": "bd28f8415f07871ea712c546e2b722e45a8a31bf0bb54052006ba4ac017dace9",
+        "lang/nb_no/chapters/welcome.snbt": "d514c43f56e67a4a8f0085a44ff5f7b40ba6c1040e54a979c20034068bbfc8ec",
+        "lang/pl_pl/chapter.snbt": "03c487bdf17700df731a99bfd6e788edc403b85a0fa616f13bc518e856adeebd",
+        "lang/pl_pl/chapter_group.snbt": "9fcbfb61f432fc5f693b7f99ad6691d117607244363bbc671b8b41e9632a1798",
+        "lang/pl_pl/chapters/achapter_2r_6the_atm_star.snbt": "2fb807a5bd3f0ac8a8a2c8c4d186a87133792c7f59b5cc020e2545ea2312869a",
+        "lang/pl_pl/chapters/allthemodium.snbt": "2b8949c36c0f6d08d651a995f761ce1f91db28bd0216910907f6525943eb6229",
+        "lang/pl_pl/chapters/bounty_board.snbt": "7336521a8e32413dfd620452f97294ac61496b4310f1595501c13856100cd655",
+        "lang/pl_pl/chapters/building_tips.snbt": "7b801f68adc4974d48d55a54ba078ec0e882d35c54981486007d97338dc3cf02",
+        "lang/pl_pl/chapters/chapter_2_the_star.snbt": "27f941574661d9bc22e01fbfb86061a66313ce886888643f990449d24b6e3628",
+        "lang/pl_pl/chapters/mainquestline_part_1.snbt": "6832682f92e1fdc7bdfe8d6339557b4a6b378e377d6541d12e0adb0cb3323bfe",
+        "lang/pl_pl/chapters/tips_and_tricks.snbt": "ef15bcfef858fc248768dcd22de0f6dd762f1333079bc81d2f261d582657f170",
+        "lang/pl_pl/chapters/welcome.snbt": "0966302d481432352108bb2083b9f546c62014927e18939722d3b97751d00752",
+        "lang/pt_br/chapter.snbt": "5db5737a545c0616ac44d55419196b7296f51ec0ddeef1c711656e43811d0512",
+        "lang/pt_br/chapter_group.snbt": "ff3e75225f5e17e4e447db85dd109e4ad6418eddeb3307cdeec3dcb07a84e19f",
+        "lang/pt_br/chapters/achapter_2r_6the_atm_star.snbt": "7e1244a4e1d9276d9ac5b5027835816bf8d22465bef24cb42a14f3edd631bc4a",
+        "lang/pt_br/chapters/aether.snbt": "aebe56e3895894476d235828696cdef6b9f934df37037613ba4a4075d541c064",
+        "lang/pt_br/chapters/allthemodium.snbt": "31026af1b9bde6cdd4d502d975c0f4c94b2417149104afd5d0f81309c5515096",
+        "lang/pt_br/chapters/apotheosis_2.snbt": "c37effacf0da53e372e8e77b71fbf75462ed8ae243af8b03270bb98b70638d22",
+        "lang/pt_br/chapters/apotheosis_gear.snbt": "1cc95099b4e04bc2b12854d4663b796b8c443ebb388874d0d18bd3cc2b283285",
+        "lang/pt_br/chapters/apothic_enchanting.snbt": "ee709bcdaa7ee9d99438ba268c57888abfa99bb5f1ac0e46d77ab150f411e6b0",
+        "lang/pt_br/chapters/applied_energistics_2.snbt": "b94c98268521eb0ebf837e422e5d2bba10b15a31489dae5326c84cdecc6ae9d9",
+        "lang/pt_br/chapters/ars_nouveau.snbt": "413871ff6de2f915a3a39d85f2fc606afd2ff841bf7edfe782093cccb9c7c4ca",
+        "lang/pt_br/chapters/artifacts.snbt": "79cce5a1cd869b5b7702c4820bcefc9ebb5450a6380a3e1ddc38e2b872fdebde",
+        "lang/pt_br/chapters/basic_armor.snbt": "cdc77ffbbbf8e3137e2b51b6a8435e88d5721b93007f02e9abcf0f9d781bebd0",
+        "lang/pt_br/chapters/basic_logistics.snbt": "edf9867daa1d3bffc4d96f391fbc021c6ef11ee77558428e91b1896b50763c66",
+        "lang/pt_br/chapters/basic_power.snbt": "30d2a150b2152f13d99b8ae75bc7cb37c9bb8eb2d3f77cff184e9a531d23d9d2",
+        "lang/pt_br/chapters/basic_tools.snbt": "5ef1b132fcfc30a35337dd6af2a5bf054cafa04546a5dcbb83be48e774e52a96",
+        "lang/pt_br/chapters/bounty_board.snbt": "d6a86a3284f2f418514e9021b843f4142ce44bd0d49ff2accb25e20e21093322",
+        "lang/pt_br/chapters/building_tips.snbt": "ba3dbe8b82bc6d34c050b2dede4ad1abb2471b432b4f99cf4f0f3594cd4d39c4",
+        "lang/pt_br/chapters/bumblezone.snbt": "4bfa11c7879fb48d26b8b76966faac2b3e75d59eb691b72c83a51983d7c8e910",
+        "lang/pt_br/chapters/cataclysm.snbt": "a3c424cf0c737c636d39568cc3a028870a0b9522a3e68c03d145f6c9f7ad062a",
+        "lang/pt_br/chapters/chapter_2_the_star.snbt": "447b0543ba32114fb785d1fb7725b3f74e3aa200d806ff679ccf4025de44e07e",
+        "lang/pt_br/chapters/create.snbt": "8189412f5be33ef31b1e1bcc46aadf3bb3d8f23947505b3bf14bea941c083230",
+        "lang/pt_br/chapters/deeper_and_darker.snbt": "dd1d8d5b331a9756668cd1cf5e56749e5f108fef89ffea8555254f6a5c28ad16",
+        "lang/pt_br/chapters/draconic_evolution.snbt": "dfd59c6fc83973e7fc15e3d7ab4bd7d8b83105c83e5cb087f4c1f8c46909cd6d",
+        "lang/pt_br/chapters/elmystical_agriculturerr.snbt": "b039c9b80a16a77a183a5903c0bf83b917436f5fa00b539d4c05832e215a6cd9",
+        "lang/pt_br/chapters/eternal_starlight.snbt": "a0c4b9483017819cc67bf7039e542674be26e40853a05f055774a1f364a58774",
+        "lang/pt_br/chapters/evilcraft.snbt": "02bde12086fa46d3deeffdeedb7de4e7fe4d71cd0367da31c64dd0ef3b7341b8",
+        "lang/pt_br/chapters/extended__advanced_ae.snbt": "3126a3a4b7eadf563569347e871c482ae0be36bc4c9cec4f9f29b751f780738d",
+        "lang/pt_br/chapters/extreme_reactors.snbt": "80c0c8da4417539f72c9ab7c09f5e037e3bc903a4163686c0f3bc11999b6e32a",
+        "lang/pt_br/chapters/food_and_farming.snbt": "e39e20ad755ca68d8d1ecc2b2790df3d17df97ee0e986425f0736624fcdd4ce9",
+        "lang/pt_br/chapters/forbidden__arcanus.snbt": "c5bac6c393999b2ae92da8e3a0e68be38dabbcd3042ab9227f76afef44567e06",
+        "lang/pt_br/chapters/generators.snbt": "6642fee82515fa2671397b875c60dcf70c28ce9e29aeff19350f1fd68f106ad5",
+        "lang/pt_br/chapters/hostile_neural_networks.snbt": "9c9991de1e30fdf2cb3fa91dedf47395e5a2d35978e67103184198515c87394e",
+        "lang/pt_br/chapters/ice__fire.snbt": "fa660a19a5157fc70dbc689d31c14b226002747917bdc2713be780b246077315",
+        "lang/pt_br/chapters/immersive_engineering.snbt": "cf07b788ce38a6be9df37b6a685a48e416fd4aaf1a0aefb03231649bc751848d",
+        "lang/pt_br/chapters/industrial_foregoing.snbt": "846198d5d2886385c0c3cc165b2b198f36bb87c51000fd6c9e67956de370c4bd",
+        "lang/pt_br/chapters/integrated_dynamics.snbt": "7ca861fb7e3c36165b726b9fee4745f235b8794857a10d3f8e582a26ae8afd85",
+        "lang/pt_br/chapters/iron_spells_and_spellbooks.snbt": "d80e9a672d82f54fcef8f7e8ef1b382f91224e6d138c9e41299f3c2e3c4480fd",
+        "lang/pt_br/chapters/justdirethings.snbt": "ee38c5c56ed0c1c31d3dab3a9fb530d60aa119c71eaee2c535433f9beb38030f",
+        "lang/pt_br/chapters/mahou_tsukai.snbt": "773af30c350d8058fe13148e80becf5269f33e52fa187c856e0b1728aed80d73",
+        "lang/pt_br/chapters/mainquestline_part_1.snbt": "24c7d8bd49e3a165755fa403ca9503b48c090c799ee86decb0345d2003d41c68",
+        "lang/pt_br/chapters/mekanism.snbt": "da8a4a5837f9c4e4135821389175df05d8fc1b3f1110505a9fa16c6afac688cd",
+        "lang/pt_br/chapters/mekanism_reactors.snbt": "fa5749be850c82a35bc2f1ed323c6d09b58a41a4e26414a240d0038a68b3ae6f",
+        "lang/pt_br/chapters/mi_digital.snbt": "4dfd74cbdd10ab3a650b7a494cb46ca41da2279c0a5f0db47ab3222d490e2c16",
+        "lang/pt_br/chapters/mi_electric.snbt": "6a8107f166c17672915010da2c885063a2e424e82188230ec0d076864af17909",
+        "lang/pt_br/chapters/mi_endgame.snbt": "f2fcbf45f49634863fbefe67ec9e3bfcc8d198dde4431b881f01ef69d8ffe93b",
+        "lang/pt_br/chapters/mi_steam.snbt": "d16a117a5773e7e493f6a1320332d175249b7bff191c8243c97c7878c8fd34d1",
+        "lang/pt_br/chapters/modular_router.snbt": "f9f203c83b955ae428c76f90816e3278ef2f25cebc1c31886f52aadbcc49cf7e",
+        "lang/pt_br/chapters/natures_aura.snbt": "9429cbc2bf04ef950439eeff50e6b286b24852d7c9a181a2ff1c4e2fed217605",
+        "lang/pt_br/chapters/neo_vitae.snbt": "7a0cfed5393bdf11a52e20d8804c325f61173edb13c29ac13dbb5ba29602e294",
+        "lang/pt_br/chapters/occultism.snbt": "d535ff41f0035fd586ca059c80d4c35650e1567c619f5dfcee126070269a55c8",
+        "lang/pt_br/chapters/oritech.snbt": "05d53d67f41b3d777caf670dd13f47e271d52426a8579fefe4b22237bf26f8bc",
+        "lang/pt_br/chapters/pneumaticcraft.snbt": "0ae07e61fd57f3f2dab39d64e719ce1ffdf1af7f6cde1c21a6113df7a1042387",
+        "lang/pt_br/chapters/powah.snbt": "426144bb2ff004d382737127c4772ac270f17d80c631ef1c3449bb8b477e6df2",
+        "lang/pt_br/chapters/productive_bees.snbt": "64080366c527face56a45379d99f4b5b9d8e982636b2f5b3215ddc23a728d2e8",
+        "lang/pt_br/chapters/productive_trees.snbt": "cb9942d94e2eb714cdfc67f60d8b423f77cee312dfcc8f40ea984ffb4af1073c",
+        "lang/pt_br/chapters/pylons.snbt": "cf0f07274e1440d0780d205c71ea627abfd3694592ac01f127034bfe041bcde2",
+        "lang/pt_br/chapters/railcraft.snbt": "a1b29d06403dc2dc65f58fc55f2fa134c6827d2990ce126e619f3bbd186ca241",
+        "lang/pt_br/chapters/refined_storage.snbt": "88b2d332aa914476cf894c01d8243482b27bcfc9d8c004df1beb80e0c3f8d5c6",
+        "lang/pt_br/chapters/relics.snbt": "7fcf510072a952c5c987a4dc2386de2d580862c54cb9b80279e51e28e90b19ed",
+        "lang/pt_br/chapters/silent_gear.snbt": "02d39bee7a8e3ea617ff20387d788e07b4dca7e9b83ab81f2165e219d7332191",
+        "lang/pt_br/chapters/storage.snbt": "92bd2945d2d4e7048690650b4bdaaccc820f695f82b931c9f2fdfe1be533fecd",
+        "lang/pt_br/chapters/theurgy.snbt": "8220304c01e927852195cbe71e6e8489a0a31998c4f8a2c07d97891e43683a4b",
+        "lang/pt_br/chapters/tips_and_tricks.snbt": "2e310047434090e892068ffeb027bc9c27e646485c2e59bb8a1c458476048f07",
+        "lang/pt_br/chapters/twilight_forest.snbt": "db5dac8636240344fab7d4a42e276eb9fd8e0dbfdea96a8d8fdbf07ab6a0406c",
+        "lang/pt_br/chapters/undergarden.snbt": "486de6a3b00f19f1781b0c0d7bc2579f474e168236abfc17567bbd9194291622",
+        "lang/pt_br/chapters/welcome.snbt": "cc6683b7e7ad4164baee395331b7789f492575487a914a6dda3042674634000b",
+        "lang/pt_br/chapters/xycraft.snbt": "f867f14dcc482efbd2dd44a3208bd932e64c7cf624a2e3f373ee098b0a4c7492",
+        "lang/pt_br/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/pt_br/reward_table.snbt": "012012d680b3893dd45980962532f96bc3493765afa714ec1f7d9ba7fca95e3f",
+        "lang/ru_ru/chapter.snbt": "d82e76017a43580add6c0ebd349c18e5918d285d68e41015e4620cfd75b937d0",
+        "lang/ru_ru/chapter_group.snbt": "1fbbbe1fa358894d5a077a369607163f65c7527f502db1dbc41445336a949116",
+        "lang/ru_ru/chapters/achapter_2r_6the_atm_star.snbt": "c75d05ad39df0dac8ca14b9f02ddec49bfc0caa18531b456c8fb5b88737df860",
+        "lang/ru_ru/chapters/allthemodium.snbt": "a2816fa3a4bb0a73e2b4cbbdb4b37deaa673a7248287548080dd7586b42c8b79",
+        "lang/ru_ru/chapters/apotheosis_2.snbt": "f070f9770e272329a60f03ff954a24c2e35047b300b446e3383afbfde6ff92f0",
+        "lang/ru_ru/chapters/apothic_enchanting.snbt": "fb6eb17bee67c2f52180a7bcc4ab214b1232f091bc3403fc2cbc94b598fa4b42",
+        "lang/ru_ru/chapters/applied_energistics_2.snbt": "65200e86dea203758b4e0361461e27db65e427c86bb712d735c01af179d23bfd",
+        "lang/ru_ru/chapters/ars_nouveau.snbt": "abc386539f66584c207756570c16a1270c283c2f5de8d4d8ca152cf4dc5b1aee",
+        "lang/ru_ru/chapters/artifacts.snbt": "ab8c7c40e6179f68df0abcc53264bf02fb39f189e337f7afaed3977781e82318",
+        "lang/ru_ru/chapters/basic_armor.snbt": "2838ab51977d19c36709ca5249a015043064fb49fb19b35dd7c53548ee8915ac",
+        "lang/ru_ru/chapters/basic_logistics.snbt": "de9bc97ee4b9a577183d4d1abd5ceac342b03e81954688df996a0db4b9226411",
+        "lang/ru_ru/chapters/basic_power.snbt": "ef3c5fe4a21f294dc40d3d436dfebe6ff60cd0d7e4f9ce3da3868171683800a8",
+        "lang/ru_ru/chapters/basic_tools.snbt": "45ebb2dbab5589fefdd25b7ae9db59936b0e47a86037ec3798fbe8d6adea686b",
+        "lang/ru_ru/chapters/bounty_board.snbt": "4682988db02772e76bf5deb07be705de4c858ecad7a926dfc29c1fff77906621",
+        "lang/ru_ru/chapters/building_tips.snbt": "83d01dc476edc1b44d292ca7ee15fe26f0dbf9d09a4389a0f8683b8f246e4000",
+        "lang/ru_ru/chapters/bumblezone.snbt": "731af8411aa81b3668505b2b57ca98d4c978fd62fe9e3ad2079524c666cd5a4d",
+        "lang/ru_ru/chapters/cataclysm.snbt": "a58f63671a571f9181738c039b7bd45fcd951ecf0b0ceac888ea780a2b33f5a6",
+        "lang/ru_ru/chapters/chapter_2_the_star.snbt": "7f8a7a7202c7a9060942a534284bf2f615d5f9ca70e63efa1af61a5e1d7a65e1",
+        "lang/ru_ru/chapters/create.snbt": "b1024a091bbaa7de92a132230b212946586d3f32345934fc8436b1f8b42a3af6",
+        "lang/ru_ru/chapters/draconic_evolution.snbt": "cceb6a0a650de8526ccd0946f00b392286e2106d200332b4a6f6436968b94493",
+        "lang/ru_ru/chapters/elmystical_agriculturerr.snbt": "efb90ae122e13d6acec60a6c48792c0b0b9c4c810573addb36c39087b26fa5ef",
+        "lang/ru_ru/chapters/eternal_starlight.snbt": "688958789c72cf6892adbcdf3a2f93b5df98ae2bba5dbd52683e1fe9d9c674ae",
+        "lang/ru_ru/chapters/evilcraft.snbt": "d6644d6c41b725bd1f61798a2ee08702d9db32d76908995b19fcd99edcae0e9c",
+        "lang/ru_ru/chapters/extreme_reactors.snbt": "265a939d8941809e7a946725167bafb140e9cc5af4f6ac6b621a437ce0f2cb2e",
+        "lang/ru_ru/chapters/food_and_farming.snbt": "bbbac42da3fbe21bfba22905faf57e7cbb88d2a9f9ca37b043861403e39f6193",
+        "lang/ru_ru/chapters/forbidden__arcanus.snbt": "e94fb6b229cbea7461e49f93fc33f2cd948dae9c8631f69f60bd905500e2e802",
+        "lang/ru_ru/chapters/generators.snbt": "6378bb375de243cf2ede1d35ed43f2c3a65d9fbd5cab5ec4ec8c9c02eba7200c",
+        "lang/ru_ru/chapters/hostile_neural_networks.snbt": "282e18768ba20e447fc769265219883a6bb7e205091f15c5f88862e7c38b6369",
+        "lang/ru_ru/chapters/ice__fire.snbt": "8146cf203b0007b237d9c7a50d7bbf182d600075c66cda66d462c0ba902b1b46",
+        "lang/ru_ru/chapters/immersive_engineering.snbt": "c347b0e23861c3b1d0412b9bc1e5ab696ec2400d2635b9b6fff320b5568b7275",
+        "lang/ru_ru/chapters/industrial_foregoing.snbt": "95cc29d6737df4ae316dc3932a0ee1d324a843bfc85e6694d97ed3037c309b0f",
+        "lang/ru_ru/chapters/integrated_dynamics.snbt": "f3f6d68fd9f8b118b14f8bf6348a2dd9fd2ce614036d366cda3e58abc09c9d00",
+        "lang/ru_ru/chapters/iron_spells_and_spellbooks.snbt": "01149c9f6783de06d2ee52b75a04d0dc26faaae51e382c7b9ac9bd5c6f6a530f",
+        "lang/ru_ru/chapters/justdirethings.snbt": "de561a8d2bd6190efa3a7f795f3fbd442a3848a3ebc65be920360002c6b660ce",
+        "lang/ru_ru/chapters/mahou_tsukai.snbt": "88af2a1b227ddf2ce7b6ed123324396d9f4474718be2ff6dc1953939feef9e7d",
+        "lang/ru_ru/chapters/mainquestline_part_1.snbt": "eaf884721fe0962976c1b8f2edbc94110ff7c69046267e7d7c79bc35fb620f45",
+        "lang/ru_ru/chapters/mekanism.snbt": "4511879182c15069ed9361bf89180740f10b378d26e33666c65ff23b102248d2",
+        "lang/ru_ru/chapters/mekanism_reactors.snbt": "de2b255225fbf2f29123dc1ff90d42b58333b086eb33c79a189135246cecb6f1",
+        "lang/ru_ru/chapters/mi_digital.snbt": "2e060c5118b86092b4217cb9ab9ecc7d6c610389841b68daba0ea11ec20e25eb",
+        "lang/ru_ru/chapters/mi_electric.snbt": "4792d412a500c9da70ec274c31d896dd61cc4d0847d0cad513a7a678018cc923",
+        "lang/ru_ru/chapters/mi_endgame.snbt": "a7fd0edcaaf4bb6cee51adb81fc03ae372eb44297d4d23eb2bf46617f64c3435",
+        "lang/ru_ru/chapters/mi_steam.snbt": "767cede86665f9a8912a20533ea1b73af0b33ba08a5c3f7f825f6a529fd48b33",
+        "lang/ru_ru/chapters/modular_router.snbt": "905a32c616de042b725180bdce8a0c1455c9ebad155a51bdc74e237b82cdd40a",
+        "lang/ru_ru/chapters/natures_aura.snbt": "bfaa0953bb868e9976180e2e1399f50e118132c5d1668214697756d6d088bef6",
+        "lang/ru_ru/chapters/occultism.snbt": "caf17e5b4facc341af7bbe0d88db65a7d402535fd678650499713da75c5016c1",
+        "lang/ru_ru/chapters/oritech.snbt": "e770e4dcc6f854f70fd520a5731090b3f3fdc1dcf1695558f336798122fd15ce",
+        "lang/ru_ru/chapters/pneumaticcraft.snbt": "dc9c391a8106fe46287915783d2a42a764eab7ddb8957fdf785214199fd18fe2",
+        "lang/ru_ru/chapters/powah.snbt": "77c298d14ca1440681b5946a9046673483109d9f75751f4c6be914c4dc610c51",
+        "lang/ru_ru/chapters/productive_bees.snbt": "92f15ff1da14f85c6060572676a851cb20d905a40d35903984e12be29ad12308",
+        "lang/ru_ru/chapters/productive_trees.snbt": "6af028323d1c8100c8cc17c497d290012681ab64de40562313b9451db5ae75b4",
+        "lang/ru_ru/chapters/pylons.snbt": "c8109515815cb89e9bc78ea55c7309818d193e91951067a81a2afba27223d6dc",
+        "lang/ru_ru/chapters/railcraft.snbt": "97b5d50c6d31ff44120d7e5361bdcd391a33f1ee8d97700a52e0643c4c026ad6",
+        "lang/ru_ru/chapters/refined_storage.snbt": "66874bfe9e9bead307bc8b8c1c3552c9c1da9a7b7ce6b430d75ea2c079bbca98",
+        "lang/ru_ru/chapters/relics.snbt": "ff35b898824d6448ef209540b8715d464c3cd8ea060726a76e3c64649878dedd",
+        "lang/ru_ru/chapters/rust_free_and_oiled.snbt": "0d9e65035396f5217cc6ccf5084325a16a9210bc069dc1e102eb580adb5d2af4",
+        "lang/ru_ru/chapters/silent_gear.snbt": "1672d2cac03080557d7f76467b877d31d533acc20c87b3dcf46fa3f5d44a97bf",
+        "lang/ru_ru/chapters/steam_age.snbt": "64fa990f643c8447bd7f8445c2018843be4d220dbcb769e6e0869772477ebc67",
+        "lang/ru_ru/chapters/storage.snbt": "8358d8735c2a14322825babeeaddce2a29e34832b20293a4004635029264f187",
+        "lang/ru_ru/chapters/the_electric_age.snbt": "66fdaa07229803625d25762c2487551957a1980ff2484a33e49294d1fc5a45f1",
+        "lang/ru_ru/chapters/theurgy.snbt": "978dda3c6722abca2eae3181c93e179917b10283deac49ed941091bf08280db4",
+        "lang/ru_ru/chapters/tips_and_tricks.snbt": "007572af64bb7acdf78fe7e340b493b0d4861afdb6af5d9ae4a4ae34ded357c7",
+        "lang/ru_ru/chapters/twilight_forest.snbt": "48ed49664b3043e6f0fe963620fb07507fc8a95bd013acbd9052f288d8b8bc1f",
+        "lang/ru_ru/chapters/undergarden.snbt": "a8752a52e3243a4b29c22c3e2e9c8ca95b6cafe5df2b7701af0d2a700289e059",
+        "lang/ru_ru/chapters/welcome.snbt": "c3db37615c32beb010b5f6eefae9f501b43ce01d3cdd583ebec738185443731e",
+        "lang/ru_ru/chapters/xycraft.snbt": "92c09514e3ec69b232c8dd6f342ef080304977d9805ab53e402cb37e1c92f8f8",
+        "lang/ru_ru/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/ru_ru/reward_table.snbt": "44837b9a0ca30b70ed28614bb7734cdc8efe695fd3234867306a3b351621a3aa",
+        "lang/tr_tr/chapter.snbt": "5411d76603501f85047c55021afe6243449020d04fe918c2f56912a2f5396ab6",
+        "lang/tr_tr/chapter_group.snbt": "c3a05e0a6eed7baa2c5883a2a3ca60b3c780ee274371f2feb4c07d96e9ab1ecb",
+        "lang/tr_tr/chapters/achapter_2r_6the_atm_star.snbt": "dae816ba106cac5d998c94e742cbd73e1cec030a0c57ed1aab46ca64a17878aa",
+        "lang/tr_tr/chapters/aether.snbt": "60c4190178ca6e20bae5fad100ed3d4017822931ee91deaf87830660513c9513",
+        "lang/tr_tr/chapters/allthemodium.snbt": "470393ccc7a69ce721392d9ad383ff514bfa57bf21df03f973527384db387f5a",
+        "lang/tr_tr/chapters/apotheosis_2.snbt": "6ee580c45826ebbc68a8e902bde0d5d7fd1d0a84da6ef105a949345ca481d493",
+        "lang/tr_tr/chapters/apotheosis_gear.snbt": "2b8d334e0ad73b5561288fc0b38824460b38961e8443f707b30454c16713e455",
+        "lang/tr_tr/chapters/apothic_enchanting.snbt": "fbb6896407169343159a618ae6accf8c18902bc29da1f887d8c52a820bc86b40",
+        "lang/tr_tr/chapters/applied_energistics_2.snbt": "a6d3d823e9b459e05011ba3849c289afc3b7665a44386b42183b7538cc3fbeea",
+        "lang/tr_tr/chapters/ars_nouveau.snbt": "edeebedf3f7013abbf9d4ee11f7d5f3cf17b688eb29079cc021ce8834deb6e9c",
+        "lang/tr_tr/chapters/artifacts.snbt": "caca8020cf41d9b2964375b56d5c8dbf1d8f5fdb8a9f94d4fa3cf49875536f09",
+        "lang/tr_tr/chapters/basic_armor.snbt": "97e4a2d0e47ee08e354e6f6c0c677aa17e220954f8b8275a72eba0aa4bdd3a49",
+        "lang/tr_tr/chapters/basic_logistics.snbt": "24208fa034bda63d335b653cf310f38db70ba34d7edaf2b0b064d5e6f7dd61a8",
+        "lang/tr_tr/chapters/basic_power.snbt": "3ffbd626aeba17e8f0d966be97ced8edd4578644e843381323b11bfdb331931c",
+        "lang/tr_tr/chapters/basic_tools.snbt": "185d5011023182e356a101028be6c88d711c4f4ffce762eb79c42abe8597158f",
+        "lang/tr_tr/chapters/bounty_board.snbt": "ca539880621d2aa19696ffeacbdd4c5234487f0baf224bead804bd2c5e6a8d85",
+        "lang/tr_tr/chapters/building_tips.snbt": "219dfd6976b597958af0b4fa4b7842ef63ae9e42be497c058b478fa45b73ffc5",
+        "lang/tr_tr/chapters/bumblezone.snbt": "86c43852fc78b37f511f2f4b9823fb62fe5272e21a1b500d94c230578beb107a",
+        "lang/tr_tr/chapters/cataclysm.snbt": "8aca4316835c387e51e58f11291366ef125245ced073fab9cbc24354782d0638",
+        "lang/tr_tr/chapters/chapter_2_the_star.snbt": "85e87820b56f38558659f551ec569d0e03305db15dc730f8fee23d4810b16c89",
+        "lang/tr_tr/chapters/create.snbt": "020741c2ae9e4adc10a2d65283d7b5114c0d4d309c4f1813cf213b765b398c5c",
+        "lang/tr_tr/chapters/deeper_and_darker.snbt": "2abd15976bb35610ac1633256e1081afa7fe0082608fd9c3e729cb46a8481b90",
+        "lang/tr_tr/chapters/draconic_evolution.snbt": "028c6ba31605f3172f12856b903929458a81fa4e4f42d3d4922909a013b33526",
+        "lang/tr_tr/chapters/elmystical_agriculturerr.snbt": "cf139b9f04428dc2210b38aeaaf3093ccc278515e67b0c3301eff4c68ffe8c8a",
+        "lang/tr_tr/chapters/eternal_starlight.snbt": "bff444d0ef72adc58236e4bfbc29caa564d4011f401f6008cb502e8cee847318",
+        "lang/tr_tr/chapters/evilcraft.snbt": "53b8754032c06d780230947714f7bed17e834fe83c135ca57a8dc695be91d53c",
+        "lang/tr_tr/chapters/extended__advanced_ae.snbt": "ee3c266b6d3a7851df80a17c646dd6e195d74946d9beea97f25a9751c44da776",
+        "lang/tr_tr/chapters/extreme_reactors.snbt": "1c951db045fd479acec488d463594d2eae4aca2852092b565e3880e49f0feebb",
+        "lang/tr_tr/chapters/food_and_farming.snbt": "f163647de183262c3a2f3844e2e4470ef3150f76e94223cb31bb4130933cd336",
+        "lang/tr_tr/chapters/forbidden__arcanus.snbt": "5e552420bdbf6f95458e1fe22a391944aa4ca7223498216eda41bd35e48fe3d3",
+        "lang/tr_tr/chapters/generators.snbt": "fab8e4fb98e53c9e953b9cf19c920ff34a2d8291612ad33e71e06926e2c1da0f",
+        "lang/tr_tr/chapters/hostile_neural_networks.snbt": "84e0ea01d190969fb467e9c38dae0a5593df53ad04c98a2f96ee1d99bf0cf205",
+        "lang/tr_tr/chapters/ice__fire.snbt": "6470136db7130b044aa41e4a8ccd601bcf2e028a8aa427b64cc35268450ff713",
+        "lang/tr_tr/chapters/immersive_engineering.snbt": "3a15bed0fb61febf3c74e3bda0949005f1fa638ce0979f2a67d06eacfd0c7842",
+        "lang/tr_tr/chapters/industrial_foregoing.snbt": "22bf89c3620009ad5d67a999238fce8a596b9a5cc1a39d66f40efad0311ec880",
+        "lang/tr_tr/chapters/integrated_dynamics.snbt": "ea80db3c959cd1752bb2994413a19b5010aafd2511b10492dbcf27edf6ebb6fa",
+        "lang/tr_tr/chapters/iron_spells_and_spellbooks.snbt": "64e6a7dbd25c685acdef854b4a6d94258d14b93aedc9c7122d565dec6b8c4187",
+        "lang/tr_tr/chapters/justdirethings.snbt": "f02aaee8d728664659355226d22e6970b6d6630ac1343a2d2cc4b52bd0262ffc",
+        "lang/tr_tr/chapters/mahou_tsukai.snbt": "62f7e61ea9009a4c3ee24b47dc2905f08398050df8afe9b55f7f159b842aa7f0",
+        "lang/tr_tr/chapters/mainquestline_part_1.snbt": "58d906ccfa1ee1eb93fe3ba7bae7d11b0c585ee3715c3a3943e6aa8c697650e6",
+        "lang/tr_tr/chapters/mekanism.snbt": "86bf4d2b6a35e13871828c9cee415bcb4ea732e76ceab9cfc71071986ba8c141",
+        "lang/tr_tr/chapters/mekanism_reactors.snbt": "3b796379c1afd0890c442df9918f6b881929b07875fb09a0f66cdaa00c135142",
+        "lang/tr_tr/chapters/mi_digital.snbt": "ecba77d1f42fdf6218f9755fdfd1b3bde7f93f4cc884dfdb643cea2375468d89",
+        "lang/tr_tr/chapters/mi_electric.snbt": "61571f8ca4b9e3b8d0afd29f2d47f3b2a716c86c2def41d83a039b0500a95003",
+        "lang/tr_tr/chapters/mi_endgame.snbt": "e3b00dd6a9fa642756a0bd0d2066af26964aedb8354181663fb77d0a6dd0421c",
+        "lang/tr_tr/chapters/mi_steam.snbt": "ef74b8f85ab0333c073177fd0266f7496f228673e05072e511a312d5e9bc3b6e",
+        "lang/tr_tr/chapters/modular_router.snbt": "6905b04b7c2dd29df407f70289ae82d38ebc4854bae7609947ca323494705858",
+        "lang/tr_tr/chapters/natures_aura.snbt": "0c6a2607e920ee4d3a4453c71c03f41cca19a9fd2f6478f246a9e54fbe8ce8b4",
+        "lang/tr_tr/chapters/occultism.snbt": "d6386f9fe0fafeb021556e9632d3cc2f26e104aeee922158ac536feafdbe7082",
+        "lang/tr_tr/chapters/oritech.snbt": "8dec91387bb67e4f244af0f5b48117675ddb8d471d66aedacf1f260f843f9b68",
+        "lang/tr_tr/chapters/pneumaticcraft.snbt": "156511b3d8be65c703d22e0107d2f003378d3d8b6504cc64f77500b33bec9044",
+        "lang/tr_tr/chapters/powah.snbt": "97b025747d0a2fe0533b695991febf00371c448092a4197ae43c813ed7266e74",
+        "lang/tr_tr/chapters/productive_bees.snbt": "ee6fd533964a16383bb2fb179ad0ac13c7d4ae08abc91f4812eabbf86fbe62ee",
+        "lang/tr_tr/chapters/productive_trees.snbt": "8e318e71ee80a3518991763e6188d8fc49d02a503c25dc90056f1ea108027878",
+        "lang/tr_tr/chapters/pylons.snbt": "e47ee79ea7759316508f1822301c94349c7cb7bef6a8839ee153bf1c8b3dc9da",
+        "lang/tr_tr/chapters/railcraft.snbt": "ff6b8d61988de4f327e486d03afd13eb95811b92f2b19016caf0bebd9f102668",
+        "lang/tr_tr/chapters/refined_storage.snbt": "ebce5681d34ef14594cbbac9ebe27201da3e825d80fba20033a34f2ed01aa181",
+        "lang/tr_tr/chapters/relics.snbt": "af254264e6ac964a4385a7a51a6fcd2bfa328986bd2f608a8019ec0404d442b4",
+        "lang/tr_tr/chapters/silent_gear.snbt": "98a9544d5dfab33ab18af830c586d992e33e4c84c4a358c050757942711f32e0",
+        "lang/tr_tr/chapters/storage.snbt": "05d4625e16582ce521462f072ca9247de936d4b34eb1af8802dde743030c590c",
+        "lang/tr_tr/chapters/theurgy.snbt": "5037fe6210e032f70a215ab16ea3b9e9c0ea593b95611a30d30b55cf805d9996",
+        "lang/tr_tr/chapters/tips_and_tricks.snbt": "cd76e973b6bbe38b15445cc0178142e3348a07f023c952a36aec65d31e60d9cc",
+        "lang/tr_tr/chapters/twilight_forest.snbt": "64671cc8e842bca259d74b38a7201030d04b640f5e79eeb2396e6ea55ef2d429",
+        "lang/tr_tr/chapters/undergarden.snbt": "d8f68b2d5729bd2dc13d3a91d328625d7a1f3d00bfa53e217c87d0136443387b",
+        "lang/tr_tr/chapters/welcome.snbt": "538e75fc8e9c9ca68633752d412a653a8c2464b2a714bd40a0a42a90d2d07adc",
+        "lang/tr_tr/chapters/xycraft.snbt": "39eda10c92cf1e043e19f56d2ea6173d8e531a6a288c4722a9c287fd9268f3ce",
+        "lang/tr_tr/file.snbt": "ceadd21218e1865fed9a90b29534d2abb0632c6f8ba2f107ffc49eb8fd44d293",
+        "lang/tr_tr/reward_table.snbt": "e4035808fc78d4ffa87a87154bed48768b09123f9b7267264cf268e299e501e6",
+        "lang/uk_ua/chapter.snbt": "32db32ce7e7de10c94a66a2394e7f2b2dd5359dbc63ddfcfa64074ee2466d7c5",
+        "lang/uk_ua/chapter_group.snbt": "c1209183a446f740531651c50d74a43542be9171cfec3d648e468e5a4fa01247",
+        "lang/uk_ua/chapters/achapter_2r_6the_atm_star.snbt": "1826ffe675fce645e206250629b39937bfcde9a5c630520c40467bf4d9c94a20",
+        "lang/uk_ua/chapters/allthemodium.snbt": "1de7c929aa64fdf80028561a7f8e9120be0bf52526d6212657203e8d7b26042f",
+        "lang/uk_ua/chapters/apotheosis_2.snbt": "12da8a7d3ba958ff32f4b863ccd9adf29930538e6a52f67118ef6a2a427d8bc8",
+        "lang/uk_ua/chapters/apothic_enchanting.snbt": "8990624ddd4094d048394f78ca1ec24c7c43bb55345ba5a2d5d4fed3c7af5f1e",
+        "lang/uk_ua/chapters/applied_energistics_2.snbt": "8568277fe337a0be661c4331bf37110389429a00c5d96e74377e65294fdea9a8",
+        "lang/uk_ua/chapters/ars_nouveau.snbt": "0c40d53f36c6d5ebd44a21c88c6e3d3f155a48d832b3b194682d28975b089f5a",
+        "lang/uk_ua/chapters/artifacts.snbt": "e7bab862ec1c630787f24e3bf2d57bb02690795de021ea1acef4b07164490fc1",
+        "lang/uk_ua/chapters/basic_armor.snbt": "9fcb7081b4ac6a8c77955215ffff62784f39d0d206e8d793d7b35ca53dd53e8a",
+        "lang/uk_ua/chapters/basic_logistics.snbt": "20dce5d3912260a85b7931130fa63e5b385b0c8af57c18b92824e0cbaa11782b",
+        "lang/uk_ua/chapters/basic_power.snbt": "081cd7a72429d46a119491f54dd2d2bb39b6c0d87625a30f1dfd0090e10a6cf9",
+        "lang/uk_ua/chapters/basic_tools.snbt": "4fc587163bb2f9b23b29a3fff412a221433bc11dee063c7614366132afa25420",
+        "lang/uk_ua/chapters/bounty_board.snbt": "d27afe1bfdd7bb45666c85809e0a6fbec60961bca0c847b63b7e35dbb8270291",
+        "lang/uk_ua/chapters/building_tips.snbt": "fe3e50de8e29af570fd1a9e0ee1e960bea79ba7a36b05534fe51decd5c4b7556",
+        "lang/uk_ua/chapters/bumblezone.snbt": "d996908b1f76a1ddb3b510b4a98a5c8ad31e35c00f79e421a0dd5e142127676f",
+        "lang/uk_ua/chapters/cataclysm.snbt": "af933260e6e9b94111208fa24e0545d7c4a4307fb93987901d94fee0538b63c7",
+        "lang/uk_ua/chapters/chapter_2_the_star.snbt": "528082cbcf6c169004469e92e9139f5bc8fa6b2bc08504b60d6e4374b9d16951",
+        "lang/uk_ua/chapters/create.snbt": "58ec3e8cc7b311a9e17506d1c1eb71e40938de4224a2c1986c0313c6d51255f6",
+        "lang/uk_ua/chapters/elmystical_agriculturerr.snbt": "785ba2cbd957a770dad746954cbf07151b67066c5729133f4ae9e59e2e1b9214",
+        "lang/uk_ua/chapters/eternal_starlight.snbt": "f5e3c5fd3f1b57276bfc8c21734e64c2c5fdcf1088bc212642d0e52d86736754",
+        "lang/uk_ua/chapters/evilcraft.snbt": "6eaa582f31d4d4cb25b6bec63dcf7023e626b7f84b501f3d339475abaeb0ddd1",
+        "lang/uk_ua/chapters/extreme_reactors.snbt": "844354fd50288c25680d40ffabe39279242c511440692221c0e5d1cdb7e1c177",
+        "lang/uk_ua/chapters/food_and_farming.snbt": "ddb89639b413335541a0b13509b8c4ad9bc36e0976af146d26eb38f7d9bffe97",
+        "lang/uk_ua/chapters/forbidden__arcanus.snbt": "0d86b90664315d1d640598f0f8c06916bc88ea54869b4ac60bccad98698edd0b",
+        "lang/uk_ua/chapters/generators.snbt": "a88869a95f32b05515c26dcb8233b52484732c06aa00140909483ce955cea4f0",
+        "lang/uk_ua/chapters/hostile_neural_networks.snbt": "86ce22b9d993833dd71780805398854cefb8934bba2c3e2352012f7e6737216e",
+        "lang/uk_ua/chapters/immersive_engineering.snbt": "413633f5a760512c2b975e3ca2ef7f07c96a5a7f3f6751dc6c44c72b617f7caf",
+        "lang/uk_ua/chapters/industrial_foregoing.snbt": "1bf4c6608c9d8a3619bfb5ae25c4ede3c254919b9f4e096df136f225ca2713de",
+        "lang/uk_ua/chapters/integrated_dynamics.snbt": "dd8d7ffe153e3ff9a741f68b19131651d85edd43fc4aa754c2461efc3c595470",
+        "lang/uk_ua/chapters/iron_spells_and_spellbooks.snbt": "1bf23028d899295388e1f75abe4ea3b09cb4221e6160d1118372fab523cf2af3",
+        "lang/uk_ua/chapters/justdirethings.snbt": "08c91b0228e87bfeee6ba571afe23e28386d924e0588da04a8706f0510085a7b",
+        "lang/uk_ua/chapters/mahou_tsukai.snbt": "0df82b9acdb1e34a2e72c3ee177128bf04d40ba23924085b28dc35aee531f1ae",
+        "lang/uk_ua/chapters/mainquestline_part_1.snbt": "f078230d42290e9b2e8d139622d80d006d2b1900e07b5e311a3339f1b4908ad7",
+        "lang/uk_ua/chapters/mekanism.snbt": "d172653da8f90d1699f8649dad6790d10b51284124eda2cf2d0a20e67d656177",
+        "lang/uk_ua/chapters/mekanism_reactors.snbt": "66f992f5d852d4387d4ffcca40e501e92fc95803db9505d78c371180120fa1a0",
+        "lang/uk_ua/chapters/modular_router.snbt": "0f6692637bc4d88325a82809e30deb892c03f008f010a9027602a9f60f179fc7",
+        "lang/uk_ua/chapters/natures_aura.snbt": "132848ebbd21a56316974888cf1545ffeeceebe20d898e603246ed7b9c48dfa9",
+        "lang/uk_ua/chapters/occultism.snbt": "1cade3c4638980e78ee016821640207bb32e9305496350734eade264bc36ab08",
+        "lang/uk_ua/chapters/oritech.snbt": "051b1787ab73e6a38bcdbd922e0e69bd5be53633243233c118daff8daaf0934e",
+        "lang/uk_ua/chapters/pneumaticcraft.snbt": "87c598d821ca75bfb1d95eeebe9338917d5bcfb077b6bc85f1af02b02504fec5",
+        "lang/uk_ua/chapters/powah.snbt": "03bd8b1e81ebbde13a731b58a61658741eb961e1832f01f13adfb29da5a6b102",
+        "lang/uk_ua/chapters/productive_bees.snbt": "39670331cb540ec005e7ecf228f654db1cb58fe485407578206263c3e693dd0e",
+        "lang/uk_ua/chapters/productive_trees.snbt": "6e03fae1e864daf10e04e9f9504eecfac25628545192af30d518694555537476",
+        "lang/uk_ua/chapters/pylons.snbt": "980f6cdd858d7f58385ab7cba820d812b498fbbda10a0d2e266cd680b57e4aee",
+        "lang/uk_ua/chapters/railcraft.snbt": "08e20084cea344344837ef60968797734084c86960e4b9ddc6438b595c48c0d5",
+        "lang/uk_ua/chapters/relics.snbt": "8418339a0453a38d5424249b1ff80e76d7f2db5b8ccd18b085028ce2826b9dd7",
+        "lang/uk_ua/chapters/rust_free_and_oiled.snbt": "867c3de7bfa00781387d8185682cf72c65d43f9936f001a078f1fc5e035a8bf8",
+        "lang/uk_ua/chapters/silent_gear.snbt": "6de2bb5bbd4506a65190666ba46ab52a52a4302d7feff5529f66859a93dbb0de",
+        "lang/uk_ua/chapters/steam_age.snbt": "9eeeb38038369209794db2ea6fa3107861891049bd6c27ae2707d35525bc8485",
+        "lang/uk_ua/chapters/storage.snbt": "dbc55119e7ab8e8becb87b93b9292b3e4e6a1c695aa9edd86c89c9aca653ee63",
+        "lang/uk_ua/chapters/the_electric_age.snbt": "b1d1567a5ed44261fb85f7cb98871e0dd6920512eb806cf736f7c492bf63f442",
+        "lang/uk_ua/chapters/theurgy.snbt": "8d77bdde300e41ebcce254efdaa67e9416ae1d2075f29e04088eded8efeb0328",
+        "lang/uk_ua/chapters/tips_and_tricks.snbt": "f6875b4a9d2ea00dbc402a8b99575b3dff986505614a833f786b5a48bab22264",
+        "lang/uk_ua/chapters/twilight_forest.snbt": "e6d0fb8a5fbc6dd60bb70910d26509ff368b0b03bd8480cbe7446bc17fddb8bd",
+        "lang/uk_ua/chapters/undergarden.snbt": "a1e967f73e3f7eea9b8b2a13ca99094d9983d8991e4e1047a3104732657a7250",
+        "lang/uk_ua/chapters/welcome.snbt": "f5c80b2530ddd2fb86cb2047d7874a1d175d2264fb954baa986383a66c03aa44",
+        "lang/uk_ua/chapters/xycraft.snbt": "82bad91225e8a0ee3dbd96c1f6f0051b82b0d1a995e67d660fddf7f2ab18f5a1",
+        "lang/uk_ua/file.snbt": "45f6e2392554dee375c09f7941b4be99765cf2a931e317f920ab8be2d59fd85e",
+        "lang/uk_ua/reward_table.snbt": "f440a6c61439d628b065fafff2776e2cfd08d75a1d277e781ffd25472427631f",
+        "lang/zh_cn/chapter.snbt": "6c15789d079cf026a78800217f93072ef6774361bb6e4256b38da0f341399a74",
+        "lang/zh_cn/chapter_group.snbt": "4170b7989c8eebf6e1219780f1cae2877f9af6e10e7f047498d6230d4bff4c7d",
+        "lang/zh_cn/chapters/achapter_2r_6the_atm_star.snbt": "c7b98d2bd0cffafb1b46837c82f4ec41ab27bfd419f4b3001ea7566b8191e64b",
+        "lang/zh_cn/chapters/allthemodium.snbt": "0b62da967d90ee2fa629c8bb87ecd6380d2af3a6ae80de9e8ab4d0f0a8e892e1",
+        "lang/zh_cn/chapters/apotheosis_2.snbt": "cd476f46bd1dffec0ed15db2eda023b12d0f96f7e86a8baa0577d34474c3d2e1",
+        "lang/zh_cn/chapters/apotheosis_gear.snbt": "70a73a1fa89e79bae34e6613eafcbd181ab3314201ff99aa9c008b1cf3119e5b",
+        "lang/zh_cn/chapters/apothic_enchanting.snbt": "0db047ddcbc6ae0135963dc11ca267d506634f4418f1a9dd703a33d1934aa5b6",
+        "lang/zh_cn/chapters/applied_energistics_2.snbt": "6002c6921500fec449043852f6721398be4849fbf69b6ff712c9d03fbe5f2aa4",
+        "lang/zh_cn/chapters/ars_nouveau.snbt": "4f18b6ae023dc8c2514eeda8c71df3bd4bedc0df003a929c6d72f44aa0ae7739",
+        "lang/zh_cn/chapters/artifacts.snbt": "5da5d972e6f6c09acc785feb45e084d7cc0c87bdb303e334d5d9d0fccec90f23",
+        "lang/zh_cn/chapters/basic_armor.snbt": "923dd0bc28d31ac2baaa65f30c4b420fb4ab4ecc1fa854ef450caf5f856ef2d8",
+        "lang/zh_cn/chapters/basic_logistics.snbt": "9aab0ab6b9fd50b457b30c75e290757a9d9911338712f51c2f802fd56e7d1cd3",
+        "lang/zh_cn/chapters/basic_power.snbt": "651ce22a28bc364ef6c41c2f897d02e6efa8e2f16152e295df481ba05ef80a87",
+        "lang/zh_cn/chapters/basic_tools.snbt": "5ccfb6d85082887bb0edf886ec028106721e4859c8d9b6f76623e3920811066c",
+        "lang/zh_cn/chapters/bounty_board.snbt": "f0b01074d30cdf5469d1060f1c0da22f4a118dffeaa2abb7cd6dad1f86263b29",
+        "lang/zh_cn/chapters/building_tips.snbt": "274d02f872dd607673805941becc256724cbcb5f9577098e4f0bab9f147c1c70",
+        "lang/zh_cn/chapters/bumblezone.snbt": "c0249dee8fded684f929cc17580399b0a280604d4b551dae4589846c5e9bf76e",
+        "lang/zh_cn/chapters/cataclysm.snbt": "0d8357c9b1f6b4ce8df45451d765ec729f0f401db2e6f4b9a71030dae515efcb",
+        "lang/zh_cn/chapters/chapter_2_the_star.snbt": "1be55e8740ebc127d27f8164504448cde88f276b30ac1624ee9bbb20c6d29026",
+        "lang/zh_cn/chapters/create.snbt": "04398f28c4db66d2acb34f5e2484ccb59051a39655503ab389c20d8e3ccac8e7",
+        "lang/zh_cn/chapters/deeper_and_darker.snbt": "63f7e0db35caaa90d47e2744113f259236a26eee6298bbaccc5ba4e9cb26e53f",
+        "lang/zh_cn/chapters/draconic_evolution.snbt": "b7fbadc49607de5c434d0182f19e83bf4b7622eebb27de7b49959afc0d060404",
+        "lang/zh_cn/chapters/elmystical_agriculturerr.snbt": "e4b09e4c6967e3b58dbb59d0cc622f08b587389c7630d2b91d0641e96d9c2412",
+        "lang/zh_cn/chapters/eternal_starlight.snbt": "f7bbb785a66c7c34b51fbfd0cdc9e6c356c411cbb0ffe55706bfd2d49b5d5b78",
+        "lang/zh_cn/chapters/evilcraft.snbt": "27ff9c71c11b1137413651191f8ef76bb45e4ea4a5f23eea05da657601b011de",
+        "lang/zh_cn/chapters/extended__advanced_ae.snbt": "b260401afcec4f9f1f4325d77acbbce3bf86a1da84164c3c593a24352373ef78",
+        "lang/zh_cn/chapters/extreme_reactors.snbt": "2c62d35d53c5fed593c10b251443883c087741ccb80abead69fc103b89421f0f",
+        "lang/zh_cn/chapters/food_and_farming.snbt": "05d9e52e4eee3afd53e2789790d69d98d393d0b13104c0db36d5f1b2a7885703",
+        "lang/zh_cn/chapters/forbidden__arcanus.snbt": "b809af109b2e286aff2e92b61cc9a67b0e4fed8bf14f5f436e01bfe235bcd824",
+        "lang/zh_cn/chapters/generators.snbt": "f8c17e75b99b39c82486df73b9549f202f6ad4f4afdba6515d122d440e8de640",
+        "lang/zh_cn/chapters/hostile_neural_networks.snbt": "cb83117745d3f66bc3a3dee38710271b818a9d81c0b7933135f9dacdea7b4690",
+        "lang/zh_cn/chapters/ice__fire.snbt": "db1a1e8413205e97a7dc3e8fad45488c0d4fe949ada7b7fd4572fa99b165a541",
+        "lang/zh_cn/chapters/immersive_engineering.snbt": "6ad72ee26aca2d4b843e867b2a869b5a60eb89faa62e9fdc4a41cb8e159093a0",
+        "lang/zh_cn/chapters/industrial_foregoing.snbt": "0d40cf9cfb09306ade51eb9702536fa793d1f19bd9bc460a221abe4efeedb569",
+        "lang/zh_cn/chapters/integrated_dynamics.snbt": "9347b4ddc9b4e595aedcd8438726bba4e7a92f323b273d2eced5587afe5e54f4",
+        "lang/zh_cn/chapters/iron_spells_and_spellbooks.snbt": "b15a8b4ec4cc4881740c91b6d7fdf5e3130783882b9a445590901d11925a04a5",
+        "lang/zh_cn/chapters/justdirethings.snbt": "51cce21648a1a2f7b3bcaa0745c14cb5f424b86307274eea2b64f28a0c4351fc",
+        "lang/zh_cn/chapters/mahou_tsukai.snbt": "fa9ccd2db77c837657083efbdcf6edf9079dbb9f06628721d0a94900e0537eec",
+        "lang/zh_cn/chapters/mainquestline_part_1.snbt": "e39d9dc18da7144891defeb5488e72cdbe5dfb628fb5d4d4b678b82a43c15426",
+        "lang/zh_cn/chapters/mekanism.snbt": "7831dceb6dce69d7f13b53fe403e752a7cad0fb219577652d81b608bb6f839b5",
+        "lang/zh_cn/chapters/mekanism_reactors.snbt": "56acc1ab9b42b111f37d504c04f41f27d90055497281f90bfc53323a44803943",
+        "lang/zh_cn/chapters/mi_digital.snbt": "da4974ec9872eeccf44b80ac3081eb7a6307dbefdaa001bf778cddb54c90fc4b",
+        "lang/zh_cn/chapters/mi_electric.snbt": "1807c8aac7c5aed8371d8cebcb390b92201feae44a3675c3e96fb04e95e57c60",
+        "lang/zh_cn/chapters/mi_endgame.snbt": "c260cfc005094ba333a96f9573ab59960238f130b894f2ec384ac83a6445e6fb",
+        "lang/zh_cn/chapters/mi_steam.snbt": "bbffbde8c26a29d36c6bd3a09f5129e3d239eab935f7c37b68847adc8bd0b76e",
+        "lang/zh_cn/chapters/modular_router.snbt": "aacef61a6b7d4b0be51492dff94b2a08a91bd1952a06a0ffbcd0188872359985",
+        "lang/zh_cn/chapters/natures_aura.snbt": "4e78876b33abb4e6205de38aec22d9f293f85868ed2f18ae5fdc3adae4dab7a8",
+        "lang/zh_cn/chapters/occultism.snbt": "8fd99cfde06a712f94cb7f96edee371cf8ab66e7ab87513764510842b97d6fe7",
+        "lang/zh_cn/chapters/oritech.snbt": "95a8cefa1a8780151f286b34c6f4c6ff16c3ddc4dab7deb1c73b491cf66ebac6",
+        "lang/zh_cn/chapters/pneumaticcraft.snbt": "618b68fc2749d01bc17dbed553cc061a09781fbd316775725efbd78685c9a6c7",
+        "lang/zh_cn/chapters/powah.snbt": "e72c94041f6b84f1519f35e20cfb261c243a693325d591935e6d46c350a12e90",
+        "lang/zh_cn/chapters/productive_bees.snbt": "be3ee831d6a1a00a27c8b88c9afb3c72e427c4f555b8c9e7d25b47905cef37e1",
+        "lang/zh_cn/chapters/productive_trees.snbt": "9d21aa191292c1a73c6d462b8b8a6a4ebdc16e5543594ccbe4fdf5ca78a39b4f",
+        "lang/zh_cn/chapters/pylons.snbt": "4e750745ce8934654a23aa82166e2f5c72bd7e2b83c31e3596b4a8f0ace76447",
+        "lang/zh_cn/chapters/railcraft.snbt": "3e44a6553b7171061d78bafd60843b0b8957bc94706f5e467493c989770b4581",
+        "lang/zh_cn/chapters/refined_storage.snbt": "b78bbed23a523b22547cce459aa9a2e55312d529b8e06236586dc646d9fc4136",
+        "lang/zh_cn/chapters/relics.snbt": "8aafcf03de87dd3ff7c742439b0319cb0e29f02c05f5a69888d3a174fc8ce356",
+        "lang/zh_cn/chapters/silent_gear.snbt": "496334e306956e6ba5a6291acce3ab07e07ec15a3383289880e1223c5e31379a",
+        "lang/zh_cn/chapters/storage.snbt": "737feedaaddad0adeec8e152c57d5aa26334963e03845c9ceb33d34a727e376b",
+        "lang/zh_cn/chapters/theurgy.snbt": "ef5ab37aaf93ebc2821df42129a8ba5afb8417c8157b617137afd3c2bcb0a6ae",
+        "lang/zh_cn/chapters/tips_and_tricks.snbt": "ff9d8640b1ce85fc0dec24c959125698e3777f48e1ca52b333f9632217ba4bb0",
+        "lang/zh_cn/chapters/twilight_forest.snbt": "832b2c54390e3098e66ed94bef4efbd88892f0f51a4b84288be60e7f89d57809",
+        "lang/zh_cn/chapters/undergarden.snbt": "9cc6e90e143add51919be8e9fdc78bd62c84446376534fe3fb9911bae0371e8b",
+        "lang/zh_cn/chapters/welcome.snbt": "7a14abe7f9134cc3b4800723f1553da1d90caf5ad695569d22a1bb02ecfd288f",
+        "lang/zh_cn/chapters/xycraft.snbt": "434e43b45be8ab85d4d39310e93c31346d7fa3fb661ff1dd2da6b920020ff94e",
+        "lang/zh_cn/file.snbt": "b657ff7d13ecc9c1ffc83500ea9f0f4b2027a1b079146a10991faa5460c1fd06",
+        "lang/zh_cn/reward_table.snbt": "0cd70a3bbe805801ce4b54d96c431e8c86a863de92e142facf1bf84f37dc78ba",
+        "reward_tables/00E1FAFD0EF07752.snbt": "c4dd224e27d6990225e42b30aa02b069f883aba1b3f192db7902d8758cd8f956",
+        "reward_tables/08F142CC52B97FF5.snbt": "7a145a4893c7b2ed3d6f80e14ec6b8c15b774b38ec4691f2c8488351b518e18a",
+        "reward_tables/0C83C7A93ED80A36.snbt": "16805f7fec7dd0667eb51076d93cbe1ffae8c264269cf62dd0538da68252e204",
+        "reward_tables/11204745E52B4C0C.snbt": "53e9b22e387f60635d99ecbc0ac9fa5a5bb792d65594de85197ade35a3822369",
+        "reward_tables/1AE4A39086CA5564.snbt": "39d884e93bf3543f364cda0ba235c9df9ecb9f9914073de03677c26824ed4adf",
+        "reward_tables/1DB1EEDA7B79672B.snbt": "02e09e410001910e63d12457affb44249a8a78c34f532a1f7caea38fdd80aa36",
+        "reward_tables/1EC6956FA2BB2B00.snbt": "b2787c769648d207280261bc24af19cd4d6160b9b4176acec1884fc092ea4b79",
+        "reward_tables/2B3CE3172F836885.snbt": "7630946f6c30323d66a1f32327772e248c1dfde78553d918f56515fd9a8e48eb",
+        "reward_tables/3602F483568B92BA.snbt": "9193bb7fa05d7930bbbb89d62b89b7a11609df3dd4ff9ee76fec1e4ce924b8c7",
+        "reward_tables/37F912BDB7C8E6B6.snbt": "c72323e3a37538c569e1c608f71e400a56e7e61b62d743ca2b617237a28b466a",
+        "reward_tables/38EA3D35FF94DD47.snbt": "5f5ecc42730e3640ea6b5f2e1761c2aa827d450a1d9a6a3052645ab0ccb5903b",
+        "reward_tables/3EFA2A65D70FADCC.snbt": "71418d5925240e5037afab901a3e0645e9abea3c35c46c2f7a6bff2969fd6ac0",
+        "reward_tables/5832C9BCFDB476AF.snbt": "66a92788b2ba7273728ace28119f691c6b66aea5ae5d7b28e289160fb111ef50",
+        "reward_tables/5958F7D688A0101D.snbt": "19981f7ee364c61b355c505bd85eb1df096f3764d191a3c56ae2a128c9342d01",
+        "reward_tables/5F919CCD30D9E7F6.snbt": "d5402d49e3c74e265cf4632fa3c8e15e67d889db5433534eb3635ac5dc313425",
+        "reward_tables/611A165B35847A5A.snbt": "42c1ed3c3e3e96d9489b6dc22f56dc670114d0aefd89dbe36035c11631cbbf29",
+        "reward_tables/636C0F2A58AD8FC1.snbt": "c11c086d0a32ade7253e501fd3e23f9284f835b5e48249748a388cb0e881065c",
+        "reward_tables/64E6D6A658988648.snbt": "d8dee9f6cb75fc362cca6df9d9dd35e499c4890107f63667ec33c684d1d277a7",
+        "reward_tables/677C7D01E9C0064B.snbt": "2f8422bbed0c89ccdafa58c9ebf4e279296e55060e87c1e29cb0c02e964a4875",
+        "reward_tables/74447919FD89521E.snbt": "56d7a1763bcf230c6a8fdb021e9183eae833971e1e062e98172393fd719994a0",
+        "reward_tables/75FE7CDF68581EDE.snbt": "c49939e8642e2fdc9ee3981e4325c6475a61d73d2f03922ad75e212e135cbfb5",
+        "reward_tables/7609CF2A167B45C8.snbt": "66151fd4f2f86379e7c4e76f37b703b0ce8da869e1ab6bd90cf1bb336ffa4ef8",
+        "reward_tables/79C7738D7CEDABD4.snbt": "601d17285f713968e038c36a868e1e9e8aa3c0f7869844252b4d5c0251fb1648",
+        "reward_tables/Tier1_Seed Bag.snbt": "fa6676940c15ea37d9edfc035178ad7823651267d34dbbde59c121356f699a94",
+        "reward_tables/Tier2_Seed Bag.snbt": "5d21eefc2c18a87cb9f90c9a2c1205a8da6677ed695903ce0adb2fcae272f753",
+        "reward_tables/ae2_basic_reward_table.snbt": "21c00faab7fcea68c633d7e901e17a256ba62fceef2136d640b32931037dc21e",
+        "reward_tables/ae2_basic_rewards.snbt": "060d7458c28072ef16a67c296b3e29c4bb4931aedb157240db1fea51d63936b7",
+        "reward_tables/amekanismr_dadvanced_loot_boxr.snbt": "d45b7a14e5560ff50523a7e7e5bc624a9bb7ed8df3fd9e9c7794a12f94a63d17",
+        "reward_tables/common.snbt": "93e5d8f0ce13b86f5054f71147cd6e014c2ffd14059dc8e3b6ed2b80f190ad5d",
+        "reward_tables/de_basic.snbt": "61e86f7ed780dcbdafa6e8baba2b363709816208bbff0ac8d17fbee12f793585",
+        "reward_tables/de_basic_2.snbt": "67b9deb87e421190bde92acf53248fdf939d3f14c26e5b247dcdbb5ac14b11b9",
+        "reward_tables/de_basic_3.snbt": "d530a60844bb0dfc871e2fb40ef404a0449d03589f89f5e0f3c643ccc303c80c",
+        "reward_tables/de_basic_4.snbt": "c0628385809e98e40c3161fcab7a2fc258d5c760a552a00b04ca3394b174b66c",
+        "reward_tables/epic.snbt": "ba19a662b4ac7521d46833bca397e982dd2ed015c9bf9ece8eb550e2ab68aa0d",
+        "reward_tables/evilcraft_basic_reward.snbt": "711acddf2dc055e788e16ee2b7f1ba9b25120e0b93d1aa4ecec9313bb43098b6",
+        "reward_tables/immersive_alloys.snbt": "26f085ab7be8bc1985a7831a3d68c4d859c19b06bd9b68ccff9e46a49e69db50",
+        "reward_tables/immersive_blocks.snbt": "3ee2d4e2b4b27aeb734846e491296a2774acb6cca3113c3370cc84debaa7d847",
+        "reward_tables/immersive_resources.snbt": "9263a2e7d8f3811b87a70499ac4129550b4b93f3d645edc0677a68289e3ad9da",
+        "reward_tables/industrial_foregoing_advanced_bag.snbt": "89e6365036d9eb43ce5035cd4f6b24e156bdddd701d470fe6699d12b2dbb2a78",
+        "reward_tables/industrial_foregoing_plastic_bag.snbt": "2ab365ff46161096ee6f7567eee80fbc321436d0eede5961cec63292d4b39057",
+        "reward_tables/legendary.snbt": "b84428f6223572a44261142a334b930b61d1cdea4e2933ae4a7d7d3148b65e8c",
+        "reward_tables/mahou.snbt": "7753dfd5c9a72cbc37f2aca0161a1289bfe7686c7730ee8df39139d704d9d52b",
+        "reward_tables/mekanism.snbt": "eaa7377ea83f969a0a579f30852db44451053fff90895344d07b5f2428a490bf",
+        "reward_tables/mythic.snbt": "afce9d93abd248aeafb8559de5dfc19958b353b3c31c1f1dd9479c7447b4c4b3",
+        "reward_tables/pnc_advanced_rewards.snbt": "8c6ee51fa071f3b4259061a8b23da70d03e169357232f573ca07712c379783c8",
+        "reward_tables/pnc_basic_rewards.snbt": "801e3edf20b69585a311d3391073f9321c71bf9d3e873d2279aca3112f1363b2",
+        "reward_tables/pnc_pcb_rewards.snbt": "9a7a9cb6c3118248364f60770efd36404c8dda110229592aa5a7b79fc44bf6d4",
+        "reward_tables/pnc_plastic_tier.snbt": "079be106c9796724d036e06f1d118604824bb1f1501cfd1acfc4393bdc11484b",
+        "reward_tables/powah_basic_loot.snbt": "988c6c0feb4e281f4302e3165641d24fc664c8a2347a76a47219400480a37fbd",
+        "reward_tables/powah_blazing.snbt": "83cb1bb7557481923744477c0c3ba038e4d760e7de94238b99228a95995028dc",
+        "reward_tables/powah_hardened.snbt": "8d0ed1cc5e9ed6d413c8b6d6b650182c3e1af69294bfdcad1a320d4480173216",
+        "reward_tables/powah_mats.snbt": "c857c58f3c940db5516c385c81c2cf8587d314e54c28cae87ec63760b4eb48c6",
+        "reward_tables/powah_niotic.snbt": "eee9dff1ccd0d89c91b1d6d92db3adb1ac24d2c72ecfe91e8db6337e2deb94ff",
+        "reward_tables/powah_nitro.snbt": "4624aa4bd03f2b90467577a92bf8180a9d9bbaf01e6571aa16086f50e5505670",
+        "reward_tables/powah_orb.snbt": "5b31013314815d1ea3d3cb4aed793ab24b327829d2d04360ce4f21e070d69bb5",
+        "reward_tables/powah_spirited.snbt": "578ec52658df1dd9cd767f861c645fba49aa59e3f84f4085113b7c027c65a692",
+        "reward_tables/rare.snbt": "3d3fef5bc8a32670bb70bc825f2431406febdfdd1b2c9e1790807fcfb0042e1b",
+        "reward_tables/rs_base_materials.snbt": "a167955b4a7d75e0c0383c62a239ef48ccbf23b7ef645765eebc08239dca821b",
+        "reward_tables/rs_processors.snbt": "fbd358457a72c6498f6a1e35486e7ba4c5ea181f266bc9cbf4926edaab153cd9",
+        "reward_tables/steam_age_reward_table.snbt": "c965c3800d625cebb218f9d4a16061ac9088d747203b0e1be4b1b245c81e908b",
+        "reward_tables/uncommon.snbt": "81e3b1ba9554be61acae77733610d819096171c4e57099467055449bb01e1f3f"
+      }
+    }
+  ],
+  "workbench": {
+    "revision": "c7d98f7d1165bc7f197a6ff713d5549238106a38",
+    "metrics_base_revision": "2b5d3b5",
+    "url": "http://localhost:52830/",
+    "source_changes": "Minimal exact flat icon import and icon mapping refresh; no new renderer or product.",
+    "data": {
+      "path": "/home/retn0/repositories/nbsp1221/modpack-workbench/.local/current-quest-review/quest-data.json",
+      "sha256": "4dad8cb618431f70e7a8023f0b3a96e6e8574246d10cf7b969db97437aed2ae5",
+      "bytes": 12016785
+    },
+    "source_files_equal_installed": 18,
+    "browser": {
+      "chapters": 14,
+      "dependencyClicks": 582,
+      "failures": [],
+      "linkClicks": 32,
+      "locales": [
+        "ko_kr",
+        "en_us"
+      ],
+      "nodeClicks": 596
+    },
+    "metrics_browser": {
+      "comparisons": [
+        {
+          "id": "cabin",
+          "rendered": 647,
+          "selected": "cabin"
+        },
+        {
+          "id": "statech",
+          "rendered": 657,
+          "selected": "statech"
+        },
+        {
+          "id": "atm10",
+          "rendered": 667,
+          "selected": "atm10"
+        },
+        {
+          "id": "rc4",
+          "rendered": 663,
+          "selected": "rc4"
+        }
+      ],
+      "navigation": true,
+      "packs": [
+        "retn0",
+        "rc4",
+        "cabin",
+        "statech",
+        "atm10"
+      ]
+    },
+    "metrics": {
+      "path": ".cache/questbook-rc5/metrics-final.json",
+      "sha256": "7bf6b8a2217322a5bb758865a3d223634a598758218606029cbbe6096b983cf7",
+      "bytes": 204787
+    },
+    "viewport": [
+      1800,
+      1100
+    ],
+    "review": "All twelve changed chapters directly reviewed in Korean and English at overview and working zoom, with twelve comparisons and a supplemental StaTech nuclear comparison. Final delta received twelve additional bilingual reward-detail captures; the alloy replenishment paragraph was also re-reviewed in both languages.",
+    "overview_review_source_files": {
+      "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+      "chapters/00_campaign_briefing.snbt": "5d8825ba03491ddefdccb099b61fb751ad259616917a34a0c9a313dd77b946c2",
+      "chapters/01_manual_metallurgy.snbt": "4da80a00b95a62e7f34d8130a2561e2a8061f403f1c897c75e02108cd2f6bd3c",
+      "chapters/02_create_ore_beneficiation.snbt": "f2ddcc10b660b3e922cfd6e7eecf891f9cf70d1128186b2bbe42f080bf2fc1d4",
+      "chapters/03_steel_and_power.snbt": "5d761230e951f3f40ac097eb40084852738a3d05765f01748b00cf6816df7fed",
+      "chapters/04_freight_network.snbt": "21fac28f8cd84f111e3ed68fa37f93dd4d1b42631a9dfe2508c3bb589b14e604",
+      "chapters/04_power_grid.snbt": "edd86f20fd22c6b15875bbc115142899b4884d6ccfcf017308f0376c14a0fb00",
+      "chapters/05_digital_chemistry.snbt": "7a7d934e5685a68e43c6201616cd257e008c5b75971b53879e802d3ef04e1baa",
+      "chapters/05b_factory_network.snbt": "a0d9d5b30dad55ca27ba42abef7174dca1cab983301c12b9bced443ce849f193",
+      "chapters/05c_polymer_chemistry.snbt": "7bc71227722460b4ff35b4e6583cdec6477c8a8b987b7b3188dadd76a3688871",
+      "chapters/06_nuclear_operations.snbt": "943d7fb5492f6ed8d601568837a5d70a4e502cced9318dc9f4acdb9acbab2e42",
+      "chapters/07_space_expedition.snbt": "35b20cded38da30aba7f9b7828f4cc2c5b33ab27daba7d2339d6e2e0879d1f9e",
+      "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+      "chapters/09_planetary_logistics.snbt": "867bd0875c8c1ebc9328d26454ad1265b03fd8fd4ac1865f6ecda0a3fe9fae0c",
+      "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+      "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+      "lang/en_us.snbt": "0ee8bab86433b3f6b05f5c23f8edf67c0693aa2cb6c30db11e1b63789f272b17",
+      "lang/ko_kr.snbt": "10e6f7f757ef7ad4d48ec2af01abcb903f17ba50c0518159deb68c4b43e34321"
+    },
+    "final_delta": "Six rewards normalized from item-stack count to equivalent reward-level count; one alloy replenishment paragraph rewritten in both languages. Graph geometry, dependencies, tasks, reward quantities and all other copy are unchanged from the full overview/comparison review.",
+    "reward_normalization": [
+      {
+        "chapter": "create_ore_beneficiation",
+        "quest": "alloy_supply",
+        "reward": "thanks",
+        "count": 4
+      },
+      {
+        "chapter": "create_ore_beneficiation",
+        "quest": "return_to_foundry",
+        "reward": "thanks",
+        "count": 2
+      },
+      {
+        "chapter": "freight_network",
+        "quest": "scheduled_delivery",
+        "reward": "thanks",
+        "count": 2
+      },
+      {
+        "chapter": "power_grid",
+        "quest": "grid_load",
+        "reward": "thanks",
+        "count": 2
+      },
+      {
+        "chapter": "steel_and_power",
+        "quest": "electron_tubes",
+        "reward": "thanks",
+        "count": 3
+      },
+      {
+        "chapter": "manual_metallurgy",
+        "quest": "casting_shift",
+        "reward": "thanks",
+        "count": 4
+      }
+    ],
+    "verified_review_delta": [
+      {
+        "file": "lang/en_us.snbt",
+        "locale_keys": [
+          "quest.249B407000614968.quest_desc"
+        ]
+      },
+      {
+        "file": "lang/ko_kr.snbt",
+        "locale_keys": [
+          "quest.249B407000614968.quest_desc"
+        ]
+      },
+      {
+        "file": "chapters/03_steel_and_power.snbt",
+        "equivalent_reward_normalization": [
+          "5A0CDF8E908EB3DD"
+        ]
+      },
+      {
+        "file": "chapters/04_power_grid.snbt",
+        "equivalent_reward_normalization": [
+          "057870B4B2FE9B12"
+        ]
+      },
+      {
+        "file": "chapters/01_manual_metallurgy.snbt",
+        "equivalent_reward_normalization": [
+          "7AD40DB18B120460"
+        ]
+      },
+      {
+        "file": "chapters/02_create_ore_beneficiation.snbt",
+        "equivalent_reward_normalization": [
+          "573E5B183D007E32",
+          "58013414C1E8D1D1"
+        ]
+      },
+      {
+        "file": "chapters/04_freight_network.snbt",
+        "equivalent_reward_normalization": [
+          "4AF2E7B1FF2314EA"
+        ]
+      }
+    ],
+    "captures": [
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-campaign_briefing.png",
+        "sha256": "4848dcf3ba1814589dc3e504ef73b4ad1ef81ca43e15d058ca14b84538c9db3d",
+        "bytes": 515499
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-create_ore_beneficiation.png",
+        "sha256": "91847cab96e6ef42cec2b7d14eebb73802c1309ba687c32c2aaeb90ef17f557f",
+        "bytes": 683775
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-digital_chemistry.png",
+        "sha256": "91c91c74d3e874e80436803d6c003ae5639927a6cd3a809862312a726fc48449",
+        "bytes": 607871
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-factory_network.png",
+        "sha256": "3e62d1e835cbc39ff5a22c896a7394b3411bf60fb0ac0da1a9e733dde3802006",
+        "bytes": 541188
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-freight_network.png",
+        "sha256": "f771e47d87d6d16b9175c922bdefba5eba04434255c58ebb28479afacb0f50dc",
+        "bytes": 574123
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-manual_metallurgy.png",
+        "sha256": "abff90af2561ddfe0aa22f3c63e0ccd4fec23f9c57662a9b29a72d5b4f0fa9af",
+        "bytes": 591578
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-nuclear-statech.png",
+        "sha256": "0d34d700bdc08c84733ca43213a5be803429bd2c4736151bff9ab4c998900fe6",
+        "bytes": 620023
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-nuclear_operations.png",
+        "sha256": "e1a03b5c5fb41e3c5e0d762809e24b1e5c4de789c02e12734179958e12de7bb3",
+        "bytes": 650887
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-planetary_logistics.png",
+        "sha256": "21f7dc0f4e25eda2f973443c6ad9ffd2ea9a70c114e2c22a12e5e772e9b8efe0",
+        "bytes": 598589
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-polymer_chemistry.png",
+        "sha256": "accb3278dee4a4a633a0ece9dc0dce35be390c7076b210088541a6ee0a68f52d",
+        "bytes": 641086
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-power_grid.png",
+        "sha256": "444e9024493d03a448571b799654bd780910b1c81ae4b6f22d70be124a7dc567",
+        "bytes": 658819
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-space_expedition.png",
+        "sha256": "92a1c74037a6fbb9326b7bb980057c8dbe59eba5f959e1104bdb11873f5a581e",
+        "bytes": 530541
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/comparison-steel_and_power.png",
+        "sha256": "725fb25c2de6db930df51eb7425e08c7a837de1159377d83108cc6747c20d978",
+        "bytes": 641410
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-campaign_briefing-overview.png",
+        "sha256": "22fb366941c8e50ab9c6c7f4bc2eba695725ceecae876b781d2514f85ce7bb0b",
+        "bytes": 488846
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-campaign_briefing-working.png",
+        "sha256": "689eeb21daf349d6a4f70f495f28403f789f50e6140a2a3e54e19c99c8766747",
+        "bytes": 512814
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-create_ore_beneficiation-overview.png",
+        "sha256": "fe2757a65de96af120d00b4954508410597d01fd049e5f93018a1d12cb7bfb44",
+        "bytes": 470126
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-create_ore_beneficiation-working.png",
+        "sha256": "87dfa496ca5b4d336fdff6c19061d2b74c9467e951e90aaf6a9ef04655b21f3c",
+        "bytes": 642014
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-digital_chemistry-overview.png",
+        "sha256": "18eb781d2f318bd0c0988b5944d553fd6997de745a421118a4e19d7a628bad55",
+        "bytes": 553427
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-digital_chemistry-working.png",
+        "sha256": "c5ea1c4d482a90b02c35d09b8f87c6fb0e00c3bdaf2466038ef31371fdc0adfd",
+        "bytes": 482391
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-factory_network-overview.png",
+        "sha256": "60389174f8cb6999d1e6d5cc166b5e0a3fc44180f39b78b7a53825b9721a0e7f",
+        "bytes": 491931
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-factory_network-working.png",
+        "sha256": "f41108042523b0bb7349eaa6d50eabb2553dc8709e2259795b665ae6fada1f1b",
+        "bytes": 512364
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-freight_network-overview.png",
+        "sha256": "b69e971baa7289d025ec7e934129d39db9c8f1d5beac3bc44ed58a8badda9a64",
+        "bytes": 479240
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-freight_network-working.png",
+        "sha256": "0c6e8a8aa4f4a321d223b936cfdcb2ff7a7f307bae369d18c785e5bd106f4441",
+        "bytes": 458963
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-manual_metallurgy-overview.png",
+        "sha256": "654da352ea72d7cf481ef1ba8addcd14efc7b64137d92b7f5f886d69adaf0ce0",
+        "bytes": 543626
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-manual_metallurgy-working.png",
+        "sha256": "49c324793966932f4d1a78f1e0edd816fc475cd773144e1b63d5c80af2687e83",
+        "bytes": 698556
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-nuclear_operations-overview.png",
+        "sha256": "25b44f72fdd3844fb1001fe785aeb42a960aad1d702d205430b0ba49e5c8daa8",
+        "bytes": 587465
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-nuclear_operations-working.png",
+        "sha256": "d6f9716c4348873631060031e4ffd233403b8b6fc03c69c3a5962d0c79ac23e1",
+        "bytes": 630130
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-planetary_logistics-overview.png",
+        "sha256": "845cb98dcaa0ff471b4026e4ddc5c55448ad43d1b9ecbb33adb1c510d62bc576",
+        "bytes": 535378
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-planetary_logistics-working.png",
+        "sha256": "1aa2fe411ddeb9f123f7dab9cffd5728caf491ce67f890098c9f4fdd53cf48d5",
+        "bytes": 600795
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-polymer_chemistry-overview.png",
+        "sha256": "74c301caacb5dced46308af8323bef7e87f264645eeac53b4b131bc5b6b52674",
+        "bytes": 501296
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-polymer_chemistry-working.png",
+        "sha256": "b0095a5784e1f1302aa098f9afdc0109ef1b0cd0c36970be5928188c19ae9c4b",
+        "bytes": 559672
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-power_grid-overview.png",
+        "sha256": "44c13afc677bdc82ea022952d23ec0410cfd8f049c15c4e7cfde7837893a51af",
+        "bytes": 491294
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-power_grid-working.png",
+        "sha256": "4f86680fb848a87fef72a55d9b8df5e8f6ce9901c12df7474a139df5c123d279",
+        "bytes": 552789
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-space_expedition-overview.png",
+        "sha256": "05c1c7df77e873196a68fb993eb709db02e12ec8ae830271daeab4365f9ed9f3",
+        "bytes": 536803
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-space_expedition-working.png",
+        "sha256": "f42626e81208bc7803769fc9f08ecfd222934ef866ce43868b60895bb9238869",
+        "bytes": 639180
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-steel_and_power-overview.png",
+        "sha256": "9192401f120709b153f078e8619a8ceae9aabf7147501d905cd65860764a6986",
+        "bytes": 564233
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/en_us-steel_and_power-working.png",
+        "sha256": "2ef36718a382a00cf58b10867cbefafd6b43292392c2fa90fbc961c02882f91c",
+        "bytes": 571429
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-campaign_briefing-overview.png",
+        "sha256": "07fbcd672920f02153d4b3c7df80ddcd838c6709ce21686f71b7caa1db5a996a",
+        "bytes": 453973
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-campaign_briefing-working.png",
+        "sha256": "9e86bcd1babdbc4cb0890ea1edf59090afcf0e62546b1b002de17806251fd17d",
+        "bytes": 483898
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-create_ore_beneficiation-overview.png",
+        "sha256": "9be79dd2cc903181f8cc09f6bfc64eb712fde0e5a1fdc91db471617d80605540",
+        "bytes": 444108
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-create_ore_beneficiation-working.png",
+        "sha256": "7e0590f83424e2915c01bfbec352eba4bf7cee132e844c145c989f551426f58d",
+        "bytes": 599866
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-digital_chemistry-overview.png",
+        "sha256": "4e3998637e27db34dc0896cb6e1d9e0f281cf0129b0be67ee6fe84ac5546db4b",
+        "bytes": 538940
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-digital_chemistry-working.png",
+        "sha256": "4d0e9bfe6b5b3bf56ee31b8ec42374c160b5b36d9915ed57c79be21232b97545",
+        "bytes": 461715
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-factory_network-overview.png",
+        "sha256": "f50a9c379830b7efaec644109e8295af96fe59b847050bf43fc0b7abf34c32dd",
+        "bytes": 469149
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-factory_network-working.png",
+        "sha256": "f3c4cf10b06c0645363c80d7bf91d602ddfd877ecdfcde8c9a596f283e2fd89b",
+        "bytes": 488462
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-freight_network-overview.png",
+        "sha256": "303e3395c9b93b2109307485b97e800b31672c6ae5533d17037fad7d53466cc8",
+        "bytes": 453452
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-freight_network-working.png",
+        "sha256": "4d1046df8c1adad47fc6a66c478ac7a20e46f1253f44b99e4a02653301244549",
+        "bytes": 428086
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-manual_metallurgy-overview.png",
+        "sha256": "10de59d891c95330520142494c7cb03baaf1e0dd1c10548f43cf67ab92790ca2",
+        "bytes": 518582
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-manual_metallurgy-working.png",
+        "sha256": "faf128437f3594719d7a57c14406484f30ea431a0e3b805949edc2ff185e76fe",
+        "bytes": 663511
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-nuclear_operations-overview.png",
+        "sha256": "5318b6ac32752a399b0574a65896b1ec085e2f18846088960ef7d135d9e528c8",
+        "bytes": 554196
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-nuclear_operations-working.png",
+        "sha256": "58934cd49c0503b17110da8484dd8f3aa20738cb7bc314ab64aee10fdbf88baa",
+        "bytes": 597007
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-planetary_logistics-overview.png",
+        "sha256": "a1b9253a872d6e4fad8334c8f1b2507ed5f2e6d8cb6e4e642346175099a2f28d",
+        "bytes": 505365
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-planetary_logistics-working.png",
+        "sha256": "be74b3bd1c7d1c068f7c2d393526d102a3658266b1e0ffd23e851a80323a784d",
+        "bytes": 560318
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-polymer_chemistry-overview.png",
+        "sha256": "6bde68268830cd36abd2fe4a3c1c812b7af1495f00535c7603380da9762b2789",
+        "bytes": 473424
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-polymer_chemistry-working.png",
+        "sha256": "fd61300be0ba5fba0cdd411fe885dc2d9c2b4425472bac4c84713856d8fc0149",
+        "bytes": 529538
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-power_grid-overview.png",
+        "sha256": "a65855f8b7cc721f14a129877e6b7c791a8d2bf4fcc7429518936ed60a153335",
+        "bytes": 466379
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-power_grid-working.png",
+        "sha256": "d61bfbafa4e3e396bd8e5b165bee8a4c3263882c5f1fd68e5de7316a2ae25c18",
+        "bytes": 527843
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-space_expedition-overview.png",
+        "sha256": "4d07b6daa9f507a0f4acef7a9ec4aa305fd4e14e56ed42718fab2acf3bf483aa",
+        "bytes": 524243
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-space_expedition-working.png",
+        "sha256": "b46eda97d240b8f2c6383dcaa626a2bf5cbff1a0dfb4e05a9443b3cdcb7bd472",
+        "bytes": 614050
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-steel_and_power-overview.png",
+        "sha256": "aa78ad3e0f93af165d3fb5e6287c52622465c165d664c2ac2014ce0afcf68a5e",
+        "bytes": 542019
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/ko_kr-steel_and_power-working.png",
+        "sha256": "c0d2cc0af3bcd27ab67434d6426a5b08dd0aeab487cd2a32f2ad6778b821acf3",
+        "bytes": 538203
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/metrics-create-cabin.png",
+        "sha256": "5c2dcdbd5a995ee6e36acaff75c57658a5618a5c7c3631e7b6de398b68209d30",
+        "bytes": 269581
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-10FE10970AF541A1.png",
+        "sha256": "1131af31b39a0e58e7b71af3922d1b606245257cdac75ddd0fd2152a4317381b",
+        "bytes": 580822
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-239887FEAFDE1ACB.png",
+        "sha256": "e96db2a995009f548140590bd7454607cd0bc8a55db44bd4e8bd70b15fb6c061",
+        "bytes": 720780
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-23E12C6C457BB17E.png",
+        "sha256": "0b16e9e2091fbd88f683625e72e56bba28a216955f2fe67758df0e6aa8b044b4",
+        "bytes": 515426
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-249B407000614968.png",
+        "sha256": "732332448cb6c215c3bbdf717df5665a0bf21c8c0b4638586d61740d1d98f577",
+        "bytes": 466458
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-3619F756FE34CE7E.png",
+        "sha256": "07f501c10d0884c33340eb795129404e5e03ea625861e6791ab5f4ea60cbd76e",
+        "bytes": 478724
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-en_us-365F0E72493186B2.png",
+        "sha256": "5d9f0fd2f42ff71d7260bafb1d6a30421954405453d87be75f4b04d2cb3be527",
+        "bytes": 568223
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-10FE10970AF541A1.png",
+        "sha256": "f2fbd95c6dd39de49f825d02cd542fec3b1179fe268b64a6ed39071d769212a4",
+        "bytes": 555074
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-239887FEAFDE1ACB.png",
+        "sha256": "dd016f5862f03b588380b2c3e9364cc0d29321cb1bb436344f83319e61420254",
+        "bytes": 684936
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-23E12C6C457BB17E.png",
+        "sha256": "df8fc8961c8c9713f8ffddd005122066dbbfc8c21357375804c812e1ffceef11",
+        "bytes": 489816
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-249B407000614968.png",
+        "sha256": "8b003f719bc80d225a74cc31e476551e68fc3984ca0fe023e0ba3c599dc2e8fa",
+        "bytes": 443772
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-3619F756FE34CE7E.png",
+        "sha256": "0dc92654513ae2c6c793c2ec04fce23f155a9e69cbaf3f35823534425cdd9562",
+        "bytes": 449505
+      },
+      {
+        "path": "/tmp/modpack-workbench-quest-metrics/qa/rc5/reward-ko_kr-365F0E72493186B2.png",
+        "sha256": "19788f482dddcf50b6ae07fb7dd396032e912f336727f5fa81fca530c52fcaad",
+        "bytes": 525926
+      }
+    ],
+    "geometry": [
+      {
+        "chapter": "00_campaign_briefing.snbt",
+        "diagnostics": {
+          "asset": 9
+        }
+      },
+      {
+        "chapter": "01_manual_metallurgy.snbt",
+        "diagnostics": {
+          "asset": 9
+        }
+      },
+      {
+        "chapter": "02_create_ore_beneficiation.snbt",
+        "diagnostics": {
+          "external": 1
+        }
+      },
+      {
+        "chapter": "03_steel_and_power.snbt",
+        "diagnostics": {
+          "asset": 3
+        }
+      },
+      {
+        "chapter": "04_power_grid.snbt",
+        "diagnostics": {
+          "external": 1,
+          "asset": 7
+        }
+      },
+      {
+        "chapter": "05_digital_chemistry.snbt",
+        "diagnostics": {
+          "external": 5
+        }
+      },
+      {
+        "chapter": "05b_factory_network.snbt",
+        "diagnostics": {
+          "external": 5
+        }
+      },
+      {
+        "chapter": "05c_polymer_chemistry.snbt",
+        "diagnostics": {
+          "asset": 2,
+          "external": 2
+        }
+      },
+      {
+        "chapter": "06_nuclear_operations.snbt",
+        "diagnostics": {
+          "external": 3
+        }
+      },
+      {
+        "chapter": "07_space_expedition.snbt",
+        "diagnostics": {
+          "asset": 8,
+          "external": 5
+        }
+      },
+      {
+        "chapter": "09_planetary_logistics.snbt",
+        "diagnostics": {
+          "external": 4,
+          "asset": 8,
+          "crossing": 6,
+          "through-node": 2
+        }
+      },
+      {
+        "chapter": "08_twilight_expedition.snbt",
+        "diagnostics": {
+          "overlap": 18,
+          "crossing": 47,
+          "through-node": 45
+        }
+      },
+      {
+        "chapter": "04_freight_network.snbt",
+        "diagnostics": {
+          "asset": 7
+        }
+      },
+      {
+        "chapter": "10_bounty_hunter.snbt",
+        "diagnostics": {
+          "asset": 7
+        }
+      }
+    ],
+    "limitations": [
+      "Web labels/rich text and simulated states are not exact client or live team state.",
+      "Flat textures copied from exact installed JARs; custom/animated/layered model gaps remain in the existing atlas.",
+      "Hidden OR edges participate in geometry diagnostics.",
+      "CABIN-equivalent quality is a reasoned visual/content judgment, not a metric-derived fact or player-tested result."
+    ]
+  },
+  "server": {
+    "fresh_install": true,
+    "ready": true,
+    "strict_log_audit": "passed with classified upstream diagnostics",
+    "ftb_runtime_serialization": "equivalent",
+    "normal_shutdown": true,
+    "same_data_restart": true,
+    "final_cleanup": "normal exit 0, no OOM; all test containers stopped; saved world retained",
+    "project": "minecraft-server-check-1075638",
+    "containers": [
+      {
+        "name": "/minecraft-server-check-1075638-minecraft-server-1",
+        "status": "exited",
+        "running": false,
+        "exit_code": 0,
+        "oom_killed": false
+      },
+      {
+        "name": "/minecraft-server-check-1075638-packwiz-server-1",
+        "status": "exited",
+        "running": false,
+        "exit_code": 0,
+        "oom_killed": false
+      }
+    ],
+    "runtime_saved_files": {
+      "chapter_groups.snbt": "11b1f4de72d6ae7f4ae44b5d9d9b721d121a3a11297b12c3e7ae7986172701eb",
+      "chapters/00_campaign_briefing.snbt": "bde6e073548918e44db1cbfcaf1d5b21e21ff00ac9a60c3b186e2459bf5b0cbd",
+      "chapters/01_manual_metallurgy.snbt": "9082563e0057a2308f16ebe3fd4b67d18282a165f546ae505996ff0581c3629d",
+      "chapters/02_create_ore_beneficiation.snbt": "b28c492a70ae85fe680e142db723bf418faf44d342564951fb1b3ce3e8567613",
+      "chapters/03_steel_and_power.snbt": "d0b6068d63bf26e65f44df9890575de73a13e75702fd76efd8eb9ad846cd4454",
+      "chapters/04_freight_network.snbt": "dbe1e6199ef3475dd4934e7eb12ac1cc051d773d0504121409868d05430e3379",
+      "chapters/04_power_grid.snbt": "9b7d7297f13a2ccd58b6a6e88c1ab7e64e11241be4dfefd0f7c0b28aecaad001",
+      "chapters/05_digital_chemistry.snbt": "0d6048655a03c00ece8261e718235a3c36ffec6e51cc14b5634bfbaa1164b423",
+      "chapters/05b_factory_network.snbt": "62a9300eac0b0564b786a8549a793e2e13c5b365c49b7e513a19564a29d75995",
+      "chapters/05c_polymer_chemistry.snbt": "2964b42edc3b76cb96219b27e8584596511f77cc3c52df1eff3a6a033ee4f005",
+      "chapters/06_nuclear_operations.snbt": "78ae361f3100793c280ed5131c40b4b88fae0e3fdf721c7a858bc42696baa8f0",
+      "chapters/07_space_expedition.snbt": "fd69809124a89b5c1fa16d41f883dba181484015a4adf31ed53fdcd1f074901b",
+      "chapters/08_twilight_expedition.snbt": "231229fd4c6280d05d4d7beee3376b6082ca9bd7fd0ec6b5f3aaefa5a7ac9401",
+      "chapters/09_planetary_logistics.snbt": "23b841e56f8248897f3c8b1a44114aeae73dde0a23ecb95aad4527e3b2b44412",
+      "chapters/10_bounty_hunter.snbt": "cb30acd5ea73ccaecc1510b543fd27ea59dea96b05cab910c3c7f707d35b2584",
+      "data.snbt": "a4dfffe773511a7c415d042d121a77da9e1947fc58e5e6da8252bba1f0821c15",
+      "lang/en_us.snbt": "86d6be8441b7a0c74830def456e9f4ad0c7c6f904193ba5b79369eacf5e49ca3",
+      "lang/ko_kr.snbt": "6fad7f753669157d052e1d7f4188084ed7a7bafdaa29cfc1590d83f5bbc13abe"
+    },
+    "second_attempt": "Strict log audit found an upstream stock-palette float overflow. Proven from exact JARs and addition-order reproduction; exact warning classified and regression tested. Test containers stopped normally.",
+    "first_attempt": "Detected six canonical reward-count serialization differences; normalized source, repeated visual detail review, and reran fresh installation. First-attempt containers also stopped normally."
+  },
+  "logs": [
+    {
+      "path": ".cache/questbook-rc5/compiler-tests.log",
+      "sha256": "5af11361cd5df3f84406ef519a24e9934910173c7864078d902105dfcf16644e",
+      "bytes": 138
+    },
+    {
+      "path": ".cache/questbook-rc5/design-tests.log",
+      "sha256": "ba391a5faf779aaf936eebfbb132557f19d071e7b47f87a471311075def2dd49",
+      "bytes": 116
+    },
+    {
+      "path": ".cache/questbook-rc5/project-tests.log",
+      "sha256": "d466d0c9f0f07e54ff38863e2eaec6430c333f04b9229456331e9ea97155f86d",
+      "bytes": 7972
+    },
+    {
+      "path": ".cache/questbook-rc5/visual-assets-tests.log",
+      "sha256": "8924f05e1ae6ee8ff22fafeb9af8e3e3c40c116f802f09710ae7b5214c18dc0c",
+      "bytes": 104
+    },
+    {
+      "path": ".cache/questbook-rc5/workbench-tests-final.log",
+      "sha256": "bf1d8186df2d63ab6beb6c5dbd7841764bfe6ec831b9b94b3acbe5cbc71d83a5",
+      "bytes": 115
+    },
+    {
+      "path": ".cache/questbook-rc5/content.log",
+      "sha256": "c8673b4ae6412292f7391712de3d1e7c3d1e58959205287d9e23243287d058b9",
+      "bytes": 120
+    },
+    {
+      "path": ".cache/questbook-rc5/pack.log",
+      "sha256": "0ae9c82597236060817815763d60403b95d3a2ef7f8eff7d3b993f3e5af40464",
+      "bytes": 103
+    },
+    {
+      "path": ".cache/questbook-rc5/campaign-validation.json",
+      "sha256": "60091167026ce12c61aa7d5cb2d3718fbfe5bac0fab07af587726a4c2015e250",
+      "bytes": 186
+    },
+    {
+      "path": ".cache/questbook-rc5/roundtrip.json",
+      "sha256": "3b617567a0f902cc24f8b85551c03db271c2ce37cbcc6cc35e8ae3411197cf33",
+      "bytes": 49
+    },
+    {
+      "path": ".cache/questbook-rc5/export-validation.log",
+      "sha256": "c129715c760c2eb0bf1aa830ab4a07fd13e4d5db5d0185a6e8c4e4e8ca7a1b76",
+      "bytes": 111
+    },
+    {
+      "path": ".cache/questbook-rc5/lint.log",
+      "sha256": "afd085bdad7c949184867d3991fc6bc0a97b9e141d0ec600f0fd2c056f891eb1",
+      "bytes": 139
+    },
+    {
+      "path": ".cache/questbook-rc5/browser-check.json",
+      "sha256": "bd013b44569a7bc6e00e64158b15f54b6faadace2a2cd64cdb5a218529777708",
+      "bytes": 152
+    },
+    {
+      "path": ".cache/questbook-rc5/metrics-browser-check.json",
+      "sha256": "0c175ff442cdbc2a21925df5b5f44c5b5a913322065a9f4ee8dcb358194da01d",
+      "bytes": 462
+    },
+    {
+      "path": ".cache/questbook-rc5/geometry-final.json",
+      "sha256": "be4e695a90ac3dae13b60bbb9ea045f423513959c1bb73cdee0aa3b4902e39bd",
+      "bytes": 62983
+    },
+    {
+      "path": ".cache/questbook-rc5/identity-check.json",
+      "sha256": "2b16fa4f05e4fbec3c91b7a1909f99fb3cc82413ce56f7c30cc8d9384faf100a",
+      "bytes": 34671
+    },
+    {
+      "path": ".cache/questbook-rc5/server-smoke.log",
+      "sha256": "75f51b9b5145ea87e03a351aecdd36901166ac02d1336c779404f0b5251b5351",
+      "bytes": 3546
+    },
+    {
+      "path": ".cache/questbook-rc5/server-full.log",
+      "sha256": "58a7f4a6729f38f2d274e656ec26db11aa8e3a4824a3cd2d0c066b19987b3c08",
+      "bytes": 788489
+    },
+    {
+      "path": ".cache/questbook-rc5/server-stopped.json",
+      "sha256": "166bde7d2b63ed64d8175d31837f2c6ed05f28d9a78e326ede7d89fec92bb976",
+      "bytes": 3878
+    }
+  ],
+  "unverified_player_hypotheses": [
+    "Roughly one month of actual team play and difficulty above CABIN",
+    "Fun, comprehension, fatigue and recurring outpost value",
+    "Solo pacing and 2–4-player division of labor",
+    "Practical automation pressure, bottlenecks, bypasses and recovery"
+  ]
+}

@@ -1,0 +1,398 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: polymer_chemistry
+  filename: 05c_polymer_chemistry
+  group: '2000000000000001'
+  order_index: 7
+  icon:
+    id: mekanism:hdpe_sheet
+  title:
+    ko_kr: 7 · 밭에서 로켓의 판재로
+    en_us: 7 · Fields to Flight Materials
+  description:
+    ko_kr: 작물·물·기체를 반응시키고, 액화와 재반응으로 판재를 만듭니다.
+    en_us: React crops, water and gases; liquefy and react again to make sheet material.
+  default_quest_shape: square
+  quests:
+  - key: biofuel
+    position:
+    - -4
+    - -2
+    title:
+      ko_kr: 공장도 수확을 기다린다
+      en_us: The Factory Wants a Harvest
+    icon:
+      id: mekanism:bio_fuel
+    description:
+      ko_kr:
+      - 먹을 몫과 분리한 작물을 분쇄해 바이오 연료를 만드세요. 작물마다 수율이 다르니 지금 재배하는 것부터 EMI에서 비교하세요.
+      en_us:
+      - Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI.
+    tasks:
+    - key: bio_fuel
+      type: item
+      fields:
+        item:
+          id: mekanism:bio_fuel
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+  - key: water_feed
+    position:
+    - 1
+    - -4
+    title:
+      ko_kr: 물이 오는 방향
+      en_us: Water In
+    icon:
+      id: mekanism:basic_mechanical_pipe
+    description:
+      ko_kr:
+      - 전해 분리기까지 물이 계속 들어오게 연결하세요. 액체 파이프와 화학 물질 튜브는 서로의 일을 대신하지 못합니다.
+      en_us:
+      - Supply water continuously to the electrolytic separator. Fluid pipes and chemical tubes do different jobs.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 분리기에 물 공급'
+        en_us: 'Confirm: feed water into the separator'
+    shape: square
+    size: 1.0
+  - key: water_and_gases
+    position:
+    - 1
+    - -2
+    title:
+      ko_kr: 물 한 통, 두 기체
+      en_us: Water into Gases
+    icon:
+      id: mekanism:electrolytic_separator
+    description:
+      ko_kr:
+      - 물과 전력을 수소·산소로 바꾸세요. 두 기체를 각기 다른 출구로 보냅니다. 한쪽이 가득 차면 다른 쪽도 멈출 수 있습니다.
+      en_us:
+      - Split water into hydrogen and oxygen. Give each gas its own outlet; a full output can halt the other one too.
+    dependencies:
+    - quest: water_feed
+    - quest: digital_chemistry.infusion
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:electrolytic_separator
+          count: 1
+        count: 1
+      id: 62DB09D8FFD9A03C
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 물에서 갈라지는 두 기체'
+        en_us: 'Confirm: Two Gases from Water'
+      id: 73D0EAB978558C6F
+    rewards: []
+    shape: square
+    size: 1.0
+    id: 03D9BB9DFAC1A2D0
+  - key: hydrogen_feed
+    position:
+    - -1
+    - 0
+    title:
+      ko_kr: 수소는 반응기로
+      en_us: Hydrogen to the Reactor
+    icon:
+      id: mekanism:basic_pressurized_tube
+    description:
+      ko_kr:
+      - 분리기의 수소를 가압 반응 챔버로 보내세요. 산소 출구는 뒤의 고분자 반응에 쓰거나 여유를 두어 분리기가 멈추지 않게 합니다.
+      en_us:
+      - Send hydrogen to the pressurized reaction chamber. Reserve or consume oxygen for the later polymer reaction so electrolysis can keep running.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 반응기에 수소 전달'
+        en_us: 'Confirm: deliver hydrogen to the reaction chamber'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: water_and_gases
+  - key: oxygen_feed
+    position:
+    - 4
+    - 0
+    title:
+      ko_kr: 산소는 다음 합류로
+      en_us: Oxygen for the Next Join
+    icon:
+      id: mekanism:basic_chemical_tank
+    description:
+      ko_kr:
+      - 산소를 별도 배관으로 HDPE 반응기 쪽에 준비하세요. 수소와 같은 탱크에 넣을 수 없습니다. 이름표보다 배관 끝의 내용물이 확실한 증거입니다.
+      en_us:
+      - Prepare a separate oxygen route for the HDPE reactor. It cannot share the hydrogen tank. Check what actually reaches the pipe’s end.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: HDPE 반응기 산소 공급'
+        en_us: 'Confirm: deliver oxygen to the HDPE reactor'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: water_and_gases
+  - key: ethylene
+    position:
+    - -3
+    - 2
+    title:
+      ko_kr: 수확물을 반응기로
+      en_us: Crops into Chemistry
+    icon:
+      id: mekanism:pressurized_reaction_chamber
+    description:
+      ko_kr:
+      - 바이오 연료·물·수소를 반응시켜 에틸렌과 기질을 만드세요. 기체와 고체가 함께 나옵니다. 기질은 버릴 부산물이 아니라 다음 반응의 원료입니다.
+      en_us:
+      - React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish.
+    dependencies:
+    - quest: biofuel
+    - quest: hydrogen_feed
+    - quest: digital_chemistry.machine_platform
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:substrate
+          count: 1
+        count: 1
+      id: 32928301AC9A3178
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 작물에서 화학 원료로'
+        en_us: 'Confirm: Crops into Chemical Feedstock'
+      id: 6F7C069668615BE6
+    rewards: []
+    shape: square
+    size: 1.0
+    id: 67BE9C9EC6AF5FB0
+  - key: substrate_buffer
+    position:
+    - -5
+    - 4
+    title:
+      ko_kr: 돌아올 재료를 남기다
+      en_us: Keep the Other Product
+    icon:
+      id: mekanism:substrate
+    description:
+      ko_kr:
+      - 기질을 꺼내 다음 반응기로 보낼 보관함에 모으세요. 꽉 찬 고체 출구 때문에 에틸렌이 멈추지 않도록 회수 경로를 확인합니다.
+      en_us:
+      - Collect substrate for the next reactor. Keep the solid outlet clear so a full buffer does not stop ethylene production.
+    tasks:
+    - key: substrate
+      type: item
+      fields:
+        item:
+          id: mekanism:substrate
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 기질 회수 경로 연결'
+        en_us: 'Confirm: connect substrate recovery'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: ethylene
+  - key: liquid_ethene
+    position:
+    - 0
+    - 4
+    title:
+      ko_kr: 기체가 액체가 될 때
+      en_us: A Change of State
+    icon:
+      id: mekanism:rotary_condensentrator
+    description:
+      ko_kr:
+      - 회전식 응축기를 기체→액체 모드로 두고 에틸렌을 액화하세요. 액체 출구에는 액체 배관을 연결합니다. 같은 이름이라도 배관까지 같은 것은 아닙니다.
+      en_us:
+      - Set the rotary condensentrator to gas-to-fluid mode and liquefy ethylene. Use fluid transport on the output; the shared name does not make the pipes interchangeable.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 액체 에틸렌 출력'
+        en_us: 'Confirm: produce liquid ethylene'
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: ethylene
+  - key: hdpe_pellet
+    position:
+    - 1
+    - 6
+    title:
+      ko_kr: 세 갈래가 한 알로
+      en_us: Three Streams, One Pellet
+    icon:
+      id: mekanism:hdpe_pellet
+    description:
+      ko_kr:
+      - 기질·액체 에틸렌·산소를 함께 반응시켜 HDPE 펠릿을 만드세요. 하나가 비면 다른 둘이 기다립니다. 세 입력을 눈으로 따라갈 수 있게 배치해 보세요.
+      en_us:
+      - React substrate, liquid ethylene and oxygen into HDPE pellets. Any missing input holds the other two. Arrange the feeds so each can be traced.
+    tasks:
+    - key: hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: substrate_buffer
+    - quest: liquid_ethene
+    - quest: oxygen_feed
+  - key: polymer
+    position:
+    - 1
+    - 8
+    title:
+      ko_kr: 기체를 판재로
+      en_us: Gas to Sheet
+    icon:
+      id: mekanism:hdpe_sheet
+    description:
+      ko_kr:
+      - 펠릿 세 개를 농축 챔버에서 HDPE 시트로 가공하세요. 로켓 엔진의 단열·배관 소재가 준비됐습니다. 연소실 자체를 플라스틱으로 만든다는 뜻은 아닙니다.
+      en_us:
+      - Enrich three pellets into an HDPE sheet. This represents insulation and plumbing material for the rocket engine, not a plastic combustion chamber.
+    dependencies:
+    - quest: hdpe_pellet
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+      id: 21628946B332F880
+    rewards:
+    - key: workshop_memento
+      type: item
+      title:
+        ko_kr: 공장에 넣지 않은 수확물
+        en_us: The Harvest Kept for Dinner
+      fields:
+        item:
+          id: minecraft:pumpkin_pie
+          count: 1
+        count: 2
+      id: 215B11B14CB01B80
+    shape: hexagon
+    size: 1.4
+    id: 14E7FAE4FF2323A9
+  - key: pellet_customer
+    position:
+    - -3
+    - 8
+    title:
+      ko_kr: 이번에는 막대 주문
+      en_us: Another Customer for Pellets
+    icon:
+      id: mekanism:hdpe_rod
+    description:
+      ko_kr:
+      - 선택 작업입니다. 펠릿으로 HDPE 막대를 만들어 건축이나 후속 조합에 쓰세요. 판재만 가져가던 공장에 두 번째 고객이 생기면 중간재 배분이 달라집니다.
+      en_us:
+      - 'An optional order: make HDPE rods for building or further crafting. A second pellet customer changes how you divide the intermediate stock.'
+    tasks:
+    - key: hdpe_rod
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_rod
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: hdpe_pellet
+  - key: balanced_run
+    position:
+    - 1
+    - 10
+    title:
+      ko_kr: 탱크 크기로 버티지 않기
+      en_us: Beyond the First Tankful
+    icon:
+      id: mekanism:hdpe_sheet
+    description:
+      ko_kr:
+      - 시트를 출고하고 다시 생산하는 동안 세 입력과 두 초기 출구를 살펴보세요. 가장 먼저 바닥나거나 차는 지점 하나를 고칩니다. 탱크만 키우면 문제를 늦출 뿐입니다.
+      en_us:
+      - Dispatch sheets and replenish them while watching all three final inputs and both initial outputs. Fix the first shortage or blockage. A larger tank alone
+        only delays it.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 반복 생산 중 병목 개선'
+        en_us: 'Confirm: improve a bottleneck during replenishment'
+    shape: hexagon
+    size: 1.3
+    optional: true
+    dependencies:
+    - quest: polymer
+    rewards:
+    - key: thanks
+      type: item
+      fields:
+        item:
+          id: minecraft:orange_banner
+          count: 1
+  - key: crop_replenishment
+    position:
+    - -7
+    - 0
+    title:
+      ko_kr: 밭의 출하 상자
+      en_us: The Field’s Loading Bay
+    icon:
+      id: minecraft:wheat
+    description:
+      ko_kr:
+      - 사용한 작물만큼 다시 수확해 공장 입력으로 보내세요. 재배와 운송 중 더 느린 쪽을 고칩니다. 식량 상자는 이 출하선과 분리해 두세요.
+      en_us:
+      - Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 수확물로 바이오 연료 입력 보충'
+        en_us: 'Confirm: replenish biofuel inputs from harvests'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: biofuel
+external_quests:
+  digital_chemistry.infusion: 4DF325A67478754A
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03

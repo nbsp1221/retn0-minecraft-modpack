@@ -51,6 +51,21 @@ class Finding:
 # requires proving that it is external, non-fatal, and reproducible.  A broad
 # "all mixin warnings" exemption would hide real compatibility failures.
 ALLOWED_WARNING_RULES: tuple[tuple[str, re.Pattern[str]], ...] = (
+    # YUNG's API 5.1.8 sums float weights with a strict > 1 check. Better
+    # Strongholds 5.1.3's stock ore palette totals 1 in decimal but can exceed
+    # it after float addition in map iteration order. The last ore is skipped
+    # and its share falls back to coal; this is a localized upstream palette
+    # defect, not a failed datapack or quest load. Exact JAR evidence and the
+    # rounding reproduction are recorded in the rc5 evidence manifest.
+    (
+        "YUNG stock stronghold ore palette float overflow",
+        re.compile(
+            r"\[[^]]+/WARN\] \[yungsapi/\]: WARNING: block Block\{minecraft:"
+            r"(?:iron|gold|coal|lapis|redstone|emerald|diamond)_ore\}"
+            r"(?:\[lit=false\])? added to BlockStateRandomizer exceeds max "
+            r"probabiltiy of 1!$"
+        ),
+    ),
     (
         "Stellaris fluid recipe omitted from Zeta item recipe crawl",
         re.compile(

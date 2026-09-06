@@ -1,124 +1,178 @@
 schema_version: 1
 chapter: steel_and_power
-entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
-exit: Connect brass machining, coke-fired steel, metal pressing and power distribution. This works keeps supplying every later factory.
+entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
+exit: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.
 external_quests: {}
 quests:
-- key: works_order
-  goal: 'Three jobs are waiting at the works: steel parts, brass machinery and a creosote-fed electrical workshop. Start with the product your factory is waiting
-    for.'
-  purpose: The integration project brings these workshops into one supply job. The interesting number is not how many machines you own, but which workshop can fill
-    the next order.
-  prerequisites: []
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: heated_brass
-  goal: Feed copper and zinc to a mixer heated by a blaze burner; EMI has the current brass recipe.
-  purpose: The first brass opens precise transport and rotation control. Later batches become chemical machinery casings. Your foundry has a new customer.
-  prerequisites: []
-  optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: controlled_transfer
-  goal: Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output.
-  purpose: Briefly block the outlet, then reopen it and check that flow resumes. A line that stops and recovers predictably is easier to expand.
-  prerequisites:
-  - heated_brass
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: assembly
-  goal: Use deployers with belts or mechanical arms to make precision mechanisms repeatedly. The finished parts can be used for rotation speed controllers.
-  purpose: Separate recirculating workpieces from finished parts and failed outputs. These parts support rotation-speed control and workshop expansion.
-  prerequisites:
-  - heated_brass
-  optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
 - key: coke_oven
   goal: Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote.
-  purpose: Drain creosote for treated wood. A full fluid tank also stops coke production.
+  purpose: 'From Charcoal to Coke: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites: []
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'item observation; Confirm: From Charcoal to Coke'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: creosote_workshop
+  goal: Turn coke-oven creosote into treated wood. Bucket crafting can start the workshop; a Create spout can handle repeated production. The wood feeds generating
+    equipment and workbenches.
+  purpose: 'A Job for Creosote: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - coke_oven
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: blast_furnace
   goal: Feed iron and charcoal or coke into the IE blast furnace to make steel. Charcoal can bootstrap production; one coke burns longer.
-  purpose: Keep the steel and slag outputs clear. Expand coke production when its fuel efficiency and creosote have a customer.
+  purpose: 'Carbon into Iron: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites: []
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'item observation; Confirm: Carbon into Iron'
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: steel_components
   goal: Make steel mechanical components from steel plates and copper. A hammer and hand crafting will get you started; the component blueprint at an engineer’s workbench
     saves steel plates.
-  purpose: Heavy engineering blocks, Mekanism casings and rocket engines all consume these parts. Give the steelworks a dispatch chest of its own.
+  purpose: 'Steel Becomes Machinery: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
-  - blast_furnace
+  - steel_plates
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: generate
-  goal: Connect an IE windmill to a kinetic dynamo. Wire its output to an LV capacitor and configure the input and output faces.
-  purpose: Rotation and FE now form separate networks. Wind is useful for commissioning; recalculate supply before running a press and multiple chemical machines
-    together.
-  prerequisites:
-  - creosote_workshop
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: distribution
-  goal: Connect generation, storage and the workshop with LV connectors, relays and copper wire. Check machine power ports with the hammer and observe the capacitor
-    under load.
-  purpose: Route exposed wire away from walking paths. Match voltage tiers and connector limits before expanding the grid.
-  prerequisites:
-  - generate
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: metal_press
   goal: Assemble a metal press with a plate mold, a compatible FE supply and conveyors. Feed steel ingots through it to make plates.
-  purpose: Use a batch for your next component order. If ingots pile up, inspect the power supply; if the press sits idle, inspect its supplier. The hammer can spend
-    more time maintaining machines now.
+  purpose: 'A Powered Press: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
   - steel_components
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'item observation; Confirm: press steel plates and use them in a component order'
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: improved_steel
   goal: Are steel orders queuing outside the furnace? Upgrade it, automate iron and charcoal or coke input, and collect both steel and slag.
-  purpose: Preheaters trade electricity for throughput. Choose parallel furnaces or preheating to suit the steel demand and the power you can spare.
+  purpose: 'Automate Furnace Charging: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
   - steel_components
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: 'item observation; Confirm: Automate Furnace Charging'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: heated_brass
+  goal: Feed copper and zinc to a mixer heated by a blaze burner; EMI has the current brass recipe.
+  purpose: 'Heat for the Alloy: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - blaze_heat
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: controlled_transfer
+  goal: Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output.
+  purpose: 'Only What Is Needed: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - heated_brass
+  optional: true
+  proof: 'item observation; Confirm: Only What Is Needed'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: assembly
+  goal: Finish a precision mechanism and separate failed products. Not every attempt succeeds. Filter finished parts so the next unfinished piece stays on its route.
+  purpose: 'A Part Makes the Rounds: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - assembly_loop
+  optional: false
+  proof: 'item observation; Confirm: recirculate workpieces and separate finished parts'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: stock_control
+  goal: 'Optional workshop improvement: read an output store with a stockpile switch, pause its supply when stock is sufficient, and resume when it falls.'
+  purpose: 'Full Means Stop: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - heated_brass
+  optional: true
+  proof: 'item observation; Confirm: stop and restart as stock rises and falls'
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: works_online
   goal: Choose the next installation to build and supply its steel parts and brass machinery. Once built, find the slowest material to replenish and improve its supply.
-  purpose: Stored parts can build the first installation. Supplying the next one is what joins workshops into a factory. How far you automate depends on how often
-    that order returns.
+  purpose: 'Factories Need a Factory: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
   - assembly
   - metal_press
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: Small food, light or commemorative decoration; no technical shortcut.
-- key: creosote_workshop
-  goal: Turn coke-oven creosote into treated wood. Bucket crafting can start the workshop; a Create spout can handle repeated production. The wood feeds generating
-    equipment and workbenches.
-  purpose: Collecting only the coke eventually stops both outputs. Arrange the fluid store and plank supply so you can see which side needs attention.
+  proof: 'Confirm: build an installation and improve its slowest material supply'
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: blaze_heat
+  goal: Capture a blaze in an empty burner. Fed fuel, it supplies heat for the mixer. Our first employee prefers payment in kind.
+  purpose: 'Hire Some Heat: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: steel_plates
+  goal: Make steel plates; a hammer is fine for the first batch. These plates branch into mechanical components, press tooling and rocket fins.
+  purpose: 'A Sheet to Build On: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
-  - coke_oven
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: stock_control
-  goal: 'Optional workshop improvement: read an output store with a stockpile switch, pause its supply when stock is sufficient, and resume when it falls.'
-  purpose: Continuous supply need not mean endless production. Processes that drop items onto the floor especially benefit from stopping before overflow. Choose thresholds
-    around a useful order size and your available storage.
+  - blast_furnace
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: engineering_block
+  goal: 'Assemble heavy engineering blocks from steel components. They serve IE multiblocks and the next metallurgic infuser: the steelworks becomes the chemical
+    plant’s skeleton.'
+  purpose: 'Engineering, Packed: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
   prerequisites:
+  - steel_components
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: rose_quartz
+  goal: Coat quartz with redstone to make rose quartz. Save the decorative batch for after the next order.
+  purpose: 'Quartz in Red: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: polished_quartz
+  goal: Polish rose quartz with sandpaper. A deployer can handle repeat orders, but automation does not make sandpaper immortal.
+  purpose: 'A Better Finish: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - rose_quartz
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: electron_tubes
+  goal: Combine polished rose quartz and iron sheet into an electron tube. Deployers and inscribers share this part; foundry and polishing orders meet here.
+  purpose: 'A Glimmer of Electronics: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - polished_quartz
+  optional: false
+  proof: item observation
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: deployer
+  goal: Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
+  purpose: 'An Extra Pair of Hands: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - electron_tubes
   - heated_brass
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: assembly_loop
+  goal: Apply a cogwheel, large cogwheel and iron nugget to a gold sheet, then return the unfinished part to the start. Repeat the sequence five times. Finished parts
+    must leave the loop.
+  purpose: 'Send It Around Again: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - deployer
+  optional: false
+  proof: 'Confirm: recirculate unfinished mechanisms'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: speed_control
+  goal: Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed
+    up.
+  purpose: 'Set the Pace: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - assembly
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: slag_exit
+  goal: Collect slag separately from the blast furnace. Connecting only the steel outlet can leave the other output blocking production. Store it or use it in a suitable
+    building recipe.
+  purpose: 'Steel Has Company: Make steel, brass and electron tubes in parallel; join them in machinery and repeatable assembly.'
+  prerequisites:
+  - blast_furnace
+  optional: true
+  proof: 'item observation; Confirm: extract slag separately'
+  reward_role: 'No reward: the output or new capability is the result.'

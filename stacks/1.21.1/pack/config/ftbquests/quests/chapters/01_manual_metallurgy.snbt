@@ -1,18 +1,17 @@
 {
 	id: "7D3E53A770C86214"
 	group: "2000000000000001"
-	order_index: 0
+	order_index: 1
 	filename: "01_manual_metallurgy"
 	icon: {
 		id: "productivemetalworks:black_foundry_controller"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [
 		{
-			x: -5.2d
-			y: -3.25d
+			x: -4.0d
+			y: -2.0d
 			id: "059E401899D0BEC9"
 			shape: "circle"
 			size: 1.1d
@@ -27,8 +26,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.95d
-			y: -3.25d
+			x: 0.0d
+			y: -2.0d
 			id: "39BB575CB72A8F75"
 			shape: "square"
 			size: 1.0d
@@ -47,7 +46,7 @@
 		}
 		{
 			x: 0.0d
-			y: -3.25d
+			y: 0.0d
 			id: "53B732604CCF44EA"
 			shape: "square"
 			size: 1.0d
@@ -76,8 +75,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.9d
-			y: 0.0d
+			x: -4.0d
+			y: 2.0d
 			id: "115ED305431A2646"
 			shape: "square"
 			size: 0.85d
@@ -97,8 +96,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.95d
-			y: 0.0d
+			x: -2.0d
+			y: 2.0d
 			id: "48FF2E8B8B7519C2"
 			shape: "square"
 			size: 0.85d
@@ -119,7 +118,7 @@
 		}
 		{
 			x: 0.0d
-			y: 0.0d
+			y: 2.0d
 			id: "58309E8E561A9EF6"
 			shape: "square"
 			size: 0.85d
@@ -149,8 +148,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.95d
-			y: 0.0d
+			x: 2.0d
+			y: 2.0d
 			id: "6F888B73A871E762"
 			shape: "square"
 			size: 0.85d
@@ -180,8 +179,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.9d
-			y: 0.0d
+			x: 4.0d
+			y: 2.0d
 			id: "63983961B1281D1D"
 			shape: "square"
 			size: 0.85d
@@ -202,7 +201,7 @@
 		}
 		{
 			x: 0.0d
-			y: 1.95d
+			y: 4.0d
 			id: "1607222F164057EE"
 			shape: "hexagon"
 			size: 2.0d
@@ -223,8 +222,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.9d
-			y: 1.95d
+			x: 4.0d
+			y: 6.0d
 			id: "7BFC14E2147A0A25"
 			shape: "square"
 			size: 1.0d
@@ -235,7 +234,7 @@
 			tasks: [{
 				id: "286553778D76B6B7"
 				type: "item"
-				count: 4L
+				count: 1L
 				item: {
 					id: "kubejs:ingot_fire_clay_mold"
 					count: 1
@@ -244,8 +243,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.95d
-			y: 7.15d
+			x: 4.0d
+			y: 10.0d
 			id: "515FFEF6EB2E04DE"
 			shape: "circle"
 			size: 1.0d
@@ -259,16 +258,10 @@
 			]
 			dep_control_pts: {
 				1607222F164057EE: [
-					-2.6d
-					5.2d
-					-1.3d
-					7.15d
-				]
-				7BFC14E2147A0A25: [
-					6.5d
-					5.2d
-					5.2d
-					7.15d
+					7.0d
+					4.0d
+					7.0d
+					9.0d
 				]
 			}
 			tasks: [{
@@ -291,8 +284,8 @@
 			}]
 		}
 		{
-			x: -1.95d
-			y: 3.9d
+			x: -4.0d
+			y: 6.0d
 			id: "35F3929CF1ECE1D5"
 			shape: "circle"
 			size: 1.0d
@@ -312,8 +305,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.95d
-			y: 4.55d
+			x: 0.0d
+			y: 8.0d
 			id: "433DDC33D2847B02"
 			shape: "hexagon"
 			size: 1.6d
@@ -327,13 +320,55 @@
 			tasks: [{
 				id: "7CD0322427DA7C72"
 				type: "item"
-				count: 13L
+				count: 1L
 				item: {
 					id: "minecraft:iron_ingot"
 					count: 1
 				}
 			}]
 			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 10.0d
+			id: "23E12C6C457BB17E"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "productivemetalworks:casting_table"
+			}
+			optional: true
+			dependencies: [
+				"1607222F164057EE"
+				"7BFC14E2147A0A25"
+			]
+			dep_control_pts: {
+				1607222F164057EE: [
+					-3.0d
+					5.0d
+					-3.0d
+					8.0d
+				]
+				7BFC14E2147A0A25: [
+					2.0d
+					11.0d
+					-1.0d
+					12.0d
+				]
+			}
+			tasks: [{
+				id: "2C835EA3EF3FC980"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "7AD40DB18B120460"
+				type: "item"
+				item: {
+					id: "minecraft:baked_potato"
+					count: 1
+				}
+				count: 4
+			}]
 		}
 	]
 }

@@ -55,8 +55,8 @@ def validate_player_routes(authored: dict) -> int:
     railway = {name for name in quests if name.startswith("freight_network.")}
     refinements = railway | {
         "steel_and_power.works_online", "steel_and_power.improved_steel",
-        "digital_chemistry.channels", "digital_chemistry.autocrafting",
-        "digital_chemistry.chemical_orders", "nuclear_operations.turbine",
+        "factory_network.channels", "factory_network.autocrafting",
+        "factory_network.shared_orders", "nuclear_operations.turbine",
         "nuclear_operations.nuclear_online", "space_expedition.fuel_reserve",
     }
     assert available("space_expedition.rocket", refinements), "optional industrial project gates rocket"
@@ -67,24 +67,32 @@ def validate_player_routes(authored: dict) -> int:
     assert available("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}), "nose materials gate independent fin production"
     assert available("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}), "infusion gates a casing recipe that does not consume infused alloy"
     assert available("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform"}), "optional processing equipment gates circuit bootstrap"
-    assert available("nuclear_operations.fissile_fuel", {"digital_chemistry.water_and_gases"}), "oxygen production gates the direct sulfur-to-acid route"
+    assert available("nuclear_operations.fissile_fuel", {"polymer_chemistry.water_and_gases"}), "oxygen production gates the direct sulfur-to-acid route"
     assert available("create_ore_beneficiation.wash_crushed_ore", {
         "create_ore_beneficiation.build_mechanical_press", "create_ore_beneficiation.build_millstone",
         "create_ore_beneficiation.build_water_wheel",
     }), "specific equipment gates legal plate/crushing/power alternatives"
-    destinations = ["space_expedition.moon", *[f"planetary_logistics.{planet}" for planet in ("mars", "venus", "mercury")]]
+    destinations = ["planetary_logistics.moon", *[f"planetary_logistics.{planet}" for planet in ("mars", "venus", "mercury")]]
     stays_and_returns = {name for name in quests if name.startswith(("space_expedition.", "planetary_logistics."))
                          and name.endswith(("_materials", "_return", "_depot", "desh_tank", ".home"))}
     for destination in destinations:
         assert available(destination, (set(destinations) - {destination}) | stays_and_returns | refinements), f"itinerary gates {destination}"
-    assert available("space_expedition.moon_return", stays_and_returns - {"space_expedition.moon_return"}), "base or upgrade gates lunar return"
+    assert available("planetary_logistics.moon_return", stays_and_returns - {"planetary_logistics.moon_return"}), "base or upgrade gates lunar return"
     home = quests["planetary_logistics.home"]
     assert home.get("fields", {}).get("dependency_requirement") == "one_completed", "homecoming must accept any visited world"
     assert set(parents("planetary_logistics.home")) == set(destinations), "homecoming must require a prior off-world visit"
     for destination in destinations:
         assert available("planetary_logistics.home", set(destinations) - {destination}), f"homecoming rejects {destination} alone"
         assert available("planetary_logistics.supply_cycle", (set(destinations) - {destination}) | stays_and_returns), f"outpost supply requires an itinerary or return after {destination}"
-    return 21
+    optional = {name for name, quest in quests.items() if quest.get("optional", False)}
+    assert available("space_expedition.rocket", optional | railway), "optional project gates rocket"
+    assert available("digital_chemistry.advanced_controls", {
+        "digital_chemistry.reinforced_alloy", "digital_chemistry.atomic_alloy",
+        "digital_chemistry.enrichment_savings",
+    }), "alloy checklist gates direct circuit infusion"
+    assert available("factory_network.network_power", {"factory_network.fluix"}), "fluix gates the metal-and-quartz-glass energy acceptor"
+    assert available("factory_network.cpu", {"digital_chemistry.engineering_processor"}), "engineering processor gates the 1k crafting CPU"
+    return 25
 
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
@@ -129,17 +137,16 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
     briefing = authored["campaign_briefing"]["chapter"]["quests"][0]
     assert "cannot automatically verify" in " ".join(briefing["description"]["en_us"])
 
-    # Dimension tasks require a prior visit, but file order is not an itinerary.
-    for chapter, expected in {
-        "space_expedition": ["stellaris:moon", "minecraft:overworld"],
-        "planetary_logistics": ["stellaris:mars", "stellaris:venus", "stellaris:mercury", "minecraft:overworld"],
-    }.items():
-        document = authored[chapter]["chapter"]
-        return_key = "moon_return" if chapter == "space_expedition" else "home"
-        return_quest = next(quest for quest in document["quests"] if quest["key"] == return_key)
-        assert return_quest["fields"]["progression_mode"] == "linear", chapter
-        arrivals = [t["fields"]["dimension"] for q in document["quests"] for t in q["tasks"] if t["type"] == "dimension"]
-        assert sorted(arrivals) == sorted(expected), chapter
+    # Arrival locations are independent; only return tasks need prior travel.
+    destinations = {"stellaris:moon", "stellaris:mars", "stellaris:venus", "stellaris:mercury"}
+    dimension_tasks = [(chapter, q, t) for chapter, doc in authored.items()
+                       if chapter not in {"twilight_expedition", "bounty_hunter"}
+                       for q in doc["chapter"]["quests"] for t in q["tasks"]
+                       if t["type"] == "dimension"]
+    assert {t["fields"]["dimension"] for _, _, t in dimension_tasks} == destinations | {"minecraft:overworld"}
+    for chapter, quest, task in dimension_tasks:
+        if task["fields"]["dimension"] == "minecraft:overworld":
+            assert quest["fields"]["progression_mode"] == "linear", (chapter, quest["key"])
 
     route_checks = validate_player_routes(authored)
     reasons = yaml.safe_load((sources / "dependency-evidence.yaml").read_text())["dependencies"]

@@ -1,0 +1,301 @@
+{
+	id: "234E90676F34978C"
+	group: "2000000000000001"
+	order_index: 7
+	filename: "05c_polymer_chemistry"
+	icon: {
+		id: "mekanism:hdpe_sheet"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -4.0d
+			y: -2.0d
+			id: "30BB6285C5BAA9CF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:bio_fuel"
+			}
+			tasks: [{
+				id: "2B7FB9E3EFAAD1D0"
+				type: "item"
+				item: {
+					id: "mekanism:bio_fuel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: -4.0d
+			id: "41B0AEF464B0FD88"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:basic_mechanical_pipe"
+			}
+			tasks: [{
+				id: "78F61BC25EA53CDE"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: -2.0d
+			id: "03D9BB9DFAC1A2D0"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:electrolytic_separator"
+			}
+			dependencies: [
+				"41B0AEF464B0FD88"
+				"4DF325A67478754A"
+			]
+			tasks: [
+				{
+					id: "62DB09D8FFD9A03C"
+					type: "item"
+					item: {
+						id: "mekanism:electrolytic_separator"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "73D0EAB978558C6F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: 0.0d
+			id: "41AB7FFBE21A42FD"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:basic_pressurized_tube"
+			}
+			dependencies: ["03D9BB9DFAC1A2D0"]
+			tasks: [{
+				id: "5CC4B6B7FCC2C0B4"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.0d
+			y: 0.0d
+			id: "01553F5CC8234548"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:basic_chemical_tank"
+			}
+			dependencies: ["03D9BB9DFAC1A2D0"]
+			tasks: [{
+				id: "7158872E3C4CD91C"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 2.0d
+			id: "67BE9C9EC6AF5FB0"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:pressurized_reaction_chamber"
+			}
+			dependencies: [
+				"30BB6285C5BAA9CF"
+				"41AB7FFBE21A42FD"
+				"4C76D1AC46A23B03"
+			]
+			tasks: [
+				{
+					id: "32928301AC9A3178"
+					type: "item"
+					item: {
+						id: "mekanism:substrate"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "6F7C069668615BE6"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 4.0d
+			id: "6FF85DBCBA20F9F4"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:substrate"
+			}
+			dependencies: ["67BE9C9EC6AF5FB0"]
+			tasks: [
+				{
+					id: "719D9CF7A087F0AD"
+					type: "item"
+					item: {
+						id: "mekanism:substrate"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "2A5799966B5942ED"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 4.0d
+			id: "2A6AD902B81FBCA5"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:rotary_condensentrator"
+			}
+			dependencies: ["67BE9C9EC6AF5FB0"]
+			tasks: [{
+				id: "0F4AD739D8081874"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 6.0d
+			id: "6A37E265A12F8497"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:hdpe_pellet"
+			}
+			dependencies: [
+				"6FF85DBCBA20F9F4"
+				"2A6AD902B81FBCA5"
+				"01553F5CC8234548"
+			]
+			tasks: [{
+				id: "738FB63A5D3E6B8C"
+				type: "item"
+				item: {
+					id: "mekanism:hdpe_pellet"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 8.0d
+			id: "14E7FAE4FF2323A9"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "mekanism:hdpe_sheet"
+			}
+			dependencies: ["6A37E265A12F8497"]
+			tasks: [{
+				id: "21628946B332F880"
+				type: "item"
+				item: {
+					id: "mekanism:hdpe_sheet"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [{
+				id: "215B11B14CB01B80"
+				type: "item"
+				item: {
+					id: "minecraft:pumpkin_pie"
+					count: 1
+				}
+				count: 2
+			}]
+		}
+		{
+			x: -3.0d
+			y: 8.0d
+			id: "4D57A66C789707D1"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mekanism:hdpe_rod"
+			}
+			optional: true
+			dependencies: ["6A37E265A12F8497"]
+			tasks: [{
+				id: "0A41D9E3D866C37D"
+				type: "item"
+				item: {
+					id: "mekanism:hdpe_rod"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 10.0d
+			id: "506F1201A3EAFF91"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "mekanism:hdpe_sheet"
+			}
+			optional: true
+			dependencies: ["14E7FAE4FF2323A9"]
+			tasks: [{
+				id: "5738277DDADEC4F4"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "14D29171235D7957"
+				type: "item"
+				item: {
+					id: "minecraft:orange_banner"
+					count: 1
+				}
+			}]
+		}
+		{
+			x: -7.0d
+			y: 0.0d
+			id: "205AFFB9F96CABF8"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:wheat"
+			}
+			optional: true
+			dependencies: ["30BB6285C5BAA9CF"]
+			tasks: [{
+				id: "2B4BB649D5638A1D"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+	]
+}

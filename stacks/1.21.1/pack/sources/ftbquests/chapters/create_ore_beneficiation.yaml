@@ -1,27 +1,27 @@
 schema_version: 1
 namespace: retn0-minecraft-modpack
 locales:
-- en_us
 - ko_kr
+- en_us
 chapter:
   key: create_ore_beneficiation
   filename: 02_create_ore_beneficiation
   group: '2000000000000001'
-  order_index: 1
+  order_index: 2
   icon:
     id: create:crushed_raw_iron
-  default_quest_shape: square
   title:
-    en_us: From Handwork to Machines
-    ko_kr: 손에서 기계로
+    ko_kr: 2 · 광산의 두 번째 수확
+    en_us: 2 · A Second Harvest
   description:
-    ko_kr: 동력을 보내는 가지와 세척 장치를 만드는 가지가 합쳐져, 원석을 제련용 가루로 보내는 생산선이 됩니다.
-    en_us: A power branch and a washing-equipment branch join into an ore-preparation line that feeds the foundry.
+    ko_kr: 분쇄와 세척을 연결하고, 기계를 만드는 재료도 다시 공급합니다.
+    en_us: Join crushing and washing, then replenish the materials used to expand the line.
+  default_quest_shape: square
   quests:
   - key: make_algal_blend
     position:
-    - -5.2
-    - -3.9
+    - -2
+    - -4
     icon:
       id: architects_palette:algal_blend
     title:
@@ -31,8 +31,8 @@ chapter:
       en_us:
       - Combine kelp with a clay ball to make algal blend, the first ingredient for andesite alloy.
       - ''
-      - This chapter ends with a batch of ore passing through without the hand hammer, not a display of machines. Prepare the alloy, then build the power and washing
-        equipment as separate jobs.
+      - This chapter ends with a batch of ore passing through without the hand hammer, not a display of machines. Prepare the alloy, then build the power
+        and washing equipment as separate jobs.
       ko_kr:
       - 켈프와 점토 덩이를 섞어 조류 혼합물을 만드세요. 첫 안산암 합금의 재료가 됩니다.
       - ''
@@ -49,8 +49,8 @@ chapter:
     size: 1.0
   - key: fire_algal_brick
     position:
-    - -2.6
-    - -3.9
+    - 0
+    - -4
     icon:
       id: architects_palette:algal_brick
     title:
@@ -75,8 +75,8 @@ chapter:
     size: 0.85
   - key: make_andesite_alloy
     position:
-    - 0.0
-    - -3.9
+    - 2
+    - -4
     icon:
       id: create:andesite_alloy
     title:
@@ -106,8 +106,8 @@ chapter:
     size: 1.0
   - key: learn_rotational_parts
     position:
-    - 0.0
-    - -1.3
+    - 0
+    - -2
     icon:
       id: create:cogwheel
     title:
@@ -142,8 +142,8 @@ chapter:
     size: 1.0
   - key: make_andesite_casing
     position:
-    - 2.6
-    - -1.3
+    - 3.5
+    - -2
     icon:
       id: create:andesite_casing
     title:
@@ -168,8 +168,8 @@ chapter:
     size: 0.85
   - key: build_water_wheel
     position:
-    - -5.2
-    - 1.3
+    - -3
+    - 0
     icon:
       id: create:water_wheel
     title:
@@ -198,8 +198,8 @@ chapter:
       en_us: Optional project
   - key: prove_rotational_power
     position:
-    - -2.6
-    - 1.3
+    - 0
+    - 0
     shape: hexagon
     size: 1.5
     icon:
@@ -213,8 +213,8 @@ chapter:
       - ''
       - 압착기와 맷돌은 설치만으로 작동하지 않습니다. 축이 멈췄다면 동력원이 없는지, 응력을 넘겼는지 먼저 구분하세요.
       en_us:
-      - Connect rotation to shafts and cogwheels; use Ponder and goggles to inspect direction, speed and stress. A water wheel is a useful first continuous source.
-        An existing alternative power source is equally valid.
+      - Connect rotation to shafts and cogwheels; use Ponder and goggles to inspect direction, speed and stress. A water wheel is a useful first continuous
+        source. An existing alternative power source is equally valid.
       - ''
       - A placed press or millstone still needs power. When the shaft stops, distinguish a missing source from overstress before adding machinery.
     dependencies:
@@ -229,8 +229,8 @@ chapter:
     rewards: []
   - key: build_mechanical_press
     position:
-    - 4.55
-    - 1.3
+    - 5
+    - 0
     icon:
       id: create:mechanical_press
     title:
@@ -263,8 +263,8 @@ chapter:
       en_us: Optional equipment
   - key: press_iron_sheets
     position:
-    - 5.2
-    - 3.25
+    - 5
+    - 2
     icon:
       id: create:iron_sheet
     title:
@@ -293,8 +293,8 @@ chapter:
     size: 1.0
   - key: assemble_propeller
     position:
-    - 5.2
-    - 5.2
+    - 5
+    - 4
     icon:
       id: create:propeller
     title:
@@ -319,8 +319,8 @@ chapter:
     size: 0.85
   - key: build_encased_fan
     position:
-    - 5.2
-    - 7.15
+    - 4
+    - 6
     icon:
       id: create:encased_fan
     title:
@@ -328,7 +328,8 @@ chapter:
       ko_kr: 선풍기
     description:
       en_us:
-      - Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through.
+      - Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes
+        through.
       ko_kr:
       - 프로펠러를 안산암 케이스와 축에 결합해 선풍기를 만드세요. 바람은 통과하는 블록에 따라 다른 가공을 수행합니다.
     dependencies:
@@ -345,8 +346,8 @@ chapter:
     size: 1.0
   - key: build_millstone
     position:
-    - 1.95
-    - 1.3
+    - 2
+    - 0
     icon:
       id: create:millstone
     title:
@@ -375,8 +376,8 @@ chapter:
       en_us: Optional equipment
   - key: mill_raw_ore
     position:
-    - -2.6
-    - 4.55
+    - 0
+    - 3
     icon:
       id: create:crushed_raw_iron
     title:
@@ -405,8 +406,8 @@ chapter:
     size: 1.0
   - key: wash_crushed_ore
     position:
-    - 1.3
-    - 7.15
+    - 1
+    - 6
     shape: hexagon
     size: 1.5
     icon:
@@ -436,8 +437,8 @@ chapter:
     rewards: []
   - key: operate_beneficiation_line
     position:
-    - 1.3
-    - 9.75
+    - 1
+    - 8
     shape: hexagon
     size: 2.0
     icon:
@@ -449,10 +450,11 @@ chapter:
       en_us:
       - Connect raw-ore input, milling, washing, and dust collection so a supplied batch passes through without manual hammering between transformations.
       - ''
-      - Return the collected dust to the existing foundry and cast useful ingots. The line automates preparation; casting remains the manual finishing step for now.
+      - Return the collected dust to the existing foundry and cast useful ingots. The line automates preparation; casting remains the manual finishing step
+        for now.
       - ''
-      - After the batch, fix one bottleneck you actually observed. Ore piling up before the mill points to crushing; scattered dust points to collection. The next
-        chapter’s steelworks is this line’s customer.
+      - After the batch, fix one bottleneck you actually observed. Ore piling up before the mill points to crushing; scattered dust points to collection.
+        The next chapter’s steelworks is this line’s customer.
       ko_kr:
       - 원석 투입, 분쇄, 세척과 가루 회수를 연결해 중간에 손망치를 사용하지 않고 한 묶음이 통과하도록 만드세요.
       - ''
@@ -488,8 +490,8 @@ chapter:
         count: 1
   - key: improve_crushing_throughput
     position:
-    - 4.55
-    - 9.75
+    - -2
+    - 8
     shape: circle
     icon:
       id: create:crushing_wheel
@@ -499,8 +501,8 @@ chapter:
       ko_kr: 처리량 늘리기
     description:
       en_us:
-      - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as
-        fast.
+      - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore
+        twice as fast.
       - ''
       - This is a throughput upgrade, not another yield multiplier.
       ko_kr:
@@ -522,6 +524,211 @@ chapter:
     subtitle:
       ko_kr: 선택 프로젝트
       en_us: Optional project
-  fields:
-    progression_mode: flexible
-external_quests: {}
+  - key: kelp_crop
+    position:
+    - -1
+    - 12
+    title:
+      ko_kr: 잠수는 한 번만
+      en_us: One Last Dive
+    icon:
+      id: minecraft:kelp
+    description:
+      ko_kr:
+      - 켈프를 심고 자란 부분을 회수하는 장치를 만드세요. 바닥 줄기를 남기면 다음 수확도 옵니다. 합금 재료 때문에 매번 잠수할 일은 줄여 봅시다.
+      en_us:
+      - Grow kelp and collect its new growth. Leave the bottom plant for the next harvest. Alloy supplies should not demand a fresh diving trip every time.
+    tasks:
+    - key: kelp
+      type: item
+      fields:
+        item:
+          id: minecraft:kelp
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 재성장한 켈프를 자동 회수'
+        en_us: 'Confirm: collect regrown kelp automatically'
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: clay_washing
+    position:
+    - 3
+    - 12
+    title:
+      ko_kr: 모래에서 점토로
+      en_us: Sediment, Sorted
+    icon:
+      id: minecraft:clay_ball
+    description:
+      ko_kr:
+      - 세척 바람에 모래를 보내 점토를 회수하세요. 모든 모래가 점토가 되지는 않습니다. 합금과 주형이 함께 쓰는 재료이니 두 작업장의 주문을 함께 보세요.
+      en_us:
+      - Wash sand into clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share.
+    tasks:
+    - key: clay_ball
+      type: item
+      fields:
+        item:
+          id: minecraft:clay_ball
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 세척 점토를 회수'
+        en_us: 'Confirm: collect clay from washing'
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: blend_supply
+    position:
+    - 1
+    - 14
+    title:
+      ko_kr: 해조류 혼합기
+      en_us: The Algae Mixer
+    icon:
+      id: architects_palette:algal_blend
+    description:
+      ko_kr:
+      - 수확한 켈프와 세척한 점토를 혼합기에 보내세요. 처음 손으로 만들던 혼합물이 이제 두 공급선의 합류점이 됩니다.
+      en_us:
+      - Feed harvested kelp and washed clay into a mixer. The blend you first made by hand now joins two supply lines.
+    tasks:
+    - key: algal_blend
+      type: item
+      fields:
+        item:
+          id: architects_palette:algal_blend
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 두 공급선으로 혼합물 생산'
+        en_us: 'Confirm: make blend from both supply lines'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: kelp_crop
+    - quest: clay_washing
+  - key: brick_supply
+    position:
+    - 1
+    - 16
+    title:
+      ko_kr: 불 앞의 교대 근무
+      en_us: The Furnace Shift
+    icon:
+      id: architects_palette:algal_brick
+    description:
+      ko_kr:
+      - 혼합물을 자동으로 구워 벽돌을 회수하세요. 화로나 가열 바람 중 설비에 맞는 것을 쓰세요. 굽는 속도가 느리면 혼합기를 더 빨리 돌려도 벽돌은 늘지 않습니다.
+      en_us:
+      - Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven.
+    tasks:
+    - key: algal_brick
+      type: item
+      fields:
+        item:
+          id: architects_palette:algal_brick
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 벽돌을 자동 회수'
+        en_us: 'Confirm: collect cooked bricks automatically'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: blend_supply
+  - key: alloy_supply
+    position:
+    - 1
+    - 18
+    title:
+      ko_kr: 기계가 기계 재료를
+      en_us: Machines Feed Machines
+    icon:
+      id: create:andesite_alloy
+    description:
+      ko_kr:
+      - 벽돌과 안산암을 혼합해 합금을 다시 채우세요. 채굴한 안산암도 좋은 원료입니다. 혼합기 옆에 다음 작업분을 남겨 두면 기계 공방의 주문을 받기 편해집니다.
+      en_us:
+      - Mix bricks and andesite to replenish alloy. Mined andesite works well here. Keep the next batch beside the mixer so the machine workshop can place
+        another order.
+    tasks:
+    - key: andesite_alloy
+      type: item
+      fields:
+        item:
+          id: create:andesite_alloy
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 합금 출고 뒤 재생산'
+        en_us: 'Confirm: replenish alloy after taking a batch'
+    shape: hexagon
+    size: 1.3
+    optional: true
+    dependencies:
+    - quest: brick_supply
+    rewards:
+    - key: thanks
+      type: item
+      fields:
+        item:
+          id: minecraft:cooked_salmon
+          count: 1
+        count: 4
+  - key: return_to_foundry
+    position:
+    - 1
+    - 10
+    title:
+      ko_kr: 광산에서 주조대까지
+      en_us: Mine to Mold
+    icon:
+      id: minecraft:iron_ingot
+    description:
+      ko_kr:
+      - 세척한 철 가루를 제련소로 보내 주괴를 만드세요. 망치질 대신 동력과 운송이 일합니다. 부산물은 따로 꺼내 주산물의 출구를 지켜 주세요.
+      en_us:
+      - Send washed iron dust to the foundry and cast ingots. Power and transport now do the hammering. Give byproducts their own outlet.
+    tasks:
+    - key: iron_ingot
+      type: item
+      fields:
+        item:
+          id: minecraft:iron_ingot
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 세척 가루로 주괴 생산'
+        en_us: 'Confirm: cast ingots from washed dust'
+    shape: hexagon
+    size: 1.3
+    dependencies:
+    - quest: operate_beneficiation_line
+    - quest: manual_metallurgy.operate_first_foundry
+    rewards:
+    - key: thanks
+      type: item
+      fields:
+        item:
+          id: minecraft:item_frame
+          count: 1
+        count: 2
+external_quests:
+  manual_metallurgy.operate_first_foundry: 1607222F164057EE

@@ -1,0 +1,140 @@
+schema_version: 1
+chapter: factory_network
+entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
+exit: Connect storage, access, crafting and external processing into working orders.
+external_quests:
+  digital_chemistry.logic_processor: 201AF4E7BA6AA589
+  digital_chemistry.calculation_processor: 7CC03100E11BA917
+quests:
+- key: charged_quartz
+  goal: Charge certus quartz in a charger. Already found a charged crystal? Put it straight to work.
+  purpose: 'Charge the Crystal: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: fluix
+  goal: Combine charged certus quartz, nether quartz and redstone in water to make fluix. The installed mixing route can automate this supply too.
+  purpose: 'Three Ingredients, One Pool: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - charged_quartz
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: network_power
+  goal: Connect compatible FE power to an energy acceptor. ME cable is neither a shaft nor an IE wire; a clear conversion point helps troubleshooting.
+  purpose: 'Power In: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: cable
+  goal: Make ME cable from quartz fiber and fluix. It carries network power and channels. A short first network is enough.
+  purpose: 'An Address for the Store: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - fluix
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: storage_bus
+  goal: Attach a storage bus to an existing inventory and choose its priority. Familiar chests can join the network without moving their contents.
+  purpose: 'Keep the Chests: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - digital_chemistry.logic_processor
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: cell_store
+  goal: Provide a drive and item cell. Item types and capacity are separate limits; inspect the cell after adding mixed items. Cells and storage buses can coexist.
+  purpose: 'A Cell of Its Own: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - digital_chemistry.logic_processor
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: first_network
+  goal: Connect power, cable and a terminal to either a storage bus or a drive with cells. Insert, search and retrieve an item. You need not build both storage options.
+  purpose: 'Address the Stock: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - network_power
+  - cable
+  - digital_chemistry.logic_processor
+  optional: false
+  proof: 'item observation; Confirm: An Address Book for Chests'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: encode
+  goal: Encode a recurring recipe in a pattern terminal. Check the expected output first. Machines follow incorrect paperwork remarkably well.
+  purpose: 'Fold Up a Recipe: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - first_network
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: cpu
+  goal: Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it.
+  purpose: 'Somewhere to Remember: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - digital_chemistry.calculation_processor
+  - digital_chemistry.logic_processor
+  optional: false
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: assembler
+  goal: Place a molecular assembler beside a pattern provider. It runs crafting patterns; external machine processing is a different kind of order.
+  purpose: 'A Place to Craft: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - encode
+  optional: false
+  proof: item observation; item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: autocrafting
+  goal: Request a component and retrieve it. Patterns, CPU and assembler now meet in an actual order. Start with something inexpensive.
+  purpose: 'Order Production: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - assembler
+  - cpu
+  optional: true
+  proof: 'Confirm: complete a crafting request'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: processing_pattern
+  goal: Encode a processing pattern for an inscriber or metal press. List consumed inputs only; leave presses and molds in their machines.
+  purpose: 'An Order Leaves the Network: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - autocrafting
+  optional: true
+  proof: 'Confirm: encode an actual processing recipe'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: return_path
+  goal: Return a machine’s output to the ME network to finish its job. An item in a nearby chest does not satisfy a waiting CPU.
+  purpose: 'The Return Address: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - processing_pattern
+  optional: true
+  proof: 'Confirm: finish a processing job by returning its output'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: order_trial
+  goal: 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh
+    ingredients should follow the same route.'
+  purpose: 'The Second Order: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - return_path
+  optional: true
+  proof: 'Confirm: two orders for the same component both return'
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: channels
+  goal: As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
+  purpose: 'Count Connections: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - first_network
+  optional: true
+  proof: 'item observation; Confirm: Connections Are a Resource'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: shared_orders
+  goal: Prepare component orders for a machine casing and the next space part. Inspect reserved intermediates and keep the jobs from starving each other. Split orders
+    if reservations are too large.
+  purpose: 'One Store, Two Customers: Connect storage, access, crafting and external processing into working orders.'
+  prerequisites:
+  - return_path
+  optional: true
+  proof: 'Confirm: fulfil component orders for two customers'
+  reward_role: Small food, decoration or convenience; no progression parts.

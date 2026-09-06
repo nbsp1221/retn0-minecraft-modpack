@@ -1,0 +1,509 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: factory_network
+  filename: 05b_factory_network
+  group: '2000000000000001'
+  order_index: 6
+  icon:
+    id: ae2:pattern_provider
+  title:
+    ko_kr: 6 · 주문하면 돌아오는 것
+    en_us: 6 · Orders That Come Home
+  description:
+    ko_kr: 저장·주소·제작·외부 가공을 연결해 실제 주문을 돌립니다.
+    en_us: Connect storage, access, crafting and external processing into working orders.
+  default_quest_shape: square
+  quests:
+  - key: charged_quartz
+    position:
+    - -5
+    - -3
+    title:
+      ko_kr: 결정에 전기를
+      en_us: Charge the Crystal
+    icon:
+      id: ae2:charged_certus_quartz_crystal
+    description:
+      ko_kr:
+      - 충전기로 서투스 석영을 충전하세요. 충전된 결정을 이미 구했다면 바로 다음 작업에 써도 됩니다.
+      en_us:
+      - Charge certus quartz in a charger. Already found a charged crystal? Put it straight to work.
+    tasks:
+    - key: charged_certus_quartz_crystal
+      type: item
+      fields:
+        item:
+          id: ae2:charged_certus_quartz_crystal
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+  - key: fluix
+    position:
+    - -5
+    - -1
+    title:
+      ko_kr: 물속의 세 재료
+      en_us: Three Ingredients, One Pool
+    icon:
+      id: ae2:fluix_crystal
+    description:
+      ko_kr:
+      - 충전된 서투스 석영, 네더 석영과 레드스톤을 물에서 플루익스로 바꾸세요. 설치된 혼합기 경로도 같은 공급을 자동화할 수 있습니다.
+      en_us:
+      - Combine charged certus quartz, nether quartz and redstone in water to make fluix. The installed mixing route can automate this supply too.
+    tasks:
+    - key: fluix_crystal
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_crystal
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: charged_quartz
+  - key: network_power
+    position:
+    - -2
+    - -1
+    title:
+      ko_kr: 전력의 입구
+      en_us: Power In
+    icon:
+      id: ae2:energy_acceptor
+    description:
+      ko_kr:
+      - 에너지 수용기에 호환 FE 전원을 연결하세요. ME 케이블은 회전축도 IE 전선도 아닙니다. 변환 지점을 하나 정해 두면 고장 찾기가 편합니다.
+      en_us:
+      - Connect compatible FE power to an energy acceptor. ME cable is neither a shaft nor an IE wire; a clear conversion point helps troubleshooting.
+    tasks:
+    - key: energy_acceptor
+      type: item
+      fields:
+        item:
+          id: ae2:energy_acceptor
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+  - key: cable
+    position:
+    - -5
+    - 1
+    title:
+      ko_kr: 창고의 새 주소
+      en_us: An Address for the Store
+    icon:
+      id: ae2:fluix_glass_cable
+    description:
+      ko_kr:
+      - 석영 섬유와 플루익스로 ME 케이블을 만드세요. 전력과 채널이 지나는 길입니다. 먼저 짧은 망으로 시작해도 충분합니다.
+      en_us:
+      - Make ME cable from quartz fiber and fluix. It carries network power and channels. A short first network is enough.
+    tasks:
+    - key: fluix_glass_cable
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_glass_cable
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: fluix
+  - key: storage_bus
+    position:
+    - -5
+    - 3
+    title:
+      ko_kr: 상자는 그대로
+      en_us: Keep the Chests
+    icon:
+      id: ae2:storage_bus
+    description:
+      ko_kr:
+      - 저장 버스를 기존 창고에 붙이고 접근 우선순위를 정하세요. 익숙한 상자를 통째로 이사하지 않아도 검색망에 들어옵니다.
+      en_us:
+      - Attach a storage bus to an existing inventory and choose its priority. Familiar chests can join the network without moving their contents.
+    tasks:
+    - key: storage_bus
+      type: item
+      fields:
+        item:
+          id: ae2:storage_bus
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: digital_chemistry.logic_processor
+  - key: cell_store
+    position:
+    - -2
+    - 3
+    title:
+      ko_kr: 서랍 대신 셀
+      en_us: A Cell of Its Own
+    icon:
+      id: ae2:item_storage_cell_1k
+    description:
+      ko_kr:
+      - ME 드라이브와 저장 셀로 자체 저장 공간을 마련하세요. 종류와 용량이 각각 제한되므로 잡다한 물건을 넣은 뒤 상태를 읽어 보세요. 저장 버스 방식과 함께 써도 됩니다.
+      en_us:
+      - Provide a drive and item cell. Item types and capacity are separate limits; inspect the cell after adding mixed items. Cells and storage buses can coexist.
+    tasks:
+    - key: item_storage_cell_1k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_1k
+          count: 1
+        count: 1
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: digital_chemistry.logic_processor
+  - key: first_network
+    position:
+    - 0
+    - 1
+    title:
+      ko_kr: 상자 주소록
+      en_us: Address the Stock
+    icon:
+      id: ae2:terminal
+    description:
+      ko_kr:
+      - 전력·케이블·터미널에 저장 버스 또는 드라이브와 셀을 연결하세요. 물건을 넣고 이름으로 찾아 꺼내 봅니다. 저장 방식 둘을 모두 만들 필요는 없습니다.
+      en_us:
+      - Connect power, cable and a terminal to either a storage bus or a drive with cells. Insert, search and retrieve an item. You need not build both storage options.
+    dependencies:
+    - quest: network_power
+    - quest: cable
+    - quest: digital_chemistry.logic_processor
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: ae2:terminal
+          count: 1
+        count: 1
+      id: 24AE2A1BEA3312E3
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 상자 주소록'
+        en_us: 'Confirm: An Address Book for Chests'
+      id: 1A4B0CB2DC76BBD6
+    rewards: []
+    shape: square
+    size: 1.0
+    id: 470F8C4ACC40F6C9
+  - key: encode
+    position:
+    - 2
+    - 3
+    title:
+      ko_kr: 작업 순서를 접어서
+      en_us: Fold Up a Recipe
+    icon:
+      id: ae2:pattern_encoding_terminal
+    description:
+      ko_kr:
+      - 패턴 인코딩 터미널에서 자주 쓰는 조합을 패턴에 기록하세요. 완제품이 무엇인지부터 확인합니다. 잘못 적힌 주문서도 기계는 성실하게 따릅니다.
+      en_us:
+      - Encode a recurring recipe in a pattern terminal. Check the expected output first. Machines follow incorrect paperwork remarkably well.
+    tasks:
+    - key: pattern_encoding_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_encoding_terminal
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: first_network
+  - key: cpu
+    position:
+    - 5
+    - 5
+    title:
+      ko_kr: 주문을 기억하는 블록
+      en_us: Somewhere to Remember
+    icon:
+      id: ae2:1k_crafting_storage
+    description:
+      ko_kr:
+      - 제작 스토리지를 포함한 CPU를 구성하세요. 단순 제작 유닛에는 주문을 담을 저장량이 없습니다. 작은 CPU부터 시작하고 주문 규모를 보고 키우세요.
+      en_us:
+      - Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it.
+    tasks:
+    - key: 1k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:1k_crafting_storage
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: digital_chemistry.calculation_processor
+    - quest: digital_chemistry.logic_processor
+  - key: assembler
+    position:
+    - 5
+    - 3
+    title:
+      ko_kr: 조합을 맡길 자리
+      en_us: A Place to Craft
+    icon:
+      id: ae2:molecular_assembler
+    description:
+      ko_kr:
+      - 패턴 제공기 옆에 분자 조립기를 연결하세요. 조합 패턴은 이곳에서 작업대 조합을 반복합니다. 외부 기계 가공과는 다른 종류의 주문입니다.
+      en_us:
+      - Place a molecular assembler beside a pattern provider. It runs crafting patterns; external machine processing is a different kind of order.
+    tasks:
+    - key: molecular_assembler
+      type: item
+      fields:
+        item:
+          id: ae2:molecular_assembler
+          count: 1
+        count: 1
+    - key: pattern_provider
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_provider
+          count: 1
+        count: 1
+    shape: square
+    size: 1.0
+    dependencies:
+    - quest: encode
+  - key: autocrafting
+    position:
+    - 3
+    - 7
+    title:
+      ko_kr: 손조합 대신 생산 주문
+      en_us: Order Production
+    icon:
+      id: ae2:pattern_provider
+    description:
+      ko_kr:
+      - 부품 하나를 주문하고 완제품을 꺼내세요. 패턴, 제작 CPU, 조립기가 실제 주문으로 합쳐지는 순간입니다. 첫 주문은 잃어도 아깝지 않은 재료로 시작합시다.
+      en_us:
+      - Request a component and retrieve it. Patterns, CPU and assembler now meet in an actual order. Start with something inexpensive.
+    dependencies:
+    - quest: assembler
+    - quest: cpu
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 조합 주문 완료'
+        en_us: 'Confirm: complete a crafting request'
+    rewards: []
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+    id: 7A8256374F75CD8B
+  - key: processing_pattern
+    position:
+    - 0
+    - 8
+    title:
+      ko_kr: 공장 밖으로 나가는 주문
+      en_us: An Order Leaves the Network
+    icon:
+      id: ae2:pattern_provider
+    description:
+      ko_kr:
+      - 인스크라이버나 금속 프레스용 처리 패턴을 만드세요. 실제로 소모되는 재료만 입력에 적고, 금형과 프레스는 기계에 남깁니다.
+      en_us:
+      - Encode a processing pattern for an inscriber or metal press. List consumed inputs only; leave presses and molds in their machines.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 실제 가공 레시피를 패턴화'
+        en_us: 'Confirm: encode an actual processing recipe'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: autocrafting
+  - key: return_path
+    position:
+    - 0
+    - 10
+    title:
+      ko_kr: 완성품의 반송 주소
+      en_us: The Return Address
+    icon:
+      id: ae2:import_bus
+    description:
+      ko_kr:
+      - 외부 기계의 결과물을 ME 망으로 돌려보내 주문을 끝내세요. 물건이 옆 상자에 있더라도 CPU가 받지 못하면 주문은 계속 기다립니다.
+      en_us:
+      - Return a machine’s output to the ME network to finish its job. An item in a nearby chest does not satisfy a waiting CPU.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 외부 가공품 반환으로 주문 완료'
+        en_us: 'Confirm: finish a processing job by returning its output'
+    shape: circle
+    size: 0.85
+    optional: true
+    dependencies:
+    - quest: processing_pattern
+  - key: order_trial
+    position:
+    - 3
+    - 10
+    title:
+      ko_kr: 두 번째 주문이 진짜다
+      en_us: The Second Order
+    icon:
+      id: ae2:pattern_provider
+    shape: circle
+    size: 1.0
+    description:
+      ko_kr:
+      - 선택 작업입니다. 자주 쓰는 부품 하나를 주문하고, 완제품을 꺼낸 뒤 같은 주문을 다시 넣으세요. 두 번째 주문에도 금형·프레스가 자리를 지키고 재료가 같은 경로로 들어가야 합니다.
+      - ''
+      - 첫 주문만 성공한다면 중간재가 미리 들어 있었거나 반환 경로가 빠졌을 수 있습니다. 제작 CPU가 기다리는 물품부터 확인하세요.
+      en_us:
+      - 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh
+        ingredients should follow the same route.'
+      - ''
+      - If only the first order works, preloaded intermediates may have hidden a missing input or return path. Start with the item the crafting CPU is waiting for.
+    dependencies:
+    - quest: return_path
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 동일 부품의 두 차례 주문과 반환'
+        en_us: 'Confirm: two orders for the same component both return'
+      id: 0D55E6C72CADA221
+    rewards:
+    - key: workshop_memento
+      type: item
+      title:
+        ko_kr: 이제 이름을 붙여 줄 만한 공장
+        en_us: A Factory Worth Naming
+      fields:
+        item:
+          id: minecraft:name_tag
+          count: 1
+        count: 1
+      id: 17FC02205419F4BA
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+    id: 22FD20A853293533
+  - key: channels
+    position:
+    - -6
+    - 5
+    title:
+      ko_kr: 연결 개수도 자원이다
+      en_us: Count Connections
+    icon:
+      id: ae2:controller
+    description:
+      ko_kr:
+      - ME 장치가 많아지면 채널이 어느 케이블로 지나가는지 확인하세요. 컨트롤러를 만들고 네트워크가 꺼진 구간의 전력과 채널을 나누어 점검합니다.
+      - ''
+      - 작은 컨트롤러 없는 네트워크에서도 자동 제작을 시작할 수 있습니다. 이 확장은 현재 연결 수가 요구할 때 선택하세요.
+      en_us:
+      - As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
+      - ''
+      - A small network without a controller can already start autocrafting. Choose this expansion when your connection count calls for it.
+    dependencies:
+    - quest: first_network
+      control_points:
+      - - -1
+        - 5
+      - - -4
+        - 5
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: ae2:controller
+          count: 1
+        count: 1
+      id: 4FC1A0DD54E0E10F
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 연결 개수도 자원이다'
+        en_us: 'Confirm: Connections Are a Resource'
+      id: 508CD82B96773021
+    rewards: []
+    shape: circle
+    size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+    id: 359B3DEEA8AC5D26
+  - key: shared_orders
+    position:
+    - 3
+    - 12
+    title:
+      ko_kr: 두 작업장의 같은 주문
+      en_us: One Store, Two Customers
+    icon:
+      id: ae2:crafting_terminal
+    description:
+      ko_kr:
+      - 케이스와 다음 우주 부품에 쓸 부품 주문을 함께 준비하세요. CPU가 예약한 중간재를 보고 두 작업이 서로 기다리지 않게 조정합니다. 예약량이 부담되면 주문을 나누어도 됩니다.
+      en_us:
+      - Prepare component orders for a machine casing and the next space part. Inspect reserved intermediates and keep the jobs from starving each other. Split orders
+        if reservations are too large.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 두 고객의 부품 주문 처리'
+        en_us: 'Confirm: fulfil component orders for two customers'
+    shape: hexagon
+    size: 1.3
+    optional: true
+    dependencies:
+    - quest: return_path
+    rewards:
+    - key: thanks
+      type: item
+      fields:
+        item:
+          id: minecraft:painting
+          count: 1
+external_quests:
+  digital_chemistry.logic_processor: 201AF4E7BA6AA589
+  digital_chemistry.calculation_processor: 7CC03100E11BA917

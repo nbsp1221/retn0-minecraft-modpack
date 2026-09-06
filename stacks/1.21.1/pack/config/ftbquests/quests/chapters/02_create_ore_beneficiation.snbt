@@ -1,18 +1,17 @@
 {
 	id: "53DEFC335652EF26"
 	group: "2000000000000001"
-	order_index: 1
+	order_index: 2
 	filename: "02_create_ore_beneficiation"
 	icon: {
 		id: "create:crushed_raw_iron"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [
 		{
-			x: -5.2d
-			y: -3.9d
+			x: -2.0d
+			y: -4.0d
 			id: "6FE1A520D485F5E3"
 			shape: "square"
 			size: 1.0d
@@ -30,8 +29,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.6d
-			y: -3.9d
+			x: 0.0d
+			y: -4.0d
 			id: "46C704B57AE75DE7"
 			shape: "square"
 			size: 0.85d
@@ -50,8 +49,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: -3.9d
+			x: 2.0d
+			y: -4.0d
 			id: "16D2DFA91C138161"
 			shape: "square"
 			size: 1.0d
@@ -72,7 +71,7 @@
 		}
 		{
 			x: 0.0d
-			y: -1.3d
+			y: -2.0d
 			id: "780B121CFE44F01A"
 			shape: "square"
 			size: 1.0d
@@ -101,8 +100,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.6d
-			y: -1.3d
+			x: 3.5d
+			y: -2.0d
 			id: "0A09F9DE68C46E2D"
 			shape: "square"
 			size: 0.85d
@@ -121,8 +120,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -5.2d
-			y: 1.3d
+			x: -3.0d
+			y: 0.0d
 			id: "6C108AD24ED43AA0"
 			shape: "circle"
 			size: 1.0d
@@ -142,8 +141,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.6d
-			y: 1.3d
+			x: 0.0d
+			y: 0.0d
 			id: "1791DD4DCDFE3BED"
 			shape: "hexagon"
 			size: 1.5d
@@ -158,8 +157,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.55d
-			y: 1.3d
+			x: 5.0d
+			y: 0.0d
 			id: "6E5410D1780EFBB8"
 			shape: "circle"
 			size: 1.0d
@@ -179,8 +178,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.2d
-			y: 3.25d
+			x: 5.0d
+			y: 2.0d
 			id: "07825EFAEA120371"
 			shape: "square"
 			size: 1.0d
@@ -199,8 +198,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.2d
-			y: 5.2d
+			x: 5.0d
+			y: 4.0d
 			id: "59C7A0ADA5804D40"
 			shape: "square"
 			size: 0.85d
@@ -219,8 +218,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.2d
-			y: 7.15d
+			x: 4.0d
+			y: 6.0d
 			id: "3F1C3FC33E75350F"
 			shape: "square"
 			size: 1.0d
@@ -239,8 +238,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.95d
-			y: 1.3d
+			x: 2.0d
+			y: 0.0d
 			id: "51B23D363AF1C93E"
 			shape: "circle"
 			size: 1.0d
@@ -260,8 +259,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.6d
-			y: 4.55d
+			x: 0.0d
+			y: 3.0d
 			id: "07714859DC5F0D5E"
 			shape: "square"
 			size: 1.0d
@@ -280,8 +279,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.3d
-			y: 7.15d
+			x: 1.0d
+			y: 6.0d
 			id: "04696F917DE35D77"
 			shape: "hexagon"
 			size: 1.5d
@@ -303,8 +302,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 1.3d
-			y: 9.75d
+			x: 1.0d
+			y: 8.0d
 			id: "6A54C26B4C23681E"
 			shape: "hexagon"
 			size: 2.0d
@@ -338,8 +337,8 @@
 			}]
 		}
 		{
-			x: 4.55d
-			y: 9.75d
+			x: -2.0d
+			y: 8.0d
 			id: "2DE20396CE4B36C4"
 			shape: "circle"
 			size: 1.0d
@@ -358,6 +357,193 @@
 				}
 			}]
 			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: 12.0d
+			id: "71E8D08D3ADD5184"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:kelp"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "24F5DA285BF85EC5"
+					type: "item"
+					item: {
+						id: "minecraft:kelp"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "123D08DD681BAB0D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 12.0d
+			id: "6146E52AE15C1720"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:clay_ball"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "389F6FE668A9AC9E"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "7B436E19AEF73CF4"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 14.0d
+			id: "03865F3319BEE762"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "architects_palette:algal_blend"
+			}
+			optional: true
+			dependencies: [
+				"71E8D08D3ADD5184"
+				"6146E52AE15C1720"
+			]
+			tasks: [
+				{
+					id: "35272A66513EAD32"
+					type: "item"
+					item: {
+						id: "architects_palette:algal_blend"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "432B03D3D125A3DA"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 16.0d
+			id: "76B897449BDB4D3E"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "architects_palette:algal_brick"
+			}
+			optional: true
+			dependencies: ["03865F3319BEE762"]
+			tasks: [
+				{
+					id: "73EA8F3A52F4F7A8"
+					type: "item"
+					item: {
+						id: "architects_palette:algal_brick"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "44F90E03661B399F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 18.0d
+			id: "249B407000614968"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			optional: true
+			dependencies: ["76B897449BDB4D3E"]
+			tasks: [
+				{
+					id: "2DD2FE82D27F78BF"
+					type: "item"
+					item: {
+						id: "create:andesite_alloy"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "30A19DD46288A5E7"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "573E5B183D007E32"
+				type: "item"
+				item: {
+					id: "minecraft:cooked_salmon"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: 1.0d
+			y: 10.0d
+			id: "10FE10970AF541A1"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			dependencies: [
+				"6A54C26B4C23681E"
+				"1607222F164057EE"
+			]
+			tasks: [
+				{
+					id: "3545E235375CEE8E"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1BD50AA83CF7C4DA"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "58013414C1E8D1D1"
+				type: "item"
+				item: {
+					id: "minecraft:item_frame"
+					count: 1
+				}
+				count: 2
+			}]
 		}
 	]
 }

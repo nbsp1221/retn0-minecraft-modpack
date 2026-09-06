@@ -16,7 +16,7 @@ Create quest content that fulfills the product contract and accurately represent
 - Write natural Korean and English with equivalent material meaning. Use layout, icons, shapes, and lines to make the semantic relationships readable.
 - Treat fun, comprehension, pacing, and clarity as player-dependent hypotheses.
 
-Obtain exact mechanics from current pack evidence. Resolve progression or recipe defects in the owning gameplay files rather than hiding them with quest text. Keep authored source separate from generated SNBT, and preserve released semantic keys and persistent IDs unless an intentional migration is justified.
+Obtain exact mechanics from current pack evidence. Resolve progression or recipe defects in the owning gameplay files rather than hiding them with quest text. Keep authored source separate from generated SNBT. Design the right campaign structure first; existing main chapters, keys and IDs must not constrain an authorized redesign. Afterward preserve identities where the completion meaning remains equivalent, and document intentional splits, replacements and progress implications.
 
 ## Available knowledge and tools
 

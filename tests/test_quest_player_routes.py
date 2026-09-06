@@ -25,7 +25,7 @@ class PlayerRoutesTest(unittest.TestCase):
             campaign.validate_player_routes(self.docs)
 
     def test_return_before_next_planet_is_rejected(self):
-        self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'space_expedition.moon_return'})
+        self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'planetary_logistics.moon_return'})
         with self.assertRaisesRegex(AssertionError, 'itinerary gates'):
             campaign.validate_player_routes(self.docs)
 
@@ -45,8 +45,18 @@ class PlayerRoutesTest(unittest.TestCase):
             campaign.validate_player_routes(self.docs)
 
     def test_outpost_can_continue_without_returning(self):
-        self.quest('planetary_logistics', 'supply_cycle')['fields']['dependency_requirement'] = 'all_completed'
+        self.quest('planetary_logistics', 'outpost_power')['fields']['dependency_requirement'] = 'all_completed'
         with self.assertRaisesRegex(AssertionError, 'outpost supply'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_direct_circuit_infusion_needs_no_alloy_checklist(self):
+        self.quest('digital_chemistry', 'advanced_controls')['dependencies'].append({'quest': 'atomic_alloy'})
+        with self.assertRaisesRegex(AssertionError, 'direct circuit infusion'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_energy_acceptor_does_not_need_fluix(self):
+        self.quest('factory_network', 'network_power')['dependencies'] = [{'quest': 'fluix'}]
+        with self.assertRaisesRegex(AssertionError, 'energy acceptor'):
             campaign.validate_player_routes(self.docs)
 
 if __name__ == '__main__':

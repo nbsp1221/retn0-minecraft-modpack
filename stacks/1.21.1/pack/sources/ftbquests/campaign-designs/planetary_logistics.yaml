@@ -1,91 +1,162 @@
 schema_version: 1
 chapter: planetary_logistics
-entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
-exit: Choose destinations for your fuel, equipment and purpose. Local projects and homecoming do not gate the next planet.
+entry: Enter when the actual recipe inputs and required capabilities are available; chapter order is guidance.
+exit: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.
 external_quests:
-  space_expedition.moon: 66C745A7B10FA166
   space_expedition.rocket: 7BD9E0EEF7834684
-  space_expedition.moon_depot: 12E80C4C4D1E9A66
 quests:
+- key: moon
+  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first
+    is fine.
+  purpose: 'Nearby: the Moon: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - space_expedition.rocket
+  optional: false
+  proof: dimension observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: mars
   goal: Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home.
-  purpose: You can come directly without a lunar return. Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed
-    changes with the departure world.
+  purpose: 'A Route to Mars: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: mars_materials
-  goal: Process Martian tharsite into ingots, then make a fluid cell and a Stellaris storage tank. Give oxygen and fuel separate stores and test refueling.
-  purpose: Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on
-    every planet.
-  prerequisites:
-  - mars
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: dimension observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: venus
   goal: Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
-  purpose: Protect the rocket and supplies in this stormy, airless environment. Choose between a short sample expedition and a depot for later visits.
+  purpose: 'The Venus Expedition: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: venus_materials
-  goal: Keep a corronium ingot as a geological sample. If you intend to return, redeploy carried power, oxygen-filling and fuel equipment on Venus. This is an optional
-    field project.
-  purpose: Actually recharge and refuel, then add missing parts to the next supply crate. Corronium is a record of the expedition here; there is no need to mine a
-    large shipment for the next route.
-  prerequisites:
-  - venus
-  optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: dimension observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: mercury
   goal: Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route
     with refueling at an intermediate destination.
-  purpose: For example, Mars to Mercury needs about 1,889 mB, and Venus to Mercury about 2,654 mB. Before each leg, check actual fuel remaining and supplies for the
-    next fill. A return through refueling stops remains possible when a direct flight home is out of range.
+  purpose: 'All the Way to Mercury: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
   - space_expedition.rocket
   optional: false
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
+  proof: dimension observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: desh
+  goal: Smelt lunar desh for a larger fuel tank. A short visit can still depart using fuel you brought along.
+  purpose: 'The Moon’s First Ingot: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - moon
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: desh_tank
+  goal: A large fuel tank upgrade made with lunar desh carries 5,000 mB. Invest when you want fewer fuel stops or a longer direct flight.
+  purpose: 'Carry More Fuel: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - desh
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: tharsite
+  goal: Smelt Martian tharsite. It feeds fluid cells and tanks, joined by steel brought from Earth.
+  purpose: 'Storage from Red Soil: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - mars
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: fluid_cell
+  goal: Build a fluid cell from tharsite, steel and a bucket. Local ore and the old steelworks jointly provide storage capacity.
+  purpose: 'Inside the Tank: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - tharsite
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: mars_materials
+  goal: Build a tank around the fluid cell and test storing and dispensing one needed fluid. Oxygen and fuel need separate tanks.
+  purpose: 'Put Local Resources to Work: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - fluid_cell
+  optional: true
+  proof: 'item observation; Confirm: store and dispense fluid'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: venus_materials
+  goal: Smelt Venusian corronium as a geological sample. It is not a ticket to another world. If you have more work here, choose a shared outpost project below.
+  purpose: 'A Base from the Crates: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - venus
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: solerium
+  goal: Process Mercurian solerium. It expands energy storage rather than generating energy; supply and reserves solve different problems.
+  purpose: 'A Mineral near the Sun: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - mercury
+  optional: true
+  proof: item observation
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: mercury_materials
-  goal: Use Mercurian solerium to upgrade a Stellaris energy bank and connect it to a charging setup. Keep it locally or take it to the Earth factory as you prefer.
-  purpose: Run a needed machine from stored energy while generation is stopped. A bank does not produce energy; give it a real load and a way to recharge.
+  goal: Upgrade an existing bank with solerium to T2, then test charging and discharge. Use it on Earth or locally, wherever it is useful.
+  purpose: 'Power Storage near the Sun: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
-  - mercury
+  - solerium
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: None.
-- key: home
-  goal: After visiting at least one of the Moon, Mars, Venus or Mercury, return to Earth and put the supply network back to work. You need not collect every sample
-    or build on every planet. Name the expedition you actually made and the supplies you need next.
-  purpose: A short survey and a journey through several planets can each be a complete expedition. If the factory makes the next supplies, it has a continuing purpose.
-    In a team, check the plans of anyone still away. Next time you might travel farther or expand a base you left behind. Perhaps keep one of those first refractory
-    bricks to remember where it began.
+  proof: 'item observation; Confirm: charge and discharge the bank'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: moon_return
+  goal: Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried
+    supplies if needed.
+  purpose: 'Home from the Moon: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
-  - space_expedition.moon
+  - moon
+  optional: true
+  proof: 'dimension observation; Confirm: Rehearse the Return Nearby'
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: outpost_power
+  goal: Provide power and workspace at one outpost you intend to reuse. Stay in the loaded area and run a machine. You need not duplicate a factory on every world.
+  purpose: 'A Powered Bench Far Away: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - moon
   - mars
   - venus
   - mercury
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: Small food, light or commemorative decoration; no technical shortcut.
+  proof: 'Confirm: power a machine at an off-world outpost'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: habitat
+  goal: Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
+  purpose: 'Before Removing the Helmet: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - outpost_power
+  optional: true
+  proof: 'item observation; Confirm: verify the habitat’s oxygen supply'
+  reward_role: 'No reward: the output or new capability is the result.'
+- key: outpost_refuel
+  goal: Provide fuel and oxygen charging for the next leg. Use local production or transport you can maintain; consume some supplies and replenish them.
+  purpose: 'Ready for Another Departure: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - outpost_power
+  optional: true
+  proof: 'Confirm: replenish used outpost supplies'
+  reward_role: 'No reward: the output or new capability is the result.'
 - key: supply_cycle
-  goal: Choose an off-world outpost worth keeping. Provide oxygen charging, power, fuel and a work area. Work from its stores, then replace the supplies through local
-    production or transport.
-  purpose: Stay in the loaded area during the test and watch actual consumption and production. Once supplies recover enough for the next expedition, leave the location
-    and missing supply items for the next operator. Playing solo? Your future self is the next shift. You need neither every destination nor a return to Earth. Decide
-    whether this outpost is a mine, fuel stop or new factory. Its job gives you a reason to stay.
+  goal: Leave supplies, location and missing-item notes for the next shift at your working outpost. Solo players have a future self to hand over to. Stay or take
+    another route.
+  purpose: 'Ready for the Next Shift: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
   prerequisites:
-  - space_expedition.moon
+  - outpost_refuel
+  optional: true
+  proof: 'Confirm: use and replenish outpost supplies for the next job'
+  reward_role: Small food, decoration or convenience; no progression parts.
+- key: home
+  goal: Return to Earth from any off-world destination and dispatch the supplies you need next. No complete set of bases is required, and staying out does not lock
+    other work.
+  purpose: 'Home, Factories Running: Visits, returns and outpost work coexist. No fixed four-world itinerary is required.'
+  prerequisites:
+  - moon
   - mars
   - venus
   - mercury
   optional: true
-  proof: Player-confirmed operation where explicitly requested; inventory and dimension tasks otherwise observe possession and arrival only.
-  reward_role: Small food, light or commemorative decoration; no technical shortcut.
+  proof: 'dimension observation; Confirm: Home, with the Factory Still Running'
+  reward_role: Small food, decoration or convenience; no progression parts.

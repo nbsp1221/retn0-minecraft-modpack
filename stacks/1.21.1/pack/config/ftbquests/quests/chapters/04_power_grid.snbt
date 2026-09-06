@@ -1,0 +1,347 @@
+{
+	id: "6FEF6E7872CB84C4"
+	group: "2000000000000001"
+	order_index: 4
+	filename: "04_power_grid"
+	icon: {
+		id: "immersiveengineering:capacitor_lv"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -3.0d
+			y: 0.0d
+			id: "3B5ADF95423E6744"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:dynamo"
+			}
+			optional: true
+			dependencies: ["09FF38F2AA7A5641"]
+			tasks: [
+				{
+					id: "3CF0E0EE8A6B510C"
+					type: "item"
+					item: {
+						id: "immersiveengineering:dynamo"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "518AED5BE3448DA1"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "15D5F251AA06D312"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			tasks: [
+				{
+					id: "79967D0337F4531B"
+					type: "item"
+					item: {
+						id: "immersiveengineering:capacitor_lv"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "57DCFDA3A5E9246F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "61ABD360026F30FA"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:wirecoil_copper"
+			}
+			tasks: [
+				{
+					id: "1279C89788D90CEF"
+					type: "item"
+					item: {
+						id: "immersiveengineering:wirecoil_copper"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "33E9823624A8CBFA"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 3.0d
+			id: "365F0E72493186B2"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "immersiveengineering:voltmeter"
+			}
+			tasks: [{
+				id: "2E946D7DF0D7624B"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "057870B4B2FE9B12"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 2
+			}]
+		}
+		{
+			x: 0.0d
+			y: 5.0d
+			id: "128245015967CE51"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			optional: true
+			dependencies: ["365F0E72493186B2"]
+			tasks: [{
+				id: "19E75F5EE569791A"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: 12.0d
+			id: "037B0C5E698B7B7F"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:diesel_generator"
+			}
+			optional: true
+			dependencies: ["51CEEDEC0AAE5B7D"]
+			tasks: [
+				{
+					id: "14B49BB9F67405FD"
+					type: "item"
+					item: {
+						id: "immersiveengineering:diesel_generator"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "509DF8442865BF77"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 5.0d
+			id: "3D338C56780B3360"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:lever"
+			}
+			optional: true
+			dependencies: ["365F0E72493186B2"]
+			tasks: [{
+				id: "76E4872FF14BF6E9"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: 8.0d
+			id: "55602FF23883D2FB"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:plantoil_bucket"
+			}
+			tasks: [{
+				id: "08DADA3867278356"
+				type: "item"
+				item: {
+					id: "immersiveengineering:plantoil_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 8.0d
+			id: "26EAEB189DA3B098"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:ethanol_bucket"
+			}
+			tasks: [{
+				id: "484176B64A6F5AC3"
+				type: "item"
+				item: {
+					id: "immersiveengineering:ethanol_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: 10.0d
+			id: "51CEEDEC0AAE5B7D"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:biodiesel_bucket"
+			}
+			dependencies: [
+				"55602FF23883D2FB"
+				"26EAEB189DA3B098"
+			]
+			tasks: [{
+				id: "65DEC0BBCBA905C6"
+				type: "item"
+				item: {
+					id: "immersiveengineering:biodiesel_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 11.0d
+			id: "5E69329D213550FC"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:wheat_seeds"
+			}
+			optional: true
+			dependencies: ["55602FF23883D2FB"]
+			tasks: [{
+				id: "6834ED789353E843"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.0d
+			y: 11.0d
+			id: "5FE89BD74634F485"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "minecraft:sugar_cane"
+			}
+			optional: true
+			dependencies: ["26EAEB189DA3B098"]
+			tasks: [{
+				id: "4633199AB2FFFFFB"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: 12.0d
+			id: "6975241B8A3C33D9"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			optional: true
+			dependencies: ["037B0C5E698B7B7F"]
+			tasks: [{
+				id: "0A48B56A8F43E58E"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 15.0d
+			id: "3CFE7C6DA5AA4216"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "immersiveengineering:diesel_generator"
+			}
+			optional: true
+			dependencies: [
+				"037B0C5E698B7B7F"
+				"5E69329D213550FC"
+				"5FE89BD74634F485"
+			]
+			tasks: [{
+				id: "787D5BD07203FA25"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "3738AEBB9F2D3533"
+				type: "item"
+				item: {
+					id: "minecraft:yellow_banner"
+					count: 1
+				}
+			}]
+		}
+	]
+	images: [
+		{
+			x: 0.0d
+			y: -1.5d
+			width: 12.0d
+			height: 1.0d
+			rotation: 0.0d
+			id: "5A393C42CB10C563"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: -1.0d
+			y: 6.5d
+			width: 12.0d
+			height: 1.0d
+			rotation: 0.0d
+			id: "144FC200B37DC3DA"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+	]
+}

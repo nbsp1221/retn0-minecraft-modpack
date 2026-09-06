@@ -1,174 +1,263 @@
 {
 	id: "1CA66F27A24E67BB"
 	group: "2000000000000001"
-	order_index: 4
+	order_index: 5
 	filename: "05_digital_chemistry"
 	icon: {
-		id: "ae2:crafting_terminal"
+		id: "ae2:engineering_processor"
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "flexible"
 	quests: [
 		{
-			x: -3.9000000000000004d
-			y: 0.0d
+			x: -8.0d
+			y: -5.0d
 			id: "7C8D90EFC86C3C48"
-			shape: "hexagon"
-			size: 1.1d
+			shape: "circle"
+			size: 0.85d
 			icon: {
 				id: "ae2:inscriber"
 			}
-			dependencies: ["54E22F25F72AF6D3"]
-			tasks: [
-				{
-					id: "25AFA9E28D4C85FF"
-					type: "item"
-					item: {
-						id: "ae2:inscriber"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "46F91AEBCD831668"
-					type: "item"
-					item: {
-						id: "ae2:logic_processor"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-				{
-					id: "3FC12E437185C387"
-					type: "item"
-					item: {
-						id: "ae2:calculation_processor"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-				{
-					id: "516693C9D93E150E"
-					type: "item"
-					item: {
-						id: "ae2:engineering_processor"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
+			optional: true
+			dependencies: [
+				"54E22F25F72AF6D3"
+				"239887FEAFDE1ACB"
 			]
+			tasks: [{
+				id: "25AFA9E28D4C85FF"
+				type: "item"
+				item: {
+					id: "ae2:inscriber"
+					count: 1
+				}
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: -3.9000000000000004d
-			y: -2.6d
-			id: "470F8C4ACC40F6C9"
+			x: -5.0d
+			y: -2.0d
+			id: "76700A23969AE7FA"
 			shape: "square"
 			size: 1.0d
 			icon: {
-				id: "ae2:terminal"
+				id: "ae2:silicon"
 			}
+			tasks: [{
+				id: "6203DD40FD3BD6C1"
+				type: "item"
+				item: {
+					id: "ae2:silicon"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 1.0d
+			id: "3AC7B4211FF2458E"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:printed_silicon"
+			}
+			dependencies: ["76700A23969AE7FA"]
+			tasks: [{
+				id: "37A765B5954B590A"
+				type: "item"
+				item: {
+					id: "ae2:printed_silicon"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -8.0d
+			y: -3.0d
+			id: "2C1F1B075B2759D3"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:printed_logic_processor"
+			}
+			tasks: [{
+				id: "26F2B32DDD751FB1"
+				type: "item"
+				item: {
+					id: "ae2:printed_logic_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -8.0d
+			y: -1.0d
+			id: "201AF4E7BA6AA589"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:logic_processor"
+			}
+			dependencies: [
+				"2C1F1B075B2759D3"
+				"3AC7B4211FF2458E"
+			]
+			tasks: [{
+				id: "04F826625E2B7ABF"
+				type: "item"
+				item: {
+					id: "ae2:logic_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -8.0d
+			y: 4.0d
+			id: "69229ED2A108FA76"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:printed_calculation_processor"
+			}
+			tasks: [{
+				id: "1B00942A6948F0A8"
+				type: "item"
+				item: {
+					id: "ae2:printed_calculation_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 4.0d
+			id: "7CC03100E11BA917"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:calculation_processor"
+			}
+			dependencies: [
+				"69229ED2A108FA76"
+				"3AC7B4211FF2458E"
+			]
+			tasks: [{
+				id: "4AEC9AF4964F414D"
+				type: "item"
+				item: {
+					id: "ae2:calculation_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -3.0d
+			id: "1403E964D20601D9"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:printed_engineering_processor"
+			}
+			tasks: [{
+				id: "3443E86A448162D2"
+				type: "item"
+				item: {
+					id: "ae2:printed_engineering_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -1.0d
+			id: "75932F27F91111CC"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:engineering_processor"
+			}
+			dependencies: [
+				"1403E964D20601D9"
+				"3AC7B4211FF2458E"
+			]
+			tasks: [{
+				id: "25086A99F2256032"
+				type: "item"
+				item: {
+					id: "ae2:engineering_processor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 6.0d
+			id: "4C76D1AC46A23B03"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			dependencies: [
+				"7CC03100E11BA917"
+				"6262C835700CFE92"
+			]
+			tasks: [{
+				id: "06885B4C652A55D7"
+				type: "item"
+				item: {
+					id: "mekanism:steel_casing"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -5.0d
+			id: "19089CBF68744E65"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "ae2:logic_processor_press"
+			}
+			optional: true
 			dependencies: ["7C8D90EFC86C3C48"]
-			tasks: [
-				{
-					id: "24AE2A1BEA3312E3"
-					type: "item"
-					item: {
-						id: "ae2:terminal"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "1A4B0CB2DC76BBD6"
-					type: "checkmark"
-				}
-			]
+			tasks: [{
+				id: "1F5363DDDDF42917"
+				type: "checkmark"
+			}]
 			rewards: [ ]
 		}
 		{
-			x: -3.9000000000000004d
-			y: -5.2d
-			id: "359B3DEEA8AC5D26"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "ae2:controller"
-			}
-			optional: true
-			dependencies: ["470F8C4ACC40F6C9"]
-			tasks: [
-				{
-					id: "4FC1A0DD54E0E10F"
-					type: "item"
-					item: {
-						id: "ae2:controller"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "508CD82B96773021"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: -0.65d
-			y: -2.6d
-			id: "7A8256374F75CD8B"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "ae2:pattern_provider"
-			}
-			optional: true
-			dependencies: ["470F8C4ACC40F6C9"]
-			tasks: [
-				{
-					id: "2A51703300E53788"
-					type: "item"
-					item: {
-						id: "ae2:pattern_provider"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "2B2529B70D5E2BF0"
-					type: "item"
-					item: {
-						id: "ae2:crafting_unit"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-				{
-					id: "28F8235C212ABA2D"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: -3.9000000000000004d
-			y: 2.6d
+			x: 4.0d
+			y: -1.0d
 			id: "4DF325A67478754A"
 			shape: "square"
 			size: 1.0d
 			icon: {
-				id: "mekanism:metallurgic_infuser"
+				id: "mekanism:alloy_infused"
 			}
-			dependencies: [
-				"54E22F25F72AF6D3"
-				"4D4AE04305D6905F"
-			]
+			dependencies: ["104C0285267851A8"]
 			tasks: [{
 				id: "2C2BE9E934D6C24D"
 				type: "item"
@@ -181,143 +270,152 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.3d
-			y: 0.0d
-			id: "4C76D1AC46A23B03"
+			x: 8.0d
+			y: -1.0d
+			id: "40AD7082CCD5A37A"
 			shape: "square"
 			size: 1.0d
 			icon: {
-				id: "mekanism:steel_casing"
+				id: "mekanism:basic_control_circuit"
 			}
-			dependencies: ["7C8D90EFC86C3C48"]
-			tasks: [
-				{
-					id: "5C98952EC62B82CA"
-					type: "item"
-					item: {
-						id: "mekanism:steel_casing"
-						count: 1
-					}
-				}
-				{
-					id: "01D3A95E45682FB7"
-					type: "item"
-					item: {
-						id: "mekanism:enrichment_chamber"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-				{
-					id: "25782C60DA6A3E5D"
-					type: "item"
-					item: {
-						id: "mekanism:crusher"
-						count: 1
-					}
-					count: 1L
-					optional_task: true
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: -1.3d
-			y: 2.6d
-			id: "03D9BB9DFAC1A2D0"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "mekanism:electrolytic_separator"
-			}
-			dependencies: ["4DF325A67478754A"]
-			tasks: [
-				{
-					id: "62DB09D8FFD9A03C"
-					type: "item"
-					item: {
-						id: "mekanism:electrolytic_separator"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "73D0EAB978558C6F"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 1.3d
-			y: 2.6d
-			id: "67BE9C9EC6AF5FB0"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "mekanism:pressurized_reaction_chamber"
-			}
-			dependencies: [
-				"03D9BB9DFAC1A2D0"
-				"4C76D1AC46A23B03"
-			]
-			tasks: [
-				{
-					id: "32928301AC9A3178"
-					type: "item"
-					item: {
-						id: "mekanism:substrate"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "6F7C069668615BE6"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 3.9000000000000004d
-			y: 2.6d
-			id: "14E7FAE4FF2323A9"
-			shape: "hexagon"
-			size: 1.4d
-			icon: {
-				id: "mekanism:hdpe_sheet"
-			}
-			dependencies: ["67BE9C9EC6AF5FB0"]
+			dependencies: ["104C0285267851A8"]
 			tasks: [{
-				id: "21628946B332F880"
+				id: "758A3F665E2EF6D7"
 				type: "item"
 				item: {
-					id: "mekanism:hdpe_sheet"
+					id: "mekanism:basic_control_circuit"
 					count: 1
 				}
 				count: 1L
 			}]
-			rewards: [{
-				id: "215B11B14CB01B80"
-				type: "item"
-				item: {
-					id: "minecraft:pumpkin_pie"
-					count: 1
-				}
-				count: 2
-			}]
+			rewards: [ ]
 		}
 		{
-			x: -1.3d
-			y: 5.2d
+			x: 4.0d
+			y: 1.0d
+			id: "5A2A593C987C268B"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:alloy_reinforced"
+			}
+			dependencies: ["4DF325A67478754A"]
+			tasks: [{
+				id: "7E3C5416D83A6CC2"
+				type: "item"
+				item: {
+					id: "mekanism:alloy_reinforced"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 1.0d
+			id: "522F7CCF32EAB573"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:dust_refined_obsidian"
+			}
+			dependencies: ["104C0285267851A8"]
+			dep_control_pts: {
+				104C0285267851A8: [
+					1.0d
+					-3.0d
+					1.0d
+					-1.0d
+				]
+			}
+			tasks: [{
+				id: "538AD03325302A0C"
+				type: "item"
+				item: {
+					id: "mekanism:dust_refined_obsidian"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.0d
+			y: 3.0d
+			id: "19A41CDCCB56BFF5"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:alloy_atomic"
+			}
+			dependencies: [
+				"5A2A593C987C268B"
+				"522F7CCF32EAB573"
+			]
+			tasks: [{
+				id: "1B61AB47F1C1D06B"
+				type: "item"
+				item: {
+					id: "mekanism:alloy_atomic"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.0d
+			y: 1.0d
+			id: "695EFD562C889415"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:advanced_control_circuit"
+			}
+			dependencies: ["40AD7082CCD5A37A"]
+			tasks: [{
+				id: "20764D71631F34E0"
+				type: "item"
+				item: {
+					id: "mekanism:advanced_control_circuit"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.0d
+			y: 3.0d
+			id: "08F4C77B97662B30"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:elite_control_circuit"
+			}
+			dependencies: ["695EFD562C889415"]
+			tasks: [{
+				id: "10FDAFB6FBA8BB35"
+				type: "item"
+				item: {
+					id: "mekanism:elite_control_circuit"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.0d
+			y: 5.0d
 			id: "730D4829EF2C607E"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:ultimate_control_circuit"
 			}
-			dependencies: ["4DF325A67478754A"]
+			dependencies: ["08F4C77B97662B30"]
 			tasks: [{
 				id: "4DE18B70F0445D84"
 				type: "item"
@@ -330,86 +428,30 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.9000000000000004d
-			y: 5.2d
-			id: "534408F6012E3D21"
+			x: 1.0d
+			y: 6.0d
+			id: "326BF89DABAF48E9"
 			shape: "circle"
-			size: 1.0d
+			size: 0.85d
 			icon: {
-				id: "immersiveengineering:capacitor_mv"
+				id: "mekanism:enriched_diamond"
 			}
 			optional: true
+			dependencies: ["4C76D1AC46A23B03"]
 			tasks: [{
-				id: "0BDD3F601CC5E190"
-				type: "checkmark"
+				id: "6B8E47BF61A68083"
+				type: "item"
+				item: {
+					id: "mekanism:enriched_diamond"
+					count: 1
+				}
+				count: 1L
 			}]
 			rewards: [ ]
 		}
 		{
-			x: 6.5d
-			y: 0.0d
-			id: "71279875EB66EA4B"
-			shape: "circle"
-			size: 1.5d
-			icon: {
-				id: "mekanism:steel_casing"
-			}
-			optional: true
-			dependencies: [
-				"7A8256374F75CD8B"
-				"14E7FAE4FF2323A9"
-				"730D4829EF2C607E"
-			]
-			dep_control_pts: {
-				730D4829EF2C607E: [
-					6.5d
-					5.2d
-					7.8d
-					2.6d
-				]
-			}
-			tasks: [{
-				id: "56EDAA9A24FB386C"
-				type: "checkmark"
-			}]
-			rewards: [{
-				id: "644E1F76DDA04884"
-				type: "item"
-				item: {
-					id: "minecraft:painting"
-					count: 1
-				}
-				count: 2
-			}]
-		}
-		{
-			x: -0.65d
-			y: -5.2d
-			id: "22FD20A853293533"
-			shape: "circle"
-			size: 1.0d
-			icon: {
-				id: "ae2:pattern_provider"
-			}
-			optional: true
-			dependencies: ["7A8256374F75CD8B"]
-			tasks: [{
-				id: "0D55E6C72CADA221"
-				type: "checkmark"
-			}]
-			rewards: [{
-				id: "17FC02205419F4BA"
-				type: "item"
-				item: {
-					id: "minecraft:name_tag"
-					count: 1
-				}
-				count: 1
-			}]
-		}
-		{
-			x: -3.9000000000000004d
-			y: 5.2d
+			x: 4.0d
+			y: 7.0d
 			id: "65E4A5E15DFB6EAE"
 			shape: "circle"
 			size: 1.0d
@@ -418,9 +460,65 @@
 			}
 			optional: true
 			dependencies: ["4DF325A67478754A"]
+			dep_control_pts: {
+				4DF325A67478754A: [
+					6.0d
+					1.0d
+					6.0d
+					6.0d
+				]
+			}
 			tasks: [{
 				id: "01BEC24A6B5BAD9D"
 				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.0d
+			y: 8.0d
+			id: "37826E9145B4B4DF"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			optional: true
+			dependencies: ["4C76D1AC46A23B03"]
+			tasks: [{
+				id: "23F92601A9CE5DEB"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "408E46F90EB5E534"
+				type: "item"
+				item: {
+					id: "minecraft:cake"
+					count: 1
+				}
+			}]
+		}
+		{
+			x: 5.0d
+			y: -4.0d
+			id: "104C0285267851A8"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:metallurgic_infuser"
+			}
+			dependencies: [
+				"48A76D4680857A60"
+				"4D4AE04305D6905F"
+			]
+			tasks: [{
+				id: "7EC209F708998F1E"
+				type: "item"
+				item: {
+					id: "mekanism:metallurgic_infuser"
+					count: 1
+				}
+				count: 1L
 			}]
 			rewards: [ ]
 		}
