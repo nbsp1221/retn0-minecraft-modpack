@@ -1,126 +1,175 @@
 schema_version: 1
 chapter: digital_chemistry
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Printed circuits split into three customers on the left. Infused circuits grow by changing materials on the right. Both workshops supply new machinery.
 external_quests:
-  steel_and_power.blast_furnace: 54E22F25F72AF6D3
+  steel_and_power.blast_furnace: 6FE59791FF428B2B
   steel_and_power.electron_tubes: 23470AF86D2729A6
   steel_and_power.engineering_block: 48A76D4680857A60
-  steel_and_power.heated_brass: 4DE6B3BACCAFBE7D
+  steel_and_power.heated_brass: 5AD1E265F1000D51
   steel_and_power.steel_components: 62C00716E2134C02
 quests:
 - key: processor_workshop
   goal: Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
-  purpose: Keep the Presses — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  purpose: Keep the Presses
   prerequisites:
   - steel_and_power.blast_furnace
   - steel_and_power.electron_tubes
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: silicon
+  goal: Smelt certus quartz dust into silicon. Enriching the dust or crushing sand are other supply routes. All three processors share this base.
+  purpose: Common Ground
+  prerequisites: []
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: printed_silicon
-  goal: Print silicon with the silicon press. Smelted quartz dust is one supply; other silicon routes work too. All three orders below share this base. Bring the materials for the circuit you need rather than making every kind at once.
-  purpose: A Base Shared Three Ways — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
-  prerequisites: []
+  goal: Print silicon with the silicon press. Find presses in meteorites and duplicate them onto iron blocks. Leave the press in the machine and send only prints to the outlet.
+  purpose: Print the Base
+  prerequisites:
+  - processor_workshop
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: logic_processor
-  goal: Print gold with the logic press, then assemble it with printed silicon and redstone. Storage networks need this processor. Alternate printing and assembly in one machine, or split the jobs when orders pile up.
-  purpose: Logic for Storage — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  goal: Print a logic circuit on gold and assemble it with printed silicon and redstone. Your first terminal is waiting for it. Let the machine remember which chest held what.
+  purpose: Storage Logic
   prerequisites:
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: calculation_processor
-  goal: Print certus quartz with the calculation press and assemble it with printed silicon and redstone. Every steel casing takes two. The electronics shop now has a recurring customer in machine construction.
-  purpose: Calculation for Casings — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  goal: Print a calculation circuit on certus quartz and assemble it with silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines.
+  purpose: Machine Calculation
   prerequisites:
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: engineering_processor
-  goal: Print diamond with the engineering press and assemble it with printed silicon and redstone. Advanced ME devices and the rocket nose need it. If neither is on order yet, your diamonds can wait.
-  purpose: Engineering for Flight — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  goal: Combine a diamond circuit print with silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory.
+  purpose: Engineering Control
   prerequisites:
   - printed_silicon
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: machine_platform
   goal: Combine two calculation processors and four steel mechanical components with glass and osmium. Each new machine sends another order to both workshops.
-  purpose: Steel Meets Silicon — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  purpose: Steel Meets Silicon
   prerequisites:
   - calculation_processor
   - steel_and_power.steel_components
   optional: false
   proof: item observation
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: infuser
   goal: Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently.
-  purpose: A Different Kind of Workbench — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  purpose: Infusion Begins
   prerequisites:
   - steel_and_power.engineering_block
   - steel_and_power.heated_brass
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: infusion
   goal: Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots.
-  purpose: The Copper Order — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  purpose: Redstone in Copper
   prerequisites:
   - infuser
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: basic_circuit
   goal: Infuse osmium with redstone for a basic circuit. It shares infusion material with the alloy recipe, but uses a different item. Keep the input orders distinct.
-  purpose: The Osmium Order — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  purpose: Osmium Circuits
   prerequisites:
   - infuser
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: refined_obsidian
-  goal: Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
-  purpose: Obsidian, Refined — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
-  prerequisites:
-  - infuser
-  optional: false
-  proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: atomic_alloy
-  goal: Infuse the alloy with diamond to make reinforced alloy, then refined obsidian to make atomic alloy. Take this route when machines need the alloys themselves. For circuits alone, direct infusion on the neighbouring branch is another option.
-  purpose: Upgrade the Material — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: reinforced_alloy
+  goal: Infuse diamond into infused alloy to make reinforced alloy. It serves both advanced electronics and stronger transport fittings.
+  purpose: Diamond Infusion
   prerequisites:
   - infusion
-  - refined_obsidian
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: advanced_controls
-  goal: Upgrade basic circuits through advanced and elite to ultimate. Choose alloy crafting or direct circuit infusion to suit the shop. Direct infusion uses redstone, diamond and refined obsidian in turn. You need not finish the alloy branch.
-  purpose: Upgrade the Circuit — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: advanced_circuit
+  goal: Upgrade a basic circuit to advanced. A purification chamber takes two to open oxygen-assisted ore processing. Choose alloy crafting or direct infusion to suit the factory you already have.
+  purpose: Control for Oxygen
   prerequisites:
   - basic_circuit
   optional: false
   proof: item observation
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
-- key: enrichment_savings
-  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit.
-  purpose: Make the Dust Go Further — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: refined_obsidian
+  goal: Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
+  purpose: Refine Obsidian
+  prerequisites:
+  - infuser
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: elite_circuit
+  goal: 'Upgrade advanced circuits to elite. Each control rod assembly takes one circuit: a place to control reactor heat. Both direct diamond infusion and reinforced-alloy crafting work.'
+  purpose: Control for the Rods
+  prerequisites:
+  - advanced_circuit
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: atomic_alloy
+  goal: Infuse refined obsidian into reinforced alloy. This finishes the alloy branch. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient.
+  purpose: Atomic Alloy
+  prerequisites:
+  - reinforced_alloy
+  - refined_obsidian
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: advanced_controls
+  goal: Upgrade elite circuits to ultimate. Direct infusion uses refined obsidian; crafting uses atomic alloy. Each rocket engine orders two of these circuits.
+  purpose: Engine Control
+  prerequisites:
+  - elite_circuit
+  optional: false
+  proof: item observation
+  reward_role: Modest workshop furnishing or food; no progression skip.
+- key: enrichment_machine
+  goal: Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work. Your first circuit need not wait for this investment.
+  purpose: Enrich the Feed
   prerequisites:
   - machine_platform
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: enrichment_savings
+  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit.
+  purpose: More per Diamond
+  prerequisites:
+  - enrichment_machine
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: separate_infusion
-  goal: 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that use the same material instead.'
-  purpose: Stop Throwing Out the Changeover — Processors share presses on the left. Alloys and control circuits share infusion materials on the right.
+  goal: Separate infusers by recurring feed material, or batch matching orders. Test an arrangement that avoids dumping leftover redstone just to take a diamond job.
+  purpose: Keep the Infusate
   prerequisites:
   - infusion
   optional: true
   proof: 'Confirm: dedicated machines or batches avoid discarding infusion material'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: ore_purifier
+  goal: Upgrade an enrichment chamber to a purification chamber to process ore into clumps using oxygen. Compare the output of an ore batch in EMI and plan the following crushing and enrichment before investing. A longer process also needs power and plumbing space.
+  purpose: Put Oxygen into Ore
+  prerequisites:
+  - enrichment_machine
+  - advanced_circuit
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.

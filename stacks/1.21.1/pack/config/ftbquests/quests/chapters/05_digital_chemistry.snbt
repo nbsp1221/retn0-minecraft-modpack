@@ -12,19 +12,18 @@
 		{
 			x: -5.0d
 			y: -4.0d
-			id: "7C8D90EFC86C3C48"
-			shape: "circle"
-			size: 0.85d
+			id: "6AE8C4EDEB92E621"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "ae2:inscriber"
 			}
-			optional: true
 			dependencies: [
-				"54E22F25F72AF6D3"
+				"6FE59791FF428B2B"
 				"23470AF86D2729A6"
 			]
 			tasks: [{
-				id: "25AFA9E28D4C85FF"
+				id: "055FD97465A67FE1"
 				type: "item"
 				item: {
 					id: "ae2:inscriber"
@@ -35,14 +34,36 @@
 			rewards: [ ]
 		}
 		{
+			x: -7.0d
+			y: -2.0d
+			id: "4A0C2DF154EA3504"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "ae2:silicon"
+			}
+			optional: true
+			tasks: [{
+				id: "25DE6308311F79D7"
+				type: "item"
+				item: {
+					id: "ae2:silicon"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
 			x: -5.0d
-			y: -1.0d
+			y: -2.0d
 			id: "7FE544363F6A8170"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "ae2:printed_silicon"
 			}
+			dependencies: ["6AE8C4EDEB92E621"]
 			tasks: [{
 				id: "36A55C6CC315D6CF"
 				type: "item"
@@ -56,7 +77,7 @@
 		}
 		{
 			x: -8.0d
-			y: 2.0d
+			y: 0.0d
 			id: "4A7D89DC41D0DCE0"
 			shape: "square"
 			size: 1.0d
@@ -77,7 +98,7 @@
 		}
 		{
 			x: -5.0d
-			y: 2.0d
+			y: 0.0d
 			id: "47F00D8FC6A97A09"
 			shape: "square"
 			size: 1.0d
@@ -98,7 +119,7 @@
 		}
 		{
 			x: -2.0d
-			y: 2.0d
+			y: 0.0d
 			id: "626F84F86D345A0A"
 			shape: "square"
 			size: 1.0d
@@ -119,10 +140,10 @@
 		}
 		{
 			x: -5.0d
-			y: 5.0d
+			y: 2.0d
 			id: "4C76D1AC46A23B03"
 			shape: "hexagon"
-			size: 1.55d
+			size: 1.25d
 			icon: {
 				id: "mekanism:steel_casing"
 			}
@@ -140,19 +161,19 @@
 				count: 1L
 			}]
 			rewards: [{
-				id: "5D196CBCF7FD4E50"
+				id: "7E368DE2E9A01583"
 				type: "item"
 				item: {
-					id: "minecraft:item_frame"
+					id: "minecraft:bookshelf"
 					count: 1
 				}
-				count: 4
+				count: 2
 			}]
 		}
 		{
 			x: 4.0d
 			y: -4.0d
-			id: "104C0285267851A8"
+			id: "5D847EFB88535B54"
 			shape: "square"
 			size: 1.0d
 			icon: {
@@ -160,10 +181,10 @@
 			}
 			dependencies: [
 				"48A76D4680857A60"
-				"4DE6B3BACCAFBE7D"
+				"5AD1E265F1000D51"
 			]
 			tasks: [{
-				id: "7EC209F708998F1E"
+				id: "4F9239C7BF670616"
 				type: "item"
 				item: {
 					id: "mekanism:metallurgic_infuser"
@@ -175,14 +196,14 @@
 		}
 		{
 			x: 2.0d
-			y: -1.0d
+			y: -2.0d
 			id: "4DF325A67478754A"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:alloy_infused"
 			}
-			dependencies: ["104C0285267851A8"]
+			dependencies: ["5D847EFB88535B54"]
 			tasks: [{
 				id: "2C2BE9E934D6C24D"
 				type: "item"
@@ -196,14 +217,14 @@
 		}
 		{
 			x: 6.0d
-			y: -1.0d
+			y: -2.0d
 			id: "40AD7082CCD5A37A"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:basic_control_circuit"
 			}
-			dependencies: ["104C0285267851A8"]
+			dependencies: ["5D847EFB88535B54"]
 			tasks: [{
 				id: "758A3F665E2EF6D7"
 				type: "item"
@@ -216,15 +237,65 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.0d
-			y: -1.0d
+			x: 2.0d
+			y: 0.0d
+			id: "0CF29C5B27662791"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:alloy_reinforced"
+			}
+			dependencies: ["4DF325A67478754A"]
+			tasks: [{
+				id: "35F53D7729DA6C53"
+				type: "item"
+				item: {
+					id: "mekanism:alloy_reinforced"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "792B9ED15254E945"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:advanced_control_circuit"
+			}
+			dependencies: ["40AD7082CCD5A37A"]
+			tasks: [{
+				id: "3236793AE4DD285F"
+				type: "item"
+				item: {
+					id: "mekanism:advanced_control_circuit"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 3.0d
 			id: "522F7CCF32EAB573"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:dust_refined_obsidian"
 			}
-			dependencies: ["104C0285267851A8"]
+			dependencies: ["5D847EFB88535B54"]
+			dep_control_pts: {
+				5D847EFB88535B54: [
+					0.0d
+					-4.0d
+					0.0d
+					1.0d
+				]
+			}
 			tasks: [{
 				id: "538AD03325302A0C"
 				type: "item"
@@ -237,8 +308,29 @@
 			rewards: [ ]
 		}
 		{
+			x: 6.0d
+			y: 2.0d
+			id: "56E0505AD69D04BE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:elite_control_circuit"
+			}
+			dependencies: ["792B9ED15254E945"]
+			tasks: [{
+				id: "586E555219B3587D"
+				type: "item"
+				item: {
+					id: "mekanism:elite_control_circuit"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
 			x: 2.0d
-			y: 5.0d
+			y: 4.0d
 			id: "6E403D0091DA0A7A"
 			shape: "square"
 			size: 1.0d
@@ -246,7 +338,7 @@
 				id: "mekanism:alloy_atomic"
 			}
 			dependencies: [
-				"4DF325A67478754A"
+				"0CF29C5B27662791"
 				"522F7CCF32EAB573"
 			]
 			tasks: [{
@@ -262,14 +354,14 @@
 		}
 		{
 			x: 6.0d
-			y: 5.0d
+			y: 4.0d
 			id: "6818BC8C94D85319"
 			shape: "hexagon"
-			size: 1.55d
+			size: 1.25d
 			icon: {
 				id: "mekanism:ultimate_control_circuit"
 			}
-			dependencies: ["40AD7082CCD5A37A"]
+			dependencies: ["56E0505AD69D04BE"]
 			tasks: [{
 				id: "4B5797CD2B6D574C"
 				type: "item"
@@ -280,26 +372,48 @@
 				count: 1L
 			}]
 			rewards: [{
-				id: "2DF4B77FC32C51AC"
+				id: "6F2202035280DAFF"
 				type: "item"
 				item: {
-					id: "minecraft:cookie"
+					id: "minecraft:glow_item_frame"
 					count: 1
 				}
-				count: 8
+				count: 4
 			}]
 		}
 		{
+			x: -5.0d
+			y: 4.0d
+			id: "7D2C1DC354230E23"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "mekanism:enrichment_chamber"
+			}
+			optional: true
+			dependencies: ["4C76D1AC46A23B03"]
+			tasks: [{
+				id: "4AD2BE0462805385"
+				type: "item"
+				item: {
+					id: "mekanism:enrichment_chamber"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
 			x: -2.0d
-			y: 8.0d
+			y: 4.0d
 			id: "326BF89DABAF48E9"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "mekanism:enriched_diamond"
 			}
 			optional: true
-			dependencies: ["4C76D1AC46A23B03"]
+			dependencies: ["7D2C1DC354230E23"]
 			tasks: [{
 				id: "6B8E47BF61A68083"
 				type: "item"
@@ -312,11 +426,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 8.0d
+			x: 4.0d
+			y: 6.0d
 			id: "65E4A5E15DFB6EAE"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "mekanism:metallurgic_infuser"
 			}
@@ -325,9 +439,9 @@
 			dep_control_pts: {
 				4DF325A67478754A: [
 					4.0d
-					0.0d
+					-2.0d
 					4.0d
-					8.0d
+					4.0d
 				]
 			}
 			tasks: [{
@@ -336,31 +450,38 @@
 			}]
 			rewards: [ ]
 		}
-	]
-	images: [
 		{
 			x: -5.0d
-			y: -6.0d
-			width: 7.0d
-			height: 0.55d
-			rotation: 0.0d
-			id: "7DC6528860D2C0E1"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-		{
-			x: 4.0d
-			y: -6.0d
-			width: 6.0d
-			height: 0.55d
-			rotation: 0.0d
-			id: "44083FED541EFF97"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
+			y: 6.0d
+			id: "32B6B6B50876EC90"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "mekanism:purification_chamber"
+			}
+			optional: true
+			dependencies: [
+				"7D2C1DC354230E23"
+				"792B9ED15254E945"
+			]
+			dep_control_pts: {
+				792B9ED15254E945: [
+					8.0d
+					0.0d
+					8.0d
+					8.0d
+				]
+			}
+			tasks: [{
+				id: "2FD599F8B600ACEF"
+				type: "item"
+				item: {
+					id: "mekanism:purification_chamber"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
 		}
 	]
 }

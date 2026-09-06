@@ -1,123 +1,171 @@
 schema_version: 1
 chapter: steel_and_power
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Steel is charged, formed and shipped on the left. Brass and electron tubes meet in repeat assembly on the right.
 external_quests: {}
 quests:
-- key: blast_furnace
-  goal: Feed iron and charcoal or coke into the IE blast furnace to make steel. Charcoal can bootstrap production; one coke burns longer.
-  purpose: Iron into the Blast Furnace — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+- key: blastbrick
+  goal: Build a blast furnace from blast bricks and form it with the Engineer’s Hammer. Steel needs a different sort of heat from a quick furnace smelt.
+  purpose: Build the Furnace
   prerequisites: []
   optional: false
-  proof: 'item observation; Confirm: Carbon into Iron'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: blast_furnace
+  goal: Turn iron into steel in the blast furnace. Charcoal can bootstrap it; coke works too. Leave room for slag as well as iron and fuel.
+  purpose: Carbon Makes Steel
+  prerequisites:
+  - blastbrick
+  optional: false
+  proof: item observation
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: coke_oven
-  goal: Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote.
-  purpose: Fuel with a Wood Business — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  goal: Process coal in a coke oven for coke. Creosote appears alongside it; keep the liquid outlet clear for the next batch.
+  purpose: Two Products
   prerequisites: []
   optional: true
-  proof: 'item observation; Confirm: From Charcoal to Coke'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: creosote_workshop
   goal: Turn coke-oven creosote into treated wood. Bucket crafting can start the workshop; a Create spout can handle repeated production. The wood feeds generating equipment and workbenches.
-  purpose: Creosote at Work — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  purpose: Treat the Timber
   prerequisites:
   - coke_oven
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: steel_components
-  goal: Turn steel into plates, then combine them with copper into mechanical components. A hammer and hand crafting can start the shop; the component blueprint saves plates. Casings and heavy machinery will both come looking for this crate.
-  purpose: Steel Becomes Parts — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: slag_exit
+  goal: Collect slag separately. Emptying only the steel output misses another reason production stops. Slag also has a future in concrete.
+  purpose: The Slag Outlet
+  prerequisites:
+  - blast_furnace
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: steel_plate
+  goal: Make steel plates. The Engineer’s Hammer is enough to start; the press below is an investment in taking that recurring order off your hands.
+  purpose: Flatten the Steel
   prerequisites:
   - blast_furnace
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: slag_exit
-  goal: Collect slag separately from the blast furnace. Connecting only the steel outlet can leave the other output blocking production. Store it or use it in a suitable building recipe.
-  purpose: The Other Steelworks Output — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: steel_components
+  goal: Make steel mechanical components from plates and copper. Every machine casing needs four, so reserve them a place in the steelworks dispatch chest.
+  purpose: Parts on Order
   prerequisites:
-  - blast_furnace
-  optional: true
-  proof: 'item observation; Confirm: extract slag separately'
-  reward_role: The useful output or choice is its own reward.
+  - steel_plate
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: metal_press
+  goal: 'Build the IE metal press and fit a plate mold. Power it and press steel: supplying the stock and forming it are now separate jobs.'
+  purpose: Press the Steel
+  prerequisites:
+  - steel_components
+  optional: false
+  proof: 'advancement observation; Confirm: fit the plate mold and press steel'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: improved_steel
   goal: Are steel orders queuing outside the furnace? Upgrade it, automate iron and charcoal or coke input, and collect both steel and slag.
-  purpose: Automate Furnace Charging — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  purpose: Charge from Above
   prerequisites:
   - steel_components
   optional: true
   proof: 'item observation; Confirm: Automate Furnace Charging'
-  reward_role: The useful output or choice is its own reward.
-- key: metal_press
-  goal: Assemble a metal press with a plate mold, a compatible FE supply and conveyors. Feed steel ingots through it to make plates.
-  purpose: Steel on the Press — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: preheater
+  goal: Fit and power a preheater on the improved blast furnace. Faster steelmaking brings a new customer to the grid; build the furnace first.
+  purpose: Heat on the Grid
   prerequisites:
-  - steel_components
-  optional: false
-  proof: 'item observation; Confirm: press steel plates and use them in a component order'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  - improved_steel
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: engineering_block
   goal: 'Assemble heavy engineering blocks from steel components. They serve IE multiblocks and the next metallurgic infuser: the steelworks becomes the chemical plant’s skeleton.'
-  purpose: A Frame for Chemistry — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  purpose: Heavy Engineering
   prerequisites:
   - steel_components
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: electron_tubes
-  goal: Make rose quartz, polish it with sandpaper and combine it with iron sheets into electron tubes. Deployers and inscribers share this part. Automated polishing still wears sandpaper; keep the tool supply as close as the feedstock.
-  purpose: From Polish to Tube — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: rose_quartz
+  goal: Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next.
+  purpose: A Red Crystal
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: heated_brass
-  goal: Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
-  purpose: Brass Needs Heat — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: polished_quartz
+  goal: Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer.
+  purpose: Polish the Quartz
+  prerequisites:
+  - rose_quartz
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: electron_tubes
+  goal: Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component.
+  purpose: Control in Glass
+  prerequisites:
+  - polished_quartz
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: blaze_burner
+  goal: Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration.
+  purpose: Bring the Heat
   prerequisites: []
   optional: false
-  proof: 'item observation; Confirm: produce brass by heated mixing'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: heated_brass
+  goal: Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
+  purpose: Copper Meets Zinc
+  prerequisites:
+  - blaze_burner
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: deployer
   goal: Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
-  purpose: Borrow Another Hand — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  purpose: A Hired Hand
   prerequisites:
   - electron_tubes
   - heated_brass
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: assembly
-  goal: Apply a small cog, large cog and iron nugget to a gold sheet, circulating the unfinished part through that sequence five times. Separate finished mechanisms and failed products. Only the unfinished work should take another lap.
-  purpose: Five Trips Around — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  goal: Deploy a small cog, large cog and iron nugget onto a gold sheet, repeating the sequence five times. Return unfinished work; remove completed mechanisms and failed results.
+  purpose: Five Passes
   prerequisites:
   - deployer
   optional: false
-  proof: 'item observation; Confirm: recirculate unfinished work and separate finished and failed outputs'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  proof: 'item observation; Confirm: produce a precision mechanism on a line that recirculates unfinished work'
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: controlled_transfer
-  goal: Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output.
-  purpose: Only What Belongs — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  goal: Filter completed precision mechanisms with brass funnels and collect other results separately. Plumbing an 80% success recipe as if it were 100% will eventually stop the line.
+  purpose: The Reject Lane
   prerequisites:
   - heated_brass
   optional: true
-  proof: 'item observation; Confirm: Only What Is Needed'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: separate precision mechanisms and failed results into different stores'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: stock_control
-  goal: 'Optional workshop improvement: read an output store with a stockpile switch, pause its supply when stock is sufficient, and resume when it falls.'
-  purpose: Full Means Rest — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  goal: Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full.
+  purpose: Clock Out When Full
   prerequisites:
   - heated_brass
   optional: true
-  proof: 'item observation; Confirm: stop and restart as stock rises and falls'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; item observation; Confirm: restart after a shipment and stop at the upper stock limit'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: speed_control
   goal: Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed up.
-  purpose: Set the Pace — The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish.
+  purpose: Set the Pace
   prerequisites:
   - assembly
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.

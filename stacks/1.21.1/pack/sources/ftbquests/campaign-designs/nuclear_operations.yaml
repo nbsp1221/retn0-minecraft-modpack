@@ -1,147 +1,206 @@
 schema_version: 1
 chapter: nuclear_operations
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into mission power and steam into electricity.
 external_quests:
   digital_chemistry.advanced_controls: 6818BC8C94D85319
+  digital_chemistry.elite_circuit: 56E0505AD69D04BE
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
-  polymer_chemistry.water_and_gases: 765B7D129E774212
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  polymer_chemistry.water_and_gases: 2EACD5B2B0E49D90
 quests:
-- key: fuel_chemistry
-  goal: Enrich uranium into yellowcake, then oxidize it into uranium oxide. This is not reactor fuel yet. It is one feed waiting for hydrogen fluoride at the next infuser.
-  purpose: Uranium into the Pipes — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+- key: yellowcake
+  goal: Enrich uranium into yellow cake. It is not reactor fuel yet; the solid mineral is about to enter the chemical works.
+  purpose: Concentrate Uranium
   prerequisites: []
   optional: false
-  proof: 'item observation; Confirm: convert yellowcake into uranium oxide'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: fuel_chemistry
+  goal: Oxidize yellow cake into uranium oxide in a chemical oxidizer. Connect its gas outlet to the next blending process.
+  purpose: Solid into Gas
+  prerequisites:
+  - yellowcake
+  optional: false
+  proof: 'item observation; Confirm: produce uranium oxide from yellow cake'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: fluoride_feed
   goal: Dissolve fluorite with sulfuric acid into hydrogen fluoride. Start small by inserting sulfur directly into the chemical slot. The separate acid works below is an investment for recurring demand. A small first tank can already feed the next process.
-  purpose: Start with a Little Fluoride — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: Start with HF
   prerequisites:
   - digital_chemistry.advanced_controls
   - digital_chemistry.machine_platform
   optional: false
   proof: 'item observation; Confirm: observe hydrogen fluoride from fluorite and acid'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: fuel_blending
-  goal: Combine uranium oxide and hydrofluoric acid into uranium hexafluoride. Keep both input levels visible so an upstream shortage shows up here.
-  purpose: The UF₆ Join — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Combine uranium oxide and hydrofluoric acid in a chemical infuser. The two feeds can be made independently, but the fuel line waits for both.
+  purpose: Uranium Hexafluoride
   prerequisites:
   - fuel_chemistry
   - fluoride_feed
   optional: false
-  proof: 'Confirm: produce uranium hexafluoride from both feeds'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: combine the two gases into uranium hexafluoride'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: fissile_fuel
   goal: Centrifuge uranium hexafluoride into fissile fuel. Observe the real supply rate while filling the first tank. Test feed isolation before consuming the fuel.
-  purpose: Fissile Fuel Out — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: Fissile Fuel
   prerequisites:
   - fuel_blending
   optional: false
   proof: 'item observation; Confirm: produce fissile fuel and test supply isolation'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: reactor_shell
-  goal: Assemble the reactor casing, fuel assemblies, control rods and ports; confirm the multiblock forms. Leave it off. Cooling, waste and shutdown are separate jobs.
-  purpose: A Reactor, Still Cold — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
-  prerequisites: []
+  goal: Plan and build the casing shell. Control rods go above fuel assemblies. Leave fuel out for now and finish structural validation first.
+  purpose: A Cold Reactor
+  prerequisites:
+  - fuel_assembly
   optional: false
-  proof: 'item observation; Confirm: form the reactor while inactive'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: form a recognized reactor with no fuel inserted'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: fuel_assembly
+  goal: Prepare fuel and control rod assemblies. Start with an internal layout that cooling can support. Every empty space need not become fuel.
+  purpose: The Fuel Columns
+  prerequisites:
+  - digital_chemistry.elite_circuit
+  optional: false
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: cooling
-  goal: Connect coolant supply and the heated-coolant outlet. A first water-cooled run needs both water input and steam output. Other cooling methods need their matching heat-removal equipment.
-  purpose: Somewhere for the Heat — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear.
+  purpose: Water Takes the Heat
   prerequisites:
   - reactor_shell
   optional: false
   proof: 'item observation; Confirm: connect coolant supply and steam discharge'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: waste_system
-  goal: Connect the waste port to sealed piping and radioactive waste barrels. Do not dismantle radioactive contents. Recommended hazmat equipment does not replace containment and remote operation.
-  purpose: An Outlet You Cannot Discard — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
+  purpose: Contain the Waste
   prerequisites:
   - reactor_shell
   optional: false
-  proof: 'item observation; Recommended equipment · hazmat protection; Recommended equipment · hazmat protection; Recommended equipment · hazmat protection; Recommended equipment · hazmat protection; Confirm: connect a sealed waste route'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: connect the waste port to safe storage'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: hazmat
+  goal: Prepare all four hazmat pieces and wear them before working around radioactive equipment. Running for the wardrobe after an accident is a poor plan.
+  purpose: Dress for the Job
+  prerequisites: []
+  optional: true
+  proof: item observation; item observation; item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: scram
   goal: Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency.
-  purpose: Test the Stop First — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: Test the Stop
   prerequisites:
   - cooling
   - waste_system
   optional: false
   proof: 'item observation; Confirm: test external and fault-condition shutdown paths before operation'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: first_burn
   goal: Fuel and safety systems meet here. Start at a low burn rate, observe temperature, coolant, damage and waste, then stop normally. Do not raise output before stability.
-  purpose: A Small Run, a Clean Stop — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: A Small First Burn
   prerequisites:
   - scram
   - fissile_fuel
   optional: false
   proof: 'Confirm: verify stable low-rate operation and a normal shutdown'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: waste_separation
-  goal: Centrifuge nuclear waste into plutonium. This line is radioactive too; distinguish it from the centrifuge producing reactor fuel.
-  purpose: Waste Has Another Process — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Use a separate isotopic centrifuge to process nuclear waste into plutonium. Keep its pipes separate from fuel separation. The machine is familiar; its contents are not.
+  purpose: Separate the Waste
   prerequisites:
   - first_burn
   optional: false
-  proof: 'Confirm: produce plutonium from nuclear waste'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: process nuclear waste into plutonium'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: plutonium
-  goal: React plutonium, water and fluorite into pellets. Connect the spent nuclear waste output to containment and verify it actually leaves the reactor. The rocket nose now has its material. Taking the useful output does not finish the job.
-  purpose: Plutonium, Contained — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power.
+  purpose: Mission Power
   prerequisites:
   - waste_separation
   optional: false
   proof: 'item observation; Confirm: route spent nuclear waste into containment during pellet production'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
+- key: turbine_rotor
+  goal: Prepare turbine rotors and blades. Steam does its work on this rotating assembly. Choose its height and blades before sizing the shell.
+  purpose: The Steam Rotor
+  prerequisites: []
+  optional: true
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: turbine_coils
+  goal: Place the rotational complex above the central rotor and fill the remaining interior at that height with pressure dispersers. Start the connected coil cluster directly above the complex. A missing disperser plane or disconnected coil prevents formation.
+  purpose: Recover the Power
+  prerequisites: []
+  optional: true
+  proof: item observation; item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: condenser
+  goal: Prepare saturating condensers and turbine vents. Return recovered water to cooling, while retaining a separate supply for initial filling and shortfalls.
+  purpose: Return the Water
+  prerequisites: []
+  optional: true
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: turbine
-  goal: Run a turbine on steam from reactor heat and return condensed water. Ensure stopping the turbine does not block heat removal.
-  purpose: Recover the Heat as Power — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Use the JEMM turbine calculator in EMI to check dimensions, material costs and output. Rotor and blades go below; coils and condensers go above the complex and disperser plane. Valves accept steam and export power; vents in the upper outer walls return condensate.
+  purpose: Commission Steam
   prerequisites:
+  - turbine_rotor
+  - turbine_coils
+  - condenser
   - first_burn
   optional: true
-  proof: 'item observation; Confirm: run the turbine and return condensate'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; item observation; Confirm: form the turbine, generate from steam and return water'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: nuclear_online
-  goal: Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops.
-  purpose: From Reactor to Power Station — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output.
+  purpose: When Loads Stop
   prerequisites:
   - turbine
   optional: true
   proof: 'Confirm: check steam and coolant flow with and without factory load'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: polonium
-  goal: Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
-  purpose: A Branch That Needs Sunlight — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Use a solar neutron activator to turn waste into polonium, then react it into pellets. Account for daylight and sky access. This feeds an equipment workshop distinct from the rocket nose’s plutonium order.
+  purpose: The Sunlit Branch
   prerequisites:
   - first_burn
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: equipment_shop
+  goal: Build a modification station from polonium and HDPE. This is a workshop for fitting equipment and modules you choose to use, not a list of every expensive material.
+  purpose: The Equipment Shop
+  prerequisites:
+  - polonium
+  - polymer_chemistry.polymer
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: sulfur_dioxide
-  goal: Oxidize sulfur into sulfur dioxide, the first stage of the acid line. Direct sulfur conversion remains available for the initial small batch.
-  purpose: When Acid Becomes a Regular — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  goal: Oxidize sulfur dust into sulfur dioxide. This optional route expands acid supply; the first hydrofluoric acid can still bootstrap from a direct sulfur feed.
+  purpose: Another Sulfur Route
   prerequisites: []
   optional: true
-  proof: 'Confirm: produce sulfur dioxide'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: oxidize sulfur into sulfur dioxide'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: sulfur_trioxide
   goal: React sulfur dioxide with oxygen into sulfur trioxide. Split oxygen supply if another factory also needs it.
-  purpose: Add Oxygen Here — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: Add Oxygen
   prerequisites:
   - sulfur_dioxide
   - polymer_chemistry.water_and_gases
   optional: true
   proof: 'Confirm: produce sulfur trioxide'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: acid_line
   goal: Convert water to vapor in a rotary condensentrator and react it with sulfur trioxide into sulfuric acid. More equipment than direct sulfur insertion, but recurring demand can now arrive by pipe. Check the flow from oxidizer to dissolution chamber.
-  purpose: Steam Completes the Acid — Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+  purpose: Finish the Acid
   prerequisites:
   - sulfur_trioxide
   optional: true
   proof: 'Confirm: make sulfuric acid from vapor and sulfur trioxide and feed dissolution'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.

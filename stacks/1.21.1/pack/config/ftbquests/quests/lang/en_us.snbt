@@ -428,10 +428,10 @@
 	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
-	chapter.7D3E53A770C86214.title: "1 · A Workshop for Fire"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Build above, melt in the middle. Iron and bronze below share one casting station."]
-	quest.059E401899D0BEC9.title: "Furnaces Are Not Enough"
-	quest.059E401899D0BEC9.quest_desc: ["Copper, tin and lead can use a furnace; iron, gold, silver and zinc minerals go through the foundry. Looted and traded metals are welcome too. We need a workshop for the next ingot, not a complete collection."]
+	chapter.7D3E53A770C86214.title: "1 · Working with Fire"
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying."]
+	quest.059E401899D0BEC9.title: "Furnace or Foundry"
+	quest.059E401899D0BEC9.quest_desc: ["Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal."]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
 	quest.06FD270BFA730BFB.title: "Hammer and Dust"
@@ -446,7 +446,7 @@
 		"Place fire clay on a casting table, then press any ingot or a brick into it. Each fire-clay ingot mold is consumed after casting one ingot."
 		"Prepare four molds for the first bronze batch."
 	]
-	quest.515FFEF6EB2E04DE.title: "Bronze: Three Plus One"
+	quest.515FFEF6EB2E04DE.title: "Three Plus One"
 	quest.515FFEF6EB2E04DE.quest_desc: [
 		"Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots."
 		""
@@ -458,8 +458,8 @@
 		""
 		"The Create workshop is your next customer. Its first press and propeller use 13 iron, but you need not stockpile it all at once."
 	]
-	chapter.53DEFC335652EF26.title: "2 · Give the Hammer a Rest"
-	chapter.53DEFC335652EF26.chapter_subtitle: ["Rotation and airflow meet at the ore line. Below it, a separate investment replenishes machine materials."]
+	chapter.53DEFC335652EF26.title: "2 · Production Takes Over"
+	chapter.53DEFC335652EF26.chapter_subtitle: ["Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery."]
 	quest.7B70FAB5843A97BB.title: "An Andesite Machine Frame"
 	quest.7B70FAB5843A97BB.quest_desc: ["Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines."]
 	quest.5A98D653DE7FC857.title: "Rotation Without Rest"
@@ -486,7 +486,7 @@
 		""
 		"After the batch, fix one bottleneck you actually observed. Ore piling up before the mill points to crushing; scattered dust points to collection. The next chapter’s steelworks is this line’s customer."
 	]
-	quest.2DE20396CE4B36C4.title: "When the Intake Backs Up"
+	quest.2DE20396CE4B36C4.title: "Crush More"
 	quest.2DE20396CE4B36C4.quest_desc: [
 		"If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast."
 		""
@@ -512,9 +512,9 @@
 		""
 		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
 	]
-	quest.7BFC14E2147A0A25.title: "An Ingot-Shaped Hollow"
+	quest.7BFC14E2147A0A25.title: "One-Use Molds"
 	quest.7BFC14E2147A0A25.quest_desc: ["Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping item remains; the mold is consumed by one cast. Start with one mold."]
-	quest.35F3929CF1ECE1D5.title: "Spend Wear, Save Ore"
+	quest.35F3929CF1ECE1D5.title: "Save the Ore"
 	quest.35F3929CF1ECE1D5.quest_desc: [
 		"Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB."
 		""
@@ -568,19 +568,17 @@
 	quest.3F1C3FC33E75350F.quest_desc: ["Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through."]
 	quest.51B23D363AF1C93E.title: "Millstone"
 	quest.51B23D363AF1C93E.quest_desc: ["Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side."]
-	chapter.5761727DE401EC58.title: "The Roads Our Factory Made"
-	chapter.5761727DE401EC58.chapter_subtitle: ["Read down for the suggested eras. Icons link to real jobs; they are not permits."]
-	quest.38C4C1840E4A4C33.title: "This Time, Leave a Factory"
+	chapter.5761727DE401EC58.title: "Factories and Expeditions"
+	chapter.5761727DE401EC58.chapter_subtitle: ["This map recommends a flow; it does not grant permission. Open a link to visit its workshop."]
+	quest.38C4C1840E4A4C33.title: "From First Iron to the Next Route"
 	quest.38C4C1840E4A4C33.quest_desc: [
-		"Make the first iron by hand. Later workshops turn it into plates, parts, circuits, chemicals and finally a spacecraft. Keep an earlier shop ready for its next customer instead of tearing down a finished age. Build alone or divide the work with friends."
-		""
-		"Squares are jobs; large hexagons mark a change in what the installation can do. Small circles are investments to choose when useful. Lines express actual process, capability or essential-learning prerequisites. Chapter numbers and neighbouring positions are recommendations, not obligations."
-		""
-		"Item tasks observe possession; dimension tasks observe arrival. Quests cannot automatically verify automation, safety or actual operation, so these tasks are labelled manual confirmations. Perform the action before checking it. Team completion does not inspect everyone’s oxygen or equipment."
+		"Grow a factory that can build rockets and supplies, opening routes to four bodies. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders."
+		"Squares are jobs, large hexagons are joins and new capabilities, and small circles are optional investments. Lines show actual prerequisites. Rail and exploration are independent projects; choose your own planet order and returns."
+		"Item tasks detect possession. The book cannot automatically verify plumbing, operation or yield. Press a Confirm task only after performing its stated practical job."
 	]
 	task.02747957FBCB74A5.title: "Read: the mission and what quests detect"
-	chapter.4DA4B9EFCB5B463B.title: "3 · Two Shops, One Next Step"
-	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["The steelworks makes machine bodies; precision assembly builds working hands. Neither waits for the other to finish."]
+	chapter.4DA4B9EFCB5B463B.title: "3 · Steelworks and Assembly"
+	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["Steel is charged, formed and shipped on the left. Brass and electron tubes meet in repeat assembly on the right."]
 	quest.09E52EB264F0D62E.title: "The Next Work Order"
 	quest.09E52EB264F0D62E.quest_desc: [
 		"Three jobs are waiting at the works: steel parts, brass machinery and a creosote-fed electrical workshop. Start with the product your factory is waiting for."
@@ -641,7 +639,7 @@
 		"Use a batch for your next component order. If ingots pile up, inspect the power supply; if the press sits idle, inspect its supplier. The hammer can spend more time maintaining machines now."
 	]
 	task.7BA9BCEE0C3B371F.title: "Confirm: press steel plates and use them in a component order"
-	quest.50DE9E20547200E4.title: "Automate Furnace Charging"
+	quest.50DE9E20547200E4.title: "Charge from Above"
 	quest.50DE9E20547200E4.quest_desc: [
 		"Are steel orders queuing outside the furnace? Upgrade it, automate iron and charcoal or coke input, and collect both steel and slag."
 		""
@@ -655,14 +653,10 @@
 		"Stored parts can build the first installation. Supplying the next one is what joins workshops into a factory. How far you automate depends on how often that order returns."
 	]
 	task.0237E0B80F18C8CF.title: "Confirm: build an installation and improve its slowest material supply"
-	chapter.2A3CD365974FFAAA.title: "Optional · Cargo Comes First"
-	chapter.2A3CD365974FFAAA.chapter_subtitle: ["Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries."]
-	quest.3A502881EDE92253.title: "Find the Customer First"
-	quest.3A502881EDE92253.quest_desc: [
-		"Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building a rocket."
-		"The Create shuttle on the left and IR freight on the right are separate projects. Start where a customer needs deliveries; backpacks and other legal transport remain available."
-		"The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other legitimate transport remain available."
-	]
+	chapter.2A3CD365974FFAAA.title: "Optional · Factories Joined by Rail"
+	chapter.2A3CD365974FFAAA.chapter_subtitle: ["Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Neither railway grants permission to build a rocket."]
+	quest.3A502881EDE92253.title: "Choose the Customer"
+	quest.3A502881EDE92253.quest_desc: ["Choose a recurring cargo and a receiving works, such as alloy feed or fuel crops. Rails can be beautiful curves; for this project, they also refill an empty store."]
 	task.747E3AF49393D8EC.title: "Confirm: A Destination before a Track"
 	quest.309F790619302F4D.title: "The Factory Shuttle"
 	quest.309F790619302F4D.quest_desc: [
@@ -671,7 +665,7 @@
 		"Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes."
 	]
 	task.5A638F97CD13CC8C.title: "Confirm: The Factory Shuttle"
-	quest.15592EA4AB975EEA.title: "The Rail Workshop"
+	quest.15592EA4AB975EEA.title: "The Railway Workshop"
 	quest.15592EA4AB975EEA.quest_desc: [
 		"Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer."
 		""
@@ -684,45 +678,41 @@
 		"Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute."
 	]
 	task.5117C9BA79A974FD.title: "Confirm: Cast, Roll and Finish"
-	quest.3C3FFB0E387245E4.title: "A Freight Route"
+	quest.3C3FFB0E387245E4.title: "Lay the Mainline"
 	quest.3C3FFB0E387245E4.quest_desc: [
 		"Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock."
 		""
 		"A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point."
 	]
 	task.621AA846A3775CD3.title: "Confirm: A Route for the Load"
-	quest.5A878ABA38D47639.title: "Build What Will Carry It"
+	quest.5A878ABA38D47639.title: "Build the Train"
 	quest.5A878ABA38D47639.quest_desc: [
 		"Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings."
 		""
 		"Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task."
 	]
 	task.540A561336939666.title: "Confirm: A Locomotive Is Not a Delivery"
-	quest.02C15580A6D6080D.title: "First Delivery to the Works"
+	quest.02C15580A6D6080D.title: "The First Delivery"
 	quest.02C15580A6D6080D.quest_desc: [
 		"Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build."
 		""
 		"A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load."
 	]
 	task.54F82ECA6FA827C1.title: "Confirm: This Load Builds the Next Factory"
-	chapter.1CA66F27A24E67BB.title: "5 · Two Circuit Workshops"
-	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Processors share presses on the left. Alloys and control circuits share infusion materials on the right."]
+	chapter.1CA66F27A24E67BB.title: "5 · Circuits the Factory Orders"
+	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Printed circuits split into three customers on the left. Infused circuits grow by changing materials on the right. Both workshops supply new machinery."]
 	quest.7C8D90EFC86C3C48.title: "Keep the Presses"
 	quest.7C8D90EFC86C3C48.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
-	quest.470F8C4ACC40F6C9.title: "Which Chest Was It?"
-	quest.470F8C4ACC40F6C9.quest_desc: ["Connect power, cable and a terminal to either a storage bus or a drive with cells. Insert, search and retrieve an item. You need not build both storage options."]
+	quest.470F8C4ACC40F6C9.title: "Which Chest?"
+	quest.470F8C4ACC40F6C9.quest_desc: ["Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first."]
 	task.1A4B0CB2DC76BBD6.title: "Confirm: An Address Book for Chests"
-	quest.359B3DEEA8AC5D26.title: "Connections Take Space"
-	quest.359B3DEEA8AC5D26.quest_desc: [
-		"As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch."
-		""
-		"A small network without a controller can already start autocrafting. Choose this expansion when your connection count calls for it."
-	]
+	quest.359B3DEEA8AC5D26.title: "Beyond Eight"
+	quest.359B3DEEA8AC5D26.quest_desc: ["Install a controller and check channels per device. As printers and presses multiply, consider splitting routes as well as widening cable."]
 	task.508CD82B96773021.title: "Confirm: Connections Are a Resource"
 	quest.7A8256374F75CD8B.title: "Order Production"
 	quest.7A8256374F75CD8B.quest_desc: ["Request a component and retrieve it. Patterns, CPU and assembler now meet in an actual order. Start with something inexpensive."]
 	task.28F8235C212ABA2D.title: "Confirm: Order Production"
-	quest.4DF325A67478754A.title: "The Copper Order"
+	quest.4DF325A67478754A.title: "Redstone in Copper"
 	quest.4DF325A67478754A.quest_desc: ["Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots."]
 	task.37E9925CDD9A89CE.title: "Confirm: Material Treatment"
 	quest.4C76D1AC46A23B03.title: "Steel Meets Silicon"
@@ -733,7 +723,7 @@
 	quest.67BE9C9EC6AF5FB0.title: "A Harvest for Chemistry"
 	quest.67BE9C9EC6AF5FB0.quest_desc: ["React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish."]
 	task.6F7C069668615BE6.title: "Confirm: produce ethylene and substrate together"
-	quest.14E7FAE4FF2323A9.title: "HDPE for the Engine"
+	quest.14E7FAE4FF2323A9.title: "Sheets for Engines"
 	quest.14E7FAE4FF2323A9.quest_desc: ["Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber. The neighbouring rod order uses the same pellet stock."]
 	task.77969C992247212A.title: "Confirm: From Gas to Sheet"
 	quest.730D4829EF2C607E.title: "Ultimate Circuit"
@@ -755,16 +745,16 @@
 		"If remote storage would help, Ender Storage becomes available after teleportation cores. An existing transport network can take the job too."
 	]
 	task.56EDAA9A24FB386C.title: "Confirm: resolve competing machine and rocket-material orders"
-	chapter.1E558E4FFABBCAB6.title: "8 · Stopping a Reactor"
-	chapter.1E558E4FFABBCAB6.chapter_subtitle: ["Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery."]
+	chapter.1E558E4FFABBCAB6.title: "8 · From Reactor to Power Plant"
+	chapter.1E558E4FFABBCAB6.chapter_subtitle: ["Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into mission power and steam into electricity."]
 	quest.7BB8A1B23FAD6F96.title: "Fuel Feedstock"
 	quest.7BB8A1B23FAD6F96.quest_desc: ["Oxidize yellowcake into uranium oxide. It will meet the hydrofluoric acid being prepared alongside it."]
 	task.15C7491B5228026B.title: "Confirm: observe uranium oxide output"
-	quest.2D3FCF6457348EDB.title: "Fissile Fuel Out"
+	quest.2D3FCF6457348EDB.title: "Fissile Fuel"
 	quest.2D3FCF6457348EDB.quest_desc: ["Centrifuge uranium hexafluoride into fissile fuel. Observe the real supply rate while filling the first tank. Test feed isolation before consuming the fuel."]
 	task.265E07D08B37937D.title: "Confirm: produce fissile fuel and test supply isolation"
-	quest.6799C6D7FFA5EB91.title: "Somewhere for the Heat"
-	quest.6799C6D7FFA5EB91.quest_desc: ["Connect coolant supply and the heated-coolant outlet. A first water-cooled run needs both water input and steam output. Other cooling methods need their matching heat-removal equipment."]
+	quest.6799C6D7FFA5EB91.title: "Water Takes the Heat"
+	quest.6799C6D7FFA5EB91.quest_desc: ["Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear."]
 	task.23C470BE2872C204.title: "Confirm: connect coolant supply and steam discharge"
 	quest.0A620B0C683343FA.title: "An Outlet You Cannot Discard"
 	quest.0A620B0C683343FA.quest_desc: ["Connect the waste port to sealed piping and radioactive waste barrels. Do not dismantle radioactive contents. Recommended hazmat equipment does not replace containment and remote operation."]
@@ -772,7 +762,7 @@
 	quest.5CF28DB5555CA1CD.title: "Test the Stop Button First"
 	quest.5CF28DB5555CA1CD.quest_desc: ["Connect unsafe conditions to the shutdown input and test it. You need not remove coolant to create a real accident; validate the circuit with a shutdown signal."]
 	task.07636EDFCE65FC56.title: "Confirm: test external stop input and fault shutdown paths"
-	quest.11030972241E8AF1.title: "A Small Run, a Clean Stop"
+	quest.11030972241E8AF1.title: "A Small First Burn"
 	quest.11030972241E8AF1.quest_desc: ["Fuel and safety systems meet here. Start at a low burn rate, observe temperature, coolant, damage and waste, then stop normally. Do not raise output before stability."]
 	task.2E864D9C78CBBF58.title: "Confirm: verify stable low-rate operation and a normal shutdown"
 	quest.3CFD1D0704CBA04E.title: "Recover the Heat as Power"
@@ -781,22 +771,14 @@
 	quest.38ED192F96C385DC.title: "Power from Waste"
 	quest.38ED192F96C385DC.quest_desc: ["React plutonium, water and fluorite into a pellet. The rocket’s mission power source is ready. Check that spent waste reaches containment before making the next one."]
 	task.78C7F179EF2B992F.title: "Confirm: From Waste to Mission Power"
-	quest.18F8713E8965B00E.title: "A Branch That Needs Sunlight"
-	quest.18F8713E8965B00E.quest_desc: [
-		"Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet."
-		""
-		"This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate."
-	]
-	quest.1E54E6F81CC433AB.title: "From Reactor to Power Station"
-	quest.1E54E6F81CC433AB.quest_desc: [
-		"Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops."
-		""
-		"Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even a small operation still needs heat and waste handling."
-	]
+	quest.18F8713E8965B00E.title: "The Sunlit Branch"
+	quest.18F8713E8965B00E.quest_desc: ["Use a solar neutron activator to turn waste into polonium, then react it into pellets. Account for daylight and sky access. This feeds an equipment workshop distinct from the rocket nose’s plutonium order."]
+	quest.1E54E6F81CC433AB.title: "When Loads Stop"
+	quest.1E54E6F81CC433AB.quest_desc: ["Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output."]
 	task.51E68B206F16ACF1.title: "Confirm: check steam and coolant flow with and without factory load"
-	chapter.202CCC8FEBE46D84.title: "9 · Ship a Spacecraft"
-	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly."]
-	quest.56D92A4876D67A0A.title: "An Order for Each Workshop"
+	chapter.202CCC8FEBE46D84.title: "9 · Factories Meet in a Rocket"
+	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently."]
+	quest.56D92A4876D67A0A.title: "Workshop Orders"
 	quest.56D92A4876D67A0A.quest_desc: [
 		"Place a rocket station and open its assembly recipe. Fins, nose and engine are orders for different workshops."
 		""
@@ -813,9 +795,9 @@
 	]
 	task.29C17B988C8D518C.title: "Confirm: Workwear You Keep On"
 	quest.23B3D40515DAA9E7.title: "Rocket Fuel"
-	quest.23B3D40515DAA9E7.quest_desc: ["Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet space."]
+	quest.23B3D40515DAA9E7.quest_desc: ["Collect rocket fuel from the refinery. Match its name to the installed engine’s accepted fuel. Not every dark liquid belongs in the same tank."]
 	task.040C7566F2F9FB1E.title: "Confirm: Two Outlets at the Refinery"
-	quest.2E10EE45518B63E9.title: "Steelworks Wings"
+	quest.2E10EE45518B63E9.title: "Steel Wings"
 	quest.2E10EE45518B63E9.quest_desc: [
 		"Feed steel plates to an IE metal press fitted with the plate mold. Each rocket fin takes four plates."
 		""
@@ -824,10 +806,10 @@
 	quest.2F4330ED5EA9CB4F.title: "An Industrial Engine"
 	quest.2F4330ED5EA9CB4F.quest_desc: ["Build the engine from ultimate circuits, HDPE sheet, steel components and heavy metal. Factories from three eras meet in one part, with supply lines ready for another."]
 	task.0784EFD16EC8D41E.title: "Confirm: The Engine Brings the Factories Together"
-	quest.7BD9E0EEF7834684.title: "One Complete Rocket"
+	quest.7BD9E0EEF7834684.title: "A Factory-Built Rocket"
 	quest.7BD9E0EEF7834684.quest_desc: ["Assemble the nose, engine, four fins and steel at the rocket station. The first foundry finally ships a spacecraft. Fuel and crew preparation belong to the adjacent workshops."]
 	task.7107F76FF092B54E.title: "Confirm: complete rocket and launch pad prepared"
-	quest.66C745A7B10FA166.title: "Moon · Close to Home"
+	quest.66C745A7B10FA166.title: "Moon: A Near Test"
 	quest.66C745A7B10FA166.quest_desc: [
 		"Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine."
 		""
@@ -854,9 +836,9 @@
 		"This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination, fuel remaining and equipment for each leg."
 	]
 	task.04BBD3D966F15890.title: "Confirm: Rehearse the Return Nearby"
-	chapter.5117CC95E28C96C8.title: "10 · What Comes After Landing"
-	chapter.5117CC95E28C96C8.chapter_subtitle: ["Four destinations share the starting line. Choose return, resupply or a habitat below after any arrival."]
-	quest.056FD772D4894196.title: "Mars · Plan to Refuel"
+	chapter.5117CC95E28C96C8.title: "10 · Leave, Stay, Go Further"
+	chapter.5117CC95E28C96C8.chapter_subtitle: ["The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below."]
+	quest.056FD772D4894196.title: "Mars: A Fuel Stop"
 	quest.056FD772D4894196.quest_desc: [
 		"Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home."
 		""
@@ -865,16 +847,16 @@
 	quest.3593546127C0C7E0.title: "Put Local Resources to Work"
 	quest.3593546127C0C7E0.quest_desc: ["Build a tank around the fluid cell and test storing and dispensing one needed fluid. Oxygen and fuel need separate tanks."]
 	task.43C4113A9024EAF2.title: "Confirm: Put Local Resources to Work"
-	quest.27B5A34F2D1BB688.title: "Venus · Storm Samples"
+	quest.27B5A34F2D1BB688.title: "Venus: Storm Samples"
 	quest.27B5A34F2D1BB688.quest_desc: [
 		"Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first."
 		""
 		"Protect the rocket and supplies in this stormy, airless environment. Choose between a short sample expedition and a depot for later visits."
 	]
-	quest.23E33B551A8C97A8.title: "Something from the Storm"
-	quest.23E33B551A8C97A8.quest_desc: ["Process corronium into an ingot as a Venus specimen. This can be a short expedition. With a sample and enough fuel for the next leg, there is no need to invent more work in a storm."]
+	quest.23E33B551A8C97A8.title: "A Storm Sample"
+	quest.23E33B551A8C97A8.quest_desc: ["Process corronium into an ingot as a Venus sample. This pack’s required industrial route has no corronium customer. A sample and supplies for the next departure are enough for a short visit."]
 	task.311596EB7F5367B8.title: "Confirm: process a sample and redeploy working supplies"
-	quest.383E1ABAC9CACD64.title: "Mercury · Choose the Legs"
+	quest.383E1ABAC9CACD64.title: "Mercury: Split the Trip"
 	quest.383E1ABAC9CACD64.quest_desc: [
 		"Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route with refueling at an intermediate destination."
 		""
@@ -898,22 +880,18 @@
 		"If only the first order works, preloaded intermediates may have hidden a missing input or return path. Start with the item the crafting CPU is waiting for."
 	]
 	task.0D55E6C72CADA221.title: "Confirm: two orders for the same component both return"
-	quest.65E4A5E15DFB6EAE.title: "Stop Throwing Out the Changeover"
-	quest.65E4A5E15DFB6EAE.quest_desc: [
-		"Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that use the same material instead."
-		""
-		"The objective is not a row of idle machines. Separate processes when changing infusion material has been forcing you to dump what remained."
-	]
+	quest.65E4A5E15DFB6EAE.title: "Keep the Infusate"
+	quest.65E4A5E15DFB6EAE.quest_desc: ["Separate infusers by recurring feed material, or batch matching orders. Test an arrangement that avoids dumping leftover redstone just to take a diamond job."]
 	task.01BEC24A6B5BAD9D.title: "Confirm: dedicated machines or batches avoid discarding infusion material"
 	reward.7C133235819AAE89.title: "Light the platform"
-	quest.60675E4A60A147FD.title: "Arrival Is Half a Delivery"
+	quest.60675E4A60A147FD.title: "Unload to Storage"
 	quest.60675E4A60A147FD.quest_desc: [
 		"Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave when its waiting condition is satisfied."
 		""
 		"If the train arrives but the factory still starves, inspect the stores and interfaces before the track. Delivery ends when material reaches the next machine."
 	]
 	task.69DDB34F610E6497.title: "Confirm: loading, waiting and unloading on the branch line"
-	quest.3EE8F275943B523D.title: "Make the Return Trip Count"
+	quest.3EE8F275943B523D.title: "A Return Load"
 	quest.3EE8F275943B523D.quest_desc: [
 		"Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine."
 		""
@@ -926,7 +904,7 @@
 	quest.415B3B6A2742F58D.title: "Choose the Acid Feed"
 	quest.415B3B6A2742F58D.quest_desc: ["Connect either direct sulfur conversion or the separate acid line to the dissolution chamber. You need only one working route."]
 	task.48C1DB6E79416A85.title: "Confirm: supply acid through the chosen route"
-	quest.14BFD7A145E54D50.title: "Start with a Little Fluoride"
+	quest.14BFD7A145E54D50.title: "Start with HF"
 	quest.14BFD7A145E54D50.quest_desc: ["Dissolve fluorite with sulfuric acid into hydrogen fluoride. Start small by inserting sulfur directly into the chemical slot. The separate acid works below is an investment for recurring demand. A small first tank can already feed the next process."]
 	task.36C9417CBB12F02E.title: "Confirm: observe hydrogen fluoride from fluorite and acid"
 	quest.22CB734D2C0A69D6.title: "The UF₆ Join"
@@ -938,11 +916,11 @@
 	quest.636388786967D30D.title: "Rehearse on the Ground"
 	quest.636388786967D30D.quest_desc: ["Rehearse wearing the equipment and retrieving supplies on Earth. A shared quest completion does not charge a teammate’s chestplate. Check each person’s oxygen, tools and food."]
 	task.5C7C69FDE3D38F62.title: "Confirm: each traveler checks equipment, charge and supplies"
-	quest.2EA5FF46EEC41082.title: "The Refinery After a Shipment"
-	quest.2EA5FF46EEC41082.quest_desc: ["Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another shipment."]
+	quest.2EA5FF46EEC41082.title: "Refill the Reserve"
+	quest.2EA5FF46EEC41082.quest_desc: ["Ship fuel for the actual next leg, then replenish the reserve. Look for bottlenecks in oil supply and refinery power. Choose carried return fuel or a refuelling stop to suit the route."]
 	task.24BC2813B0DE6E4A.title: "Confirm: withdraw departure fuel and replenish the store"
 	reward.7FE87E6706459307.title: "A break at the works"
-	quest.09FF38F2AA7A5641.title: "Creosote at Work"
+	quest.09FF38F2AA7A5641.title: "Treat the Timber"
 	quest.09FF38F2AA7A5641.quest_desc: [
 		"Turn coke-oven creosote into treated wood. Bucket crafting can start the workshop; a Create spout can handle repeated production. The wood feeds generating equipment and workbenches."
 		""
@@ -1016,7 +994,7 @@
 	reward.4B76B0C40C4B9C39.title: "Lights for the Last Arrival"
 	reward.215B11B14CB01B80.title: "The Harvest Kept for Dinner"
 	reward.17FC02205419F4BA.title: "A Factory Worth Naming"
-	quest.571AFCDDE5E60D2A.title: "Power in the Nose"
+	quest.571AFCDDE5E60D2A.title: "Mission Power"
 	quest.571AFCDDE5E60D2A.quest_desc: [
 		"Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at the rocket station."
 		""
@@ -1029,19 +1007,19 @@
 	image.2F63619FC88AF1FD.title: "OPTIONAL PROJECTS · HOME · OUTPOSTS"
 	quest.71E8D08D3ADD5184.title: "One Last Dive"
 	quest.71E8D08D3ADD5184.quest_desc: ["Grow kelp and collect its new growth. Leave the bottom plant for the next harvest. Alloy supplies should not demand a fresh diving trip every time."]
-	task.123D08DD681BAB0D.title: "Confirm: collect regrown kelp automatically"
-	quest.6146E52AE15C1720.title: "Sediment, Sorted"
+	task.123D08DD681BAB0D.title: "Confirm: harvest regrowing kelp for the alloy supply"
+	quest.6146E52AE15C1720.title: "Wash for Clay"
 	quest.6146E52AE15C1720.quest_desc: ["Wash sand into clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share."]
 	task.7B436E19AEF73CF4.title: "Confirm: collect clay from washing"
-	quest.03865F3319BEE762.title: "The Algae Mixer"
+	quest.03865F3319BEE762.title: "Mix the Harvest"
 	quest.03865F3319BEE762.quest_desc: ["Feed harvested kelp and washed clay into a mixer. The blend you first made by hand now joins two supply lines."]
 	task.432B03D3D125A3DA.title: "Confirm: make blend from both supply lines"
-	quest.76B897449BDB4D3E.title: "The Furnace Shift"
+	quest.76B897449BDB4D3E.title: "The Firing Shift"
 	quest.76B897449BDB4D3E.quest_desc: ["Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven."]
 	task.44F90E03661B399F.title: "Confirm: collect cooked bricks automatically"
 	quest.249B407000614968.title: "Alloy for More Machines"
 	quest.249B407000614968.quest_desc: ["Mix bricks and andesite to replenish alloy. Mined andesite works well here. Keep the next batch beside the mixer so the machine workshop can place another order."]
-	task.30A19DD46288A5E7.title: "Confirm: replenish alloy after taking a batch"
+	task.30A19DD46288A5E7.title: "Confirm: use automatically mixed and fired materials as alloy for the next machine"
 	quest.10FE10970AF541A1.title: "Mine to Mold"
 	quest.10FE10970AF541A1.quest_desc: ["Send washed iron dust to the foundry and cast ingots. Power and transport now do the hammering. Give byproducts their own outlet."]
 	task.1BD50AA83CF7C4DA.title: "Confirm: cast dust from the connected crushing, washing and collection line"
@@ -1064,11 +1042,11 @@
 	quest.19089CBF68744E65.title: "Leave the Stamp"
 	quest.19089CBF68744E65.quest_desc: ["Copy a needed press onto an iron block. The original is tooling, not feedstock. Parallel inscribers can then stop borrowing the same stamp."]
 	task.1F5363DDDDF42917.title: "Confirm: duplicate a needed press"
-	quest.40AD7082CCD5A37A.title: "The Osmium Order"
+	quest.40AD7082CCD5A37A.title: "Osmium Circuits"
 	quest.40AD7082CCD5A37A.quest_desc: ["Infuse osmium with redstone for a basic circuit. It shares infusion material with the alloy recipe, but uses a different item. Keep the input orders distinct."]
 	quest.5A2A593C987C268B.title: "Diamond Reinforcement"
 	quest.5A2A593C987C268B.quest_desc: ["Add diamond infusion to infused alloy. Bootstrap with raw diamond; compare enrichment below when repeat demand makes savings useful."]
-	quest.522F7CCF32EAB573.title: "Obsidian, Refined"
+	quest.522F7CCF32EAB573.title: "Refine Obsidian"
 	quest.522F7CCF32EAB573.quest_desc: ["Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material."]
 	quest.19A41CDCCB56BFF5.title: "The Final Alloy Layer"
 	quest.19A41CDCCB56BFF5.quest_desc: ["Infuse reinforced alloy with refined obsidian. Atomic alloy supplies advanced machines and circuit crafting; directly infusing the circuit remains another route."]
@@ -1076,15 +1054,15 @@
 	quest.695EFD562C889415.quest_desc: ["Upgrade a basic circuit. Craft it with alloy or infuse the circuit directly. Compare material and infusion costs for the factory you actually have."]
 	quest.08F4C77B97662B30.title: "Diamond Logic"
 	quest.08F4C77B97662B30.quest_desc: ["Upgrade advanced to elite circuitry using reinforced alloy or direct diamond infusion. Completing every alloy branch is unnecessary."]
-	quest.326BF89DABAF48E9.title: "Make the Dust Go Further"
+	quest.326BF89DABAF48E9.title: "More per Diamond"
 	quest.326BF89DABAF48E9.quest_desc: ["Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit."]
 	quest.37826E9145B4B4DF.title: "The Common Order"
 	quest.37826E9145B4B4DF.quest_desc: ["Produce the next casing and replenish processors and steel components. Improve the slowest returning input so every machine order does not restart at the mine."]
 	task.23F92601A9CE5DEB.title: "Confirm: replenish inputs after dispatching a casing"
 	quest.104C0285267851A8.title: "A Different Kind of Workbench"
 	quest.104C0285267851A8.quest_desc: ["Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently."]
-	chapter.5AECA806391DDB97.title: "6 · Orders Need a Return Address"
-	chapter.5AECA806391DDB97.chapter_subtitle: ["Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route."]
+	chapter.5AECA806391DDB97.title: "6 · Orders Find the Factory"
+	chapter.5AECA806391DDB97.chapter_subtitle: ["Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to build a new machine."]
 	quest.0045B5E9A69D66E0.title: "Charge the Crystal"
 	quest.0045B5E9A69D66E0.quest_desc: ["Charge certus quartz in a charger. Already found a charged crystal? Put it straight to work."]
 	quest.7836715B1C22DEA3.title: "Three Ingredients, One Pool"
@@ -1094,22 +1072,22 @@
 	quest.298444847A956C2C.title: "An Address for the Store"
 	quest.298444847A956C2C.quest_desc: ["Make ME cable from quartz fiber and fluix. It carries network power and channels. A short first network is enough."]
 	quest.6AE278F094AE07C3.title: "Keep the Chests"
-	quest.6AE278F094AE07C3.quest_desc: ["Attach a storage bus to an existing inventory and choose its priority. Familiar chests can join the network without moving their contents."]
+	quest.6AE278F094AE07C3.quest_desc: ["Attach a storage bus to an existing chest. ME can see its stock without moving everything into cells."]
 	quest.3F445EA3EFD2F03F.title: "Shelves Inside a Cell"
 	quest.3F445EA3EFD2F03F.quest_desc: ["Provide a drive and item cell. Item types and capacity are separate limits; inspect the cell after adding mixed items. Cells and storage buses can coexist."]
 	quest.586B05C28A4F59C3.title: "Fold Up a Familiar Recipe"
 	quest.586B05C28A4F59C3.quest_desc: ["Encode a recurring recipe in a pattern terminal. Check the expected output first. Machines follow incorrect paperwork remarkably well."]
-	quest.44AD80FF83A45B52.title: "A CPU for the Order"
+	quest.44AD80FF83A45B52.title: "Remember the Order"
 	quest.44AD80FF83A45B52.quest_desc: ["Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it."]
 	quest.18029955D3182362.title: "A Place to Craft"
 	quest.18029955D3182362.quest_desc: ["Place a molecular assembler beside a pattern provider. It runs crafting patterns; external machine processing is a different kind of order."]
-	task.63DAA5E73631D3D1.title: "Confirm: order a crafting pattern and collect the result"
+	task.63DAA5E73631D3D1.title: "Confirm: receive an automatically crafted chest from stored logs via planks"
 	quest.268ACE613EDCF83B.title: "An Order Leaves the Network"
 	quest.268ACE613EDCF83B.quest_desc: ["Encode a processing pattern for an inscriber or metal press. List consumed inputs only; leave presses and molds in their machines."]
-	task.087278B8C210FFED.title: "Confirm: send processing-pattern inputs to a machine while keeping its tool"
+	task.087278B8C210FFED.title: "Confirm: encode steel-plate processing without listing the mold as an ingredient"
 	quest.215715608CD20421.title: "The Return Address"
 	quest.215715608CD20421.quest_desc: ["Return a machine’s output to the ME network to finish its job. An item in a nearby chest does not satisfy a waiting CPU."]
-	task.438A3F28DE01AD14.title: "Confirm: finish the CPU job by returning the external product to ME"
+	task.438A3F28DE01AD14.title: "Confirm: complete a steel-plate request with the press output automatically returned to ME"
 	quest.1426B93833EDC74F.title: "One Store, Two Customers"
 	quest.1426B93833EDC74F.quest_desc: ["Prepare component orders for a machine casing and the next space part. Inspect reserved intermediates and keep the jobs from starving each other. Split orders if reservations are too large."]
 	task.609640C662235782.title: "Confirm: fulfil component orders for two customers"
@@ -1118,7 +1096,7 @@
 	task.0C4E602982295E16.title: "Confirm: run a scheduled freight round trip"
 	quest.53328302C81BD38C.title: "The Station Ends at a Machine"
 	quest.53328302C81BD38C.quest_desc: ["Connect unloaded cargo to its consuming machine. Observe the stock needed between deliveries and fix a full station that leaves the factory hungry."]
-	task.64999DE76EB5B841.title: "Confirm: supply a customer machine with automatically scheduled cargo"
+	task.64999DE76EB5B841.title: "Confirm: process feedstock delivered by the scheduled train into a real product"
 	image.2C88C70950CAB8CC.title: "CREATE · FACTORY LOOP"
 	image.27480B47CBC67035.title: "IMMERSIVE RAILROADING · BULK ROUTE"
 	quest.23E12C6C457BB17E.title: "The Next Casting"
@@ -1126,13 +1104,13 @@
 	task.2C835EA3EF3FC980.title: "Confirm: replace a mold and cast again"
 	quest.29317A354F8D9965.title: "Concentrated Uranium"
 	quest.29317A354F8D9965.quest_desc: ["Enrich uranium ingots into yellowcake. The reactor’s fuel begins in a chemical plant, not directly at the mine."]
-	task.634A4200A90437EE.title: "Confirm: convert yellowcake into uranium oxide"
+	task.634A4200A90437EE.title: "Confirm: produce uranium oxide from yellow cake"
 	quest.660EC512EBF5FB33.title: "A Small Acid Supply"
 	quest.660EC512EBF5FB33.quest_desc: ["Bootstrap hydrofluoric acid by feeding sulfur into the dissolution chamber’s chemical input slot. Direct conversion needs fewer machines; the adjacent acid line serves repeat supply."]
 	quest.1CC496FB74EC07EB.title: "When Acid Becomes a Regular"
 	quest.1CC496FB74EC07EB.quest_desc: ["Oxidize sulfur into sulfur dioxide, the first stage of the acid line. Direct sulfur conversion remains available for the initial small batch."]
-	task.169C390DF20C96B2.title: "Confirm: produce sulfur dioxide"
-	quest.6E9A7B466DEC4899.title: "Add Oxygen Here"
+	task.169C390DF20C96B2.title: "Confirm: oxidize sulfur into sulfur dioxide"
+	quest.6E9A7B466DEC4899.title: "Add Oxygen"
 	quest.6E9A7B466DEC4899.quest_desc: ["React sulfur dioxide with oxygen into sulfur trioxide. Split oxygen supply if another factory also needs it."]
 	task.2F6E8DDDF6104653.title: "Confirm: produce sulfur trioxide"
 	quest.1ADF55B0E259F417.title: "Water, This Time as Vapor"
@@ -1144,13 +1122,13 @@
 	task.4A15E4F91835F92F.title: "Confirm: connect the chosen acid feed"
 	quest.5F9B6E6F0663FC37.title: "A Reactor, Still Cold"
 	quest.5F9B6E6F0663FC37.quest_desc: ["Assemble the reactor casing, fuel assemblies, control rods and ports; confirm the multiblock forms. Leave it off. Cooling, waste and shutdown are separate jobs."]
-	task.682275FE9AFEFF96.title: "Confirm: form the reactor while inactive"
+	task.682275FE9AFEFF96.title: "Confirm: form a recognized reactor with no fuel inserted"
 	quest.54C1137EFF8C8084.title: "Learn Off before On"
 	quest.54C1137EFF8C8084.quest_desc: ["Wire an external shutdown input to the logic adapter. Change the signal while the reactor is inactive to test the control path first."]
 	task.70ACF0A9B745A7C7.title: "Confirm: test the shutdown input while inactive"
 	quest.310D9A41FFFD3413.title: "Waste Has Another Process"
 	quest.310D9A41FFFD3413.quest_desc: ["Centrifuge nuclear waste into plutonium. This line is radioactive too; distinguish it from the centrifuge producing reactor fuel."]
-	task.002B43FEC45365A3.title: "Confirm: produce plutonium from nuclear waste"
+	task.002B43FEC45365A3.title: "Confirm: process nuclear waste into plutonium"
 	quest.13F01B2F6978C8DE.title: "The Last Outlet"
 	quest.13F01B2F6978C8DE.quest_desc: ["Connect the pellet reactor’s spent-waste outlet to containment. A useful pellet does not make the remaining material nonradioactive."]
 	task.7295888EDF53A044.title: "Confirm: connect spent-waste containment"
@@ -1166,18 +1144,18 @@
 	task.11554B6C8979A72B.title: "Confirm: charge and discharge the T2 bank"
 	quest.7AC4D96AAC71F5B8.title: "If You Leave a Workshop Here"
 	quest.7AC4D96AAC71F5B8.quest_desc: ["Provide power and workspace at one outpost you intend to reuse. Stay in the loaded area and run a machine. You need not duplicate a factory on every world."]
-	task.39D9640BD9B4DBA6.title: "Confirm: power a machine at an off-world outpost"
-	quest.2D8D6957C3EAF68F.title: "A Room for Taking Off the Helmet"
+	task.39D9640BD9B4DBA6.title: "Confirm: refill suit oxygen from power and water at an off-world outpost"
+	quest.2D8D6957C3EAF68F.title: "Room to Breathe"
 	quest.2D8D6957C3EAF68F.quest_desc: ["Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room."]
 	task.3CD5190769CD85AF.title: "Confirm: verify the habitat’s oxygen supply"
 	quest.489B34269BFB76B1.title: "Ready for Another Departure"
 	quest.489B34269BFB76B1.quest_desc: ["Provide fuel and oxygen charging for the next leg. Use local production or transport you can maintain; consume some supplies and replenish them."]
-	task.6507168882542B37.title: "Confirm: use the base’s fuel and oxygen services, then replenish them"
+	task.6507168882542B37.title: "Confirm: refuel the rocket for a next leg at an off-world outpost"
 	image.6E89D8B2545FF3C0.title: "FOUR DESTINATIONS · NO FIXED ITINERARY"
 	image.65E1FD4B2D10FE0C.title: "AFTER ANY VISIT · HOME OR OUTPOST WORK"
-	chapter.234E90676F34978C.title: "7 · When Two Outputs Meet Again"
-	chapter.234E90676F34978C.chapter_subtitle: ["Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE."]
-	quest.30BB6285C5BAA9CF.title: "Another Customer for the Fields"
+	chapter.234E90676F34978C.title: "7 · Chemistry with Two Outlets"
+	chapter.234E90676F34978C.chapter_subtitle: ["Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait."]
+	quest.30BB6285C5BAA9CF.title: "Biofuel"
 	quest.30BB6285C5BAA9CF.quest_desc: ["Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI."]
 	quest.41B0AEF464B0FD88.title: "Water In"
 	quest.41B0AEF464B0FD88.quest_desc: ["Supply water continuously to the electrolytic separator. Fluid pipes and chemical tubes do different jobs."]
@@ -1190,11 +1168,11 @@
 	task.7158872E3C4CD91C.title: "Confirm: deliver oxygen to the HDPE reactor"
 	quest.6FF85DBCBA20F9F4.title: "Keep the Substrate"
 	quest.6FF85DBCBA20F9F4.quest_desc: ["Collect substrate for the next reactor. Keep the solid outlet clear so a full buffer does not stop ethylene production."]
-	task.2A5799966B5942ED.title: "Confirm: connect substrate recovery"
+	task.2A5799966B5942ED.title: "Confirm: recover first-reactor substrate into the second reactor input"
 	quest.2A6AD902B81FBCA5.title: "This Time, Liquid Ethylene"
 	quest.2A6AD902B81FBCA5.quest_desc: ["Set the rotary condensentrator to gas-to-fluid mode and liquefy ethylene. Use fluid transport on the output; the shared name does not make the pipes interchangeable."]
 	task.0F4AD739D8081874.title: "Confirm: produce liquid ethylene"
-	quest.6A37E265A12F8497.title: "The Two Outputs Reunite"
+	quest.6A37E265A12F8497.title: "Three Flows Meet"
 	quest.6A37E265A12F8497.quest_desc: ["React substrate, liquid ethylene and oxygen into HDPE pellets. Both outputs of the first reaction reunite with the oxygen saved earlier. Seeing which input runs short tells you where the upstream works need to grow."]
 	quest.4D57A66C789707D1.title: "Pellets into Rods"
 	quest.4D57A66C789707D1.quest_desc: ["An optional order: make HDPE rods for building or further crafting. A second pellet customer changes how you divide the intermediate stock."]
@@ -1204,8 +1182,8 @@
 	quest.205AFFB9F96CABF8.title: "The Field’s Loading Bay"
 	quest.205AFFB9F96CABF8.quest_desc: ["Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate."]
 	task.2B4BB649D5638A1D.title: "Confirm: replenish biofuel inputs from harvests"
-	chapter.6FEF6E7872CB84C4.title: "4 · Power Is More Than a Balance"
-	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it."]
+	chapter.6FEF6E7872CB84C4.title: "4 · The Factory Goes Electric"
+	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Connect a starter source to a real press order. Crops, fermentation and squeezing below join into fuel-fired generation."]
 	task.518AED5BE3448DA1.title: "Confirm: observe generated FE"
 	quest.15D5F251AA06D312.title: "Bank the Surplus"
 	quest.15D5F251AA06D312.quest_desc: ["Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation."]
@@ -1215,41 +1193,41 @@
 	task.33E9823624A8CBFA.title: "Confirm: connect an LV circuit clear of walkways"
 	quest.365F0E72493186B2.title: "A Moving Meter"
 	quest.365F0E72493186B2.quest_desc: ["Connect a power source to a working machine. Read stored energy while it runs and stops. Any compatible generator can supply this test."]
-	task.2E946D7DF0D7624B.title: "Confirm: observe stored energy while a machine works"
+	task.2E946D7DF0D7624B.title: "Confirm: power the IE metal press from your chosen source and make a steel plate"
 	quest.128245015967CE51.title: "A Falling Balance"
 	quest.128245015967CE51.quest_desc: ["Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered by savings is not a sustainable rate."]
-	task.19E75F5EE569791A.title: "Confirm: compare concurrent load with sustained supply"
+	task.19E75F5EE569791A.title: "Confirm: observe stored energy while the press and inscriber produce together"
 	quest.037B0C5E698B7B7F.title: "The Fields Move the Gauge"
 	quest.037B0C5E698B7B7F.quest_desc: ["Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is available to other workshops."]
 	task.509DF8442865BF77.title: "Confirm: power a load from fuel"
 	quest.3D338C56780B3360.title: "The Shop That Can Wait"
 	quest.3D338C56780B3360.quest_desc: ["Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling or life support."]
-	task.76E4872FF14BF6E9.title: "Confirm: disconnect and restore a nonessential load"
-	quest.55602FF23883D2FB.title: "Seeds for the Works"
+	task.76E4872FF14BF6E9.title: "Confirm: isolate only the press branch while another load stays powered"
+	quest.55602FF23883D2FB.title: "Plant Oil"
 	quest.55602FF23883D2FB.quest_desc: ["Squeeze plant oil from seeds in the IE squeezer. Reserve the next planting first. Yields vary, so start with what you already grow. A power station should not consume its next harvest before it is planted."]
-	quest.26EAEB189DA3B098.title: "Food for the Fire"
+	quest.26EAEB189DA3B098.title: "Ethanol"
 	quest.26EAEB189DA3B098.quest_desc: ["Ferment compatible crops such as sugar cane or potatoes into ethanol. Honey returns glass bottles too. A fermenter with perfect plumbing can still be brought down by an empty bottle."]
-	quest.51CEEDEC0AAE5B7D.title: "Meet in Equal Measures"
-	quest.51CEEDEC0AAE5B7D.quest_desc: ["Feed equal amounts of plant oil and ethanol to the IE refinery for biodiesel. The slower input sets the plant’s pace, regardless of the fuller tank."]
+	quest.51CEEDEC0AAE5B7D.title: "Meet in Equal Parts"
+	quest.51CEEDEC0AAE5B7D.quest_desc: ["Feed equal amounts of plant oil and ethanol to the IE refinery. Expanding only one side will not make more fuel; the two harvests meet here."]
 	quest.5E69329D213550FC.title: "The Seed Shipment"
 	quest.5E69329D213550FC.quest_desc: ["Replenish the pressed seeds through growing, harvesting and transport. Reserve food and planting stock before dispatching the factory’s share."]
 	task.6834ED789353E843.title: "Confirm: resupply seeds while retaining planting stock"
 	quest.5FE89BD74634F485.title: "Keep the Fermenter Fed"
 	quest.5FE89BD74634F485.quest_desc: ["Harvest and feed another batch of your chosen fermentation crop. Equal fluid volumes can require different harvest sizes; the two fields need not be equally large."]
 	task.4633199AB2FFFFFB.title: "Confirm: replenish fermentation feedstock"
-	quest.6975241B8A3C33D9.title: "Start After a Stop"
+	quest.6975241B8A3C33D9.title: "Restart Reserve"
 	quest.6975241B8A3C33D9.quest_desc: ["Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory that refills it."]
 	task.0A48B56A8F43E58E.title: "Confirm: restart fuel production from reserve or backup power"
 	quest.3CFE7C6DA5AA4216.title: "Power Left for the Factory"
 	quest.3CFE7C6DA5AA4216.quest_desc: ["Run the fuel plant and its customer machines together. Find an operating pattern that does not keep draining fuel and stored energy. Stagger loads or expand the limiting process."]
-	task.787D5BD07203FA25.title: "Confirm: replenish crops and check the fuel plant plus customer energy balance"
+	task.787D5BD07203FA25.title: "Confirm: recover fuel and energy reserves after running the fuel works and press"
 	image.5A393C42CB10C563.title: "THE FIRST POWERED WORKSHOP"
 	image.144FC200B37DC3DA.title: "OPTIONAL POWER PLANT · TWO FEEDS JOIN"
 	quest.4A155311E2794427.title: "Iron, Heated Further"
 	quest.4A155311E2794427.quest_desc: ["Use Stellaris’s heating recipe to turn iron into heavy metal. Its block is an engine input. This is the mod’s abstraction, not a new ore to hunt."]
 	quest.3879C3A0D1D7A550.title: "A Pad Worth Keeping"
 	quest.3879C3A0D1D7A550.quest_desc: ["Place a launch pad and deploy the rocket. Leave room for refuelling and placing it again after retrieval. This workshop need not close after one launch."]
-	task.73CF2B90A2450A01.title: "Confirm: place the rocket on its pad"
+	task.73CF2B90A2450A01.title: "Confirm: place the rocket on the activated centre of a 3×3 launchpad"
 	quest.1BD77F58EF2D3ED5.title: "Fuel Starts Underground"
 	quest.1BD77F58EF2D3ED5.quest_desc: ["Acquire Stellaris oil and transfer it to the refinery. Check the recipe input; another mod’s black fluid is not automatically the same oil."]
 	quest.76B4F95F1A680563.title: "One Feed, Two Fluids"
@@ -1262,14 +1240,14 @@
 	quest.19FBD4F25C4B1BD0.title: "Suit Oxygen"
 	quest.19FBD4F25C4B1BD0.quest_desc: ["Charge the chestplate in the separator’s oxygen output slot. Keep hydrogen moving too. Each wearer has their own oxygen reserve."]
 	task.752B125FDEB58620.title: "Confirm: check every traveller’s worn suit and filled chestplate"
-	quest.36D251DBD679CEC3.title: "Choose the Next Route"
+	quest.36D251DBD679CEC3.title: "The Route Is Yours"
 	quest.36D251DBD679CEC3.quest_desc: ["Load fuel compatible with the installed engine and check the cost to your destination. Pack oxygen, food, tools and fuel for after landing. Choose a Moon round trip or another planetary route in the next chapter. This factory has made a rocket—and the ability to ship again."]
 	task.776C60B363A3010A.title: "Confirm: check fuel and departure equipment"
 	quest.43D6B40A8499EEB9.title: "Hire Some Heat"
 	quest.43D6B40A8499EEB9.quest_desc: ["Capture a blaze in an empty burner. Fed fuel, it supplies heat for the mixer. Our first employee prefers payment in kind."]
 	quest.5F39A884181BA66E.title: "Steel Sheets"
 	quest.5F39A884181BA66E.quest_desc: ["Make steel plates; a hammer is fine for the first batch. These plates branch into mechanical components, press tooling and rocket fins."]
-	quest.48A76D4680857A60.title: "A Frame for Chemistry"
+	quest.48A76D4680857A60.title: "Heavy Engineering"
 	quest.48A76D4680857A60.quest_desc: ["Assemble heavy engineering blocks from steel components. They serve IE multiblocks and the next metallurgic infuser: the steelworks becomes the chemical plant’s skeleton."]
 	quest.191FB8B641BE8806.title: "Quartz in Red"
 	quest.191FB8B641BE8806.quest_desc: ["Coat quartz with redstone to make rose quartz. Save the decorative batch for after the next order."]
@@ -1277,7 +1255,7 @@
 	quest.5118D16CF8089671.quest_desc: ["Polish rose quartz with sandpaper. A deployer can handle repeat orders, but automation does not make sandpaper immortal."]
 	quest.239887FEAFDE1ACB.title: "First Electron Tubes"
 	quest.239887FEAFDE1ACB.quest_desc: ["Combine polished rose quartz and iron sheet into an electron tube. Deployers and inscribers share this part; foundry and polishing orders meet here."]
-	quest.0945952E8AFEAE2A.title: "Borrow Another Hand"
+	quest.0945952E8AFEAE2A.title: "A Hired Hand"
 	quest.0945952E8AFEAE2A.quest_desc: ["Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you."]
 	quest.22280DB93FF4F31C.title: "Send It Around Again"
 	quest.22280DB93FF4F31C.quest_desc: ["Apply a cogwheel, large cogwheel and iron nugget to a gold sheet, then return the unfinished part to the start. Repeat the sequence five times. Finished parts must leave the loop."]
@@ -1292,41 +1270,41 @@
 	image.1B6D898F6E8CE070.title: "Factories meet in a spacecraft"
 	image.0EE9662AED8BA260.title: "The next destination is yours"
 	image.0DBC4BBC413140BA.title: "What to leave along the way"
-	quest.0B924538B4A521C4.title: "Alloy from the Sea"
-	quest.0B924538B4A521C4.quest_desc: ["Mix kelp and clay, fire the algal blend, then combine the bricks with andesite into alloy. Make the first batch by hand. When orders justify keeping the oven busy, build the supply works below."]
+	quest.0B924538B4A521C4.title: "The First Alloy"
+	quest.0B924538B4A521C4.quest_desc: ["Combine algal brick and andesite into alloy. Shafts, casings and transport fittings will keep coming back for it."]
 	quest.4405CCBB8B0A670D.title: "A Shaft That Keeps Turning"
 	quest.4405CCBB8B0A670D.quest_desc: ["Transmit rotation through shafts and cogs. A water wheel is a good first source; other sources work too. If adding a machine stops the shaft, check stress capacity before blaming its direction. Ponder shows each part’s connections."]
 	task.01F83AF6DDE3A70C.title: "Confirm: transmit rotation to a connected machine"
-	quest.2049A23E8C5ED2D4.title: "When Sheets Become a Habit"
+	quest.2049A23E8C5ED2D4.title: "Retire the Hammer"
 	quest.2049A23E8C5ED2D4.quest_desc: ["An IE hammer is enough for a few sheets. For recurring orders, connect a mechanical press to rotation and press iron. Its head costs an iron block; in return, each new sheet stops wearing out your hammer."]
 	task.41C24AA92F22A4C3.title: "Confirm: press an iron sheet with rotation"
-	quest.4D39FA7A15D6A96D.title: "Put the Air to Work"
+	quest.4D39FA7A15D6A96D.title: "Air at Work"
 	quest.4D39FA7A15D6A96D.quest_desc: ["Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine. Water in front turns its airflow into washing; check the direction before giving only yourself a shower."]
 	quest.42E11D9EE910899C.title: "Rotation Replaces the Hammer"
 	quest.42E11D9EE910899C.quest_desc: ["Feed raw iron to a millstone or crushing wheels and collect the crushed ore. A millstone is a small first installation; existing wheels are fine. It is not an ingot yet. Give the airflow on the right a turn."]
 	task.0A52DB011FF6077A.title: "Confirm: process raw ore in a powered crusher"
 	quest.1134CED5D387ECAA.title: "Wash for More"
 	quest.1134CED5D387ECAA.quest_desc: ["Wash crushed ore in airflow passing through water and collect the dust. Each input gives one dust, with a one-in-three chance of another. Not two every time. Without collection, the improved yield merely decorates the floor."]
-	task.1B5105B2A56C394D.title: "Confirm: wash crushed ore and collect its dust"
-	quest.1AC2B83D2D3E484B.title: "Dust Becomes Iron"
+	task.1B5105B2A56C394D.title: "Confirm: wash crushed iron and recover its dust"
+	quest.1AC2B83D2D3E484B.title: "The Mine Ships Iron"
 	quest.1AC2B83D2D3E484B.quest_desc: ["Feed a batch through crushing, washing and collection without a hand hammer. Cast the recovered dust in the existing foundry. This turns the mine’s improved yield into usable iron. Replacing molds and casting are still your job."]
 	image.411A9A0A4D5D553D.title: "For recurring orders · alloy supply"
-	quest.7FE544363F6A8170.title: "A Base Shared Three Ways"
-	quest.7FE544363F6A8170.quest_desc: ["Print silicon with the silicon press. Smelted quartz dust is one supply; other silicon routes work too. All three orders below share this base. Bring the materials for the circuit you need rather than making every kind at once."]
-	quest.4A7D89DC41D0DCE0.title: "Logic for Storage"
-	quest.4A7D89DC41D0DCE0.quest_desc: ["Print gold with the logic press, then assemble it with printed silicon and redstone. Storage networks need this processor. Alternate printing and assembly in one machine, or split the jobs when orders pile up."]
-	quest.47F00D8FC6A97A09.title: "Calculation for Casings"
-	quest.47F00D8FC6A97A09.quest_desc: ["Print certus quartz with the calculation press and assemble it with printed silicon and redstone. Every steel casing takes two. The electronics shop now has a recurring customer in machine construction."]
-	quest.626F84F86D345A0A.title: "Engineering for Flight"
-	quest.626F84F86D345A0A.quest_desc: ["Print diamond with the engineering press and assemble it with printed silicon and redstone. Advanced ME devices and the rocket nose need it. If neither is on order yet, your diamonds can wait."]
-	quest.6E403D0091DA0A7A.title: "Upgrade the Material"
-	quest.6E403D0091DA0A7A.quest_desc: ["Infuse the alloy with diamond to make reinforced alloy, then refined obsidian to make atomic alloy. Take this route when machines need the alloys themselves. For circuits alone, direct infusion on the neighbouring branch is another option."]
-	quest.6818BC8C94D85319.title: "Upgrade the Circuit"
-	quest.6818BC8C94D85319.quest_desc: ["Upgrade basic circuits through advanced and elite to ultimate. Choose alloy crafting or direct circuit infusion to suit the shop. Direct infusion uses redstone, diamond and refined obsidian in turn. You need not finish the alloy branch."]
+	quest.7FE544363F6A8170.title: "Print the Base"
+	quest.7FE544363F6A8170.quest_desc: ["Print silicon with the silicon press. Find presses in meteorites and duplicate them onto iron blocks. Leave the press in the machine and send only prints to the outlet."]
+	quest.4A7D89DC41D0DCE0.title: "Storage Logic"
+	quest.4A7D89DC41D0DCE0.quest_desc: ["Print a logic circuit on gold and assemble it with printed silicon and redstone. Your first terminal is waiting for it. Let the machine remember which chest held what."]
+	quest.47F00D8FC6A97A09.title: "Machine Calculation"
+	quest.47F00D8FC6A97A09.quest_desc: ["Print a calculation circuit on certus quartz and assemble it with silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines."]
+	quest.626F84F86D345A0A.title: "Engineering Control"
+	quest.626F84F86D345A0A.quest_desc: ["Combine a diamond circuit print with silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory."]
+	quest.6E403D0091DA0A7A.title: "Atomic Alloy"
+	quest.6E403D0091DA0A7A.quest_desc: ["Infuse refined obsidian into reinforced alloy. This finishes the alloy branch. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient."]
+	quest.6818BC8C94D85319.title: "Engine Control"
+	quest.6818BC8C94D85319.quest_desc: ["Upgrade elite circuits to ultimate. Direct infusion uses refined obsidian; crafting uses atomic alloy. Each rocket engine orders two of these circuits."]
 	image.7DC6528860D2C0E1.title: "Shared presses · separate customers"
 	image.44083FED541EFF97.title: "Alloys or direct infusion"
-	quest.5F1323C1A7EA02CC.title: "A Network Starts in Water"
-	quest.5F1323C1A7EA02CC.quest_desc: ["Combine charged certus quartz, nether quartz and redstone in water. Find charged crystals or use a charger. Make a short run of ME cable from fluix and quartz fiber. The first network need not encircle the warehouse."]
+	quest.5F1323C1A7EA02CC.title: "Cable to the Chest"
+	quest.5F1323C1A7EA02CC.quest_desc: ["Make glass cable from fluix. Start with nearby storage and count channels as each device joins."]
 	quest.6A8D6542F0CC7376.title: "A Workshop at a Click"
 	quest.6A8D6542F0CC7376.quest_desc: ["Put a crafting pattern in a provider, connect a molecular assembler and crafting CPU, then order a frequently used part. Collect the result. The CPU remembers the order; the assembler does the work. Staring intently at only one of them will not produce parts."]
 	quest.401490C757C194BE.title: "Patterns to the Factory"
@@ -1335,19 +1313,19 @@
 	quest.42E0227642AA8E0C.quest_desc: ["Return the finished product to ME so the CPU can finish its job. A result sitting in the next chest has not arrived yet. Check that the output face and return connection collect the actual finished item."]
 	quest.25FD9D851B4467BD.title: "Tools Stay, Orders Return"
 	quest.25FD9D851B4467BD.quest_desc: ["Collect the result and order the same part again. Presses and molds must remain while intermediates replenish. If only the first order works, a preloaded ingredient may have done the hard part. Follow the item the CPU is waiting for."]
-	task.4BEFDAF97E8010CA.title: "Confirm: complete a second order without moving tools or hand-carrying inputs"
-	quest.3D4434940ABF72AA.title: "A Shuttle That Can Run"
+	task.4BEFDAF97E8010CA.title: "Confirm: autocraft a steel casing from raw stock through components and processors"
+	quest.3D4434940ABF72AA.title: "An Empty Train First"
 	quest.3D4434940ABF72AA.quest_desc: ["Build Create stations and a train, then travel between two stops. Test stopping and turning with an empty train first. One driver is enough cargo for this test; loading comes after the station work below."]
 	task.7A506D56961EFCA4.title: "Confirm: run a train between two stops and back"
 	quest.7B917F17F5328241.title: "Materials on a Schedule"
 	quest.7B917F17F5328241.quest_desc: ["Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time."]
 	image.383703ADDA9DEDD7.title: "IR · heavy freight"
-	quest.67E8F18672FDB133.title: "Walls for the Heat"
-	quest.67E8F18672FDB133.quest_desc: ["Mix clay and sand into fire clay, fire it, then assemble black fire bricks. The equipment below shares this material. A factory can start with dirt, provided the walls can take the heat."]
+	quest.67E8F18672FDB133.title: "Walls for Heat"
+	quest.67E8F18672FDB133.quest_desc: ["Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings."]
 	quest.645014D2E77917C8.title: "The Hot Side"
 	quest.645014D2E77917C8.quest_desc: ["Prepare a controller, liquid heating coils and a black foundry tank. The controller sits in the wall; coils cover the inner floor. Leave access for liquid fuel—the tank is more than a window."]
 	quest.275D67ABBD334FBE.title: "The Pouring Side"
-	quest.275D67ABBD334FBE.quest_desc: ["Put a tap on the outside of the drain and a casting table directly beneath it. This is the short route from melt to mold. Arrange it so collecting an ingot does not require a tour around the hot side."]
+	quest.275D67ABBD334FBE.quest_desc: ["Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out."]
 	quest.7FC739DACD7867A5.title: "Fire in the Foundry"
 	quest.7FC739DACD7867A5.quest_desc: [
 		"Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional."
@@ -1360,20 +1338,20 @@
 	task.0C33ACDBE01227CA.title: "Confirm: replace the spent mold and cast the next iron ingot"
 	quest.297C64061FE975E2.title: "Uranium into the Pipes"
 	quest.297C64061FE975E2.quest_desc: ["Enrich uranium into yellowcake, then oxidize it into uranium oxide. This is not reactor fuel yet. It is one feed waiting for hydrogen fluoride at the next infuser."]
-	quest.0BD0293AC6217712.title: "Test the Stop First"
+	quest.0BD0293AC6217712.title: "Test the Stop"
 	quest.0BD0293AC6217712.quest_desc: ["Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency."]
 	task.00972A980C0448E7.title: "Confirm: test external and fault-condition shutdown paths before operation"
-	quest.4E082107AFC9817F.title: "Plutonium, Contained"
-	quest.4E082107AFC9817F.quest_desc: ["React plutonium, water and fluorite into pellets. Connect the spent nuclear waste output to containment and verify it actually leaves the reactor. The rocket nose now has its material. Taking the useful output does not finish the job."]
+	quest.4E082107AFC9817F.title: "Mission Power"
+	quest.4E082107AFC9817F.quest_desc: ["React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power."]
 	task.65951750486260EB.title: "Confirm: route spent nuclear waste into containment during pellet production"
-	quest.2CCBFAD0CE4643BD.title: "Steam Completes the Acid"
+	quest.2CCBFAD0CE4643BD.title: "Finish the Acid"
 	quest.2CCBFAD0CE4643BD.quest_desc: ["Convert water to vapor in a rotary condensentrator and react it with sulfur trioxide into sulfuric acid. More equipment than direct sulfur insertion, but recurring demand can now arrive by pipe. Check the flow from oxidizer to dissolution chamber."]
 	image.7000DA3EFE5A18C8.title: "Optional · recurring acid"
-	quest.1A954D527C8BB524.title: "Bring Home More Range"
+	quest.1A954D527C8BB524.title: "Further per Refill"
 	quest.1A954D527C8BB524.quest_desc: ["Process lunar desh into the big fuel tank upgrade. Its 5,000 mB capacity opens longer direct legs or fewer refuelling stops. The upgrade does not fill itself; check the fuel after fitting it."]
-	quest.1185139CB58652EE.title: "Storage Worth Leaving on Mars"
-	quest.1185139CB58652EE.quest_desc: ["Make a fluid cell from tharsite, steel and a bucket, then assemble a T1 tank. Store and withdraw a useful fluid. Local ore and the Earth steelworks together increase supply capacity. Keep fuel and oxygen in separate tanks."]
-	quest.08EEF12E66719CAF.title: "Power Stored Past the Sunlight"
+	quest.1185139CB58652EE.title: "Store for Next Time"
+	quest.1185139CB58652EE.quest_desc: ["Use tharsite to build a fluid cell and T1 tank. Store and retrieve fuel or oxygen for local use. Give the two fluids separate tanks."]
+	quest.08EEF12E66719CAF.title: "After the Sunlight"
 	quest.08EEF12E66719CAF.quest_desc: ["Process Mercury’s solerium and upgrade an existing T1 energy bank to T2. Test charging and discharging, then put it where needed. More storage does not mean more generation."]
 	quest.74E5DC3F724A9736.title: "A Base for the Next Leg"
 	quest.74E5DC3F724A9736.quest_desc: ["Provide fuel and oxygen charging at one off-world base. Supply it by local production or transport, use it and refill it. When playing alone, you are leaving the supplies for your own next visit."]
@@ -1381,8 +1359,8 @@
 	quest.765B7D129E774212.title: "Even If You Only Need H₂"
 	quest.765B7D129E774212.quest_desc: ["Supply water and power to the separator for hydrogen and oxygen. Hydrogen feeds the first reaction; oxygen feeds HDPE. A full tank on the other side can stop the gas you need. This installation has two outlets to watch."]
 	task.1D26C6111A23855F.title: "Confirm: produce hydrogen and oxygen from water and separate both outputs"
-	quest.37C94649FAB6C306.title: "The Reactor After Collection"
-	quest.37C94649FAB6C306.quest_desc: ["Send sheets to the engine workshop, then let production resume. Check where a full substrate store or oxygen outlet stops the line; clear the outlet and restart this non-radioactive process. A factory that recovers is more useful than one fast reactor."]
+	quest.37C94649FAB6C306.title: "Ship and Refill"
+	quest.37C94649FAB6C306.quest_desc: ["Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick."]
 	task.24B4C91CA0314DF8.title: "Confirm: collect sheets, clear a backed-up output and resume production"
 	quest.003D26889F5ED3CA.title: "Power Does a Job"
 	quest.003D26889F5ED3CA.quest_desc: ["Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge."]
@@ -1390,25 +1368,277 @@
 	quest.6A6714F62960F1FA.quest_desc: ["Run oil and ethanol production alongside a real customer machine. Reharvest and replace the consumed crops, then watch fuel and energy storage. If either keeps falling, change the fields, fuel plant or load. Equal-sized fields do not necessarily supply equal volumes."]
 	image.56D015D44CD14AEC.title: "First power · any suitable source"
 	image.6259AD9F99590919.title: "Optional expansion · fields to power"
-	quest.356960627CFA395D.title: "The Engine Order"
-	quest.356960627CFA395D.quest_desc: ["Heat iron through the Stellaris process into heavy metal. Combine its block with ultimate circuits, HDPE sheet and steel components for the engine. A missing part sends you back to a supplier’s crate, not into another era."]
-	quest.4663CB8701618DA2.title: "Wear It, Fill It, Check It"
-	quest.4663CB8701618DA2.quest_desc: ["Fill the chestplate in the separator’s oxygen output slot and wear all four suit pieces. Clear the hydrogen outlet too. Each traveller must check oxygen and supplies; a team quest tick does not refill a friend’s suit."]
+	quest.356960627CFA395D.title: "The Engine"
+	quest.356960627CFA395D.quest_desc: ["Combine a heavy-metal block and steel fittings with an HDPE sheet and two ultimate circuits. This engine is the sum of earlier workshop orders."]
+	quest.4663CB8701618DA2.title: "Wear, Fill, Check"
+	quest.4663CB8701618DA2.quest_desc: ["Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Each traveller must check their own oxygen. Team quest completion does not fill a teammate’s chestplate."]
 	quest.084CEA3986BCD563.title: "One Oil Feed, Two Outlets"
 	quest.084CEA3986BCD563.quest_desc: ["Supply Stellaris oil and power to its fuel refinery. Rocket fuel and diesel emerge together. Another mod’s equally black liquid is not necessarily the same feedstock. There is a reason to leave room for two output tanks."]
 	image.2E47AFA461294743.title: "Supplies for people"
 	image.577BDBEB71A3B9E8.title: "Three shops, one assembly"
 	image.62DE6C9D64823BC0.title: "Supplies for the engine"
-	quest.62C00716E2134C02.title: "Steel Becomes Parts"
-	quest.62C00716E2134C02.quest_desc: ["Turn steel into plates, then combine them with copper into mechanical components. A hammer and hand crafting can start the shop; the component blueprint saves plates. Casings and heavy machinery will both come looking for this crate."]
-	quest.23470AF86D2729A6.title: "From Polish to Tube"
-	quest.23470AF86D2729A6.quest_desc: ["Make rose quartz, polish it with sandpaper and combine it with iron sheets into electron tubes. Deployers and inscribers share this part. Automated polishing still wears sandpaper; keep the tool supply as close as the feedstock."]
+	quest.62C00716E2134C02.title: "Parts on Order"
+	quest.62C00716E2134C02.quest_desc: ["Make steel mechanical components from plates and copper. Every machine casing needs four, so reserve them a place in the steelworks dispatch chest."]
+	quest.23470AF86D2729A6.title: "Control in Glass"
+	quest.23470AF86D2729A6.quest_desc: ["Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component."]
 	quest.4DE6B3BACCAFBE7D.title: "Brass Needs Heat"
 	quest.4DE6B3BACCAFBE7D.quest_desc: ["Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel."]
 	task.3BE0E752F1DA9F7A.title: "Confirm: produce brass by heated mixing"
 	quest.7DE73AEAF286172D.title: "Five Trips Around"
 	quest.7DE73AEAF286172D.quest_desc: ["Apply a small cog, large cog and iron nugget to a gold sheet, circulating the unfinished part through that sequence five times. Separate finished mechanisms and failed products. Only the unfinished work should take another lap."]
-	task.123C5A66008C176E.title: "Confirm: recirculate unfinished work and separate finished and failed outputs"
+	task.123C5A66008C176E.title: "Confirm: produce a precision mechanism on a line that recirculates unfinished work"
 	image.72541DA017D26D31.title: "Steel for machine bodies"
 	image.35196E38FDA88F7D.title: "Precision for repeated work"
+	image.6D6C510636721938.title: "Growing the Factory · Suggested Route"
+	image.2871F19A3FBDAF9F.title: "Choose Your Next Work in Space"
+	image.2FB70D6DB0E99647.title: "Independent Project · Take the Railway"
+	quest.02825EACA86E9160.title: "Clay and Kelp"
+	quest.02825EACA86E9160.quest_desc: ["Combine kelp and clay into algal blend. If you expected the first machine to begin with iron, a short trip to the sea is in order."]
+	quest.56DAA4504B892C8B.title: "Fire the Blend"
+	quest.56DAA4504B892C8B.quest_desc: ["Fire the blend into algal bricks. Bake a handful by hand; the works below can take care of the recurring demand."]
+	quest.219E9190C978A3D0.title: "Share Rotation"
+	quest.219E9190C978A3D0.quest_desc: ["Bring rotation to the workbench with shafts and cogs. Meshing small and large cogs changes speed; it does not create free stress capacity."]
+	quest.0213334B3E84A3EB.title: "Water Power"
+	quest.0213334B3E84A3EB.quest_desc: ["Place a water wheel in flowing water and check its direction. The first factory needs no night shift. An existing rotation source works too."]
+	quest.4388F7DB9BD1609B.title: "Rock into Grit"
+	quest.4388F7DB9BD1609B.quest_desc: ["Process raw iron in a millstone or crushing wheels. Crushed ore is not metal yet; airflow through water takes the next shift."]
+	quest.2EA855BA722DCA65.title: "Wash the Grit"
+	quest.2EA855BA722DCA65.quest_desc: ["Wash crushed iron in airflow through water. It gives one dust, with a one-in-three chance of another. Yield scattered on the floor is not a shipment."]
+	quest.186004E0425F4299.title: "Into Storage"
+	quest.186004E0425F4299.quest_desc: ["Use andesite funnels to move products into storage. Connect the crusher inlet and washing outlet so items reach their next job before despawning."]
+	task.1A3DC6CA1FB6C078.title: "Confirm: automatically carry the ore line products into storage"
+	quest.30C7375E49AF7207.title: "One Dive Enough"
+	quest.30C7375E49AF7207.quest_desc: ["Grow and harvest kelp for the next blend. Cut the growing end and keep its base: the next order starts here too."]
+	quest.3DA1C094A943407B.title: "Put the Basin to Work"
+	quest.3DA1C094A943407B.quest_desc: ["Prepare a mechanical mixer and basin. Recurring inputs let the equipment take over a blend you first made by hand."]
+	quest.047DB8DDB1B19FC3.title: "Alloy on Tap"
+	quest.047DB8DDB1B19FC3.quest_desc: ["Make alloy from the fired bricks and andesite, then use it in your next machine. Automate mixing and heating; the last craft can remain manual for now. You can finally see where orders queue."]
+	quest.6AE8C4EDEB92E621.title: "Keep the Presses"
+	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
+	quest.4A0C2DF154EA3504.title: "Common Ground"
+	quest.4A0C2DF154EA3504.quest_desc: ["Smelt certus quartz dust into silicon. Enriching the dust or crushing sand are other supply routes. All three processors share this base."]
+	quest.5D847EFB88535B54.title: "Infusion Begins"
+	quest.5D847EFB88535B54.quest_desc: ["Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently."]
+	quest.0CF29C5B27662791.title: "Diamond Infusion"
+	quest.0CF29C5B27662791.quest_desc: ["Infuse diamond into infused alloy to make reinforced alloy. It serves both advanced electronics and stronger transport fittings."]
+	quest.792B9ED15254E945.title: "Control for Oxygen"
+	quest.792B9ED15254E945.quest_desc: ["Upgrade a basic circuit to advanced. A purification chamber takes two to open oxygen-assisted ore processing. Choose alloy crafting or direct infusion to suit the factory you already have."]
+	quest.56E0505AD69D04BE.title: "Control for the Rods"
+	quest.56E0505AD69D04BE.quest_desc: ["Upgrade advanced circuits to elite. Each control rod assembly takes one circuit: a place to control reactor heat. Both direct diamond infusion and reinforced-alloy crafting work."]
+	quest.7D2C1DC354230E23.title: "Enrich the Feed"
+	quest.7D2C1DC354230E23.quest_desc: ["Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work. Your first circuit need not wait for this investment."]
+	quest.32B6B6B50876EC90.title: "Put Oxygen into Ore"
+	quest.32B6B6B50876EC90.quest_desc: ["Upgrade an enrichment chamber to a purification chamber to process ore into clumps using oxygen. Compare the output of an ore batch in EMI and plan the following crushing and enrichment before investing. A longer process also needs power and plumbing space."]
+	quest.11CF20F6AED20D42.title: "Three in Water"
+	quest.11CF20F6AED20D42.quest_desc: ["Combine charged certus, nether quartz and redstone in water to make fluix. Network wiring and crafting equipment share this crystal."]
+	quest.48C226D94620444C.title: "Translate Power"
+	quest.48C226D94620444C.quest_desc: ["Connect compatible FE power to an energy acceptor. ME cable is neither a shaft nor an IE wire; a clear conversion point helps troubleshooting."]
+	quest.20EC2F56CDF3EAD2.title: "Store in Cells"
+	quest.20EC2F56CDF3EAD2.quest_desc: ["Prepare a 1k item cell and a drive. Watch item-type limits as well as capacity. Mixed small stock and bulk materials need not share the same store."]
+	quest.23A7D072D95AA99E.title: "Teach the Recipe"
+	quest.23A7D072D95AA99E.quest_desc: ["Prepare a pattern encoding terminal and blank patterns. Crafting and processing patterns share a screen but send work to different places."]
+	quest.23C409C9D914987B.title: "Send the Order"
+	quest.23C409C9D914987B.quest_desc: ["Build a pattern provider. It sends ingredients to an adjacent assembler or external machine. Decide where the finished work returns at the same time."]
+	quest.372651B5EC903F55.title: "Order a Chest"
+	quest.372651B5EC903F55.quest_desc: ["Put a molecular assembler beside the provider and teach chest crafting. Request a chest through a dependency chain from logs to planks to chest."]
+	quest.20C708E5D217416A.title: "Order a Plate"
+	quest.20C708E5D217416A.quest_desc: ["Put a steel-ingot-to-plate processing pattern in the press provider. The plate mold is a tool that stays in the machine, not a pattern ingredient."]
+	quest.77C260E267FBFDA9.title: "Return the Work"
+	quest.77C260E267FBFDA9.quest_desc: ["Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically."]
+	quest.1062B994F0F9F721.title: "Order a Processor"
+	quest.1062B994F0F9F721.quest_desc: ["Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route."]
+	task.2034B56C85DA3209.title: "Confirm: complete an automated calculation-processor order through printing and assembly"
+	quest.04220C09F7BDDDDA.title: "Order a Machine"
+	quest.04220C09F7BDDDDA.quest_desc: ["Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders."]
+	quest.6EBE5A0AB44ED5EE.title: "Trunks and Branches"
+	quest.6EBE5A0AB44ED5EE.quest_desc: ["Run smart dense cable as a trunk to a group of devices. Use its channel display to check how many devices each branch serves."]
+	quest.53BEE7BFA0E2848B.title: "Keep Prints in Stock"
+	quest.53BEE7BFA0E2848B.quest_desc: ["Read printed-silicon stock with a level emitter and control an export bus fitted with a redstone card. Feed silicon to its printer only below your chosen stock level, then return the prints."]
+	task.226C05A5161C0E46.title: "Confirm: replenish consumed silicon prints and stop feeding at the chosen stock level"
+	image.4D88924238273FE1.title: "Crafting"
+	image.6F335ECA09634B35.title: "Machine Processing"
+	quest.5655456B161B167D.title: "Between Two Stops"
+	quest.5655456B161B167D.quest_desc: ["Lay Create track and plan how the train will turn or reverse. Preparing an empty-train route first keeps loading problems separate."]
+	quest.0B0A63EBC41273AD.title: "On Schedule"
+	quest.0B0A63EBC41273AD.quest_desc: ["Make a schedule and assign it to the train. Waiting conditions let loading work determine when it leaves."]
+	quest.1A36EDF1D845E6E8.title: "Cargo into Products"
+	quest.1A36EDF1D845E6E8.quest_desc: ["Load feedstock at the depot and unload automatically into the receiving works. Follow it into an actual machine and recover the next product. Arrival alone is not delivery."]
+	quest.5D62F2136316C5A8.title: "Cast the Train Parts"
+	quest.5D62F2136316C5A8.quest_desc: ["Form the IR casting facility from its manual and cast parts for your chosen vehicle. Check the model’s actual bill of materials first."]
+	task.657ACBB62E227B3E.title: "Confirm: cast a part for the chosen vehicle in the IR casting facility"
+	quest.102E1C049855B09E.title: "Roll the Rail Stock"
+	quest.102E1C049855B09E.quest_desc: ["Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project."]
+	quest.2AF455C0A75DE36F.title: "Fireproof Clay"
+	quest.2AF455C0A75DE36F.quest_desc: ["Mix clay and sand into fire clay. A house brick and a furnace brick have different temperatures to answer to."]
+	quest.15426B839DAB6457.title: "The Control Wall"
+	quest.15426B839DAB6457.quest_desc: ["Put the controller in the wall: this is where the structure reports its state. With no heat source yet, adding more iron will not help."]
+	quest.1C05086AF6F3898D.title: "Heat from Below"
+	quest.1C05086AF6F3898D.quest_desc: ["Cover the inner floor with liquid heating coils. Leave the working space above it clear; a hot floor is not another layer of wall."]
+	quest.17AA757A93E937A8.title: "Feed the Fire"
+	quest.17AA757A93E937A8.quest_desc: ["Fit a black foundry tank and fill it with an accepted fuel. Fuel and molten metal have separate homes."]
+	quest.6F58464F9B0A4C6D.title: "The First Melt"
+	quest.6F58464F9B0A4C6D.quest_desc: [
+		"Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional."
+		""
+		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
+	]
+	quest.2C927013590BC9B4.title: "The First Iron"
+	quest.2C927013590BC9B4.quest_desc: ["Pour 90mB of molten iron into the mold and collect the ingot. Raw ore melts into 45mB; dust gives 90mB. Choose between hammering and mining more."]
+	quest.1D89D05377268A55.title: "The Tool Stays"
+	quest.1D89D05377268A55.quest_desc: ["Casting consumes the mold. Stamp a replacement with the same tool and cast again. From the second ingot onward, the workshop is already waiting."]
+	task.696DF07755659588.title: "Confirm: reuse the tool to stamp a new mold and cast the next ingot"
+	quest.0D93BCC413802125.title: "Concentrate Uranium"
+	quest.0D93BCC413802125.quest_desc: ["Enrich uranium into yellow cake. It is not reactor fuel yet; the solid mineral is about to enter the chemical works."]
+	quest.5C6478715DD540C8.title: "Solid into Gas"
+	quest.5C6478715DD540C8.quest_desc: ["Oxidize yellow cake into uranium oxide in a chemical oxidizer. Connect its gas outlet to the next blending process."]
+	quest.37A5B2E1F13F667A.title: "Uranium Hexafluoride"
+	quest.37A5B2E1F13F667A.quest_desc: ["Combine uranium oxide and hydrofluoric acid in a chemical infuser. The two feeds can be made independently, but the fuel line waits for both."]
+	task.78BA1677120EAC12.title: "Confirm: combine the two gases into uranium hexafluoride"
+	quest.1583E07FE8C68E12.title: "A Cold Reactor"
+	quest.1583E07FE8C68E12.quest_desc: ["Plan and build the casing shell. Control rods go above fuel assemblies. Leave fuel out for now and finish structural validation first."]
+	quest.0E5DEFD565F9C487.title: "The Fuel Columns"
+	quest.0E5DEFD565F9C487.quest_desc: ["Prepare fuel and control rod assemblies. Start with an internal layout that cooling can support. Every empty space need not become fuel."]
+	quest.6A3D878BC73BBF35.title: "Contain the Waste"
+	quest.6A3D878BC73BBF35.quest_desc: ["Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage."]
+	task.733DCEF197D66395.title: "Confirm: connect the waste port to safe storage"
+	quest.1F708145F5676140.title: "Dress for the Job"
+	quest.1F708145F5676140.quest_desc: ["Prepare all four hazmat pieces and wear them before working around radioactive equipment. Running for the wardrobe after an accident is a poor plan."]
+	quest.1B98291124E4626D.title: "Separate the Waste"
+	quest.1B98291124E4626D.quest_desc: ["Use a separate isotopic centrifuge to process nuclear waste into plutonium. Keep its pipes separate from fuel separation. The machine is familiar; its contents are not."]
+	quest.6243E809006DEDBC.title: "The Steam Rotor"
+	quest.6243E809006DEDBC.quest_desc: ["Prepare turbine rotors and blades. Steam does its work on this rotating assembly. Choose its height and blades before sizing the shell."]
+	quest.1821A7FCBB104AC0.title: "Recover the Power"
+	quest.1821A7FCBB104AC0.quest_desc: ["Place the rotational complex above the central rotor and fill the remaining interior at that height with pressure dispersers. Start the connected coil cluster directly above the complex. A missing disperser plane or disconnected coil prevents formation."]
+	quest.3B3ED155D0B9AFB8.title: "Return the Water"
+	quest.3B3ED155D0B9AFB8.quest_desc: ["Prepare saturating condensers and turbine vents. Return recovered water to cooling, while retaining a separate supply for initial filling and shortfalls."]
+	quest.0EF8057A4ED3B070.title: "Commission Steam"
+	quest.0EF8057A4ED3B070.quest_desc: [
+		"Use the JEMM turbine calculator in EMI to check dimensions, material costs and output. Rotor and blades go below; coils and condensers go above the complex and disperser plane. Valves accept steam and export power; vents in the upper outer walls return condensate."
+		"Form the structure, then connect reactor steam and test power output and condensate return. A blocked steam outlet can affect cooling. Check the water’s way home before increasing the reactor rate."
+	]
+	task.76D84FE3C8ED5CD0.title: "Confirm: form the turbine, generate from steam and return water"
+	quest.2468073BAFCEC5CF.title: "The Equipment Shop"
+	quest.2468073BAFCEC5CF.quest_desc: ["Build a modification station from polonium and HDPE. This is a workshop for fitting equipment and modules you choose to use, not a list of every expensive material."]
+	quest.750F9F329A71BB89.title: "Another Sulfur Route"
+	quest.750F9F329A71BB89.quest_desc: ["Oxidize sulfur dust into sulfur dioxide. This optional route expands acid supply; the first hydrofluoric acid can still bootstrap from a direct sulfur feed."]
+	quest.277CFEE0957BDCD1.title: "Lunar Metal"
+	quest.277CFEE0957BDCD1.quest_desc: ["Mine lunar desh and process it into ingots. A nearby sample can become range for the next flight. Processing does not require a return to Earth."]
+	quest.72E524495E4FE6FE.title: "Martian Storage"
+	quest.72E524495E4FE6FE.quest_desc: ["Process tharsite into ingots. Equipment for local fluids and equipment for imported supplies share this material."]
+	quest.454015A386C1D496.title: "A Larger Reserve"
+	quest.454015A386C1D496.quest_desc: ["Upgrade a T1 tank to T2 with tharsite and steel. Invest when a larger reserve is worth fewer deliveries; not every outpost needs a copy."]
+	quest.0ED460B0E1A29839.title: "Mercurian Power"
+	quest.0ED460B0E1A29839.quest_desc: ["Process solerium. It expands storage for energy you have already generated, rather than adding another generator."]
+	quest.049E319A998AD69B.title: "Back to Earthworks"
+	quest.049E319A998AD69B.quest_desc: ["Return to Earth from any off-world destination. Replenish the works for another expedition. Other planets and outpost investments remain open without this return."]
+	quest.17F64C12AD890A03.title: "Refill Oxygen Here"
+	quest.17F64C12AD890A03.quest_desc: ["Power a water separator at a chosen off-world outpost and refill suit oxygen. You may bring the power source and water. The next refill no longer requires an Earth visit."]
+	quest.2E5EFE9B8FD1BDC5.title: "Local Sunlight"
+	quest.2E5EFE9B8FD1BDC5.quest_desc: ["Charge an outpost bank from solar panels. Storage bridges the gap between generation and separator use. Other power sources remain valid."]
+	quest.6BB36609A3B47DE1.title: "Supplies to Go Further"
+	quest.6BB36609A3B47DE1.quest_desc: ["Ship or produce rocket fuel at the outpost and refuel for the next leg. The same dispatch store can serve Earth or another body. Check the requirement from your actual departure point each time."]
+	quest.506BA5F3F34BDDE6.title: "Crush the Harvest"
+	quest.506BA5F3F34BDDE6.quest_desc: ["Build a Mekanism crusher. It does more than crush ore: turning crops into biofuel makes your fields a chemical supplier."]
+	quest.2EACD5B2B0E49D90.title: "Split the Water"
+	quest.2EACD5B2B0E49D90.quest_desc: ["Build an electrolytic separator. Hydrogen and oxygen leave through different outlets. The first reaction uses hydrogen, but oxygen has another customer below."]
+	quest.4A5B569489A9DDB5.title: "Gas Routes"
+	quest.4A5B569489A9DDB5.quest_desc: ["Prepare pressurized tubes and a configurator. Gas uses pressurized tubes; liquids use mechanical pipes. Pointing the same way does not make them interchangeable."]
+	quest.4891F16F43644996.title: "Retire the Bucket"
+	quest.4891F16F43644996.quest_desc: ["Supply water with an electric pump. Replace the bucket shift beside a thirsty reactor with equipment. Other continuous water supplies are valid too."]
+	quest.600B2BCA7FA731B7.title: "Two Gas Outlets"
+	quest.600B2BCA7FA731B7.quest_desc: ["Split water, send hydrogen to the first reactor and store oxygen separately. When oxygen fills up, expand storage or configure excess dumping while needed."]
+	task.788270AE361D246E.title: "Confirm: separate hydrogen supply from oxygen storage or excess dumping"
+	quest.576C853ACF2FB3BF.title: "Three Inputs"
+	quest.576C853ACF2FB3BF.quest_desc: ["Prepare a pressurized reaction chamber and separate solid, fluid and gas input faces. Biofuel, water and hydrogen meet in this machine."]
+	quest.4B077430CB76FBD5.title: "The Harvest Splits"
+	quest.4B077430CB76FBD5.quest_desc: ["React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish."]
+	quest.2E5CE7D25ECB4BDB.title: "Keep the Substrate"
+	quest.2E5CE7D25ECB4BDB.quest_desc: ["Recover substrate into a separate chest and feed the second reactor’s solid input. This outlet is a returning feed line, not a waste chute."]
+	quest.6EDFBE4B787F55FA.title: "Gas into Liquid"
+	quest.6EDFBE4B787F55FA.quest_desc: ["Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Check the operating direction first."]
+	quest.0FD43E635DFD00F6.title: "Liquid Ethylene"
+	quest.0FD43E635DFD00F6.quest_desc: ["Condense ethylene and collect a bucket of the liquid. Use fluid transport after the condensentrator: the name stayed, the state changed."]
+	quest.2FB69DFE25A5A65C.title: "Mark the Lines"
+	quest.2FB69DFE25A5A65C.quest_desc: ["Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful."]
+	quest.44D599C4FE8B54A2.title: "Module Stock"
+	quest.44D599C4FE8B54A2.quest_desc: ["Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production."]
+	quest.7C0EA3857F67DABF.title: "Rotation to FE"
+	quest.7C0EA3857F67DABF.quest_desc: ["Connect a windmill to a kinetic dynamo to produce FE. If another FE generator already powers your factory, keep using it."]
+	quest.7B4A890FAE138EEC.title: "River Power"
+	quest.7B4A890FAE138EEC.quest_desc: ["Connect an IE water wheel to a kinetic dynamo. This is separate from Create shaft power. Flowing water fuels this starter source."]
+	quest.096899AA35E29A95.title: "Wire the Route"
+	quest.096899AA35E29A95.quest_desc: ["Connect a source and consumer with LV connectors and copper wire. Relays support the route between them. Keep the workshop walkway clear of live wire."]
+	quest.041729D691B49CFF.title: "A Power Reserve"
+	quest.041729D691B49CFF.quest_desc: ["Place an LV capacitor and configure its input and output faces. Stored power can bridge a short peak; it cannot cover a permanent generation deficit."]
+	quest.38D11241ABEF85D0.title: "The First Order"
+	quest.38D11241ABEF85D0.quest_desc: ["Choose a power source and press a steel plate in the IE metal press. Completing one order exposes which link—source, distribution or machine—is still missing."]
+	quest.025D182448BAB477.title: "Read the Meter"
+	quest.025D182448BAB477.quest_desc: ["Use the voltmeter to inspect transfer loss and stored energy. Before adding machines, distinguish a weak source from a constrained route."]
+	quest.001583FFFBCFBD45.title: "Print Together"
+	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press and inscriber from the same supply. If stored energy keeps falling while both steel plates and processor prints emerge, reduce simultaneous work or expand generation."]
+	quest.5424E2CB7F1AA84F.title: "Isolate a Branch"
+	quest.5424E2CB7F1AA84F.quest_desc: ["Isolate the press branch with an IE breaker switch while another machine keeps working. You can now service one workshop without stopping the whole factory."]
+	quest.35DE6C36DF6756BA.title: "A Fuel Harvest"
+	quest.35DE6C36DF6756BA.quest_desc: ["Reserve food and replanting stock, then harvest a fuel allotment. Compare squeezer and fermenter yields to choose inputs that fit your fields."]
+	task.1F329D2C096C3D22.title: "Confirm: harvest oil and ethanol feedstock while reserving food and replanting stock"
+	quest.3BB12E3204CDC5DC.title: "Squeeze the Seeds"
+	quest.3BB12E3204CDC5DC.quest_desc: ["Form the IE squeezer. Seeds enter and plant oil leaves this first fuel workshop. Plan the input inventory separately from the fluid outlet."]
+	quest.581EDA26290CFAF9.title: "Ferment the Crop"
+	quest.581EDA26290CFAF9.quest_desc: ["Form the IE fermenter to turn compatible crops into ethanol. Keep its harvest separate from the squeezer’s orders."]
+	quest.7321431ACA799C21.title: "Fields into Power"
+	quest.7321431ACA799C21.quest_desc: ["Form the diesel generator and supply biodiesel. It must also pay the power bill of the works that make its fuel."]
+	quest.175BA3CC69EF71E0.title: "Net Power"
+	quest.175BA3CC69EF71E0.quest_desc: ["Keep the squeezer, fermenter and refinery running while the press takes a steel-plate order. Watch whether fuel and energy reserves recover. What reaches the factory matters more than the generator’s headline output."]
+	quest.754BC1CD84F600B0.title: "Heavy Metal"
+	quest.754BC1CD84F600B0.quest_desc: ["Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal."]
+	quest.60A9C021C1CAFBDE.title: "Launch Again"
+	quest.60A9C021C1CAFBDE.quest_desc: ["Place nine launch pads in a 3×3 square and put the rocket on the activated centre. A recovered rocket can use the same structure again. If the centre is inactive, check the arrangement first."]
+	quest.20E45D7592A541EB.title: "Wear, Do Not Pack"
+	quest.20E45D7592A541EB.quest_desc: [
+		"Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach."
+		""
+		"A suit packed in a bag is still only luggage in space. Make wearing it and checking its oxygen a habit before departure."
+	]
+	quest.59E79844FDEAC5B8.title: "Air from Water"
+	quest.59E79844FDEAC5B8.quest_desc: ["Prepare a Stellaris water separator. Water and power produce liquid oxygen and hydrogen. This charging system is distinct from Mekanism’s gaseous oxygen."]
+	quest.724F15C5CE6AAEE9.title: "Spare Oxygen"
+	quest.724F15C5CE6AAEE9.quest_desc: ["Fill a large oxygen tank for your supplies. Hold the filled tank and sneak-use it to transfer oxygen into the chestplate you are wearing. Leaving it in your bag does not refill the suit automatically."]
+	task.09C43F2AB77F4A0F.title: "Confirm: fill a reserve oxygen tank"
+	quest.640CD51CD7DA49E4.title: "The Right Oil"
+	quest.640CD51CD7DA49E4.quest_desc: ["Obtain Stellaris oil. Check the refinery input instead of mixing similarly named fluids. A fuel works starts where its actual feedstock is available."]
+	quest.7943A8163F4EC7DF.title: "Two Refinery Outlets"
+	quest.7943A8163F4EC7DF.quest_desc: ["Supply Stellaris oil and power to the refinery. Rocket fuel and diesel are independent outputs: one can keep filling when the other is full. Add separate storage if you want to recover the diesel."]
+	quest.332DA8F9102F1F3F.title: "The Other Tank"
+	quest.332DA8F9102F1F3F.quest_desc: ["Recover diesel into separate storage. It is not fuel for the basic rocket. Until you have a compatible customer, you may skip recovery without stopping rocket-fuel production."]
+	quest.78125FDC9541509F.title: "Build the Furnace"
+	quest.78125FDC9541509F.quest_desc: ["Build a blast furnace from blast bricks and form it with the Engineer’s Hammer. Steel needs a different sort of heat from a quick furnace smelt."]
+	quest.6FE59791FF428B2B.title: "Carbon Makes Steel"
+	quest.6FE59791FF428B2B.quest_desc: ["Turn iron into steel in the blast furnace. Charcoal can bootstrap it; coke works too. Leave room for slag as well as iron and fuel."]
+	quest.052A48487567F8ED.title: "Two Products"
+	quest.052A48487567F8ED.quest_desc: ["Process coal in a coke oven for coke. Creosote appears alongside it; keep the liquid outlet clear for the next batch."]
+	quest.3A55FE106D221046.title: "The Slag Outlet"
+	quest.3A55FE106D221046.quest_desc: ["Collect slag separately. Emptying only the steel output misses another reason production stops. Slag also has a future in concrete."]
+	quest.49C5BB5184E15FA4.title: "Flatten the Steel"
+	quest.49C5BB5184E15FA4.quest_desc: ["Make steel plates. The Engineer’s Hammer is enough to start; the press below is an investment in taking that recurring order off your hands."]
+	quest.73BC44EABA29047D.title: "Press the Steel"
+	quest.73BC44EABA29047D.quest_desc: ["Build the IE metal press and fit a plate mold. Power it and press steel: supplying the stock and forming it are now separate jobs."]
+	task.0C37A60C918F1FBC.title: "Confirm: fit the plate mold and press steel"
+	quest.23020D6B5DFA4982.title: "Heat on the Grid"
+	quest.23020D6B5DFA4982.quest_desc: ["Fit and power a preheater on the improved blast furnace. Faster steelmaking brings a new customer to the grid; build the furnace first."]
+	quest.3B031C21E6AD9A99.title: "A Red Crystal"
+	quest.3B031C21E6AD9A99.quest_desc: ["Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next."]
+	quest.435BAE011D3B5614.title: "Polish the Quartz"
+	quest.435BAE011D3B5614.quest_desc: ["Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer."]
+	quest.1A6CF54C335FC90A.title: "Bring the Heat"
+	quest.1A6CF54C335FC90A.quest_desc: ["Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration."]
+	quest.5AD1E265F1000D51.title: "Copper Meets Zinc"
+	quest.5AD1E265F1000D51.quest_desc: ["Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel."]
+	quest.2B1B04C351D558F8.title: "Five Passes"
+	quest.2B1B04C351D558F8.quest_desc: ["Deploy a small cog, large cog and iron nugget onto a gold sheet, repeating the sequence five times. Return unfinished work; remove completed mechanisms and failed results."]
+	quest.447CA743B970DB65.title: "The Reject Lane"
+	quest.447CA743B970DB65.quest_desc: ["Filter completed precision mechanisms with brass funnels and collect other results separately. Plumbing an 80% success recipe as if it were 100% will eventually stop the line."]
+	task.1432E7816EF19A26.title: "Confirm: separate precision mechanisms and failed results into different stores"
+	quest.1EB7FC5B1BDD25B5.title: "Clock Out When Full"
+	quest.1EB7FC5B1BDD25B5.quest_desc: ["Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full."]
+	task.2E965F096EA08FCE.title: "Confirm: restart after a shipment and stop at the upper stock limit"
 }

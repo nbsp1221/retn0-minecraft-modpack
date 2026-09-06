@@ -11,28 +11,14 @@ chapter:
   icon:
     id: mekanismgenerators:fission_reactor_casing
   title:
-    ko_kr: 8 · 원자로를 멈추는 법
-    en_us: 8 · Stopping a Reactor
+    ko_kr: 8 · 원자로를 발전소로
+    en_us: 8 · From Reactor to Power Plant
   description:
-    ko_kr: 왼쪽은 연료, 오른쪽은 냉각·폐기물·정지입니다. 가운데의 첫 운전 뒤에는 임무 전원과 발전이 갈라집니다.
-    en_us: Fuel on the left; cooling, waste and shutdown on the right. First operation splits into mission material and power recovery.
+    ko_kr: 왼쪽 연료선과 오른쪽 냉각·폐기물·정지가 첫 가동에서 만납니다. 아래에서는 폐기물을 임무 전원으로, 증기를 전력으로 회수합니다.
+    en_us: Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into mission power and steam into electricity.
   default_quest_shape: square
   quests:
-  - key: fuel_chemistry
-    position:
-    - -5
-    - -4
-    title:
-      ko_kr: 우라늄이 배관으로
-      en_us: Uranium into the Pipes
-    icon:
-      id: mekanism:chemical_oxidizer
-    description:
-      ko_kr:
-      - 우라늄을 농축해 옐로케이크로 만들고 산화기에서 산화 우라늄으로 바꾸세요. 아직 원자로에 넣을 연료는 아닙니다. 다음 주입기에서 불화수소를 기다리는 한쪽 원료입니다.
-      en_us:
-      - Enrich uranium into yellowcake, then oxidize it into uranium oxide. This is not reactor fuel yet. It is one feed waiting for hydrogen fluoride at the next infuser.
-    dependencies: []
+  - key: yellowcake
     tasks:
     - key: mekanism_yellow_cake_uranium
       type: item
@@ -41,26 +27,68 @@ chapter:
           id: mekanism:yellow_cake_uranium
           count: 1
         count: 1
+    description:
+      ko_kr:
+      - 우라늄을 농축해 옐로 케이크를 만드세요. 아직 원자로 연료는 아닙니다. 고체 광물이 이제 화학 설비로 넘어갑니다.
+      en_us:
+      - Enrich uranium into yellow cake. It is not reactor fuel yet; the solid mineral is about to enter the chemical works.
+    title:
+      ko_kr: 우라늄 농축
+      en_us: Concentrate Uranium
+    position:
+    - -6
+    - -4
+    id: 0D93BCC413802125
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: mekanism:yellow_cake_uranium
+    rewards: []
+  - key: fuel_chemistry
+    position:
+    - -6
+    - -2
+    title:
+      ko_kr: 고체가 배관으로
+      en_us: Solid into Gas
+    icon:
+      id: mekanism:chemical_oxidizer
+    description:
+      ko_kr:
+      - 화학 산화기에서 옐로 케이크를 산화 우라늄으로 바꾸세요. 기체 출구를 다음 혼합 공정에 연결합니다.
+      en_us:
+      - Oxidize yellow cake into uranium oxide in a chemical oxidizer. Connect its gas outlet to the next blending process.
+    dependencies:
+    - quest: yellowcake
+    tasks:
+    - key: mekanism_chemical_oxidizer
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_oxidizer
+          count: 1
+        count: 1
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 옐로케이크를 산화 우라늄으로 전환'
-        en_us: 'Confirm: convert yellowcake into uranium oxide'
+        ko_kr: '직접 확인: 옐로 케이크에서 산화 우라늄 생산'
+        en_us: 'Confirm: produce uranium oxide from yellow cake'
     rewards: []
     shape: square
-    size: 1.0
-    id: 297C64061FE975E2
+    size: 1
+    id: 5C6478715DD540C8
   - key: fluoride_feed
     position:
-    - -1
+    - -3
     - -4
     title:
-      ko_kr: 첫 불화수소는 작게
-      en_us: Start with a Little Fluoride
+      ko_kr: 작게 시작하는 HF
+      en_us: Start with HF
     icon:
       id: mekanism:chemical_dissolution_chamber
     shape: square
-    size: 1.0
+    size: 1
     description:
       ko_kr:
       - 용해 챔버에 형석과 황산을 공급해 불화수소를 만드세요. 첫 소량은 화학 물질 슬롯에 황을 직접 넣어 시작할 수 있습니다. 아래의 별도 황산 공장은 반복 수요가 생길 때 투자하세요. 작은 탱크부터 채워도 다음 공정은 시작됩니다.
@@ -85,37 +113,45 @@ chapter:
     rewards: []
   - key: fuel_blending
     position:
-    - -3
-    - -1
+    - -4
+    - 0
     title:
-      ko_kr: 육불화 우라늄의 합류
-      en_us: The UF₆ Join
+      ko_kr: 육불화 우라늄
+      en_us: Uranium Hexafluoride
     icon:
       id: mekanism:chemical_infuser
     shape: square
-    size: 1.0
+    size: 1
     description:
       ko_kr:
-      - 산화 우라늄과 불화수소를 화학 주입기로 합쳐 육불화 우라늄을 만드세요. 어느 입력이 끊겨도 여기서 먼저 알 수 있도록 두 공급 상태를 보이게 두세요.
+      - 화학 주입기에서 산화 우라늄과 불화수소를 합치세요. 두 원료를 따로 생산해도 마지막 연료선은 둘을 함께 기다립니다.
       en_us:
-      - Combine uranium oxide and hydrofluoric acid into uranium hexafluoride. Keep both input levels visible so an upstream shortage shows up here.
+      - Combine uranium oxide and hydrofluoric acid in a chemical infuser. The two feeds can be made independently, but the fuel line waits for both.
     dependencies:
     - quest: fuel_chemistry
     - quest: fluoride_feed
     tasks:
-    - key: commission
+    - key: mekanism_chemical_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_infuser
+          count: 1
+        count: 1
+    - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 두 입력으로 육불화 우라늄 생산'
-        en_us: 'Confirm: produce uranium hexafluoride from both feeds'
+        ko_kr: '직접 확인: 두 기체를 합쳐 육불화 우라늄 생산'
+        en_us: 'Confirm: combine the two gases into uranium hexafluoride'
     rewards: []
+    id: 37A5B2E1F13F667A
   - key: fissile_fuel
     position:
-    - -3
+    - -4
     - 2
     title:
-      ko_kr: 핵연료가 나오는 끝
-      en_us: Fissile Fuel Out
+      ko_kr: 원심분리의 끝
+      en_us: Fissile Fuel
     icon:
       id: mekanism:isotopic_centrifuge
     description:
@@ -139,24 +175,24 @@ chapter:
         ko_kr: '직접 확인: 핵분열성 연료 생산과 공급 차단 시험'
         en_us: 'Confirm: produce fissile fuel and test supply isolation'
     rewards: []
-    shape: square
-    size: 1.0
+    shape: hexagon
+    size: 1.25
   - key: reactor_shell
     position:
-    - 5
+    - 2
     - -4
     title:
-      ko_kr: 아직 차가운 원자로
-      en_us: A Reactor, Still Cold
+      ko_kr: 차가운 원자로
+      en_us: A Cold Reactor
     icon:
       id: mekanismgenerators:fission_reactor_casing
     description:
       ko_kr:
-      - 핵분열 원자로의 케이싱·연료 집합체·제어봉·포트를 조립하고 구조 인식을 확인하세요. 아직 켜지 않습니다. 냉각과 폐기물, 정지 회로는 별도 작업입니다.
+      - 케이싱으로 원자로 외벽을 계획하고 조립하세요. 연료 집합체 위에는 제어봉이 옵니다. 지금은 연료를 넣지 말고 구조 인식부터 마칩니다.
       en_us:
-      - Assemble the reactor casing, fuel assemblies, control rods and ports; confirm the multiblock forms. Leave it off. Cooling, waste and shutdown are separate jobs.
+      - Plan and build the casing shell. Control rods go above fuel assemblies. Leave fuel out for now and finish structural validation first.
     tasks:
-    - key: fission_reactor_casing
+    - key: mekanismgenerators_fission_reactor_casing
       type: item
       fields:
         item:
@@ -166,25 +202,63 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 정지 상태에서 구조 인식'
-        en_us: 'Confirm: form the reactor while inactive'
-    shape: hexagon
-    size: 1.55
+        ko_kr: '직접 확인: 연료 없이 원자로 구조 인식'
+        en_us: 'Confirm: form a recognized reactor with no fuel inserted'
+    shape: square
+    size: 1
+    rewards: []
+    id: 1583E07FE8C68E12
+    dependencies:
+    - quest: fuel_assembly
+  - key: fuel_assembly
+    tasks:
+    - key: mekanismgenerators_fission_fuel_assembly
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fission_fuel_assembly
+          count: 1
+        count: 1
+    - key: mekanismgenerators_control_rod_assembly
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:control_rod_assembly
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 연료 집합체와 제어봉 집합체를 준비하세요. 내부 배치는 출력과 냉각이 감당할 규모에서 시작합니다. 빈 공간을 모두 연료로 채울 필요는 없습니다.
+      en_us:
+      - Prepare fuel and control rod assemblies. Start with an internal layout that cooling can support. Every empty space need not become fuel.
+    title:
+      ko_kr: 열이 생길 자리
+      en_us: The Fuel Columns
+    position:
+    - 0
+    - -5
+    id: 0E5DEFD565F9C487
+    dependencies:
+    - quest: digital_chemistry.elite_circuit
+    shape: square
+    size: 1
+    icon:
+      id: mekanismgenerators:fission_fuel_assembly
     rewards: []
   - key: cooling
     position:
-    - 2
-    - -1
+    - 0
+    - -2
     title:
-      ko_kr: 열이 나갈 자리
-      en_us: Somewhere for the Heat
+      ko_kr: 열을 나르는 물
+      en_us: Water Takes the Heat
     icon:
       id: mekanismgenerators:fission_reactor_port
     description:
       ko_kr:
-      - 냉각 공급과 가열된 냉각제의 출구를 연결하세요. 첫 수냉식 운전은 물 공급과 증기 배출을 함께 준비합니다. 다른 냉각 방식을 쓴다면 그 방식의 열 배출 설비까지 연결하세요.
+      - 입출력 포트에 물 공급과 증기 출구를 연결하세요. 연료를 넣기 전에 냉각수가 채워지고 출력이 막히지 않는지 확인합니다.
       en_us:
-      - Connect coolant supply and the heated-coolant outlet. A first water-cooled run needs both water input and steam output. Other cooling methods need their matching heat-removal equipment.
+      - Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear.
     dependencies:
     - quest: reactor_shell
     tasks:
@@ -202,90 +276,96 @@ chapter:
         en_us: 'Confirm: connect coolant supply and steam discharge'
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
   - key: waste_system
     position:
-    - 8
-    - -1
+    - 4
+    - -2
     title:
-      ko_kr: 버릴 수 없는 출구
-      en_us: An Outlet You Cannot Discard
+      ko_kr: 폐기물의 출구
+      en_us: Contain the Waste
     icon:
       id: mekanism:radioactive_waste_barrel
     description:
       ko_kr:
-      - 원자로 폐기물 포트를 밀폐된 배관과 방사성 폐기물 통에 연결하세요. 내용물이 든 배관과 통은 해체하지 마세요. 방호복은 권장 장비이며 밀폐와 원격 조작을 대신하지 않습니다.
+      - 방사성 폐기물을 가압 튜브로 폐기물 통에 연결하세요. 차 있는 설비를 철거하면 방사능이 새어 나올 수 있습니다. 방호복은 냉각이나 안전한 저장을 대신하지 않습니다.
       en_us:
-      - Connect the waste port to sealed piping and radioactive waste barrels. Do not dismantle radioactive contents. Recommended hazmat equipment does not replace containment and remote operation.
+      - Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
     dependencies:
     - quest: reactor_shell
     tasks:
-    - key: part_1
+    - key: mekanism_radioactive_waste_barrel
       type: item
       fields:
         item:
           id: mekanism:radioactive_waste_barrel
           count: 1
         count: 1
-    - key: protection_mask
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 폐기물 포트를 안전한 저장 설비에 연결'
+        en_us: 'Confirm: connect the waste port to safe storage'
+    rewards: []
+    shape: square
+    size: 1
+    id: 6A3D878BC73BBF35
+  - key: hazmat
+    tasks:
+    - key: mekanism_hazmat_mask
       type: item
       fields:
         item:
           id: mekanism:hazmat_mask
           count: 1
         count: 1
-        optional_task: true
-      title:
-        ko_kr: 권장 장비 · 방호복
-        en_us: Recommended equipment · hazmat protection
-    - key: protection_gown
+    - key: mekanism_hazmat_gown
       type: item
       fields:
         item:
           id: mekanism:hazmat_gown
           count: 1
         count: 1
-        optional_task: true
-      title:
-        ko_kr: 권장 장비 · 방호복
-        en_us: Recommended equipment · hazmat protection
-    - key: protection_pants
+    - key: mekanism_hazmat_pants
       type: item
       fields:
         item:
           id: mekanism:hazmat_pants
           count: 1
         count: 1
-        optional_task: true
-      title:
-        ko_kr: 권장 장비 · 방호복
-        en_us: Recommended equipment · hazmat protection
-    - key: protection_boots
+    - key: mekanism_hazmat_boots
       type: item
       fields:
         item:
           id: mekanism:hazmat_boots
           count: 1
         count: 1
-        optional_task: true
-      title:
-        ko_kr: 권장 장비 · 방호복
-        en_us: Recommended equipment · hazmat protection
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 밀폐된 폐기물 경로 연결'
-        en_us: 'Confirm: connect a sealed waste route'
+    description:
+      ko_kr:
+      - 방호복 네 부위를 준비하고 방사성 설비 작업 전에 착용하세요. 사고 뒤에 옷장을 찾으러 뛰는 계획은 좋지 않습니다.
+      en_us:
+      - Prepare all four hazmat pieces and wear them before working around radioactive equipment. Running for the wardrobe after an accident is a poor plan.
+    title:
+      ko_kr: 바꿔 입을 작업복
+      en_us: Dress for the Job
+    position:
+    - 7
+    - -2
+    id: 1F708145F5676140
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: mekanism:hazmat_mask
     rewards: []
-    shape: square
-    size: 1.0
   - key: scram
     position:
-    - 5
     - 2
+    - 0
     title:
-      ko_kr: 정지부터 인수 시험
-      en_us: Test the Stop First
+      ko_kr: 정지부터 시험하다
+      en_us: Test the Stop
     icon:
       id: mekanismgenerators:fission_reactor_logic_adapter
     description:
@@ -310,16 +390,16 @@ chapter:
         ko_kr: '직접 확인: 외부 신호와 이상 조건의 정지 연결을 가동 전에 시험'
         en_us: 'Confirm: test external and fault-condition shutdown paths before operation'
     rewards: []
-    shape: square
-    size: 1.0
+    shape: hexagon
+    size: 1.25
     id: 0BD0293AC6217712
   - key: first_burn
     position:
-    - 1
-    - 5
+    - 0
+    - 2
     title:
-      ko_kr: 작게 켜고 정상 종료
-      en_us: A Small Run, a Clean Stop
+      ko_kr: 첫 가동은 작게
+      en_us: A Small First Burn
     icon:
       id: mekanismgenerators:fission_fuel_assembly
     description:
@@ -337,54 +417,62 @@ chapter:
         ko_kr: '직접 확인: 낮은 연소율에서 안정 상태와 정상 정지 확인'
         en_us: 'Confirm: verify stable low-rate operation and a normal shutdown'
     rewards:
-    - key: commissioning_cooked_beef
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:cooked_beef
+          id: minecraft:painting
           count: 1
-        count: 4
+        count: 2
     shape: hexagon
-    size: 1.55
+    size: 1.25
   - key: waste_separation
     position:
     - -2
-    - 8
+    - 4
     title:
-      ko_kr: 폐기물의 다음 공정
-      en_us: Waste Has Another Process
+      ko_kr: 폐기물의 다음 일
+      en_us: Separate the Waste
     icon:
       id: mekanism:isotopic_centrifuge
     description:
       ko_kr:
-      - 핵폐기물을 원심분리해 플루토늄을 만드세요. 이 배관도 방사성입니다. 연료 생산용 원심분리기와 공급 방향을 혼동하지 않게 구분하세요.
+      - 별도의 동위원소 원심분리기로 핵폐기물을 플루토늄으로 처리하세요. 연료용 원심분리기와 배관을 섞지 않습니다. 같은 기계라도 맡은 물질이 다릅니다.
       en_us:
-      - Centrifuge nuclear waste into plutonium. This line is radioactive too; distinguish it from the centrifuge producing reactor fuel.
+      - Use a separate isotopic centrifuge to process nuclear waste into plutonium. Keep its pipes separate from fuel separation. The machine is familiar; its contents are not.
     tasks:
+    - key: mekanism_isotopic_centrifuge
+      type: item
+      fields:
+        item:
+          id: mekanism:isotopic_centrifuge
+          count: 1
+        count: 1
     - key: operate
       type: checkmark
       title:
         ko_kr: '직접 확인: 핵폐기물에서 플루토늄 생산'
-        en_us: 'Confirm: produce plutonium from nuclear waste'
+        en_us: 'Confirm: process nuclear waste into plutonium'
     shape: square
-    size: 1.0
+    size: 1
     dependencies:
     - quest: first_burn
     rewards: []
+    id: 1B98291124E4626D
   - key: plutonium
     position:
     - -2
-    - 11
+    - 6
     title:
-      ko_kr: 플루토늄, 출구까지
-      en_us: Plutonium, Contained
+      ko_kr: 기수의 임무 전원
+      en_us: Mission Power
     icon:
       id: mekanism:pellet_plutonium
     description:
       ko_kr:
-      - 플루토늄·물·형석을 가압 반응시켜 펠릿을 만드세요. 반응기의 사용 후 핵폐기물 출구를 보관망에 연결하고 실제 배출을 확인합니다. 로켓 기수의 재료가 나왔습니다. 유용한 쪽만 가져가도 책임이 끝나는 공정은 아닙니다.
+      - 가압 반응기에 플루토늄·물·형석 가루를 넣어 펠릿을 만드세요. 함께 나오는 사용 후 폐기물의 출구도 연결합니다. 이 펠릿은 로켓 기수의 차폐된 임무 전원에 쓰입니다.
       en_us:
-      - React plutonium, water and fluorite into pellets. Connect the spent nuclear waste output to containment and verify it actually leaves the reactor. The rocket nose now has its material. Taking the useful output does not finish the job.
+      - React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power.
     dependencies:
     - quest: waste_separation
     tasks:
@@ -401,67 +489,193 @@ chapter:
         ko_kr: '직접 확인: 펠릿 생산 중 사용 후 핵폐기물을 보관망으로 배출'
         en_us: 'Confirm: route spent nuclear waste into containment during pellet production'
     rewards:
-    - key: commissioning_painting
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:painting
+          id: minecraft:glow_item_frame
+          count: 1
+        count: 2
+    shape: hexagon
+    size: 1.25
+    id: 4E082107AFC9817F
+  - key: turbine_rotor
+    tasks:
+    - key: mekanismgenerators_turbine_rotor
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:turbine_rotor
           count: 1
         count: 1
-    shape: hexagon
-    size: 1.55
-    id: 4E082107AFC9817F
+    - key: mekanismgenerators_turbine_blade
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:turbine_blade
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 터빈 로터와 날개를 준비하세요. 증기가 이 회전체에 일을 시킵니다. 높이와 날개 수를 정한 뒤 외벽 크기를 맞추세요.
+      en_us:
+      - Prepare turbine rotors and blades. Steam does its work on this rotating assembly. Choose its height and blades before sizing the shell.
+    title:
+      ko_kr: 증기가 돌릴 축
+      en_us: The Steam Rotor
+    position:
+    - 2
+    - 4
+    id: 6243E809006DEDBC
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: mekanismgenerators:turbine_rotor
+    rewards: []
+  - key: turbine_coils
+    tasks:
+    - key: mekanismgenerators_electromagnetic_coil
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:electromagnetic_coil
+          count: 1
+        count: 1
+    - key: mekanismgenerators_rotational_complex
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:rotational_complex
+          count: 1
+        count: 1
+    - key: mekanism_pressure_disperser
+      type: item
+      fields:
+        item:
+          id: mekanism:pressure_disperser
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 중앙 로터 위에 회전 복합체를 놓고, 같은 높이의 나머지 내부를 압력 분산기로 채우세요. 코일은 복합체 바로 위에서 시작해 서로 이어 놓습니다. 분산기 층이나 코일 연결이 빠지면 구조가 완성되지 않습니다.
+      en_us:
+      - Place the rotational complex above the central rotor and fill the remaining interior at that height with pressure dispersers. Start the connected coil cluster directly above the complex. A missing disperser plane or disconnected coil prevents formation.
+    title:
+      ko_kr: 회전에서 전기로
+      en_us: Recover the Power
+    position:
+    - 4.5
+    - 4
+    id: 1821A7FCBB104AC0
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: mekanismgenerators:electromagnetic_coil
+    rewards: []
+  - key: condenser
+    tasks:
+    - key: mekanismgenerators_saturating_condenser
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:saturating_condenser
+          count: 1
+        count: 1
+    - key: mekanismgenerators_turbine_vent
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:turbine_vent
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 포화 응축기와 터빈 통풍구를 준비하세요. 발전 뒤 회수한 물을 냉각 계통으로 되돌리되 최초 충수와 부족분 공급은 따로 남깁니다.
+      en_us:
+      - Prepare saturating condensers and turbine vents. Return recovered water to cooling, while retaining a separate supply for initial filling and shortfalls.
+    title:
+      ko_kr: 증기가 다시 물로
+      en_us: Return the Water
+    position:
+    - 7
+    - 4
+    id: 3B3ED155D0B9AFB8
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: mekanismgenerators:saturating_condenser
+    rewards: []
   - key: turbine
     position:
-    - 5
-    - 8
+    - 4.5
+    - 6
     title:
-      ko_kr: 열을 전기로 돌려받기
-      en_us: Recover the Heat as Power
+      ko_kr: 증기 계통 가동
+      en_us: Commission Steam
     icon:
       id: mekanismgenerators:turbine_casing
     description:
       ko_kr:
-      - 원자로의 열에서 얻은 증기로 터빈을 돌리고 응축수를 반환하세요. 터빈을 정지했을 때 열 배출까지 막히지 않도록 구성합니다.
+      - EMI의 JEMM 터빈 계산기에서 치수·재료량·출력을 확인하세요. 아래는 로터·날개, 복합체와 분산기 층 위는 코일·응축기입니다. 밸브로 증기를 넣고 전력을 꺼내며, 위쪽 외벽의 통풍구에서 응축수를 회수합니다.
+      - 구조를 인식시킨 뒤 원자로 증기를 연결해 전력 출력과 응축수 반환을 시험하세요. 증기 출구가 막히면 냉각에도 영향을 줍니다. 원자로를 올리기 전에 물이 돌아오는 길부터 확인합시다.
       en_us:
-      - Run a turbine on steam from reactor heat and return condensed water. Ensure stopping the turbine does not block heat removal.
+      - Use the JEMM turbine calculator in EMI to check dimensions, material costs and output. Rotor and blades go below; coils and condensers go above the complex and disperser plane. Valves accept steam and export power; vents in the upper outer walls return condensate.
+      - Form the structure, then connect reactor steam and test power output and condensate return. A blocked steam outlet can affect cooling. Check the water’s way home before increasing the reactor rate.
     dependencies:
+    - quest: turbine_rotor
+    - quest: turbine_coils
+    - quest: condenser
     - quest: first_burn
+      control_points:
+      - - 0
+        - 6
+      - - 3
+        - 6
     tasks:
-    - key: part_1
+    - key: mekanismgenerators_turbine_casing
       type: item
       fields:
         item:
           id: mekanismgenerators:turbine_casing
           count: 1
         count: 1
-    - key: commission
+    - key: mekanismgenerators_turbine_valve
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:turbine_valve
+          count: 1
+        count: 1
+    - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 터빈 가동과 응축수 반환'
-        en_us: 'Confirm: run the turbine and return condensate'
+        ko_kr: '직접 확인: 터빈 구조 인식 후 증기 발전과 물 반환'
+        en_us: 'Confirm: form the turbine, generate from steam and return water'
     rewards: []
-    shape: circle
-    size: 0.85
+    shape: hexagon
+    size: 1.25
     optional: true
+    id: 0EF8057A4ED3B070
   - key: nuclear_online
     position:
-    - 5
-    - 11
+    - 4.5
+    - 8
     title:
-      ko_kr: 원자로에서 발전소로
-      en_us: From Reactor to Power Station
+      ko_kr: 기계가 쉬어도
+      en_us: When Loads Stop
     icon:
       id: mekanismgenerators:turbine_casing
     description:
       ko_kr:
-      - 터빈의 전기를 실제 공장 부하에 보내고 냉각수와 증기 순환을 확인하세요. 부하를 끊어도 저장고·터빈·원자로가 어떻게 반응하는지 관찰합니다.
-      - ''
-      - 플루토늄 생산과 발전소 확장은 목적이 다릅니다. 로켓용 펠릿을 먼저 얻고 여기의 대규모 전력 회수는 나중에 완성해도 됩니다. 폐열 처리와 폐기물 관리는 작은 운전에서도 필요합니다.
+      - 실제 공장 부하를 끄고 저장고가 차는 동안 증기·냉각수·원자로 상태를 보세요. 출력이 막히면 가동률을 내리거나 정지해야 합니다. 최대 출력보다 안전한 다음 교대가 먼저입니다.
       en_us:
-      - Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops.
-      - ''
-      - Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even a small operation still needs heat and waste handling.
+      - Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output.
     dependencies:
     - quest: turbine
     tasks:
@@ -471,36 +685,37 @@ chapter:
         ko_kr: '직접 확인: 실제 공장 부하와 무부하에서 증기·냉각수 흐름 확인'
         en_us: 'Confirm: check steam and coolant flow with and without factory load'
     rewards:
-    - key: commissioning_lantern
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:lantern
+          id: minecraft:cake
           count: 1
-        count: 8
-    shape: hexagon
-    size: 1.55
+        count: 1
+    shape: circle
+    size: 0.8
     optional: true
   - key: polonium
     position:
-    - 8
-    - 5
+    - -5
+    - 6
     title:
-      ko_kr: 햇빛으로 갈라지는 길
-      en_us: A Branch That Needs Sunlight
+      ko_kr: 햇빛이 여는 공방
+      en_us: The Sunlit Branch
     icon:
       id: mekanism:pellet_polonium
     description:
       ko_kr:
-      - 선택적으로 태양 중성자 활성화기로 핵폐기물을 폴로늄으로 바꾸고 펠릿을 만드세요. 햇빛 조건과 별도의 사용 후 핵폐기물 출구를 확인하세요.
-      - ''
-      - 이 경로는 Mekanism의 추가 고급 설비로 이어집니다. 첫 로켓에는 플루토늄 경로로 충분하며 야간을 억지로 기다릴 필요는 없습니다.
+      - 태양 중성자 활성화기로 폐기물을 폴로늄으로 바꾸고 반응기에서 펠릿을 만드세요. 낮과 하늘 조건을 고려합니다. 로켓 기수의 플루토늄과는 다른 장비 공방의 주문입니다.
       en_us:
-      - Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
-      - ''
-      - This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate.
+      - Use a solar neutron activator to turn waste into polonium, then react it into pellets. Account for daylight and sky access. This feeds an equipment workshop distinct from the rocket nose’s plutonium order.
     dependencies:
     - quest: first_burn
+      control_points:
+      - - -5
+        - 2
+      - - -5
+        - 5
     tasks:
     - key: part_1
       type: item
@@ -512,38 +727,77 @@ chapter:
     rewards: []
     optional: true
     shape: circle
-    size: 0.85
+    size: 0.8
+  - key: equipment_shop
+    tasks:
+    - key: mekanism_modification_station
+      type: item
+      fields:
+        item:
+          id: mekanism:modification_station
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 폴로늄과 HDPE로 개조대를 만드세요. 실제로 쓸 장비와 모듈을 골라 장착하는 작업장입니다. 고급 재료를 모두 모으는 목록으로 만들 필요는 없습니다.
+      en_us:
+      - Build a modification station from polonium and HDPE. This is a workshop for fitting equipment and modules you choose to use, not a list of every expensive material.
+    title:
+      ko_kr: 첨단 장비 공방
+      en_us: The Equipment Shop
+    position:
+    - -5
+    - 8
+    id: 2468073BAFCEC5CF
+    dependencies:
+    - quest: polonium
+    - quest: polymer_chemistry.polymer
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: mekanism:modification_station
+    rewards: []
   - key: sulfur_dioxide
     position:
     - -8
-    - 3
+    - 0
     title:
-      ko_kr: 산을 계속 쓸 때
-      en_us: When Acid Becomes a Regular
+      ko_kr: 황의 다른 경로
+      en_us: Another Sulfur Route
     icon:
       id: mekanism:chemical_oxidizer
     description:
       ko_kr:
-      - 황을 화학 산화기에 넣어 이산화황을 만드세요. 황산 생산선의 첫 단계입니다. 첫 소량은 직접 황 투입으로 건너뛸 수 있습니다.
+      - 화학 산화기로 황 가루를 이산화황으로 만드세요. 황산 공급을 늘릴 선택 경로입니다. 첫 불화수소는 황을 직접 공급하는 부트스트랩으로도 시작할 수 있습니다.
       en_us:
-      - Oxidize sulfur into sulfur dioxide, the first stage of the acid line. Direct sulfur conversion remains available for the initial small batch.
+      - Oxidize sulfur dust into sulfur dioxide. This optional route expands acid supply; the first hydrofluoric acid can still bootstrap from a direct sulfur feed.
     tasks:
+    - key: mekanism_chemical_oxidizer
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_oxidizer
+          count: 1
+        count: 1
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 이산화황 생산'
-        en_us: 'Confirm: produce sulfur dioxide'
+        ko_kr: '직접 확인: 황에서 이산화황 생산'
+        en_us: 'Confirm: oxidize sulfur into sulfur dioxide'
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
     rewards: []
+    id: 750F9F329A71BB89
+    dependencies: []
   - key: sulfur_trioxide
     position:
     - -8
-    - 6
+    - 2
     title:
-      ko_kr: 산소를 더하는 자리
-      en_us: Add Oxygen Here
+      ko_kr: 산소를 더하다
+      en_us: Add Oxygen
     icon:
       id: mekanism:chemical_infuser
     description:
@@ -558,7 +812,7 @@ chapter:
         ko_kr: '직접 확인: 삼산화황 생산'
         en_us: 'Confirm: produce sulfur trioxide'
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
     dependencies:
     - quest: sulfur_dioxide
@@ -567,10 +821,10 @@ chapter:
   - key: acid_line
     position:
     - -8
-    - 9
+    - 4
     title:
-      ko_kr: 증기와 만나 황산으로
-      en_us: Steam Completes the Acid
+      ko_kr: 증기와 만나 황산
+      en_us: Finish the Acid
     icon:
       id: mekanism:chemical_infuser
     description:
@@ -585,30 +839,17 @@ chapter:
         ko_kr: '직접 확인: 수증기와 삼산화황으로 황산을 만들어 용해 챔버에 공급'
         en_us: 'Confirm: make sulfuric acid from vapor and sulfur trioxide and feed dissolution'
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
     dependencies:
     - quest: sulfur_trioxide
     id: 2CCBFAD0CE4643BD
     rewards: []
-  images:
-  - key: acid
-    position:
-    - -8
-    - 1
-    size:
-    - 4
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 선택 · 반복 황산 공급
-      en_us: Optional · recurring acid
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
+  images: []
   quest_links: []
 external_quests:
   digital_chemistry.advanced_controls: 6818BC8C94D85319
+  digital_chemistry.elite_circuit: 56E0505AD69D04BE
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
-  polymer_chemistry.water_and_gases: 765B7D129E774212
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  polymer_chemistry.water_and_gases: 2EACD5B2B0E49D90

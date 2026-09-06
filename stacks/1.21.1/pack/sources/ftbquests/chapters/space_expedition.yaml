@@ -11,20 +11,20 @@ chapter:
   icon:
     id: stellaris:rocket
   title:
-    ko_kr: 9 · 우주선 출하
-    en_us: 9 · Ship a Spacecraft
+    ko_kr: 9 · 공장들이 로켓에서 만난다
+    en_us: 9 · Factories Meet in a Rocket
   description:
-    ko_kr: 가운데 세 부품이 로켓으로 합쳐집니다. 왼쪽은 탑승자, 오른쪽은 연료를 준비하는 병렬 작업입니다.
-    en_us: Three parts meet at the rocket in the centre. Crew preparation on the left and fuel on the right proceed alongside assembly.
+    ko_kr: 가운데 기체 주문, 왼쪽 승무원, 오른쪽 연료를 준비합니다. 어느 공장이 먼저 끝나도 부품함에서 기다릴 수 있습니다.
+    en_us: Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently.
   default_quest_shape: square
   quests:
   - key: mission_order
     position:
     - 0
-    - -4
+    - -5
     title:
-      ko_kr: 공장마다 한 장의 주문서
-      en_us: An Order for Each Workshop
+      ko_kr: 공장마다 주문 한 장
+      en_us: Workshop Orders
     icon:
       id: stellaris:rocket_station
     description:
@@ -47,15 +47,42 @@ chapter:
         count: 1
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
+  - key: heavy_metal
+    tasks:
+    - key: stellaris_heavy_metal_ingot
+      type: item
+      fields:
+        item:
+          id: stellaris:heavy_metal_ingot
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - Stellaris 가열 공정으로 철을 중금속으로 바꾸세요. 엔진과 여러 우주 설비가 이 재료를 씁니다. 실제 금속명이 아닌 이 모드의 재료 이름입니다.
+      en_us:
+      - Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal.
+    title:
+      ko_kr: 철의 다른 이름
+      en_us: Heavy Metal
+    position:
+    - 2
+    - -3
+    id: 754BC1CD84F600B0
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: stellaris:heavy_metal_ingot
+    rewards: []
   - key: airframe
     position:
-    - -3
+    - -2
     - -1
     title:
-      ko_kr: 제철소에서 온 날개
-      en_us: Steelworks Wings
+      ko_kr: 제철소의 날개
+      en_us: Steel Wings
     icon:
       id: stellaris:rocket_fin
     description:
@@ -79,14 +106,14 @@ chapter:
         count: 4
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
   - key: mission_nose
     position:
     - 0
     - -1
     title:
-      ko_kr: 기수 안의 임무 전원
-      en_us: Power in the Nose
+      ko_kr: 기수의 임무 전원
+      en_us: Mission Power
     description:
       ko_kr:
       - 엔지니어링 프로세서와 플루토늄 펠릿을 강철판·납판으로 감싸 기수를 만드세요. 제철소에서 만든 날개와 이곳의 임무 전원이 로켓 작업대에서 만납니다.
@@ -99,7 +126,7 @@ chapter:
     icon:
       id: stellaris:rocket_nose_cone
     shape: square
-    size: 1.0
+    size: 1
     tasks:
     - key: part_2
       type: item
@@ -115,19 +142,20 @@ chapter:
     rewards: []
   - key: engine
     position:
-    - 3
+    - 2
     - -1
     title:
-      ko_kr: 공장들이 만나는 엔진
-      en_us: The Engine Order
+      ko_kr: 시트와 회로의 엔진
+      en_us: The Engine
     icon:
       id: stellaris:rocket_engine
     description:
       ko_kr:
-      - 철을 Stellaris 가열 공정으로 중금속으로 가공하세요. 그 블록에 최종 회로·HDPE 시트·강철 부품을 더해 엔진을 만듭니다. 부품 하나가 모자라면 새 시대가 아니라 앞 공장의 출하함을 찾을 차례입니다.
+      - 중금속 블록·강철 부품에 HDPE 시트와 최종 회로 두 개를 더해 엔진을 만드세요. 앞 공장의 주문을 합친 결과입니다.
       en_us:
-      - Heat iron through the Stellaris process into heavy metal. Combine its block with ultimate circuits, HDPE sheet and steel components for the engine. A missing part sends you back to a supplier’s crate, not into another era.
+      - Combine a heavy-metal block and steel fittings with an HDPE sheet and two ultimate circuits. This engine is the sum of earlier workshop orders.
     dependencies:
+    - quest: heavy_metal
     - quest: polymer_chemistry.polymer
     - quest: digital_chemistry.advanced_controls
     tasks:
@@ -140,15 +168,15 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
     id: 356960627CFA395D
   - key: rocket
     position:
     - 0
-    - 2
+    - 1
     title:
-      ko_kr: 이제 로켓 한 대
-      en_us: One Complete Rocket
+      ko_kr: 공장에서 우주선으로
+      en_us: A Factory-Built Rocket
     icon:
       id: stellaris:rocket
     description:
@@ -169,56 +197,57 @@ chapter:
           count: 1
         count: 1
     rewards:
-    - key: commissioning_cake
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:cake
+          id: minecraft:painting
           count: 1
-        count: 1
+        count: 2
     shape: hexagon
-    size: 1.55
+    size: 1.25
   - key: launch_pad
     position:
     - 0
-    - 5
+    - 3
     title:
       ko_kr: 다음에도 쓸 발사대
-      en_us: A Pad Worth Keeping
+      en_us: Launch Again
     icon:
       id: stellaris:rocket_launch_pad
     description:
       ko_kr:
-      - 발사대를 놓고 로켓을 배치하세요. 회수 뒤 다시 세울 자리와 급유 공간도 남깁니다. 이 공장은 발사 한 번으로 철거할 필요가 없습니다.
+      - 발사대 9개를 3×3으로 놓고 활성화된 중앙에 로켓을 배치하세요. 회수한 로켓도 같은 구조에 다시 세울 수 있습니다. 중앙이 활성화되지 않았다면 배열부터 확인하세요.
       en_us:
-      - Place a launch pad and deploy the rocket. Leave room for refuelling and placing it again after retrieval. This workshop need not close after one launch.
+      - Place nine launch pads in a 3×3 square and put the rocket on the activated centre. A recovered rocket can use the same structure again. If the centre is inactive, check the arrangement first.
     tasks:
-    - key: rocket_launch_pad
+    - key: stellaris_rocket_launch_pad
       type: item
       fields:
         item:
           id: stellaris:rocket_launch_pad
           count: 1
-        count: 1
+        count: 9
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 발사대에 로켓 배치'
-        en_us: 'Confirm: place the rocket on its pad'
+        ko_kr: '직접 확인: 3×3 발사대의 활성화된 중앙에 로켓 배치'
+        en_us: 'Confirm: place the rocket on the activated centre of a 3×3 launchpad'
     shape: square
-    size: 1.0
+    size: 1
     dependencies:
     - quest: rocket
     rewards: []
+    id: 60A9C021C1CAFBDE
   - key: suit
     position:
-    - -7
-    - -4
+    - -6.5
+    - -3
     title:
-      ko_kr: 벗으면 안 되는 작업복
-      en_us: Keep Your Work Clothes On
+      ko_kr: 넣지 말고 입으세요
+      en_us: Wear, Do Not Pack
     icon:
-      id: stellaris:space_suit_chestplate
+      id: stellaris:space_suit_helmet
     description:
       ko_kr:
       - 우주복 네 부위를 준비하세요. 흉갑은 산소를 채운 뒤 착용하고, 예비 산소와 음식·공구를 손에 닿는 곳에 두세요.
@@ -230,28 +259,28 @@ chapter:
       - A suit packed in a bag is still only luggage in space. Make wearing it and checking its oxygen a habit before departure.
     dependencies: []
     tasks:
-    - key: part_1
+    - key: stellaris_space_suit_helmet
       type: item
       fields:
         item:
           id: stellaris:space_suit_helmet
           count: 1
         count: 1
-    - key: part_2
+    - key: stellaris_space_suit_chestplate
       type: item
       fields:
         item:
           id: stellaris:space_suit_chestplate
           count: 1
         count: 1
-    - key: part_3
+    - key: stellaris_space_suit_leggings
       type: item
       fields:
         item:
           id: stellaris:space_suit_leggings
           count: 1
         count: 1
-    - key: part_4
+    - key: stellaris_space_suit_boots
       type: item
       fields:
         item:
@@ -260,52 +289,49 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
+    id: 20E45D7592A541EB
   - key: air_supply
     position:
-    - -7
-    - -1
+    - -4
+    - -3
     title:
-      ko_kr: 흉갑에 들어갈 공기
-      en_us: Air for the Chestplate
+      ko_kr: 물에서 얻는 숨
+      en_us: Air from Water
     icon:
       id: stellaris:water_separator
     description:
       ko_kr:
-      - Stellaris 물 분리기에 물과 전력을 공급하세요. 이 설비는 액체 산소와 수소를 만듭니다. Mekanism의 기체 산소와는 충전 계통이 다릅니다.
+      - Stellaris 물 분리기를 준비하세요. 물과 전력으로 액체 산소·수소를 만듭니다. Mekanism의 기체 산소와는 다른 충전 계통입니다.
       en_us:
-      - Supply water and power to the Stellaris separator. It makes liquid oxygen and hydrogen; this charging system is distinct from Mekanism’s chemical oxygen.
+      - Prepare a Stellaris water separator. Water and power produce liquid oxygen and hydrogen. This charging system is distinct from Mekanism’s gaseous oxygen.
     dependencies: []
     tasks:
-    - key: water_separator
+    - key: stellaris_water_separator
       type: item
       fields:
         item:
           id: stellaris:water_separator
           count: 1
         count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 물 분리기의 두 출력 확인'
-        en_us: 'Confirm: observe both separator outputs'
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
+    id: 59E79844FDEAC5B8
   - key: oxygen_charge
     position:
-    - -7
-    - 2
+    - -5
+    - 0
     title:
-      ko_kr: 입고, 채우고, 확인
-      en_us: Wear It, Fill It, Check It
+      ko_kr: 입고 채우고 확인
+      en_us: Wear, Fill, Check
     icon:
       id: stellaris:space_suit_chestplate
     description:
       ko_kr:
-      - 분리기의 산소 출력 슬롯에서 흉갑을 충전하고 우주복 네 부위를 착용하세요. 수소 출구도 비웁니다. 각 탑승자가 잔량과 보급품을 확인해야 합니다. 팀 퀘스트에 체크했다고 동료의 흉갑까지 채워지지는 않습니다.
+      - 물 분리기의 산소 출력 슬롯에서 흉갑을 충전하고 우주복 네 부위를 착용하세요. 각 탑승자가 실제 산소 잔량을 확인합니다. 팀 퀘스트 완료가 동료의 흉갑까지 채워 주지는 않습니다.
       en_us:
-      - Fill the chestplate in the separator’s oxygen output slot and wear all four suit pieces. Clear the hydrogen outlet too. Each traveller must check oxygen and supplies; a team quest tick does not refill a friend’s suit.
+      - Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Each traveller must check their own oxygen. Team quest completion does not fill a teammate’s chestplate.
     tasks:
     - key: operate
       type: checkmark
@@ -313,31 +339,92 @@ chapter:
         ko_kr: '직접 확인: 각 탑승자의 우주복 착용과 흉갑 산소 충전 확인'
         en_us: 'Confirm: check every traveller’s worn suit and filled chestplate'
     shape: square
-    size: 1.0
+    size: 1
     dependencies:
     - quest: suit
-      control_points:
-      - - -10
-        - -4
-      - - -10
-        - 2
     - quest: air_supply
     id: 4663CB8701618DA2
     rewards: []
+  - key: spare_oxygen
+    tasks:
+    - key: stellaris_big_oxygen_tank
+      type: item
+      fields:
+        item:
+          id: stellaris:big_oxygen_tank
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 예비 산소 탱크 충전'
+        en_us: 'Confirm: fill a reserve oxygen tank'
+    description:
+      ko_kr:
+      - 큰 산소 탱크를 충전해 보급품에 넣으세요. 산소가 든 탱크를 들고 웅크린 채 사용하면 착용한 흉갑으로 옮길 수 있습니다. 가방에 넣어 두기만 하면 자동 충전되지는 않습니다.
+      en_us:
+      - Fill a large oxygen tank for your supplies. Hold the filled tank and sneak-use it to transfer oxygen into the chestplate you are wearing. Leaving it in your bag does not refill the suit automatically.
+    title:
+      ko_kr: 숨 쉴 여유를 따로
+      en_us: Spare Oxygen
+    position:
+    - -7
+    - 2
+    id: 724F15C5CE6AAEE9
+    dependencies:
+    - quest: air_supply
+      control_points:
+      - - -7
+        - -3
+      - - -7
+        - 0
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: stellaris:big_oxygen_tank
+    rewards: []
+  - key: oil_feed
+    tasks:
+    - key: stellaris_oil_bucket
+      type: item
+      fields:
+        item:
+          id: stellaris:oil_bucket
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - Stellaris 원유를 확보하세요. 이름이 비슷한 액체를 섞지 말고 정제기의 입력을 확인합니다. 연료 공장은 실제 원료가 있는 곳에서 시작합니다.
+      en_us:
+      - Obtain Stellaris oil. Check the refinery input instead of mixing similarly named fluids. A fuel works starts where its actual feedstock is available.
+    title:
+      ko_kr: 맞는 원유부터
+      en_us: The Right Oil
+    position:
+    - 5.75
+    - -5
+    id: 640CD51CD7DA49E4
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: stellaris:oil_bucket
+    rewards: []
   - key: refinery
     position:
-    - 7
-    - -4
+    - 5.75
+    - -3
     title:
-      ko_kr: 원유 한 줄, 출구 두 줄
-      en_us: One Oil Feed, Two Outlets
+      ko_kr: 원료 하나 출구 둘
+      en_us: Two Refinery Outlets
     icon:
       id: stellaris:fuel_refinery
     description:
       ko_kr:
-      - Stellaris 원유를 확보해 전력과 함께 연료 정제기에 공급하세요. 로켓 연료와 디젤이 함께 나옵니다. 비슷하게 검은 다른 모드의 액체가 같은 원료는 아닙니다. 출력 탱크를 둘 놓는 데에는 이유가 있습니다.
+      - 연료 정제기에 Stellaris 원유와 전력을 공급하세요. 로켓 연료와 디젤은 독립된 출력입니다. 한쪽이 가득 차도 다른 쪽은 생산되므로, 디젤을 회수하려면 별도 저장고를 연결하세요.
       en_us:
-      - Supply Stellaris oil and power to its fuel refinery. Rocket fuel and diesel emerge together. Another mod’s equally black liquid is not necessarily the same feedstock. There is a reason to leave room for two output tanks.
+      - 'Supply Stellaris oil and power to the refinery. Rocket fuel and diesel are independent outputs: one can keep filling when the other is full. Add separate storage if you want to recover the diesel.'
     tasks:
     - key: stellaris_fuel_refinery
       type: item
@@ -346,30 +433,26 @@ chapter:
           id: stellaris:fuel_refinery
           count: 1
         count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 정제기에 정확한 원유를 공급해 두 출력 생산'
-        en_us: 'Confirm: feed the correct oil to the refinery and produce both outputs'
     shape: square
-    size: 1.0
-    dependencies: []
-    id: 084CEA3986BCD563
+    size: 1
+    dependencies:
+    - quest: oil_feed
+    id: 7943A8163F4EC7DF
     rewards: []
   - key: propellant
     position:
-    - 6
+    - 4.5
     - -1
     title:
-      ko_kr: 로켓이 마실 쪽
+      ko_kr: 로켓 연료
       en_us: Rocket Fuel
     icon:
       id: stellaris:fuel_bucket
     description:
       ko_kr:
-      - 정제기에서 로켓 연료를 꺼내세요. 출력 이름과 장착 엔진의 허용 연료를 맞춥니다. 양동이를 채운 뒤 정제기가 계속 일할 출구 여유도 확인하세요.
+      - 정제기에서 로켓 연료를 꺼내세요. 출력 이름과 장착 엔진의 허용 연료를 맞춥니다. 검은 액체라고 모두 같은 연료는 아닙니다.
       en_us:
-      - Collect rocket fuel from the refinery. Match the output fluid to the installed engine. After filling the bucket, check that the refinery still has outlet space.
+      - Collect rocket fuel from the refinery. Match its name to the installed engine’s accepted fuel. Not every dark liquid belongs in the same tank.
     dependencies:
     - quest: refinery
     tasks:
@@ -382,58 +465,54 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
   - key: diesel_outlet
     position:
-    - 9
+    - 7
     - -1
     title:
-      ko_kr: 옆 탱크도 비워 주세요
+      ko_kr: 옆 탱크도 비우기
       en_us: The Other Tank
     icon:
       id: stellaris:diesel_bucket
     description:
       ko_kr:
-      - 디젤을 별도 저장고로 빼세요. 기본 로켓에는 넣지 않습니다. 호환되는 소비처를 쓰거나 저장 여유를 마련해 연료 출하가 막히지 않게 하세요.
+      - 디젤을 별도 저장고로 회수하세요. 기본 로켓의 연료는 아닙니다. 호환 소비처를 찾기 전에는 회수를 생략해도 로켓 연료 생산은 계속됩니다.
       en_us:
-      - Extract diesel separately; it is not fuel for the basic rocket. Use a compatible consumer or sufficient storage to keep rocket-fuel production moving.
+      - Recover diesel into separate storage. It is not fuel for the basic rocket. Until you have a compatible customer, you may skip recovery without stopping rocket-fuel production.
     tasks:
-    - key: diesel_bucket
+    - key: stellaris_diesel_bucket
       type: item
       fields:
         item:
           id: stellaris:diesel_bucket
           count: 1
         count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 디젤을 별도로 배출'
-        en_us: 'Confirm: extract diesel separately'
-    shape: square
-    size: 1.0
+    shape: circle
+    size: 0.8
     dependencies:
     - quest: refinery
     rewards: []
+    id: 332DA8F9102F1F3F
+    optional: true
   - key: fuel_reserve
     position:
-    - 7
+    - 5.75
     - 2
     title:
-      ko_kr: 한 번 출하한 뒤의 정제소
-      en_us: The Refinery After a Shipment
+      ko_kr: 출발 뒤의 정제소
+      en_us: Refill the Reserve
     icon:
       id: stellaris:fuel_bucket
     shape: circle
-    size: 0.85
+    size: 0.8
     description:
       ko_kr:
-      - 출발용 연료를 꺼낸 뒤 같은 양을 다시 생산하세요. 귀환용 비축분은 따로 남깁니다. 디젤 출구가 찼다면 그쪽부터 비워야 두 번째 출하가 옵니다.
+      - 실제 다음 구간의 연료를 출고한 뒤 비축분을 다시 채우세요. 병목은 원유 공급량과 정제 전력에서 찾습니다. 귀환분을 들고 갈지, 급유할 거점을 둘지는 항로에 맞춰 정하세요.
       en_us:
-      - Take the outbound fuel, then replenish it while keeping the return reserve separate. If diesel blocks the refinery, clear that outlet before expecting another shipment.
+      - Ship fuel for the actual next leg, then replenish the reserve. Look for bottlenecks in oil supply and refinery power. Choose carried return fuel or a refuelling stop to suit the route.
     dependencies:
     - quest: propellant
-    - quest: diesel_outlet
     tasks:
     - key: commission
       type: checkmark
@@ -445,10 +524,10 @@ chapter:
   - key: departure
     position:
     - 0
-    - 8
+    - 5
     title:
       ko_kr: 다음은 여러분의 항로
-      en_us: Choose the Next Route
+      en_us: The Route Is Yours
     icon:
       id: stellaris:rocket
     description:
@@ -463,69 +542,27 @@ chapter:
         ko_kr: '직접 확인: 급유와 출발 장비 확인'
         en_us: 'Confirm: check fuel and departure equipment'
     shape: hexagon
-    size: 1.55
+    size: 1.25
     dependencies:
     - quest: launch_pad
     - quest: propellant
+      control_points:
+      - - 3.5
+        - 2
+      - - 3.5
+        - 5
     - quest: oxygen_charge
-    rewards:
-    - key: commissioning_white_banner
-      type: item
-      fields:
-        item:
-          id: minecraft:white_banner
-          count: 1
-        count: 1
-  images:
-  - key: crew
-    position:
-    - -7
-    - -6
-    size:
-    - 5
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 사람이 쓸 보급
-      en_us: Supplies for people
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
-  - key: parts
-    position:
-    - 0
-    - -6
-    size:
-    - 6
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 세 공장의 조립 주문
-      en_us: Three shops, one assembly
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
-  - key: fuel
-    position:
-    - 7
-    - -6
-    size:
-    - 5
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 엔진이 쓸 보급
-      en_us: Supplies for the engine
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
+      control_points:
+      - - -5
+        - 5
+      - - -2
+        - 5
+    rewards: []
+  images: []
   quest_links: []
 external_quests:
   digital_chemistry.advanced_controls: 6818BC8C94D85319
   digital_chemistry.engineering_processor: 626F84F86D345A0A
   nuclear_operations.plutonium: 4E082107AFC9817F
   polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  steel_and_power.metal_press: 147780A85F09F9C3
+  steel_and_power.metal_press: 73BC44EABA29047D

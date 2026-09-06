@@ -1,84 +1,109 @@
 schema_version: 1
 chapter: freight_network
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Neither railway grants permission to build a rocket.
 external_quests: {}
 quests:
 - key: route_survey
-  goal: Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building a rocket.
-  purpose: Find the Customer First — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  goal: Choose a recurring cargo and a receiving works, such as alloy feed or fuel crops. Rails can be beautiful curves; for this project, they also refill an empty store.
+  purpose: Choose the Customer
   prerequisites: []
   optional: true
   proof: 'Confirm: A Destination before a Track'
-  reward_role: The useful output or choice is its own reward.
-- key: local_train
-  goal: Build Create stations and a train, then travel between two stops. Test stopping and turning with an empty train first. One driver is enough cargo for this test; loading comes after the station work below.
-  purpose: A Shuttle That Can Run — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: tracks
+  goal: Lay Create track and plan how the train will turn or reverse. Preparing an empty-train route first keeps loading problems separate.
+  purpose: Between Two Stops
   prerequisites: []
   optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: local_train
+  goal: Build Create stations and a train, then travel between two stops. Test stopping and turning with an empty train first. One driver is enough cargo for this test; loading comes after the station work below.
+  purpose: An Empty Train First
+  prerequisites:
+  - tracks
+  optional: true
   proof: 'item observation; Confirm: run a train between two stops and back'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: loading_depot
   goal: Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave when its waiting condition is satisfied.
-  purpose: Arrival Is Half a Delivery — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: Unload to Storage
   prerequisites:
   - local_train
   optional: true
   proof: 'item observation; Confirm: loading, waiting and unloading on the branch line'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: schedule
+  goal: Make a schedule and assign it to the train. Waiting conditions let loading work determine when it leaves.
+  purpose: On Schedule
+  prerequisites:
+  - local_train
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: cargo_customer
-  goal: Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time.
-  purpose: Materials on a Schedule — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  goal: Load feedstock at the depot and unload automatically into the receiving works. Follow it into an actual machine and recover the next product. Arrival alone is not delivery.
+  purpose: Cargo into Products
   prerequisites:
   - loading_depot
+  - schedule
   optional: true
-  proof: 'item observation; Confirm: supply a customer machine with automatically scheduled cargo'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  proof: 'Confirm: process feedstock delivered by the scheduled train into a real product'
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: rail_workshop
   goal: Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer.
-  purpose: The Rail Workshop — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: The Railway Workshop
   prerequisites: []
   optional: true
   proof: item observation; item observation
-  reward_role: The useful output or choice is its own reward.
-- key: rolling_and_casting
-  goal: Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
-  purpose: Cast, Roll, Finish — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: casting_shop
+  goal: Form the IR casting facility from its manual and cast parts for your chosen vehicle. Check the model’s actual bill of materials first.
+  purpose: Cast the Train Parts
   prerequisites:
   - rail_workshop
   optional: true
-  proof: 'item observation; item observation; Confirm: Cast, Roll and Finish'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: cast a part for the chosen vehicle in the IR casting facility'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: rolling_and_casting
+  goal: Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project.
+  purpose: Roll the Rail Stock
+  prerequisites:
+  - rail_workshop
+  optional: true
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: commission_train
   goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
-  purpose: Build What Will Carry It — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: Build the Train
   prerequisites:
   - rail_workshop
   optional: true
   proof: 'item observation; Confirm: A Locomotive Is Not a Delivery'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: mainline
   goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
-  purpose: A Freight Route — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: Lay the Mainline
   prerequisites:
   - rolling_and_casting
   optional: true
   proof: 'item observation; Confirm: A Route for the Load'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: freight_service
   goal: Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
-  purpose: First Delivery to the Works — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: The First Delivery
   prerequisites:
   - mainline
   - commission_train
   optional: true
   proof: 'Confirm: This Load Builds the Next Factory'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: return_load
   goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
-  purpose: Make the Return Trip Count — Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+  purpose: A Return Load
   prerequisites:
   - commission_train
   optional: true
   proof: 'Confirm: a return load is received and used'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.

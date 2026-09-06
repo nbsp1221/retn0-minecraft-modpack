@@ -12,6 +12,7 @@ import argparse
 import importlib.util
 import json
 import sys
+import zipfile
 from collections import Counter
 from pathlib import Path
 
@@ -64,6 +65,9 @@ def validate_player_routes(authored: dict) -> int:
         ("factory_network.cpu", {"digital_chemistry.engineering_processor"}, "1k CPU without engineering processor"),
         ("factory_network.return_path", {"factory_network.autocrafting"}, "external processing without a molecular assembler"),
         ("freight_network.commission_train", {"freight_network.mainline"}, "rolling stock before a finished mainline"),
+        ("space_expedition.fuel_reserve", {"space_expedition.diesel_outlet"}, "independent refinery outputs"),
+        ("digital_chemistry.printed_silicon", {"digital_chemistry.silicon"}, "alternate silicon supply"),
+        ("planetary_logistics.outpost_refuel", {"planetary_logistics.outpost_power", "planetary_logistics.home"}, "portable refuelling without a powered outpost"),
     ]
     optional = {name for name, quest in quests.items() if quest.get("optional", False)}
     railway = {name for name in quests if name.startswith("freight_network.")}
@@ -85,7 +89,7 @@ def validate_player_routes(authored: dict) -> int:
     assert not available("planetary_logistics.home", set(destinations)), "homecoming completes before departure"
     return len(cases) + 3
 
-def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
+def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | None = None) -> dict:
     sources = pack / "sources/ftbquests"
     authored = {
         p.stem: yaml.safe_load(p.read_text())
@@ -147,6 +151,38 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
     }
     recorded_edges = {(child, parent) for child, entries in reasons.items() for parent, reason in entries.items() if reason.strip()}
     assert actual_edges == recorded_edges, "dependency reasons must cover exactly the implemented main graph"
+
+    # Formed IE multiblocks exist in the registry but are not inventory goals.
+    # Exact IE advancements observe forming these structures with the hammer.
+    formed_only = {"immersiveengineering:" + name for name in (
+        "squeezer", "fermenter", "diesel_generator", "metal_press", "refinery")}
+    for chapter, doc in authored.items():
+        if chapter in {"twilight_expedition", "bounty_hunter"}:
+            continue
+        for quest in doc["chapter"]["quests"]:
+            for task in quest["tasks"]:
+                reference = task.get("fields", {}).get("item", {})
+                assert not (task["type"] == "item" and isinstance(reference, dict)
+                            and reference.get("id") in formed_only), f"unobtainable formed multiblock item task: {chapter}.{quest['key']}"
+
+    advancement_checks = 0
+    if mods:
+        advancements = set()
+        archives = [*mods.glob("*.jar"),
+                    *mods.parent.glob("libraries/net/minecraft/server/**/*-extra.jar")]
+        for jar in archives:
+            with zipfile.ZipFile(jar) as archive:
+                advancements.update(name for name in archive.namelist()
+                                    if name.startswith("data/") and "/advancement/" in name and name.endswith(".json"))
+        advancements.update(str(path.relative_to(pack / "kubejs"))
+                            for path in (pack / "kubejs/data").glob("*/advancement/**/*.json"))
+        for chapter, doc in authored.items():
+            for quest in doc["chapter"]["quests"]:
+                for task in quest["tasks"]:
+                    if task["type"] == "advancement":
+                        namespace, path = task["fields"]["advancement"].split(":", 1)
+                        assert f"data/{namespace}/advancement/{path}.json" in advancements, f"unknown advancement: {chapter}.{quest['key']}"
+                        advancement_checks += 1
 
     resource_checks = 0
     if runtime:
@@ -220,7 +256,7 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
         assert separator["ingredient"]["amount"] == 5
         assert {r["id"]: r["amount"] for r in separator["results"]} == {
             "stellaris:hydrogen": 10, "stellaris:oxygen": 5}
-    return {"campaign_quests": semantic_count, "explained_dependencies": len(actual_edges), "player_route_checks": route_checks, "external_references": sum(len(m.external_quests) for m in models.values()), "runtime_resource_checks": resource_checks, "runtime_recipe_handoffs": recipe_checks}
+    return {"campaign_quests": semantic_count, "explained_dependencies": len(actual_edges), "player_route_checks": route_checks, "external_references": sum(len(m.external_quests) for m in models.values()), "runtime_resource_checks": resource_checks, "advancement_resource_checks": advancement_checks, "runtime_recipe_handoffs": recipe_checks}
 
 
 if __name__ == "__main__":
@@ -228,5 +264,6 @@ if __name__ == "__main__":
     parser.add_argument("--pack", type=Path, required=True)
     parser.add_argument("--runtime", type=Path)
     parser.add_argument("--graph", type=Path)
+    parser.add_argument("--mods", type=Path, help="exact installed JAR directory for advancement references")
     args = parser.parse_args()
-    print(json.dumps(validate(args.pack, args.runtime, args.graph), indent=2))
+    print(json.dumps(validate(args.pack, args.runtime, args.graph, args.mods), indent=2))

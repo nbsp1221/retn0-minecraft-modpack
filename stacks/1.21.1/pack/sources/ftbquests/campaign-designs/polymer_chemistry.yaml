@@ -1,83 +1,140 @@
 schema_version: 1
 chapter: polymer_chemistry
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait.
 external_quests:
+  digital_chemistry.advanced_controls: 6818BC8C94D85319
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
 quests:
-- key: biofuel
-  goal: Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI.
-  purpose: Another Customer for the Fields — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
-  prerequisites: []
+- key: crusher
+  goal: 'Build a Mekanism crusher. It does more than crush ore: turning crops into biofuel makes your fields a chemical supplier.'
+  purpose: Crush the Harvest
+  prerequisites:
+  - digital_chemistry.machine_platform
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: biofuel
+  goal: Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI.
+  purpose: Biofuel
+  prerequisites:
+  - crusher
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: water_and_gases
-  goal: Supply water and power to the separator for hydrogen and oxygen. Hydrogen feeds the first reaction; oxygen feeds HDPE. A full tank on the other side can stop the gas you need. This installation has two outlets to watch.
-  purpose: Even If You Only Need H₂ — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  goal: Build an electrolytic separator. Hydrogen and oxygen leave through different outlets. The first reaction uses hydrogen, but oxygen has another customer below.
+  purpose: Split the Water
   prerequisites:
   - digital_chemistry.infusion
   optional: false
-  proof: 'item observation; Confirm: produce hydrogen and oxygen from water and separate both outputs'
-  reward_role: The useful output or choice is its own reward.
-- key: ethylene
-  goal: React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish.
-  purpose: A Harvest for Chemistry — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: chemical_transport
+  goal: Prepare pressurized tubes and a configurator. Gas uses pressurized tubes; liquids use mechanical pipes. Pointing the same way does not make them interchangeable.
+  purpose: Gas Routes
+  prerequisites: []
+  optional: true
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: water_pump
+  goal: Supply water with an electric pump. Replace the bucket shift beside a thirsty reactor with equipment. Other continuous water supplies are valid too.
+  purpose: Retire the Bucket
+  prerequisites: []
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: gas_outlets
+  goal: Split water, send hydrogen to the first reactor and store oxygen separately. When oxygen fills up, expand storage or configure excess dumping while needed.
+  purpose: Two Gas Outlets
   prerequisites:
-  - biofuel
   - water_and_gases
+  optional: false
+  proof: 'item observation; Confirm: separate hydrogen supply from oxygen storage or excess dumping'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: reaction_chamber
+  goal: Prepare a pressurized reaction chamber and separate solid, fluid and gas input faces. Biofuel, water and hydrogen meet in this machine.
+  purpose: Three Inputs
+  prerequisites:
   - digital_chemistry.machine_platform
   optional: false
-  proof: 'item observation; Confirm: produce ethylene and substrate together'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: ethylene
+  goal: React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish.
+  purpose: The Harvest Splits
+  prerequisites:
+  - biofuel
+  - gas_outlets
+  - reaction_chamber
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: substrate_buffer
-  goal: Collect substrate for the next reactor. Keep the solid outlet clear so a full buffer does not stop ethylene production.
-  purpose: Keep the Substrate — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  goal: Recover substrate into a separate chest and feed the second reactor’s solid input. This outlet is a returning feed line, not a waste chute.
+  purpose: Keep the Substrate
   prerequisites:
   - ethylene
   optional: false
-  proof: 'item observation; Confirm: connect substrate recovery'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: recover first-reactor substrate into the second reactor input'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: condensentrator
+  goal: Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Check the operating direction first.
+  purpose: Gas into Liquid
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: liquid_ethene
-  goal: Set the rotary condensentrator to gas-to-fluid mode and liquefy ethylene. Use fluid transport on the output; the shared name does not make the pipes interchangeable.
-  purpose: This Time, Liquid Ethylene — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  goal: 'Condense ethylene and collect a bucket of the liquid. Use fluid transport after the condensentrator: the name stayed, the state changed.'
+  purpose: Liquid Ethylene
   prerequisites:
   - ethylene
+  - condensentrator
   optional: false
-  proof: 'Confirm: produce liquid ethylene'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: hdpe_pellet
   goal: React substrate, liquid ethylene and oxygen into HDPE pellets. Both outputs of the first reaction reunite with the oxygen saved earlier. Seeing which input runs short tells you where the upstream works need to grow.
-  purpose: The Two Outputs Reunite — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  purpose: Three Flows Meet
   prerequisites:
   - substrate_buffer
   - liquid_ethene
-  - water_and_gases
+  - gas_outlets
   optional: false
   proof: item observation
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: polymer
   goal: Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber. The neighbouring rod order uses the same pellet stock.
-  purpose: HDPE for the Engine — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  purpose: Sheets for Engines
   prerequisites:
   - hdpe_pellet
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: pellet_customer
-  goal: 'An optional order: make HDPE rods for building or further crafting. A second pellet customer changes how you divide the intermediate stock.'
-  purpose: Pellets into Rods — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
-  prerequisites:
-  - hdpe_pellet
-  optional: true
-  proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: polymer_supply
-  goal: Send sheets to the engine workshop, then let production resume. Check where a full substrate store or oxygen outlet stops the line; clear the outlet and restart this non-radioactive process. A factory that recovers is more useful than one fast reactor.
-  purpose: The Reactor After Collection — Crops meet electrolysis at the first reaction. Substrate and ethylene split, then reunite with oxygen as HDPE.
+  goal: Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick.
+  purpose: Ship and Refill
   prerequisites:
   - polymer
   optional: true
   proof: 'Confirm: collect sheets, clear a backed-up output and resume production'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: plastic_workshop
+  goal: Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful.
+  purpose: Mark the Lines
+  prerequisites:
+  - polymer
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: module_stock
+  goal: Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
+  purpose: Module Stock
+  prerequisites:
+  - polymer
+  - digital_chemistry.advanced_controls
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.

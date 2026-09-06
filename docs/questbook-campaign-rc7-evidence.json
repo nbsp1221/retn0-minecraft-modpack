@@ -1,0 +1,3109 @@
+{
+  "schema_version": 1,
+  "pack_version": "0.2.0-rc7",
+  "baseline_commit": "3d21405ad3d110c926e198dc1fea6d45c58dc90f",
+  "pack_files": [
+    {
+      "path": "stacks/1.21.1/pack/pack.toml",
+      "sha256": "3ae21e2bc7e153c7c2310d43fe86dd06c364d0319992acf826e689efab756bb8",
+      "bytes": 283
+    },
+    {
+      "path": "stacks/1.21.1/pack/index.toml",
+      "sha256": "4b25fc471ef0a56a6c3a1915557c5f8a405f3a0808ab0d39cf82c01242170749",
+      "bytes": 53449
+    },
+    {
+      "path": "stacks/1.21.1/pack/config/bcc-common.toml",
+      "sha256": "bb903d636ef1641f9ef281ed5079354000e6ea9157d6c80b233328d25072b62f",
+      "bytes": 394
+    }
+  ],
+  "authored_sources": {
+    "campaign-designs/campaign_briefing.yaml": "4d41f88e82e3f2f4233d8a295f98fcdec2e35f2110291fbd8967a31885bb2981",
+    "campaign-designs/create_ore_beneficiation.yaml": "076ecd7726fb63024adef3f8c83f886d2b2741f799e4a14c234e65a17aaf2ef5",
+    "campaign-designs/digital_chemistry.yaml": "be5c4f2696078067bbdc071db11fa4f72a1c578228e8c9c2623b80635d71dec7",
+    "campaign-designs/factory_network.yaml": "3ca7fb1583ebaa7738cf17d952854226e3917596176af8c5a72f36f216a3c16e",
+    "campaign-designs/freight_network.yaml": "aa044f6614e8e3deef1543fda12460a1b51359df22cfa60d14740fdfb7da91e8",
+    "campaign-designs/manual_metallurgy.yaml": "3b537b5fba358291e7c41258525eef61017065fc575a076348cbe5a776bef5e1",
+    "campaign-designs/nuclear_operations.yaml": "a28f5ead7268b24f1a65bb378b1ea8658491a11535f447881892fa9dca656b5b",
+    "campaign-designs/planetary_logistics.yaml": "02fa6a1ba1142a8f6e2d8c50fa98e5465a268049b7aa1653d87ac742b097bbf5",
+    "campaign-designs/polymer_chemistry.yaml": "e2cf39388cae53127454434f1fe1ee7f31fe19c0618c3d358c775c1e3747f2d2",
+    "campaign-designs/power_grid.yaml": "82404985e2ced8344251370c02ecc365d44630ba2772ca92a14c88d263771a5c",
+    "campaign-designs/space_expedition.yaml": "f5c71b616d94301e95069f6a83e8d7ec14b43ffd3a2586ab4c3f973c982b689e",
+    "campaign-designs/steel_and_power.yaml": "35ea7c4d8e58b490fb5d9c39066ea2aa48097f571342e58e466844bea40b3d64",
+    "chapters/bounty_hunter.yaml": "e5ab7d6fd15b2658fd14cfae298abfc06e4bd04f90032f259b8141422fed80f5",
+    "chapters/campaign_briefing.yaml": "aeb0446147acd51f19bfc96a208a623d5f5cb88845116d6bccedf0013d793195",
+    "chapters/create_ore_beneficiation.yaml": "78b12ac939351bff339ad6b7679e0069dae50b1b8020c220458e10a75fd407f8",
+    "chapters/digital_chemistry.yaml": "4b97ff4eb5dbe50277ade2f1f683442de5485e1237771f0e5180edff1e1e3895",
+    "chapters/factory_network.yaml": "f92b530690a8ce98c16ceb606b3c928fdbc9e9f95f850a0298c845afbaa07fd2",
+    "chapters/freight_network.yaml": "671b2e16d242cc461fe7e55f922a86f195c013ccdb0beb9fe4c94b7239ac5269",
+    "chapters/manual_metallurgy.yaml": "54514e021fbc076ca78a2c64e21a41ff5c37d400b3c73514f34adf37e1992db0",
+    "chapters/nuclear_operations.yaml": "56ecadb30c097ae546022590535e72f60c1f21182ce119268a7d0f19b6e8a6fa",
+    "chapters/planetary_logistics.yaml": "39d589a2c974374ad97833fe0503fd1464e27d0a0cd18d0fd443afcb74e0f715",
+    "chapters/polymer_chemistry.yaml": "afb51eb3dbb605128172afa1d12b95d9926a985c6eb6817a361b42a40880a727",
+    "chapters/power_grid.yaml": "9e2ea1db624e694bbc23cd0ba9d48bc5378a7f986d3fcfe004aab757762057f0",
+    "chapters/space_expedition.yaml": "5692d38ca3ba2fa87c444c2e65559fe467d950a43a8fa1ea3a4eb6d8f3f47170",
+    "chapters/steel_and_power.yaml": "4fdd7f208ab8ef49b3e42448ea1b1300b31d958be3560a7c5f0779c2384e4cd7",
+    "chapters/twilight_expedition.yaml": "ec527bdfc338c0ba77fbc156f800aa1c7124373471f5d72ad028cfa1084622bb",
+    "dependency-evidence.yaml": "660aeaf2a19dcf4ee74a97e96f2bf9701d3589f4e8385234758060b857d051c2",
+    "designs/bounty_hunter.yaml": "b043fcbc2f2ba0532479f061c4c8b1609d7be4945f77bc3926f78098a8efc6be",
+    "designs/twilight_expedition.yaml": "6dc9ecce2b3771f5636bf36dfb31e59e4f44402c5ad8579094ce0dc57a7537f9"
+  },
+  "installed_quest_files": {
+    "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+    "chapters/00_campaign_briefing.snbt": "9bd8510dc2d5d8a59dde331298c5b36676584b8d022419916d3f4455e3b6a631",
+    "chapters/01_manual_metallurgy.snbt": "e459847607e40c5ff9a4f1aaf609dfd186582a3bffebe8e939e7c62e754d4ca8",
+    "chapters/02_create_ore_beneficiation.snbt": "0c3dc0d997ffeb8fa4bd84889f96352889be4ffde6ddcfa019ce86ce3b3902be",
+    "chapters/03_steel_and_power.snbt": "ca0f2e1dc54877a40cfc20775ad339157f045893ad2e8ec4b00ddbc4b697a66a",
+    "chapters/04_freight_network.snbt": "295936869caa9e9326c5e62f266bca52cdb027400d9d1b24bab845ede7cb3bd7",
+    "chapters/04_power_grid.snbt": "ecaffdc38798bc9ab5ef6d973622ec32b53f1978f07b819aa5969a2d0ab66b42",
+    "chapters/05_digital_chemistry.snbt": "751c7f97a01fd2d2041e08b8e1c1556f17bd2445962b16c3f3f77c630dc12dee",
+    "chapters/05b_factory_network.snbt": "e91016b785cbc07770b9f373a0846253b0df815725b75d691aa887551a1b61f7",
+    "chapters/05c_polymer_chemistry.snbt": "e9da38cca5fb26bb86b837d1c6ea510b740840ba1fcebd1dcff5156c28e3349a",
+    "chapters/06_nuclear_operations.snbt": "7ef1d9918df4fed28b6d5447be544d7b7b001aabd8e16c8e6573d53cf5c166fc",
+    "chapters/07_space_expedition.snbt": "7005396921c3716605ec6b76d1eef5b7677bf132db9eeb43d2c2789efd38a0ae",
+    "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+    "chapters/09_planetary_logistics.snbt": "724363cdef773311859a919146458b4dbb1e36336825cd40bc95d144068d63ed",
+    "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+    "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+    "lang/en_us.snbt": "c86c6ab6543d62cc06ddc630ac1d80259c9b56f2bb2a2c95809769332591ad4e",
+    "lang/ko_kr.snbt": "7f223afa405546bd80ee0d0476c642264a84a48eb4f5da52905fdbd9232662a0"
+  },
+  "distribution": {
+    "path": ".cache/questbook-rc7/retn0-1.21.1-0.2.0-rc7.mrpack",
+    "sha256": "562f4dbb07ff95c37273b43a3f2780f49ed45ccb2d81a2f9aec87e1462913e1a",
+    "bytes": 457666607
+  },
+  "integrity": {
+    "errors": [],
+    "warnings": [
+      "potential label overlaps in .cache/questbook-rc7/stage-9/chapters/08_twilight_expedition.snbt: 1"
+    ],
+    "summary": {
+      "parsed_files": 18,
+      "chapters": 14,
+      "quests": 299,
+      "tasks": 415,
+      "rewards": 155,
+      "roots": 63,
+      "max_depth": 21,
+      "runtime_unloadable_ids": 0,
+      "runtime_orphaned_titles": 0,
+      "intended_dependencies": 299,
+      "runtime_loadable_dependencies": 299,
+      "runtime_predicted_roots": 63,
+      "edges": 299,
+      "leaves": 123,
+      "checkmark_only_quests": 26,
+      "checkmark_only_ratio": 0.08695652173913043,
+      "observable_quests": 273,
+      "observable_quest_ratio": 0.9130434782608695,
+      "tasks_per_quest": 1.3879598662207357
+    }
+  },
+  "campaign": {
+    "campaign_quests": 194,
+    "explained_dependencies": 220,
+    "player_route_checks": 34,
+    "external_references": 43,
+    "runtime_resource_checks": 399,
+    "advancement_resource_checks": 8,
+    "runtime_recipe_handoffs": 9
+  },
+  "roundtrip": {
+    "files": 18,
+    "passed": 18,
+    "failed": 0
+  },
+  "tests": {
+    "project": 54,
+    "compiler": 39,
+    "design": 17,
+    "lint": "passed"
+  },
+  "identity": {
+    "retained_quests": 188,
+    "retired_quests": [
+      "003D26889F5ED3CA",
+      "037B0C5E698B7B7F",
+      "03E55EB4AE0575A6",
+      "07E486E077F411FC",
+      "084CEA3986BCD563",
+      "0A620B0C683343FA",
+      "104C0285267851A8",
+      "1134CED5D387ECAA",
+      "121DED029132E060",
+      "128245015967CE51",
+      "1350F7AA52E6D25B",
+      "147780A85F09F9C3",
+      "15D5F251AA06D312",
+      "1928FF198912A249",
+      "1CC496FB74EC07EB",
+      "22CB734D2C0A69D6",
+      "249B407000614968",
+      "25FD9D851B4467BD",
+      "297C64061FE975E2",
+      "2A6AD902B81FBCA5",
+      "2CDD5ED9DDCD84E6",
+      "310D9A41FFFD3413",
+      "35093391BD9A56AE",
+      "3879C3A0D1D7A550",
+      "3B5ADF95423E6744",
+      "3CFD1D0704CBA04E",
+      "3D338C56780B3360",
+      "3F445EA3EFD2F03F",
+      "401490C757C194BE",
+      "42E0227642AA8E0C",
+      "42E11D9EE910899C",
+      "4405CCBB8B0A670D",
+      "4D57A66C789707D1",
+      "4DE6B3BACCAFBE7D",
+      "54E22F25F72AF6D3",
+      "586B05C28A4F59C3",
+      "5F9B6E6F0663FC37",
+      "61ABD360026F30FA",
+      "645014D2E77917C8",
+      "67BE9C9EC6AF5FB0",
+      "6A6714F62960F1FA",
+      "6A8D6542F0CC7376",
+      "6FF85DBCBA20F9F4",
+      "71E8D08D3ADD5184",
+      "72AA5B3B7A5319BA",
+      "746EB0A0C113CDDA",
+      "74E5DC3F724A9736",
+      "75228FD2A105E9BA",
+      "765B7D129E774212",
+      "7AC4D96AAC71F5B8",
+      "7B917F17F5328241",
+      "7C8D90EFC86C3C48",
+      "7D8712ECB1E62F8A",
+      "7DE73AEAF286172D",
+      "7FC739DACD7867A5"
+    ],
+    "new_quests": [
+      "001583FFFBCFBD45",
+      "0213334B3E84A3EB",
+      "025D182448BAB477",
+      "02825EACA86E9160",
+      "041729D691B49CFF",
+      "04220C09F7BDDDDA",
+      "047DB8DDB1B19FC3",
+      "049E319A998AD69B",
+      "052A48487567F8ED",
+      "096899AA35E29A95",
+      "0B0A63EBC41273AD",
+      "0CF29C5B27662791",
+      "0D93BCC413802125",
+      "0E5DEFD565F9C487",
+      "0ED460B0E1A29839",
+      "0EF8057A4ED3B070",
+      "0FD43E635DFD00F6",
+      "102E1C049855B09E",
+      "1062B994F0F9F721",
+      "11CF20F6AED20D42",
+      "15426B839DAB6457",
+      "1583E07FE8C68E12",
+      "175BA3CC69EF71E0",
+      "17AA757A93E937A8",
+      "17F64C12AD890A03",
+      "1821A7FCBB104AC0",
+      "186004E0425F4299",
+      "1A36EDF1D845E6E8",
+      "1A6CF54C335FC90A",
+      "1B98291124E4626D",
+      "1C05086AF6F3898D",
+      "1D89D05377268A55",
+      "1EB7FC5B1BDD25B5",
+      "1F708145F5676140",
+      "20C708E5D217416A",
+      "20E45D7592A541EB",
+      "20EC2F56CDF3EAD2",
+      "219E9190C978A3D0",
+      "23020D6B5DFA4982",
+      "23A7D072D95AA99E",
+      "23C409C9D914987B",
+      "2468073BAFCEC5CF",
+      "277CFEE0957BDCD1",
+      "2AF455C0A75DE36F",
+      "2B1B04C351D558F8",
+      "2C927013590BC9B4",
+      "2E5CE7D25ECB4BDB",
+      "2E5EFE9B8FD1BDC5",
+      "2EA855BA722DCA65",
+      "2EACD5B2B0E49D90",
+      "2FB69DFE25A5A65C",
+      "30C7375E49AF7207",
+      "32B6B6B50876EC90",
+      "332DA8F9102F1F3F",
+      "35DE6C36DF6756BA",
+      "372651B5EC903F55",
+      "37A5B2E1F13F667A",
+      "38D11241ABEF85D0",
+      "3A55FE106D221046",
+      "3B031C21E6AD9A99",
+      "3B3ED155D0B9AFB8",
+      "3BB12E3204CDC5DC",
+      "3DA1C094A943407B",
+      "435BAE011D3B5614",
+      "4388F7DB9BD1609B",
+      "447CA743B970DB65",
+      "44D599C4FE8B54A2",
+      "454015A386C1D496",
+      "4891F16F43644996",
+      "48C226D94620444C",
+      "49C5BB5184E15FA4",
+      "4A0C2DF154EA3504",
+      "4A5B569489A9DDB5",
+      "4B077430CB76FBD5",
+      "506BA5F3F34BDDE6",
+      "53BEE7BFA0E2848B",
+      "5424E2CB7F1AA84F",
+      "5655456B161B167D",
+      "56DAA4504B892C8B",
+      "56E0505AD69D04BE",
+      "576C853ACF2FB3BF",
+      "581EDA26290CFAF9",
+      "59E79844FDEAC5B8",
+      "5AD1E265F1000D51",
+      "5C6478715DD540C8",
+      "5D62F2136316C5A8",
+      "5D847EFB88535B54",
+      "600B2BCA7FA731B7",
+      "60A9C021C1CAFBDE",
+      "6243E809006DEDBC",
+      "640CD51CD7DA49E4",
+      "6A3D878BC73BBF35",
+      "6AE8C4EDEB92E621",
+      "6BB36609A3B47DE1",
+      "6EBE5A0AB44ED5EE",
+      "6EDFBE4B787F55FA",
+      "6F58464F9B0A4C6D",
+      "6FE59791FF428B2B",
+      "724F15C5CE6AAEE9",
+      "72E524495E4FE6FE",
+      "7321431ACA799C21",
+      "73BC44EABA29047D",
+      "750F9F329A71BB89",
+      "754BC1CD84F600B0",
+      "77C260E267FBFDA9",
+      "78125FDC9541509F",
+      "792B9ED15254E945",
+      "7943A8163F4EC7DF",
+      "7B4A890FAE138EEC",
+      "7C0EA3857F67DABF",
+      "7D2C1DC354230E23"
+    ],
+    "stage8_to_final": "Only explicit icon count=1 fields removed; typed content otherwise equal."
+  },
+  "protection": {
+    "protected_chapter_bytes": 2,
+    "protected_locales": [
+      "ko_kr",
+      "en_us"
+    ],
+    "unchanged_gameplay_files": 328
+  },
+  "independent_review": {
+    "verdict": "PASS",
+    "report": {
+      "path": "docs/questbook-campaign-rc7-review.md",
+      "sha256": "e5f5944f8f8c350746324f26b2e22675ddac80478d81df86a32fd8b37aa77f94",
+      "bytes": 9146
+    },
+    "initial_verdict": "REVISE",
+    "closed_findings": [
+      "turbine components and structure",
+      "redundant circuit prints and missing customers",
+      "navigation hierarchy and title overlap",
+      "AE2 shared prerequisite crossings",
+      "turbine valve/vent roles and JEMM calculator scope"
+    ],
+    "stage9_boundary": {
+      "only_icon_count_1_normalization": true,
+      "removed_icon_defaults": 110,
+      "mismatches": []
+    }
+  },
+  "workbench": {
+    "url": "http://localhost:52830/",
+    "label": "retn0 · 0.2.0-rc7",
+    "files_equal": 18,
+    "packs": [
+      "retn0",
+      "rc6",
+      "rc5",
+      "cabin",
+      "statech",
+      "atm10"
+    ],
+    "captures": [
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-campaign_briefing.png",
+        "sha256": "1dc404e544da3e80a0037f8c790f4b172fc192197e14329e801d2d5365faf79d",
+        "bytes": 220368
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-create_ore_beneficiation.png",
+        "sha256": "a03dfc57f6b14689cd55288b5744321f258c7ae325c721c0a3a1c26e298d9ebb",
+        "bytes": 346456
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-digital_chemistry.png",
+        "sha256": "c3fabad69d5b35b4df07310150725135c7891bd0bf7a3003fb568b178c246b81",
+        "bytes": 311645
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-factory_network.png",
+        "sha256": "156492ba740fab1c2033529811da8293bb834685b53c6a0beeedbb73afcc27ef",
+        "bytes": 263826
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-freight_network.png",
+        "sha256": "a6d64457860a73e585f8a0c6b7ee774d4952b69e487e79dea963368826de8f98",
+        "bytes": 281106
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-manual_metallurgy.png",
+        "sha256": "0937329d7126dfc821d205aca7e2fd687048127dcd4c2901d439b4c877d02a6e",
+        "bytes": 261979
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-nuclear_operations.png",
+        "sha256": "0fce965e6dfe9bc9ff004ec16a0128db9db68e9d993ca8db2c869ac6a6fe860c",
+        "bytes": 303572
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-planetary_logistics.png",
+        "sha256": "390bd5192f63cc2906c57fef30157688e71d26f07b21554c5ff2565bccf9d941",
+        "bytes": 282013
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-polymer_chemistry.png",
+        "sha256": "2d9e00c4ded575666624e192e7441bee3203730b05e031937b3d74a6c11b98ce",
+        "bytes": 358375
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-power_grid.png",
+        "sha256": "31ba495b959dc6b07cb7324617e793b3fa19de044d22a3da5496909eee398df8",
+        "bytes": 256584
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-space_expedition.png",
+        "sha256": "3c8f1d2b98be49304d383780e3f1ea47085fd91a216fa8f8391216b8d2b1e928",
+        "bytes": 232383
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/comparison-steel_and_power.png",
+        "sha256": "27182bbd5227ad02e6f329172b3ca26179836dc4a5f4bd9c182a2d5e55c5a4a6",
+        "bytes": 298599
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-campaign_briefing-overview.png",
+        "sha256": "8e4bb9fe5bf06bfbdf08c5b508645595cc6eaac827e88b339f5784c0ebc7ded8",
+        "bytes": 193727
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-campaign_briefing-working.png",
+        "sha256": "b3d358a6707bf8178cae671465fd7800cc6ce5d7ca6a71150d916baab0de9961",
+        "bytes": 230125
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-create_ore_beneficiation-overview.png",
+        "sha256": "cadee827a59a05043cb865331063cf9485257ae28959555f358e3530feadddb9",
+        "bytes": 301772
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-create_ore_beneficiation-working.png",
+        "sha256": "2fdea464e871f29213176237c84d07e579c7c4012e4ac3cd82680f80522a0102",
+        "bytes": 297681
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-digital_chemistry-overview.png",
+        "sha256": "c3b6b4073396de42edf41b07f6f9accf969de30764df9759724ef4065edb96db",
+        "bytes": 259899
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-digital_chemistry-working.png",
+        "sha256": "5dd6f816a74bd0be3ca86dbcd462025614acfb752dd534a91e7f6959f00a37c5",
+        "bytes": 254835
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-factory_network-overview.png",
+        "sha256": "7012900cf69fd80aa34658c7e139a918d5e663147cae0e355fb3541a6fc28382",
+        "bytes": 294252
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-factory_network-working.png",
+        "sha256": "1155628edc0a9b4cf0e00c53b4ee80ee28d9828733056ce5759105877ffbe95b",
+        "bytes": 283487
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-freight_network-overview.png",
+        "sha256": "8b1ab6d2bf2ce68917bd1db039e7390ae457cd52b8cc33537f20f007dda3b540",
+        "bytes": 220719
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-freight_network-working.png",
+        "sha256": "aa5d88506178607398ddaad974e3aa1108a778327dc4417c851fb4a11ae6c7ca",
+        "bytes": 247840
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-manual_metallurgy-overview.png",
+        "sha256": "3d47e25ec11e7bf590abe9750a08515459fec8ef5f10e01da014e5b1f8592771",
+        "bytes": 245635
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-manual_metallurgy-working.png",
+        "sha256": "fa3cd9ea95bbcc73998b049d4cfd478dc4e0dc39c6841ba320a27a168d415cc4",
+        "bytes": 265195
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-nuclear_operations-overview.png",
+        "sha256": "7ef45db2118ebd3f4ab92726692ce7ca02671a09f93e2e42ab3b095319ee4abd",
+        "bytes": 275891
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-nuclear_operations-working.png",
+        "sha256": "69024db316b00c95b67b0a6a8e68fad45b9e7bffc54aefe786faf27594e47493",
+        "bytes": 301565
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-planetary_logistics-overview.png",
+        "sha256": "674f991a3585fd3431883e03c21b3fa7e112743f91ed76b23d15d8d4e7239c3a",
+        "bytes": 225446
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-planetary_logistics-working.png",
+        "sha256": "3e8cbe49bb04ce20a9afcb3d21bc5d696fbbde9a6c25164fc76f6fc02c518100",
+        "bytes": 214652
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-polymer_chemistry-overview.png",
+        "sha256": "ae0d580499e16180b2c15b1ef05567de0db00e45a2c79a56754deaa3e4b98938",
+        "bytes": 242522
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-polymer_chemistry-working.png",
+        "sha256": "9532cfc2995cdd2faafeb5ad3058f7111df0547debcbfd625ff046a48e34cf36",
+        "bytes": 297469
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-power_grid-overview.png",
+        "sha256": "199bf89018d723131a62be1ae5606cf5ebf70b733709f0b1de06f081b4348de0",
+        "bytes": 250872
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-power_grid-working.png",
+        "sha256": "6d6ed5439d91f2adfec2205a67dfae51dc811362319ee0a3b502aabfd1953208",
+        "bytes": 234052
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-space_expedition-overview.png",
+        "sha256": "3c9558576bcfc44aefd87832238f935511e9380971feffc0a1ca2bb6b351d5fa",
+        "bytes": 244532
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-space_expedition-working.png",
+        "sha256": "0969e4d55a61370b5a5b2e313cd973c20521a4be75c18c0b8261e6a28e9936ba",
+        "bytes": 326657
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-steel_and_power-overview.png",
+        "sha256": "0746e1bc5179dde4566651fa44d36f48e2ab9bbe501e230d7cd2d6049fdb8f30",
+        "bytes": 235845
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/en_us-steel_and_power-working.png",
+        "sha256": "921dec4c212033adfd87c526337bd24b82857b1c8a3071265feedc09c945aee9",
+        "bytes": 273670
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/final-entry.png",
+        "sha256": "aa7c06cf5dabd6f5971bc120aaa3ad4ee368547ae81f1ded4df4e473cff59d50",
+        "bytes": 173826
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/final-metrics.png",
+        "sha256": "b126f2fcab30fe6bdd30127b33da70bd6db8308703ed83f4292aad86b474b5f3",
+        "bytes": 285226
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-campaign_briefing-overview.png",
+        "sha256": "228db36efea20b4a13e8fba1546d49d4e824409c616e1b7d2efa6c7fa88df593",
+        "bytes": 173773
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-campaign_briefing-working.png",
+        "sha256": "548b0ca268d3f4fedad4a91b072446142627ad9a7531dac3571e255a3094c19e",
+        "bytes": 202033
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-create_ore_beneficiation-overview.png",
+        "sha256": "ab077365bdd745c5743e535f182b17cf1e27fa43f0fb317cd235738285722a9d",
+        "bytes": 286855
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-create_ore_beneficiation-working.png",
+        "sha256": "455f6dd3fc741cf35ed30816d01e2bcfffb734ac807580a0379fe9ae9f7f55d1",
+        "bytes": 270537
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-digital_chemistry-overview.png",
+        "sha256": "2c32c6ac58200560991056f273a12962aa044ad18887a3f6187769125ce4200a",
+        "bytes": 247021
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-digital_chemistry-working.png",
+        "sha256": "cb82ee34a57c8c7665c42ba32641d32362546f44352a6c200d84bc655ba1e5bf",
+        "bytes": 230953
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-factory_network-overview.png",
+        "sha256": "b3f104a18ef93d4cd39550fe88e6d571b91ed6a04d10ff1d5d777c191c8fc0b7",
+        "bytes": 271824
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-factory_network-working.png",
+        "sha256": "b62bcc889190bbb94a9a3aa3c3088ebec3ad7c4b910fa277ba3eeb3d10a19665",
+        "bytes": 265491
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-freight_network-overview.png",
+        "sha256": "4691f84b6d59bb2b787dd46517277af792cf018f4620206529df6efd0814d9d3",
+        "bytes": 197118
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-freight_network-working.png",
+        "sha256": "221ba2b92679db0dbb5441b585d2615c5b0c47fc740d2c48e0d02404a62f57ce",
+        "bytes": 218388
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-manual_metallurgy-overview.png",
+        "sha256": "ec2c63ec4d875f57fb5c0d587c6c0aac74b3cf6ed3b19c3bd645c9e6c7f73ec3",
+        "bytes": 224067
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-manual_metallurgy-working.png",
+        "sha256": "b481a5be97a3e76890e9b42a278096b44db878919173be67e41211f0818813aa",
+        "bytes": 242160
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-nuclear_operations-overview.png",
+        "sha256": "f7b654d2d646406ca6516b725bd264c024cbf249c77cd189295d545640ec7686",
+        "bytes": 258765
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-nuclear_operations-working.png",
+        "sha256": "8cdd96e5fd2fdbaedd6ff842a0e67bb44a2eec4fb79a9a4001de573f9004dd61",
+        "bytes": 276632
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-planetary_logistics-overview.png",
+        "sha256": "7440fbb5440f2eb29ba074f2d4d0146148704bd2de57f8f3d56da3d4fad1e8f6",
+        "bytes": 205511
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-planetary_logistics-working.png",
+        "sha256": "9e77d71653542fec830aadc55e731e71b7d1e741684a89a6cd788bb808d2046b",
+        "bytes": 190587
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-polymer_chemistry-overview.png",
+        "sha256": "121a3e8804e5ac1d2da191be16e11ce3e59a68d1f67b1d6711e14ff476cb07cf",
+        "bytes": 220069
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-polymer_chemistry-working.png",
+        "sha256": "2c8f3d0cd6eb11f4c622db0b5419832347cb8589b633650fb36e0ad56e4dd0f9",
+        "bytes": 265409
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-power_grid-overview.png",
+        "sha256": "ec8a16c80762da7d8c30ce556efd08d8c4722f8fedb1a76d251cee1e0f56151e",
+        "bytes": 230427
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-power_grid-working.png",
+        "sha256": "365f66b29967dd25a69a13967c93140120ea78a20d1c331f6c3bcfdfb29fcea7",
+        "bytes": 205983
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-space_expedition-overview.png",
+        "sha256": "193485bc7a539832deba165aca3109888f2e338545620d05cd09b43ec38e844a",
+        "bytes": 224331
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-space_expedition-working.png",
+        "sha256": "e13b6ce544ddcaa09e5e698641ad7dd5a876f33e69711b1627927aa1d0755997",
+        "bytes": 304380
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-steel_and_power-overview.png",
+        "sha256": "86f44a228b306343d76863cdd8d0675cb58429da1429def5e49b97e360a2980c",
+        "bytes": 219850
+      },
+      {
+        "path": "/home/retn0/repositories/nbsp1221/modpack-workbench-quest-tools/qa/rc7/ko_kr-steel_and_power-working.png",
+        "sha256": "3654f0f39ebc366c7631444a92dc21d2189dd34e55bde6ae761fe0493c873ae2",
+        "bytes": 240803
+      }
+    ],
+    "parser_sha256": "5765846528b4ddcfa5e68a2faddb7bccb7bece42c832644dbbfe2980e6b998f3"
+  },
+  "comparison_to_rejected_rc6": {
+    "method": "Descriptive comparison and transparent review signals; no aggregate quality score or pass/fail verdict.",
+    "changed": {
+      "current": {
+        "chapters": 12,
+        "quests": 194,
+        "meanQuestsPerChapter": 16.17,
+        "medianQuestsPerChapter": 17.0,
+        "tasks": 266,
+        "tasksPerQuest": 1.371,
+        "meanDescriptionCharacters": {
+          "ko_kr": 88.47,
+          "en_us": 174.53
+        },
+        "internalEdges": 185,
+        "chapterEntries": 55,
+        "components": 31,
+        "medianNeighborGap": 1.563,
+        "medianAlignmentShare": 0.75
+      },
+      "reference": {
+        "chapters": 12,
+        "quests": 138,
+        "meanQuestsPerChapter": 11.5,
+        "medianQuestsPerChapter": 12.0,
+        "tasks": 207,
+        "tasksPerQuest": 1.5,
+        "meanDescriptionCharacters": {
+          "ko_kr": 111.73,
+          "en_us": 216.35
+        },
+        "internalEdges": 123,
+        "chapterEntries": 45,
+        "components": 29,
+        "medianNeighborGap": 2.65,
+        "medianAlignmentShare": 0.6548
+      },
+      "relativeDeltas": {
+        "quests": 0.4058,
+        "meanQuestsPerChapter": 0.4061,
+        "tasksPerQuest": -0.086,
+        "koDescriptionCharacters": -0.2082,
+        "internalEdges": 0.5041,
+        "components": 0.069
+      }
+    },
+    "reviewSignals": [],
+    "flaggedChapters": 5
+  },
+  "role_comparisons": [
+    {
+      "current": "01_manual_metallurgy.snbt",
+      "reference_pack": "cabin",
+      "reference": "metallurgy.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 13,
+          "links": 0,
+          "images": 0,
+          "dependencies": 14,
+          "internalEdges": 14,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.077,
+          "roots": 3,
+          "rootShare": 0.2308,
+          "chapterEntries": 3,
+          "chapterEntryShare": 0.2308,
+          "leaves": 4,
+          "leafShare": 0.3077,
+          "branchNodes": 3,
+          "branchNodeShare": 0.2308,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.2308,
+          "optionalShare": 0.3077,
+          "components": 3,
+          "maxImportedDepth": 5.0
+        },
+        "layout": {
+          "markerCount": 13,
+          "medianNeighborGap": 1.308,
+          "neighborSpacingVariation": 0.0,
+          "footprintOccupancy": 0.1232,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 1.0,
+          "axisAlignedEdgeShare": 0.5714,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 1,
+          "edgeCrossingsPerEdge": 0.071,
+          "edgesThroughMarkers": 1,
+          "edgesThroughMarkersPerEdge": 0.071,
+          "aspectRatio": 0.772
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 101,
+              "median": 8,
+              "mean": 7.77,
+              "p90": 10
+            },
+            "descriptionCharacters": {
+              "total": 1093,
+              "median": 73,
+              "mean": 84.08,
+              "p90": 132
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 187,
+              "median": 14,
+              "mean": 14.38,
+              "p90": 16
+            },
+            "descriptionCharacters": {
+              "total": 2111,
+              "median": 145,
+              "mean": 162.38,
+              "p90": 199
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 15,
+          "perQuest": {
+            "total": 15,
+            "median": 1,
+            "mean": 1.15,
+            "p90": 1
+          },
+          "rewardsTotal": 1,
+          "rewardsPerQuest": {
+            "total": 1,
+            "median": 0,
+            "mean": 0.08,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.2308
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 21,
+          "links": 0,
+          "images": 0,
+          "dependencies": 30,
+          "internalEdges": 30,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.429,
+          "roots": 1,
+          "rootShare": 0.0476,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0476,
+          "leaves": 1,
+          "leafShare": 0.0476,
+          "branchNodes": 4,
+          "branchNodeShare": 0.1905,
+          "mergeNodes": 5,
+          "mergeNodeShare": 0.2381,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 8.0
+        },
+        "layout": {
+          "markerCount": 21,
+          "medianNeighborGap": 1.333,
+          "neighborSpacingVariation": 0.156,
+          "footprintOccupancy": 0.1064,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.8095,
+          "axisAlignedEdgeShare": 0.0,
+          "medianEdgeLength": 4.529,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 4,
+          "edgeCrossingsPerEdge": 0.133,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.452
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 208,
+              "median": 8,
+              "mean": 9.9,
+              "p90": 18
+            },
+            "descriptionCharacters": {
+              "total": 200,
+              "median": 0,
+              "mean": 9.52,
+              "p90": 0
+            },
+            "emptyDescriptions": 20,
+            "emptyDescriptionShare": 0.9524
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 252,
+              "median": 11,
+              "mean": 12,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 200,
+              "median": 0,
+              "mean": 9.52,
+              "p90": 0
+            },
+            "emptyDescriptions": 20,
+            "emptyDescriptionShare": 0.9524
+          }
+        },
+        "tasks": {
+          "total": 21,
+          "perQuest": {
+            "total": 21,
+            "median": 1,
+            "mean": 1,
+            "p90": 1
+          },
+          "rewardsTotal": 0,
+          "rewardsPerQuest": {
+            "total": 0,
+            "median": 0,
+            "mean": 0,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 1.0
+        }
+      }
+    },
+    {
+      "current": "02_create_ore_beneficiation.snbt",
+      "reference_pack": "cabin",
+      "reference": "stage_1.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 18,
+          "links": 0,
+          "images": 0,
+          "dependencies": 20,
+          "internalEdges": 19,
+          "externalEdges": 1,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.111,
+          "roots": 2,
+          "rootShare": 0.1111,
+          "chapterEntries": 2,
+          "chapterEntryShare": 0.1111,
+          "leaves": 6,
+          "leafShare": 0.3333,
+          "branchNodes": 3,
+          "branchNodeShare": 0.1667,
+          "mergeNodes": 2,
+          "mergeNodeShare": 0.1111,
+          "optionalShare": 0.5556,
+          "components": 1,
+          "maxImportedDepth": 7.0
+        },
+        "layout": {
+          "markerCount": 18,
+          "medianNeighborGap": 1.593,
+          "neighborSpacingVariation": 0.091,
+          "footprintOccupancy": 0.0882,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.7222,
+          "axisAlignedEdgeShare": 0.4211,
+          "medianEdgeLength": 3.666,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.061
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 142,
+              "median": 8.0,
+              "mean": 7.89,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 1418,
+              "median": 74.5,
+              "mean": 78.78,
+              "p90": 111
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 255,
+              "median": 14.0,
+              "mean": 14.17,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 2720,
+              "median": 134.5,
+              "mean": 151.11,
+              "p90": 228
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 30,
+          "perQuest": {
+            "total": 30,
+            "median": 2.0,
+            "mean": 1.67,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0.0,
+            "mean": 0.11,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 27,
+          "links": 0,
+          "images": 0,
+          "dependencies": 34,
+          "internalEdges": 31,
+          "externalEdges": 0,
+          "unresolvedEdges": 3,
+          "edgesPerQuest": 1.259,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.037,
+          "leaves": 4,
+          "leafShare": 0.1481,
+          "branchNodes": 5,
+          "branchNodeShare": 0.1852,
+          "mergeNodes": 4,
+          "mergeNodeShare": 0.1481,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 11.0
+        },
+        "layout": {
+          "markerCount": 27,
+          "medianNeighborGap": 0.322,
+          "neighborSpacingVariation": 0.253,
+          "footprintOccupancy": 0.2157,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.4815,
+          "axisAlignedEdgeShare": 0.3548,
+          "medianEdgeLength": 2.103,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 1,
+          "edgeCrossingsPerEdge": 0.032,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.451
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 221,
+              "median": 7,
+              "mean": 8.19,
+              "p90": 12
+            },
+            "descriptionCharacters": {
+              "total": 2491,
+              "median": 70,
+              "mean": 92.26,
+              "p90": 181
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 409,
+              "median": 16,
+              "mean": 15.15,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 3930,
+              "median": 111,
+              "mean": 145.56,
+              "p90": 304
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 45,
+          "perQuest": {
+            "total": 45,
+            "median": 2,
+            "mean": 1.67,
+            "p90": 2
+          },
+          "rewardsTotal": 9,
+          "rewardsPerQuest": {
+            "total": 9,
+            "median": 0,
+            "mean": 0.33,
+            "p90": 2
+          },
+          "checkmarkOnlyShare": 0.1111
+        }
+      }
+    },
+    {
+      "current": "03_steel_and_power.snbt",
+      "reference_pack": "cabin",
+      "reference": "stage_2.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 21,
+          "links": 0,
+          "images": 0,
+          "dependencies": 18,
+          "internalEdges": 18,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.857,
+          "roots": 4,
+          "rootShare": 0.1905,
+          "chapterEntries": 4,
+          "chapterEntryShare": 0.1905,
+          "leaves": 8,
+          "leafShare": 0.381,
+          "branchNodes": 3,
+          "branchNodeShare": 0.1429,
+          "mergeNodes": 1,
+          "mergeNodeShare": 0.0476,
+          "optionalShare": 0.381,
+          "components": 3,
+          "maxImportedDepth": 5.0
+        },
+        "layout": {
+          "markerCount": 21,
+          "medianNeighborGap": 1.333,
+          "neighborSpacingVariation": 0.025,
+          "footprintOccupancy": 0.0887,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.9524,
+          "axisAlignedEdgeShare": 0.7222,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 1,
+          "edgeCrossingsPerEdge": 0.056,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.674
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 166,
+              "median": 8,
+              "mean": 7.9,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 1644,
+              "median": 71,
+              "mean": 78.29,
+              "p90": 106
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 320,
+              "median": 16,
+              "mean": 15.24,
+              "p90": 17
+            },
+            "descriptionCharacters": {
+              "total": 3295,
+              "median": 140,
+              "mean": 156.9,
+              "p90": 198
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 27,
+          "perQuest": {
+            "total": 27,
+            "median": 1,
+            "mean": 1.29,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0,
+            "mean": 0.1,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 34,
+          "links": 0,
+          "images": 0,
+          "dependencies": 52,
+          "internalEdges": 44,
+          "externalEdges": 0,
+          "unresolvedEdges": 8,
+          "edgesPerQuest": 1.529,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0294,
+          "leaves": 4,
+          "leafShare": 0.1176,
+          "branchNodes": 5,
+          "branchNodeShare": 0.1471,
+          "mergeNodes": 10,
+          "mergeNodeShare": 0.2941,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 8.0
+        },
+        "layout": {
+          "markerCount": 34,
+          "medianNeighborGap": 0.845,
+          "neighborSpacingVariation": 0.117,
+          "footprintOccupancy": 0.1306,
+          "alignedMarkerShare": 0.9706,
+          "nearestAxisAlignedShare": 0.3529,
+          "axisAlignedEdgeShare": 0.2045,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 3,
+          "edgeCrossingsPerEdge": 0.068,
+          "edgesThroughMarkers": 4,
+          "edgesThroughMarkersPerEdge": 0.091,
+          "aspectRatio": 0.58
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 303,
+              "median": 7.5,
+              "mean": 8.91,
+              "p90": 17
+            },
+            "descriptionCharacters": {
+              "total": 3394,
+              "median": 90.5,
+              "mean": 99.82,
+              "p90": 196
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 530,
+              "median": 16.0,
+              "mean": 15.59,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 5433,
+              "median": 139.0,
+              "mean": 159.79,
+              "p90": 281
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 54,
+          "perQuest": {
+            "total": 54,
+            "median": 2.0,
+            "mean": 1.59,
+            "p90": 2
+          },
+          "rewardsTotal": 10,
+          "rewardsPerQuest": {
+            "total": 10,
+            "median": 0.0,
+            "mean": 0.29,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.1471
+        }
+      }
+    },
+    {
+      "current": "04_freight_network.snbt",
+      "reference_pack": "atm10",
+      "reference": "basic_logistics.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 13,
+          "links": 0,
+          "images": 0,
+          "dependencies": 12,
+          "internalEdges": 12,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.923,
+          "roots": 3,
+          "rootShare": 0.2308,
+          "chapterEntries": 3,
+          "chapterEntryShare": 0.2308,
+          "leaves": 5,
+          "leafShare": 0.3846,
+          "branchNodes": 3,
+          "branchNodeShare": 0.2308,
+          "mergeNodes": 2,
+          "mergeNodeShare": 0.1538,
+          "optionalShare": 1.0,
+          "components": 3,
+          "maxImportedDepth": 3.0
+        },
+        "layout": {
+          "markerCount": 13,
+          "medianNeighborGap": 1.917,
+          "neighborSpacingVariation": 0.171,
+          "footprintOccupancy": 0.0492,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.6154,
+          "axisAlignedEdgeShare": 0.4167,
+          "medianEdgeLength": 4.125,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.513
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 103,
+              "median": 8,
+              "mean": 7.92,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 1480,
+              "median": 108,
+              "mean": 113.85,
+              "p90": 169
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 224,
+              "median": 18,
+              "mean": 17.23,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 2980,
+              "median": 204,
+              "mean": 229.23,
+              "p90": 354
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 19,
+          "perQuest": {
+            "total": 19,
+            "median": 1,
+            "mean": 1.46,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0,
+            "mean": 0.15,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.3846
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 39,
+          "links": 0,
+          "images": 12,
+          "dependencies": 38,
+          "internalEdges": 38,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.974,
+          "roots": 6,
+          "rootShare": 0.1538,
+          "chapterEntries": 6,
+          "chapterEntryShare": 0.1538,
+          "leaves": 28,
+          "leafShare": 0.7179,
+          "branchNodes": 7,
+          "branchNodeShare": 0.1795,
+          "mergeNodes": 4,
+          "mergeNodeShare": 0.1026,
+          "optionalShare": 0.1282,
+          "components": 6,
+          "maxImportedDepth": 2.0
+        },
+        "layout": {
+          "markerCount": 39,
+          "medianNeighborGap": 0.152,
+          "neighborSpacingVariation": 0.279,
+          "footprintOccupancy": 0.2251,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.9744,
+          "axisAlignedEdgeShare": 0.3158,
+          "medianEdgeLength": 1.677,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 3,
+          "edgeCrossingsPerEdge": 0.079,
+          "edgesThroughMarkers": 6,
+          "edgesThroughMarkersPerEdge": 0.158,
+          "aspectRatio": 1.019
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 126,
+              "median": 0,
+              "mean": 3.23,
+              "p90": 8
+            },
+            "descriptionCharacters": {
+              "total": 7731,
+              "median": 203,
+              "mean": 198.23,
+              "p90": 292
+            },
+            "emptyDescriptions": 1,
+            "emptyDescriptionShare": 0.0256
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 222,
+              "median": 0,
+              "mean": 5.69,
+              "p90": 15
+            },
+            "descriptionCharacters": {
+              "total": 13314,
+              "median": 353,
+              "mean": 341.38,
+              "p90": 501
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 42,
+          "perQuest": {
+            "total": 42,
+            "median": 1,
+            "mean": 1.08,
+            "p90": 1
+          },
+          "rewardsTotal": 42,
+          "rewardsPerQuest": {
+            "total": 42,
+            "median": 1,
+            "mean": 1.08,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      }
+    },
+    {
+      "current": "04_power_grid.snbt",
+      "reference_pack": "atm10",
+      "reference": "basic_power.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 17,
+          "links": 0,
+          "images": 0,
+          "dependencies": 13,
+          "internalEdges": 11,
+          "externalEdges": 2,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.765,
+          "roots": 7,
+          "rootShare": 0.4118,
+          "chapterEntries": 8,
+          "chapterEntryShare": 0.4706,
+          "leaves": 9,
+          "leafShare": 0.5294,
+          "branchNodes": 2,
+          "branchNodeShare": 0.1176,
+          "mergeNodes": 2,
+          "mergeNodeShare": 0.1176,
+          "optionalShare": 0.9412,
+          "components": 6,
+          "maxImportedDepth": 6.0
+        },
+        "layout": {
+          "markerCount": 17,
+          "medianNeighborGap": 1.917,
+          "neighborSpacingVariation": 0.132,
+          "footprintOccupancy": 0.0684,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.8235,
+          "axisAlignedEdgeShare": 0.4545,
+          "medianEdgeLength": 3.261,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.786
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 127,
+              "median": 7,
+              "mean": 7.47,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 1317,
+              "median": 75,
+              "mean": 77.47,
+              "p90": 96
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 236,
+              "median": 14,
+              "mean": 13.88,
+              "p90": 17
+            },
+            "descriptionCharacters": {
+              "total": 2613,
+              "median": 149,
+              "mean": 153.71,
+              "p90": 205
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 20,
+          "perQuest": {
+            "total": 20,
+            "median": 1,
+            "mean": 1.18,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0,
+            "mean": 0.12,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.2353
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 34,
+          "links": 0,
+          "images": 1,
+          "dependencies": 33,
+          "internalEdges": 33,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.971,
+          "roots": 1,
+          "rootShare": 0.0294,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0294,
+          "leaves": 22,
+          "leafShare": 0.6471,
+          "branchNodes": 8,
+          "branchNodeShare": 0.2353,
+          "mergeNodes": 0,
+          "mergeNodeShare": 0.0,
+          "optionalShare": 0.0882,
+          "components": 1,
+          "maxImportedDepth": 6.0
+        },
+        "layout": {
+          "markerCount": 34,
+          "medianNeighborGap": 0.304,
+          "neighborSpacingVariation": 0.28,
+          "footprintOccupancy": 0.1737,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.5,
+          "axisAlignedEdgeShare": 0.6667,
+          "medianEdgeLength": 1.75,
+          "overlapPairs": 2,
+          "overlapPairsPerMarker": 0.059,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 1,
+          "edgesThroughMarkersPerEdge": 0.03,
+          "aspectRatio": 2.181
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 340,
+              "median": 10.5,
+              "mean": 10,
+              "p90": 16
+            },
+            "descriptionCharacters": {
+              "total": 5515,
+              "median": 120.5,
+              "mean": 162.21,
+              "p90": 309
+            },
+            "emptyDescriptions": 3,
+            "emptyDescriptionShare": 0.0882
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 681,
+              "median": 20.0,
+              "mean": 20.03,
+              "p90": 31
+            },
+            "descriptionCharacters": {
+              "total": 11277,
+              "median": 279.0,
+              "mean": 331.68,
+              "p90": 568
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 39,
+          "perQuest": {
+            "total": 39,
+            "median": 1.0,
+            "mean": 1.15,
+            "p90": 2
+          },
+          "rewardsTotal": 57,
+          "rewardsPerQuest": {
+            "total": 57,
+            "median": 2.0,
+            "mean": 1.68,
+            "p90": 2
+          },
+          "checkmarkOnlyShare": 0.0588
+        }
+      }
+    },
+    {
+      "current": "05_digital_chemistry.snbt",
+      "reference_pack": "cabin",
+      "reference": "stage_4.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 20,
+          "links": 0,
+          "images": 0,
+          "dependencies": 24,
+          "internalEdges": 19,
+          "externalEdges": 5,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.2,
+          "roots": 1,
+          "rootShare": 0.05,
+          "chapterEntries": 3,
+          "chapterEntryShare": 0.15,
+          "leaves": 8,
+          "leafShare": 0.4,
+          "branchNodes": 5,
+          "branchNodeShare": 0.25,
+          "mergeNodes": 2,
+          "mergeNodeShare": 0.1,
+          "optionalShare": 0.25,
+          "components": 2,
+          "maxImportedDepth": 9.0
+        },
+        "layout": {
+          "markerCount": 20,
+          "medianNeighborGap": 1.333,
+          "neighborSpacingVariation": 0.143,
+          "footprintOccupancy": 0.0692,
+          "alignedMarkerShare": 0.95,
+          "nearestAxisAlignedShare": 0.7,
+          "axisAlignedEdgeShare": 0.5789,
+          "medianEdgeLength": 2.609,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 2,
+          "edgeCrossingsPerEdge": 0.105,
+          "edgesThroughMarkers": 1,
+          "edgesThroughMarkersPerEdge": 0.053,
+          "aspectRatio": 1.389
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 167,
+              "median": 8.5,
+              "mean": 8.35,
+              "p90": 11
+            },
+            "descriptionCharacters": {
+              "total": 1695,
+              "median": 83.5,
+              "mean": 84.75,
+              "p90": 97
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 323,
+              "median": 16.0,
+              "mean": 16.15,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 3396,
+              "median": 167.5,
+              "mean": 169.8,
+              "p90": 201
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 20,
+          "perQuest": {
+            "total": 20,
+            "median": 1.0,
+            "mean": 1,
+            "p90": 1
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0.0,
+            "mean": 0.1,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.05
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 33,
+          "links": 0,
+          "images": 0,
+          "dependencies": 39,
+          "internalEdges": 37,
+          "externalEdges": 1,
+          "unresolvedEdges": 1,
+          "edgesPerQuest": 1.182,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 2,
+          "chapterEntryShare": 0.0606,
+          "leaves": 6,
+          "leafShare": 0.1818,
+          "branchNodes": 6,
+          "branchNodeShare": 0.1818,
+          "mergeNodes": 5,
+          "mergeNodeShare": 0.1515,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 11.0
+        },
+        "layout": {
+          "markerCount": 33,
+          "medianNeighborGap": 0.304,
+          "neighborSpacingVariation": 0.303,
+          "footprintOccupancy": 0.156,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.8182,
+          "axisAlignedEdgeShare": 0.6216,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.792
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 212,
+              "median": 7,
+              "mean": 6.42,
+              "p90": 8
+            },
+            "descriptionCharacters": {
+              "total": 2619,
+              "median": 68,
+              "mean": 79.36,
+              "p90": 158
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 476,
+              "median": 15,
+              "mean": 14.42,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 5173,
+              "median": 136,
+              "mean": 156.76,
+              "p90": 279
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 60,
+          "perQuest": {
+            "total": 60,
+            "median": 2,
+            "mean": 1.82,
+            "p90": 2
+          },
+          "rewardsTotal": 6,
+          "rewardsPerQuest": {
+            "total": 6,
+            "median": 0,
+            "mean": 0.18,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.1515
+        }
+      }
+    },
+    {
+      "current": "05b_factory_network.snbt",
+      "reference_pack": "atm10",
+      "reference": "applied_energistics_2.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 17,
+          "links": 0,
+          "images": 2,
+          "dependencies": 27,
+          "internalEdges": 18,
+          "externalEdges": 9,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.588,
+          "roots": 2,
+          "rootShare": 0.1176,
+          "chapterEntries": 6,
+          "chapterEntryShare": 0.3529,
+          "leaves": 5,
+          "leafShare": 0.2941,
+          "branchNodes": 4,
+          "branchNodeShare": 0.2353,
+          "mergeNodes": 5,
+          "mergeNodeShare": 0.2941,
+          "optionalShare": 0.4118,
+          "components": 3,
+          "maxImportedDepth": 10.0
+        },
+        "layout": {
+          "markerCount": 17,
+          "medianNeighborGap": 2.375,
+          "neighborSpacingVariation": 0.233,
+          "footprintOccupancy": 0.0542,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.9412,
+          "axisAlignedEdgeShare": 0.3889,
+          "medianEdgeLength": 5.217,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 3,
+          "edgeCrossingsPerEdge": 0.167,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.922
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 146,
+              "median": 9,
+              "mean": 8.59,
+              "p90": 10
+            },
+            "descriptionCharacters": {
+              "total": 1292,
+              "median": 73,
+              "mean": 76,
+              "p90": 103
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 260,
+              "median": 15,
+              "mean": 15.29,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 2552,
+              "median": 142,
+              "mean": 150.12,
+              "p90": 208
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 26,
+          "perQuest": {
+            "total": 26,
+            "median": 1,
+            "mean": 1.53,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0,
+            "mean": 0.12,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.1765
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 73,
+          "links": 0,
+          "images": 1,
+          "dependencies": 83,
+          "internalEdges": 74,
+          "externalEdges": 0,
+          "unresolvedEdges": 9,
+          "edgesPerQuest": 1.137,
+          "roots": 1,
+          "rootShare": 0.0137,
+          "chapterEntries": 2,
+          "chapterEntryShare": 0.0274,
+          "leaves": 29,
+          "leafShare": 0.3973,
+          "branchNodes": 15,
+          "branchNodeShare": 0.2055,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.0411,
+          "optionalShare": 0.0411,
+          "components": 2,
+          "maxImportedDepth": 18.0
+        },
+        "layout": {
+          "markerCount": 73,
+          "medianNeighborGap": 0.65,
+          "neighborSpacingVariation": 0.273,
+          "footprintOccupancy": 0.155,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.0685,
+          "axisAlignedEdgeShare": 0.5135,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 10,
+          "overlapPairsPerMarker": 0.137,
+          "edgeCrossings": 3,
+          "edgeCrossingsPerEdge": 0.041,
+          "edgesThroughMarkers": 10,
+          "edgesThroughMarkersPerEdge": 0.135,
+          "aspectRatio": 2.445
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 341,
+              "median": 5,
+              "mean": 4.67,
+              "p90": 12
+            },
+            "descriptionCharacters": {
+              "total": 15330,
+              "median": 207,
+              "mean": 210,
+              "p90": 376
+            },
+            "emptyDescriptions": 2,
+            "emptyDescriptionShare": 0.0274
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 684,
+              "median": 10,
+              "mean": 9.37,
+              "p90": 21
+            },
+            "descriptionCharacters": {
+              "total": 30972,
+              "median": 413,
+              "mean": 424.27,
+              "p90": 782
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 101,
+          "perQuest": {
+            "total": 101,
+            "median": 1,
+            "mean": 1.38,
+            "p90": 2
+          },
+          "rewardsTotal": 142,
+          "rewardsPerQuest": {
+            "total": 142,
+            "median": 2,
+            "mean": 1.95,
+            "p90": 2
+          },
+          "checkmarkOnlyShare": 0.0274
+        }
+      }
+    },
+    {
+      "current": "05c_polymer_chemistry.snbt",
+      "reference_pack": "cabin",
+      "reference": "stage_3.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 16,
+          "links": 0,
+          "images": 0,
+          "dependencies": 19,
+          "internalEdges": 15,
+          "externalEdges": 4,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.188,
+          "roots": 3,
+          "rootShare": 0.1875,
+          "chapterEntries": 6,
+          "chapterEntryShare": 0.375,
+          "leaves": 5,
+          "leafShare": 0.3125,
+          "branchNodes": 3,
+          "branchNodeShare": 0.1875,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.1875,
+          "optionalShare": 0.3125,
+          "components": 3,
+          "maxImportedDepth": 13.0
+        },
+        "layout": {
+          "markerCount": 16,
+          "medianNeighborGap": 1.333,
+          "neighborSpacingVariation": 0.175,
+          "footprintOccupancy": 0.0803,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.75,
+          "axisAlignedEdgeShare": 0.4667,
+          "medianEdgeLength": 3.3,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.685
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 127,
+              "median": 8.0,
+              "mean": 7.94,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 1252,
+              "median": 74.5,
+              "mean": 78.25,
+              "p90": 103
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 234,
+              "median": 15.0,
+              "mean": 14.62,
+              "p90": 18
+            },
+            "descriptionCharacters": {
+              "total": 2473,
+              "median": 150.0,
+              "mean": 154.56,
+              "p90": 203
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 18,
+          "perQuest": {
+            "total": 18,
+            "median": 1.0,
+            "mean": 1.12,
+            "p90": 2
+          },
+          "rewardsTotal": 1,
+          "rewardsPerQuest": {
+            "total": 1,
+            "median": 0.0,
+            "mean": 0.06,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.125
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 44,
+          "links": 0,
+          "images": 0,
+          "dependencies": 63,
+          "internalEdges": 59,
+          "externalEdges": 4,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.432,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0227,
+          "leaves": 7,
+          "leafShare": 0.1591,
+          "branchNodes": 9,
+          "branchNodeShare": 0.2045,
+          "mergeNodes": 14,
+          "mergeNodeShare": 0.3182,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 17.0
+        },
+        "layout": {
+          "markerCount": 44,
+          "medianNeighborGap": 0.75,
+          "neighborSpacingVariation": 0.261,
+          "footprintOccupancy": 0.1188,
+          "alignedMarkerShare": 0.9773,
+          "nearestAxisAlignedShare": 0.7727,
+          "axisAlignedEdgeShare": 0.5424,
+          "medianEdgeLength": 2.333,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 7,
+          "edgeCrossingsPerEdge": 0.119,
+          "edgesThroughMarkers": 3,
+          "edgesThroughMarkersPerEdge": 0.051,
+          "aspectRatio": 0.458
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 335,
+              "median": 7.0,
+              "mean": 7.61,
+              "p90": 12
+            },
+            "descriptionCharacters": {
+              "total": 4293,
+              "median": 85.5,
+              "mean": 97.57,
+              "p90": 136
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 758,
+              "median": 16.0,
+              "mean": 17.23,
+              "p90": 26
+            },
+            "descriptionCharacters": {
+              "total": 8143,
+              "median": 159.5,
+              "mean": 185.07,
+              "p90": 267
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 70,
+          "perQuest": {
+            "total": 70,
+            "median": 1.0,
+            "mean": 1.59,
+            "p90": 2
+          },
+          "rewardsTotal": 9,
+          "rewardsPerQuest": {
+            "total": 9,
+            "median": 0.0,
+            "mean": 0.2,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.1591
+        }
+      }
+    },
+    {
+      "current": "06_nuclear_operations.snbt",
+      "reference_pack": "atm10",
+      "reference": "mekanism_reactors.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 24,
+          "links": 0,
+          "images": 0,
+          "dependencies": 27,
+          "internalEdges": 22,
+          "externalEdges": 5,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.125,
+          "roots": 6,
+          "rootShare": 0.25,
+          "chapterEntries": 8,
+          "chapterEntryShare": 0.3333,
+          "leaves": 5,
+          "leafShare": 0.2083,
+          "branchNodes": 2,
+          "branchNodeShare": 0.0833,
+          "mergeNodes": 4,
+          "mergeNodeShare": 0.1667,
+          "optionalShare": 0.4583,
+          "components": 3,
+          "maxImportedDepth": 15.0
+        },
+        "layout": {
+          "markerCount": 24,
+          "medianNeighborGap": 1.533,
+          "neighborSpacingVariation": 0.166,
+          "footprintOccupancy": 0.062,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.75,
+          "axisAlignedEdgeShare": 0.4091,
+          "medianEdgeLength": 3.3,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.139
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 193,
+              "median": 8.0,
+              "mean": 8.04,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 2161,
+              "median": 84.0,
+              "mean": 90.04,
+              "p90": 126
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 383,
+              "median": 16.0,
+              "mean": 15.96,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 4325,
+              "median": 156.0,
+              "mean": 180.21,
+              "p90": 253
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 45,
+          "perQuest": {
+            "total": 45,
+            "median": 2.0,
+            "mean": 1.88,
+            "p90": 3
+          },
+          "rewardsTotal": 3,
+          "rewardsPerQuest": {
+            "total": 3,
+            "median": 0.0,
+            "mean": 0.12,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.1667
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 92,
+          "links": 0,
+          "images": 18,
+          "dependencies": 91,
+          "internalEdges": 91,
+          "externalEdges": 0,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 0.989,
+          "roots": 14,
+          "rootShare": 0.1522,
+          "chapterEntries": 14,
+          "chapterEntryShare": 0.1522,
+          "leaves": 53,
+          "leafShare": 0.5761,
+          "branchNodes": 10,
+          "branchNodeShare": 0.1087,
+          "mergeNodes": 9,
+          "mergeNodeShare": 0.0978,
+          "optionalShare": 0.2283,
+          "components": 6,
+          "maxImportedDepth": 11.0
+        },
+        "layout": {
+          "markerCount": 92,
+          "medianNeighborGap": 0.167,
+          "neighborSpacingVariation": 0.28,
+          "footprintOccupancy": 0.1165,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.8152,
+          "axisAlignedEdgeShare": 0.3407,
+          "medianEdgeLength": 2.917,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 1,
+          "edgeCrossingsPerEdge": 0.011,
+          "edgesThroughMarkers": 58,
+          "edgesThroughMarkersPerEdge": 0.637,
+          "aspectRatio": 0.947
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 9,
+              "median": 0.0,
+              "mean": 0.1,
+              "p90": 0
+            },
+            "descriptionCharacters": {
+              "total": 624,
+              "median": 0.0,
+              "mean": 6.78,
+              "p90": 0
+            },
+            "emptyDescriptions": 91,
+            "emptyDescriptionShare": 0.9891
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 1687,
+              "median": 17.0,
+              "mean": 18.34,
+              "p90": 28
+            },
+            "descriptionCharacters": {
+              "total": 51035,
+              "median": 418.5,
+              "mean": 554.73,
+              "p90": 897
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 152,
+          "perQuest": {
+            "total": 152,
+            "median": 1.0,
+            "mean": 1.65,
+            "p90": 4
+          },
+          "rewardsTotal": 143,
+          "rewardsPerQuest": {
+            "total": 143,
+            "median": 1.0,
+            "mean": 1.55,
+            "p90": 3
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      }
+    },
+    {
+      "current": "06_nuclear_operations.snbt",
+      "reference_pack": "statech",
+      "reference": "7__nuclear_age.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 24,
+          "links": 0,
+          "images": 0,
+          "dependencies": 27,
+          "internalEdges": 22,
+          "externalEdges": 5,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.125,
+          "roots": 6,
+          "rootShare": 0.25,
+          "chapterEntries": 8,
+          "chapterEntryShare": 0.3333,
+          "leaves": 5,
+          "leafShare": 0.2083,
+          "branchNodes": 2,
+          "branchNodeShare": 0.0833,
+          "mergeNodes": 4,
+          "mergeNodeShare": 0.1667,
+          "optionalShare": 0.4583,
+          "components": 3,
+          "maxImportedDepth": 15.0
+        },
+        "layout": {
+          "markerCount": 24,
+          "medianNeighborGap": 1.533,
+          "neighborSpacingVariation": 0.166,
+          "footprintOccupancy": 0.062,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.75,
+          "axisAlignedEdgeShare": 0.4091,
+          "medianEdgeLength": 3.3,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.139
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 193,
+              "median": 8.0,
+              "mean": 8.04,
+              "p90": 9
+            },
+            "descriptionCharacters": {
+              "total": 2161,
+              "median": 84.0,
+              "mean": 90.04,
+              "p90": 126
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 383,
+              "median": 16.0,
+              "mean": 15.96,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 4325,
+              "median": 156.0,
+              "mean": 180.21,
+              "p90": 253
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 45,
+          "perQuest": {
+            "total": 45,
+            "median": 2.0,
+            "mean": 1.88,
+            "p90": 3
+          },
+          "rewardsTotal": 3,
+          "rewardsPerQuest": {
+            "total": 3,
+            "median": 0.0,
+            "mean": 0.12,
+            "p90": 1
+          },
+          "checkmarkOnlyShare": 0.1667
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 47,
+          "links": 0,
+          "images": 0,
+          "dependencies": 51,
+          "internalEdges": 50,
+          "externalEdges": 1,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.085,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0213,
+          "leaves": 23,
+          "leafShare": 0.4894,
+          "branchNodes": 9,
+          "branchNodeShare": 0.1915,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.0638,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 70.0
+        },
+        "layout": {
+          "markerCount": 47,
+          "medianNeighborGap": 0.25,
+          "neighborSpacingVariation": 0.306,
+          "footprintOccupancy": 0.1562,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.8936,
+          "axisAlignedEdgeShare": 0.4,
+          "medianEdgeLength": 2.449,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 5,
+          "edgesThroughMarkersPerEdge": 0.1,
+          "aspectRatio": 1.225
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 0,
+              "median": 0,
+              "mean": 0,
+              "p90": 0
+            },
+            "descriptionCharacters": {
+              "total": 0,
+              "median": 0,
+              "mean": 0,
+              "p90": 0
+            },
+            "emptyDescriptions": 47,
+            "emptyDescriptionShare": 1.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 175,
+              "median": 0,
+              "mean": 3.72,
+              "p90": 19
+            },
+            "descriptionCharacters": {
+              "total": 13344,
+              "median": 183,
+              "mean": 283.91,
+              "p90": 509
+            },
+            "emptyDescriptions": 1,
+            "emptyDescriptionShare": 0.0213
+          }
+        },
+        "tasks": {
+          "total": 120,
+          "perQuest": {
+            "total": 120,
+            "median": 1,
+            "mean": 2.55,
+            "p90": 8
+          },
+          "rewardsTotal": 122,
+          "rewardsPerQuest": {
+            "total": 122,
+            "median": 3,
+            "mean": 2.6,
+            "p90": 3
+          },
+          "checkmarkOnlyShare": 0.0426
+        }
+      }
+    },
+    {
+      "current": "07_space_expedition.snbt",
+      "reference_pack": "cabin",
+      "reference": "stage_5.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 17,
+          "links": 0,
+          "images": 0,
+          "dependencies": 20,
+          "internalEdges": 15,
+          "externalEdges": 5,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.176,
+          "roots": 5,
+          "rootShare": 0.2941,
+          "chapterEntries": 7,
+          "chapterEntryShare": 0.4118,
+          "leaves": 5,
+          "leafShare": 0.2941,
+          "branchNodes": 3,
+          "branchNodeShare": 0.1765,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.1765,
+          "optionalShare": 0.2353,
+          "components": 2,
+          "maxImportedDepth": 19.0
+        },
+        "layout": {
+          "markerCount": 17,
+          "medianNeighborGap": 1.333,
+          "neighborSpacingVariation": 0.169,
+          "footprintOccupancy": 0.0598,
+          "alignedMarkerShare": 0.9412,
+          "nearestAxisAlignedShare": 0.6471,
+          "axisAlignedEdgeShare": 0.3333,
+          "medianEdgeLength": 3.3,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 1,
+          "edgeCrossingsPerEdge": 0.067,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 1.339
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 153,
+              "median": 9,
+              "mean": 9,
+              "p90": 11
+            },
+            "descriptionCharacters": {
+              "total": 1720,
+              "median": 96,
+              "mean": 101.18,
+              "p90": 147
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 248,
+              "median": 14,
+              "mean": 14.59,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 3397,
+              "median": 191,
+              "mean": 199.82,
+              "p90": 274
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 22,
+          "perQuest": {
+            "total": 22,
+            "median": 1,
+            "mean": 1.29,
+            "p90": 2
+          },
+          "rewardsTotal": 1,
+          "rewardsPerQuest": {
+            "total": 1,
+            "median": 0,
+            "mean": 0.06,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.1765
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 26,
+          "links": 0,
+          "images": 0,
+          "dependencies": 59,
+          "internalEdges": 58,
+          "externalEdges": 0,
+          "unresolvedEdges": 1,
+          "edgesPerQuest": 2.269,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0385,
+          "leaves": 1,
+          "leafShare": 0.0385,
+          "branchNodes": 8,
+          "branchNodeShare": 0.3077,
+          "mergeNodes": 13,
+          "mergeNodeShare": 0.5,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 6.0
+        },
+        "layout": {
+          "markerCount": 26,
+          "medianNeighborGap": 0.583,
+          "neighborSpacingVariation": 0.278,
+          "footprintOccupancy": 0.1373,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.9615,
+          "axisAlignedEdgeShare": 0.1724,
+          "medianEdgeLength": 2.917,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 145,
+          "edgeCrossingsPerEdge": 2.5,
+          "edgesThroughMarkers": 9,
+          "edgesThroughMarkersPerEdge": 0.155,
+          "aspectRatio": 2.264
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 243,
+              "median": 10.5,
+              "mean": 9.35,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 4539,
+              "median": 89.5,
+              "mean": 174.58,
+              "p90": 379
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 243,
+              "median": 10.5,
+              "mean": 9.35,
+              "p90": 20
+            },
+            "descriptionCharacters": {
+              "total": 4539,
+              "median": 89.5,
+              "mean": 174.58,
+              "p90": 379
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 45,
+          "perQuest": {
+            "total": 45,
+            "median": 2.0,
+            "mean": 1.73,
+            "p90": 2
+          },
+          "rewardsTotal": 2,
+          "rewardsPerQuest": {
+            "total": 2,
+            "median": 0.0,
+            "mean": 0.08,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.0769
+        }
+      }
+    },
+    {
+      "current": "09_planetary_logistics.snbt",
+      "reference_pack": "statech",
+      "reference": "6__space_age.snbt",
+      "current_metrics": {
+        "structure": {
+          "quests": 17,
+          "links": 0,
+          "images": 0,
+          "dependencies": 26,
+          "internalEdges": 22,
+          "externalEdges": 4,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.529,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 4,
+          "chapterEntryShare": 0.2353,
+          "leaves": 8,
+          "leafShare": 0.4706,
+          "branchNodes": 5,
+          "branchNodeShare": 0.2941,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.1765,
+          "optionalShare": 0.5882,
+          "components": 1,
+          "maxImportedDepth": 21.0
+        },
+        "layout": {
+          "markerCount": 17,
+          "medianNeighborGap": 1.792,
+          "neighborSpacingVariation": 0.236,
+          "footprintOccupancy": 0.0672,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.7647,
+          "axisAlignedEdgeShare": 0.5,
+          "medianEdgeLength": 11.846,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 20,
+          "edgeCrossingsPerEdge": 0.909,
+          "edgesThroughMarkers": 7,
+          "edgesThroughMarkersPerEdge": 0.318,
+          "aspectRatio": 1.202
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 157,
+              "median": 9,
+              "mean": 9.24,
+              "p90": 12
+            },
+            "descriptionCharacters": {
+              "total": 1807,
+              "median": 90,
+              "mean": 106.29,
+              "p90": 180
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 290,
+              "median": 17,
+              "mean": 17.06,
+              "p90": 22
+            },
+            "descriptionCharacters": {
+              "total": 3383,
+              "median": 170,
+              "mean": 199,
+              "p90": 338
+            },
+            "emptyDescriptions": 0,
+            "emptyDescriptionShare": 0.0
+          }
+        },
+        "tasks": {
+          "total": 23,
+          "perQuest": {
+            "total": 23,
+            "median": 1,
+            "mean": 1.35,
+            "p90": 2
+          },
+          "rewardsTotal": 1,
+          "rewardsPerQuest": {
+            "total": 1,
+            "median": 0,
+            "mean": 0.06,
+            "p90": 0
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      },
+      "reference_metrics": {
+        "structure": {
+          "quests": 13,
+          "links": 0,
+          "images": 8,
+          "dependencies": 19,
+          "internalEdges": 15,
+          "externalEdges": 4,
+          "unresolvedEdges": 0,
+          "edgesPerQuest": 1.462,
+          "roots": 0,
+          "rootShare": 0.0,
+          "chapterEntries": 1,
+          "chapterEntryShare": 0.0769,
+          "leaves": 2,
+          "leafShare": 0.1538,
+          "branchNodes": 4,
+          "branchNodeShare": 0.3077,
+          "mergeNodes": 3,
+          "mergeNodeShare": 0.2308,
+          "optionalShare": 0.0,
+          "components": 1,
+          "maxImportedDepth": 57.0
+        },
+        "layout": {
+          "markerCount": 13,
+          "medianNeighborGap": 0.314,
+          "neighborSpacingVariation": 0.202,
+          "footprintOccupancy": 0.2348,
+          "alignedMarkerShare": 1.0,
+          "nearestAxisAlignedShare": 0.3077,
+          "axisAlignedEdgeShare": 0.1333,
+          "medianEdgeLength": 1.481,
+          "overlapPairs": 0,
+          "overlapPairsPerMarker": 0.0,
+          "edgeCrossings": 0,
+          "edgeCrossingsPerEdge": 0.0,
+          "edgesThroughMarkers": 0,
+          "edgesThroughMarkersPerEdge": 0.0,
+          "aspectRatio": 0.409
+        },
+        "copy": {
+          "ko_kr": {
+            "titleCharacters": {
+              "total": 0,
+              "median": 0,
+              "mean": 0,
+              "p90": 0
+            },
+            "descriptionCharacters": {
+              "total": 0,
+              "median": 0,
+              "mean": 0,
+              "p90": 0
+            },
+            "emptyDescriptions": 13,
+            "emptyDescriptionShare": 1.0
+          },
+          "en_us": {
+            "titleCharacters": {
+              "total": 0,
+              "median": 0,
+              "mean": 0,
+              "p90": 0
+            },
+            "descriptionCharacters": {
+              "total": 2502,
+              "median": 214,
+              "mean": 192.46,
+              "p90": 270
+            },
+            "emptyDescriptions": 2,
+            "emptyDescriptionShare": 0.1538
+          }
+        },
+        "tasks": {
+          "total": 19,
+          "perQuest": {
+            "total": 19,
+            "median": 1,
+            "mean": 1.46,
+            "p90": 1
+          },
+          "rewardsTotal": 39,
+          "rewardsPerQuest": {
+            "total": 39,
+            "median": 3,
+            "mean": 3,
+            "p90": 3
+          },
+          "checkmarkOnlyShare": 0.0
+        }
+      }
+    }
+  ],
+  "server": {
+    "project": "minecraft-server-check-2682376",
+    "clean_install": true,
+    "runtime_serialization": "equivalent",
+    "shutdown": "normal; all dimensions saved",
+    "restart": "same data; healthy",
+    "final_containers_stopped": true,
+    "states": [
+      {
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-09-06T21:45:45.236521109Z",
+        "FinishedAt": "2026-09-06T21:47:16.389855996Z"
+      },
+      {
+        "Running": false,
+        "ExitCode": 0,
+        "OOMKilled": false,
+        "StartedAt": "2026-09-06T21:43:05.807952854Z",
+        "FinishedAt": "2026-09-06T21:47:16.560692305Z"
+      }
+    ]
+  },
+  "validation_logs": [
+    {
+      "path": ".cache/questbook-rc7/campaign.log",
+      "sha256": "0100df8a9145136ee072779b7fc8a62e3fc15c35b3f4994efc680bba75e934f3",
+      "bytes": 245
+    },
+    {
+      "path": ".cache/questbook-rc7/roundtrip.log",
+      "sha256": "3b617567a0f902cc24f8b85551c03db271c2ce37cbcc6cc35e8ae3411197cf33",
+      "bytes": 49
+    },
+    {
+      "path": ".cache/questbook-rc7/doctor.log",
+      "sha256": "525a3338f5e571e1b489f1d272b4e64afbd3c7d2ff82b8f715b5c423385d3235",
+      "bytes": 1118
+    },
+    {
+      "path": ".cache/questbook-rc7/content.log",
+      "sha256": "3ef7c2b00e9f78c3e6947e6237129fee6d2f78a9fbbd4da2488bcf6e4235532f",
+      "bytes": 120
+    },
+    {
+      "path": ".cache/questbook-rc7/pack.log",
+      "sha256": "0ae9c82597236060817815763d60403b95d3a2ef7f8eff7d3b993f3e5af40464",
+      "bytes": 103
+    },
+    {
+      "path": ".cache/questbook-rc7/mod-knowledge.log",
+      "sha256": "af742faf03f231cc7f284ff966e0c2e6061067b9af81b5f317284c577c16a019",
+      "bytes": 78
+    },
+    {
+      "path": ".cache/questbook-rc7/lint.log",
+      "sha256": "afd085bdad7c949184867d3991fc6bc0a97b9e141d0ec600f0fd2c056f891eb1",
+      "bytes": 139
+    },
+    {
+      "path": ".cache/questbook-rc7/project-tests.log",
+      "sha256": "5e1c4fe02e43a92ad40ad06a79a7c91f3e9b567f7d8fe75eee0c9f3373f6f9b3",
+      "bytes": 7977
+    },
+    {
+      "path": ".cache/questbook-rc7/compiler-tests.log",
+      "sha256": "1340e36b24831152c7ac3473cc8f3ac1ace4d72dcdd75ce4ac1568c50e603bbf",
+      "bytes": 138
+    },
+    {
+      "path": ".cache/questbook-rc7/design-tests.log",
+      "sha256": "bd4ea6e097d28d1943c3a9d99bc163f6a76b4d8168528ebdd4b7169350160d3f",
+      "bytes": 116
+    },
+    {
+      "path": ".cache/questbook-rc7/validate-export.log",
+      "sha256": "c129715c760c2eb0bf1aa830ab4a07fd13e4d5db5d0185a6e8c4e4e8ca7a1b76",
+      "bytes": 111
+    },
+    {
+      "path": ".cache/questbook-rc7/server-smoke.log",
+      "sha256": "36ae41a8ea5420f42cbfc875580344b1d7b8bf032c9e02e82d31641cc35c4f77",
+      "bytes": 3663
+    },
+    {
+      "path": ".cache/questbook-rc7/server-full.log",
+      "sha256": "37a29a71aaf448399ca625b86ff34dacf0b630e07912ae09be250615ce1a61d5",
+      "bytes": 788229
+    },
+    {
+      "path": ".cache/questbook-rc7/server-check.log",
+      "sha256": "3241dc6d6e11c3d0ae32aab05351227d9c444589319ef8b148cb84a5cd6b163c",
+      "bytes": 187
+    },
+    {
+      "path": ".cache/questbook-rc7/mechanics-review.json",
+      "sha256": "db92b6d61c86adbfe0217f36e42f9f8f313dd5ebcd61c6b9528fd6c4a28abfb0",
+      "bytes": 11508
+    },
+    {
+      "path": ".cache/questbook-rc7/recompile.log",
+      "sha256": "5c39f1eb97f9b3ffa80b72e1fee1422993cc3214cf7ff666eef02bc9195ac9aa",
+      "bytes": 730
+    }
+  ],
+  "limits": [
+    "No human campaign play observed.",
+    "Fun, CABIN-relative difficulty, team-month duration, solo fatigue and multiplayer behaviour require playtests.",
+    "Workbench is not Minecraft client pixel parity; some icons use existing fallback.",
+    "Inventory tasks and manual confirmations do not automatically prove automation, provenance or net power."
+  ]
+}

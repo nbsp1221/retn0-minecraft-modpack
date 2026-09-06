@@ -1,99 +1,140 @@
 schema_version: 1
 chapter: power_grid
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Connect a starter source to a real press order. Crops, fermentation and squeezing below join into fuel-fired generation.
 external_quests:
-  steel_and_power.creosote_workshop: 09FF38F2AA7A5641
+  digital_chemistry.processor_workshop: 6AE8C4EDEB92E621
+  steel_and_power.metal_press: 73BC44EABA29047D
 quests:
 - key: generate
   goal: Connect a windmill to a kinetic dynamo to produce FE. If another FE generator already powers your factory, keep using it.
-  purpose: From Rotation to Power — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
-  prerequisites:
-  - steel_and_power.creosote_workshop
-  optional: true
-  proof: 'item observation; Confirm: observe generated FE'
-  reward_role: The useful output or choice is its own reward.
-- key: buffer
-  goal: Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation.
-  purpose: Bank the Surplus — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  purpose: Rotation to FE
   prerequisites: []
   optional: true
-  proof: 'item observation; Confirm: charge and discharge the capacitor'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: water_rotor
+  goal: Connect an IE water wheel to a kinetic dynamo. This is separate from Create shaft power. Flowing water fuels this starter source.
+  purpose: River Power
+  prerequisites:
+  - generate
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: wire
-  goal: Join LV connectors and relays with copper wire. Match voltage ratings and keep exposed wires out of walkways. Leave the electrician a way home.
-  purpose: Leave a Way to Walk — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Connect a source and consumer with LV connectors and copper wire. Relays support the route between them. Keep the workshop walkway clear of live wire.
+  purpose: Wire the Route
   prerequisites: []
   optional: true
-  proof: 'item observation; Confirm: connect an LV circuit clear of walkways'
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: buffer
+  goal: Place an LV capacitor and configure its input and output faces. Stored power can bridge a short peak; it cannot cover a permanent generation deficit.
+  purpose: A Power Reserve
+  prerequisites: []
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: grid_load
-  goal: Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge.
-  purpose: Power Does a Job — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
-  prerequisites: []
+  goal: Choose a power source and press a steel plate in the IE metal press. Completing one order exposes which link—source, distribution or machine—is still missing.
+  purpose: The First Order
+  prerequisites:
+  - steel_and_power.metal_press
   optional: false
-  proof: 'Confirm: observe stored energy while a machine works'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  proof: 'item observation; Confirm: power the IE metal press from your chosen source and make a steel plate'
+  reward_role: Modest workshop furnishing or food; no progression skip.
+- key: voltmeter
+  goal: Use the voltmeter to inspect transfer loss and stored energy. Before adding machines, distinguish a weak source from a constrained route.
+  purpose: Read the Meter
+  prerequisites: []
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: power_budget
-  goal: Run the lines you intend to use together and watch stored energy. If it keeps falling, stagger jobs or expand generation. A successful order powered by savings is not a sustainable rate.
-  purpose: A Falling Balance — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Run the metal press and inscriber from the same supply. If stored energy keeps falling while both steel plates and processor prints emerge, reduce simultaneous work or expand generation.
+  purpose: Print Together
   prerequisites:
   - grid_load
+  - digital_chemistry.processor_workshop
   optional: true
-  proof: 'Confirm: compare concurrent load with sustained supply'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: observe stored energy while the press and inscriber produce together'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: load_shedding
-  goal: Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling or life support.
-  purpose: The Shop That Can Wait — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Isolate the press branch with an IE breaker switch while another machine keeps working. You can now service one workshop without stopping the whole factory.
+  purpose: Isolate a Branch
   prerequisites:
   - grid_load
   optional: true
-  proof: 'Confirm: disconnect and restore a nonessential load'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'item observation; Confirm: isolate only the press branch while another load stays powered'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: crop_contract
+  goal: Reserve food and replanting stock, then harvest a fuel allotment. Compare squeezer and fermenter yields to choose inputs that fit your fields.
+  purpose: A Fuel Harvest
+  prerequisites: []
+  optional: true
+  proof: 'Confirm: harvest oil and ethanol feedstock while reserving food and replanting stock'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: squeezer
+  goal: Form the IE squeezer. Seeds enter and plant oil leaves this first fuel workshop. Plan the input inventory separately from the fluid outlet.
+  purpose: Squeeze the Seeds
+  prerequisites: []
+  optional: true
+  proof: advancement observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: fermenter
+  goal: Form the IE fermenter to turn compatible crops into ethanol. Keep its harvest separate from the squeezer’s orders.
+  purpose: Ferment the Crop
+  prerequisites: []
+  optional: true
+  proof: advancement observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: plant_oil
   goal: Squeeze plant oil from seeds in the IE squeezer. Reserve the next planting first. Yields vary, so start with what you already grow. A power station should not consume its next harvest before it is planted.
-  purpose: Seeds for the Works — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
-  prerequisites: []
+  purpose: Plant Oil
+  prerequisites:
+  - squeezer
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: ethanol
   goal: Ferment compatible crops such as sugar cane or potatoes into ethanol. Honey returns glass bottles too. A fermenter with perfect plumbing can still be brought down by an empty bottle.
-  purpose: Food for the Fire — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
-  prerequisites: []
+  purpose: Ethanol
+  prerequisites:
+  - fermenter
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: biodiesel
-  goal: Feed equal amounts of plant oil and ethanol to the IE refinery for biodiesel. The slower input sets the plant’s pace, regardless of the fuller tank.
-  purpose: Meet in Equal Measures — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Feed equal amounts of plant oil and ethanol to the IE refinery. Expanding only one side will not make more fuel; the two harvests meet here.
+  purpose: Meet in Equal Parts
   prerequisites:
   - plant_oil
   - ethanol
   optional: true
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: diesel_option
-  goal: Burn biodiesel in a diesel generator to supply the factory. The squeezer, fermenter and refinery consume power too; not all generated energy is available to other workshops.
-  purpose: The Fields Move the Gauge — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Form the diesel generator and supply biodiesel. It must also pay the power bill of the works that make its fuel.
+  purpose: Fields into Power
   prerequisites:
   - biodiesel
   optional: true
-  proof: 'item observation; Confirm: power a load from fuel'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  proof: advancement observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: net_power
-  goal: Run oil and ethanol production alongside a real customer machine. Reharvest and replace the consumed crops, then watch fuel and energy storage. If either keeps falling, change the fields, fuel plant or load. Equal-sized fields do not necessarily supply equal volumes.
-  purpose: What the Power Station Leaves — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  goal: Keep the squeezer, fermenter and refinery running while the press takes a steel-plate order. Watch whether fuel and energy reserves recover. What reaches the factory matters more than the generator’s headline output.
+  purpose: Net Power
   prerequisites:
   - diesel_option
+  - grid_load
   optional: true
-  proof: 'Confirm: replenish crops and check the fuel plant plus customer energy balance'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: recover fuel and energy reserves after running the fuel works and press'
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: black_start
   goal: Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory that refills it.
-  purpose: Start After a Stop — A first grid on the left; a fuel-powered expansion on the right. Follow what supplies power and what spends it.
+  purpose: Restart Reserve
   prerequisites:
   - diesel_option
   optional: true
   proof: 'Confirm: restart fuel production from reserve or backup power'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.

@@ -11,29 +11,29 @@ chapter:
   icon:
     id: productivemetalworks:black_foundry_controller
   title:
-    ko_kr: 1 · 불을 담는 작업장
-    en_us: 1 · A Workshop for Fire
+    ko_kr: 1 · 불을 다루는 법
+    en_us: 1 · Working with Fire
   description:
-    ko_kr: 위에서 설비를 준비하고 가운데서 녹입니다. 아래의 철과 청동은 같은 주조대를 쓰는 두 작업입니다.
-    en_us: Build above, melt in the middle. Iron and bronze below share one casting station.
+    ko_kr: 벽과 열원, 출탕과 주형이 한 작업장에서 만납니다. 철은 기계로, 청동은 합금으로 이어집니다.
+    en_us: Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying.
   default_quest_shape: square
   quests:
   - key: recognize_furnace_boundary
     position:
     - -4
-    - -3
+    - -2
     shape: circle
-    size: 0.85
+    size: 0.8
     icon:
       id: minecraft:furnace
     title:
-      en_us: Furnaces Are Not Enough
-      ko_kr: 화로로는 부족하다
+      ko_kr: 화로와 제련소
+      en_us: Furnace or Foundry
     description:
       ko_kr:
-      - 구리·주석·납은 화로로, 철·금·은·아연 광물은 제련소로 갑니다. 전리품과 거래로 얻은 금속도 그대로 쓰세요. 지금 필요한 것은 금속 목록을 채우는 일이 아니라, 다음 철괴를 만들 작업장입니다.
+      - 구리·주석·납은 화로에서 시작할 수 있습니다. 철·금·은·아연 광물에는 제련소가 필요합니다. 전리품과 거래 금속도 쓰세요. 광물을 구하는 방법까지 한 가지일 필요는 없습니다.
       en_us:
-      - Copper, tin and lead can use a furnace; iron, gold, silver and zinc minerals go through the foundry. Looted and traded metals are welcome too. We need a workshop for the next ingot, not a complete collection.
+      - Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal.
     tasks:
     - key: understood
       type: checkmark
@@ -43,21 +43,49 @@ chapter:
         en_us: 'Read: the first metalworking routes'
     rewards: []
     optional: true
+  - key: fire_clay
+    tasks:
+    - key: productivemetalworks_fire_clay
+      type: item
+      fields:
+        item:
+          id: productivemetalworks:fire_clay
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 점토와 모래로 내화 점토를 만드세요. 집의 벽돌과 용광로의 벽돌은 맡은 온도가 다릅니다.
+      en_us:
+      - Mix clay and sand into fire clay. A house brick and a furnace brick have different temperatures to answer to.
+    title:
+      ko_kr: 진흙의 내열 시험
+      en_us: Fireproof Clay
+    position:
+    - -2
+    - -2
+    id: 2AF455C0A75DE36F
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: productivemetalworks:fire_clay
+    rewards: []
   - key: fire_refractory_bricks
     position:
     - 0
-    - -3
+    - -2
     icon:
-      id: productivemetalworks:fire_brick
+      id: productivemetalworks:black_fire_bricks
     title:
       ko_kr: 불을 가둘 벽
-      en_us: Walls for the Heat
+      en_us: Walls for Heat
     description:
       ko_kr:
-      - 점토와 모래로 내화 점토를 만들고 구워 내화 벽돌을 준비하세요. 검은 내화 벽돌은 아래 설비들이 함께 쓰는 바탕입니다. 흙으로 시작해도 불을 견디는 공장이 됩니다.
+      - 내화 점토를 구워 검은 내화 벽돌을 만드세요. 작업장 크기를 정한 뒤 벽과 부품에 들어갈 몫을 나눠 두세요.
       en_us:
-      - Mix clay and sand into fire clay, fire it, then assemble black fire bricks. The equipment below shares this material. A factory can start with dirt, provided the walls can take the heat.
-    dependencies: []
+      - Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings.
+    dependencies:
+    - quest: fire_clay
     tasks:
     - key: productivemetalworks_black_fire_bricks
       type: item
@@ -68,7 +96,7 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
     id: 67E8F18672FDB133
   - key: hot_core
     tasks:
@@ -79,6 +107,27 @@ chapter:
           id: productivemetalworks:black_foundry_controller
           count: 1
         count: 1
+    description:
+      ko_kr:
+      - 제어기를 벽에 넣으세요. 구조를 읽는 창구입니다. 아직 열원이 없으니 철이 안 녹는다고 원료부터 더 넣지는 맙시다.
+      en_us:
+      - 'Put the controller in the wall: this is where the structure reports its state. With no heat source yet, adding more iron will not help.'
+    icon:
+      id: productivemetalworks:black_foundry_controller
+    position:
+    - 0
+    - 0
+    title:
+      ko_kr: 제어기를 벽에
+      en_us: The Control Wall
+    id: 15426B839DAB6457
+    dependencies:
+    - quest: fire_refractory_bricks
+    shape: square
+    size: 1
+    rewards: []
+  - key: heating_floor
+    tasks:
     - key: productivemetalworks_liquid_heating_coil
       type: item
       fields:
@@ -86,6 +135,27 @@ chapter:
           id: productivemetalworks:liquid_heating_coil
           count: 1
         count: 1
+    description:
+      ko_kr:
+      - 내부 바닥을 액체 가열 코일로 채우세요. 벽 안쪽의 빈칸과 가열 바닥을 구분해야 구조가 제대로 작동합니다.
+      en_us:
+      - Cover the inner floor with liquid heating coils. Leave the working space above it clear; a hot floor is not another layer of wall.
+    title:
+      ko_kr: 바닥부터 뜨겁게
+      en_us: Heat from Below
+    position:
+    - -2
+    - 0
+    id: 1C05086AF6F3898D
+    dependencies:
+    - quest: fire_refractory_bricks
+    shape: square
+    size: 1
+    icon:
+      id: productivemetalworks:liquid_heating_coil
+    rewards: []
+  - key: fuel_tank
+    tasks:
     - key: productivemetalworks_black_foundry_tank
       type: item
       fields:
@@ -95,22 +165,27 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 제어기·액체 가열 코일·검은 제련소 탱크를 준비하세요. 제어기는 벽에, 코일은 내부 바닥 전체에 들어갑니다. 연료 탱크는 장식용 창문이 아니니 액체 연료를 채울 자리도 남겨 두세요.
+      - 검은 제련소 탱크를 구조에 넣고 허용 연료를 채우세요. 연료와 금속은 서로 다른 곳에 담깁니다.
       en_us:
-      - Prepare a controller, liquid heating coils and a black foundry tank. The controller sits in the wall; coils cover the inner floor. Leave access for liquid fuel—the tank is more than a window.
-    icon:
-      id: productivemetalworks:black_foundry_controller
+      - Fit a black foundry tank and fill it with an accepted fuel. Fuel and molten metal have separate homes.
+    title:
+      ko_kr: 불의 식량
+      en_us: Feed the Fire
     position:
     - -2
-    - 0
-    title:
-      ko_kr: 열을 넣는 쪽
-      en_us: The Hot Side
-    id: 645014D2E77917C8
+    - 2
+    id: 17AA757A93E937A8
     dependencies:
     - quest: fire_refractory_bricks
+      control_points:
+      - - -4
+        - -1
+      - - -4
+        - 2
     shape: square
-    size: 1.0
+    size: 1
+    icon:
+      id: productivemetalworks:black_foundry_tank
     rewards: []
   - key: casting_front
     tasks:
@@ -137,34 +212,34 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 벽의 배출구 바깥에 출탕구를 붙이고 바로 아래에 주조대를 놓으세요. 녹인 금속이 주형까지 흐르는 짧은 길입니다. 주괴를 꺼낼 때 뜨거운 쪽을 돌아다니지 않아도 되게 배치해 봅시다.
+      - 벽의 배출구에 출탕구를 붙이고 바로 아래에 주조대를 놓으세요. 금속이 흐를 짧은 길입니다.
       en_us:
-      - Put a tap on the outside of the drain and a casting table directly beneath it. This is the short route from melt to mold. Arrange it so collecting an ingot does not require a tour around the hot side.
+      - Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
     icon:
-      id: productivemetalworks:casting_table
+      id: productivemetalworks:black_foundry_drain
     position:
     - 2
     - 0
     title:
-      ko_kr: 금속이 나오는 쪽
+      ko_kr: 출탕 작업대
       en_us: The Pouring Side
     id: 275D67ABBD334FBE
     dependencies:
     - quest: fire_refractory_bricks
     shape: square
-    size: 1.0
+    size: 1
     rewards: []
   - key: operate_first_foundry
     position:
     - 0
-    - 3
+    - 2
     shape: hexagon
-    size: 1.55
+    size: 1.25
     icon:
       id: productivemetalworks:black_foundry_controller
     title:
-      ko_kr: 제련소에 불이 들면
-      en_us: Fire in the Foundry
+      ko_kr: 벽 안에서 녹는다
+      en_us: The First Melt
     description:
       en_us:
       - Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
@@ -176,24 +251,30 @@ chapter:
       - 탱크에 연료를 채우고 제어기가 구조를 인식하는지 확인한 뒤 원료 하나를 녹이세요. 구조가 완성되지 않으면 제어기에 마우스를 올리고 W를 길게 눌러 구조 안내를 확인하세요.
     dependencies:
     - quest: hot_core
-    - quest: casting_front
+    - quest: heating_floor
+      control_points:
+      - - -1
+        - 1
+      - - -1
+        - 2
+    - quest: fuel_tank
     tasks:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 구조 인식 후 연료를 넣고 원료 용융'
+        ko_kr: '직접 확인: 구조 인식과 연료 공급 후 원료가 녹는지 확인'
         en_us: 'Confirm: recognize the structure, supply fuel and melt feedstock'
     rewards: []
-    id: 7FC739DACD7867A5
+    id: 6F58464F9B0A4C6D
   - key: stamp_consumable_mold
     position:
-    - 3
-    - 3
+    - 2
+    - 2
     icon:
       id: kubejs:ingot_fire_clay_mold
     title:
-      ko_kr: 흙에 남긴 주괴 모양
-      en_us: An Ingot-Shaped Hollow
+      ko_kr: 한 번 쓸 주형
+      en_us: One-Use Molds
     description:
       ko_kr:
       - 주조대에 내화 점토를 펴고 아무 주괴나 바닐라 벽돌로 주괴 모양을 찍으세요. 찍는 도구는 남고 완성한 주형은 한 번 주조하면 소모됩니다. 첫 주형 하나부터 써 봅시다.
@@ -211,18 +292,18 @@ chapter:
           count: 1
     rewards: []
     shape: square
-    size: 1.0
+    size: 1
   - key: hammer_iron_to_dust
     position:
-    - -3
-    - 5
+    - -2
+    - 4
     fields:
       hide_dependency_lines: false
     icon:
       id: alltheores:copper_ore_hammer
     title:
       ko_kr: 광석을 아끼는 망치
-      en_us: Spend Wear, Save Ore
+      en_us: Save the Ore
     description:
       en_us:
       - Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB.
@@ -242,24 +323,24 @@ chapter:
           count: 1
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
   - key: cast_create_entry_iron
     position:
     - 0
-    - 6
+    - 4
     shape: hexagon
-    size: 1.55
+    size: 1.25
     icon:
       id: minecraft:iron_ingot
     title:
       ko_kr: 첫 철이 식었다
-      en_us: The First Iron Cools
+      en_us: The First Iron
     description:
       ko_kr:
-      - 첫 철괴를 주조한 뒤 주형을 다시 찍어 다음 철괴도 만드세요. 주형은 한 번 쓰면 사라지고 찍는 도구는 남습니다. 원석은 45mB, 가루는 90mB로 녹으며 주괴 하나에는 90mB가 필요합니다. 망치질과 추가 채굴 중 지금 편한 쪽을 고르세요.
+      - 녹은 철 90mB를 주형에 부어 철괴를 꺼내세요. 원석은 45mB, 가루는 90mB로 녹습니다. 망치질과 추가 채굴 중 편한 쪽을 고르세요.
       en_us:
-      - Cast the first iron ingot, replace the spent mold and cast the next. The mold is consumed; the stamping tool remains. Raw ore melts into 45 mB and dust into 90 mB; an ingot takes 90 mB. Choose hammering or more mining to suit the workshop.
+      - Pour 90mB of molten iron into the mold and collect the ingot. Raw ore melts into 45mB; dust gives 90mB. Choose between hammering and mining more.
     dependencies:
     - quest: operate_first_foundry
     - quest: stamp_consumable_mold
@@ -271,29 +352,24 @@ chapter:
           id: minecraft:iron_ingot
           count: 1
         count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 소모된 주형을 새로 찍어 다음 철괴 주조'
-        en_us: 'Confirm: replace the spent mold and cast the next iron ingot'
     rewards:
-    - key: commissioning_bread
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:bread
+          id: minecraft:cooked_salmon
           count: 1
         count: 4
-    id: 72AA5B3B7A5319BA
+    id: 2C927013590BC9B4
   - key: cast_first_bronze
     position:
-    - 3
-    - 6
+    - 2
+    - 4
     icon:
       id: alltheores:bronze_ingot
     title:
-      ko_kr: 청동은 셋과 하나
-      en_us: 'Bronze: Three Plus One'
+      ko_kr: 셋과 하나가 넷으로
+      en_us: Three Plus One
     description:
       en_us:
       - Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
@@ -306,10 +382,10 @@ chapter:
     dependencies:
     - quest: operate_first_foundry
       control_points:
-      - - -4
-        - 8
-      - - 5
-        - 10
+      - - 3
+        - 2
+      - - 3
+        - 3
     - quest: stamp_consumable_mold
     tasks:
     - key: bronze_ingots
@@ -321,8 +397,35 @@ chapter:
           count: 1
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
+  - key: repeat_cast
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 같은 공구로 새 주형을 찍어 다음 주괴 주조'
+        en_us: 'Confirm: reuse the tool to stamp a new mold and cast the next ingot'
+    description:
+      ko_kr:
+      - 주조하면 주형은 사라집니다. 같은 찍는 공구로 새 주형을 찍고 다시 주조하세요. 다음 철괴부터는 설비를 다시 만들 필요가 없습니다.
+      en_us:
+      - Casting consumes the mold. Stamp a replacement with the same tool and cast again. From the second ingot onward, the workshop is already waiting.
+    title:
+      ko_kr: 공구는 남는다
+      en_us: The Tool Stays
+    position:
+    - 0
+    - 6
+    id: 1D89D05377268A55
+    dependencies:
+    - quest: cast_create_entry_iron
+    optional: true
+    shape: circle
+    size: 0.8
+    rewards: []
+    icon:
+      id: kubejs:ingot_fire_clay_mold
   images: []
   quest_links: []
 external_quests: {}

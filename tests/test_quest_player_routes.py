@@ -69,5 +69,20 @@ class PlayerRoutesTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'rolling stock before a finished mainline'):
             campaign.validate_player_routes(self.docs)
 
+    def test_diesel_recovery_does_not_gate_rocket_fuel(self):
+        self.quest('space_expedition', 'fuel_reserve')['dependencies'].append({'quest': 'diesel_outlet'})
+        with self.assertRaisesRegex(AssertionError, 'independent refinery outputs'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_alternate_silicon_can_feed_the_printer(self):
+        self.quest('digital_chemistry', 'printed_silicon')['dependencies'].append({'quest': 'silicon'})
+        with self.assertRaisesRegex(AssertionError, 'alternate silicon supply'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_refuelling_does_not_require_an_oxygen_workshop(self):
+        self.quest('planetary_logistics', 'outpost_refuel')['dependencies'] = [{'quest': 'outpost_power'}]
+        with self.assertRaisesRegex(AssertionError, 'portable refuelling'):
+            campaign.validate_player_routes(self.docs)
+
 if __name__ == '__main__':
     unittest.main()

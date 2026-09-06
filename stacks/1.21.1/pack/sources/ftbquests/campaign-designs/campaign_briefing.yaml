@@ -1,29 +1,29 @@
 schema_version: 1
 chapter: campaign_briefing
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Read down for the suggested eras. Icons link to real jobs; they are not permits.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: This map recommends a flow; it does not grant permission. Open a link to visit its workshop.
 external_quests:
   create_ore_beneficiation.return_to_foundry: 1AC2B83D2D3E484B
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
-  factory_network.order_trial: 25FD9D851B4467BD
-  freight_network.cargo_customer: 7B917F17F5328241
-  manual_metallurgy.cast_create_entry_iron: 72AA5B3B7A5319BA
+  factory_network.order_trial: 04220C09F7BDDDDA
+  freight_network.cargo_customer: 1A36EDF1D845E6E8
+  manual_metallurgy.cast_create_entry_iron: 2C927013590BC9B4
   nuclear_operations.plutonium: 4E082107AFC9817F
-  planetary_logistics.home: 1350F7AA52E6D25B
+  planetary_logistics.home: 049E319A998AD69B
   planetary_logistics.mars: 056FD772D4894196
   planetary_logistics.mercury: 383E1ABAC9CACD64
   planetary_logistics.moon: 66C745A7B10FA166
-  planetary_logistics.outpost_refuel: 74E5DC3F724A9736
+  planetary_logistics.outpost_refuel: 6BB36609A3B47DE1
   planetary_logistics.venus: 27B5A34F2D1BB688
   polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  power_grid.grid_load: 003D26889F5ED3CA
+  power_grid.grid_load: 38D11241ABEF85D0
   space_expedition.departure: 36D251DBD679CEC3
-  steel_and_power.metal_press: 147780A85F09F9C3
+  steel_and_power.metal_press: 73BC44EABA29047D
 quests:
 - key: departure_brief
-  goal: Make the first iron by hand. Later workshops turn it into plates, parts, circuits, chemicals and finally a spacecraft. Keep an earlier shop ready for its next customer instead of tearing down a finished age. Build alone or divide the work with friends.
-  purpose: This Time, Leave a Factory — Read down for the suggested eras. Icons link to real jobs; they are not permits.
+  goal: Grow a factory that can build rockets and supplies, opening routes to four bodies. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders.
+  purpose: From First Iron to the Next Route
   prerequisites: []
   optional: false
   proof: 'Read: the mission and what quests detect'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.

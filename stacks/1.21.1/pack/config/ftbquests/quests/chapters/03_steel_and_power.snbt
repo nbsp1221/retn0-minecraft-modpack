@@ -12,67 +12,84 @@
 		{
 			x: -4.0d
 			y: -4.0d
-			id: "54E22F25F72AF6D3"
-			shape: "hexagon"
-			size: 1.55d
+			id: "78125FDC9541509F"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:blastbrick"
 			}
-			tasks: [
-				{
-					id: "5AB7BA4F6F54FA53"
-					type: "item"
-					item: {
-						id: "alltheores:steel_ingot"
-						count: 1
-					}
-					count: 8L
+			tasks: [{
+				id: "7EB8FB7794F977E3"
+				type: "item"
+				item: {
+					id: "immersiveengineering:blastbrick"
+					count: 1
 				}
-				{
-					id: "3BA30CE1583FB5E8"
-					type: "checkmark"
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: -2.0d
+			id: "6FE59791FF428B2B"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "alltheores:steel_ingot"
+			}
+			dependencies: ["78125FDC9541509F"]
+			tasks: [{
+				id: "519D428CFE966D71"
+				type: "item"
+				item: {
+					id: "alltheores:steel_ingot"
+					count: 1
 				}
-			]
+				count: 1L
+			}]
+			rewards: [{
+				id: "4D672C012D537448"
+				type: "item"
+				item: {
+					id: "minecraft:cooked_porkchop"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: -7.0d
+			y: -4.0d
+			id: "052A48487567F8ED"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "immersiveengineering:coal_coke"
+			}
+			optional: true
+			tasks: [{
+				id: "5A216887125DD27C"
+				type: "item"
+				item: {
+					id: "immersiveengineering:coal_coke"
+					count: 1
+				}
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
 			x: -7.0d
 			y: -2.0d
-			id: "121DED029132E060"
-			shape: "circle"
-			size: 0.85d
-			icon: {
-				id: "immersiveengineering:cokebrick"
-			}
-			optional: true
-			tasks: [
-				{
-					id: "52BBE06464370185"
-					type: "item"
-					item: {
-						id: "immersiveengineering:coal_coke"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "399DBB5E17CFAEF6"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: -7.0d
-			y: 1.0d
 			id: "09FF38F2AA7A5641"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "immersiveengineering:treated_wood_horizontal"
 			}
 			optional: true
-			dependencies: ["121DED029132E060"]
+			dependencies: ["052A48487567F8ED"]
 			tasks: [{
 				id: "7BB67964F11C5521"
 				type: "item"
@@ -85,7 +102,50 @@
 			rewards: [ ]
 		}
 		{
+			x: -2.0d
+			y: -2.0d
+			id: "3A55FE106D221046"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "immersiveengineering:slag"
+			}
+			optional: true
+			dependencies: ["6FE59791FF428B2B"]
+			tasks: [{
+				id: "09592257F3DCB91C"
+				type: "item"
+				item: {
+					id: "immersiveengineering:slag"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
 			x: -4.0d
+			y: 0.0d
+			id: "49C5BB5184E15FA4"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: ["6FE59791FF428B2B"]
+			tasks: [{
+				id: "2688AE9B654AD13F"
+				type: "item"
+				item: {
+					id: "alltheores:steel_plate"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
 			y: 0.0d
 			id: "62C00716E2134C02"
 			shape: "square"
@@ -93,7 +153,7 @@
 			icon: {
 				id: "immersiveengineering:component_steel"
 			}
-			dependencies: ["54E22F25F72AF6D3"]
+			dependencies: ["49C5BB5184E15FA4"]
 			tasks: [{
 				id: "26B00BF95ED6027C"
 				type: "item"
@@ -106,28 +166,24 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.0d
-			y: -2.0d
-			id: "746EB0A0C113CDDA"
-			shape: "circle"
-			size: 0.85d
+			x: -4.0d
+			y: 2.0d
+			id: "73BC44EABA29047D"
+			shape: "hexagon"
+			size: 1.25d
 			icon: {
-				id: "immersiveengineering:slag"
+				id: "immersiveengineering:mold_plate"
 			}
-			optional: true
-			dependencies: ["54E22F25F72AF6D3"]
+			dependencies: ["62C00716E2134C02"]
 			tasks: [
 				{
-					id: "6255ED807DF03946"
-					type: "item"
-					item: {
-						id: "immersiveengineering:slag"
-						count: 1
-					}
-					count: 1L
+					id: "0C2D48E31CC48F49"
+					type: "advancement"
+					advancement: "immersiveengineering:multiblocks/mb_metalpress"
+					criterion: ""
 				}
 				{
-					id: "5A9AC065E64A8835"
+					id: "0C37A60C918F1FBC"
 					type: "checkmark"
 				}
 			]
@@ -135,15 +191,23 @@
 		}
 		{
 			x: -7.0d
-			y: 4.0d
+			y: 0.0d
 			id: "50DE9E20547200E4"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "immersiveengineering:blastbrick_reinforced"
 			}
 			optional: true
 			dependencies: ["62C00716E2134C02"]
+			dep_control_pts: {
+				62C00716E2134C02: [
+					-3.0d
+					-1.0d
+					-6.0d
+					-1.0d
+				]
+			}
 			tasks: [
 				{
 					id: "1275A31ABE051D2A"
@@ -162,43 +226,30 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 4.0d
-			id: "147780A85F09F9C3"
-			shape: "hexagon"
-			size: 1.55d
+			x: -7.0d
+			y: 2.0d
+			id: "23020D6B5DFA4982"
+			shape: "circle"
+			size: 0.8d
 			icon: {
-				id: "immersiveengineering:mold_plate"
+				id: "immersiveengineering:blastfurnace_preheater"
 			}
-			dependencies: ["62C00716E2134C02"]
-			tasks: [
-				{
-					id: "64A6385C912B2A4B"
-					type: "item"
-					item: {
-						id: "immersiveengineering:mold_plate"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "7BA9BCEE0C3B371F"
-					type: "checkmark"
-				}
-			]
-			rewards: [{
-				id: "4E58FED4E95ACFF4"
+			optional: true
+			dependencies: ["50DE9E20547200E4"]
+			tasks: [{
+				id: "6C6DBB247CAD9B95"
 				type: "item"
 				item: {
-					id: "minecraft:bricks"
+					id: "immersiveengineering:blastfurnace_preheater"
 					count: 1
 				}
-				count: 16
+				count: 1L
 			}]
+			rewards: [ ]
 		}
 		{
 			x: -1.0d
-			y: 4.0d
+			y: 2.0d
 			id: "48A76D4680857A60"
 			shape: "square"
 			size: 1.0d
@@ -218,14 +269,56 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
+			x: 2.0d
 			y: -4.0d
+			id: "3B031C21E6AD9A99"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:rose_quartz"
+			}
+			tasks: [{
+				id: "0D4AB9533CD554DF"
+				type: "item"
+				item: {
+					id: "create:rose_quartz"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: -2.0d
+			id: "435BAE011D3B5614"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:polished_rose_quartz"
+			}
+			dependencies: ["3B031C21E6AD9A99"]
+			tasks: [{
+				id: "59FF5D05C5D38316"
+				type: "item"
+				item: {
+					id: "create:polished_rose_quartz"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 0.0d
 			id: "23470AF86D2729A6"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:electron_tube"
 			}
+			dependencies: ["435BAE011D3B5614"]
 			tasks: [{
 				id: "1FBB8A25A227DB4B"
 				type: "item"
@@ -240,32 +333,47 @@
 		{
 			x: 6.0d
 			y: -4.0d
-			id: "4DE6B3BACCAFBE7D"
+			id: "1A6CF54C335FC90A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:blaze_burner"
+			}
+			tasks: [{
+				id: "0C192399515AD398"
+				type: "item"
+				item: {
+					id: "create:blaze_burner"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: -2.0d
+			id: "5AD1E265F1000D51"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:brass_ingot"
 			}
-			tasks: [
-				{
-					id: "6F8F3EA368EBD82C"
-					type: "item"
-					item: {
-						id: "create:brass_ingot"
-						count: 1
-					}
-					count: 1L
+			dependencies: ["1A6CF54C335FC90A"]
+			tasks: [{
+				id: "6F8F3EA368EBD82C"
+				type: "item"
+				item: {
+					id: "create:brass_ingot"
+					count: 1
 				}
-				{
-					id: "3BE0E752F1DA9F7A"
-					type: "checkmark"
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: 4.5d
-			y: -1.0d
+			x: 4.0d
+			y: 0.0d
 			id: "0945952E8AFEAE2A"
 			shape: "square"
 			size: 1.0d
@@ -274,7 +382,7 @@
 			}
 			dependencies: [
 				"23470AF86D2729A6"
-				"4DE6B3BACCAFBE7D"
+				"5AD1E265F1000D51"
 			]
 			tasks: [{
 				id: "1813361E93B814BB"
@@ -288,13 +396,13 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.5d
-			y: 3.0d
-			id: "7DE73AEAF286172D"
+			x: 4.0d
+			y: 2.0d
+			id: "2B1B04C351D558F8"
 			shape: "hexagon"
-			size: 1.55d
+			size: 1.25d
 			icon: {
-				id: "create:deployer"
+				id: "create:precision_mechanism"
 			}
 			dependencies: ["0945952E8AFEAE2A"]
 			tasks: [
@@ -313,29 +421,29 @@
 				}
 			]
 			rewards: [{
-				id: "0AB3C436D4586C30"
+				id: "050A8262EABED1B6"
 				type: "item"
 				item: {
-					id: "minecraft:pumpkin_pie"
+					id: "minecraft:painting"
 					count: 1
 				}
-				count: 4
+				count: 2
 			}]
 		}
 		{
-			x: 8.0d
+			x: 7.0d
 			y: 0.0d
-			id: "7D8712ECB1E62F8A"
+			id: "447CA743B970DB65"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "create:brass_funnel"
 			}
 			optional: true
-			dependencies: ["4DE6B3BACCAFBE7D"]
+			dependencies: ["5AD1E265F1000D51"]
 			tasks: [
 				{
-					id: "2F44C2865D937971"
+					id: "4C7275BF7CAB09C2"
 					type: "item"
 					item: {
 						id: "create:brass_funnel"
@@ -344,26 +452,34 @@
 					count: 1L
 				}
 				{
-					id: "108689EB15D3D8E0"
+					id: "1432E7816EF19A26"
 					type: "checkmark"
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: 8.0d
-			y: 3.0d
-			id: "03E55EB4AE0575A6"
+			x: 7.0d
+			y: 2.0d
+			id: "1EB7FC5B1BDD25B5"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "create:stockpile_switch"
 			}
 			optional: true
-			dependencies: ["4DE6B3BACCAFBE7D"]
+			dependencies: ["5AD1E265F1000D51"]
+			dep_control_pts: {
+				5AD1E265F1000D51: [
+					9.0d
+					-2.0d
+					9.0d
+					2.0d
+				]
+			}
 			tasks: [
 				{
-					id: "3070382A51F9B57E"
+					id: "515E18F762F133A9"
 					type: "item"
 					item: {
 						id: "create:stockpile_switch"
@@ -372,23 +488,32 @@
 					count: 1L
 				}
 				{
-					id: "63CF14E41929E0F0"
+					id: "228DCABE8A4F8107"
+					type: "item"
+					item: {
+						id: "create:clutch"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "2E965F096EA08FCE"
 					type: "checkmark"
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: 4.5d
-			y: 6.0d
+			x: 4.0d
+			y: 4.0d
 			id: "492F62FAE47AF3C0"
 			shape: "circle"
-			size: 0.85d
+			size: 0.8d
 			icon: {
 				id: "create:rotation_speed_controller"
 			}
 			optional: true
-			dependencies: ["7DE73AEAF286172D"]
+			dependencies: ["2B1B04C351D558F8"]
 			tasks: [{
 				id: "3744CC2A41E09010"
 				type: "item"
@@ -399,32 +524,6 @@
 				count: 1L
 			}]
 			rewards: [ ]
-		}
-	]
-	images: [
-		{
-			x: -4.0d
-			y: -6.0d
-			width: 6.0d
-			height: 0.55d
-			rotation: 0.0d
-			id: "72541DA017D26D31"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-		{
-			x: 5.0d
-			y: -6.0d
-			width: 6.0d
-			height: 0.55d
-			rotation: 0.0d
-			id: "35196E38FDA88F7D"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
 		}
 	]
 }

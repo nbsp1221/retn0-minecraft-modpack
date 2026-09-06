@@ -11,11 +11,11 @@ chapter:
   icon:
     id: create:track
   title:
-    ko_kr: 선택 사업 · 화물이 먼저다
-    en_us: Optional · Cargo Comes First
+    ko_kr: 선택 사업 · 선로가 잇는 공장
+    en_us: Optional · Factories Joined by Rail
   description:
-    ko_kr: 왼쪽 Create 셔틀과 오른쪽 IR 본선은 별도 사업입니다. 받을 공장이 생기면 필요한 쪽을 시작하세요.
-    en_us: Create shuttles on the left and IR mainlines on the right are separate projects. Start either when a factory needs deliveries.
+    ko_kr: 왼쪽은 Create의 정차·적재·시간표, 오른쪽은 IR의 주조·압연·차량과 본선입니다. 어느 사업도 로켓의 허가증은 아닙니다.
+    en_us: Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Neither railway grants permission to build a rocket.
   default_quest_shape: square
   quests:
   - key: route_survey
@@ -23,19 +23,15 @@ chapter:
     - 0
     - -4
     title:
-      ko_kr: 먼저 받을 공장부터
-      en_us: Find the Customer First
+      ko_kr: 받을 공장부터
+      en_us: Choose the Customer
     icon:
       id: minecraft:map
     description:
       ko_kr:
-      - 두 거점 사이에서 반복해서 운반하는 품목과 받는 창고를 정하세요. 자주 옮기는 일이 아직 없다면 이 사업은 미뤄 두어도 됩니다. 철도는 로켓 제작의 필수 조건이 아닙니다.
-      - 왼쪽 Create 셔틀은 반복 운송을, 오른쪽 IR 열차는 큰 화물을 맡는 별도 프로젝트입니다. 받을 공장이 생긴 쪽만 시작하세요. 배낭이나 다른 합법적인 운송 수단도 계속 쓸 수 있습니다.
-      - 위쪽 Create 셔틀은 공장 안의 반복 운송을, 아래쪽 IR 열차는 큰 화물을 옮기는 별도 프로젝트입니다. 하나만 완성해도 충분히 쓸모가 있습니다. 배낭·파이프·다른 합법적인 운송 수단도 계속 사용할 수 있습니다.
+      - 합금 원료나 연료 작물처럼 실제로 반복 운반할 화물과 받는 공장을 정하세요. 선로는 예쁜 곡선이 될 수도 있지만, 이 사업에서는 빈 창고를 채우는 길입니다.
       en_us:
-      - Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building a rocket.
-      - The Create shuttle on the left and IR freight on the right are separate projects. Start where a customer needs deliveries; backpacks and other legal transport remain available.
-      - The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other legitimate transport remain available.
+      - Choose a recurring cargo and a receiving works, such as alloy feed or fuel crops. Rails can be beautiful curves; for this project, they also refill an empty store.
     dependencies: []
     tasks:
     - key: commission
@@ -45,15 +41,43 @@ chapter:
         en_us: 'Confirm: A Destination before a Track'
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
+  - key: tracks
+    tasks:
+    - key: create_track
+      type: item
+      fields:
+        item:
+          id: create:track
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - Create 선로를 놓고 회차할 방법을 정하세요. 빈 열차가 다닐 길부터 준비하면 적재 설비를 고칠 때 문제가 덜 섞입니다.
+      en_us:
+      - Lay Create track and plan how the train will turn or reverse. Preparing an empty-train route first keeps loading problems separate.
+    title:
+      ko_kr: 두 역 사이의 길
+      en_us: Between Two Stops
+    position:
+    - -4
+    - -4
+    id: 5655456B161B167D
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: create:track
+    rewards: []
   - key: local_train
     position:
     - -4
-    - -1
+    - -2
     title:
-      ko_kr: 운행할 수 있는 셔틀
-      en_us: A Shuttle That Can Run
+      ko_kr: 먼저 빈 열차로
+      en_us: An Empty Train First
     icon:
       id: create:track_station
     description:
@@ -61,7 +85,8 @@ chapter:
       - Create 역과 열차를 만들고 두 정차 지점을 왕복해 보세요. 먼저 빈 열차로 회차와 정차를 확인합니다. 이 단계의 승객은 기사 한 명이면 충분합니다. 화물은 아래의 역을 준비한 뒤 싣습니다.
       en_us:
       - Build Create stations and a train, then travel between two stops. Test stopping and turning with an empty train first. One driver is enough cargo for this test; loading comes after the station work below.
-    dependencies: []
+    dependencies:
+    - quest: tracks
     tasks:
     - key: create_track_station
       type: item
@@ -77,20 +102,20 @@ chapter:
         en_us: 'Confirm: run a train between two stops and back'
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
     id: 3D4434940ABF72AA
   - key: loading_depot
     position:
     - -4
-    - 2
+    - 0
     title:
-      ko_kr: 도착은 납품의 절반
-      en_us: Arrival Is Half a Delivery
+      ko_kr: 역에서 상자로
+      en_us: Unload to Storage
     icon:
       id: create:portable_storage_interface
     shape: circle
-    size: 0.85
+    size: 0.8
     description:
       ko_kr:
       - Create 지선의 역에 공급 창고와 하역 창고를 분리하세요. 휴대용 저장고 인터페이스가 맞닿은 동안 품목이 올바른 창고로 이동하고, 대기 조건을 만족하면 열차가 출발해야 합니다.
@@ -117,20 +142,7 @@ chapter:
         en_us: 'Confirm: loading, waiting and unloading on the branch line'
     rewards: []
     optional: true
-  - key: cargo_customer
-    position:
-    - -4
-    - 5
-    title:
-      ko_kr: 시간표로 오는 재료
-      en_us: Materials on a Schedule
-    icon:
-      id: create:portable_storage_interface
-    description:
-      ko_kr:
-      - 시간표와 화물 대기 조건을 정하고 자동 운행하세요. 하역물이 고객 기계에 들어가며, 다음 열차가 올 때까지 재료가 남는지 봅니다. 시간표대로 도는 빈 열차보다 주문을 끝내는 한 편이 낫습니다.
-      en_us:
-      - Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time.
+  - key: schedule
     tasks:
     - key: create_schedule
       type: item
@@ -139,32 +151,68 @@ chapter:
           id: create:schedule
           count: 1
         count: 1
+    description:
+      ko_kr:
+      - 시간표를 만들고 열차에 맡기세요. 화물이 실릴 시간을 조건으로 주면 정차와 출발이 공장 작업에 맞춰집니다.
+      en_us:
+      - Make a schedule and assign it to the train. Waiting conditions let loading work determine when it leaves.
+    title:
+      ko_kr: 시간표가 기관사
+      en_us: On Schedule
+    position:
+    - -6.75
+    - 0
+    id: 0B0A63EBC41273AD
+    dependencies:
+    - quest: local_train
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: create:schedule
+    rewards: []
+  - key: cargo_customer
+    position:
+    - -4
+    - 2
+    title:
+      ko_kr: 화물이 제품으로
+      en_us: Cargo into Products
+    icon:
+      id: create:portable_storage_interface
+    description:
+      ko_kr:
+      - 적재역에서 원료를 싣고 받는 공장의 상자에 자동 하역하세요. 원료가 실제 기계에 들어가 다음 제품이 나오는 것까지 확인합니다. 도착 자체가 납품은 아닙니다.
+      en_us:
+      - Load feedstock at the depot and unload automatically into the receiving works. Follow it into an actual machine and recover the next product. Arrival alone is not delivery.
+    tasks:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 자동 운행 화물로 고객 기계에 재료 공급'
-        en_us: 'Confirm: supply a customer machine with automatically scheduled cargo'
+        ko_kr: '직접 확인: 시간표 운송으로 받은 원료가 실제 제품으로 가공됨'
+        en_us: 'Confirm: process feedstock delivered by the scheduled train into a real product'
     shape: hexagon
-    size: 1.55
+    size: 1.25
     optional: true
     dependencies:
     - quest: loading_depot
-    id: 7B917F17F5328241
+    - quest: schedule
+    id: 1A36EDF1D845E6E8
     rewards:
-    - key: commissioning_bread
+    - key: workshop_reward
       type: item
       fields:
         item:
-          id: minecraft:bread
+          id: minecraft:lantern
           count: 1
         count: 6
   - key: rail_workshop
     position:
     - 4
-    - -1
+    - -4
     title:
       ko_kr: 철도 공작소
-      en_us: The Rail Workshop
+      en_us: The Railway Workshop
     icon:
       id: immersiverailroading:item_manual
     description:
@@ -194,59 +242,78 @@ chapter:
         count: 1
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
+  - key: casting_shop
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 선택한 차량용 부품을 IR 주조 설비에서 생산'
+        en_us: 'Confirm: cast a part for the chosen vehicle in the IR casting facility'
+    description:
+      ko_kr:
+      - IR 설명서의 주조 작업대를 형성하고 선택한 차량의 주조 부품을 만드세요. 차량 모델에 필요한 부품을 먼저 확인합니다.
+      en_us:
+      - Form the IR casting facility from its manual and cast parts for your chosen vehicle. Check the model’s actual bill of materials first.
+    title:
+      ko_kr: 주조할 차체 부품
+      en_us: Cast the Train Parts
+    position:
+    - 2
+    - -2
+    id: 5D62F2136316C5A8
+    dependencies:
+    - quest: rail_workshop
+    optional: true
+    shape: circle
+    size: 0.8
+    icon:
+      id: immersiverailroading:item_rail_part
+    rewards: []
   - key: rolling_and_casting
     position:
     - 2
-    - 2
+    - 0
     title:
-      ko_kr: 주조에서 압연까지
-      en_us: Cast, Roll, Finish
+      ko_kr: 차륜 아래의 압연재
+      en_us: Roll the Rail Stock
     icon:
-      id: immersiverailroading:item_cast_rail
+      id: immersiverailroading:item_rail_part
     description:
       ko_kr:
-      - 매뉴얼대로 철도 생산 설비를 완성하고 전력을 연결하세요. 주조 레일을 레일 롤러에 통과시키고 판 롤러로 선택한 차량에 맞는 판을 준비하세요.
-      - ''
-      - 주조 부품 중 해머 가공이 필요한 것은 증기 해머에서 마무리하세요. 차량 종류·부품·궤간에 따라 비용이 달라지므로 일반 철판 한 장으로 대체하지 마세요.
+      - IR 압연 설비에서 레일 부품과 필요한 판재를 만드세요. 주조 부품과 압연재가 서로 다른 작업장에서 나와 같은 철도 사업에 들어갑니다.
       en_us:
-      - Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
-      - ''
-      - Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute.
+      - Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project.
     dependencies:
     - quest: rail_workshop
     tasks:
-    - key: part_1
+    - key: immersiverailroading_item_rail_part
       type: item
       fields:
         item:
           id: immersiverailroading:item_rail_part
           count: 1
         count: 1
-    - key: part_2
+    - key: immersiverailroading_item_plate
       type: item
       fields:
         item:
           id: immersiverailroading:item_plate
           count: 1
         count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 주조하고, 압연하고, 마무리하고'
-        en_us: 'Confirm: Cast, Roll and Finish'
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
+    id: 102E1C049855B09E
   - key: commission_train
     position:
     - 6
-    - 2
+    - -2
     title:
-      ko_kr: 움직일 화차를 먼저
-      en_us: Build What Will Carry It
+      ko_kr: 움직일 차량부터
+      en_us: Build the Train
     icon:
       id: immersiverailroading:item_hook
     description:
@@ -275,15 +342,15 @@ chapter:
         en_us: 'Confirm: A Locomotive Is Not a Delivery'
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
   - key: mainline
     position:
     - 2
-    - 5
+    - 2
     title:
       ko_kr: 화물이 탈 길
-      en_us: A Freight Route
+      en_us: Lay the Mainline
     icon:
       id: immersiverailroading:item_rail
     description:
@@ -312,15 +379,15 @@ chapter:
         en_us: 'Confirm: A Route for the Load'
     rewards: []
     shape: circle
-    size: 0.85
+    size: 0.8
     optional: true
   - key: freight_service
     position:
     - 4
-    - 8
+    - 4
     title:
       ko_kr: 공장으로 첫 배송
-      en_us: First Delivery to the Works
+      en_us: The First Delivery
     icon:
       id: minecraft:chest
     description:
@@ -335,6 +402,11 @@ chapter:
     dependencies:
     - quest: mainline
     - quest: commission_train
+      control_points:
+      - - 8
+        - -2
+      - - 8
+        - 4
     tasks:
     - key: commission
       type: checkmark
@@ -342,7 +414,7 @@ chapter:
         ko_kr: '직접 확인: 이번 화물은 다음 공장의 재료'
         en_us: 'Confirm: This Load Builds the Next Factory'
     rewards:
-    - key: commissioning_painting
+    - key: workshop_reward
       type: item
       fields:
         item:
@@ -350,19 +422,19 @@ chapter:
           count: 1
         count: 2
     shape: hexagon
-    size: 1.55
+    size: 1.25
     optional: true
   - key: return_load
     position:
-    - 7
-    - 8
+    - 6
+    - 2
     title:
-      ko_kr: 빈 화차에도 운임은 든다
-      en_us: Make the Return Trip Count
+      ko_kr: 빈 화차 대신
+      en_us: A Return Load
     icon:
       id: immersiverailroading:item_hook
     shape: circle
-    size: 0.85
+    size: 0.8
     description:
       ko_kr:
       - 선택 운송 과제입니다. 첫 배송의 돌아오는 편에 실제로 필요한 연료·부산물·정비품 중 하나를 실어 보세요. 맞교환할 수요가 없다면 빈 차로 돌아와도 됩니다.
@@ -382,36 +454,6 @@ chapter:
         en_us: 'Confirm: a return load is received and used'
     rewards: []
     optional: true
-  images:
-  - key: shuttle
-    position:
-    - -4
-    - -3
-    size:
-    - 5
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: Create · 운행을 맡기다
-      en_us: Create · scheduled service
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
-  - key: mainline
-    position:
-    - 4
-    - -3
-    size:
-    - 5
-    - 0.55
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: IR · 큰 화물을 싣다
-      en_us: IR · heavy freight
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
+  images: []
   quest_links: []
 external_quests: {}

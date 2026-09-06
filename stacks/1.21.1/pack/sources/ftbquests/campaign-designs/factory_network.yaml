@@ -1,107 +1,157 @@
 schema_version: 1
 chapter: factory_network
-entry: Enter when the actual recipe inputs and capabilities are available; chapter order is guidance.
-exit: Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+entry: Enter with the actual materials and capabilities; displayed order is guidance.
+exit: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to build a new machine.
 external_quests:
   digital_chemistry.calculation_processor: 47F00D8FC6A97A09
+  digital_chemistry.engineering_processor: 626F84F86D345A0A
   digital_chemistry.logic_processor: 4A7D89DC41D0DCE0
+  digital_chemistry.printed_silicon: 7FE544363F6A8170
+  steel_and_power.metal_press: 73BC44EABA29047D
 quests:
-- key: fluix
-  goal: Combine charged certus quartz, nether quartz and redstone in water. Find charged crystals or use a charger. Make a short run of ME cable from fluix and quartz fiber. The first network need not encircle the warehouse.
-  purpose: A Network Starts in Water — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+- key: fluix_crystal
+  goal: Combine charged certus, nether quartz and redstone in water to make fluix. Network wiring and crafting equipment share this crystal.
+  purpose: Three in Water
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: fluix
+  goal: Make glass cable from fluix. Start with nearby storage and count channels as each device joins.
+  purpose: Cable to the Chest
+  prerequisites:
+  - fluix_crystal
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: network_power
   goal: Connect compatible FE power to an energy acceptor. ME cable is neither a shaft nor an IE wire; a clear conversion point helps troubleshooting.
-  purpose: Power, Translated — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  purpose: Translate Power
   prerequisites: []
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: storage_bus
+  goal: Attach a storage bus to an existing chest. ME can see its stock without moving everything into cells.
+  purpose: Keep the Chests
+  prerequisites:
+  - digital_chemistry.logic_processor
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: cell_store
+  goal: Prepare a 1k item cell and a drive. Watch item-type limits as well as capacity. Mixed small stock and bulk materials need not share the same store.
+  purpose: Store in Cells
+  prerequisites:
+  - digital_chemistry.logic_processor
+  optional: true
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: first_network
-  goal: Connect power, cable and a terminal to either a storage bus or a drive with cells. Insert, search and retrieve an item. You need not build both storage options.
-  purpose: Which Chest Was It? — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first.
+  purpose: Which Chest?
   prerequisites:
   - fluix
   - network_power
   - digital_chemistry.logic_processor
   optional: false
   proof: 'item observation; Confirm: An Address Book for Chests'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
-- key: storage_bus
-  goal: Attach a storage bus to an existing inventory and choose its priority. Familiar chests can join the network without moving their contents.
-  purpose: Keep the Chests — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
-  prerequisites:
-  - digital_chemistry.logic_processor
-  optional: true
-  proof: item observation
-  reward_role: The useful output or choice is its own reward.
-- key: cell_store
-  goal: Provide a drive and item cell. Item types and capacity are separate limits; inspect the cell after adding mixed items. Cells and storage buses can coexist.
-  purpose: Shelves Inside a Cell — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
-  prerequisites:
-  - digital_chemistry.logic_processor
-  optional: true
-  proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: encode
-  goal: Encode a recurring recipe in a pattern terminal. Check the expected output first. Machines follow incorrect paperwork remarkably well.
-  purpose: Fold Up a Familiar Recipe — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Prepare a pattern encoding terminal and blank patterns. Crafting and processing patterns share a screen but send work to different places.
+  purpose: Teach the Recipe
   prerequisites:
   - first_network
   optional: false
-  proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  proof: item observation; item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: cpu
   goal: Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it.
-  purpose: A CPU for the Order — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  purpose: Remember the Order
   prerequisites:
   - digital_chemistry.calculation_processor
   - digital_chemistry.logic_processor
   optional: false
   proof: item observation
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: provider
+  goal: Build a pattern provider. It sends ingredients to an adjacent assembler or external machine. Decide where the finished work returns at the same time.
+  purpose: Send the Order
+  prerequisites:
+  - digital_chemistry.engineering_processor
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: autocrafting
-  goal: Put a crafting pattern in a provider, connect a molecular assembler and crafting CPU, then order a frequently used part. Collect the result. The CPU remembers the order; the assembler does the work. Staring intently at only one of them will not produce parts.
-  purpose: A Workshop at a Click — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Put a molecular assembler beside the provider and teach chest crafting. Request a chest through a dependency chain from logs to planks to chest.
+  purpose: Order a Chest
   prerequisites:
   - encode
   - cpu
-  optional: false
-  proof: 'item observation; item observation; Confirm: order a crafting pattern and collect the result'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  - provider
+  optional: true
+  proof: 'item observation; Confirm: receive an automatically crafted chest from stored logs via planks'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: processing_pattern
-  goal: Encode an actual inscriber or metal-press recipe as a processing pattern and send its inputs to the machine. Leave molds and presses out of the pattern and in the machine. The network is becoming a dispatcher, not just a searchable cupboard.
-  purpose: Patterns to the Factory — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Put a steel-ingot-to-plate processing pattern in the press provider. The plate mold is a tool that stays in the machine, not a pattern ingredient.
+  purpose: Order a Plate
   prerequisites:
   - encode
+  - provider
+  - steel_and_power.metal_press
   optional: false
-  proof: 'Confirm: send processing-pattern inputs to a machine while keeping its tool'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: encode steel-plate processing without listing the mold as an ingredient'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: return_path
-  goal: Return the finished product to ME so the CPU can finish its job. A result sitting in the next chest has not arrived yet. Check that the output face and return connection collect the actual finished item.
-  purpose: Made, Yet Still Waiting — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically.
+  purpose: Return the Work
   prerequisites:
   - processing_pattern
   - cpu
   optional: false
-  proof: 'Confirm: finish the CPU job by returning the external product to ME'
-  reward_role: The useful output or choice is its own reward.
+  proof: 'Confirm: complete a steel-plate request with the press output automatically returned to ME'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: processor_patterns
+  goal: Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route.
+  purpose: Order a Processor
+  prerequisites:
+  - encode
+  - digital_chemistry.calculation_processor
+  optional: false
+  proof: 'Confirm: complete an automated calculation-processor order through printing and assembly'
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: order_trial
-  goal: Collect the result and order the same part again. Presses and molds must remain while intermediates replenish. If only the first order works, a preloaded ingredient may have done the hard part. Follow the item the CPU is waiting for.
-  purpose: Tools Stay, Orders Return — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders.
+  purpose: Order a Machine
   prerequisites:
   - return_path
-  optional: false
-  proof: 'Confirm: complete a second order without moving tools or hand-carrying inputs'
-  reward_role: A modest meal, workshop furnishing or keepsake marks this completed job; no next-era equipment.
+  - processor_patterns
+  - autocrafting
+  optional: true
+  proof: 'item observation; Confirm: autocraft a steel casing from raw stock through components and processors'
+  reward_role: Modest workshop furnishing or food; no progression skip.
 - key: channels
-  goal: As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
-  purpose: Connections Take Space — Read down from finding stock to crafting, then external processing. Choose storage and channel expansions beside that route.
+  goal: Install a controller and check channels per device. As printers and presses multiply, consider splitting routes as well as widening cable.
+  purpose: Beyond Eight
   prerequisites:
   - first_network
   optional: true
   proof: 'item observation; Confirm: Connections Are a Resource'
-  reward_role: The useful output or choice is its own reward.
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: dense_cable
+  goal: Run smart dense cable as a trunk to a group of devices. Use its channel display to check how many devices each branch serves.
+  purpose: Trunks and Branches
+  prerequisites:
+  - channels
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: stock_export
+  goal: Read printed-silicon stock with a level emitter and control an export bus fitted with a redstone card. Feed silicon to its printer only below your chosen stock level, then return the prints.
+  purpose: Keep Prints in Stock
+  prerequisites:
+  - first_network
+  - digital_chemistry.printed_silicon
+  optional: true
+  proof: 'item observation; item observation; item observation; Confirm: replenish consumed silicon prints and stop feeding at the chosen stock level'
+  reward_role: The completed capability or chosen equipment is the reward.
