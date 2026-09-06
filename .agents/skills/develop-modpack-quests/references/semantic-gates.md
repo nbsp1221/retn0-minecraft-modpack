@@ -1,11 +1,13 @@
 # Quest design review gates
 
+Use these questions to review an outcome. They do not prescribe the design process, artifact order, quest count, or one mandatory solution.
+
 ## Contract gate
 
 - The chapter has a named context, purpose, player promise, entry state, and exit capability.
 - Its campaign role and relationship to optional content are explicit.
 - Recommendations do not silently override approved product intent.
-- Every required goal traces to an approved required behavior or scope item.
+- Every required goal traces to the product contract or an authorized gameplay decision.
 - Every consequential entry capability cites verified evidence or explicit approval; vague bootstrap assumptions fail this gate.
 
 ## Coverage gate

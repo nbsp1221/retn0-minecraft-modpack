@@ -1,5 +1,7 @@
 # Rendered FTB Quests presentation review
 
+Use the checks relevant to the changed presentation. They describe evidence and failure modes, not a required authoring workflow.
+
 ## Use the highest-fidelity evidence available
 
 Prefer the actual installed FTB Quests client for selection panels, generated task names, tooltips, locked and completed states, icon rendering, zoom behavior, and optional markers. Use the repository renderer for repeatable full-graph comparison and geometry diagnostics, while recording every known simplification.

@@ -24,11 +24,11 @@ Default rule: preserve every observable property except the declared delta. Reus
 
 Examples include a new mechanism icon or machine casing with no authoritative counterpart.
 
-Require a visual brief that identifies style references, pixel resolution, render surfaces, intended hierarchy, and acceptance evidence. Mechanical validation can prove integrity but cannot prove that a novel design is attractive or appropriate.
+The result should make its style references, pixel resolution, render surfaces, intended hierarchy, and acceptance evidence clear. This need not be a separate visual-brief document. Mechanical validation can prove integrity but cannot prove that a novel design is attractive or appropriate.
 
 ## Visual contract
 
-Write the contract in the task's design source or working report. Keep it concise:
+The intended change and preserved properties must be recoverable from the task's design source, implementation, or working report. The following is an optional compact representation:
 
 ```yaml
 authority:

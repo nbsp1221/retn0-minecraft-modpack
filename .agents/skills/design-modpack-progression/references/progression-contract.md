@@ -1,6 +1,6 @@
 # Progression contract
 
-Produce one contract per vertical slice.
+This is an optional durable recording structure, not a required work breakdown. Adapt or omit it when another artifact communicates the same decisions and evidence more clearly.
 
 ## Decision-ready view
 

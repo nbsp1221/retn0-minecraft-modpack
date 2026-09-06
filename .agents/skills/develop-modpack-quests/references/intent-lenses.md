@@ -1,6 +1,6 @@
 # Quest chapter intent lenses
 
-Use these lenses to compare candidate quest expressions against approved gameplay intent. They are design prompts for the agent, not a questionnaire for reopening upstream decisions. Ask the user only when approved sources actually conflict or omit a material gameplay decision.
+Use these lenses to compare candidate quest expressions against approved gameplay intent. They are design prompts for the agent, not a questionnaire or approval sequence. Resolve ordinary omissions with evidence and autonomous judgment; raise only a genuine conflict that would change protected product scope.
 
 ## Player experience
 

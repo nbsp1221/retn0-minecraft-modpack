@@ -1,5 +1,7 @@
 # Benchmarking questing modpacks
 
+This reference defines evidence quality for benchmark claims. It does not require a particular benchmark, comparison procedure, or transferred design.
+
 ## Select by design role
 
 Choose references that solve the same gameplay problem:

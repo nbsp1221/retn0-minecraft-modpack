@@ -7,9 +7,9 @@
 - Every default recipe being removed or changed exists in the matching runtime or exact JAR.
 - The runtime graph matches the pre-change pack.
 
-## Contract gate
+## Design-basis gate
 
-- Every change maps to one approved progression-contract entry.
+- Every change maps to an authorized gameplay decision, whether that decision is recorded in a dedicated design artifact or derived during the current end-to-end task.
 - Inputs, outputs, catalysts, tags, process type, and quantities are explicit.
 - Proposed tuning values are identified as decisions rather than existing facts.
 - Unchanged recipes and systems remain outside the edit scope.

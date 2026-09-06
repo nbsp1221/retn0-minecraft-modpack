@@ -1,5 +1,7 @@
 # Quest copy and localization review
 
+Use these as review lenses. They do not require every field, question, or revision step for every quest.
+
 ## Review information before prose
 
 For every title, subtitle, description sentence, and custom visible label, write down:

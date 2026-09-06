@@ -44,7 +44,7 @@ Calibration sources: [CABIN at `10bf2d8`](https://github.com/ThePansmith/CABIN/t
 
 ## Preserve legitimate solution space
 
-Prescribe a machine or method when learning that exact interaction is the point. Otherwise state the required output, rate, continuity, or integration result and allow methods that satisfy the approved progression contract.
+Prescribe a machine or method when learning that exact interaction is the point. Otherwise state the required output, rate, continuity, or integration result and allow methods that satisfy the intended progression.
 
 Do not preserve an alternate method that bypasses the capability being taught. Distinguish creative solutions from shortcuts by checking whether they exercise the intended knowledge and respect the approved gate.
 

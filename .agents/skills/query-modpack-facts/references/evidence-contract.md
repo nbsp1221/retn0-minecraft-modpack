@@ -27,9 +27,9 @@ Never choose a graph only because its directory name contains `final`, `latest`,
 
 Treat tags and alternatives as sets, not single concrete resources. Treat catalysts separately from consumed inputs. Treat world acquisition, mob drops, structure loot, trading, environmental transformations, and multiblock operation as processes only when evidence represents them.
 
-## Blocking rule
+## Consequential unknowns
 
-Block downstream design when missing evidence can change any of these:
+Continue independent investigation and unaffected work, but do not silently decide an affected question when missing evidence can change any of these:
 
 - whether a required capability is reachable;
 - which prior technology is required;
@@ -38,4 +38,4 @@ Block downstream design when missing evidence can change any of these:
 - whether a process consumes or merely requires a resource;
 - whether a resource is renewable, finite, dimensional, or multiplayer-sensitive.
 
-Do not block on unrelated orphan resources or cosmetic items merely to chase nominal completeness.
+Prefer more exact evidence or a conservative reversible choice. Treat only the affected decision as blocked when neither is available. Do not block unrelated work on orphan resources or cosmetic items merely to chase nominal completeness.

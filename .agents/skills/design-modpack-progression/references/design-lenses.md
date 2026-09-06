@@ -1,6 +1,8 @@
 # Progression design lenses
 
-Apply every lens to the same proposed slice and record tensions explicitly.
+These are advisory questions, not a mandatory design sequence or complete checklist. Apply only the lenses that help evaluate the current product decision.
+
+When several lenses matter to the same decision, evaluate them together and make material tensions visible.
 
 ## Player experience
 

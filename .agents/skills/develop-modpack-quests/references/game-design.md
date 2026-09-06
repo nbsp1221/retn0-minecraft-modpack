@@ -1,10 +1,12 @@
 # Platform-independent quest design
 
+Use this as advisory design vocabulary and evidence, not as a fixed quest formula, required sequence, or prescribed node structure.
+
 ## Start with context and purpose
 
 There is no single quest formula that fits every game. Industry interviews identify recurring purposes such as guiding the player, teaching rules, providing engagement, giving gameplay context, and structuring progression, while emphasizing that the useful definition depends on the game and use case.
 
-For every chapter, name its context and primary purpose before selecting objectives. For every required quest, state the one purpose that justifies its existence. Do not require branching, narrative, rewards, or a particular objective type merely because a generic design guide recommends it.
+A coherent chapter has a legible context and primary purpose, and each required quest has one defensible reason to exist. Do not require branching, narrative, rewards, or a particular objective type merely because a generic design guide recommends it.
 
 Source: [Yu, Guzdial, and Sturtevant, “The Definition-Context-Purpose Paradigm”](https://arxiv.org/abs/2110.04148).
 
@@ -44,7 +46,7 @@ Quest count is an observation, not a target. Decompose the approved journey by p
 - merge repeated variants of an already learned interaction;
 - merge ingredients that have no meaning outside one immediate assembly.
 
-Apply this test before writing prose. A paragraph that names several required machines, interactions, and outcomes is evidence that the semantic design may have compressed distinct beats, not permission to replace them with one checkbox.
+A paragraph that names several required machines, interactions, and outcomes is evidence that the semantic design may have compressed distinct beats, not permission to replace them with one checkbox.
 
 ## Order concepts, not operations
 
