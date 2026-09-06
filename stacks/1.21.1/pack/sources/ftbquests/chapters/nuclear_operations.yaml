@@ -4,7 +4,9 @@ locales:
 - ko_kr
 - en_us
 external_quests:
-  digital_chemistry.chemical_orders: 71279875EB66EA4B
+  digital_chemistry.infusion: 4DF325A67478754A
+  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
+  digital_chemistry.water_and_gases: 03D9BB9DFAC1A2D0
 chapter:
   key: nuclear_operations
   filename: 06_nuclear_operations
@@ -14,7 +16,7 @@ chapter:
     id: mekanismgenerators:fission_reactor_casing
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
     ko_kr: 원자로보다 먼저 냉각수
     en_us: Coolant before Criticality
@@ -33,13 +35,14 @@ chapter:
       id: mekanism:chemical_oxidizer
     description:
       ko_kr:
-      - 이번 목표는 원자로 한 기가 아니라 연료·냉각·폐기물이 함께 돌아가는 발전소입니다. 먼저 우라늄 주괴를 농축해 옐로케이크를 만들고, 화학 산화기에서 산화 우라늄으로 처리하세요.
+      - 우라늄 주괴를 농축해 옐로케이크를 만들고, 화학 산화기에서 산화 우라늄으로 처리하세요. 로켓의 임무 전원으로 이어질 핵연료 공급의 첫 공정입니다.
       - 옆의 산 생산선은 독립적으로 준비할 수 있습니다. 산화 우라늄과 불화수소가 만난 뒤에야 원심분리에 넣을 원료가 됩니다. 현실의 긴 연료 제조를 이 기계들로 압축하지만, 두 공급선이 필요한 이유는 남습니다.
       en_us:
-      - The project is a power station with working fuel, coolant and waste systems. Enrich uranium ingots into yellow cake, then use a chemical oxidizer to produce uranium oxide.
-      - The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer real fuel-manufacturing process while retaining its need for two supply streams.
+      - Enrich uranium ingots into yellow cake, then oxidize it into uranium oxide. This starts the fuel supply that will eventually provide the spacecraft’s mission power source.
+      - The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer real
+        fuel-manufacturing process while retaining its need for two supply streams.
     dependencies:
-    - quest: digital_chemistry.chemical_orders
+    - quest: digital_chemistry.infusion
     tasks:
     - key: part_1
       type: item
@@ -65,8 +68,8 @@ chapter:
     size: 1.5
   - key: acid_plant
     position:
+    - 0
     - -6
-    - -2
     title:
       ko_kr: 황산을 끊기지 않게
       en_us: Keep the Acid Flowing
@@ -79,10 +82,13 @@ chapter:
       - 황을 산화해 이산화황을 만들고, 산소와 화학 주입해 삼산화황으로 바꾼 뒤 수증기와 반응시켜 황산을 생산하세요. 수증기는 물을 회전식 응축기에서 처리해 공급할 수 있습니다.
       - 화학 용해 챔버의 황 투입 방식으로 첫 소량을 시작할 수도 있습니다. 반복 핵연료 생산에서는 산소·물·황이 다시 공급되는 경로를 선택하세요. 저장된 산 한 탱크는 생산 능력과 다릅니다.
       en_us:
-      - Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can supply vapor from water.
-      - Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water and sulfur. A full acid tank is a reserve, not a production rate.
+      - Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can
+        supply vapor from water.
+      - Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water and
+        sulfur. A full acid tank is a reserve, not a production rate.
     dependencies:
-    - quest: digital_chemistry.chemical_orders
+    - quest: digital_chemistry.water_and_gases
+    - quest: digital_chemistry.processor_workshop
     tasks:
     - key: infuser
       type: item
@@ -99,7 +105,7 @@ chapter:
     rewards: []
   - key: fluoride_feed
     position:
-    - -2
+    - 0
     - -2
     title:
       ko_kr: 광석을 기체로 바꾸는 준비
@@ -133,8 +139,8 @@ chapter:
     rewards: []
   - key: fuel_blending
     position:
+    - -6
     - 2
-    - -4
     title:
       ko_kr: 두 배관이 만나는 곳
       en_us: Where the Feed Lines Meet
@@ -161,8 +167,8 @@ chapter:
     rewards: []
   - key: fissile_fuel
     position:
+    - -6
     - 6
-    - -4
     title:
       ko_kr: 원심분리 끝의 연료
       en_us: Fuel after Centrifuging
@@ -195,8 +201,8 @@ chapter:
     size: 1.0
   - key: cooling
     position:
-    - 3
-    - 0
+    - 5
+    - -6
     title:
       ko_kr: 전원이 꺼져도 생각해야 할 것
       en_us: Plan for the Pump Stopping
@@ -209,8 +215,7 @@ chapter:
       en_us:
       - Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
       - Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
-    dependencies:
-    - quest: fissile_fuel
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -229,8 +234,8 @@ chapter:
     size: 1.0
   - key: waste_system
     position:
-    - 9
-    - 0
+    - 10
+    - -6
     title:
       ko_kr: 배출구가 없는 원자로는 없다
       en_us: The Waste Outlet Is Part of the Reactor
@@ -238,13 +243,14 @@ chapter:
       id: mekanism:radioactive_waste_barrel
     description:
       ko_kr:
-      - 방사성 폐기물 배출 포트에서 전용 배관과 폐기물 처리·저장 구역으로 연결하세요. 원자로를 켜기 전에 경로를 완성하고 저장 공간을 확보하세요.
-      - 방사성 내용물이 든 배관·기계를 부수거나 비우면 방출될 수 있습니다. 거주 구역과 떨어뜨리고 방호복을 갖추세요. 저장 용기를 늘리는 것만으로 영구 처리가 해결되지는 않습니다.
+      - 원자로 폐기물 포트에서 가압 튜브와 방사성 폐기물 통으로 이어지는 배출 경로를 준비하세요. 내용물이 든 방사성 배관이나 통을 해체하지 말고, 저장 여유와 배출 방향을 확인합니다.
+      - 방호복 네 부위는 현장 작업에 권장하는 장비이며 선택 과제입니다. 원격 조작과 밀폐된 배출 경로도 사용할 수 있습니다. 방호복을 입었다고 오염된 설비를 안전하게 해체할 수 있는 것은 아닙니다.
       en_us:
-      - Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor.
-      - Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal.
-    dependencies:
-    - quest: fissile_fuel
+      - Prepare a waste outlet from the reactor port through pressurized tubes into radioactive waste barrels. Do not dismantle radioactive pipes or barrels while they contain material;
+        check capacity and flow direction.
+      - All four hazmat pieces are recommended for field work and are optional tasks. Remote operation and a sealed waste path are valid. A suit does not make dismantling contaminated
+        equipment safe.
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -260,6 +266,10 @@ chapter:
           id: mekanism:hazmat_mask
           count: 1
         count: 1
+        optional_task: true
+      title:
+        ko_kr: 권장 장비 · 방호복
+        en_us: Recommended equipment · hazmat protection
     - key: protection_gown
       type: item
       fields:
@@ -267,6 +277,10 @@ chapter:
           id: mekanism:hazmat_gown
           count: 1
         count: 1
+        optional_task: true
+      title:
+        ko_kr: 권장 장비 · 방호복
+        en_us: Recommended equipment · hazmat protection
     - key: protection_pants
       type: item
       fields:
@@ -274,6 +288,10 @@ chapter:
           id: mekanism:hazmat_pants
           count: 1
         count: 1
+        optional_task: true
+      title:
+        ko_kr: 권장 장비 · 방호복
+        en_us: Recommended equipment · hazmat protection
     - key: protection_boots
       type: item
       fields:
@@ -281,6 +299,10 @@ chapter:
           id: mekanism:hazmat_boots
           count: 1
         count: 1
+        optional_task: true
+      title:
+        ko_kr: 권장 장비 · 방호복
+        en_us: Recommended equipment · hazmat protection
     - key: commission
       type: checkmark
       title:
@@ -291,8 +313,8 @@ chapter:
     size: 1.0
   - key: scram
     position:
-    - 6
-    - 3
+    - 7.5
+    - 0
     title:
       ko_kr: 정지 버튼부터 시험
       en_us: Test the Stop Button First
@@ -303,7 +325,8 @@ chapter:
       - 원자로 논리 어댑터와 레드스톤 제어를 연결해 외부 정지를 시험하세요. 정상 조건일 때만 가동하고 냉각 부족·높은 온도 같은 이상 조건에는 정지하도록 구성하세요.
       - 어댑터를 만들었다고 안전장치가 완성되지는 않습니다. 원자로가 꺼진 상태에서 입력을 바꿔 정지 경로가 기대대로 작동하는지 확인하세요.
       en_us:
-      - Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature.
+      - Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high
+        temperature.
       - Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
     dependencies:
     - quest: cooling
@@ -326,7 +349,7 @@ chapter:
     size: 1.5
   - key: first_burn
     position:
-    - 6
+    - 2
     - 6
     title:
       ko_kr: 작게 켜서 전부 확인
@@ -342,6 +365,7 @@ chapter:
       - You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
     dependencies:
     - quest: scram
+    - quest: fissile_fuel
     tasks:
     - key: commission
       type: checkmark
@@ -353,8 +377,8 @@ chapter:
     size: 1.0
   - key: turbine
     position:
-    - 2
-    - 9
+    - -3
+    - 10
     title:
       ko_kr: 열을 전기로 돌려받기
       en_us: Recover Heat as Electricity
@@ -383,12 +407,16 @@ chapter:
         ko_kr: '직접 확인: 열을 전기로 돌려받기'
         en_us: 'Confirm: Recover Heat as Electricity'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: plutonium
     position:
+    - 2
     - 10
-    - 9
     title:
       ko_kr: 폐기물에서 임무 전원으로
       en_us: Waste to Mission Power
@@ -399,7 +427,8 @@ chapter:
       - 핵폐기물을 동위원소 원심분리기로 플루토늄으로 처리하고, 물·형석과 가압 반응시켜 플루토늄 펠릿을 만드세요. 이때 나오는 사용 후 핵폐기물에도 배출·보관 경로가 필요합니다.
       - 펠릿은 로켓 기수의 차폐된 전원 부품에 사용됩니다. 원자로를 로켓에 싣는 것이 아니라 핵분열 부산물을 가공해 쓰는 공정입니다.
       en_us:
-      - Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage.
+      - Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear
+        waste also needs an outlet and storage.
       - Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
     dependencies:
     - quest: first_burn
@@ -421,8 +450,8 @@ chapter:
     size: 1.0
   - key: polonium
     position:
-    - 14
-    - 9
+    - 7
+    - 10
     title:
       ko_kr: 햇빛이 필요한 분기
       en_us: The Sunlight Branch
@@ -449,10 +478,13 @@ chapter:
     optional: true
     shape: circle
     size: 1.0
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: nuclear_online
     position:
-    - 6
-    - 12
+    - -3
+    - 14
     title:
       ko_kr: 원자로가 아니라 발전소
       en_us: A Working Power Station
@@ -460,14 +492,14 @@ chapter:
       id: mekanismgenerators:reactor_glass
     description:
       ko_kr:
-      - 핵연료 생산, 원자로, 터빈, 냉각수 반환과 폐기물 처리를 함께 운전하세요. 정지 후 안전하게 재가동하고 로켓 기수용 펠릿을 다시 생산하세요.
-      - 연소율을 올리는 것은 목표가 아닙니다. 지속 공급과 부산물 처리가 성립하면 우주선 공장에 전력과 전원 재료를 공급할 수 있습니다.
+      - 터빈의 전기를 실제 공장 부하에 보내고 냉각수와 증기 순환을 확인하세요. 부하를 끊어도 저장고·터빈·원자로가 어떻게 반응하는지 관찰합니다.
+      - 플루토늄 생산과 발전소 확장은 목적이 다릅니다. 로켓용 펠릿을 먼저 얻고 여기의 대규모 전력 회수는 나중에 완성해도 됩니다. 폐열 처리와 폐기물 관리는 작은 운전에서도 필요합니다.
       en_us:
-      - Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses.
-      - Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials.
+      - Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops.
+      - Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even a small operation still
+        needs heat and waste handling.
     dependencies:
     - quest: turbine
-    - quest: plutonium
     tasks:
     - key: commission
       type: checkmark
@@ -485,5 +517,9 @@ chapter:
       title:
         ko_kr: 발전소의 야간 근무
         en_us: The night shift
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project

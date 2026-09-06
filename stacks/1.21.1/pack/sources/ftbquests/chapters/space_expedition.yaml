@@ -4,8 +4,14 @@ locales:
 - ko_kr
 - en_us
 external_quests:
-  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
-  freight_network.freight_service: 02C15580A6D6080D
+  digital_chemistry.advanced_controls: 730D4829EF2C607E
+  digital_chemistry.polymer: 14E7FAE4FF2323A9
+  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
+  nuclear_operations.plutonium: 38ED192F96C385DC
+  planetary_logistics.mars: 056FD772D4894196
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  planetary_logistics.venus: 27B5A34F2D1BB688
+  steel_and_power.metal_press: 147780A85F09F9C3
 chapter:
   key: space_expedition
   filename: 07_space_expedition
@@ -15,17 +21,17 @@ chapter:
     id: stellaris:rocket
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
-    ko_kr: 첫 로켓과 달 기지
-    en_us: First Rocket, Lunar Base
+    ko_kr: 로켓 제작과 첫 항로
+    en_us: Rocket Works and First Routes
   description:
-    ko_kr: 완성형 로켓과 산소·연료 보급망을 만들어 달에 기지를 세우고 첫 귀환을 마치세요.
-    en_us: Build a complete rocket and its oxygen and fuel supply, establish a lunar base and complete the first return.
+    ko_kr: 부품 제작과 생명 유지 준비를 병행하세요. 달은 가까운 시험 목적지이며, 기지·귀환·다음 원정은 서로 다른 선택입니다.
+    en_us: Build spacecraft parts alongside life support. The Moon is a nearby test destination; a base, a return and further travel are separate choices.
   quests:
   - key: mission_order
     position:
-    - 0
+    - -2
     - -6
     title:
       ko_kr: 우주선 공장의 주문서
@@ -34,14 +40,13 @@ chapter:
       id: stellaris:rocket_station
     description:
       ko_kr:
-      - Stellaris 로켓 작업대를 만들고 EMI에서 완성 로켓의 조립 구성을 확인하세요. 제철소의 날개, 화학 공장의 엔진 부품, 회로와 핵분열 부산물로 만든 기수를 한곳에 모읍니다.
-      - 첫 발사뿐 아니라 재급유·산소 충전·추가 로켓 제작이 가능한 공장을 목표로 하세요. 운송망으로 실제 보급품을 들여오세요.
+      - Stellaris 로켓 작업대를 만들고 EMI에서 완성 로켓의 조립 구성을 확인하세요. 제철소의 날개, 화학 공장의 엔진 부품, 회로와 플루토늄을 쓰는 기수를 준비합니다.
+      - 작업대와 산소·연료 설비는 핵연료 처리나 철도 사업의 완성을 기다리지 않아도 됩니다. 부품은 필요한 곳으로 운반하세요. 첫 로켓의 준비는 여러 작업장에서 동시에 진행할 수 있습니다.
       en_us:
-      - Build the Stellaris rocket station and inspect the complete rocket assembly in EMI. Bring together fins from the steelworks, engine parts from chemistry, circuits and a nose made with processed fission by-products.
-      - Build for refueling, oxygen replenishment and further rockets as well as the first launch. Bring real supplies through your freight network.
-    dependencies:
-    - quest: nuclear_operations.nuclear_online
-    - quest: freight_network.freight_service
+      - Build the Stellaris rocket station and inspect the complete assembly in EMI. Prepare pressed fins, chemical engine components, circuits and the nose that uses plutonium.
+      - The station, oxygen supply and refinery need not wait for nuclear processing or railway projects to finish. Bring the parts by transport that suits the site. First-rocket preparation
+        can run in several workshops at once.
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -55,8 +60,8 @@ chapter:
     size: 1.5
   - key: air_supply
     position:
+    - -8
     - -6
-    - -2
     title:
       ko_kr: 숨도 공장에서 준비한다
       en_us: Breathing Is a Supply Job
@@ -69,8 +74,7 @@ chapter:
       en_us:
       - Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too.
       - Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility.
-    dependencies:
-    - quest: mission_order
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -89,8 +93,8 @@ chapter:
     size: 1.0
   - key: suit
     position:
-    - -6
-    - 2
+    - -8
+    - -2
     title:
       ko_kr: 벗으면 안 되는 작업복
       en_us: Workwear You Keep On
@@ -144,7 +148,7 @@ chapter:
     size: 1.0
   - key: propellant
     position:
-    - 0
+    - 8
     - -2
     title:
       ko_kr: 연료와 부산물의 두 출구
@@ -158,8 +162,7 @@ chapter:
       en_us:
       - Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
       - Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
-    dependencies:
-    - quest: mission_order
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -178,8 +181,8 @@ chapter:
     size: 1.0
   - key: airframe
     position:
-    - 8
-    - -2
+    - 2
+    - -6
     title:
       ko_kr: 날개는 프레스에서
       en_us: Fins from the Press
@@ -193,7 +196,9 @@ chapter:
       - Use the plate mold in the IE metal press to make four rocket fins from steel plates. The nose uses an AE2 engineering processor, steel and lead plates, and a plutonium pellet.
       - Lead plates and the pellet abstract a shielded mission power source. The native Stellaris appearance and complete rocket assembly remain in use.
     dependencies:
-    - quest: mission_order
+    - quest: steel_and_power.metal_press
+    - quest: nuclear_operations.plutonium
+    - quest: digital_chemistry.processor_workshop
     tasks:
     - key: part_1
       type: item
@@ -214,8 +219,8 @@ chapter:
     size: 1.0
   - key: engine
     position:
-    - 4
-    - 1
+    - 6
+    - -6
     title:
       ko_kr: 공장들이 만나는 엔진
       en_us: An Engine from Every Factory
@@ -224,12 +229,13 @@ chapter:
     description:
       ko_kr:
       - 최종 제어 회로, HDPE 시트, 강철 기계 부품과 중금속 블록으로 로켓 엔진을 조립하세요. 중금속은 Stellaris의 기존 가열 경로로 만듭니다.
-      - 주문 후 소모된 회로와 플라스틱이 다시 생산되는지 확인하세요. 첫 엔진을 만들고 생산선을 해체하면 다음 원정도 처음부터입니다.
+      - 반복 원정이나 추가 로켓이 필요해지면 회로와 플라스틱의 재생산을 준비하세요. 첫 엔진을 만드는 동안 모든 공급을 자동화할 필요는 없습니다.
       en_us:
       - Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal.
-      - Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition.
+      - Prepare repeated circuit and plastic supply when further rockets are needed. Every supplier need not be automated before the first engine.
     dependencies:
-    - quest: mission_order
+    - quest: digital_chemistry.polymer
+    - quest: digital_chemistry.advanced_controls
     tasks:
     - key: part_1
       type: item
@@ -238,18 +244,13 @@ chapter:
           id: stellaris:rocket_engine
           count: 1
         count: 1
-    - key: commission
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 공장들이 만나는 엔진'
-        en_us: 'Confirm: The Engine Brings the Factories Together'
     rewards: []
     shape: square
     size: 1.0
   - key: rocket
     position:
-    - 0
-    - 5
+    - 2
+    - -2
     title:
       ko_kr: 부품이 아닌 우주선
       en_us: A Spacecraft, Fully Assembled
@@ -257,21 +258,16 @@ chapter:
       id: stellaris:rocket
     description:
       ko_kr:
-      - 로켓 작업대에서 기수, 날개, 엔진과 강철을 조립해 완성 로켓을 만드세요. 발사대를 설치하고 로켓을 배치한 뒤 연료를 채우세요.
-      - 기본 탱크 용량은 3,000mB입니다. 출발 연료와 귀환 연료는 별개의 예산이며 탑승 인원마다 우주복과 보급품을 확인해야 합니다.
+      - 로켓 작업대에서 기수·날개·엔진·강철로 완성 로켓을 조립하고 발사대를 준비하세요. 완성품을 얻는 것과 출발 준비를 마치는 것은 다른 일입니다.
+      - 발사 전에 각 탑승자의 우주복과 산소, 장착 엔진에 맞는 연료, 착륙 후의 보급 방법을 확인하세요. 기본 탱크는 3,000mB입니다. 달에 먼저 가는 것을 권하지만 연료와 장비가 허용하면 화성·금성 등 다른 목적지를 먼저 골라도 됩니다.
       en_us:
-      - Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel.
-      - The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger.
+      - Assemble the nose, fins, engine and steel at the rocket station, then prepare the launch pad. A complete spacecraft and a prepared departure are different milestones.
+      - Before launch, check every traveler’s suit and oxygen, fuel compatible with the installed motor, and supplies after landing. The basic tank holds 3,000 mB. The Moon is a recommended
+        first flight; other destinations, including Mars and Venus, can come first when fuel and equipment allow.
     dependencies:
-    - quest: suit
-    - quest: fuel_reserve
-    - quest: engine
+    - quest: mission_order
     - quest: airframe
-      control_points:
-      - - 9
-        - 4
-      - - 4
-        - 5
+    - quest: engine
     tasks:
     - key: part_1
       type: item
@@ -290,8 +286,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 부품이 아닌 우주선'
-        en_us: 'Confirm: A Spacecraft, Fully Assembled'
+        ko_kr: '직접 확인: 완성 로켓과 발사대 준비'
+        en_us: 'Confirm: complete rocket and launch pad prepared'
     rewards:
     - key: supplies
       type: item
@@ -304,20 +300,20 @@ chapter:
     size: 1.7
   - key: moon
     position:
-    - 0
-    - 9
+    - 2
+    - 3
     title:
-      ko_kr: '첫 착륙: 달'
-      en_us: 'First Landing: Moon'
+      ko_kr: 가까운 목적지 · 달
+      en_us: A Nearby Destination · Moon
     icon:
       id: stellaris:moon_stone
     description:
       ko_kr:
-      - 연료·산소·귀환 준비를 확인하고 로켓으로 Moon에 착륙하세요. 차원 도착 과제가 착륙 차원을 감지합니다.
-      - 달의 낮은 중력과 산소 소모를 확인하고 착륙 지점을 표시하세요. 아직 보급망이 없는 곳에서는 탐사 거리가 곧 귀환 부담입니다.
+      - 로켓으로 달에 도착하세요. 가까운 거리에서 산소 소모와 로켓 회수·재배치를 익힐 수 있어 첫 비행으로 권합니다. 화성이나 금성을 먼저 방문했어도 괜찮습니다.
+      - 착륙지를 표시한 뒤 지금 할 일을 고르세요. 가져온 보급품으로 돌아가거나 다음 목적지로 떠날 수 있고, 오래 머무를 생각이면 기지를 지을 수 있습니다.
       en_us:
-      - Check fuel, oxygen and return preparation, then land on Moon by rocket. The dimension task detects your arrival dimension.
-      - Check lunar gravity and oxygen use and mark the landing site. Without a supply base, every step away also adds to the return trip.
+      - Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine.
+      - Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
     dependencies:
     - quest: rocket
     tasks:
@@ -330,8 +326,8 @@ chapter:
     size: 1.5
   - key: moon_depot
     position:
-    - -5
-    - 12
+    - 2
+    - 7
     title:
       ko_kr: 산소와 연료가 기다리는 곳
       en_us: Where Air and Fuel Wait
@@ -342,7 +338,8 @@ chapter:
       - 달에 닫힌 거주 공간, 산소 분배기, 전력·물·산소 충전과 연료 저장고를 설치하세요. 분배기의 범위와 실제 산소 상태를 확인한 뒤 내부에서 보급을 시험하세요.
       - 분배기를 소유하는 것으로 기지가 완성되지는 않습니다. 문을 닫은 상태, 재충전, 다음 출발 준비와 예비 보급품까지 직접 확인하세요.
       en_us:
-      - Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside.
+      - Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment
+        inside.
       - Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
     dependencies:
     - quest: moon
@@ -360,12 +357,16 @@ chapter:
         ko_kr: '직접 확인: 산소와 연료가 기다리는 곳'
         en_us: 'Confirm: Where Air and Fuel Wait'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: desh_tank
     position:
-    - 5
-    - 12
+    - 7
+    - 7
     title:
       ko_kr: 연료를 더 싣는 선택
       en_us: Carry More Fuel
@@ -373,11 +374,12 @@ chapter:
       id: stellaris:big_fuel_tank_upgrade
     description:
       ko_kr:
-      - 달에서 데시를 확보해 대형 연료 탱크 업그레이드를 만드세요. 로켓에 장착한 뒤 용량이 5,000mB인지 확인하세요.
-      - 이동 가능 여부는 연료 종류와 잔량으로 결정되며 큰 탱크도 귀환 연료를 무한히 만들어 주지는 않습니다.
+      - 달의 데시로 대형 연료 탱크 업그레이드를 만들고 장착 후 5,000mB 용량을 확인하세요. 한 번에 긴 구간을 비행하고 싶을 때 유용합니다.
+      - 큰 탱크는 필수 통행증이 아닙니다. 기본 탱크도 구간마다 급유하면 더 먼 곳에 갈 수 있습니다. 현지 연료를 생산할지, 들고 갈지, 어느 행성에서 채울지를 함께 결정하세요.
       en_us:
-      - Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity.
-      - Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel.
+      - Use lunar desh to make the large fuel tank upgrade and confirm its installed capacity of 5,000 mB. It is useful for longer single legs.
+      - The large tank is not a travel permit. A basic tank can reach farther through refueled intermediate legs. Decide where to fill it and whether to produce fuel locally or carry
+        it.
     dependencies:
     - quest: moon
     tasks:
@@ -394,27 +396,31 @@ chapter:
         ko_kr: '직접 확인: 연료를 더 싣는 선택'
         en_us: 'Confirm: Carry More Fuel'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: moon_return
     position:
-    - 0
-    - 16
+    - -3
+    - 7
     title:
-      ko_kr: 가까울 때 귀환을 연습
-      en_us: Rehearse the Return Nearby
+      ko_kr: 달에서 돌아오는 길
+      en_us: Home from the Moon
     icon:
       id: minecraft:grass_block
     description:
       ko_kr:
-      - 달에서 다시 급유하고 지구로 돌아오세요. 로켓 회수·재배치와 산소 재충전까지 확인하면 더 먼 원정의 보급 절차를 반복할 수 있습니다.
-      - 첫 귀환은 종료가 아니라 시험 비행의 완성입니다. 다음 목표는 Mars입니다.
+      - 달에서 귀환에 필요한 연료와 산소를 마련하고 지구로 돌아오세요. 짧은 왕복에는 현지 기지나 대형 탱크가 필요하지 않습니다. 가져온 연료로 재급유해도 됩니다.
+      - 이 귀환은 선택하는 시험 비행입니다. 달에서 기지를 짓거나 바로 다른 행성으로 가는 길도 열려 있습니다. 실제 비행 가능 여부는 출발지·목적지·연료 잔량과 장비를 확인하세요.
       en_us:
-      - Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions.
-      - This return completes the test flight, not the campaign. Mars is next.
+      - Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried supplies if needed.
+      - This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination, fuel remaining
+        and equipment for each leg.
     dependencies:
-    - quest: moon_depot
-    - quest: desh_tank
+    - quest: moon
     tasks:
     - key: arrival
       type: dimension
@@ -436,12 +442,18 @@ chapter:
       title:
         ko_kr: 달 기지의 깃발
         en_us: A flag for the lunar depot
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+    fields:
+      progression_mode: linear
   - key: ground_rehearsal
     position:
-    - -6
-    - 5
+    - -8
+    - 2
     title:
       ko_kr: 발사하지 않는 발사 연습
       en_us: Rehearse on the Ground
@@ -454,7 +466,8 @@ chapter:
       - 선택 점검입니다. 지구에서 실제 원정 장비를 착용하고, 보급 상자에서 산소·음식·공구·예비 연료를 꺼내 다시 정리해 보세요. 돌아온 뒤 로켓에 연료를 넣는 절차도 여기서 연습할 수 있습니다.
       - 팀 진행 표시가 같아도 각자의 흉갑 산소는 따로 확인해야 합니다. 체크 하나가 전원의 생명 유지 장치를 채워 주지는 않습니다.
       en_us:
-      - 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling procedure here as well.'
+      - 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling procedure here as
+        well.'
       - Shared quest progress does not fill every traveler’s chestplate. Check each person’s oxygen separately before departure.
     dependencies:
     - quest: suit
@@ -466,16 +479,19 @@ chapter:
         en_us: 'Confirm: each traveler checks equipment, charge and supplies'
     rewards: []
     optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: fuel_reserve
     position:
-    - 0
-    - 1
+    - 8
+    - 2
     title:
       ko_kr: 돌아올 몫은 따로
       en_us: Set Aside the Return Fuel
     icon:
       id: stellaris:fuel_bucket
-    shape: square
+    shape: circle
     size: 1.0
     description:
       ko_kr:
@@ -483,7 +499,8 @@ chapter:
       - 발사대 옆 저장고에서 출발용 용기에 연료를 옮기고, 꺼낸 만큼 다시 보충해 보세요. 귀환용 비축분은 그대로 남아 있어야 합니다. 로켓을 조립한 뒤에는 이 저장고에서 급유합니다.
       en_us:
       - Store departure fuel separately from the fuel you will load for the return. The refinery cannot keep producing fuel indefinitely against a full diesel outlet.
-      - Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is assembled, this store will supply its fuel.
+      - Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is assembled, this store
+        will supply its fuel.
     dependencies:
     - quest: propellant
     tasks:
@@ -493,3 +510,60 @@ chapter:
         ko_kr: '직접 확인: 출발용 연료를 꺼내고 저장고 재보충'
         en_us: 'Confirm: withdraw departure fuel and replenish the store'
     rewards: []
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  quest_links:
+  - key: route_mars
+    quest: planetary_logistics.mars
+    position:
+    - -3
+    - 11
+    shape: hexagon
+    size: 1.2
+  - key: route_venus
+    quest: planetary_logistics.venus
+    position:
+    - 2
+    - 11
+    shape: hexagon
+    size: 1.2
+  - key: route_mercury
+    quest: planetary_logistics.mercury
+    position:
+    - 7
+    - 11
+    shape: hexagon
+    size: 1.2
+  images:
+  - key: first_flight
+    position:
+    - -2
+    - 1
+    size:
+    - 8
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 추천 첫 비행 · 달
+      en_us: Suggested first flight · Moon
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: other_routes
+    position:
+    - 2
+    - 9
+    size:
+    - 18
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 다른 목적지 · 달 귀환 없이도 출발 가능
+      en_us: Other destinations · no lunar return required
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true

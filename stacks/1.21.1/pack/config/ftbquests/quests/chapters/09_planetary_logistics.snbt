@@ -8,10 +8,10 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	quests: [
 		{
-			x: -6.0d
+			x: -3.0d
 			y: 0.0d
 			id: "056FD772D4894196"
 			shape: "hexagon"
@@ -19,7 +19,7 @@
 			icon: {
 				id: "stellaris:mars_stone"
 			}
-			dependencies: ["064EB65704F22DB7"]
+			dependencies: ["7BD9E0EEF7834684"]
 			tasks: [{
 				id: "31077334F3D55F89"
 				type: "dimension"
@@ -28,14 +28,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
+			x: -3.0d
 			y: 4.0d
 			id: "3593546127C0C7E0"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "stellaris:tharsite_ingot"
 			}
+			optional: true
 			dependencies: ["056FD772D4894196"]
 			tasks: [
 				{
@@ -64,7 +65,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
+			x: 3.0d
 			y: 0.0d
 			id: "27B5A34F2D1BB688"
 			shape: "hexagon"
@@ -72,15 +73,7 @@
 			icon: {
 				id: "stellaris:venus_stone"
 			}
-			dependencies: ["3593546127C0C7E0"]
-			dep_control_pts: {
-				3593546127C0C7E0: [
-					-3.0d
-					4.0d
-					-3.0d
-					0.0d
-				]
-			}
+			dependencies: ["7BD9E0EEF7834684"]
 			tasks: [{
 				id: "595C96D9D41297C1"
 				type: "dimension"
@@ -89,14 +82,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
+			x: 3.0d
 			y: 4.0d
 			id: "23E33B551A8C97A8"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "stellaris:corronium_ingot"
 			}
+			optional: true
 			dependencies: ["27B5A34F2D1BB688"]
 			tasks: [
 				{
@@ -116,7 +110,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
+			x: 9.0d
 			y: 0.0d
 			id: "383E1ABAC9CACD64"
 			shape: "hexagon"
@@ -124,15 +118,7 @@
 			icon: {
 				id: "stellaris:mercury_stone"
 			}
-			dependencies: ["23E33B551A8C97A8"]
-			dep_control_pts: {
-				23E33B551A8C97A8: [
-					3.0d
-					4.0d
-					3.0d
-					0.0d
-				]
-			}
+			dependencies: ["7BD9E0EEF7834684"]
 			tasks: [{
 				id: "19600F6BC41DD001"
 				type: "dimension"
@@ -141,14 +127,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
+			x: 9.0d
 			y: 4.0d
 			id: "13588063931178E0"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "stellaris:solerium"
 			}
+			optional: true
 			dependencies: ["383E1ABAC9CACD64"]
 			tasks: [
 				{
@@ -180,12 +167,21 @@
 			x: 0.0d
 			y: 9.0d
 			id: "1350F7AA52E6D25B"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.8d
 			icon: {
 				id: "minecraft:compass"
 			}
-			dependencies: ["13588063931178E0"]
+			optional: true
+			dependencies: [
+				"66C745A7B10FA166"
+				"056FD772D4894196"
+				"27B5A34F2D1BB688"
+				"383E1ABAC9CACD64"
+			]
+			dependency_requirement: "one_completed"
+			progression_mode: "linear"
+			hide_dependency_lines: true
 			tasks: [
 				{
 					id: "7F58B4B6C424E238"
@@ -206,6 +202,50 @@
 				}
 				count: 1
 			}]
+		}
+	]
+	quest_links: [
+		{
+			id: "2A712FEA7C414A49"
+			linked_quest: "66C745A7B10FA166"
+			x: -9.0d
+			y: 0.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "21F5FF5EC55217C8"
+			linked_quest: "12E80C4C4D1E9A66"
+			x: -9.0d
+			y: 4.0d
+			shape: "circle"
+			size: 1.0d
+		}
+	]
+	images: [
+		{
+			x: 0.0d
+			y: 7.0d
+			width: 20.0d
+			height: 0.9d
+			rotation: 0.0d
+			id: "19B712C3580C9A5C"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: 0.0d
+			y: -2.0d
+			width: 20.0d
+			height: 0.9d
+			rotation: 0.0d
+			id: "3F2459AF027369A9"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
 		}
 	]
 }

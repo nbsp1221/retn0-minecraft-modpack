@@ -1,25 +1,29 @@
 schema_version: 1
 chapter: space_expedition
-entry: A running nuclear plant, plastics, processors and freight.
-exit: Build a complete rocket and its oxygen and fuel supply, establish a lunar base and complete the first return.
+entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
+exit: Build spacecraft parts alongside life support. The Moon is a nearby test destination; a base, a return and further travel are separate choices.
 external_quests:
-  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
-  freight_network.freight_service: 02C15580A6D6080D
+  digital_chemistry.advanced_controls: 730D4829EF2C607E
+  digital_chemistry.polymer: 14E7FAE4FF2323A9
+  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
+  nuclear_operations.plutonium: 38ED192F96C385DC
+  planetary_logistics.mars: 056FD772D4894196
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  planetary_logistics.venus: 27B5A34F2D1BB688
+  steel_and_power.metal_press: 147780A85F09F9C3
 quests:
 - key: mission_order
-  goal: Build the Stellaris rocket station and inspect the complete rocket assembly in EMI. Bring together fins from the steelworks, engine parts from chemistry, circuits and a nose made with processed fission by-products.
-  purpose: Build for refueling, oxygen replenishment and further rockets as well as the first launch. Bring real supplies through your freight network.
-  prerequisites:
-  - nuclear_operations.nuclear_online
-  - freight_network.freight_service
+  goal: Build the Stellaris rocket station and inspect the complete assembly in EMI. Prepare pressed fins, chemical engine components, circuits and the nose that uses plutonium.
+  purpose: The station, oxygen supply and refinery need not wait for nuclear processing or railway projects to finish. Bring the parts by transport that suits the site. First-rocket
+    preparation can run in several workshops at once.
+  prerequisites: []
   optional: false
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
 - key: air_supply
   goal: Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too.
   purpose: Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility.
-  prerequisites:
-  - mission_order
+  prerequisites: []
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -34,8 +38,7 @@ quests:
 - key: propellant
   goal: Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
   purpose: Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
-  prerequisites:
-  - mission_order
+  prerequisites: []
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -43,64 +46,70 @@ quests:
   goal: Use the plate mold in the IE metal press to make four rocket fins from steel plates. The nose uses an AE2 engineering processor, steel and lead plates, and a plutonium pellet.
   purpose: Lead plates and the pellet abstract a shielded mission power source. The native Stellaris appearance and complete rocket assembly remain in use.
   prerequisites:
-  - mission_order
+  - steel_and_power.metal_press
+  - nuclear_operations.plutonium
+  - digital_chemistry.processor_workshop
   optional: false
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
 - key: engine
   goal: Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal.
-  purpose: Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition.
+  purpose: Prepare repeated circuit and plastic supply when further rockets are needed. Every supplier need not be automated before the first engine.
   prerequisites:
-  - mission_order
+  - digital_chemistry.polymer
+  - digital_chemistry.advanced_controls
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: rocket
-  goal: Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel.
-  purpose: The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger.
+  goal: Assemble the nose, fins, engine and steel at the rocket station, then prepare the launch pad. A complete spacecraft and a prepared departure are different milestones.
+  purpose: Before launch, check every traveler’s suit and oxygen, fuel compatible with the installed motor, and supplies after landing. The basic tank holds 3,000 mB. The Moon is a recommended
+    first flight; other destinations, including Mars and Venus, can come first when fuel and equipment allow.
   prerequisites:
-  - suit
-  - fuel_reserve
-  - engine
+  - mission_order
   - airframe
+  - engine
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: Limited food, lighting or decorative commemoration.
 - key: moon
-  goal: Check fuel, oxygen and return preparation, then land on Moon by rocket. The dimension task detects your arrival dimension.
-  purpose: Check lunar gravity and oxygen use and mark the landing site. Without a supply base, every step away also adds to the return trip.
+  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine.
+  purpose: Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
   prerequisites:
   - rocket
   optional: false
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
 - key: moon_depot
-  goal: Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside.
+  goal: Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment
+    inside.
   purpose: Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
   prerequisites:
   - moon
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: desh_tank
-  goal: Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity.
-  purpose: Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel.
+  goal: Use lunar desh to make the large fuel tank upgrade and confirm its installed capacity of 5,000 mB. It is useful for longer single legs.
+  purpose: The large tank is not a travel permit. A basic tank can reach farther through refueled intermediate legs. Decide where to fill it and whether to produce fuel locally or carry
+    it.
   prerequisites:
   - moon
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: moon_return
-  goal: Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions.
-  purpose: This return completes the test flight, not the campaign. Mars is next.
+  goal: Provide fuel and oxygen for the trip from the Moon and return to Earth. A short round trip does not require a local base or large tank. Refuel from carried supplies if needed.
+  purpose: This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination, fuel remaining
+    and equipment for each leg.
   prerequisites:
-  - moon_depot
-  - desh_tank
-  optional: false
+  - moon
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: Limited food, lighting or decorative commemoration.
 - key: ground_rehearsal
-  goal: 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling procedure here as well.'
+  goal: 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling procedure here as
+    well.'
   purpose: Shared quest progress does not fill every traveler’s chestplate. Check each person’s oxygen separately before departure.
   prerequisites:
   - suit
@@ -109,9 +118,10 @@ quests:
   reward_role: None.
 - key: fuel_reserve
   goal: Store departure fuel separately from the fuel you will load for the return. The refinery cannot keep producing fuel indefinitely against a full diesel outlet.
-  purpose: Take fuel from the launch-site store, load it into the rocket, then replenish what you took. This closes the supply loop for the next departure as well as the first launch.
+  purpose: Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is assembled, this store
+    will supply its fuel.
   prerequisites:
   - propellant
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.

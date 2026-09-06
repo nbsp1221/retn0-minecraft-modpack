@@ -4,7 +4,8 @@ locales:
 - ko_kr
 - en_us
 external_quests:
-  steel_and_power.works_online: 16CEC8735E222895
+  steel_and_power.blast_furnace: 54E22F25F72AF6D3
+  steel_and_power.heated_brass: 4D4AE04305D6905F
 chapter:
   key: digital_chemistry
   filename: 05_digital_chemistry
@@ -14,7 +15,7 @@ chapter:
     id: ae2:crafting_terminal
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
     ko_kr: 주문을 받는 화학 공장
     en_us: Chemistry on Demand
@@ -33,14 +34,23 @@ chapter:
       id: ae2:inscriber
     description:
       ko_kr:
-      - 이번 공장은 두 가지 주문을 받습니다. 위쪽은 AE2가 부품 제작을 맡고, 아래쪽은 Mekanism이 기체와 플라스틱을 공급합니다. 먼저 인스크라이버와 운석의 프레스로 세 종류의 프로세서를 만드세요.
+      - 인스크라이버를 만들고 주문에 맞는 프로세서를 생산하세요. 논리 프로세서는 저장망에, 계산 프로세서는 Mekanism 케이스에, 엔지니어링 프로세서는 로켓 기수 등에 쓰입니다. 세 종류를 한꺼번에 만들 필요는 없습니다.
       - 인스크라이버에는 강철·피스톤·구리판·Create 전자관이 필요합니다. 계산 프로세서는 Mekanism 케이스로 계속 나가므로 회로 작업대를 임시 작업장으로 끝내지 마세요. 프레스는 소모되지 않습니다.
       en_us:
-      - 'This works has two customers: AE2 handles component orders along the upper route, while Mekanism supplies gases and plastic below it. Start with an inscriber, meteorite presses and all three processors.'
-      - The inscriber needs steel, pistons, copper plates and Create electron tubes. Calculation processors keep going into Mekanism casings, so give the circuit workshop room to stay. Its presses are reusable tooling.
+      - Build an inscriber and make processors for the current order. Logic processors serve storage networks, calculation processors go into Mekanism casings, and engineering processors
+        serve the rocket nose and other equipment. All three need not be made at once.
+      - The inscriber needs steel, pistons, copper plates and Create electron tubes. Calculation processors keep going into Mekanism casings, so give the circuit workshop room to stay.
+        Its presses are reusable tooling.
     dependencies:
-    - quest: steel_and_power.works_online
+    - quest: steel_and_power.blast_furnace
     tasks:
+    - key: inscriber
+      type: item
+      fields:
+        item:
+          id: ae2:inscriber
+          count: 1
+        count: 1
     - key: part_1
       type: item
       fields:
@@ -48,6 +58,7 @@ chapter:
           id: ae2:logic_processor
           count: 1
         count: 1
+        optional_task: true
     - key: part_2
       type: item
       fields:
@@ -55,6 +66,7 @@ chapter:
           id: ae2:calculation_processor
           count: 1
         count: 1
+        optional_task: true
     - key: part_3
       type: item
       fields:
@@ -62,6 +74,7 @@ chapter:
           id: ae2:engineering_processor
           count: 1
         count: 1
+        optional_task: true
     rewards: []
     shape: hexagon
     size: 1.5
@@ -101,8 +114,8 @@ chapter:
     size: 1.0
   - key: channels
     position:
-    - -3
-    - -4
+    - -6
+    - -8
     title:
       ko_kr: 연결 개수도 자원이다
       en_us: Count Connections
@@ -110,11 +123,11 @@ chapter:
       id: ae2:controller
     description:
       ko_kr:
-      - 컨트롤러를 설치하고 스마트 케이블로 채널 사용을 확인하세요. 기계를 더 붙이기 전에 프로세서 가공, 창고, 주문 제작 구역의 연결을 구분하세요.
-      - 전력이 있는데 장치가 꺼져 있다면 채널과 연결 경로도 확인하세요. 케이블을 많이 놓는 것만으로 병목이 사라지지는 않습니다.
+      - ME 장치가 많아지면 채널이 어느 케이블로 지나가는지 확인하세요. 컨트롤러를 만들고 네트워크가 꺼진 구간의 전력과 채널을 나누어 점검합니다.
+      - 작은 컨트롤러 없는 네트워크에서도 자동 제작을 시작할 수 있습니다. 이 확장은 현재 연결 수가 요구할 때 선택하세요.
       en_us:
-      - Install a controller and inspect channel use with smart cable. Separate processor production, storage and crafting connections before adding more machines.
-      - If a device is offline despite available power, inspect channels and its connection path. More cable alone does not resolve every bottleneck.
+      - As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
+      - A small network without a controller can already start autocrafting. Choose this expansion when your connection count calls for it.
     dependencies:
     - quest: first_network
     tasks:
@@ -131,8 +144,12 @@ chapter:
         ko_kr: '직접 확인: 연결 개수도 자원이다'
         en_us: 'Confirm: Connections Are a Resource'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: autocrafting
     position:
     - 0
@@ -147,10 +164,11 @@ chapter:
       - 패턴 인코딩 터미널, 패턴 제공기, 분자 조립기와 제작 CPU를 구성하세요. 반복 사용하는 강철 기계 부품이나 회로를 주문해 재료 차감과 완제품 반환을 확인하세요.
       - 처리 패턴에는 실제 기계의 입력·출력만 기록하세요. 금형과 인스크라이버 프레스처럼 남아 있어야 하는 도구를 소모품으로 주문하지 마세요.
       en_us:
-      - Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item return.
+      - Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item
+        return.
       - Processing patterns must match real machine inputs and outputs. Do not order retained tools such as molds and inscriber presses as consumables.
     dependencies:
-    - quest: channels
+    - quest: first_network
     tasks:
     - key: part_1
       type: item
@@ -172,8 +190,12 @@ chapter:
         ko_kr: '직접 확인: 손조합 대신 생산 주문'
         en_us: 'Confirm: Order Production'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: infusion
     position:
     - -6
@@ -191,7 +213,8 @@ chapter:
       - Build a metallurgic infuser using a heavy engineering block and brass casing. Make infused alloy from iron and redstone; distinguish infusion-material access from item input.
       - Switching infusion materials can waste what is already stored. Dedicated infusers become useful as recurring orders grow.
     dependencies:
-    - quest: processor_workshop
+    - quest: steel_and_power.blast_furnace
+    - quest: steel_and_power.heated_brass
     tasks:
     - key: part_1
       type: item
@@ -211,7 +234,7 @@ chapter:
   - key: machine_platform
     position:
     - -3
-    - 2
+    - 1
     title:
       ko_kr: 케이스 안에도 생산망이 있다
       en_us: Behind the Casing
@@ -226,6 +249,7 @@ chapter:
       - Every casing draws on both steelmaking and processor production. Connect autocrafting before building an oversized stockpile.
     dependencies:
     - quest: infusion
+    - quest: processor_workshop
     tasks:
     - key: part_1
       type: item
@@ -247,7 +271,7 @@ chapter:
   - key: water_and_gases
     position:
     - 0
-    - 2
+    - 5
     title:
       ko_kr: 물에서 갈라지는 두 기체
       en_us: Split the Water
@@ -261,7 +285,7 @@ chapter:
       - Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both outputs.
       - One full gas output can stop production of the other. Keep the process running with storage, consumption or deliberate excess dumping.
     dependencies:
-    - quest: machine_platform
+    - quest: infusion
     tasks:
     - key: part_1
       type: item
@@ -280,8 +304,8 @@ chapter:
     size: 1.0
   - key: ethylene
     position:
-    - 3
-    - 2
+    - 4
+    - 5
     title:
       ko_kr: 작물에서 화학 원료로
       en_us: Crops to Chemicals
@@ -296,6 +320,7 @@ chapter:
       - Separate food crops from industrial feedstock. Food production remains optional; this carbon supply leads to plastics for rocket parts.
     dependencies:
     - quest: water_and_gases
+    - quest: machine_platform
     tasks:
     - key: part_1
       type: item
@@ -314,8 +339,8 @@ chapter:
     size: 1.0
   - key: polymer
     position:
-    - 6
-    - 2
+    - 8
+    - 5
     title:
       ko_kr: 기체를 판재로
       en_us: Gas to Sheet
@@ -348,8 +373,8 @@ chapter:
     size: 1.0
   - key: advanced_controls
     position:
-    - 6
-    - -4
+    - 5
+    - -1
     title:
       ko_kr: 제어 회로를 끝까지
       en_us: Complete the Control Chain
@@ -357,19 +382,14 @@ chapter:
       id: mekanism:ultimate_control_circuit
     description:
       ko_kr:
-      - 농축한 다이아몬드와 정제 흑요석을 활용해 강화·원자 합금과 고급 제어 회로의 생산을 연결하세요. EMI에서 주입 재료와 금속 입력을 구분하세요.
-      - 최종 제어 회로는 로켓 엔진에도 들어갑니다. 중간 회로를 모두 소비해 하위 기계 제작이 멈추지 않도록 예비량을 정하세요.
+      - 농축·주입 공정을 이용해 강화 합금, 원자 합금과 상위 제어 회로를 만들고 최종 제어 회로까지 연결하세요. EMI에서 각 단계의 주입 물질과 회로 입력을 확인합니다.
+      - 회로는 손으로 묶음 제작해도 됩니다. AE2 자동 제작은 자주 반복하는 주문을 맡길 선택지입니다. 핵연료 설비와 로켓 엔진은 회로 자체를 요구합니다.
       en_us:
-      - Use enriched diamond and refined obsidian to connect reinforced and atomic alloy production with advanced control circuits. Distinguish infusion materials from item inputs in EMI.
-      - Ultimate control circuits also go into rocket engines. Reserve lower-tier circuits so an advanced order does not halt ordinary machine construction.
+      - Use enrichment and infusion to make reinforced and atomic alloys, then work through the control circuits to the ultimate tier. Check each infusion material and circuit input
+        in EMI.
+      - Batch the circuits by hand if that suits current demand. AE2 autocrafting is an option for recurring orders. Nuclear equipment and the rocket engine require the circuits themselves.
     dependencies:
     - quest: machine_platform
-      control_points:
-      - - -3
-        - -1
-      - - 6
-        - -1
-    - quest: autocrafting
     tasks:
     - key: part_1
       type: item
@@ -388,8 +408,8 @@ chapter:
     size: 1.0
   - key: power_budget
     position:
-    - 9
-    - 0
+    - 12
+    - 6
     title:
       ko_kr: 전력계가 말해 주는 것
       en_us: Read the Power Budget
@@ -397,14 +417,12 @@ chapter:
       id: immersiveengineering:capacitor_mv
     description:
       ko_kr:
-      - 프레스, 프로세서 가공과 화학선을 함께 켜고 저장 전력의 추세를 확인하세요. IE의 발전·축전·배전을 확장해 반복 주문 하나가 끝난 뒤에도 설비가 복구되게 하세요.
-      - 디젤 발전은 발효·압착·정제 공장의 연료 공급을 요구하고, 풍력·수력 확장은 설치 공간을 요구합니다. 발전기 종류보다 부하를 감당하는 공급망을 선택하세요.
+      - 공장 한 구역을 실제로 돌리며 발전량·소비량·저장량을 확인하세요. 저장량이 계속 내려가면 기계를 번갈아 돌리거나 공급을 늘릴 시점입니다.
+      - 처음부터 모든 기계를 동시에 켤 필요는 없습니다. 생산 시간을 엇갈리게 잡을지 발전 용량을 늘릴지, 지금의 주문량을 보고 결정하세요.
       en_us:
-      - Run the press, processors and chemical lines together and observe stored energy. Expand IE generation, storage and distribution so the factory recovers after a recurring order.
-      - Diesel generation needs a fermentation, squeezing and refining supply chain; more wind or water power needs space. Choose a supply system that covers the load.
-    dependencies:
-    - quest: polymer
-    - quest: advanced_controls
+      - Run one section of the factory and compare generation, demand and stored energy. If storage keeps falling, alternate the loads or improve supply.
+      - Every machine need not run at once. Use current demand to decide between staggering production and expanding generation.
+    dependencies: []
     tasks:
     - key: commission
       type: checkmark
@@ -412,8 +430,12 @@ chapter:
         ko_kr: '직접 확인: 전력계가 말해 주는 것'
         en_us: 'Confirm: Read the Power Budget'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: chemical_orders
     position:
     - 12
@@ -427,13 +449,17 @@ chapter:
       ko_kr:
       - AE2에 새 Mekanism 기계 또는 케이스 묶음을 주문하세요. 제철 부품과 프로세서가 공급되고, 주문이 끝난 뒤 HDPE와 중간 회로의 재고가 다시 회복되는지 보세요.
       - 창고를 비우고도 다시 주문할 수 있다면 생산망이 일을 넘겨받은 것입니다. 다음에는 이 화학·전력 설비로 핵연료를 만들고, 돌려받을 수 없는 부산물까지 다룹니다.
-      - Ender Storage는 순간이동 코어 이후의 선택 편의입니다. 긴급 보급처럼 역할을 정해 사용하고, 지속적인 대량 운송은 이미 세운 철도에 맡길 수 있습니다.
+      - Ender Storage는 순간이동 코어 이후에 쓸 수 있습니다. 원격 보급을 단순하게 만들고 싶을 때 도입하거나, 이미 잘 운행하는 열차를 계속 써도 됩니다.
       en_us:
-      - Order a new Mekanism machine or a batch of casings through AE2. Steel components and processors should arrive, then HDPE and intermediate circuit stocks should recover after the order finishes.
-      - If another order works after you take the stock away, the production network has taken over. Next it will supply nuclear fuel and handle by-products that cannot simply be sent back.
-      - Ender Storage is optional convenience after teleportation cores. Give it a job such as emergency supplies; your railway can keep handling sustained bulk freight.
+      - Order a new Mekanism machine or a batch of casings through AE2. Steel components and processors should arrive, then HDPE and intermediate circuit stocks should recover after
+        the order finishes.
+      - If another order works after you take the stock away, the production network has taken over. Next it will supply nuclear fuel and handle by-products that cannot simply be sent
+        back.
+      - Ender Storage becomes available after teleportation cores. Use it to simplify remote deliveries, or keep a train that already serves the route well.
     dependencies:
-    - quest: power_budget
+    - quest: autocrafting
+    - quest: polymer
+    - quest: advanced_controls
     tasks:
     - key: commission
       type: checkmark
@@ -451,8 +477,12 @@ chapter:
           id: minecraft:painting
           count: 1
         count: 2
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: order_trial
     position:
     - 0
@@ -469,7 +499,8 @@ chapter:
       - 선택 작업입니다. 자주 쓰는 부품 하나를 주문하고, 완제품을 꺼낸 뒤 같은 주문을 다시 넣으세요. 두 번째 주문에도 금형·프레스가 자리를 지키고 재료가 같은 경로로 들어가야 합니다.
       - 첫 주문만 성공한다면 중간재가 미리 들어 있었거나 반환 경로가 빠졌을 수 있습니다. 제작 CPU가 기다리는 물품부터 확인하세요.
       en_us:
-      - 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh ingredients should follow the same route.'
+      - 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh ingredients should
+        follow the same route.'
       - If only the first order works, preloaded intermediates may have hidden a missing input or return path. Start with the item the crafting CPU is waiting for.
     dependencies:
     - quest: autocrafting
@@ -481,6 +512,9 @@ chapter:
         en_us: 'Confirm: two orders for the same component both return'
     rewards: []
     optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: separate_infusion
     position:
     - -6
@@ -497,7 +531,8 @@ chapter:
       - 선택 작업입니다. 반복 쓰는 주입 재료마다 주입기를 나누고 입력 면과 추가 재료 면을 지정하세요. 전용기를 늘리기 어렵다면 같은 재료를 쓰는 주문을 모아 처리하세요.
       - 빈 기계를 많이 놓는 것이 목표는 아닙니다. 주입 재료를 바꿀 때마다 남은 것을 버리고 있었다면, 그 낭비를 줄이는 작은 공정 분리입니다.
       en_us:
-      - 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that use the same material instead.'
+      - 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that
+        use the same material instead.'
       - The objective is not a row of idle machines. Separate processes when changing infusion material has been forcing you to dump what remained.
     dependencies:
     - quest: infusion
@@ -509,3 +544,6 @@ chapter:
         en_us: 'Confirm: dedicated machines or batches avoid discarding infusion material'
     rewards: []
     optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project

@@ -42,7 +42,7 @@ Use these questions to review an outcome. They do not prescribe the design proce
 
 ## Semantic-graph gate
 
-- Every prerequisite names a real knowledge, resource, system, or narrative relationship.
+- Every prerequisite names a real production, capability, essential learning, or verified game-mechanic prerequisite; narrative order alone is not sufficient.
 - Every prerequisite resolves to a real quest in the artifact.
 - The graph is acyclic and contains no unreachable required goal at the semantic level.
 - Every required machine, tool, and catalyst has a supported first-acquisition path from the approved entry state.

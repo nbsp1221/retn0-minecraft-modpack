@@ -8,7 +8,7 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	quests: [
 		{
 			x: -6.0d
@@ -19,7 +19,7 @@
 			icon: {
 				id: "mekanism:chemical_oxidizer"
 			}
-			dependencies: ["71279875EB66EA4B"]
+			dependencies: ["4DF325A67478754A"]
 			tasks: [
 				{
 					id: "729EAD8C9A158D70"
@@ -47,15 +47,18 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -2.0d
+			x: 0.0d
+			y: -6.0d
 			id: "415B3B6A2742F58D"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:chemical_infuser"
 			}
-			dependencies: ["71279875EB66EA4B"]
+			dependencies: [
+				"03D9BB9DFAC1A2D0"
+				"7C8D90EFC86C3C48"
+			]
 			tasks: [
 				{
 					id: "7C03BD85501195A2"
@@ -74,7 +77,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
+			x: 0.0d
 			y: -2.0d
 			id: "14BFD7A145E54D50"
 			shape: "square"
@@ -101,8 +104,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -4.0d
+			x: -6.0d
+			y: 2.0d
 			id: "22CB734D2C0A69D6"
 			shape: "square"
 			size: 1.0d
@@ -120,8 +123,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: -4.0d
+			x: -6.0d
+			y: 6.0d
 			id: "2D3FCF6457348EDB"
 			shape: "square"
 			size: 1.0d
@@ -147,15 +150,14 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 0.0d
+			x: 5.0d
+			y: -6.0d
 			id: "6799C6D7FFA5EB91"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:fission_reactor_port"
 			}
-			dependencies: ["2D3FCF6457348EDB"]
 			tasks: [
 				{
 					id: "681B33B4416C0997"
@@ -174,15 +176,14 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 0.0d
+			x: 10.0d
+			y: -6.0d
 			id: "0A620B0C683343FA"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:radioactive_waste_barrel"
 			}
-			dependencies: ["2D3FCF6457348EDB"]
 			tasks: [
 				{
 					id: "2F6A810862A31768"
@@ -201,6 +202,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "13082951A62725E2"
@@ -210,6 +212,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "51AFC1B26E3C8976"
@@ -219,6 +222,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "59225703E94F18FD"
@@ -228,6 +232,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "37107A6E661AA826"
@@ -237,8 +242,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 3.0d
+			x: 7.5d
+			y: 0.0d
 			id: "5CF28DB5555CA1CD"
 			shape: "hexagon"
 			size: 1.5d
@@ -267,7 +272,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
+			x: 2.0d
 			y: 6.0d
 			id: "11030972241E8AF1"
 			shape: "square"
@@ -275,7 +280,10 @@
 			icon: {
 				id: "mekanismgenerators:fission_fuel_assembly"
 			}
-			dependencies: ["5CF28DB5555CA1CD"]
+			dependencies: [
+				"5CF28DB5555CA1CD"
+				"2D3FCF6457348EDB"
+			]
 			tasks: [{
 				id: "2E864D9C78CBBF58"
 				type: "checkmark"
@@ -283,14 +291,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 9.0d
+			x: -3.0d
+			y: 10.0d
 			id: "3CFD1D0704CBA04E"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:turbine_casing"
 			}
+			optional: true
 			dependencies: ["11030972241E8AF1"]
 			tasks: [
 				{
@@ -310,8 +319,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 10.0d
-			y: 9.0d
+			x: 2.0d
+			y: 10.0d
 			id: "38ED192F96C385DC"
 			shape: "square"
 			size: 1.0d
@@ -337,8 +346,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 14.0d
-			y: 9.0d
+			x: 7.0d
+			y: 10.0d
 			id: "18F8713E8965B00E"
 			shape: "circle"
 			size: 1.0d
@@ -359,18 +368,16 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 12.0d
+			x: -3.0d
+			y: 14.0d
 			id: "1E54E6F81CC433AB"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "mekanismgenerators:reactor_glass"
 			}
-			dependencies: [
-				"3CFD1D0704CBA04E"
-				"38ED192F96C385DC"
-			]
+			optional: true
+			dependencies: ["3CFD1D0704CBA04E"]
 			tasks: [{
 				id: "51E68B206F16ACF1"
 				type: "checkmark"

@@ -8,7 +8,7 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	quests: [
 		{
 			x: -9.0d
@@ -19,8 +19,17 @@
 			icon: {
 				id: "ae2:inscriber"
 			}
-			dependencies: ["16CEC8735E222895"]
+			dependencies: ["54E22F25F72AF6D3"]
 			tasks: [
+				{
+					id: "25AFA9E28D4C85FF"
+					type: "item"
+					item: {
+						id: "ae2:inscriber"
+						count: 1
+					}
+					count: 1L
+				}
 				{
 					id: "46F91AEBCD831668"
 					type: "item"
@@ -29,6 +38,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "3FC12E437185C387"
@@ -38,6 +48,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "516693C9D93E150E"
@@ -47,6 +58,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 			]
 			rewards: [ ]
@@ -79,14 +91,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: -4.0d
+			x: -6.0d
+			y: -8.0d
 			id: "359B3DEEA8AC5D26"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "ae2:controller"
 			}
+			optional: true
 			dependencies: ["470F8C4ACC40F6C9"]
 			tasks: [
 				{
@@ -109,12 +122,13 @@
 			x: 0.0d
 			y: -4.0d
 			id: "7A8256374F75CD8B"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "ae2:pattern_provider"
 			}
-			dependencies: ["359B3DEEA8AC5D26"]
+			optional: true
+			dependencies: ["470F8C4ACC40F6C9"]
 			tasks: [
 				{
 					id: "2A51703300E53788"
@@ -150,7 +164,10 @@
 			icon: {
 				id: "mekanism:metallurgic_infuser"
 			}
-			dependencies: ["7C8D90EFC86C3C48"]
+			dependencies: [
+				"54E22F25F72AF6D3"
+				"4D4AE04305D6905F"
+			]
 			tasks: [
 				{
 					id: "2C2BE9E934D6C24D"
@@ -170,14 +187,17 @@
 		}
 		{
 			x: -3.0d
-			y: 2.0d
+			y: 1.0d
 			id: "4C76D1AC46A23B03"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:steel_casing"
 			}
-			dependencies: ["4DF325A67478754A"]
+			dependencies: [
+				"4DF325A67478754A"
+				"7C8D90EFC86C3C48"
+			]
 			tasks: [
 				{
 					id: "01D3A95E45682FB7"
@@ -202,14 +222,14 @@
 		}
 		{
 			x: 0.0d
-			y: 2.0d
+			y: 5.0d
 			id: "03D9BB9DFAC1A2D0"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:electrolytic_separator"
 			}
-			dependencies: ["4C76D1AC46A23B03"]
+			dependencies: ["4DF325A67478754A"]
 			tasks: [
 				{
 					id: "62DB09D8FFD9A03C"
@@ -228,15 +248,18 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 2.0d
+			x: 4.0d
+			y: 5.0d
 			id: "67BE9C9EC6AF5FB0"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:pressurized_reaction_chamber"
 			}
-			dependencies: ["03D9BB9DFAC1A2D0"]
+			dependencies: [
+				"03D9BB9DFAC1A2D0"
+				"4C76D1AC46A23B03"
+			]
 			tasks: [
 				{
 					id: "32928301AC9A3178"
@@ -255,8 +278,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 2.0d
+			x: 8.0d
+			y: 5.0d
 			id: "14E7FAE4FF2323A9"
 			shape: "square"
 			size: 1.0d
@@ -282,26 +305,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: -4.0d
+			x: 5.0d
+			y: -1.0d
 			id: "730D4829EF2C607E"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "mekanism:ultimate_control_circuit"
 			}
-			dependencies: [
-				"4C76D1AC46A23B03"
-				"7A8256374F75CD8B"
-			]
-			dep_control_pts: {
-				4C76D1AC46A23B03: [
-					-3.0d
-					-1.0d
-					6.0d
-					-1.0d
-				]
-			}
+			dependencies: ["4C76D1AC46A23B03"]
 			tasks: [
 				{
 					id: "4DE18B70F0445D84"
@@ -320,18 +332,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 0.0d
+			x: 12.0d
+			y: 6.0d
 			id: "534408F6012E3D21"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiveengineering:capacitor_mv"
 			}
-			dependencies: [
-				"14E7FAE4FF2323A9"
-				"730D4829EF2C607E"
-			]
+			optional: true
 			tasks: [{
 				id: "0BDD3F601CC5E190"
 				type: "checkmark"
@@ -342,12 +351,17 @@
 			x: 12.0d
 			y: 0.0d
 			id: "71279875EB66EA4B"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "mekanism:steel_casing"
 			}
-			dependencies: ["534408F6012E3D21"]
+			optional: true
+			dependencies: [
+				"7A8256374F75CD8B"
+				"14E7FAE4FF2323A9"
+				"730D4829EF2C607E"
+			]
 			tasks: [{
 				id: "56EDAA9A24FB386C"
 				type: "checkmark"

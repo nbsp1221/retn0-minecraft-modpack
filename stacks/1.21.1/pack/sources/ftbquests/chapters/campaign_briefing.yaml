@@ -4,15 +4,20 @@ locales:
 - ko_kr
 - en_us
 external_quests:
-  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
   create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
-  steel_and_power.works_online: 16CEC8735E222895
   digital_chemistry.chemical_orders: 71279875EB66EA4B
-  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  digital_chemistry.polymer: 14E7FAE4FF2323A9
   freight_network.freight_service: 02C15580A6D6080D
-  space_expedition.rocket: 7BD9E0EEF7834684
-  space_expedition.moon_return: 064EB65704F22DB7
+  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
+  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  nuclear_operations.plutonium: 38ED192F96C385DC
   planetary_logistics.home: 1350F7AA52E6D25B
+  planetary_logistics.mars: 056FD772D4894196
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  planetary_logistics.venus: 27B5A34F2D1BB688
+  space_expedition.moon: 66C745A7B10FA166
+  space_expedition.rocket: 7BD9E0EEF7834684
+  steel_and_power.metal_press: 147780A85F09F9C3
 chapter:
   key: campaign_briefing
   filename: 00_campaign_briefing
@@ -22,18 +27,18 @@ chapter:
     id: minecraft:compass
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
-    ko_kr: 공장에서 귀환까지
-    en_us: From Foundry to Homecoming
+    ko_kr: 공장과 원정의 지도
+    en_us: Factories and Expeditions
   description:
-    ko_kr: 한 번 만든 설비가 다음 공장의 공급자가 됩니다. 큰 아이콘은 실제 챕터의 작업으로 연결됩니다.
-    en_us: Each completed works supplies the next. The large icons link to the actual projects in their chapters.
+    ko_kr: 위쪽은 권장 산업 흐름, 아래쪽은 선택 사업과 목적지입니다. 지도 아이콘은 바로가기이며 완료 조건을 추가하지 않습니다.
+    en_us: The upper row suggests an industrial route; lower rows show optional projects and destinations. Map icons are shortcuts, not additional completion requirements.
   quests:
   - key: departure_brief
     position:
-    - -10
-    - -4
+    - -12
+    - -3
     title:
       ko_kr: 돌아올 공장을 짓자
       en_us: Build a Way Home
@@ -41,17 +46,22 @@ chapter:
       id: minecraft:compass
     description:
       ko_kr:
-      - 목표는 로켓 한 대가 아닙니다. 달·화성·금성·수성에 보급 거점을 남기고, 일행과 표본을 지구로 데려올 생산망을 만드세요. 첫 제련소의 철은 마지막 원정에도 쓰입니다.
-      - 오른쪽 위는 금속에서 전기·화학·원자력으로 이어지는 주 공정입니다. 아래쪽 철도는 제철 이후 병행하며, 우주선 공장에서 두 길이 만납니다. 큰 아이콘을 누르면 해당 작업으로 이동합니다. 지도 자체를 완료하려고 공장을 다시 만들 필요는 없습니다.
-      - 혼자라면 한 공정을 운전해 두고 다음 작업을 시작하세요. 팀이라면 같은 FTB Teams 팀에서 진행을 공유하고, 제작자보다 공급할 품목과 받을 창고를 먼저 정하세요. 황혼의 숲과 현상금 사냥은 독립된 원정입니다.
-      - 아이템 과제는 소유를, 차원 과제는 도착을 감지하며 기본적으로 물품을 소모하지 않습니다. 「직접 확인」은 여러분이 실제로 시험한 결과를 기록하는 칸입니다. 퀘스트북은 배관 연결이나 지속 운전을 자동 판정하지 않습니다.
-      - 막히면 EMI에서 입력과 출력을, Ponder와 각 모드 설명서에서 배치와 조작을 확인하세요. 창고를 늘리기 전에 막힌 출구부터 보세요. 공장도 가끔은 문을 열어 주기만 하면 됩니다.
+      - 첫 제련소의 금속으로 다음 기계를 만들고, 공장들이 로켓과 보급품을 공급하게 만드세요. 달·화성·금성·수성을 탐사할 능력을 갖추되, 방문 순서와 머무를 곳은 연료·장비와 여러분의 목적에 맞춰 고릅니다.
+      - 위쪽 금속→기계→전기·화학→핵연료→로켓은 권장 산업 흐름입니다. 선이 없는 지도 아이콘은 이동용입니다. 챕터 안의 연결선은 제작·실제 작동·필수 학습 관계이며, 원형 선택 사업은 다른 기술의 통행증이 아닙니다.
+      - 철도는 운반할 화물이 생길 때 시작하세요. 우주에서는 귀환, 기지 건설, 다음 원정이 함께 열립니다. 달의 짧은 왕복을 권하지만 먼저 돌아와야 다른 행성으로 갈 수 있는 것은 아닙니다.
+      - 아이템 과제는 소유를, 차원 과제는 도착을 감지하며 기본적으로 물품을 소모하지 않습니다. 「직접 확인」은 실제로 시험한 결과를 기록합니다. 퀘스트북은 배관 연결이나 지속 운전을 자동 판정하지 않습니다. 팀 진행과 각자의 산소 잔량도 별개입니다.
+      - 혼자라면 한 공정을 돌려 두고 다른 일을, 팀이라면 받을 창고와 공급할 품목을 먼저 정해 보세요. 막히면 EMI·Ponder·모드 설명서를 찾으세요. 더 큰 창고를 짓기 전에 출구가 막혀 있지는 않은지도 보고요.
       en_us:
-      - A rocket is only the outward ticket. Build the supply network that leaves working depots on the Moon, Mars, Venus and Mercury, then brings the crew and their samples home. Iron from your first foundry still has a job on the last expedition.
-      - The upper route runs from metalworking through electricity, chemistry and nuclear operations. Freight branches off after steel; both routes meet at the spacecraft works below. Click a large icon to visit that project. The map never asks you to rebuild a completed factory.
-      - Alone, leave one process running while you start the next. In a shared FTB Teams team, agree on the product and receiving store before dividing the work. Twilight and bounty expeditions remain independent.
-      - Item tasks detect possession and dimension tasks detect arrival; items are not normally consumed. A task labelled “Confirm” records a test you performed yourself. The book cannot automatically verify connected pipes or sustained operation.
-      - Use EMI for inputs and outputs, and Ponder or the mod manuals for assembly and controls. Before adding another chest, check the blocked outlet. Sometimes the factory just needs someone to open the door.
+      - Turn the first foundry’s metals into machinery, then let the workshops supply rockets and expedition stores. Develop the capability to explore the Moon, Mars, Venus and Mercury;
+        choose their order and where to stay for your fuel, equipment and purpose.
+      - The upper row suggests metalworking, machinery, electricity and chemistry, nuclear fuel, then rockets. Unconnected map icons are navigation. Lines inside chapters represent production,
+        actual operation or essential learning; circular optional projects are not permits for other technology.
+      - Start a railway when you have a load to move. In space, returning, building a base and continuing onward remain open together. A short lunar round trip is recommended, but returning
+        first is not required to visit other planets.
+      - Item tasks detect possession and dimension tasks detect arrival; items are not normally consumed. “Confirm” records a test you performed. The book cannot automatically verify
+        connected pipes or sustained operation. Shared team progress is also separate from each traveler’s oxygen.
+      - Alone, leave one process running while you work elsewhere. In a team, agree on the receiving store and product first. Use EMI, Ponder and mod manuals when stuck. Before building
+        another warehouse, check whether an outlet is blocked.
     dependencies: []
     tasks:
     - key: commission
@@ -66,63 +76,144 @@ chapter:
   - key: manual_metallurgy.cast_create_entry_iron
     quest: manual_metallurgy.cast_create_entry_iron
     position:
-    - -6
-    - -4
-    size: 1.5
+    - -8
+    - -3
     shape: hexagon
+    size: 1.3
   - key: create_ore_beneficiation.operate_beneficiation_line
     quest: create_ore_beneficiation.operate_beneficiation_line
     position:
-    - -2
     - -4
-    size: 1.5
+    - -3
     shape: hexagon
-  - key: steel_and_power.works_online
-    quest: steel_and_power.works_online
+    size: 1.3
+  - key: steel_and_power.metal_press
+    quest: steel_and_power.metal_press
     position:
-    - 2
-    - -4
-    size: 1.5
+    - 0
+    - -3
     shape: hexagon
-  - key: digital_chemistry.chemical_orders
-    quest: digital_chemistry.chemical_orders
+    size: 1.3
+  - key: digital_chemistry.polymer
+    quest: digital_chemistry.polymer
     position:
-    - 6
-    - -4
-    size: 1.5
+    - 4
+    - -3
     shape: hexagon
-  - key: nuclear_operations.nuclear_online
-    quest: nuclear_operations.nuclear_online
+    size: 1.3
+  - key: nuclear_operations.plutonium
+    quest: nuclear_operations.plutonium
     position:
-    - 10
-    - -4
-    size: 1.5
+    - 8
+    - -3
     shape: hexagon
-  - key: freight_network.freight_service
-    quest: freight_network.freight_service
-    position:
-    - 2
-    - 1
-    size: 1.5
-    shape: hexagon
+    size: 1.3
   - key: space_expedition.rocket
     quest: space_expedition.rocket
     position:
-    - 6
-    - 1
-    size: 1.5
+    - 12
+    - -3
     shape: hexagon
-  - key: space_expedition.moon_return
-    quest: space_expedition.moon_return
+    size: 1.3
+  - key: freight_network.freight_service
+    quest: freight_network.freight_service
     position:
-    - 10
-    - 1
-    size: 1.5
+    - -8
+    - 2
+    shape: circle
+    size: 1.3
+  - key: digital_chemistry.chemical_orders
+    quest: digital_chemistry.chemical_orders
+    position:
+    - -3
+    - 2
+    shape: circle
+    size: 1.3
+  - key: nuclear_operations.nuclear_online
+    quest: nuclear_operations.nuclear_online
+    position:
+    - 2
+    - 2
+    shape: circle
+    size: 1.3
+  - key: space_expedition.moon
+    quest: space_expedition.moon
+    position:
+    - -8
+    - 7
     shape: hexagon
+    size: 1.3
+  - key: planetary_logistics.mars
+    quest: planetary_logistics.mars
+    position:
+    - -3
+    - 7
+    shape: hexagon
+    size: 1.3
+  - key: planetary_logistics.venus
+    quest: planetary_logistics.venus
+    position:
+    - 2
+    - 7
+    shape: hexagon
+    size: 1.3
+  - key: planetary_logistics.mercury
+    quest: planetary_logistics.mercury
+    position:
+    - 7
+    - 7
+    shape: hexagon
+    size: 1.3
   - key: planetary_logistics.home
     quest: planetary_logistics.home
     position:
-    - 10
-    - 6
-    size: 1.5
+    - 12
+    - 7
     shape: hexagon
+    size: 1.3
+  images:
+  - key: suggested_industry
+    position:
+    - 0
+    - -5.3
+    size:
+    - 24
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 권장 산업 흐름 · 지도는 바로가기
+      en_us: Suggested industrial route · navigation only
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: optional_projects
+    position:
+    - -3
+    - 0
+    size:
+    - 20
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 필요할 때 고르는 산업 사업
+      en_us: Industrial projects to choose when useful
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: destinations
+    position:
+    - 2
+    - 5
+    size:
+    - 25
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 원정 목적지 · 방문 순서는 연료와 장비에 따라
+      en_us: Destinations · choose by fuel and equipment
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true

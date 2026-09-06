@@ -4,7 +4,9 @@ locales:
 - ko_kr
 - en_us
 external_quests:
-  space_expedition.moon_return: 064EB65704F22DB7
+  space_expedition.moon: 66C745A7B10FA166
+  space_expedition.rocket: 7BD9E0EEF7834684
+  space_expedition.moon_depot: 12E80C4C4D1E9A66
 chapter:
   key: planetary_logistics
   filename: 09_planetary_logistics
@@ -14,17 +16,17 @@ chapter:
     id: stellaris:mercury_stone
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
-    ko_kr: 먼 행성의 보급선
-    en_us: Supply Lines to Distant Worlds
+    ko_kr: 내가 고르는 원정
+    en_us: Expeditions of Your Choosing
   description:
-    ko_kr: 달에서 검증한 보급 절차로 Mars, Venus, Mercury를 탐사하고 지구 공장으로 돌아오세요.
-    en_us: Use the supply procedure proven on Moon to explore Mars, Venus and Mercury, then return to the Earth factory.
+    ko_kr: 목적지는 연료·장비·이번 원정의 목적에 맞춰 고르세요. 도착 아래의 현지 사업과 귀환은 다음 행성의 게이트가 아닙니다.
+    en_us: Choose destinations for your fuel, equipment and purpose. Local projects and homecoming do not gate the next planet.
   quests:
   - key: mars
     position:
-    - -6
+    - -3
     - 0
     title:
       ko_kr: 화성으로 향하는 보급선
@@ -33,13 +35,14 @@ chapter:
       id: stellaris:mars_stone
     description:
       ko_kr:
-      - 지구에서 로켓을 다시 채우고 귀환 연료를 따로 실어 Mars에 착륙하세요. 기본 연료 기준 지구→화성은 약 2,899mB를 소비하므로 잔량만으로 돌아갈 수 있다고 생각하면 안 됩니다.
-      - 도착 후 착륙장과 임시 보급소를 마련하세요. 낮은 연료 잔량은 탐험을 더 멀리 가라는 신호가 아닙니다.
+      - 화성에 착륙하세요. 기본 연료로 지구→화성 구간에는 최소 약 2,899mB를 계획해야 합니다. 기본 탱크로 도달하지만 남은 연료만으로 돌아올 수는 없습니다.
+      - 달 귀환 없이 바로 와도 됩니다. 타사이트 저장 설비를 만들며 머무르거나, 가져온 연료로 다시 채우고 다른 목적지를 고르세요. 출발지에 따라 필요한 양이 달라집니다.
       en_us:
-      - Refill on Earth, carry separate return fuel and land on Mars. Earth to Mars uses about 2,899 mB of standard fuel; do not assume the remainder will bring you home.
-      - Establish a landing site and temporary supply shelter on arrival. Low fuel is not a signal to explore farther.
+      - Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home.
+      - You can come directly without a lunar return. Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed changes with the departure
+        world.
     dependencies:
-    - quest: space_expedition.moon_return
+    - quest: space_expedition.rocket
     tasks:
     - key: arrival
       type: dimension
@@ -50,7 +53,7 @@ chapter:
     size: 1.5
   - key: mars_materials
     position:
-    - -6
+    - -3
     - 4
     title:
       ko_kr: 현지 자원을 생산에 넣기
@@ -87,11 +90,15 @@ chapter:
         ko_kr: '직접 확인: 현지 자원을 생산에 넣기'
         en_us: 'Confirm: Put Local Resources to Work'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: venus
     position:
-    - 0
+    - 3
     - 0
     title:
       ko_kr: 금성 탐사
@@ -100,18 +107,13 @@ chapter:
       id: stellaris:venus_stone
     description:
       ko_kr:
-      - Mars 원정의 보급 절차를 유지하며 Venus에 착륙하세요. 출발지에 따라 연료 소비가 달라지므로 목적지를 바꿀 때마다 잔량을 확인하세요.
-      - 이 행성은 산소가 없고 폭풍이 있는 환경입니다. 도착하자마자 로켓과 보급품을 보호하고 귀환 지점을 표시하세요.
+      - 금성에 착륙하세요. 기본 연료로 지구→금성은 최소 약 2,134mB입니다. 화성의 자원이나 기지를 먼저 확보할 필요는 없습니다.
+      - 산소가 없는 폭풍 환경이므로 로켓과 보급품을 보호하세요. 짧게 표본을 모으고 떠날지, 다음 원정을 위한 보급소를 만들지 정하세요.
       en_us:
-      - Maintain the supply procedure from the Mars expedition and land on Venus. Fuel cost changes with the departure world, so check remaining fuel whenever you change destination.
-      - Venus has no breathable oxygen and has storms. Protect the rocket and supplies on arrival and mark the return site.
+      - Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
+      - Protect the rocket and supplies in this stormy, airless environment. Choose between a short sample expedition and a depot for later visits.
     dependencies:
-    - quest: mars_materials
-      control_points:
-      - - -3
-        - 4
-      - - -3
-        - 0
+    - quest: space_expedition.rocket
     tasks:
     - key: arrival
       type: dimension
@@ -122,7 +124,7 @@ chapter:
     size: 1.5
   - key: venus_materials
     position:
-    - 0
+    - 3
     - 4
     title:
       ko_kr: 한 상자로 다시 세우는 기지
@@ -131,11 +133,12 @@ chapter:
       id: stellaris:corronium_ingot
     description:
       ko_kr:
-      - 금성에서 코로늄을 주괴로 가공해 지질 표본을 남기세요. 이번 현장 작업은 달과 화성에서 검증한 보급 설비를 다른 행성에서도 다시 세우는 것입니다. 표본 채집과 기지 운영은 서로 다른 준비가 필요합니다.
-      - 전력·산소 충전·귀환 연료·닫힌 거주 공간을 배치하고, 상자에서 물품을 꺼내 실제로 충전과 재급유를 하세요. 빠뜨린 부품이 있다면 다음 원정 상자의 구성을 고치세요.
+      - 코로늄 주괴를 지질 표본으로 남기고, 계속 방문할 가치가 있다면 가져온 전력·산소 충전·연료 설비를 금성에 다시 세워 보세요. 이곳은 선택하는 현장 사업입니다.
+      - 충전과 재급유를 실제로 시험하고 빠뜨린 부품을 다음 보급 상자에 넣으세요. 코로늄 표본은 탐사의 기록입니다. 새 노선에 꼭 필요한 자원이라고 생각해 무리하게 캐 갈 필요는 없습니다.
       en_us:
-      - Process Venusian corronium into an ingot for the geological collection. The field project is redeploying supply equipment proven on the Moon and Mars. Sample collection and base operation need different preparations.
-      - Set up power, oxygen charging, return fuel and an enclosed shelter. Unpack the supplies and actually recharge and refuel. If a part is missing, improve the next expedition crate.
+      - Keep a corronium ingot as a geological sample. If you intend to return, redeploy carried power, oxygen-filling and fuel equipment on Venus. This is an optional field project.
+      - Actually recharge and refuel, then add missing parts to the next supply crate. Corronium is a record of the expedition here; there is no need to mine a large shipment for the
+        next route.
     dependencies:
     - quest: venus
     tasks:
@@ -152,11 +155,15 @@ chapter:
         ko_kr: '직접 확인: 표본 가공과 현지 보급 설비 재설치'
         en_us: 'Confirm: process a sample and redeploy working supplies'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: mercury
     position:
-    - 6
+    - 9
     - 0
     title:
       ko_kr: 수성까지
@@ -165,18 +172,15 @@ chapter:
       id: stellaris:mercury_stone
     description:
       ko_kr:
-      - 다음 목적지는 Mercury입니다. 완충한 탱크와 별도의 지구 귀환 연료를 준비하고 산소 충전 수단도 실으세요.
-      - 기본 연료로 수성→지구 이동에는 약 4,787mB가 필요합니다. 대형 탱크와 현지 재급유가 있어야 여유 있게 귀환할 수 있습니다.
+      - 수성에 착륙하세요. 지구에서 기본 연료로 직항하려면 최소 약 4,787mB가 필요해 3,000mB 기본 탱크에 들어가지 않습니다. 큰 탱크를 쓰거나 중간 목적지에서 재급유하는 항로를 고르세요.
+      - 예를 들어 화성→수성은 약 1,889mB, 금성→수성은 약 2,654mB입니다. 각 구간의 출발 전에 실제 잔량과 다음 급유분을 확인하세요. 수성에서 지구로 직항할 수 없어도 중간 급유를 거쳐 돌아올 수 있습니다.
       en_us:
-      - Mercury is next. Prepare a full tank, separate fuel for returning to Earth, and a way to replenish oxygen.
-      - Returning from Mercury to Earth needs about 4,787 mB of standard fuel. Use the large tank and refuel locally before the return.
+      - Land on Mercury. A direct flight from Earth needs at least about 4,787 mB of standard fuel, beyond the 3,000 mB basic tank. Choose a larger tank or a route with refueling at
+        an intermediate destination.
+      - For example, Mars to Mercury needs about 1,889 mB, and Venus to Mercury about 2,654 mB. Before each leg, check actual fuel remaining and supplies for the next fill. A return
+        through refueling stops remains possible when a direct flight home is out of range.
     dependencies:
-    - quest: venus_materials
-      control_points:
-      - - 3
-        - 4
-      - - 3
-        - 0
+    - quest: space_expedition.rocket
     tasks:
     - key: arrival
       type: dimension
@@ -187,20 +191,20 @@ chapter:
     size: 1.5
   - key: mercury_materials
     position:
-    - 6
+    - 9
     - 4
     title:
-      ko_kr: 마지막 착륙지의 작업장
-      en_us: A Workshop at the Last Landing
+      ko_kr: 태양 가까이의 전력 저장
+      en_us: Power Storage near the Sun
     icon:
       id: stellaris:solerium
     description:
       ko_kr:
-      - 수성의 솔레륨을 확보하세요. 이 재료는 Stellaris 상위 케이블과 에너지 저장고에 쓰입니다. 표본을 남기고 에너지 저장고를 한 단계 올려 현지 충전 설비에 연결하세요.
-      - 여기서는 더 멀리 가는 것보다 돌아갈 준비가 중요합니다. 다음 출발에 필요한 산소와 연료를 실제로 채운 뒤, 비상 보급을 따로 남기세요.
+      - 수성의 솔레륨으로 Stellaris 에너지 저장고를 한 단계 올리고 충전 설비에 연결하세요. 현지에 둘지 지구 공장에 가져갈지는 여러분의 선택입니다.
+      - 발전기가 멈춘 동안 저장 전력으로 필요한 기계를 돌려 보세요. 저장고는 에너지를 만들지 않으므로 실제 부하와 충전 수단을 함께 마련해야 합니다.
       en_us:
-      - Collect Mercury’s solerium. It feeds higher-tier Stellaris cables and energy banks. Keep a sample and upgrade an energy bank for the local charging station.
-      - The important direction now is home. Actually fill the oxygen and fuel needed for departure, then leave emergency supplies separate from the normal stores.
+      - Use Mercurian solerium to upgrade a Stellaris energy bank and connect it to a charging setup. Keep it locally or take it to the Earth factory as you prefer.
+      - Run a needed machine from stored energy while generation is stopped. A bank does not produce energy; give it a real load and a way to recharge.
     dependencies:
     - quest: mercury
     tasks:
@@ -224,8 +228,12 @@ chapter:
         ko_kr: '직접 확인: 마지막 착륙지의 작업장'
         en_us: 'Confirm: A Workshop at the Last Landing'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: home
     position:
     - 0
@@ -237,15 +245,20 @@ chapter:
       id: minecraft:compass
     description:
       ko_kr:
-      - 로켓을 다시 채우고 지구로 귀환하세요. 달·화성·금성·수성의 거점은 재충전과 다음 출발이 가능한 상태로 남겨 두세요. 팀이라면 마지막으로 돌아오는 사람까지 확인합니다.
-      - 표본을 정리한 뒤 공장에 다음 원정의 보급품을 주문하세요. 선광선, 제철소, 철도, 화학 공장과 발전소가 다시 움직인다면 처음의 목적을 이뤘습니다. 돌아올 수 있는 곳을 만든 것입니다.
-      - 이제 더 큰 공장이나 더 보기 좋은 역을 만들지는 여러분의 선택입니다. 처음 구워 낸 내화 벽돌 하나쯤은 남겨 두어도 좋겠습니다.
+      - 달·화성·금성·수성 중 한 곳 이상을 방문한 뒤 지구로 돌아와 보급망을 다시 가동해 보세요. 모든 행성의 기지나 표본을 모을 필요는 없습니다. 실제로 다녀온 원정과 다음에 필요한 물자를 정합니다.
+      - 짧은 탐사도, 여러 행성을 거친 긴 여정도 하나의 완결된 원정입니다. 돌아온 공장이 다음 보급품을 만들어 준다면 그 공장은 계속 살아갈 이유를 얻었습니다. 팀이라면 아직 밖에 있는 동료의 계획도 확인하세요.
+      - 다음에는 더 멀리 갈 수도, 남겨 둔 기지를 키울 수도 있습니다. 처음 구운 내화 벽돌 하나를 기념으로 남기는 일은 어떤가요.
       en_us:
-      - Refuel the rocket and return to Earth. Leave the lunar, Martian, Venusian and Mercurian depots able to recharge and support another departure. In a team, account for the last person home.
-      - 'Arrange the samples, then order supplies for another expedition. If the ore line, steelworks, railway, chemical plant and power station can respond, the original project is complete: you built somewhere to return to.'
-      - Bigger factories and better-looking stations are yours to choose from here. Perhaps keep one of those first refractory bricks somewhere on display.
+      - After visiting at least one of the Moon, Mars, Venus or Mercury, return to Earth and put the supply network back to work. You need not collect every sample or build on every
+        planet. Name the expedition you actually made and the supplies you need next.
+      - A short survey and a journey through several planets can each be a complete expedition. If the factory makes the next supplies, it has a continuing purpose. In a team, check
+        the plans of anyone still away.
+      - Next time you might travel farther or expand a base you left behind. Perhaps keep one of those first refractory bricks to remember where it began.
     dependencies:
-    - quest: mercury_materials
+    - quest: space_expedition.moon
+    - quest: mars
+    - quest: venus
+    - quest: mercury
     tasks:
     - key: arrival
       type: dimension
@@ -267,5 +280,59 @@ chapter:
           id: minecraft:white_banner
           count: 1
         count: 1
-    shape: hexagon
+    shape: circle
     size: 1.8
+    fields:
+      dependency_requirement: one_completed
+      progression_mode: linear
+      hide_dependency_lines: true
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  images:
+  - key: return_choice
+    position:
+    - 0
+    - 7
+    size:
+    - 20
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 어느 목적지든 한 곳 방문 후 · 선택 귀환
+      en_us: After any destination · optional homecoming
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: field_projects
+    position:
+    - 0
+    - -2
+    size:
+    - 20
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 목적지는 자유롭게 · 아래는 선택 현지 사업
+      en_us: Choose a destination · optional local projects below
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  quest_links:
+  - key: moon
+    quest: space_expedition.moon
+    position:
+    - -9
+    - 0
+    shape: hexagon
+    size: 1.5
+  - key: lunar_base
+    quest: space_expedition.moon_depot
+    position:
+    - -9
+    - 4
+    shape: circle
+    size: 1

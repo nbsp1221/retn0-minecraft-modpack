@@ -8,18 +8,18 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	quests: [
 		{
 			x: -8.0d
 			y: 0.0d
 			id: "09E52EB264F0D62E"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "alltheores:steel_ingot"
 			}
-			dependencies: ["6A54C26B4C23681E"]
+			optional: true
 			tasks: [{
 				id: "1819117AD0AB4F49"
 				type: "checkmark"
@@ -28,14 +28,13 @@
 		}
 		{
 			x: -4.0d
-			y: -5.0d
+			y: -4.0d
 			id: "4D4AE04305D6905F"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:brass_ingot"
 			}
-			dependencies: ["09E52EB264F0D62E"]
 			tasks: [{
 				id: "4F4DD6FFE28B612A"
 				type: "item"
@@ -49,13 +48,14 @@
 		}
 		{
 			x: 0.0d
-			y: -5.0d
+			y: -8.0d
 			id: "7D8712ECB1E62F8A"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:brass_funnel"
 			}
+			optional: true
 			dependencies: ["4D4AE04305D6905F"]
 			tasks: [
 				{
@@ -76,14 +76,14 @@
 		}
 		{
 			x: 4.0d
-			y: -5.0d
+			y: -4.0d
 			id: "386AFF612B59E344"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:deployer"
 			}
-			dependencies: ["7D8712ECB1E62F8A"]
+			dependencies: ["4D4AE04305D6905F"]
 			tasks: [
 				{
 					id: "17B9CAF6CD00FA91"
@@ -110,22 +110,12 @@
 			icon: {
 				id: "immersiveengineering:cokebrick"
 			}
-			dependencies: ["09E52EB264F0D62E"]
 			tasks: [
 				{
 					id: "52BBE06464370185"
 					type: "item"
 					item: {
 						id: "immersiveengineering:coal_coke"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "08C401210C36F36F"
-					type: "item"
-					item: {
-						id: "immersiveengineering:treated_wood_horizontal"
 						count: 1
 					}
 					count: 1L
@@ -146,7 +136,6 @@
 			icon: {
 				id: "immersiveengineering:blastbrick"
 			}
-			dependencies: ["121DED029132E060"]
 			tasks: [
 				{
 					id: "5AB7BA4F6F54FA53"
@@ -189,11 +178,12 @@
 			x: 0.0d
 			y: 6.0d
 			id: "3B5ADF95423E6744"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiveengineering:dynamo"
 			}
+			optional: true
 			dependencies: ["09FF38F2AA7A5641"]
 			tasks: [
 				{
@@ -225,11 +215,12 @@
 			x: 4.0d
 			y: 6.0d
 			id: "2C0A768DBB0B11B5"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiveengineering:wirecoil_copper"
 			}
+			optional: true
 			dependencies: ["3B5ADF95423E6744"]
 			tasks: [
 				{
@@ -257,10 +248,7 @@
 			icon: {
 				id: "immersiveengineering:mold_plate"
 			}
-			dependencies: [
-				"6262C835700CFE92"
-				"2C0A768DBB0B11B5"
-			]
+			dependencies: ["6262C835700CFE92"]
 			tasks: [
 				{
 					id: "64A6385C912B2A4B"
@@ -280,13 +268,14 @@
 		}
 		{
 			x: 8.0d
-			y: -2.0d
+			y: 8.0d
 			id: "50DE9E20547200E4"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiveengineering:blastbrick_reinforced"
 			}
+			optional: true
 			dependencies: ["6262C835700CFE92"]
 			tasks: [
 				{
@@ -309,24 +298,16 @@
 			x: 12.0d
 			y: 0.0d
 			id: "16CEC8735E222895"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "immersiveengineering:heavy_engineering"
 			}
+			optional: true
 			dependencies: [
 				"386AFF612B59E344"
 				"147780A85F09F9C3"
-				"50DE9E20547200E4"
 			]
-			dep_control_pts: {
-				386AFF612B59E344: [
-					10.0d
-					-5.0d
-					12.0d
-					-4.0d
-				]
-			}
 			tasks: [{
 				id: "0237E0B80F18C8CF"
 				type: "checkmark"
@@ -345,11 +326,12 @@
 			x: -4.0d
 			y: 6.0d
 			id: "09FF38F2AA7A5641"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiveengineering:treated_wood_horizontal"
 			}
+			optional: true
 			dependencies: ["121DED029132E060"]
 			tasks: [{
 				id: "7BB67964F11C5521"
@@ -363,7 +345,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
+			x: 4.0d
 			y: -8.0d
 			id: "03E55EB4AE0575A6"
 			shape: "circle"
@@ -372,7 +354,7 @@
 				id: "create:stockpile_switch"
 			}
 			optional: true
-			dependencies: ["7D8712ECB1E62F8A"]
+			dependencies: ["4D4AE04305D6905F"]
 			tasks: [
 				{
 					id: "3070382A51F9B57E"

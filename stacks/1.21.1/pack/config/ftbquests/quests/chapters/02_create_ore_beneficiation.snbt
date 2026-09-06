@@ -8,10 +8,11 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
+	progression_mode: "flexible"
 	quests: [
 		{
-			x: -7.0d
-			y: -4.0d
+			x: -8.0d
+			y: -6.0d
 			id: "6FE1A520D485F5E3"
 			shape: "square"
 			size: 1.0d
@@ -30,9 +31,9 @@
 		}
 		{
 			x: -4.0d
-			y: -4.0d
+			y: -6.0d
 			id: "46C704B57AE75DE7"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "architects_palette:algal_brick"
@@ -49,8 +50,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.0d
-			y: -4.0d
+			x: 0.0d
+			y: -6.0d
 			id: "16D2DFA91C138161"
 			shape: "square"
 			size: 1.0d
@@ -70,8 +71,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 0.0d
+			x: 0.0d
+			y: -2.0d
 			id: "780B121CFE44F01A"
 			shape: "square"
 			size: 1.0d
@@ -100,10 +101,10 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 0.0d
+			x: 4.0d
+			y: -2.0d
 			id: "0A09F9DE68C46E2D"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "create:andesite_casing"
@@ -120,14 +121,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -7.0d
-			y: 3.0d
+			x: -8.0d
+			y: 2.0d
 			id: "6C108AD24ED43AA0"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:water_wheel"
 			}
+			optional: true
 			dependencies: ["780B121CFE44F01A"]
 			tasks: [{
 				id: "5D527D9D2B97358A"
@@ -140,15 +142,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -7.0d
-			y: 6.0d
+			x: -4.0d
+			y: 2.0d
 			id: "1791DD4DCDFE3BED"
 			shape: "hexagon"
 			size: 1.5d
 			icon: {
 				id: "create:shaft"
 			}
-			dependencies: ["6C108AD24ED43AA0"]
+			dependencies: ["780B121CFE44F01A"]
 			tasks: [{
 				id: "4CED693C233E2D8C"
 				type: "checkmark"
@@ -156,18 +158,16 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 3.0d
+			x: 7.0d
+			y: 2.0d
 			id: "6E5410D1780EFBB8"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:mechanical_press"
 			}
-			dependencies: [
-				"0A09F9DE68C46E2D"
-				"780B121CFE44F01A"
-			]
+			optional: true
+			dependencies: ["0A09F9DE68C46E2D"]
 			tasks: [{
 				id: "0672C22314749FCD"
 				type: "item"
@@ -179,18 +179,14 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.0d
-			y: 3.0d
+			x: 8.0d
+			y: 5.0d
 			id: "07825EFAEA120371"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:iron_sheet"
 			}
-			dependencies: [
-				"6E5410D1780EFBB8"
-				"1791DD4DCDFE3BED"
-			]
 			tasks: [{
 				id: "384B7FD0D89DF8B3"
 				type: "item"
@@ -204,9 +200,9 @@
 		}
 		{
 			x: 8.0d
-			y: 3.0d
+			y: 8.0d
 			id: "59C7A0ADA5804D40"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "create:propeller"
@@ -224,7 +220,7 @@
 		}
 		{
 			x: 8.0d
-			y: 6.0d
+			y: 11.0d
 			id: "3F1C3FC33E75350F"
 			shape: "square"
 			size: 1.0d
@@ -243,15 +239,16 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 6.0d
+			x: 3.0d
+			y: 2.0d
 			id: "51B23D363AF1C93E"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:millstone"
 			}
-			dependencies: ["1791DD4DCDFE3BED"]
+			optional: true
+			dependencies: ["0A09F9DE68C46E2D"]
 			tasks: [{
 				id: "63334ED63E286447"
 				type: "item"
@@ -263,15 +260,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.0d
-			y: 6.0d
+			x: -4.0d
+			y: 7.0d
 			id: "07714859DC5F0D5E"
 			shape: "square"
 			size: 1.0d
 			icon: {
 				id: "create:crushed_raw_iron"
 			}
-			dependencies: ["51B23D363AF1C93E"]
+			dependencies: ["1791DD4DCDFE3BED"]
 			tasks: [{
 				id: "3E8C3258549AD2D0"
 				type: "item"
@@ -283,8 +280,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 8.0d
+			x: 2.0d
+			y: 11.0d
 			id: "04696F917DE35D77"
 			shape: "hexagon"
 			size: 1.5d
@@ -306,8 +303,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 11.0d
+			x: 2.0d
+			y: 15.0d
 			id: "6A54C26B4C23681E"
 			shape: "hexagon"
 			size: 2.0d
@@ -341,8 +338,8 @@
 			}]
 		}
 		{
-			x: 8.0d
-			y: 11.0d
+			x: 7.0d
+			y: 15.0d
 			id: "2DE20396CE4B36C4"
 			shape: "circle"
 			size: 1.0d

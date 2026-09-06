@@ -12,17 +12,17 @@ chapter:
     id: productivemetalworks:black_foundry_controller
   default_quest_shape: square
   title:
-    en_us: From Bronze to Iron
-    ko_kr: 청동에서 철까지
+    ko_kr: 불에서 첫 철까지
+    en_us: Fire to First Iron
   description:
-    ko_kr: 가열·연료·배출·주조를 갖춘 작은 제련소를 세웁니다. 청동 네 개에서 시작해 첫 기계에 쓸 철을 만드세요.
-    en_us: Build a small foundry with heat, fuel, drainage and casting. Four bronze ingots lead to the iron for your first machines.
+    ko_kr: 제련소를 조립하고 필요한 금속을 주조하세요. 청동 합금과 수동 분쇄는 별도로 배울 수 있습니다.
+    en_us: Build the foundry and cast the metals you need. Bronze alloying and hand crushing are independent lessons.
   quests:
   - key: recognize_furnace_boundary
     position:
     - -6
     - -5
-    shape: hexagon
+    shape: circle
     size: 2.0
     icon:
       id: minecraft:furnace
@@ -31,13 +31,11 @@ chapter:
       ko_kr: 화로로는 부족하다
     description:
       en_us:
-      - Furnaces and blast furnaces turn only raw copper, tin, and lead into one ingot per raw ore. Iron, gold, silver, and zinc must be melted in a foundry.
-      - A blast furnace works faster, but it handles the same three metals.
-      - The first workshop needs heat, fuel, a molten-metal outlet and casting. Prepare the component branches and bring them together at the first foundry. The grand factory building can wait.
+      - Copper, tin and lead can be smelted in a furnace; geological iron, gold, silver and zinc need foundry melting and casting. Metals acquired from loot or trades are also usable.
+      - Cast iron for machinery or try bronze alloying. The two projects below share a foundry and molds; bronze is not an ingredient for iron.
       ko_kr:
-      - 화로와 용광로는 구리, 주석, 납만 원석 1개당 주괴 1개로 만들 수 있습니다. 철, 금, 은, 아연은 제련소에서 녹여야 합니다.
-      - 용광로는 더 빠르지만 다룰 수 있는 금속은 같습니다.
-      - 첫 작업장은 가열, 연료 공급, 녹은 금속의 배출과 주조가 모두 필요합니다. 가운데 부품들을 준비한 뒤 첫 제련소에서 합치세요. 아직 거대한 건물은 필요 없습니다.
+      - 구리·주석·납은 화로에서 제련하지만 철·금·은·아연의 광물은 제련소에서 녹여 주조합니다. 전리품과 거래로 얻은 금속도 사용할 수 있습니다.
+      - 철부터 주조해 기계를 만들거나 청동 합금을 배워 보세요. 화면 아래의 두 작업은 같은 제련소와 주형을 공유하며, 청동이 철의 재료인 것은 아닙니다.
     tasks:
     - key: understood
       type: checkmark
@@ -46,6 +44,10 @@ chapter:
         ko_kr: '읽음: 첫 금속의 가공 경로'
         en_us: 'Read: the first metalworking routes'
     rewards: []
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: make_fire_clay
     position:
     - -3
@@ -60,8 +62,7 @@ chapter:
       - Combine clay balls and sand to make fire clay. You will use it for the foundry walls and your first disposable molds.
       ko_kr:
       - 점토 덩이와 모래를 섞어 내화 점토를 만드세요. 제련소 외벽과 첫 소모성 주형에 공통으로 쓰이는 재료입니다.
-    dependencies:
-    - quest: recognize_furnace_boundary
+    dependencies: []
     tasks:
     - key: fire_clay
       type: item
@@ -130,7 +131,7 @@ chapter:
           id: productivemetalworks:black_foundry_controller
           count: 1
     rewards: []
-    shape: circle
+    shape: square
     size: 0.85
   - key: craft_heating_coil
     position:
@@ -158,7 +159,7 @@ chapter:
           id: productivemetalworks:liquid_heating_coil
           count: 1
     rewards: []
-    shape: circle
+    shape: square
     size: 0.85
   - key: craft_fuel_tank
     position:
@@ -192,7 +193,7 @@ chapter:
           id: minecraft:lava_bucket
           count: 1
     rewards: []
-    shape: circle
+    shape: square
     size: 0.85
   - key: craft_drain_and_tap
     position:
@@ -226,7 +227,7 @@ chapter:
           id: productivemetalworks:foundry_tap
           count: 1
     rewards: []
-    shape: circle
+    shape: square
     size: 0.85
   - key: craft_casting_table
     position:
@@ -254,7 +255,7 @@ chapter:
           id: productivemetalworks:casting_table
           count: 1
     rewards: []
-    shape: circle
+    shape: square
     size: 0.85
   - key: operate_first_foundry
     position:
@@ -320,7 +321,7 @@ chapter:
   - key: cast_first_bronze
     position:
     - 3
-    - 6
+    - 11
     icon:
       id: alltheores:bronze_ingot
     title:
@@ -335,7 +336,17 @@ chapter:
       - 한 번에 주괴 하나씩 붓고 식은 결과물을 주조대에서 꺼내세요.
     dependencies:
     - quest: operate_first_foundry
+      control_points:
+      - - -4
+        - 8
+      - - -2
+        - 11
     - quest: stamp_consumable_mold
+      control_points:
+      - - 10
+        - 8
+      - - 8
+        - 11
     tasks:
     - key: bronze_ingots
       type: item
@@ -355,8 +366,12 @@ chapter:
           id: minecraft:bread
           count: 1
         count: 4
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: hammer_iron_to_dust
     position:
     - -3
@@ -375,13 +390,7 @@ chapter:
       ko_kr:
       - 철 원석을 그대로 녹이면 주괴 반 개분인 45 mB만 남습니다. 철 원석과 AllTheOres 광물 망치를 조합해 철 가루를 만드세요. 가루 하나는 주괴 한 개분인 90 mB가 됩니다.
       - 망치는 한 번에 사라지지 않고 내구도가 소모됩니다.
-    dependencies:
-    - quest: recognize_furnace_boundary
-      control_points:
-      - - -8
-        - -4
-      - - -8
-        - 6
+    dependencies: []
     tasks:
     - key: iron_dust
       type: item
@@ -390,12 +399,16 @@ chapter:
           id: alltheores:iron_dust
           count: 1
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: cast_create_entry_iron
     position:
-    - 0
-    - 9
+    - 3
+    - 7
     shape: hexagon
     size: 1.6
     icon:
@@ -404,17 +417,16 @@ chapter:
       en_us: Cast the First Iron
       ko_kr: 첫 철괴 주조
     description:
-      en_us:
-      - 'Put the full process together: hammer raw iron into dust, melt it, shape fresh molds, and cast thirteen iron ingots.'
-      - Nine ingots are for the first mechanical press. The other four become iron sheets for the washing fan's propeller.
-      - The foundry is not here just to make another pile of thirteen. These ingots buy the machines that take over the hand hammer’s next shift. Keep the casting workshop in service.
       ko_kr:
-      - 철 원석을 망치로 가루로 만들고, 가루를 녹이고, 새 주형을 찍어 철괴 13개를 주조하세요.
-      - 철괴 9개는 첫 압착기에 사용합니다. 나머지 4개는 세척용 선풍기의 프로펠러에 필요한 철 판이 됩니다.
-      - 열세 개를 더 쌓기 위한 제련소가 아닙니다. 이 철로 손망치의 다음 교대를 맡을 기계를 만들 차례입니다. 주조 작업장은 이후에도 계속 사용합니다.
+      - 제련소에서 철을 주조하세요. 원석은 주괴 반 개, 망치로 만든 가루는 한 개 분량으로 녹습니다. 손이 더 드는 가루 경로와 원석을 더 쓰는 경로 중 지금의 사정에 맞게 고르세요.
+      - 철 13개는 Create 압착기의 철 블록과 선풍기 프로펠러용 판 네 장을 준비하는 예산입니다. 청동을 먼저 만들 필요는 없습니다. 기계화는 같은 광산에서 더 많은 금속을 얻는 다음 투자입니다.
+      en_us:
+      - Cast iron in the foundry. Raw iron melts to half an ingot; hammered dust melts to one. Choose between spending more handwork and spending more ore.
+      - Thirteen iron covers the Create press’s iron block and four sheets for a fan propeller. Bronze need not come first. Mechanization is the next investment in getting more metal
+        from the same mine.
     dependencies:
-    - quest: cast_first_bronze
-    - quest: hammer_iron_to_dust
+    - quest: operate_first_foundry
+    - quest: stamp_consumable_mold
     tasks:
     - key: iron_ingots
       type: item
@@ -424,3 +436,6 @@ chapter:
           id: minecraft:iron_ingot
           count: 1
     rewards: []
+  fields:
+    progression_mode: flexible
+external_quests: {}

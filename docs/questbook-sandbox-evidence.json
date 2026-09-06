@@ -1,0 +1,457 @@
+{
+  "schema_version": 1,
+  "review_date": "2026-09-06",
+  "pack_version": "0.2.0-rc3",
+  "baseline_commit": "4c55afa5d3d70bb822cec855a65cfccd1dcfcf33",
+  "scope": "Main questbook sandbox progression; no recipe, mod artifact, world-generation or metallurgy contract changes; protected chapters preserved.",
+  "pack_files": [
+    {
+      "path": "stacks/1.21.1/pack/pack.toml",
+      "sha256": "07a0f2fac0ad77dbf2e3097a913755cd4fa667adf6a0e4cc2eb83a4096ea0253",
+      "bytes": 283
+    },
+    {
+      "path": "stacks/1.21.1/pack/index.toml",
+      "sha256": "00b700ca1584d95f6571369d08ab72c2c4b1561c3fb908a0d2a74fbcd6eea5cd",
+      "bytes": 52997
+    },
+    {
+      "path": "stacks/1.21.1/pack/config/bcc-common.toml",
+      "sha256": "fb0d34abf2586b62760589c5cfdb6057d05e78f167e01bd4490944eea55c7b12",
+      "bytes": 394
+    }
+  ],
+  "authored_sources": {
+    "sources/ftbquests/campaign-designs/campaign_briefing.yaml": "5e74580098c1691ba7259fd398e4be2a5db84edfffaaf0a821533a1a8d5ef56e",
+    "sources/ftbquests/campaign-designs/digital_chemistry.yaml": "7a1a5c235e1c52f1181f8e5a96bbf3949bfdcdff16c921c8b5cd2f1a772c7f7f",
+    "sources/ftbquests/campaign-designs/freight_network.yaml": "2f10ca334b929059f1d0fd367b7af576daac602a7068af4886374ee8b76c21b3",
+    "sources/ftbquests/campaign-designs/nuclear_operations.yaml": "c2536d13d2504c1d59ba39b3a5874d01a26df6b63e11f0d33663dadcff19db3a",
+    "sources/ftbquests/campaign-designs/planetary_logistics.yaml": "75c9ee42017413317c2289a203a3349bb58ac59fd94bd40ba6045778501b2d92",
+    "sources/ftbquests/campaign-designs/space_expedition.yaml": "9977c4375c65106d66c15feb69ffc11f7b42cf3f9da6c0b34c11dca6e891dca3",
+    "sources/ftbquests/campaign-designs/steel_and_power.yaml": "be943c98fe68b7e9b45ff17ae7979993e9611917e5b1a6405d01896110bf28c2",
+    "sources/ftbquests/chapters/bounty_hunter.yaml": "e5ab7d6fd15b2658fd14cfae298abfc06e4bd04f90032f259b8141422fed80f5",
+    "sources/ftbquests/chapters/campaign_briefing.yaml": "43afb49ed0c12fb6d71cf3d03d14b30c795acea900405f3174da7a2821b64887",
+    "sources/ftbquests/chapters/create_ore_beneficiation.yaml": "2e16591f42084baf93cbd3d15a56fc2135379a753c6a93b43036cbea68a207da",
+    "sources/ftbquests/chapters/digital_chemistry.yaml": "d8333296acf312b263c3ea7edf296348cbbfa85e1158f503bfd7835b6d87911f",
+    "sources/ftbquests/chapters/freight_network.yaml": "8246bef6124e9e7c738ef0a91cff34dec2d3d529c856e01a033cd03c91c19308",
+    "sources/ftbquests/chapters/manual_metallurgy.yaml": "476c57d2eee451b50527ac3b7d078a0dea7da62681c2c094a3a326d1c46e2dc1",
+    "sources/ftbquests/chapters/nuclear_operations.yaml": "a5e833ced716e2d473ac08e9c2b7272b86cfb8ee98701fe1d04548d57e53070b",
+    "sources/ftbquests/chapters/planetary_logistics.yaml": "8e9c1344849874636dcb403468106fb1e5965bb5b5ab2e1d0137c87457e0371f",
+    "sources/ftbquests/chapters/space_expedition.yaml": "97777c3c0a9e565c24ff8d34bd7d784a6fb2cf80eabf703e3f89f83db4c9ab4c",
+    "sources/ftbquests/chapters/steel_and_power.yaml": "3be219c2332465dbfb613c224b347ec30a8bc9cb8255c91f42a9eb41ee30edb8",
+    "sources/ftbquests/chapters/twilight_expedition.yaml": "ec527bdfc338c0ba77fbc156f800aa1c7124373471f5d72ad028cfa1084622bb",
+    "sources/ftbquests/dependency-evidence.yaml": "2151908ac3ea848145ffb6e60d025513ca288f0ef7ba19561e68bc467d7d8fdf",
+    "sources/ftbquests/designs/bounty_hunter.yaml": "b043fcbc2f2ba0532479f061c4c8b1609d7be4945f77bc3926f78098a8efc6be",
+    "sources/ftbquests/designs/create_ore_beneficiation.yaml": "c0814c0ea6e7aee88ac426c9ab716ebd7e9550e21dc13d511d82048de4c6dc92",
+    "sources/ftbquests/designs/manual_metallurgy.yaml": "925453d027f8aaa5fe17f2c9fd2025bbba2781eec5d409938243b8894cb400d9",
+    "sources/ftbquests/designs/twilight_expedition.yaml": "6dc9ecce2b3771f5636bf36dfb31e59e4f44402c5ad8579094ce0dc57a7537f9"
+  },
+  "installed_quest_files": {
+    "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+    "chapters/00_campaign_briefing.snbt": "64f620b4f3e1dcbe7a133ced1db74a222fa9c3e9c5c8ce1e65f904e42073e126",
+    "chapters/01_manual_metallurgy.snbt": "26cc174d1b463f57994d5895c3980c6f541ee781d20c488fec28d63d63daf5c2",
+    "chapters/02_create_ore_beneficiation.snbt": "54b3b0741c077c3854021cfaaa7342e9a05fa6f99f926ba853c424768f5ca82a",
+    "chapters/03_steel_and_power.snbt": "e43286b6fb75c62c32402e8d17b27e2e3375716659f1da9bf5a612e50d13a75a",
+    "chapters/04_freight_network.snbt": "2fe62298167da8246e0520a9afa59903bdce56f36bb36d8868ccb0660d8d818f",
+    "chapters/05_digital_chemistry.snbt": "8343d3dbe9b314a1f0e2b3e7583d7797afee848a481c5c844113f344a8f2652f",
+    "chapters/06_nuclear_operations.snbt": "ad1d64216cab4bbea0718f6c15e5cfc183966fcd72d363c23b7b1e2c909e2379",
+    "chapters/07_space_expedition.snbt": "6f633c64b3ab1ab713f17d3eeca4d9af3b254063cc44fc112a0f0c032130434d",
+    "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+    "chapters/09_planetary_logistics.snbt": "4dce2db43327ea9b11d26964436d3daa8ea76afba60f29bfa563348fff59b69e",
+    "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+    "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+    "lang/en_us.snbt": "bf558325b42260a73ddd8411ddbe11574a215de6409b3334348b06f561419c4c",
+    "lang/ko_kr.snbt": "fcbfb0a01a013cdd637b2041544c68699a16a1c7daa24696da7c15e5fd7d0823"
+  },
+  "distribution": {
+    "path": ".cache/questbook-sandbox/retn0-1.21.1-0.2.0-rc3.mrpack",
+    "sha256": "d14dc82b475780c5b5f6fc2e7bceeae614430bd8e3a36b7551faccfbd217eccd",
+    "bytes": 457612425
+  },
+  "integrity": {
+    "parsed_files": 15,
+    "chapters": 11,
+    "quests": 205,
+    "tasks": 317,
+    "rewards": 145,
+    "roots": 45,
+    "max_depth": 15,
+    "runtime_unloadable_ids": 0,
+    "runtime_orphaned_titles": 0,
+    "intended_dependencies": 185,
+    "runtime_loadable_dependencies": 185,
+    "runtime_predicted_roots": 45,
+    "edges": 185,
+    "leaves": 95,
+    "checkmark_only_quests": 18,
+    "checkmark_only_ratio": 0.08780487804878048,
+    "observable_quests": 187,
+    "observable_quest_ratio": 0.9121951219512195,
+    "tasks_per_quest": 1.5463414634146342
+  },
+  "protection": {
+    "workbench_source_files_match": 15,
+    "preserved_quest_ids": 205,
+    "protected_locale_entries": {
+      "en_us": 201,
+      "ko_kr": 201
+    },
+    "protected_chapters_byte_identical": true,
+    "recipes_mods_metallurgy_unchanged": true
+  },
+  "campaign_validation": {
+    "campaign_quests": 71,
+    "explained_dependencies": 106,
+    "player_route_checks": 13,
+    "external_references": 30,
+    "runtime_resource_checks": 149,
+    "runtime_recipe_handoffs": 9
+  },
+  "persistent_ids": {
+    "quests_retained": 205,
+    "retired_tasks": [
+      "treated wood inside coke oven objective",
+      "mandatory replenishment inside first engine objective"
+    ],
+    "new_tasks": [
+      "inscriber inside processor workshop"
+    ],
+    "processor_type_tasks": "Existing three IDs retained; now optional tasks. Completed player state is not reset."
+  },
+  "tests": {
+    "quest_compiler": 39,
+    "quest_design": 17,
+    "project": 43,
+    "workbench": 74,
+    "result": "passed",
+    "additional_checks": [
+      "pack content and metadata",
+      "typed SNBT roundtrip for 15 files",
+      "mrpack archive integrity",
+      "Compose lint",
+      "Workbench changed Python lint",
+      "Workbench JavaScript syntax",
+      "git diff whitespace"
+    ]
+  },
+  "server": {
+    "clean_project": "minecraft-server-check-3692979",
+    "fresh_install": "passed",
+    "normal_shutdown": "passed",
+    "same_data_restart": "passed",
+    "final_disposable_state": "stopped normally; exit 0",
+    "clean_quest_equivalence": {
+      "runtime_equivalent": true,
+      "profile": "2101.1.33",
+      "locales": [
+        "en_us",
+        "ko_kr"
+      ],
+      "chapter_count": 11,
+      "quest_count": 205,
+      "task_count": 317,
+      "reward_count": 145,
+      "root_count": 45,
+      "max_depth": 15,
+      "edges": 185,
+      "leaves": 95,
+      "checkmark_only_quests": 18,
+      "checkmark_only_ratio": 0.08780487804878048,
+      "observable_quests": 187,
+      "observable_quest_ratio": 0.9121951219512195,
+      "tasks_per_quest": 1.5463414634146342
+    },
+    "development": "healthy rc3 after normal shutdown and restart",
+    "development_quest_equivalence": {
+      "runtime_equivalent": true,
+      "profile": "2101.1.33",
+      "locales": [
+        "en_us",
+        "ko_kr"
+      ],
+      "chapter_count": 11,
+      "quest_count": 205,
+      "task_count": 317,
+      "reward_count": 145,
+      "root_count": 45,
+      "max_depth": 15,
+      "edges": 185,
+      "leaves": 95,
+      "checkmark_only_quests": 18,
+      "checkmark_only_ratio": 0.08780487804878048,
+      "observable_quests": 187,
+      "observable_quest_ratio": 0.9121951219512195,
+      "tasks_per_quest": 1.5463414634146342
+    },
+    "earlier_attempts": "First clean comparison exposed native caption boolean bytes and default link size; corrected comparator and reran full final cycle. First development audit caught an older connection error; fresh execution log passed the unchanged strict audit."
+  },
+  "workbench": {
+    "revision": "a7dba9ca59f22ff3938f5b04fedd5f78cf55b5c6",
+    "url": "http://127.0.0.1:52829/",
+    "data": {
+      "path": "../modpack-workbench/.local/current-quest-review/quest-data.json",
+      "sha256": "260149d0b43fe84e52f5e1d93622c2d20881e03b4aa502e10746b0f1ccb48f13",
+      "bytes": 11903335
+    },
+    "parser_sha256": "5765846528b4ddcfa5e68a2faddb7bccb7bece42c832644dbbfe2980e6b998f3",
+    "exact_source_hash_matches": 15,
+    "browser_interactions": {
+      "linkNavigations": 38,
+      "locales": 2,
+      "nodeSelections": 410
+    },
+    "native_links": 19,
+    "native_captions": 9,
+    "console_errors_observed": 0
+  },
+  "references": {
+    "CABIN": {
+      "commit": "10bf2d88cc072851ebe45acaf5a56c879a601bb8",
+      "chapters": 13,
+      "quests": 486
+    },
+    "StaTech Industry": {
+      "commit": "45057014b17f0bf884511f842e7dfdd051c94c4a",
+      "chapters": 14,
+      "quests": 1389
+    },
+    "ATM10": {
+      "commit": "2aa4377517a1c55b87790566e564ec08e3a8b96f",
+      "chapters": 65,
+      "quests": 4770
+    }
+  },
+  "visual_review": {
+    "application": "Existing Modpack Workbench",
+    "viewport": [
+      1600,
+      1000
+    ],
+    "locales": [
+      "ko_kr",
+      "en_us"
+    ],
+    "chapter_overviews": 22,
+    "main_working_views": 18,
+    "side_by_side_comparisons": 11,
+    "preview_and_diagnostics": 2,
+    "capture_directory": "../modpack-workbench/qa",
+    "captures_sha256": {
+      "sandbox-ko_kr-0-overview.png": "64a642e0a85fb75d4af9f4715e39cfda35cdfe5d729a0ddd03350ae36a62e574",
+      "sandbox-ko_kr-0-working.png": "785384cfe516b82b3627a73e47a463da19c8b2e74a584958a9b5cf5ee60714ef",
+      "sandbox-ko_kr-1-overview.png": "c4e715c83fcda1415ddbca1cbaae109683ad31984b50d4941b79ee44d87911c6",
+      "sandbox-ko_kr-1-working.png": "b03c9c731c308cae8012c2bad591471ab05e972f2dfc3f477cf34dbdfbb11279",
+      "sandbox-ko_kr-2-overview.png": "17403f6e9bec40e40fb439442ea80314cef3636f2d2dea1732831e85c5cfbfab",
+      "sandbox-ko_kr-2-working.png": "109492bd8694cba6688388bb9953e8c609d91ccead8fcdc49e752c6ab1a6c1cc",
+      "sandbox-ko_kr-3-overview.png": "a66ea658f67c1d1c454fc6141e85fae32fed47e669ed0b93c8bbb441c66e7f53",
+      "sandbox-ko_kr-3-working.png": "3c7b78c670ef6123656f5b4a0aabea15b8974a3891c499984c282e04591f09f7",
+      "sandbox-ko_kr-4-overview.png": "dee990d468d0c2877297b350d5e09c62fe450fbe1850d4c581c0cd14196c5508",
+      "sandbox-ko_kr-4-working.png": "42dc2ab5bd67c2a07287917c551e1e3cc9cada78185f20c007c18a4c54b79abd",
+      "sandbox-ko_kr-5-overview.png": "91f5f0026629e16bb8620436a432ed9a3175f96c6d1df50bbe11aa7d81f53166",
+      "sandbox-ko_kr-5-working.png": "d0a2cb8ccf4f7ac628a529ecaea4ea39349c8ee4591bd8c9c6172cf2f8554fd1",
+      "sandbox-ko_kr-6-overview.png": "cf4af7cd32cc99312325de59a6d712a566f36c725b0d68193eefe3bed0dcfae5",
+      "sandbox-ko_kr-6-working.png": "63ede6f7e5f14b29de75feefcede5d47141e38fc486e078d18045a5f7fd92282",
+      "sandbox-ko_kr-7-overview.png": "b1e5dcb40ea448a32437886538f903b696336e3f2f6c7f17e29a3fa426d13f77",
+      "sandbox-ko_kr-7-working.png": "eaa646507d207a2e12a66968eb6461755c0b38d5fb8c7818ffb0bdf8b1bb646a",
+      "sandbox-ko_kr-8-overview.png": "b76bb1020ec23ea6aa08dafc27b1d4dcc007657fde20b5d8c83e86efbb3d833b",
+      "sandbox-ko_kr-8-working.png": "c4e6b70be649d0952809d9f362b4eb1f80a08fc182517bab19d044332acaa6f9",
+      "sandbox-ko_kr-9-overview.png": "d0ce16b96d39b914437cb4f9427e68f7a5a187980ce5c548e641ed55458dc6f6",
+      "sandbox-ko_kr-10-overview.png": "b90ee4c13f68431c757aabcea56cb37bfd30ff8f3942684b7e04d5b864695232",
+      "sandbox-en_us-0-overview.png": "577e44296bdab8d48c733878d9f22dd4c19a9a1a3e7c914ab8e14c0f885a641f",
+      "sandbox-en_us-0-working.png": "139b64f9956844f853a320a8d6bc38a5752536a109ebbdcc179cc088167497a4",
+      "sandbox-en_us-1-overview.png": "7247d4463aa396f591a98de5eb81373618011bc857be8025e8a0b1bdd3d91367",
+      "sandbox-en_us-1-working.png": "c9cd299b75d1f488f2637e4cbe451f60f68b66e20c722423e7c52cd906fdd676",
+      "sandbox-en_us-2-overview.png": "ad1fff1f8a1aaa70853ea12211ff12d5826755ac91ebfebbee6d25f641e9fa58",
+      "sandbox-en_us-2-working.png": "ab630481ff375590274ca77bcdc856ac08d53bfd49ef38db7ba84ffd647488cf",
+      "sandbox-en_us-3-overview.png": "31d5b4de231e00ab991c3a8dcde32edcbe45ccc7930e2e86f7907297323bbce9",
+      "sandbox-en_us-3-working.png": "aa4c8d8b3d8fd874ebbc28f1a7a281ba2f435f28cbe1ed7a36481b4877858181",
+      "sandbox-en_us-4-overview.png": "895a4e4d914569372f1628b66a03e7b32189108f04fa13f03ce10a5190ad2589",
+      "sandbox-en_us-4-working.png": "c962d39aff609fcf1e268389cf8138d2dbc5dc255dac83048235ee15a57602f1",
+      "sandbox-en_us-5-overview.png": "7232f13cb787f3ad4679453d3754df08d60ac3a9fd340c238b089bc6a5ee1b83",
+      "sandbox-en_us-5-working.png": "031f51cff3a12f0a13e23fc32cb197ad6b345778c296fcc087ea28866c1f9ce7",
+      "sandbox-en_us-6-overview.png": "0ace69a9dacd1b25fa28e3d89e2541a50897f936a50ce7ee4681cfa7bc7a5d7e",
+      "sandbox-en_us-6-working.png": "e4d561afd25fc6ea0be6a4c93be1d8e0d6105c54908d3fc2771a9d852c9b023d",
+      "sandbox-en_us-7-overview.png": "55d845ce735b75699f6cad4809d7872fb1f40d3677548fe5fc6bd3677a1d17d9",
+      "sandbox-en_us-7-working.png": "a07e52d023d91e3bf442024496e5603494f2ce87fd89be8275120082c9c5693f",
+      "sandbox-en_us-8-overview.png": "843d7dedf69818cc590c8b231010da39e41702c7897281c29064e3131eb8502a",
+      "sandbox-en_us-8-working.png": "1d46ce081637a0140f1b51d6ae17c09c3d303aca180036929bfe41af2a410184",
+      "sandbox-en_us-9-overview.png": "138d7935967321f86c9f73a68ecf82f9d8c693dcd99731796b03be9254bdca9e",
+      "sandbox-en_us-10-overview.png": "bf167aeed67b05a6ab6add414b4ba1eb6d395e0c97f62e41caabe72a0f7a1cdb",
+      "sandbox-final-comparison-0.png": "5cd9cb305cd63cbbeb039d6590094c7505b4ff3eab35f617fcccc4ff4b7bf61e",
+      "sandbox-final-comparison-1.png": "4dfd36102c6aba5a2fc6ae580abde6e346dbb7b938a822ddd8c40ea31c07563b",
+      "sandbox-final-comparison-2.png": "ac07c46e62de4f0f50e7fe032783564f0ea3332e9fc430a69307a18113dff4d8",
+      "sandbox-final-comparison-3.png": "ad03a6bb669bb3b863eb2194b45b98bf947a421cb689054839f2d5aa390fd3f7",
+      "sandbox-final-comparison-4.png": "36611a9b30989f54c42c954bf2e005e1fd2039a50c601a683b6d4abb3a32476f",
+      "sandbox-final-comparison-5.png": "d531abb20fb4acdba8e285042d8bb204669536352ee8b53017545e855da0189c",
+      "sandbox-final-comparison-6.png": "eaacd2ecf02ce229abc57af92eb303fc7d7043bf203891df4d8b1d1101b876ae",
+      "sandbox-final-comparison-7.png": "74a53abe689b00649ed60e67012341a3a57c70caca0bc7e26401c17d9bf90112",
+      "sandbox-final-comparison-8.png": "52ce4af8e93d169fc9e7882be492400aa8137f4cdcc49d015fbe6564ca9e453d",
+      "sandbox-final-comparison-9.png": "84565615a8bfb12c5c488ef146a9c3c93dad1925bfb842103806e347a225094d",
+      "sandbox-final-comparison-10.png": "4ad436d837f7a9c52310cd29f06ea5e58d26efe364e23e9a179f048a47af2fe2",
+      "sandbox-final-preview.png": "cf8358872a20371b476aac9f4792ad6250a73493d484c5220ef4c6e26e2ea43c",
+      "sandbox-final-diagnostics.png": "d47db8aaf1b7f19d1479aa8f1b7333dd4ffde8888acb3d9016b81e74c6e7e218"
+    },
+    "chapter_diagnostic_counts": {
+      "00_campaign_briefing.snbt": {
+        "asset": 10
+      },
+      "01_manual_metallurgy.snbt": {
+        "asset": 11
+      },
+      "02_create_ore_beneficiation.snbt": {
+        "asset": 5
+      },
+      "03_steel_and_power.snbt": {
+        "asset": 6
+      },
+      "04_freight_network.snbt": {
+        "asset": 6
+      },
+      "05_digital_chemistry.snbt": {
+        "external": 3,
+        "asset": 2
+      },
+      "06_nuclear_operations.snbt": {
+        "external": 3
+      },
+      "07_space_expedition.snbt": {
+        "asset": 15,
+        "external": 5
+      },
+      "09_planetary_logistics.snbt": {
+        "external": 4,
+        "asset": 9
+      },
+      "08_twilight_expedition.snbt": {
+        "overlap": 18,
+        "crossing": 47,
+        "through-node": 45
+      },
+      "10_bounty_hunter.snbt": {
+        "asset": 7
+      }
+    },
+    "limitations": [
+      "Web rendering; no native Minecraft client parity claim",
+      "Missing atlas icons, web fonts and incomplete custom 3D/rich-text rendering",
+      "Lock states are simulated, not live player state",
+      "Protected chapter geometry remains unchanged"
+    ],
+    "manual_review": "All chapter overviews, main working views and all reference comparisons inspected; final processor objective reviewed in both locales. Findings and repairs recorded in questbook-sandbox.md."
+  },
+  "exact_mechanics_inputs": [
+    {
+      "path": "stacks/1.21.1/server/data/mods/ImmersiveEngineering-1.21.1-12.4.2-194.jar",
+      "sha256": "45942985a4a4aebf265b8e22a0c54a96208637471f36f2532ff5d4911322debc",
+      "bytes": 14232121
+    },
+    {
+      "path": "stacks/1.21.1/server/data/mods/ftb-quests-neoforge-2101.1.33.jar",
+      "sha256": "e2e87e3ff029c09412f5e6484eff96a14c9ad6e026bc8872dff2a9fbef11ec9f",
+      "bytes": 1606588
+    },
+    {
+      "path": "stacks/1.21.1/server/data/mods/stellaris-1.21-neoforge-1.4.25.jar",
+      "sha256": "ef858a5718f1e1011944e830601b6049d4d66d87f6aa7ee66ba2d4981692efdd",
+      "bytes": 9307248
+    },
+    {
+      "path": ".cache/campaign/rc-graph/graph-chemical.json",
+      "sha256": "cbc7ce0176409e56f3a5264763d3ad928042af629463ab50cb032080e4b792be",
+      "bytes": 19533401
+    },
+    {
+      "path": ".cache/campaign/rc-runtime/workbench-manifest.json",
+      "sha256": "e1e8f3f22b1370ba7a3fa9da4669b6a274ab5f62de23bf298e685d30d05a8e5e",
+      "bytes": 592
+    }
+  ],
+  "logs_and_observations": [
+    {
+      "path": ".cache/questbook-sandbox/pack.log",
+      "sha256": "af646812c268571e53f7ee59ba4ac67488f8aa850fc5125a823eb66da586f2e4",
+      "bytes": 103
+    },
+    {
+      "path": ".cache/questbook-sandbox/content.log",
+      "sha256": "661963e24337cd6182080c3762b4eaeb670b94bfe120b85e58400c3928ba415a",
+      "bytes": 120
+    },
+    {
+      "path": ".cache/questbook-sandbox/export.log",
+      "sha256": "8330bb6fa3bf1a27c55743a2efb3160864444b95d6719359fb20d26b436b8dbb",
+      "bytes": 11184
+    },
+    {
+      "path": ".cache/questbook-sandbox/export-validation.log",
+      "sha256": "acd8d0c0360f6ea087357d3bc8deb371949df90cb70e075860d556e78094fa94",
+      "bytes": 111
+    },
+    {
+      "path": ".cache/questbook-sandbox/project-tests.log",
+      "sha256": "11d04f56885c67bea96c37f01a483de9f9130fac00ce1e2690fae0542e426ebd",
+      "bytes": 7966
+    },
+    {
+      "path": ".cache/questbook-sandbox/roundtrip.log",
+      "sha256": "bab2a031582f32d23157d5c6e70e88224904be7a6ca89b359f0ed40ceaddfb81",
+      "bytes": 49
+    },
+    {
+      "path": ".cache/questbook-sandbox/fresh-server-final.log",
+      "sha256": "aca24fe4813f3508b1b6b6364f9b936984e1e0245b7d20f3d409b46af409c4da",
+      "bytes": 3701
+    },
+    {
+      "path": ".cache/questbook-sandbox/development-server-final.log",
+      "sha256": "3f5f4ab71b69fe1279d47bad03fb9fd088fd6991abfa45d46baca6d248d10c60",
+      "bytes": 2776
+    },
+    {
+      "path": ".cache/questbook-sandbox/final-stop.log",
+      "sha256": "080df0987c96789c5110f639cc83ef9ae3289d14e71b10ee08b61550038e7d42",
+      "bytes": 107
+    },
+    {
+      "path": ".cache/questbook-sandbox/browser-functional.json",
+      "sha256": "2b5d797beaeddb46a8bec3abbb8bdef12446d6dd6367aa52021487d3bd036a3f",
+      "bytes": 69
+    },
+    {
+      "path": ".cache/questbook-sandbox/browser-diagnostics.json",
+      "sha256": "ba0755d93fba9d89d2e30af1a93aef85a566170c11c2f78842f0528e0fad68c7",
+      "bytes": 59313
+    },
+    {
+      "path": ".cache/questbook-sandbox/protection.json",
+      "sha256": "aee01948dd08255fe47dce9ab1a88f1281ff0814f6d8fbd4a6bfbd9e0a36d0ef",
+      "bytes": 233
+    },
+    {
+      "path": ".cache/questbook-sandbox/fuel-bytecode.txt",
+      "sha256": "5b75172deeb12b3c86218a1bf143faa126e6d30165c7c7d57b52b6b36927321d",
+      "bytes": 5361
+    },
+    {
+      "path": ".cache/questbook-sandbox/rocket-bytecode.txt",
+      "sha256": "06c2bdc0cd58a6e22ae4e30bfd220e057a4572b676d3364e24998c30e9a994a1",
+      "bytes": 111941
+    },
+    {
+      "path": ".cache/questbook-sandbox/quest-bytecode.txt",
+      "sha256": "bacd75304e839ec220c609420b85444bf64ad57cdbb4af3084c51084a215eebe",
+      "bytes": 215042
+    },
+    {
+      "path": ".cache/questbook-sandbox/quest-link-bytecode.txt",
+      "sha256": "bd3e586344ba0eeb735e9b8c59ba3b58ac10fe03d45028ba6e287606fa6caad7",
+      "bytes": 25575
+    },
+    {
+      "path": ".cache/questbook-sandbox/chapter-image.txt",
+      "sha256": "a0c30e46132f53bb210255347c7948d59636c5273e55c70b61dd037bf34afc0d",
+      "bytes": 75418
+    }
+  ],
+  "evidence_boundary": "Automated and visual evidence does not establish fun, comprehension, CABIN-relative quality or difficulty, pacing, fatigue, target playtime or multiplayer social behavior. Concrete playtest hypotheses are recorded in questbook-sandbox.md."
+}

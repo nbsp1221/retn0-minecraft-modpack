@@ -8,16 +8,18 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
+	progression_mode: "flexible"
 	quests: [
 		{
 			x: -6.0d
 			y: -5.0d
 			id: "059E401899D0BEC9"
-			shape: "hexagon"
+			shape: "circle"
 			size: 2.0d
 			icon: {
 				id: "minecraft:furnace"
 			}
+			optional: true
 			tasks: [{
 				id: "794A93E718942ADD"
 				type: "checkmark"
@@ -33,7 +35,6 @@
 			icon: {
 				id: "productivemetalworks:fire_clay"
 			}
-			dependencies: ["059E401899D0BEC9"]
 			tasks: [{
 				id: "56844624596100B0"
 				type: "item"
@@ -78,7 +79,7 @@
 			x: -6.0d
 			y: 0.0d
 			id: "115ED305431A2646"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "productivemetalworks:black_foundry_controller"
@@ -99,7 +100,7 @@
 			x: -3.0d
 			y: 0.0d
 			id: "48FF2E8B8B7519C2"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "productivemetalworks:liquid_heating_coil"
@@ -120,7 +121,7 @@
 			x: 0.0d
 			y: 0.0d
 			id: "58309E8E561A9EF6"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "productivemetalworks:black_foundry_tank"
@@ -151,7 +152,7 @@
 			x: 3.0d
 			y: 0.0d
 			id: "6F888B73A871E762"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "productivemetalworks:black_foundry_drain"
@@ -182,7 +183,7 @@
 			x: 6.0d
 			y: 0.0d
 			id: "63983961B1281D1D"
-			shape: "circle"
+			shape: "square"
 			size: 0.85d
 			icon: {
 				id: "productivemetalworks:casting_table"
@@ -244,17 +245,32 @@
 		}
 		{
 			x: 3.0d
-			y: 6.0d
+			y: 11.0d
 			id: "515FFEF6EB2E04DE"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "alltheores:bronze_ingot"
 			}
+			optional: true
 			dependencies: [
 				"1607222F164057EE"
 				"7BFC14E2147A0A25"
 			]
+			dep_control_pts: {
+				1607222F164057EE: [
+					-4.0d
+					8.0d
+					-2.0d
+					11.0d
+				]
+				7BFC14E2147A0A25: [
+					10.0d
+					8.0d
+					8.0d
+					11.0d
+				]
+			}
 			tasks: [{
 				id: "6844E61209F029AF"
 				type: "item"
@@ -278,20 +294,12 @@
 			x: -3.0d
 			y: 6.0d
 			id: "35F3929CF1ECE1D5"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "alltheores:copper_ore_hammer"
 			}
-			dependencies: ["059E401899D0BEC9"]
-			dep_control_pts: {
-				059E401899D0BEC9: [
-					-8.0d
-					-4.0d
-					-8.0d
-					6.0d
-				]
-			}
+			optional: true
 			hide_dependency_lines: false
 			tasks: [{
 				id: "77ADDA943D70F30A"
@@ -304,8 +312,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 9.0d
+			x: 3.0d
+			y: 7.0d
 			id: "433DDC33D2847B02"
 			shape: "hexagon"
 			size: 1.6d
@@ -313,8 +321,8 @@
 				id: "minecraft:iron_ingot"
 			}
 			dependencies: [
-				"515FFEF6EB2E04DE"
-				"35F3929CF1ECE1D5"
+				"1607222F164057EE"
+				"7BFC14E2147A0A25"
 			]
 			tasks: [{
 				id: "7CD0322427DA7C72"

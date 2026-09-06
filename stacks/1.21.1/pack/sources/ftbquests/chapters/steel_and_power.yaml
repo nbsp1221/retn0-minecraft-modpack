@@ -3,8 +3,7 @@ namespace: retn0-minecraft-modpack
 locales:
 - ko_kr
 - en_us
-external_quests:
-  create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
+external_quests: {}
 chapter:
   key: steel_and_power
   filename: 03_steel_and_power
@@ -14,7 +13,7 @@ chapter:
     id: immersiveengineering:heavy_engineering
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
     ko_kr: 열과 강철, 그리고 전선
     en_us: Heat, Steel and Wires
@@ -33,13 +32,13 @@ chapter:
       id: alltheores:steel_ingot
     description:
       ko_kr:
-      - 이제 철을 한 번 만드는 데서, 강철 부품과 전기를 계속 공급하는 일로 넘어갑니다. 위쪽은 황동 가공, 아래쪽은 코크스와 전력입니다. 두 작업장은 마지막 금속 프레스에서 만납니다.
-      - 첫 코크스가 나오는 동안 황동 설비를 준비하세요. 기존 선광·주조선은 철과 비철금속을 계속 보내야 합니다. 기다림을 없애지는 못해도, 기다리는 동안 할 일은 바꿀 수 있습니다.
+      - 강철 부품, 황동 장치, 전기를 만드는 세 작업장이 열려 있습니다. 선광선을 늘리기 전에 시작해도 됩니다. 지금 부족한 산출물부터 고르세요.
+      - 코크스가 구워지는 동안 황동 혼합기를 만들거나 물레와 발전기를 연결할 수 있습니다. 아래의 종합 가동은 공장을 연결해 보는 선택 과제이며 다음 기술의 허가증이 아닙니다.
       en_us:
-      - The next works must keep supplying steel components and electricity. Brass machining runs across the upper lane; coke and power run below it. The workshops meet at the metal press.
-      - Start the coke oven, then prepare brass equipment while the first batch cooks. Keep the ore line and foundry supplying iron and non-ferrous metals. You cannot remove every wait, but you can choose what happens during it.
-    dependencies:
-    - quest: create_ore_beneficiation.operate_beneficiation_line
+      - Steel parts, brass machinery and electricity are three open projects. You can start before expanding the ore line. Choose the output your factory currently lacks.
+      - While coke cooks, build a brass mixer or connect a water wheel to a dynamo. The integration project below is a chance to join the workshops; later technology does not wait for
+        its completion.
+    dependencies: []
     tasks:
     - key: commission
       type: checkmark
@@ -47,12 +46,16 @@ chapter:
         ko_kr: '읽음: 제철소의 공급 계획'
         en_us: 'Read: the steelworks supply plan'
     rewards: []
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: heated_brass
     position:
     - -4
-    - -5
+    - -4
     title:
       ko_kr: 합금에 열을 더하다
       en_us: Heat for the Alloy
@@ -65,8 +68,7 @@ chapter:
       en_us:
       - Use a heated mixer over a blaze burner to alloy copper and zinc into brass. Check the current alloy recipe in EMI and feed ingots from your foundry.
       - Brass leads to filtering, precise logistics and chemical-machine housings. The old factory has another customer.
-    dependencies:
-    - quest: works_order
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -81,7 +83,7 @@ chapter:
   - key: controlled_transfer
     position:
     - 0
-    - -5
+    - -8
     title:
       ko_kr: 필요한 만큼만
       en_us: Only What Is Needed
@@ -110,12 +112,16 @@ chapter:
         ko_kr: '직접 확인: 필요한 만큼만'
         en_us: 'Confirm: Only What Is Needed'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: assembly
     position:
     - 4
-    - -5
+    - -4
     title:
       ko_kr: 가공품이 한 바퀴
       en_us: A Part Makes the Rounds
@@ -129,7 +135,7 @@ chapter:
       - Use deployers with belts or mechanical arms to make precision mechanisms repeatedly. The finished parts can be used for rotation speed controllers.
       - Separate recirculating workpieces from finished parts and failed outputs. These parts support rotation-speed control and workshop expansion.
     dependencies:
-    - quest: controlled_transfer
+    - quest: heated_brass
     tasks:
     - key: part_1
       type: item
@@ -162,21 +168,13 @@ chapter:
       en_us:
       - Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote.
       - Drain creosote for treated wood. A full fluid tank also stops coke production.
-    dependencies:
-    - quest: works_order
+    dependencies: []
     tasks:
     - key: part_1
       type: item
       fields:
         item:
           id: immersiveengineering:coal_coke
-          count: 1
-        count: 1
-    - key: part_2
-      type: item
-      fields:
-        item:
-          id: immersiveengineering:treated_wood_horizontal
           count: 1
         count: 1
     - key: commission
@@ -198,13 +196,12 @@ chapter:
       id: immersiveengineering:blastbrick
     description:
       ko_kr:
-      - 고로 벽돌 27개로 3×3×3 고로를 만들고 망치로 완성하세요. 기존 철괴를 코크스로 제철해 강철과 슬래그를 확보하세요.
-      - 첫 고로는 수동 장입 설비입니다. 개량 고로와 전기 아크로로 확장할 때도 같은 코크스·철 공급망을 활용합니다.
+      - IE 고로에 철과 숯 또는 코크스를 공급해 강철을 만드세요. 숯으로 먼저 시작할 수 있고, 코크스는 한 개로 더 오래 연소합니다.
+      - 고로의 강철과 슬래그 출구를 비워 두세요. 코크스 공장은 연료 효율과 크레오소트가 필요할 때 함께 키우는 사업입니다.
       en_us:
-      - Form a 3×3×3 blast furnace from 27 blast bricks with the hammer. Process your existing iron ingots with coke to obtain steel and slag.
-      - The first furnace is manually loaded. Its coke and iron supply remains useful when you expand to an improved furnace or electric arc furnace.
-    dependencies:
-    - quest: coke_oven
+      - Feed iron and charcoal or coke into the IE blast furnace to make steel. Charcoal can bootstrap production; one coke burns longer.
+      - Keep the steel and slag outputs clear. Expand coke production when its fuel efficiency and creosote have a customer.
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -289,8 +286,12 @@ chapter:
         ko_kr: '직접 확인: 회전에서 전류로'
         en_us: 'Confirm: From Rotation to Current'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 전력·부산물 사업
+      en_us: Optional power/by-product project
   - key: distribution
     position:
     - 4
@@ -323,8 +324,12 @@ chapter:
         ko_kr: '직접 확인: 전선의 끝까지'
         en_us: 'Confirm: To the End of the Wire'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 전력·부산물 사업
+      en_us: Optional power/by-product project
   - key: metal_press
     position:
     - 8
@@ -338,12 +343,13 @@ chapter:
       ko_kr:
       - 엔지니어 설명서대로 금속 프레스를 만들고 판 금형을 장착하세요. 강철괴를 공급해 강철판이 출력되도록 전력과 컨베이어를 연결하세요.
       - 강철판은 기계 부품과 로켓 날개의 반복 입력입니다. 이 공정은 전기와 물류를 함께 요구합니다.
+      - 전력은 이미 쓰는 호환 FE 공급원을 연결해도 됩니다. 이 챕터의 IE 물레·전선 사업을 따로 완료할 필요는 없습니다.
       en_us:
       - Build the metal press from the Engineer’s Manual and fit the plate mold. Connect power and conveyors so steel ingots emerge as steel plates.
       - Steel plates are a recurring input for machine components and rocket fins. This process needs both power and logistics.
+      - An existing compatible FE source is valid. The separate IE waterwheel and wire project need not be completed first.
     dependencies:
     - quest: steel_components
-    - quest: distribution
     tasks:
     - key: part_1
       type: item
@@ -363,7 +369,7 @@ chapter:
   - key: improved_steel
     position:
     - 8
-    - -2
+    - 8
     title:
       ko_kr: 고로를 자동 장입으로
       en_us: Automate Furnace Charging
@@ -392,8 +398,12 @@ chapter:
         ko_kr: '직접 확인: 고로를 자동 장입으로'
         en_us: 'Confirm: Automate Furnace Charging'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: works_online
     position:
     - 12
@@ -405,20 +415,14 @@ chapter:
       id: immersiveengineering:heavy_engineering
     description:
       ko_kr:
-      - 선광·주조, 황동, 자동 장입 제철과 금속 프레스를 함께 운전하세요. 강철 부품을 생산하면서 축전기가 계속 줄기만 하지는 않는지 확인하세요.
-      - 여기서 철도와 디지털·화학으로 갈라집니다. 둘 다 최종 원정의 기반이며, 팀은 병행하고 혼자는 한쪽씩 완성할 수 있습니다.
+      - 강철 부품과 황동 장치를 한 주문에 공급하고 금속 프레스를 가동해 보세요. 부족했던 재료 하나를 정해 반복 공급하거나 저장 여유를 늘리세요.
+      - 개량 고로와 자동 투입은 강철 수요가 커질 때 투자해도 늦지 않습니다. 작동하는 작은 제철소도 다음 공장의 공급자가 될 수 있습니다.
       en_us:
-      - Run ore preparation, casting, brass, automated steelmaking and the metal press together. Produce steel components and check that stored energy is not draining indefinitely.
-      - The campaign now branches into railways and digital chemistry. Both support the final expedition; a team can work in parallel and a solo player can complete one at a time.
+      - Supply steel components and brass equipment for one order, then run the metal press. Pick one material that ran short and improve its repeated supply or buffer.
+      - Invest in the improved furnace and automatic charging when steel demand grows. A working small steelworks can supply the next factory too.
     dependencies:
     - quest: assembly
-      control_points:
-      - - 10
-        - -5
-      - - 12
-        - -4
     - quest: metal_press
-    - quest: improved_steel
     tasks:
     - key: commission
       type: checkmark
@@ -436,8 +440,12 @@ chapter:
           id: create:builders_tea
           count: 1
         count: 2
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: creosote_workshop
     position:
     - -4
@@ -447,7 +455,7 @@ chapter:
       en_us: A Job for Creosote
     icon:
       id: immersiveengineering:treated_wood_horizontal
-    shape: square
+    shape: circle
     size: 1.0
     description:
       ko_kr:
@@ -467,9 +475,13 @@ chapter:
           count: 1
         count: 8
     rewards: []
+    optional: true
+    subtitle:
+      ko_kr: 선택 전력·부산물 사업
+      en_us: Optional power/by-product project
   - key: stock_control
     position:
-    - 0
+    - 4
     - -8
     title:
       ko_kr: 가득 차면 쉬어도 된다
@@ -484,9 +496,10 @@ chapter:
       - 연속 생산과 무한 생산은 다릅니다. 특히 바닥에 아이템을 떨어뜨리는 공정은 넘친 뒤 치우기보다 넘치기 전에 멈추는 편이 낫습니다. 임계값은 한 번의 주문량과 저장 공간에 맞춰 정하세요.
       en_us:
       - 'Optional workshop improvement: read an output store with a stockpile switch, pause its supply when stock is sufficient, and resume when it falls.'
-      - Continuous supply need not mean endless production. Processes that drop items onto the floor especially benefit from stopping before overflow. Choose thresholds around a useful order size and your available storage.
+      - Continuous supply need not mean endless production. Processes that drop items onto the floor especially benefit from stopping before overflow. Choose thresholds around a useful
+        order size and your available storage.
     dependencies:
-    - quest: controlled_transfer
+    - quest: heated_brass
     tasks:
     - key: switch
       type: item
@@ -502,3 +515,6 @@ chapter:
         en_us: 'Confirm: stop and restart as stock rises and falls'
     rewards: []
     optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project

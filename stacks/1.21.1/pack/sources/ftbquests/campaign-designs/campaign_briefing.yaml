@@ -1,21 +1,32 @@
 schema_version: 1
 chapter: campaign_briefing
-entry: A new survival world.
-exit: Each completed works supplies the next. The large icons link to the actual projects in their chapters.
+entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
+exit: The upper row suggests an industrial route; lower rows show optional projects and destinations. Map icons are shortcuts, not additional completion requirements.
 external_quests:
-  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
   create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
-  steel_and_power.works_online: 16CEC8735E222895
   digital_chemistry.chemical_orders: 71279875EB66EA4B
-  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  digital_chemistry.polymer: 14E7FAE4FF2323A9
   freight_network.freight_service: 02C15580A6D6080D
-  space_expedition.rocket: 7BD9E0EEF7834684
-  space_expedition.moon_return: 064EB65704F22DB7
+  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
+  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  nuclear_operations.plutonium: 38ED192F96C385DC
   planetary_logistics.home: 1350F7AA52E6D25B
+  planetary_logistics.mars: 056FD772D4894196
+  planetary_logistics.mercury: 383E1ABAC9CACD64
+  planetary_logistics.venus: 27B5A34F2D1BB688
+  space_expedition.moon: 66C745A7B10FA166
+  space_expedition.rocket: 7BD9E0EEF7834684
+  steel_and_power.metal_press: 147780A85F09F9C3
 quests:
 - key: departure_brief
-  goal: A rocket is only the outward ticket. Build the supply network that leaves working depots on the Moon, Mars, Venus and Mercury, then brings the crew and their samples home. Iron from your first foundry still has a job on the last expedition.
-  purpose: The upper route runs from metalworking through electricity, chemistry and nuclear operations. Freight branches off after steel; both routes meet at the spacecraft works below. Click a large icon to visit that project. The map never asks you to rebuild a completed factory.
+  goal: Turn the first foundry’s metals into machinery, then let the workshops supply rockets and expedition stores. Develop the capability to explore the Moon, Mars, Venus and Mercury;
+    choose their order and where to stay for your fuel, equipment and purpose.
+  purpose: The upper row suggests metalworking, machinery, electricity and chemistry, nuclear fuel, then rockets. Unconnected map icons are navigation. Lines inside chapters represent
+    production, actual operation or essential learning; circular optional projects are not permits for other technology. Start a railway when you have a load to move. In space, returning,
+    building a base and continuing onward remain open together. A short lunar round trip is recommended, but returning first is not required to visit other planets. Item tasks detect
+    possession and dimension tasks detect arrival; items are not normally consumed. “Confirm” records a test you performed. The book cannot automatically verify connected pipes or sustained
+    operation. Shared team progress is also separate from each traveler’s oxygen. Alone, leave one process running while you work elsewhere. In a team, agree on the receiving store and
+    product first. Use EMI, Ponder and mod manuals when stuck. Before building another warehouse, check whether an outlet is blocked.
   prerequisites: []
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.

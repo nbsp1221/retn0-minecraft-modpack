@@ -1,5 +1,7 @@
 # Questbook refinement — 0.2.0-rc2
 
+Historical release record. The [rc3 sandbox questbook](questbook-sandbox.md) and [product contract](product-contract.md) supersede its prescribed railway, return and planet sequence. Its original validation numbers and hashes describe that earlier state.
+
 The nine industrial chapters now describe connected factory projects, repeatable production and a return journey supported by earlier infrastructure. The book contains 11 chapters, 205 quests, 318 tasks, 145 rewards and nine native FTB quest links. The count is an implementation result, not a design target.
 
 The large progression, all recipes, installed mods, world generation and the metallurgy process contract remain unchanged from `61aca67`. Twilight Forest and Bounty Hunter chapter files are byte-identical to that baseline; their Korean and English translations are unchanged. Existing quest keys and IDs are retained. The [rc1 implementation record](campaign-implementation.md) describes the unchanged physical recipe handoffs; its artifact hashes and server results belong to rc1.

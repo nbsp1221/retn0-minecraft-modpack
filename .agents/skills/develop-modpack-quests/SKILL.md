@@ -12,7 +12,7 @@ Create quest content that fulfills the product contract and accurately represent
 - Give required quests a useful player goal and a defensible role in learning, application, integration, exploration, or capability change. Avoid item catalogs and nodes justified only by installed content.
 - Preserve legitimate solution freedom unless learning one exact interaction is the point.
 - Represent the real completion state honestly. If FTB Quests can observe only a proxy, disclose the gap rather than silently weakening the goal.
-- Keep dependencies consistent with actual production, learning, or narrative relationships.
+- Keep dependencies consistent with actual production, new capabilities, essential learning, or verified game-mechanic prerequisites. Narrative and recommended order alone never justify mandatory dependencies.
 - Write natural Korean and English with equivalent material meaning. Use layout, icons, shapes, and lines to make the semantic relationships readable.
 - Treat fun, comprehension, pacing, and clarity as player-dependent hypotheses.
 

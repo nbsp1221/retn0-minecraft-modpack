@@ -3,8 +3,7 @@ namespace: retn0-minecraft-modpack
 locales:
 - ko_kr
 - en_us
-external_quests:
-  steel_and_power.works_online: 16CEC8735E222895
+external_quests: {}
 chapter:
   key: freight_network
   filename: 04_freight_network
@@ -14,18 +13,18 @@ chapter:
     id: immersiverailroading:item_rail
   default_quest_shape: square
   fields:
-    progression_mode: linear
+    progression_mode: flexible
   title:
-    ko_kr: 거점 사이를 잇는 철도
-    en_us: Freight between Settlements
+    ko_kr: 선택 사업 · 철도 물류
+    en_us: Optional Project · Rail Freight
   description:
-    ko_kr: Create 열차로 공장 내부를 연결하고 Immersive Railroading으로 떨어진 거점의 벌크 화물을 운송하세요.
-    en_us: Connect local production with Create trains and move bulk freight between settlements with Immersive Railroading.
+    ko_kr: 운반할 화물이 생기면 노선을 고르세요. 공장 셔틀과 대량 운송은 각각 완결되는 선택 사업입니다.
+    en_us: Choose a railway when there is a load to move. Factory shuttles and bulk trains are independently useful projects.
   quests:
   - key: route_survey
     position:
-    - -6
-    - 0
+    - -8
+    - -2
     title:
       ko_kr: 선로보다 먼저 목적지
       en_us: A Destination before a Track
@@ -33,13 +32,14 @@ chapter:
       id: minecraft:map
     description:
       ko_kr:
-      - 제철소와 광산·벌목장·화학 단지 중 실제 화물을 주고받을 두 거점을 정하세요. 거리 수치를 채우는 대신 상시 수요가 있는 노선을 고르세요.
-      - Create 열차는 공장과 가까운 지선을, Immersive Railroading은 거점 간 대량 운송을 맡깁니다. 두 시스템의 선로와 차량은 서로 호환되지 않습니다.
+      - 두 거점 사이에서 반복해서 운반하는 품목과 받는 창고를 정하세요. 자주 옮기는 일이 아직 없다면 이 사업은 미뤄 두어도 됩니다. 철도는 로켓 제작의 필수 조건이 아닙니다.
+      - 위쪽 Create 셔틀은 공장 안의 반복 운송을, 아래쪽 IR 열차는 큰 화물을 옮기는 별도 프로젝트입니다. 하나만 완성해도 충분히 쓸모가 있습니다. 배낭·파이프·다른 합법적인 운송 수단도 계속 사용할 수 있습니다.
       en_us:
-      - 'Choose two sites that will actually exchange freight: the steelworks and a mine, forestry site or chemical complex. Pick a recurring demand rather than an arbitrary distance.'
-      - Use Create trains for factory and local routes, and Immersive Railroading for bulk freight between sites. Their tracks and rolling stock are not interchangeable.
-    dependencies:
-    - quest: steel_and_power.works_online
+      - Choose a recurring load and a receiving store between two sites. If you do not yet have repeated hauling, leave this project for later. Railways are not a prerequisite for building
+        a rocket.
+      - The upper Create shuttle handles factory deliveries; the lower IR project handles bulk loads. Either can be useful on its own. Backpacks, pipes and other legitimate transport
+        remain available.
+    dependencies: []
     tasks:
     - key: commission
       type: checkmark
@@ -47,11 +47,15 @@ chapter:
         ko_kr: '직접 확인: 선로보다 먼저 목적지'
         en_us: 'Confirm: A Destination before a Track'
     rewards: []
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: local_train
     position:
-    - -2
+    - -4
     - -4
     title:
       ko_kr: 공장의 짧은 순환선
@@ -65,8 +69,7 @@ chapter:
       en_us:
       - Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
       - Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes.
-    dependencies:
-    - quest: route_survey
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -88,12 +91,16 @@ chapter:
         ko_kr: '직접 확인: 공장의 짧은 순환선'
         en_us: 'Confirm: The Factory Shuttle'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: rail_workshop
     position:
-    - -2
-    - 3
+    - -8
+    - 2
     title:
       ko_kr: 철도 공작소
       en_us: The Rail Workshop
@@ -104,10 +111,10 @@ chapter:
       - Immersive Railroading 매뉴얼과 대형 렌치를 준비하세요. 매뉴얼의 설비 미리보기로 주조 설비, 레일 롤러, 판 롤러와 증기 해머의 재료·배치를 확인하세요.
       - 차량 부품은 일반 조합식만으로 설명되지 않습니다. 먼저 기관차와 화차를 고르고 같은 궤간을 기준으로 설비와 부품 수요를 계산하세요.
       en_us:
-      - Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and the steam hammer.
+      - Prepare the Immersive Railroading manual and large wrench. Use the manual’s multiblock previews to inspect materials and layouts for casting, rail rolling, plate rolling and
+        the steam hammer.
       - Rolling-stock parts are not described by ordinary crafting alone. Choose a locomotive and freight car, then plan the workshop and parts around one matching gauge.
-    dependencies:
-    - quest: route_survey
+    dependencies: []
     tasks:
     - key: part_1
       type: item
@@ -124,12 +131,16 @@ chapter:
           count: 1
         count: 1
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: rolling_and_casting
     position:
+    - -4
     - 2
-    - 3
     title:
       ko_kr: 주조하고, 압연하고, 마무리하고
       en_us: Cast, Roll and Finish
@@ -165,12 +176,16 @@ chapter:
         ko_kr: '직접 확인: 주조하고, 압연하고, 마무리하고'
         en_us: 'Confirm: Cast, Roll and Finish'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: mainline
     position:
-    - 6
-    - 3
+    - 0
+    - 2
     title:
       ko_kr: 화물이 탈 길
       en_us: A Route for the Load
@@ -199,12 +214,16 @@ chapter:
         ko_kr: '직접 확인: 화물이 탈 길'
         en_us: 'Confirm: A Route for the Load'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: commission_train
     position:
-    - 10
-    - 3
+    - 4
+    - 2
     title:
       ko_kr: 기관차 혼자서는 배송이 안 된다
       en_us: A Locomotive Is Not a Delivery
@@ -233,12 +252,16 @@ chapter:
         ko_kr: '직접 확인: 기관차 혼자서는 배송이 안 된다'
         en_us: 'Confirm: A Locomotive Is Not a Delivery'
     rewards: []
-    shape: square
+    shape: circle
     size: 1.0
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: freight_service
     position:
-    - 14
-    - 0
+    - 8
+    - 2
     title:
       ko_kr: 이번 화물은 다음 공장의 재료
       en_us: This Load Builds the Next Factory
@@ -246,13 +269,12 @@ chapter:
       id: minecraft:chest
     description:
       ko_kr:
-      - IR 화차로 제철소와 다른 거점 사이에 실제 원료나 중간재를 운송하고 도착지 공정에 투입하세요. 돌아오는 편에는 부산물·연료·보급품처럼 필요한 화물을 실어 보세요.
-      - 출발·적재·도착·하역·생산까지 한 순환을 확인하세요. 이후 원정 보급품도 이 운송망에서 준비합니다. 자동 운전 여부는 선택이며 혼자 완수할 수 있어야 합니다.
+      - IR 열차에 실제로 필요한 원료나 건설 자재를 싣고 출발지에서 고객 창고까지 운송하세요. 내린 화물이 다음 제작에 쓰이는지 확인합니다.
+      - Create 셔틀을 함께 지을 필요는 없습니다. 고객이 생길 때 노선을 늘리고, 물건보다 빈 객차가 자주 온다면 배차 간격이나 화물 구성을 바꿔 보세요.
       en_us:
-      - Carry real feedstock or intermediates between the steelworks and another site in an IR freight car, then feed them into the receiving process. Try useful return freight such as by-products, fuel or supplies.
-      - Confirm a complete cycle of departure, loading, arrival, unloading and production. Prepare later expedition supplies through this network too. Automated driving is optional; the service must remain manageable alone.
+      - Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
+      - A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load.
     dependencies:
-    - quest: loading_depot
     - quest: commission_train
     tasks:
     - key: commission
@@ -271,25 +293,30 @@ chapter:
           id: minecraft:lantern
           count: 1
         count: 4
-    shape: hexagon
+    shape: circle
     size: 1.5
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: loading_depot
     position:
-    - 6
+    - 1
     - -4
     title:
       ko_kr: 기차보다 오래 일하는 역
       en_us: The Station Does the Work
     icon:
       id: create:portable_storage_interface
-    shape: square
+    shape: circle
     size: 1.0
     description:
       ko_kr:
       - Create 지선의 역에 공급 창고와 하역 창고를 분리하세요. 휴대용 저장고 인터페이스가 맞닿은 동안 품목이 올바른 창고로 이동하고, 대기 조건을 만족하면 열차가 출발해야 합니다.
       - 열차가 도착해도 공장이 굶는다면 선로보다 창고와 인터페이스를 보세요. 운송은 도착할 때가 아니라 재료가 다음 기계에 들어갈 때 끝납니다.
       en_us:
-      - Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave when its waiting condition is satisfied.
+      - Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave
+        when its waiting condition is satisfied.
       - If the train arrives but the factory still starves, inspect the stores and interfaces before the track. Delivery ends when material reaches the next machine.
     dependencies:
     - quest: local_train
@@ -307,10 +334,14 @@ chapter:
         ko_kr: '직접 확인: 지선의 적재·대기·하역'
         en_us: 'Confirm: loading, waiting and unloading on the branch line'
     rewards: []
+    optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
   - key: return_load
     position:
-    - 10
-    - 7
+    - 4
+    - 6
     title:
       ko_kr: 빈 화차에도 운임은 든다
       en_us: Make the Return Trip Count
@@ -335,3 +366,37 @@ chapter:
         en_us: 'Confirm: a return load is received and used'
     rewards: []
     optional: true
+    subtitle:
+      ko_kr: 선택 프로젝트
+      en_us: Optional project
+  images:
+  - key: shuttle
+    position:
+    - 0
+    - -6
+    size:
+    - 16
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 선택 A · 공장 셔틀
+      en_us: Choice A · factory shuttle
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: bulk
+    position:
+    - 0
+    - 0
+    size:
+    - 20
+    - 0.9
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 선택 B · 거점 간 대량 운송
+      en_us: Choice B · bulk freight
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true

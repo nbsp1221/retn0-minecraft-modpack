@@ -1,0 +1,43 @@
+"""Sandbox routes must survive chapter guidance and optional factory projects."""
+import importlib.util
+import unittest
+from pathlib import Path
+import yaml
+
+ROOT = Path(__file__).resolve().parents[1]
+spec = importlib.util.spec_from_file_location('campaign_routes', ROOT / 'scripts/validate-campaign.py')
+campaign = importlib.util.module_from_spec(spec)
+spec.loader.exec_module(campaign)
+
+class PlayerRoutesTest(unittest.TestCase):
+    def setUp(self):
+        self.docs = {p.stem: yaml.safe_load(p.read_text()) for p in (ROOT / 'stacks/1.21.1/pack/sources/ftbquests/chapters').glob('*.yaml')}
+
+    def quest(self, chapter, key):
+        return next(q for q in self.docs[chapter]['chapter']['quests'] if q['key'] == key)
+
+    def test_independent_industry_travel_and_homecoming(self):
+        campaign.validate_player_routes(self.docs)
+
+    def test_hidden_railway_gate_is_rejected(self):
+        self.quest('digital_chemistry', 'infusion')['dependencies'].append({'quest': 'freight_network.freight_service'})
+        with self.assertRaisesRegex(AssertionError, 'gates rocket'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_return_before_next_planet_is_rejected(self):
+        self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'space_expedition.moon_return'})
+        with self.assertRaisesRegex(AssertionError, 'itinerary gates'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_all_worlds_before_homecoming_is_rejected(self):
+        self.quest('planetary_logistics', 'home')['fields']['dependency_requirement'] = 'all_completed'
+        with self.assertRaisesRegex(AssertionError, 'any visited world'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_charcoal_route_is_not_a_coke_project(self):
+        self.quest('steel_and_power', 'blast_furnace')['dependencies'] = [{'quest': 'coke_oven'}]
+        with self.assertRaisesRegex(AssertionError, 'charcoal'):
+            campaign.validate_player_routes(self.docs)
+
+if __name__ == '__main__':
+    unittest.main()

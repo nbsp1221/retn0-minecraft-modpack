@@ -8,18 +8,18 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
-	progression_mode: "linear"
+	progression_mode: "flexible"
 	quests: [
 		{
-			x: -6.0d
-			y: 0.0d
+			x: -8.0d
+			y: -2.0d
 			id: "3A502881EDE92253"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "minecraft:map"
 			}
-			dependencies: ["16CEC8735E222895"]
+			optional: true
 			tasks: [{
 				id: "747E3AF49393D8EC"
 				type: "checkmark"
@@ -27,15 +27,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
+			x: -4.0d
 			y: -4.0d
 			id: "309F790619302F4D"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:track_station"
 			}
-			dependencies: ["3A502881EDE92253"]
+			optional: true
 			tasks: [
 				{
 					id: "2DE30497E7547E8E"
@@ -63,15 +63,15 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 3.0d
+			x: -8.0d
+			y: 2.0d
 			id: "15592EA4AB975EEA"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_manual"
 			}
-			dependencies: ["3A502881EDE92253"]
+			optional: true
 			tasks: [
 				{
 					id: "00CF1CB626810AA7"
@@ -95,14 +95,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 3.0d
+			x: -4.0d
+			y: 2.0d
 			id: "1928FF198912A249"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_cast_rail"
 			}
+			optional: true
 			dependencies: ["15592EA4AB975EEA"]
 			tasks: [
 				{
@@ -131,14 +132,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 3.0d
+			x: 0.0d
+			y: 2.0d
 			id: "3C3FFB0E387245E4"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_rail"
 			}
+			optional: true
 			dependencies: ["1928FF198912A249"]
 			tasks: [
 				{
@@ -158,14 +160,15 @@
 			rewards: [ ]
 		}
 		{
-			x: 10.0d
-			y: 3.0d
+			x: 4.0d
+			y: 2.0d
 			id: "5A878ABA38D47639"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_hook"
 			}
+			optional: true
 			dependencies: ["3C3FFB0E387245E4"]
 			tasks: [
 				{
@@ -185,18 +188,16 @@
 			rewards: [ ]
 		}
 		{
-			x: 14.0d
-			y: 0.0d
+			x: 8.0d
+			y: 2.0d
 			id: "02C15580A6D6080D"
-			shape: "hexagon"
+			shape: "circle"
 			size: 1.5d
 			icon: {
 				id: "minecraft:chest"
 			}
-			dependencies: [
-				"60675E4A60A147FD"
-				"5A878ABA38D47639"
-			]
+			optional: true
+			dependencies: ["5A878ABA38D47639"]
 			tasks: [{
 				id: "54F82ECA6FA827C1"
 				type: "checkmark"
@@ -212,14 +213,15 @@
 			}]
 		}
 		{
-			x: 6.0d
+			x: 1.0d
 			y: -4.0d
 			id: "60675E4A60A147FD"
-			shape: "square"
+			shape: "circle"
 			size: 1.0d
 			icon: {
 				id: "create:portable_storage_interface"
 			}
+			optional: true
 			dependencies: ["309F790619302F4D"]
 			tasks: [
 				{
@@ -239,8 +241,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 10.0d
-			y: 7.0d
+			x: 4.0d
+			y: 6.0d
 			id: "3EE8F275943B523D"
 			shape: "circle"
 			size: 1.0d
@@ -254,6 +256,32 @@
 				type: "checkmark"
 			}]
 			rewards: [ ]
+		}
+	]
+	images: [
+		{
+			x: 0.0d
+			y: -6.0d
+			width: 16.0d
+			height: 0.9d
+			rotation: 0.0d
+			id: "6229DC4CC06B2BB1"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: 0.0d
+			y: 0.0d
+			width: 20.0d
+			height: 0.9d
+			rotation: 0.0d
+			id: "399B7571CC1E90E9"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
 		}
 	]
 }

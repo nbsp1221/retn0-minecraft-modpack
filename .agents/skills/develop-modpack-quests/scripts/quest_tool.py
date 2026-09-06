@@ -1394,6 +1394,14 @@ def runtime_contract_signature(root: Path, locales: list[str]) -> dict[str, Any]
         chapter = load_snbt(path)
         chapter.setdefault("images", snbt.List())
         chapter.setdefault("quest_links", snbt.List())
+        for image in chapter["images"]:
+            # ChapterImage.putBoolean saves these as NBT bytes, not SNBT bools.
+            for field in ("text_on_image", "text_shadow"):
+                if isinstance(image.get(field), snbt.Bool):
+                    image[field] = snbt.Byte(int(image[field]))
+        for link in chapter["quest_links"]:
+            # QuestLink writes size only when != 1 and reads absence as 1.
+            link.setdefault("size", snbt.Double(1))
         for quest in chapter.get("quests", []):
             quest.setdefault("rewards", snbt.List())
             for reward in quest.get("rewards", []):

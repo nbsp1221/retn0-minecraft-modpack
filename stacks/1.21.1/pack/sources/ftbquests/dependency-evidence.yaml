@@ -1,0 +1,195 @@
+schema_version: 1
+status: Current implementation evidence; not an immutable future design template.
+basis:
+  metallurgy: sources/progression/metallurgy.yaml and exact generated recipes
+  industry: Exact rc2 installed artifacts and matching runtime graph; recipes and mod artifacts unchanged in rc3
+  travel: Stellaris 1.4.25 RocketEntity.canGoTo, FuelType, TankUpgrade and data/stellaris/planets; no quest/visit-history predicate
+  quests: FTB Quests 2101.1.33 DependencyRequirement.ONE_COMPLETED and linear dimension-task gating
+dependencies:
+  nuclear_operations.fuel_chemistry:
+    digital_chemistry.infusion: Oxidizer construction uses infused alloys and basic circuits from the infusion workshop.
+  nuclear_operations.acid_plant:
+    digital_chemistry.water_and_gases: The demonstrated acid route uses oxygen/water chemistry; the chemical infuser casing consumes calculation processors.
+    digital_chemistry.processor_workshop: The demonstrated acid route uses oxygen/water chemistry; the chemical infuser casing consumes calculation processors.
+  nuclear_operations.fluoride_feed:
+    acid_plant: The dissolution process consumes sulfuric acid to make hydrogen fluoride.
+  nuclear_operations.fuel_blending:
+    fuel_chemistry: Uranium oxide and hydrogen fluoride are the two UF6 reactants.
+    fluoride_feed: Uranium oxide and hydrogen fluoride are the two UF6 reactants.
+  nuclear_operations.fissile_fuel:
+    fuel_blending: The centrifuge consumes uranium hexafluoride.
+  nuclear_operations.scram:
+    cooling: 'Essential safety learning: test the stop control on the cooling and waste-equipped reactor before fuel is burned.'
+    waste_system: 'Essential safety learning: test the stop control on the cooling and waste-equipped reactor before fuel is burned.'
+  nuclear_operations.first_burn:
+    scram: Actual fuel is needed for a burn; the tested stop/cooling/waste path is essential learning because failures cause damage/radiation.
+    fissile_fuel: Actual fuel is needed for a burn; the tested stop/cooling/waste path is essential learning because failures cause damage/radiation.
+  nuclear_operations.turbine:
+    first_burn: The demonstrated heat-recovery project uses steam from fission operation; it is optional for mission pellets.
+  nuclear_operations.plutonium:
+    first_burn: Fission produces the nuclear waste subsequently processed into plutonium and pellets.
+  nuclear_operations.polonium:
+    first_burn: Fission produces the nuclear waste used by the solar neutron activator.
+  nuclear_operations.nuclear_online:
+    turbine: The optional electrical-load integration project uses the operating turbine; it does not gate a spacecraft.
+  create_ore_beneficiation.fire_algal_brick:
+    make_algal_blend: Algal blend is the smelting input.
+  create_ore_beneficiation.make_andesite_alloy:
+    fire_algal_brick: The pack alloy recipe consumes algal brick.
+  create_ore_beneficiation.learn_rotational_parts:
+    make_andesite_alloy: Shafts and cogwheels use andesite alloy.
+  create_ore_beneficiation.make_andesite_casing:
+    make_andesite_alloy: Andesite casing consumes andesite alloy.
+  create_ore_beneficiation.build_water_wheel:
+    learn_rotational_parts: The taught water-wheel construction uses the shaft; this equipment choice has no required downstream consumers.
+  create_ore_beneficiation.prove_rotational_power:
+    learn_rotational_parts: 'Essential learning: demonstrate transmission on the shafts/cogs before operating a powered crushing process; any suitable source is allowed.'
+  create_ore_beneficiation.build_mechanical_press:
+    make_andesite_casing: Andesite casing is a press recipe input; optional equipment does not gate hand-made sheets.
+  create_ore_beneficiation.assemble_propeller:
+    press_iron_sheets: Four iron sheets are the propeller input, regardless of plate-making method.
+  create_ore_beneficiation.build_encased_fan:
+    assemble_propeller: The fan consumes the propeller.
+  create_ore_beneficiation.build_millstone:
+    make_andesite_casing: Andesite casing is a millstone recipe input; the optional millstone does not gate crushed ore from wheels.
+  create_ore_beneficiation.mill_raw_ore:
+    prove_rotational_power: Operating either taught crushing machine needs rotational power; the learning goal accepts either machine.
+  create_ore_beneficiation.wash_crushed_ore:
+    build_encased_fan: Fan washing needs the fan and crushed ore feed.
+    mill_raw_ore: Fan washing needs the fan and crushed ore feed.
+  create_ore_beneficiation.operate_beneficiation_line:
+    wash_crushed_ore: The integration goal uses the washed feed in the foundry.
+  create_ore_beneficiation.improve_crushing_throughput:
+    operate_beneficiation_line: This optional project improves throughput of the already operating ore line, rather than granting access to another era.
+  freight_network.rolling_and_casting:
+    rail_workshop: 'Essential learning: the IR manual/wrench teach assembling the IR manufacturing machines used in this optional workshop.'
+  freight_network.mainline:
+    rolling_and_casting: The railway consumes rail parts made by the rail workshop.
+  freight_network.commission_train:
+    mainline: The operating test needs a laid route for the train to traverse.
+  freight_network.freight_service:
+    commission_train: The delivery test uses the commissioned IR train and route; it does not require a Create train.
+  freight_network.loading_depot:
+    local_train: The optional automatic-loading project operates on the Create train/station introduced by the shuttle.
+  freight_network.return_load:
+    commission_train: The optional return-cargo test needs a working train; no return load is required without a customer.
+  steel_and_power.controlled_transfer:
+    heated_brass: Brass funnels consume brass; this logistics refinement has no mandatory downstream consumers.
+  steel_and_power.assembly:
+    heated_brass: The sequenced assembly uses brass-era deployers; a brass funnel itself is not required.
+  steel_and_power.steel_components:
+    blast_furnace: Steel components consume steel.
+  steel_and_power.generate:
+    creosote_workshop: The taught generating workshop includes an LV capacitor that uses treated wood.
+  steel_and_power.distribution:
+    generate: 'Essential learning: a live electrical source is needed to test the receiving end of the wire.'
+  steel_and_power.metal_press:
+    steel_components: The multiblock consumes steel engineering components and needs electricity to run; power-source alternatives remain game-valid.
+  steel_and_power.improved_steel:
+    steel_components: Reinforced blast bricks consume steel available from the steelmaking path; this capacity upgrade is optional.
+  steel_and_power.works_online:
+    assembly: The optional integration goal explicitly combines sequenced assembly output and powered pressing in one factory order.
+    metal_press: The optional integration goal explicitly combines sequenced assembly output and powered pressing in one factory order.
+  steel_and_power.creosote_workshop:
+    coke_oven: Coke production supplies creosote for treated wood; the workshop is not a prerequisite for producing steel.
+  steel_and_power.stock_control:
+    heated_brass: The stockpile switch recipe consumes brass; no prior funnel ownership is required.
+  manual_metallurgy.fire_refractory_bricks:
+    make_fire_clay: Fire clay is fired into the refractory brick used by these structures.
+  manual_metallurgy.craft_foundry_controller:
+    fire_refractory_bricks: The controller recipe consumes refractory brick.
+  manual_metallurgy.craft_heating_coil:
+    fire_refractory_bricks: The heating coil recipe consumes refractory brick.
+  manual_metallurgy.craft_fuel_tank:
+    fire_refractory_bricks: The tank is built from the refractory structure material.
+  manual_metallurgy.craft_drain_and_tap:
+    fire_refractory_bricks: The drain uses the refractory structure material.
+  manual_metallurgy.craft_casting_table:
+    fire_refractory_bricks: The casting table uses refractory brick.
+  manual_metallurgy.operate_first_foundry:
+    craft_foundry_controller: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+    craft_heating_coil: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+    craft_fuel_tank: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+    craft_drain_and_tap: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+    craft_casting_table: The demonstrated molten-metal path needs the controller, heat, fuel, drain/tap and receiving casting table; possession alone is not the operating test.
+  manual_metallurgy.stamp_consumable_mold:
+    craft_casting_table: The custom mold interaction takes place on the casting table.
+  manual_metallurgy.cast_first_bronze:
+    operate_first_foundry: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
+    stamp_consumable_mold: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
+  manual_metallurgy.cast_create_entry_iron:
+    operate_first_foundry: Iron must be melted in the working foundry and poured into the consumable mold. Bronze and dust are not mandatory inputs.
+    stamp_consumable_mold: Iron must be melted in the working foundry and poured into the consumable mold. Bronze and dust are not mandatory inputs.
+  planetary_logistics.mars:
+    space_expedition.rocket: A complete spacecraft supplies space travel. No Moon, Earth return, or other planet project is a prerequisite.
+  planetary_logistics.mars_materials:
+    mars: This optional Martian resource project follows a visit to its resource world.
+  planetary_logistics.venus:
+    space_expedition.rocket: A complete spacecraft supplies space travel. No Mars material or base is a prerequisite.
+  planetary_logistics.venus_materials:
+    venus: This optional Venusian sample/depot project follows a visit to its world.
+  planetary_logistics.mercury:
+    space_expedition.rocket: A complete spacecraft supplies space travel. Range is a per-leg fuel constraint with refueling alternatives, not a fixed planet order.
+  planetary_logistics.mercury_materials:
+    mercury: This optional solerium project follows a visit to Mercury; the energy bank may be used on any world.
+  planetary_logistics.home:
+    space_expedition.moon: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
+    mars: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
+    venus: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
+    mercury: ONE completed destination proves a prior off-world visit before the Earth dimension task can run. It does not require all four destinations or any base.
+  space_expedition.suit:
+    air_supply: The operating goal includes filling the chestplate through the taught oxygen supply, not just owning unfilled armor.
+  space_expedition.airframe:
+    steel_and_power.metal_press: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
+    nuclear_operations.plutonium: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
+    digital_chemistry.processor_workshop: The changed fin recipe uses the IE metal press; the changed nose recipe consumes plutonium pellets and an AE engineering processor.
+  space_expedition.engine:
+    digital_chemistry.polymer: The changed engine recipe consumes HDPE and ultimate control circuits.
+    digital_chemistry.advanced_controls: The changed engine recipe consumes HDPE and ultimate control circuits.
+  space_expedition.rocket:
+    mission_order: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
+    airframe: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
+    engine: The exact rocket-station assembly consumes the nose/fins and engine; the rocket station performs the assembly. Packing and railway projects are not ingredients.
+  space_expedition.moon:
+    rocket: A complete spacecraft supplies the actual space-travel capability; arrival has no other planet/return prerequisites.
+  space_expedition.moon_depot:
+    moon: This optional project is specifically a base on the Moon, so a lunar arrival precedes it.
+  space_expedition.desh_tank:
+    moon: The documented lunar mining project obtains desh for the larger tank. It has no required consumers and does not exclude tanks acquired by other legal means.
+  space_expedition.moon_return:
+    moon: A lunar visit distinguishes this return from starting on Earth. No lunar base or tank upgrade is required.
+  space_expedition.ground_rehearsal:
+    suit: The optional equipment rehearsal uses the filled suit.
+  space_expedition.fuel_reserve:
+    propellant: The optional replenishment test uses the refinery fuel already produced.
+  digital_chemistry.processor_workshop:
+    steel_and_power.blast_furnace: The changed inscriber recipe consumes steel; it does not consume the completed steelworks project.
+  digital_chemistry.first_network:
+    processor_workshop: The AE terminal and storage network use processors.
+  digital_chemistry.channels:
+    first_network: This optional expansion inspects channel use in an existing network; a controller does not gate the first autocrafting setup.
+  digital_chemistry.autocrafting:
+    first_network: The optional order project needs a working network to submit and receive a crafting job.
+  digital_chemistry.infusion:
+    steel_and_power.blast_furnace: The changed metallurgic infuser consumes steel and a brass casing; neither AE autocrafting nor the railway is required.
+    steel_and_power.heated_brass: The changed metallurgic infuser consumes steel and a brass casing; neither AE autocrafting nor the railway is required.
+  digital_chemistry.machine_platform:
+    infusion: These machines use infused alloys and a steel casing whose changed recipe consumes AE calculation processors. Processor production is distinct from a digital network.
+    processor_workshop: These machines use infused alloys and a steel casing whose changed recipe consumes AE calculation processors. Processor production is distinct from a digital network.
+  digital_chemistry.water_and_gases:
+    infusion: The electrolytic separator and core use infused alloys.
+  digital_chemistry.ethylene:
+    water_and_gases: The ethylene/substrate process needs hydrogen from water separation and bio fuel prepared with the crusher in the machine workshop.
+    machine_platform: The ethylene/substrate process needs hydrogen from water separation and bio fuel prepared with the crusher in the machine workshop.
+  digital_chemistry.polymer:
+    ethylene: The polymer path processes ethylene into HDPE.
+  digital_chemistry.advanced_controls:
+    machine_platform: Higher circuits use the infusion/enrichment alloy chain; they do not require AE orders.
+  digital_chemistry.chemical_orders:
+    autocrafting: The optional factory-order demonstration intentionally combines a working autocrafting system with repeatable polymer and control-circuit supply.
+    polymer: The optional factory-order demonstration intentionally combines a working autocrafting system with repeatable polymer and control-circuit supply.
+    advanced_controls: The optional factory-order demonstration intentionally combines a working autocrafting system with repeatable polymer and control-circuit supply.
+  digital_chemistry.order_trial:
+    autocrafting: A second order tests the already configured autocrafting operation.
+  digital_chemistry.separate_infusion:
+    infusion: Infusion stock management is a refinement of the operating infusion process.

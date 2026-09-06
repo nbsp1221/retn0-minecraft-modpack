@@ -1,23 +1,29 @@
 schema_version: 1
 chapter: nuclear_operations
-entry: Automated casings, chemical handling and a stable power grid.
+entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
 exit: Commission fuel production, cooling, waste treatment and generation together. Processed fission by-products supply spacecraft power materials.
 external_quests:
-  digital_chemistry.chemical_orders: 71279875EB66EA4B
+  digital_chemistry.infusion: 4DF325A67478754A
+  digital_chemistry.processor_workshop: 7C8D90EFC86C3C48
+  digital_chemistry.water_and_gases: 03D9BB9DFAC1A2D0
 quests:
 - key: fuel_chemistry
-  goal: The project is a power station with working fuel, coolant and waste systems. Enrich uranium ingots into yellow cake, then use a chemical oxidizer to produce uranium oxide.
-  purpose: The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer real fuel-manufacturing process while retaining its need for two supply streams.
+  goal: Enrich uranium ingots into yellow cake, then oxidize it into uranium oxide. This starts the fuel supply that will eventually provide the spacecraft’s mission power source.
+  purpose: The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer
+    real fuel-manufacturing process while retaining its need for two supply streams.
   prerequisites:
-  - digital_chemistry.chemical_orders
+  - digital_chemistry.infusion
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: acid_plant
-  goal: Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can supply vapor from water.
-  purpose: Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water and sulfur. A full acid tank is a reserve, not a production rate.
+  goal: Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can
+    supply vapor from water.
+  purpose: Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water
+    and sulfur. A full acid tank is a reserve, not a production rate.
   prerequisites:
-  - digital_chemistry.chemical_orders
+  - digital_chemistry.water_and_gases
+  - digital_chemistry.processor_workshop
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -49,21 +55,22 @@ quests:
 - key: cooling
   goal: Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
   purpose: Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
-  prerequisites:
-  - fissile_fuel
+  prerequisites: []
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: waste_system
-  goal: Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor.
-  purpose: Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal.
-  prerequisites:
-  - fissile_fuel
+  goal: Prepare a waste outlet from the reactor port through pressurized tubes into radioactive waste barrels. Do not dismantle radioactive pipes or barrels while they contain material;
+    check capacity and flow direction.
+  purpose: All four hazmat pieces are recommended for field work and are optional tasks. Remote operation and a sealed waste path are valid. A suit does not make dismantling contaminated
+    equipment safe.
+  prerequisites: []
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: scram
-  goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature.
+  goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high
+    temperature.
   purpose: Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
   prerequisites:
   - cooling
@@ -76,6 +83,7 @@ quests:
   purpose: You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
   prerequisites:
   - scram
+  - fissile_fuel
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -84,11 +92,12 @@ quests:
   purpose: Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems.
   prerequisites:
   - first_burn
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: plutonium
-  goal: Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage.
+  goal: Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear
+    waste also needs an outlet and storage.
   purpose: Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
   prerequisites:
   - first_burn
@@ -104,11 +113,11 @@ quests:
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
 - key: nuclear_online
-  goal: Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses.
-  purpose: Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials.
+  goal: Send turbine electricity to a real factory load and check coolant and steam circulation. Observe storage, turbine and reactor behavior when that load stops.
+  purpose: Plutonium production and power-station expansion serve different needs. Obtain mission pellets first and expand heat recovery later if you prefer. Even a small operation still
+    needs heat and waste handling.
   prerequisites:
   - turbine
-  - plutonium
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: Limited food, lighting or decorative commemoration.

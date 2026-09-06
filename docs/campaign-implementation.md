@@ -1,5 +1,7 @@
 # Industrial space campaign — 0.2.0-rc1
 
+Historical release record. The [rc3 sandbox questbook](questbook-sandbox.md) and [product contract](product-contract.md) supersede its prescribed railway, return and planet sequence. Its original validation numbers and hashes describe that earlier state.
+
 This is the historical rc1 implementation and validation snapshot. The [rc2 questbook refinement](questbook-refinement.md) records the current quest content and evidence.
 
 At rc1, the 1.21.1 NeoForge pack contained a continuous campaign from the approved foundry through reusable off-world outposts and Earth return. Seven new chapters add 60 quests in Korean and English; the full book contains 11 chapters and 194 quests. The existing foundry, beneficiation, Twilight Forest and Bounty Hunter chapter files retain their persistent IDs and content. No downloadable mod, world-generation setting or early-metallurgy process was changed.

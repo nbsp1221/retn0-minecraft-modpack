@@ -3,7 +3,7 @@
 
 Large runtime inputs remain outside Git. The ordinary content validator proves
 SNBT compilation and global graph integrity; this checks authored intent,
-cross-chapter identity, arrival order and the physical recipe handoffs.
+cross-chapter identity, legitimate player routes and physical recipe handoffs.
 """
 
 from __future__ import annotations
@@ -27,6 +27,59 @@ assert spec and spec.loader
 qt = importlib.util.module_from_spec(spec)
 sys.modules[spec.name] = qt
 spec.loader.exec_module(qt)
+
+
+def validate_player_routes(authored: dict) -> int:
+    """Prevent optional projects or a recommended itinerary becoming permits."""
+    quests = {
+        f"{chapter}.{quest['key']}": quest
+        for chapter, doc in authored.items()
+        for quest in doc["chapter"]["quests"]
+    }
+
+    def parents(name):
+        chapter = name.split(".")[0]
+        return [edge["quest"] if "." in edge["quest"] else f"{chapter}.{edge['quest']}"
+                for edge in quests[name].get("dependencies", [])]
+
+    def available(name, excluded):
+        if name in excluded:
+            return False
+        requirements = parents(name)
+        if not requirements:
+            return True
+        result = [available(parent, excluded) for parent in requirements]
+        mode = quests[name].get("fields", {}).get("dependency_requirement", "all_completed")
+        return any(result) if mode == "one_completed" else all(result)
+
+    railway = {name for name in quests if name.startswith("freight_network.")}
+    refinements = railway | {
+        "steel_and_power.works_online", "steel_and_power.improved_steel",
+        "digital_chemistry.channels", "digital_chemistry.autocrafting",
+        "digital_chemistry.chemical_orders", "nuclear_operations.turbine",
+        "nuclear_operations.nuclear_online", "space_expedition.fuel_reserve",
+    }
+    assert available("space_expedition.rocket", refinements), "optional industrial project gates rocket"
+    assert available("manual_metallurgy.cast_create_entry_iron", {
+        "manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust",
+    }), "bronze or hammer gates raw-iron casting"
+    assert available("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}), "coke gates legal charcoal steel"
+    assert available("create_ore_beneficiation.wash_crushed_ore", {
+        "create_ore_beneficiation.build_mechanical_press", "create_ore_beneficiation.build_millstone",
+        "create_ore_beneficiation.build_water_wheel",
+    }), "specific equipment gates legal plate/crushing/power alternatives"
+    destinations = ["space_expedition.moon", *[f"planetary_logistics.{planet}" for planet in ("mars", "venus", "mercury")]]
+    stays_and_returns = {name for name in quests if name.startswith(("space_expedition.", "planetary_logistics."))
+                         and name.endswith(("_materials", "_return", "_depot", "desh_tank", ".home"))}
+    for destination in destinations:
+        assert available(destination, (set(destinations) - {destination}) | stays_and_returns | refinements), f"itinerary gates {destination}"
+    assert available("space_expedition.moon_return", stays_and_returns - {"space_expedition.moon_return"}), "base or upgrade gates lunar return"
+    home = quests["planetary_logistics.home"]
+    assert home.get("fields", {}).get("dependency_requirement") == "one_completed", "homecoming must accept any visited world"
+    assert set(parents("planetary_logistics.home")) == set(destinations), "homecoming must require a prior off-world visit"
+    for destination in destinations:
+        assert available("planetary_logistics.home", set(destinations) - {destination}), f"homecoming rejects {destination} alone"
+    return 13
 
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
@@ -71,15 +124,27 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
     briefing = authored["campaign_briefing"]["chapter"]["quests"][0]
     assert "cannot automatically verify" in " ".join(briefing["description"]["en_us"])
 
-    # A locked return must not complete merely because the player starts on Earth.
+    # Dimension tasks require a prior visit, but file order is not an itinerary.
     for chapter, expected in {
         "space_expedition": ["stellaris:moon", "minecraft:overworld"],
         "planetary_logistics": ["stellaris:mars", "stellaris:venus", "stellaris:mercury", "minecraft:overworld"],
     }.items():
         document = authored[chapter]["chapter"]
-        assert document["fields"]["progression_mode"] == "linear", chapter
+        return_key = "moon_return" if chapter == "space_expedition" else "home"
+        return_quest = next(quest for quest in document["quests"] if quest["key"] == return_key)
+        assert return_quest["fields"]["progression_mode"] == "linear", chapter
         arrivals = [t["fields"]["dimension"] for q in document["quests"] for t in q["tasks"] if t["type"] == "dimension"]
-        assert arrivals == expected, chapter
+        assert sorted(arrivals) == sorted(expected), chapter
+
+    route_checks = validate_player_routes(authored)
+    reasons = yaml.safe_load((sources / "dependency-evidence.yaml").read_text())["dependencies"]
+    actual_edges = {
+        (f"{chapter}.{quest['key']}", edge["quest"])
+        for chapter, doc in authored.items() if chapter not in {"twilight_expedition", "bounty_hunter"}
+        for quest in doc["chapter"]["quests"] for edge in quest.get("dependencies", [])
+    }
+    recorded_edges = {(child, parent) for child, entries in reasons.items() for parent, reason in entries.items() if reason.strip()}
+    assert actual_edges == recorded_edges, "dependency reasons must cover exactly the implemented main graph"
 
     resource_checks = 0
     if runtime:
@@ -153,7 +218,7 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
         assert separator["ingredient"]["amount"] == 5
         assert {r["id"]: r["amount"] for r in separator["results"]} == {
             "stellaris:hydrogen": 10, "stellaris:oxygen": 5}
-    return {"campaign_quests": semantic_count, "external_references": sum(len(m.external_quests) for m in models.values()), "runtime_resource_checks": resource_checks, "runtime_recipe_handoffs": recipe_checks}
+    return {"campaign_quests": semantic_count, "explained_dependencies": len(actual_edges), "player_route_checks": route_checks, "external_references": sum(len(m.external_quests) for m in models.values()), "runtime_resource_checks": resource_checks, "runtime_recipe_handoffs": recipe_checks}
 
 
 if __name__ == "__main__":

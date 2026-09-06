@@ -1,15 +1,18 @@
 schema_version: 1
 chapter: digital_chemistry
-entry: A powered steelworks; freight can develop in parallel.
+entry: Start each project when its actual inputs and essential learning are available; chapter order is guidance.
 exit: Build a factory where AE2 manages production orders and Mekanism handles gases, liquids and materials. Nuclear fuel and rocket parts will share this factory.
 external_quests:
-  steel_and_power.works_online: 16CEC8735E222895
+  steel_and_power.blast_furnace: 54E22F25F72AF6D3
+  steel_and_power.heated_brass: 4D4AE04305D6905F
 quests:
 - key: processor_workshop
-  goal: 'This works has two customers: AE2 handles component orders along the upper route, while Mekanism supplies gases and plastic below it. Start with an inscriber, meteorite presses and all three processors.'
-  purpose: The inscriber needs steel, pistons, copper plates and Create electron tubes. Calculation processors keep going into Mekanism casings, so give the circuit workshop room to stay. Its presses are reusable tooling.
+  goal: Build an inscriber and make processors for the current order. Logic processors serve storage networks, calculation processors go into Mekanism casings, and engineering processors
+    serve the rocket nose and other equipment. All three need not be made at once.
+  purpose: The inscriber needs steel, pistons, copper plates and Create electron tubes. Calculation processors keep going into Mekanism casings, so give the circuit workshop room to
+    stay. Its presses are reusable tooling.
   prerequisites:
-  - steel_and_power.works_online
+  - steel_and_power.blast_furnace
   optional: false
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
@@ -22,26 +25,28 @@ quests:
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: channels
-  goal: Install a controller and inspect channel use with smart cable. Separate processor production, storage and crafting connections before adding more machines.
-  purpose: If a device is offline despite available power, inspect channels and its connection path. More cable alone does not resolve every bottleneck.
+  goal: As the ME network grows, trace which cables carry its channels. Build a controller and distinguish channel shortages from missing power in an inactive branch.
+  purpose: A small network without a controller can already start autocrafting. Choose this expansion when your connection count calls for it.
   prerequisites:
   - first_network
-  optional: false
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: autocrafting
-  goal: Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item return.
+  goal: Set up a pattern encoding terminal, pattern provider, molecular assembler and crafting CPU. Order a recurring steel component or circuit and check ingredient withdrawal and finished-item
+    return.
   purpose: Processing patterns must match real machine inputs and outputs. Do not order retained tools such as molds and inscriber presses as consumables.
   prerequisites:
-  - channels
-  optional: false
+  - first_network
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: infusion
   goal: Build a metallurgic infuser using a heavy engineering block and brass casing. Make infused alloy from iron and redstone; distinguish infusion-material access from item input.
   purpose: Switching infusion materials can waste what is already stored. Dedicated infusers become useful as recurring orders grow.
   prerequisites:
-  - processor_workshop
+  - steel_and_power.blast_furnace
+  - steel_and_power.heated_brass
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -50,6 +55,7 @@ quests:
   purpose: Every casing draws on both steelmaking and processor production. Connect autocrafting before building an oversized stockpile.
   prerequisites:
   - infusion
+  - processor_workshop
   optional: false
   proof: Inventory possession or dimension arrival; not proof of production.
   reward_role: None.
@@ -57,7 +63,7 @@ quests:
   goal: Feed water and power to an electrolytic separator to split hydrogen and oxygen. Use pressurized tubes for chemicals and fluid pipes for water; monitor both outputs.
   purpose: One full gas output can stop production of the other. Keep the process running with storage, consumption or deliberate excess dumping.
   prerequisites:
-  - machine_platform
+  - infusion
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -66,6 +72,7 @@ quests:
   purpose: Separate food crops from industrial feedstock. Food production remains optional; this carbon supply leads to plastics for rocket parts.
   prerequisites:
   - water_and_gases
+  - machine_platform
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
@@ -78,33 +85,36 @@ quests:
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: advanced_controls
-  goal: Use enriched diamond and refined obsidian to connect reinforced and atomic alloy production with advanced control circuits. Distinguish infusion materials from item inputs in EMI.
-  purpose: Ultimate control circuits also go into rocket engines. Reserve lower-tier circuits so an advanced order does not halt ordinary machine construction.
+  goal: Use enrichment and infusion to make reinforced and atomic alloys, then work through the control circuits to the ultimate tier. Check each infusion material and circuit input
+    in EMI.
+  purpose: Batch the circuits by hand if that suits current demand. AE2 autocrafting is an option for recurring orders. Nuclear equipment and the rocket engine require the circuits themselves.
   prerequisites:
   - machine_platform
-  - autocrafting
   optional: false
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: power_budget
-  goal: Run the press, processors and chemical lines together and observe stored energy. Expand IE generation, storage and distribution so the factory recovers after a recurring order.
-  purpose: Diesel generation needs a fermentation, squeezing and refining supply chain; more wind or water power needs space. Choose a supply system that covers the load.
-  prerequisites:
-  - polymer
-  - advanced_controls
-  optional: false
+  goal: Run one section of the factory and compare generation, demand and stored energy. If storage keeps falling, alternate the loads or improve supply.
+  purpose: Every machine need not run at once. Use current demand to decide between staggering production and expanding generation.
+  prerequisites: []
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: chemical_orders
-  goal: Order a new Mekanism machine or a batch of casings through AE2. Steel components and processors should arrive, then HDPE and intermediate circuit stocks should recover after the order finishes.
-  purpose: If another order works after you take the stock away, the production network has taken over. Next it will supply nuclear fuel and handle by-products that cannot simply be sent back.
+  goal: Order a new Mekanism machine or a batch of casings through AE2. Steel components and processors should arrive, then HDPE and intermediate circuit stocks should recover after
+    the order finishes.
+  purpose: If another order works after you take the stock away, the production network has taken over. Next it will supply nuclear fuel and handle by-products that cannot simply be
+    sent back. Ender Storage becomes available after teleportation cores. Use it to simplify remote deliveries, or keep a train that already serves the route well.
   prerequisites:
-  - power_budget
-  optional: false
+  - autocrafting
+  - polymer
+  - advanced_controls
+  optional: true
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: Limited food, lighting or decorative commemoration.
 - key: order_trial
-  goal: 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh ingredients should follow the same route.'
+  goal: 'Optional commissioning trial: order a frequently used component, remove the result, then place the same order again. Tooling should remain in place and fresh ingredients should
+    follow the same route.'
   purpose: If only the first order works, preloaded intermediates may have hidden a missing input or return path. Start with the item the crafting CPU is waiting for.
   prerequisites:
   - autocrafting
@@ -112,7 +122,8 @@ quests:
   proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
   reward_role: None.
 - key: separate_infusion
-  goal: 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that use the same material instead.'
+  goal: 'Optional workshop improvement: dedicate infusers to recurring infusion materials and configure the item and extra-input sides. If more machines are expensive, batch orders that
+    use the same material instead.'
   purpose: The objective is not a row of idle machines. Separate processes when changing infusion material has been forcing you to dump what remained.
   prerequisites:
   - infusion

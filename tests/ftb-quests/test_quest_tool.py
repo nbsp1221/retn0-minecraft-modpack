@@ -649,6 +649,37 @@ class QuestToolTest(unittest.TestCase):
             with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
                 quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
 
+    def test_runtime_label_flags_and_link_size_preserve_semantics(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            authored, runtime = Path(parent) / "authored", Path(parent) / "runtime"
+            quest_tool.atomic_write_new_directory(result.files, authored)
+            path = authored / "chapters/test.snbt"
+            chapter = quest_tool.load_snbt(path)
+            chapter["images"] = quest_tool.to_tag([
+                {"id": "1234", "text_on_image": True, "text_shadow": True}
+            ])
+            chapter["quest_links"] = quest_tool.to_tag([
+                {"id": "5678", "linked_quest": str(chapter["quests"][0]["id"]), "size": 1.0}
+            ])
+            quest_tool.write_tag(path, chapter)
+            shutil.copytree(authored, runtime)
+            saved = runtime / "chapters/test.snbt"
+            for field in ("text_on_image", "text_shadow"):
+                chapter["images"][0][field] = quest_tool.snbt.Byte(1)
+            del chapter["quest_links"][0]["size"]
+            quest_tool.write_tag(saved, chapter)
+            quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+            chapter["images"][0]["text_on_image"] = quest_tool.snbt.Byte(0)
+            quest_tool.write_tag(saved, chapter)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+            chapter["images"][0]["text_on_image"] = quest_tool.snbt.Byte(1)
+            chapter["quest_links"][0]["size"] = quest_tool.snbt.Double(1.5)
+            quest_tool.write_tag(saved, chapter)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+
     def test_runtime_impact_predicts_dropped_dependency_and_new_root(self):
         result = quest_tool.compile_spec(self.model())
         with tempfile.TemporaryDirectory() as parent:

@@ -41,6 +41,10 @@ Write each dependency as an object with `quest`, referring to another semantic q
 
 The installed release stores dependency-line visibility at quest scope through `hide_dependency_lines`; it does not provide a per-edge hide flag. Put the verified quest-level field under quest `fields` when needed.
 
+In `2101.1.33`, quest `fields.dependency_requirement: one_completed` accepts any listed prerequisite; the default is `all_completed`. Quest-level `fields.progression_mode: linear` can gate a return dimension task until a previous off-world quest completes without making an entire space chapter linear. These fields express actual prerequisites, not a recommended itinerary. `optional_task: true` marks an individual task as non-blocking; it is distinct from an optional quest.
+
+Native chapter captions can use `images` with a localized title, `text_on_image: true` and transparent image alpha. The exact `ChapterImage` serializer writes `text_on_image` and `text_shadow` through `putBoolean`, producing NBT bytes in runtime-saved SNBT. `QuestLink` omits `size: 1` and reads absent size as 1. The runtime comparison normalizes these verified representations, while typed authoring round trips still preserve original types and semantic tests reject changed visibility or size.
+
 The graph must be acyclic. Local references resolve within the compiled chapter. Cross-chapter references require an explicit top-level `external_quests` map from a qualified semantic key (`chapter.quest`) to an existing persistent quest ID. External keys cannot shadow local keys, and external IDs cannot alias generated objects. Compile against a staging base containing those targets, then validate the assembled global graph. The campaign validator checks external IDs against the owning authored source so a syntactically valid but stale ID cannot silently change the dependency.
 
 ## Tasks and rewards
