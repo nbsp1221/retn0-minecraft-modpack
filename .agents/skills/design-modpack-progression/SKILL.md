@@ -31,7 +31,7 @@ Treat realism and difficulty as review lenses on the same progression decision. 
 
 Read before designing:
 
-1. repository instructions and tracked approved product intent;
+1. repository instructions and [the product contract](../../../docs/product-contract.md);
 2. current installed mod set and existing custom recipes or quests in scope;
 3. a fact dossier from `query-modpack-facts` for every required capability and candidate bypass;
 4. actual recipe and quest data from role-matched benchmark packs;

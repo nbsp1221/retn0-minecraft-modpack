@@ -5,142 +5,75 @@ description: Translate verified pack facts and approved gameplay intent into a c
 
 # Develop Modpack Quests
 
-Own one user-visible outcome: a coherent, evidence-backed, mechanically valid quest chapter. Keep intent, semantic design, presentation, and encoding as internal stages of this workflow rather than separate user-facing skills.
+Deliver one coherent quest chapter from approved gameplay intent through verified FTB Quests output. Keep semantic design, presentation, encoding, and QA as stages of one workflow.
 
-## Responsibility boundary
+## Boundary
 
-Own:
+Own the quest journey, semantic graph, tasks, rewards, copy, localization, layout, icons, deterministic IDs, compilation, rendering review, and runtime QA.
 
-- binding the chapter to approved gameplay intent and reporting an actual contradiction or missing upstream decision;
-- designing the platform-independent quest journey and semantic graph;
-- mapping approved semantics to FTB Quests tasks, rewards, wording, localization, layout, and icons;
-- deterministic IDs, SNBT compilation, structural validation, rendering diagnostics, and runtime QA;
-- routing defects back to the earliest stage that owns them.
+Obtain instead of inventing:
 
-Do not own:
+- installed facts from `query-modpack-facts`;
+- campaign order, gates, burden, and bypass policy from `design-modpack-progression`;
+- approved recipe changes from `manage-modpack-recipes`;
+- gameplay models or textures from `manage-modpack-visual-assets`.
 
-- installed-pack facts; obtain them with `query-modpack-facts`;
-- campaign gates, process order, burden, or bypass policy; obtain them with `design-modpack-progression`;
-- recipe changes; implement approved deltas with `manage-modpack-recipes` and refresh the fact dossier before quest design;
-- gameplay models or textures; use `manage-modpack-visual-assets`;
-- claiming fun, comprehension, pacing, or clarity without player evidence.
+Treat approved progression and implemented recipes as fixed inputs. A quest may teach or observe them; it may not repair them with copy, a weaker task, or a visual dependency. Keep authored YAML separate from generated SNBT and never hand-edit generated SNBT.
 
-## Core rules
+Ask the user only when approved upstream sources conflict or omit a material product decision. Decide quest granularity, wording, dependency shape, rewards, and layout inside the approved intent. Treat fun, comprehension, pacing, and clarity as playtest hypotheses until observed.
 
-- Treat the chapter as one product, but keep each stage's authority explicit.
-- Treat approved progression, required player experience, recipes, burden, and gates as fixed upstream input. Choose the strongest quest expression that preserves them; do not ask the user to redesign them.
-- Ask no question that repository evidence can answer.
-- Ask the user only when approved upstream sources conflict or omit a material gameplay decision. Resolve competing quest expressions yourself against the approved intent.
-- Preserve approved upstream intent. Never repair an upstream defect with explanatory text, node placement, a weaker tracking task, or an invented recipe.
-- Keep semantic completion truth separate from the FTB primitive used to observe it. Report proxy limitations instead of silently weakening the goal.
-- Let scripts fail only on deterministic contract or integrity violations. Treat geometry, repetition, density, proxy strength, and similar measurements as neutral evidence rather than quality verdicts.
-- Interpret evidence against approved intent as an assessment. Record a product direction as a decision only after explicit approval or existing delegated authority.
-- Keep authored YAML and generated SNBT separate. Never hand-write or regex-edit generated SNBT.
-- Load only the references needed for the current stage.
+## 1. Establish the chapter contract
 
-## Workflow
+Verify every required item, process, capability, shortcut, and entry-state assumption. If an approved recipe delta is not implemented, implement it and refresh the runtime graph and fact dossier before quest work.
 
-### 1. Establish technical truth
+Bind the chapter to the product and progression contracts with [intent-lenses.md](references/intent-lenses.md). Record its purpose, player promise, entry and exit capabilities, required behavior, scope, legitimate freedom, benchmark relationship, failure conditions, and playtest hypotheses in [chapter-intent.example.yaml](assets/chapter-intent.example.yaml). Mark it `approved` only when its material sources are approved and consistent.
 
-Use `query-modpack-facts` to verify every required item, resource, process, capability, shortcut, and entry-state assumption. Stop on a blocking unknown; do not turn it into a placeholder quest.
+## 2. Design the semantic journey
 
-Read the approved progression contract. Use `design-modpack-progression` when campaign role, process order, burden, gate, or bypass policy is absent or contradictory.
+Read the references needed for this chapter:
 
-If the progression contract contains approved but unimplemented recipe deltas, use `manage-modpack-recipes`, regenerate the runtime recipe graph, and refresh the fact dossier before continuing. Quests must describe the implemented game, not a planned rule set.
+- [game-design.md](references/game-design.md) for purpose, learning, and completion;
+- [benchmarking.md](references/benchmarking.md) when transferring a benchmark pattern;
+- [automation-quest-patterns.md](references/automation-quest-patterns.md) for production automation;
+- [semantic-gates.md](references/semantic-gates.md) for approval.
 
-### 2. Bind approved intent
+Build a coverage ledger that gives every relevant process, capability, learning beat, benchmark beat, and approved behavior one disposition: `quest`, `merged`, `optional`, `reference`, or `excluded`. Record the target and rationale for merges and exclusions.
 
-Recover approved direction from the progression contract and explicit user decisions. Read [intent-lenses.md](references/intent-lenses.md) to compare candidate quest expressions against that direction, not to reopen gameplay design. Separate:
+Split a beat when it introduces an unfamiliar interaction, can fail independently, produces a reusable input, is learned at a different time, needs a distinct completion signal, or becomes a reusable capability. Merge only actions that share one interaction and completion state with no independently valuable intermediate. Do not target a quest count.
 
-- `approved`: explicit user decisions and tracked contracts;
-- `verified`: discoverable technical facts;
-- `recommended`: evidence-backed proposals awaiting approval;
-- `unresolved`: only material product decisions.
+For each quest, define the player goal, purpose, role, prerequisites, solution freedom, real completion state, required or optional status, reward intent, evidence, and observation hypothesis. Record exact artifact, revision, chapter, inspected quest IDs, transferred pattern, and transfer limits for a reviewed benchmark.
 
-Require an explicit chapter purpose, player promise, entry capability, exit capability, required behavior, scope boundary, legitimate freedom, benchmark relationship, failure conditions, and playtest hypotheses when they materially affect the graph.
-
-Design choices such as quest granularity, sequencing, wording, dependency shape, and feedback are this skill's responsibility. Do not send them back to the user merely because several implementations are possible.
-
-Stop only when upstream sources contradict one another or omit a material gameplay decision that the quest cannot preserve by design. Report the exact conflict or missing input; do not broaden it into a new product interview.
-
-Record the approved upstream intent using [chapter-intent.example.yaml](assets/chapter-intent.example.yaml). When existing evidence already resolves it, transcribe the evidence and continue without requesting duplicate approval. Set `status: approved` only when every material source is approved and consistent.
-
-### 3. Design semantic quests
-
-Require an approved intent contract, coherent implemented progression, verified facts, and role-matched benchmark evidence when available.
-
-Read:
-
-- [game-design.md](references/game-design.md) for the rule–behavior–experience model and learning journey;
-- [benchmarking.md](references/benchmarking.md) when adapting another pack;
-- [automation-quest-patterns.md](references/automation-quest-patterns.md) for automation chapters;
-- [semantic-gates.md](references/semantic-gates.md) before approval.
-
-Build a coverage ledger. Give every relevant process, capability, learning beat, benchmark beat, and approved behavior exactly one disposition: `quest`, `merged`, `optional`, `reference`, or `excluded`. Record the target and rationale for every merge or exclusion.
-
-Before merging beats, inventory every pack-specific rule, unfamiliar interaction, independently fail-able transformation, reusable capability, integration project, and milestone in scope. Split a beat when it can fail independently, produces an output consumed by a later beat, is learned at a different moment, needs a distinct completion signal, or becomes a reusable capability. Merge only when the actions share one interaction and completion state and the intermediate has no independent player value. Do not use a target quest count.
-
-For every changed or pack-specific rule, trace how the chapter communicates what changed, why it matters, how the player acts on it, how success is observed, and where the result is used. These facts may be distributed across several quests; they must not disappear inside one explanatory paragraph.
-
-For every quest, define its player goal, purpose, role, semantic prerequisites, solution freedom, real completion state, required or optional status, reward intent, evidence, and player-observation hypothesis. Reject nodes that exist only because an item, recipe, machine, or mod exists.
-
-When `quality_state.benchmark` is `reviewed`, record the exact benchmark artifact or revision, chapter, inspected quest identifiers, transferred pattern, and transfer limits. A generic pack name or remembered impression is not reviewed evidence.
-
-Keep this artifact platform-independent. Start from [chapter-design.example.yaml](assets/chapter-design.example.yaml), then run:
+Author from [chapter-design.example.yaml](assets/chapter-design.example.yaml), then validate:
 
 ```bash
 uv run python .agents/skills/develop-modpack-quests/scripts/validate_design.py <chapter-design.yaml>
 ```
 
-Mechanical validity does not establish design quality. Report evidence, benchmark, and playtest states separately.
+## 3. Map semantics to FTB Quests
 
-### 4. Map semantics to FTB presentation
+Freeze semantic objectives, prerequisites, optionality, completion states, and reward intent before presentation. Keep one semantic key per FTB quest; make every semantic change in the design artifact first.
 
-Freeze the approved objectives, prerequisites, optionality, real completion states, and reward intent before choosing FTB fields.
+Read [copy-and-localization.md](references/copy-and-localization.md), [rendered-ui-review.md](references/rendered-ui-review.md), and [ftb-schema.md](references/ftb-schema.md). Use the strongest task that observes the real completion state; record any unavoidable proxy and its gap. Trace required player-facing claims to a task, dependency, exact in-game reference, or disclosed proxy.
 
-Keep one semantic quest key for every FTB quest. Split, merge, add, remove, or reorder semantic prerequisites in the design artifact first; the presentation stage must not invent a quest or dependency to improve detail or geometry.
-
-Read:
-
-- [copy-and-localization.md](references/copy-and-localization.md) for player-facing Korean and English;
-- [rendered-ui-review.md](references/rendered-ui-review.md) for layout and visual review;
-- [ftb-schema.md](references/ftb-schema.md) for the exact supported authoring representation.
-
-Choose tasks and rewards that faithfully represent the semantic design. If FTB Quests cannot observe the real completion state, record the strongest available proxy and the gap. Return to semantic design when accepting that gap would materially change the challenge.
-
-Trace every component, action, and outcome named as required in player-facing copy to a task, dependency, exact in-game reference, or explicit proxy gap. Never describe a multi-part build as complete while tracking only an acknowledgement checkbox.
-
-Design wording, information hierarchy, coordinates, shapes, sizes, icons, grouping, and line routing to express the semantic graph. These fields may clarify meaning but may not create or remove gameplay dependencies.
-
-Start from [ftb-chapter.example.yaml](assets/ftb-chapter.example.yaml). Preserve released semantic keys and IDs.
-
-Before compilation, require exact graph alignment:
+Use wording, coordinates, shapes, sizes, icons, grouping, and line routing to express the semantic graph without changing it. Preserve released keys and IDs. Author from [ftb-chapter.example.yaml](assets/ftb-chapter.example.yaml), then require exact alignment:
 
 ```bash
 uv run python .agents/skills/develop-modpack-quests/scripts/validate_design.py \
   <chapter-design.yaml> --implementation <ftb-chapter.yaml>
 ```
 
-This check must fail on invented or missing quests, changed prerequisites, or changed optionality. Geometry diagnostics remain evidence for review, not automatic quality verdicts.
+## 4. Compile, review, and integrate
 
-### 5. Compile and validate FTB data
-
-Use the bundled deterministic tool:
+Use the bundled deterministic tool and inspect the exact installed support:
 
 ```bash
 uv sync --frozen
-uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py --help
-```
-
-Inspect exact installed support before authoring:
-
-```bash
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py doctor <pack-root>
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py inspect <quest-root-or-chapter> --locale en_us --locale ko_kr
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py roundtrip <quest-root-or-chapter>
 ```
 
-Compile only into a new staging root:
+Compile only to a new staging root:
 
 ```bash
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py compile <chapter.yaml> --base <current-quest-root> --output <new-staging-root>
@@ -148,50 +81,14 @@ uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py verify
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py validate <new-staging-root> --require-locale en_us --require-locale ko_kr --localization-layout flat
 ```
 
-Read [mechanical-gates.md](references/mechanical-gates.md). Stop on parser errors, unsupported fields, invalid or duplicate IDs, unresolved references, cycles, localization failures, resource failures, or typed round-trip failures.
+Apply [mechanical-gates.md](references/mechanical-gates.md). Parser errors, unsupported fields, invalid or duplicate IDs, unresolved references, cycles, localization failures, resource failures, semantic drift, and typed round-trip failures block installation.
 
-### 6. Review and integrate
+Before installation, review both locales in source, overview renders, and working zoom. Compare intended groups, reading direction, hierarchy, and dependencies with the render. Treat geometry and density measurements as review evidence, not automatic quality scores. Fix confirmed presentation defects, then recompile and repeat affected checks.
 
-Before installation:
+When implementation is authorized, install staged output, refresh packwiz metadata, run repository content validation, start a clean dedicated server, and audit FTB Quests loading. Compare runtime output with staged intent where preservation matters. Leave client-only rendering and player-experience claims open unless directly observed.
 
-1. Review source copy and presentation intent in both locales.
-2. Render overview and working-zoom diagnostics in both locales.
-3. Compare intended groups, reading direction, hierarchy, and dependencies with the rendered result.
-4. Fix only confirmed presentation defects without changing semantic intent.
-5. Recompile and repeat affected checks.
+## Failure routing and report
 
-When implementation is authorized:
+Return a failure to the earliest owning stage: unknown mechanics to facts, incoherent routes to progression, missing quest purpose or completion to semantic design, wording or layout to presentation, and schema or runtime drift to implementation. Repeat only affected downstream checks.
 
-1. Install staged output.
-2. Run repository content validation and `packwiz refresh`.
-3. Start the clean dedicated server and audit FTB Quests loading.
-4. Compare runtime output with staged intent where preservation matters.
-5. Leave client-only rendering and player-experience claims explicitly unverified until observed.
-
-## Failure routing
-
-| Failure | Return to |
-| --- | --- |
-| Unknown item, recipe, process, or capability | Technical truth |
-| Incoherent gate, route, burden, or bypass | Progression design |
-| Contradictory or materially incomplete approved gameplay intent | Upstream gameplay design |
-| Missing or unjustified goal, dependency, completion, or reward intent | Semantic design |
-| Wording, localization, hierarchy, layout, or visual readability | Presentation |
-| ID, schema, SNBT, reference, compilation, or runtime-equivalence defect | Mechanical implementation |
-
-Resume from the earliest failed stage. Do not patch symptoms downstream.
-
-Design and implementation form a feedback loop, not a one-way handoff. Repeat only the affected work; do not lock unrelated downstream artifacts or force a separate transaction for every concern.
-
-## Required report
-
-Report:
-
-1. completed stage and evidence;
-2. blocking decision or technical gap, if any;
-3. approved intent and semantic artifact references;
-4. presentation and mechanical validation results;
-5. player-dependent hypotheses still requiring play;
-6. next action.
-
-Keep the report compact. Store detailed reasoning in the owning artifact rather than duplicating it in status prose.
+Report the completed stage, evidence, blocking gap, intent and semantic artifacts, presentation and mechanical results, remaining player-dependent hypotheses, and next action. Store detailed reasoning in its owning artifact instead of duplicating it in status prose.

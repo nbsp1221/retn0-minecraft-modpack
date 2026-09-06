@@ -1,6 +1,6 @@
 # Modpack repository
 
-This industrial progression modpack is designed for two to four players. It provides fixed-recipe progression from Create through Immersive Engineering, Mekanism, nuclear power, and space exploration, supported by Korean-first FTB Quests.
+This repository develops a Korean-first industrial progression modpack for two to four players, with a solo-completable campaign from early metallurgy to space exploration. The stable gameplay direction and decision boundaries are defined in the [product contract](docs/product-contract.md); the checked-in pack files describe what is implemented today.
 
 Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
@@ -38,9 +38,14 @@ Minecraft Java TCP ports are bound on all host interfaces: `25565` for 1.21.1 an
 PACK_ROOT=stacks/1.21.1/pack
 SERVER_ROOT=stacks/1.21.1/server
 uv sync --frozen
+uv run python tests/quest-design/test_validate_design.py
 uv run python tests/ftb-quests/test_quest_tool.py
 uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
-uv run python -m unittest tests/test_pack_paths.py tests/test_server_tooling.py
+uv run python -m unittest \
+  tests/test_metallurgy_contract.py \
+  tests/test_pack_paths.py \
+  tests/test_server_tooling.py \
+  tests/test_validate_content.py
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
@@ -59,4 +64,4 @@ python scripts/server-smoke-test.py \
 
 Run `python scripts/server-soak-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"` against an already healthy server to test sustained world-generation load and a restart. Its default duration is 30 minutes. The selected pack must provide Chunky. The soak test replaces any existing Chunky task and restarts the server at the end, so never run it against a live play world.
 
-Items that require hands-on play are kept in the [playtest checklist](docs/playtest-checklist.md).
+Use the domain skill that owns a changed surface for its additional checks. Items that require hands-on play are kept in the [playtest checklist](docs/playtest-checklist.md).

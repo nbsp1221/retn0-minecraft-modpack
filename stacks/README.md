@@ -12,4 +12,4 @@ An operated stack keeps its Compose application under `stacks/<stack-name>/serve
 - do not commit worlds, player data, credentials, logs, caches, crash reports, or backups;
 - do not make one stack depend on files from another stack.
 
-All current repository packs use the stack layout. Managed pack tooling still accepts `packs/<compatibility-line>/` for transitional compatibility, but new or migrated products belong under `stacks/` and must not add old-path symlinks.
+All current repository packs use the stack layout. Tooling may still read legacy `packs/` inputs for migration, but repository documentation and new products must use `stacks/` and must not add old-path symlinks.

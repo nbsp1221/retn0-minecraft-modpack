@@ -4,7 +4,7 @@ This directory identifies Minecraft projects without relying on a model's memory
 
 ## Lookup workflow
 
-1. Inspect the relevant `<pack-root>/mods/*.pw.toml` file when the project is part of a managed pack. Managed roots use `packs/<compatibility-line>/` or `stacks/<stack-name>/pack/` during the layout migration.
+1. Inspect the relevant `stacks/<stack-name>/pack/mods/*.pw.toml` file when the project is part of a managed pack.
 2. Look up the exact provider project ID in `entities/*.jsonl`; use names and aliases only when no ID is available.
 3. Read the matching entity's stable identity, kind, ecosystems, disambiguation notes, review state, and evidence.
 4. Read matching project-level relationships from `relations/*.jsonl` when relationships matter.

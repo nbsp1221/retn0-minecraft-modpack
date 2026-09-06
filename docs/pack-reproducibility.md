@@ -2,7 +2,7 @@
 
 ## Purpose
 
-The repository preserves independently installable Minecraft modpack definitions in managed pack roots. During the stack-layout migration, those roots are either `packs/<compatibility-line>/` or `stacks/<stack-name>/pack/`. A pack root is not a world backup, launcher-instance backup, binary mirror, or guarantee that every upstream download will remain available forever.
+The repository preserves independently installable Minecraft modpack definitions under `stacks/<stack-name>/pack/`. A pack root is not a world backup, launcher-instance backup, binary mirror, or guarantee that every upstream download will remain available forever.
 
 Each managed pack root represents one compatibility line. Its directory label is a human-facing key; `pack.toml` remains authoritative for Minecraft, loader, and pack versions. A pack release changes the `version` field and receives a Git tag rather than another nested copy of the same compatibility line. A stack may co-locate authored server deployment policy beside `pack/`, but runtime state never becomes part of the pack definition.
 
