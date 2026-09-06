@@ -11,8 +11,8 @@
 	progression_mode: "linear"
 	quests: [
 		{
-			x: 0.0d
-			y: 0.0d
+			x: -6.0d
+			y: -6.0d
 			id: "7BB8A1B23FAD6F96"
 			shape: "hexagon"
 			size: 1.5d
@@ -34,7 +34,7 @@
 					id: "6ED8F551D463FC1F"
 					type: "item"
 					item: {
-						id: "mekanism:chemical_infuser"
+						id: "mekanism:yellow_cake_uranium"
 						count: 1
 					}
 					count: 1L
@@ -47,13 +47,88 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 2.0d
+			x: -6.0d
+			y: -2.0d
+			id: "415B3B6A2742F58D"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			dependencies: ["71279875EB66EA4B"]
+			tasks: [
+				{
+					id: "7C03BD85501195A2"
+					type: "item"
+					item: {
+						id: "mekanism:chemical_infuser"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "48C1DB6E79416A85"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -2.0d
+			id: "14BFD7A145E54D50"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:chemical_dissolution_chamber"
+			}
+			dependencies: ["415B3B6A2742F58D"]
+			tasks: [
+				{
+					id: "043161B68A27F264"
+					type: "item"
+					item: {
+						id: "mekanism:chemical_dissolution_chamber"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "36C9417CBB12F02E"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: -4.0d
+			id: "22CB734D2C0A69D6"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			dependencies: [
+				"7BB8A1B23FAD6F96"
+				"14BFD7A145E54D50"
+			]
+			tasks: [{
+				id: "3645ADFD089567A6"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: -4.0d
 			id: "2D3FCF6457348EDB"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanism:isotopic_centrifuge"
 			}
-			dependencies: ["7BB8A1B23FAD6F96"]
+			dependencies: ["22CB734D2C0A69D6"]
 			tasks: [
 				{
 					id: "5FF2E1C4234D9193"
@@ -72,9 +147,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 4.0d
+			x: 3.0d
+			y: 0.0d
 			id: "6799C6D7FFA5EB91"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:fission_reactor_port"
 			}
@@ -97,9 +174,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 9.0d
+			y: 0.0d
 			id: "0A620B0C683343FA"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanism:radioactive_waste_barrel"
 			}
@@ -115,6 +194,42 @@
 					count: 1L
 				}
 				{
+					id: "65134A6B5F7F596A"
+					type: "item"
+					item: {
+						id: "mekanism:hazmat_mask"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "13082951A62725E2"
+					type: "item"
+					item: {
+						id: "mekanism:hazmat_gown"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "51AFC1B26E3C8976"
+					type: "item"
+					item: {
+						id: "mekanism:hazmat_pants"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "59225703E94F18FD"
+					type: "item"
+					item: {
+						id: "mekanism:hazmat_boots"
+						count: 1
+					}
+					count: 1L
+				}
+				{
 					id: "37107A6E661AA826"
 					type: "checkmark"
 				}
@@ -122,8 +237,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 6.0d
+			x: 6.0d
+			y: 3.0d
 			id: "5CF28DB5555CA1CD"
 			shape: "hexagon"
 			size: 1.5d
@@ -152,9 +267,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 8.0d
+			x: 6.0d
+			y: 6.0d
 			id: "11030972241E8AF1"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:fission_fuel_assembly"
 			}
@@ -166,9 +283,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 10.0d
+			x: 2.0d
+			y: 9.0d
 			id: "3CFD1D0704CBA04E"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanismgenerators:turbine_casing"
 			}
@@ -191,9 +310,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 10.0d
+			x: 10.0d
+			y: 9.0d
 			id: "38ED192F96C385DC"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "mekanism:pellet_plutonium"
 			}
@@ -216,9 +337,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 10.0d
+			x: 14.0d
+			y: 9.0d
 			id: "18F8713E8965B00E"
+			shape: "circle"
+			size: 1.0d
 			icon: {
 				id: "mekanism:pellet_polonium"
 			}
@@ -236,8 +359,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 13.0d
+			x: 6.0d
+			y: 12.0d
 			id: "1E54E6F81CC433AB"
 			shape: "hexagon"
 			size: 1.5d
@@ -259,7 +382,7 @@
 					id: "minecraft:sea_lantern"
 					count: 1
 				}
-				count: 8
+				count: 4
 			}]
 		}
 	]

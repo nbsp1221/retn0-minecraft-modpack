@@ -24,7 +24,7 @@ chapter:
   quests:
   - key: route_survey
     position:
-    - 0
+    - -6
     - 0
     title:
       ko_kr: 선로보다 먼저 목적지
@@ -35,26 +35,24 @@ chapter:
       ko_kr:
       - 제철소와 광산·벌목장·화학 단지 중 실제 화물을 주고받을 두 거점을 정하세요. 거리 수치를 채우는 대신 상시 수요가 있는 노선을 고르세요.
       - Create 열차는 공장과 가까운 지선을, Immersive Railroading은 거점 간 대량 운송을 맡깁니다. 두 시스템의 선로와 차량은 서로 호환되지 않습니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - 'Choose two sites that will actually exchange freight: the steelworks and a mine, forestry site or chemical complex. Pick a recurring demand rather than an arbitrary distance.'
       - Use Create trains for factory and local routes, and Immersive Railroading for bulk freight between sites. Their tracks and rolling stock are not interchangeable.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: steel_and_power.works_online
     tasks:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 선로보다 먼저 목적지'
+        en_us: 'Confirm: A Destination before a Track'
     rewards: []
     shape: hexagon
     size: 1.5
   - key: local_train
     position:
-    - -3
-    - 2
+    - -2
+    - -4
     title:
       ko_kr: 공장의 짧은 순환선
       en_us: The Factory Shuttle
@@ -64,11 +62,9 @@ chapter:
       ko_kr:
       - Create 역 두 곳과 열차를 만들고 시간표로 공장 지선을 운행하세요. 휴대용 저장고 인터페이스로 정차 중 화물을 옮기세요.
       - 적재가 끝나기 전에 출발하거나 빈 화물이 순환하지 않도록 대기 조건을 맞추세요. 목적은 실제 공정 사이의 물류를 맡기는 것입니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces.
       - Set wait conditions so the train does not depart before loading or circulate empty. Give it a real transfer between production processes.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: route_survey
     tasks:
@@ -89,13 +85,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 공장의 짧은 순환선'
+        en_us: 'Confirm: The Factory Shuttle'
     rewards: []
+    shape: square
+    size: 1.0
   - key: rail_workshop
     position:
+    - -2
     - 3
-    - 2
     title:
       ko_kr: 철도 공작소
       en_us: The Rail Workshop
@@ -126,10 +124,12 @@ chapter:
           count: 1
         count: 1
     rewards: []
+    shape: square
+    size: 1.0
   - key: rolling_and_casting
     position:
+    - 2
     - 3
-    - 4
     title:
       ko_kr: 주조하고, 압연하고, 마무리하고
       en_us: Cast, Roll and Finish
@@ -139,11 +139,9 @@ chapter:
       ko_kr:
       - 매뉴얼대로 철도 생산 설비를 완성하고 전력을 연결하세요. 주조 레일을 레일 롤러에 통과시키고 판 롤러로 선택한 차량에 맞는 판을 준비하세요.
       - 주조 부품 중 해머 가공이 필요한 것은 증기 해머에서 마무리하세요. 차량 종류·부품·궤간에 따라 비용이 달라지므로 일반 철판 한 장으로 대체하지 마세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Form and power the rail workshop from the manual. Pass cast rails through the rail roller and prepare plates for your selected vehicle with the plate roller.
       - Finish cast components in the steam hammer where required. Costs depend on the vehicle, component and gauge; an ordinary metal plate is not an interchangeable substitute.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: rail_workshop
     tasks:
@@ -164,13 +162,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 주조하고, 압연하고, 마무리하고'
+        en_us: 'Confirm: Cast, Roll and Finish'
     rewards: []
+    shape: square
+    size: 1.0
   - key: mainline
     position:
-    - 3
     - 6
+    - 3
     title:
       ko_kr: 화물이 탈 길
       en_us: A Route for the Load
@@ -180,11 +180,9 @@ chapter:
       ko_kr:
       - 선로 청사진으로 두 거점 사이에 같은 궤간의 본선을 놓으세요. 지형에 맞춰 곡선·구배·회차 공간을 확보하고 빈 차량으로 먼저 통과해 보세요.
       - 짧은 지름길보다 적재 상태에서 오를 수 있는 구배가 중요합니다. 처음에는 단순한 왕복선으로 시작해도 됩니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
       - A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: rolling_and_casting
     tasks:
@@ -198,13 +196,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 화물이 탈 길'
+        en_us: 'Confirm: A Route for the Load'
     rewards: []
+    shape: square
+    size: 1.0
   - key: commission_train
     position:
+    - 10
     - 3
-    - 8
     title:
       ko_kr: 기관차 혼자서는 배송이 안 된다
       en_us: A Locomotive Is Not a Delivery
@@ -214,11 +214,9 @@ chapter:
       ko_kr:
       - 동일 궤간의 기관차와 화차를 조립하고 연결하세요. 선택한 기관차에 맞는 연료·물 또는 전력을 공급하고 제동과 연결 상태를 시험하세요.
       - 차량 아이템 소유만으로 운행을 증명하지 않습니다. 직접 완성 상태, 실제 움직임과 정차를 확인한 뒤 체크하세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
       - Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: mainline
     tasks:
@@ -232,13 +230,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 기관차 혼자서는 배송이 안 된다'
+        en_us: 'Confirm: A Locomotive Is Not a Delivery'
     rewards: []
+    shape: square
+    size: 1.0
   - key: freight_service
     position:
+    - 14
     - 0
-    - 11
     title:
       ko_kr: 이번 화물은 다음 공장의 재료
       en_us: This Load Builds the Next Factory
@@ -248,27 +248,90 @@ chapter:
       ko_kr:
       - IR 화차로 제철소와 다른 거점 사이에 실제 원료나 중간재를 운송하고 도착지 공정에 투입하세요. 돌아오는 편에는 부산물·연료·보급품처럼 필요한 화물을 실어 보세요.
       - 출발·적재·도착·하역·생산까지 한 순환을 확인하세요. 이후 원정 보급품도 이 운송망에서 준비합니다. 자동 운전 여부는 선택이며 혼자 완수할 수 있어야 합니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Carry real feedstock or intermediates between the steelworks and another site in an IR freight car, then feed them into the receiving process. Try useful return freight such as by-products, fuel or supplies.
       - Confirm a complete cycle of departure, loading, arrival, unloading and production. Prepare later expedition supplies through this network too. Automated driving is optional; the service must remain manageable alone.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
-    - quest: local_train
+    - quest: loading_depot
     - quest: commission_train
     tasks:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 이번 화물은 다음 공장의 재료'
+        en_us: 'Confirm: This Load Builds the Next Factory'
     rewards:
     - key: supplies
       type: item
+      title:
+        ko_kr: 플랫폼의 불을 켜다
+        en_us: Light the platform
       fields:
         item:
-          id: minecraft:sea_lantern
+          id: minecraft:lantern
           count: 1
-        count: 8
+        count: 4
     shape: hexagon
     size: 1.5
+  - key: loading_depot
+    position:
+    - 6
+    - -4
+    title:
+      ko_kr: 기차보다 오래 일하는 역
+      en_us: The Station Does the Work
+    icon:
+      id: create:portable_storage_interface
+    shape: square
+    size: 1.0
+    description:
+      ko_kr:
+      - Create 지선의 역에 공급 창고와 하역 창고를 분리하세요. 휴대용 저장고 인터페이스가 맞닿은 동안 품목이 올바른 창고로 이동하고, 대기 조건을 만족하면 열차가 출발해야 합니다.
+      - 열차가 도착해도 공장이 굶는다면 선로보다 창고와 인터페이스를 보세요. 운송은 도착할 때가 아니라 재료가 다음 기계에 들어갈 때 끝납니다.
+      en_us:
+      - Separate supply and receiving stores at the Create branch station. While the portable storage interfaces are docked, cargo should reach the correct store; the train should leave when its waiting condition is satisfied.
+      - If the train arrives but the factory still starves, inspect the stores and interfaces before the track. Delivery ends when material reaches the next machine.
+    dependencies:
+    - quest: local_train
+    tasks:
+    - key: interface
+      type: item
+      fields:
+        item:
+          id: create:portable_storage_interface
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 지선의 적재·대기·하역'
+        en_us: 'Confirm: loading, waiting and unloading on the branch line'
+    rewards: []
+  - key: return_load
+    position:
+    - 10
+    - 7
+    title:
+      ko_kr: 빈 화차에도 운임은 든다
+      en_us: Make the Return Trip Count
+    icon:
+      id: immersiverailroading:item_hook
+    shape: circle
+    size: 1.0
+    description:
+      ko_kr:
+      - 선택 운송 과제입니다. 첫 배송의 돌아오는 편에 실제로 필요한 연료·부산물·정비품 중 하나를 실어 보세요. 맞교환할 수요가 없다면 빈 차로 돌아와도 됩니다.
+      - 화물을 만들기 위해 화물을 만들지는 마세요. 하역할 창고와 소비처가 있는 귀환 화물만 노선에 추가합니다.
+      en_us:
+      - 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
+      - Do not manufacture cargo just to fill the wagon. Add a return load only when it has a receiving store and a customer.
+    dependencies:
+    - quest: commission_train
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 귀환 화물의 인수와 실제 사용'
+        en_us: 'Confirm: a return load is received and used'
+    rewards: []
+    optional: true

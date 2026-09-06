@@ -11,7 +11,7 @@
 	progression_mode: "linear"
 	quests: [
 		{
-			x: 0.0d
+			x: -6.0d
 			y: 0.0d
 			id: "056FD772D4894196"
 			shape: "hexagon"
@@ -28,9 +28,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 2.0d
+			x: -6.0d
+			y: 4.0d
 			id: "3593546127C0C7E0"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "stellaris:tharsite_ingot"
 			}
@@ -63,7 +65,7 @@
 		}
 		{
 			x: 0.0d
-			y: 4.0d
+			y: 0.0d
 			id: "27B5A34F2D1BB688"
 			shape: "hexagon"
 			size: 1.5d
@@ -71,6 +73,14 @@
 				id: "stellaris:venus_stone"
 			}
 			dependencies: ["3593546127C0C7E0"]
+			dep_control_pts: {
+				3593546127C0C7E0: [
+					-3.0d
+					4.0d
+					-3.0d
+					0.0d
+				]
+			}
 			tasks: [{
 				id: "595C96D9D41297C1"
 				type: "dimension"
@@ -79,9 +89,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 6.0d
+			x: 0.0d
+			y: 4.0d
 			id: "23E33B551A8C97A8"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "stellaris:corronium_ingot"
 			}
@@ -104,8 +116,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 8.0d
+			x: 6.0d
+			y: 0.0d
 			id: "383E1ABAC9CACD64"
 			shape: "hexagon"
 			size: 1.5d
@@ -113,6 +125,14 @@
 				id: "stellaris:mercury_stone"
 			}
 			dependencies: ["23E33B551A8C97A8"]
+			dep_control_pts: {
+				23E33B551A8C97A8: [
+					3.0d
+					4.0d
+					3.0d
+					0.0d
+				]
+			}
 			tasks: [{
 				id: "19600F6BC41DD001"
 				type: "dimension"
@@ -121,9 +141,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 10.0d
+			x: 6.0d
+			y: 4.0d
 			id: "13588063931178E0"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "stellaris:solerium"
 			}
@@ -139,6 +161,15 @@
 					count: 1L
 				}
 				{
+					id: "2254941AAC9482B0"
+					type: "item"
+					item: {
+						id: "stellaris:t2_bank"
+						count: 1
+					}
+					count: 1L
+				}
+				{
 					id: "0854039C22DD0D2E"
 					type: "checkmark"
 				}
@@ -147,10 +178,10 @@
 		}
 		{
 			x: 0.0d
-			y: 12.0d
+			y: 9.0d
 			id: "1350F7AA52E6D25B"
 			shape: "hexagon"
-			size: 1.5d
+			size: 1.8d
 			icon: {
 				id: "minecraft:compass"
 			}
@@ -170,10 +201,10 @@
 				id: "4A1D8CEAF89D229F"
 				type: "item"
 				item: {
-					id: "minecraft:painting"
+					id: "minecraft:white_banner"
 					count: 1
 				}
-				count: 4
+				count: 1
 			}]
 		}
 	]

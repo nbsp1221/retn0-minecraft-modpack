@@ -3,7 +3,16 @@ namespace: retn0-minecraft-modpack
 locales:
 - ko_kr
 - en_us
-external_quests: {}
+external_quests:
+  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
+  create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
+  steel_and_power.works_online: 16CEC8735E222895
+  digital_chemistry.chemical_orders: 71279875EB66EA4B
+  nuclear_operations.nuclear_online: 1E54E6F81CC433AB
+  freight_network.freight_service: 02C15580A6D6080D
+  space_expedition.rocket: 7BD9E0EEF7834684
+  space_expedition.moon_return: 064EB65704F22DB7
+  planetary_logistics.home: 1350F7AA52E6D25B
 chapter:
   key: campaign_briefing
   filename: 00_campaign_briefing
@@ -15,43 +24,105 @@ chapter:
   fields:
     progression_mode: linear
   title:
-    ko_kr: 공장의 목적지
-    en_us: Where the Factory Is Going
+    ko_kr: 공장에서 귀환까지
+    en_us: From Foundry to Homecoming
   description:
-    ko_kr: 작은 주조소에서 네 행성과 지구 귀환까지 이어지는 산업 캠페인입니다.
-    en_us: An industrial campaign from a small foundry to four worlds and the return to Earth.
+    ko_kr: 한 번 만든 설비가 다음 공장의 공급자가 됩니다. 큰 아이콘은 실제 챕터의 작업으로 연결됩니다.
+    en_us: Each completed works supplies the next. The large icons link to the actual projects in their chapters.
   quests:
   - key: departure_brief
     position:
-    - 0
-    - 0
+    - -10
+    - -4
     title:
-      ko_kr: 마지막 목표는 귀환
-      en_us: Bring the Crew Home
+      ko_kr: 돌아올 공장을 짓자
+      en_us: Build a Way Home
     icon:
-      id: stellaris:rocket
+      id: minecraft:compass
     description:
       ko_kr:
-      - 철을 만들고 공장을 세워 완성 로켓과 연료를 생산하세요. Moon → Mars → Venus → Mercury를 탐사하고, 재사용할 보급 거점을 남긴 뒤 지구로 돌아오는 것이 목표입니다.
-      - 메인 흐름은 야금 → 기계화 → 제철·전기 → 디지털·화학 → 원자력 → 우주입니다. 철도는 제철소 이후 병행해 원정의 보급을 맡습니다. 이전 시대의 공장은 다음 시대에도 쓰입니다.
-      - 혼자서도 완주할 수 있습니다. 함께 플레이한다면 FTB Teams의 같은 팀에서 퀘스트 진행을 공유하고 담당 공정을 나누세요. 음식·건축·마법·탐험은 선택 활동입니다.
-      - 아이템 과제는 소유를, 차원 과제는 도착을 감지합니다. 공장 운전과 보급 검사는 직접 확인한 뒤 체크하세요. 과제에 수량이 있어도 기본적으로 아이템을 제출해 없애지 않습니다.
-      - 막히면 EMI의 현재 레시피, Create의 Ponder와 각 모드 설명서를 함께 확인하세요. 첫 작업은 다음 챕터에서 반복 가능한 용융·주조를 만드는 일입니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      - 목표는 로켓 한 대가 아닙니다. 달·화성·금성·수성에 보급 거점을 남기고, 일행과 표본을 지구로 데려올 생산망을 만드세요. 첫 제련소의 철은 마지막 원정에도 쓰입니다.
+      - 오른쪽 위는 금속에서 전기·화학·원자력으로 이어지는 주 공정입니다. 아래쪽 철도는 제철 이후 병행하며, 우주선 공장에서 두 길이 만납니다. 큰 아이콘을 누르면 해당 작업으로 이동합니다. 지도 자체를 완료하려고 공장을 다시 만들 필요는 없습니다.
+      - 혼자라면 한 공정을 운전해 두고 다음 작업을 시작하세요. 팀이라면 같은 FTB Teams 팀에서 진행을 공유하고, 제작자보다 공급할 품목과 받을 창고를 먼저 정하세요. 황혼의 숲과 현상금 사냥은 독립된 원정입니다.
+      - 아이템 과제는 소유를, 차원 과제는 도착을 감지하며 기본적으로 물품을 소모하지 않습니다. 「직접 확인」은 여러분이 실제로 시험한 결과를 기록하는 칸입니다. 퀘스트북은 배관 연결이나 지속 운전을 자동 판정하지 않습니다.
+      - 막히면 EMI에서 입력과 출력을, Ponder와 각 모드 설명서에서 배치와 조작을 확인하세요. 창고를 늘리기 전에 막힌 출구부터 보세요. 공장도 가끔은 문을 열어 주기만 하면 됩니다.
       en_us:
-      - Make iron, build factories and manufacture complete rockets and fuel. Explore Moon → Mars → Venus → Mercury, leave reusable supply outposts and return to Earth.
-      - The main route is metallurgy → mechanization → steel and electricity → digital chemistry → nuclear operations → space. Railways develop alongside the later factory and supply the expedition. Earlier factories remain useful.
-      - The campaign can be completed alone. When playing together, share quest progress in one FTB Teams team and divide production jobs. Food, building, magic and exploration are optional activities.
-      - Item tasks detect possession and dimension tasks detect arrival. Confirm factory operation and supply checks yourself. Task quantities normally do not consume the items.
-      - If you get stuck, use current EMI recipes, Create’s Ponder and the mod manuals together. Your first job in the next chapter is repeatable melting and casting.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+      - A rocket is only the outward ticket. Build the supply network that leaves working depots on the Moon, Mars, Venus and Mercury, then brings the crew and their samples home. Iron from your first foundry still has a job on the last expedition.
+      - The upper route runs from metalworking through electricity, chemistry and nuclear operations. Freight branches off after steel; both routes meet at the spacecraft works below. Click a large icon to visit that project. The map never asks you to rebuild a completed factory.
+      - Alone, leave one process running while you start the next. In a shared FTB Teams team, agree on the product and receiving store before dividing the work. Twilight and bounty expeditions remain independent.
+      - Item tasks detect possession and dimension tasks detect arrival; items are not normally consumed. A task labelled “Confirm” records a test you performed yourself. The book cannot automatically verify connected pipes or sustained operation.
+      - Use EMI for inputs and outputs, and Ponder or the mod manuals for assembly and controls. Before adding another chest, check the blocked outlet. Sometimes the factory just needs someone to open the door.
     dependencies: []
     tasks:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '읽음: 임무와 퀘스트 감지 범위'
+        en_us: 'Read: the mission and what quests detect'
     rewards: []
     shape: hexagon
+    size: 1.6
+  quest_links:
+  - key: manual_metallurgy.cast_create_entry_iron
+    quest: manual_metallurgy.cast_create_entry_iron
+    position:
+    - -6
+    - -4
     size: 1.5
+    shape: hexagon
+  - key: create_ore_beneficiation.operate_beneficiation_line
+    quest: create_ore_beneficiation.operate_beneficiation_line
+    position:
+    - -2
+    - -4
+    size: 1.5
+    shape: hexagon
+  - key: steel_and_power.works_online
+    quest: steel_and_power.works_online
+    position:
+    - 2
+    - -4
+    size: 1.5
+    shape: hexagon
+  - key: digital_chemistry.chemical_orders
+    quest: digital_chemistry.chemical_orders
+    position:
+    - 6
+    - -4
+    size: 1.5
+    shape: hexagon
+  - key: nuclear_operations.nuclear_online
+    quest: nuclear_operations.nuclear_online
+    position:
+    - 10
+    - -4
+    size: 1.5
+    shape: hexagon
+  - key: freight_network.freight_service
+    quest: freight_network.freight_service
+    position:
+    - 2
+    - 1
+    size: 1.5
+    shape: hexagon
+  - key: space_expedition.rocket
+    quest: space_expedition.rocket
+    position:
+    - 6
+    - 1
+    size: 1.5
+    shape: hexagon
+  - key: space_expedition.moon_return
+    quest: space_expedition.moon_return
+    position:
+    - 10
+    - 1
+    size: 1.5
+    shape: hexagon
+  - key: planetary_logistics.home
+    quest: planetary_logistics.home
+    position:
+    - 10
+    - 6
+    size: 1.5
+    shape: hexagon

@@ -2,7 +2,7 @@
 
 This repository develops a Korean-first industrial progression modpack for two to four players, with a solo-completable campaign from early metallurgy to space exploration. The stable gameplay direction and decision boundaries are defined in the [product contract](docs/product-contract.md); the checked-in pack files describe what is implemented today.
 
-The 1.21.1 campaign release candidate connects the foundry to steelworks, freight rail, electricity, digital manufacturing, chemistry, nuclear operations and a complete Stellaris expedition through the Moon, Mars, Venus and Mercury back to Earth. See the [implemented campaign and evidence](docs/campaign-implementation.md) for the physical handoffs, verification results and remaining playtest hypotheses.
+The 1.21.1 campaign release candidate connects the foundry to steelworks, freight rail, electricity, digital manufacturing, chemistry, nuclear operations and a complete Stellaris expedition through the Moon, Mars, Venus and Mercury back to Earth. See the [current questbook and evidence](docs/questbook-refinement.md) for the rc2 campaign presentation, reference comparisons, verification and playtest hypotheses, and the [rc1 implementation](docs/campaign-implementation.md) for unchanged physical handoffs.
 
 Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 

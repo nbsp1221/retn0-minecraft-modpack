@@ -80,7 +80,7 @@ For the installed FTB Quests `2101.1.33`, the compiler emits one flat file per l
 
 Do not use `lang/<locale>/...` directories for this release. `TranslationManager` scans only direct `lang/*.snbt` files, so nested files parse successfully but are ignored at runtime and produce `Unnamed` UI entries. Other FTB Quests versions may use a different layout; inspect their matching official source before migrating.
 
-For `2101.1.33`, `runtime-diff` normalizes known empty collections, an omitted item-task count of one, and the runtime's contiguous chapter indices within each group. It still compares the actual chapter order, group membership, nondefault counts, dependencies, IDs, localization and other typed fields. Compare against files actually serialized with `ServerQuestFile.markDirty()` and `saveNow()`, not merely copied into the server directory.
+For `2101.1.33`, `runtime-diff` normalizes known empty collections, an omitted item-task count of one, an omitted item-reward count of one for a one-item saved stack, and the runtime's contiguous chapter indices within each group. It still compares the actual chapter order, group membership, nondefault counts, dependencies, IDs, localization and other typed fields. Compare against files actually serialized with `ServerQuestFile.markDirty()` and `saveNow()`, not merely copied into the server directory.
 
 Use the bundled `migrate-localization` command to flatten legacy shards. It copies the entire quest root into a new staging directory, preserves equal duplicate keys, rejects conflicting duplicate values, writes one file per locale, removes nested shards only in staging, and runs strict flat-layout validation.
 
@@ -97,3 +97,7 @@ Require every locale listed in top-level `locales`. Missing or blank titles are 
 Images require `key`, `position`, `size`, and `image`. Optional fields include explicit `id`, localized `title`, `rotation`, `color`, `alpha`, `order`, `dependency`, `position_locked`, and `text` settings. Dependency references use semantic quest keys and compile to FTB IDs.
 
 Use chapter images as visual structure, labels, or decoration. Keep them separate from quest graph semantics.
+
+## Native quest links
+
+`chapter.quest_links` accepts `key`, `quest`, `position`, optional `id`, `shape` and positive `size`. The target is a local semantic quest key or an explicitly declared `external_quests` key. These compile to native `quest_links` records with `linked_quest` and double geometry. Links are navigation objects, not duplicate quests or tasks. The installed `2101.1.33` QuestLink serializer defines these fields.

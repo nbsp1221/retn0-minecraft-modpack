@@ -310,6 +310,25 @@ class ImageSpec(StrictModel):
         return self
 
 
+class QuestLinkSpec(StrictModel):
+    key: str
+    quest: str
+    position: tuple[float, float]
+    id: str | None = None
+    shape: str = "hexagon"
+    size: float = Field(default=1.0, gt=0)
+
+    @field_validator("key", "quest")
+    @classmethod
+    def valid_key(cls, value: str) -> str:
+        return validate_key(value)
+
+    @field_validator("id")
+    @classmethod
+    def valid_id(cls, value: str | None) -> str | None:
+        return validate_id(value)
+
+
 class ChapterSpec(StrictModel):
     key: str
     filename: str
@@ -323,6 +342,7 @@ class ChapterSpec(StrictModel):
     default_quest_shape: str = ""
     default_hide_dependency_lines: bool = False
     images: list[ImageSpec] = Field(default_factory=list)
+    quest_links: list[QuestLinkSpec] = Field(default_factory=list)
     fields: dict[str, Any] = Field(default_factory=dict)
 
     @field_validator("key")
@@ -417,10 +437,14 @@ class AuthoringSpec(StrictModel):
         quests = self.chapter.quests
         assert_unique([quest.key for quest in quests], "quest key")
         assert_unique([image.key for image in self.chapter.images], "image key")
+        assert_unique([link.key for link in self.chapter.quest_links], "quest link key")
 
         quest_keys = {quest.key for quest in quests}
         if quest_keys & self.external_quests.keys():
             raise ValueError("external quest keys must not shadow local quests")
+        for link in self.chapter.quest_links:
+            if link.quest not in quest_keys | self.external_quests.keys():
+                raise ValueError(f"unknown quest link target: {link.quest}")
         for quest in quests:
             assert_unique(
                 [task.key for task in quest.tasks], f"task key in quest {quest.key}"
@@ -693,6 +717,10 @@ def compile_spec(spec: AuthoringSpec) -> BuildResult:
         image.id or stable_id(spec.namespace, "image", f"{chapter.key}.{image.key}")
         for image in chapter.images
     )
+    generated_ids.extend(
+        link.id or stable_id(spec.namespace, "quest_link", f"{chapter.key}.{link.key}")
+        for link in chapter.quest_links
+    )
     assert_unique(generated_ids, "generated FTB ID")
     if set(generated_ids) & set(spec.external_quests.values()):
         raise ValueError("external quest IDs must not alias local objects")
@@ -790,6 +818,19 @@ def compile_spec(spec: AuthoringSpec) -> BuildResult:
         quest_tag["rewards"] = snbt.List(reward_tags)
         quest_tags.append(quest_tag)
     chapter_tag["quests"] = snbt.List(quest_tags)
+
+    if chapter.quest_links:
+        chapter_tag["quest_links"] = snbt.List([
+            snbt.Compound({
+                "id": snbt.String(link.id or stable_id(spec.namespace, "quest_link", f"{chapter.key}.{link.key}")),
+                "linked_quest": snbt.String(quest_ids[link.quest]),
+                "x": snbt.Double(link.position[0]),
+                "y": snbt.Double(link.position[1]),
+                "shape": snbt.String(link.shape),
+                "size": snbt.Double(link.size),
+            })
+            for link in chapter.quest_links
+        ])
 
     if chapter.images:
         image_tags = []
@@ -1355,6 +1396,13 @@ def runtime_contract_signature(root: Path, locales: list[str]) -> dict[str, Any]
         chapter.setdefault("quest_links", snbt.List())
         for quest in chapter.get("quests", []):
             quest.setdefault("rewards", snbt.List())
+            for reward in quest.get("rewards", []):
+                # ItemReward omits count=1 and reads it from the saved stack.
+                item = reward.get("item")
+                if (str(reward.get("type", "")).removeprefix("ftbquests:") == "item"
+                        and isinstance(item, snbt.Compound)
+                        and int(item.get("count", 1)) == 1):
+                    reward.setdefault("count", snbt.Integer(1))
             for task in quest.get("tasks", []):
                 # ItemTask.readData defaults to 1; writeData omits that value.
                 if str(task.get("type", "")).removeprefix("ftbquests:") == "item":
@@ -1869,6 +1917,10 @@ def validate_target(
             errors.append(f"duplicate FTB ID ({count}): {object_id}")
 
     quest_ids = {quest.id for quest in quests}
+    for chapter_path in chapter_files(target):
+        for link in load_snbt(chapter_path).get("quest_links", []):
+            if str(link.get("linked_quest", "")) not in quest_ids:
+                errors.append(f"unknown quest link: {chapter_path} -> {link.get('linked_quest', '')}")
     known_object_ids = set(quest_ids)
     for path in collect_snbt_files(target):
         if "lang" in path.parts:

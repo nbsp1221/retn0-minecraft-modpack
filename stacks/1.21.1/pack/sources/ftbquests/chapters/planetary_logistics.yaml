@@ -24,7 +24,7 @@ chapter:
   quests:
   - key: mars
     position:
-    - 0
+    - -6
     - 0
     title:
       ko_kr: 화성으로 향하는 보급선
@@ -50,8 +50,8 @@ chapter:
     size: 1.5
   - key: mars_materials
     position:
-    - 3
-    - 2
+    - -6
+    - 4
     title:
       ko_kr: 현지 자원을 생산에 넣기
       en_us: Put Local Resources to Work
@@ -59,13 +59,11 @@ chapter:
       id: stellaris:tharsite_ingot
     description:
       ko_kr:
-      - 화성에서 타사이트를 확보해 주괴로 가공하고 Stellaris 유체 저장 설비를 확장하세요. 현지 생산과 지구 보급 중 어떤 품목을 각각 맡길지 정하세요.
-      - 화성 기지에서 산소·연료를 다시 보급할 수 있는지 시험하세요. 행성 자원은 전시품뿐 아니라 거점 운영에 사용합니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      - 화성의 타사이트를 주괴로 만들고, 유체 셀을 거쳐 Stellaris 저장 탱크를 제작하세요. 산소와 연료를 서로 다른 저장고에 두고 재급유를 시험합니다.
+      - 화성의 작업은 다음 원정의 보급 용량을 늘리는 것입니다. 광산에서 얻을 품목과 지구에서 가져올 품목을 나누면 모든 공장을 행성마다 복제할 필요가 없습니다.
       en_us:
-      - Obtain and process Martian tharsite ingots and expand Stellaris fluid storage. Decide which supplies to produce locally and which to bring from Earth.
-      - Test oxygen and fuel replenishment at the Martian base. Local materials should support outpost operation as well as a collection.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+      - Process Martian tharsite into ingots, then make a fluid cell and a Stellaris storage tank. Give oxygen and fuel separate stores and test refueling.
+      - Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on every planet.
     dependencies:
     - quest: mars
     tasks:
@@ -86,13 +84,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 현지 자원을 생산에 넣기'
+        en_us: 'Confirm: Put Local Resources to Work'
     rewards: []
+    shape: square
+    size: 1.0
   - key: venus
     position:
     - 0
-    - 4
+    - 0
     title:
       ko_kr: 금성 탐사
       en_us: The Venus Expedition
@@ -107,6 +107,11 @@ chapter:
       - Venus has no breathable oxygen and has storms. Protect the rocket and supplies on arrival and mark the return site.
     dependencies:
     - quest: mars_materials
+      control_points:
+      - - -3
+        - 4
+      - - -3
+        - 0
     tasks:
     - key: arrival
       type: dimension
@@ -117,22 +122,20 @@ chapter:
     size: 1.5
   - key: venus_materials
     position:
-    - 3
-    - 6
+    - 0
+    - 4
     title:
-      ko_kr: 금성의 공정 표본
-      en_us: A Venus Process Sample
+      ko_kr: 한 상자로 다시 세우는 기지
+      en_us: A Base from the Crates
     icon:
       id: stellaris:corronium_ingot
     description:
       ko_kr:
-      - 금성의 코로늄을 채굴해 주괴로 가공하세요. 현지 산소·전력·저장 설비를 유지하며 표본을 회수할 수 있는지 확인하세요.
-      - 표본 하나는 행성을 방문했다는 기록이고, 보급소는 다시 방문할 수 있다는 능력입니다. 둘을 함께 남기세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      - 금성에서 코로늄을 주괴로 가공해 지질 표본을 남기세요. 이번 현장 작업은 달과 화성에서 검증한 보급 설비를 다른 행성에서도 다시 세우는 것입니다. 표본 채집과 기지 운영은 서로 다른 준비가 필요합니다.
+      - 전력·산소 충전·귀환 연료·닫힌 거주 공간을 배치하고, 상자에서 물품을 꺼내 실제로 충전과 재급유를 하세요. 빠뜨린 부품이 있다면 다음 원정 상자의 구성을 고치세요.
       en_us:
-      - Mine Venus corronium and process it into an ingot. Confirm that you can recover the sample while maintaining local oxygen, power and storage.
-      - A sample records the visit; a supply shelter makes another visit possible. Leave both outcomes behind.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+      - Process Venusian corronium into an ingot for the geological collection. The field project is redeploying supply equipment proven on the Moon and Mars. Sample collection and base operation need different preparations.
+      - Set up power, oxygen charging, return fuel and an enclosed shelter. Unpack the supplies and actually recharge and refuel. If a part is missing, improve the next expedition crate.
     dependencies:
     - quest: venus
     tasks:
@@ -146,13 +149,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 표본 가공과 현지 보급 설비 재설치'
+        en_us: 'Confirm: process a sample and redeploy working supplies'
     rewards: []
+    shape: square
+    size: 1.0
   - key: mercury
     position:
+    - 6
     - 0
-    - 8
     title:
       ko_kr: 수성까지
       en_us: All the Way to Mercury
@@ -167,6 +172,11 @@ chapter:
       - Returning from Mercury to Earth needs about 4,787 mB of standard fuel. Use the large tank and refuel locally before the return.
     dependencies:
     - quest: venus_materials
+      control_points:
+      - - 3
+        - 4
+      - - 3
+        - 0
     tasks:
     - key: arrival
       type: dimension
@@ -177,8 +187,8 @@ chapter:
     size: 1.5
   - key: mercury_materials
     position:
-    - 3
-    - 10
+    - 6
+    - 4
     title:
       ko_kr: 마지막 착륙지의 작업장
       en_us: A Workshop at the Last Landing
@@ -186,13 +196,11 @@ chapter:
       id: stellaris:solerium
     description:
       ko_kr:
-      - 수성에서 솔레륨 원석을 확보해 가공하세요. 산소·전력·연료 보급을 시험하고 표본과 로켓을 지구로 가져갈 준비를 하세요.
-      - 외계 거점은 창고 하나가 아니라 다시 출발할 수 있는 설비입니다. 공급이 끊겨도 대피할 예비 산소와 귀환 연료를 따로 두세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      - 수성의 솔레륨을 확보하세요. 이 재료는 Stellaris 상위 케이블과 에너지 저장고에 쓰입니다. 표본을 남기고 에너지 저장고를 한 단계 올려 현지 충전 설비에 연결하세요.
+      - 여기서는 더 멀리 가는 것보다 돌아갈 준비가 중요합니다. 다음 출발에 필요한 산소와 연료를 실제로 채운 뒤, 비상 보급을 따로 남기세요.
       en_us:
-      - Obtain and process raw solerium on Mercury. Test oxygen, power and fuel replenishment, then prepare the sample and rocket for Earth.
-      - An outpost is a working departure point, not just a chest. Keep reserve oxygen and return fuel apart from normal operations.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+      - Collect Mercury’s solerium. It feeds higher-tier Stellaris cables and energy banks. Keep a sample and upgrade an energy bank for the local charging station.
+      - The important direction now is home. Actually fill the oxygen and fuel needed for departure, then leave emergency supplies separate from the normal stores.
     dependencies:
     - quest: mercury
     tasks:
@@ -203,30 +211,39 @@ chapter:
           id: stellaris:solerium
           count: 1
         count: 1
+    - key: energy_bank
+      type: item
+      fields:
+        item:
+          id: stellaris:t2_bank
+          count: 1
+        count: 1
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 마지막 착륙지의 작업장'
+        en_us: 'Confirm: A Workshop at the Last Landing'
     rewards: []
+    shape: square
+    size: 1.0
   - key: home
     position:
     - 0
-    - 12
+    - 9
     title:
       ko_kr: 귀환, 그리고 계속 도는 공장
-      en_us: Home, with the Factory Still Running
+      en_us: Home, Factories Running
     icon:
       id: minecraft:compass
     description:
       ko_kr:
-      - 수성에서 급유한 로켓으로 지구에 귀환하세요. 달·화성·금성·수성의 보급소를 다시 사용할 수 있게 남기고 원정 표본을 정리하세요.
-      - 지구 공장에서 다음 로켓용 날개·기수·엔진 또는 보급 연료를 다시 생산하세요. 네 행성을 탐사하고 귀환한 생산망이 이 캠페인의 완성입니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
+      - 로켓을 다시 채우고 지구로 귀환하세요. 달·화성·금성·수성의 거점은 재충전과 다음 출발이 가능한 상태로 남겨 두세요. 팀이라면 마지막으로 돌아오는 사람까지 확인합니다.
+      - 표본을 정리한 뒤 공장에 다음 원정의 보급품을 주문하세요. 선광선, 제철소, 철도, 화학 공장과 발전소가 다시 움직인다면 처음의 목적을 이뤘습니다. 돌아올 수 있는 곳을 만든 것입니다.
+      - 이제 더 큰 공장이나 더 보기 좋은 역을 만들지는 여러분의 선택입니다. 처음 구워 낸 내화 벽돌 하나쯤은 남겨 두어도 좋겠습니다.
       en_us:
-      - Return to Earth in the rocket refueled on Mercury. Leave the Moon, Mars, Venus and Mercury supply sites reusable and organize your expedition samples.
-      - Produce another set of rocket parts or a new fuel shipment at the Earth factory. A production network that explored four worlds and brought you home completes this campaign.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
+      - Refuel the rocket and return to Earth. Leave the lunar, Martian, Venusian and Mercurian depots able to recharge and support another departure. In a team, account for the last person home.
+      - 'Arrange the samples, then order supplies for another expedition. If the ore line, steelworks, railway, chemical plant and power station can respond, the original project is complete: you built somewhere to return to.'
+      - Bigger factories and better-looking stations are yours to choose from here. Perhaps keep one of those first refractory bricks somewhere on display.
     dependencies:
     - quest: mercury_materials
     tasks:
@@ -237,15 +254,18 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 귀환, 그리고 계속 도는 공장'
+        en_us: 'Confirm: Home, with the Factory Still Running'
     rewards:
     - key: supplies
       type: item
+      title:
+        ko_kr: 귀환자의 기념 깃발
+        en_us: The homecoming flag
       fields:
         item:
-          id: minecraft:painting
+          id: minecraft:white_banner
           count: 1
-        count: 4
+        count: 1
     shape: hexagon
-    size: 1.5
+    size: 1.8

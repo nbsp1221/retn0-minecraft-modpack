@@ -158,6 +158,46 @@ def rcon(compose: list[str], command: str) -> str:
     return output
 
 
+def verify_quest_serialization(compose: list[str], pack: Path, destination: Path) -> None:
+    """Ask the installed FTB runtime to save, then use the project semantic diff.
+
+    Only called in a fresh volume. The temporary KubeJS reload hook bridges the
+    runtime API; no test script is shipped in the pack or left on the server.
+    """
+    if destination.exists():
+        raise SmokeFailure(f"quest runtime output already exists: {destination}")
+    hook = "/data/kubejs/server_scripts/quest_runtime_serialization_check.js"
+    marker = "QUEST_RUNTIME_SERIALIZATION_SAVED"
+    source = """ServerEvents.recipes(event => {
+  const file = Java.loadClass('dev.ftb.mods.ftbquests.quest.ServerQuestFile').INSTANCE;
+  if (!file) throw new Error('FTB Quests server file is not loaded');
+  file.markDirty();
+  file.saveNow();
+  console.info('QUEST_RUNTIME_SERIALIZATION_SAVED');
+});
+"""
+    identifier = run([*compose, "ps", "-q", "minecraft-server"]).stdout.strip()
+    since = started_at(identifier)
+    run([*compose, "exec", "-T", "minecraft-server", "sh", "-c",
+         'test ! -e "$1" && cat > "$1"', "quest-runtime", hook], input_text=source)
+    try:
+        rcon(compose, "reload")
+        deadline = time.monotonic() + 180
+        while marker not in current_log(compose, "minecraft-server", since):
+            if time.monotonic() >= deadline:
+                raise SmokeFailure("FTB runtime serialization marker was not observed")
+            time.sleep(1)
+        destination.parent.mkdir(parents=True, exist_ok=True)
+        run(["docker", "cp", f"{identifier}:/data/config/ftbquests/quests", str(destination)])
+        tool = ROOT / ".agents/skills/develop-modpack-quests/scripts/quest_tool.py"
+        result = run(["uv", "run", "python", str(tool), "runtime-diff",
+                      str(pack / "config/ftbquests/quests"), str(destination)])
+        print(clean_output(result.stdout))
+        print("quest_runtime_serialization=equivalent")
+    finally:
+        run([*compose, "exec", "-T", "minecraft-server", "rm", "-f", hook])
+
+
 def rcon_smoke(compose: list[str], pack: Path) -> None:
     checks = {
         "status": (
@@ -232,6 +272,8 @@ def fresh_override() -> Path:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--quest-runtime-output", type=Path,
+                        help="Save and compare FTB Quests through installed KubeJS; fresh restart mode only")
     parser.add_argument("--pack", type=pack_root, required=True, help="managed pack root")
     parser.add_argument(
         "--server-root",
@@ -272,6 +314,10 @@ def main() -> int:
     args = parse_args()
     if args.timeout <= 0:
         raise SystemExit("--timeout must be positive")
+    if args.quest_runtime_output and (not args.fresh_volume or not args.restart):
+        raise SystemExit("--quest-runtime-output requires --fresh-volume and --restart")
+    if args.quest_runtime_output and args.quest_runtime_output.exists():
+        raise SystemExit("--quest-runtime-output must be a new directory")
     if args.destroy_fresh_volume and not args.fresh_volume:
         raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
     try:
@@ -320,6 +366,8 @@ def main() -> int:
             failures.append(str(error))
         if failures:
             raise SmokeFailure("\n".join(failures))
+        if args.quest_runtime_output:
+            verify_quest_serialization(compose, args.pack, args.quest_runtime_output.resolve())
         if args.restart:
             rcon(compose, "save-all flush")
             run([*compose, "stop", "--timeout", "120", "minecraft-server"])

@@ -10,13 +10,13 @@
 	default_hide_dependency_lines: false
 	progression_mode: "linear"
 	quests: [{
-		x: 0.0d
-		y: 0.0d
+		x: -10.0d
+		y: -4.0d
 		id: "38C4C1840E4A4C33"
 		shape: "hexagon"
-		size: 1.5d
+		size: 1.6d
 		icon: {
-			id: "stellaris:rocket"
+			id: "minecraft:compass"
 		}
 		tasks: [{
 			id: "02747957FBCB74A5"
@@ -24,4 +24,78 @@
 		}]
 		rewards: [ ]
 	}]
+	quest_links: [
+		{
+			id: "2A9273F1D7D8F7D3"
+			linked_quest: "433DDC33D2847B02"
+			x: -6.0d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "45130C7D8DFC149E"
+			linked_quest: "6A54C26B4C23681E"
+			x: -2.0d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "529A555320772B9F"
+			linked_quest: "16CEC8735E222895"
+			x: 2.0d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "00E56C29C80CC189"
+			linked_quest: "71279875EB66EA4B"
+			x: 6.0d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "16F3E249CCB351D3"
+			linked_quest: "1E54E6F81CC433AB"
+			x: 10.0d
+			y: -4.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "72FF4FF05E7EBCEF"
+			linked_quest: "02C15580A6D6080D"
+			x: 2.0d
+			y: 1.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "64E7E02A194A20D1"
+			linked_quest: "7BD9E0EEF7834684"
+			x: 6.0d
+			y: 1.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "51C15041245D4BE2"
+			linked_quest: "064EB65704F22DB7"
+			x: 10.0d
+			y: 1.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+		{
+			id: "2466E11397260B3C"
+			linked_quest: "1350F7AA52E6D25B"
+			x: 10.0d
+			y: 6.0d
+			shape: "hexagon"
+			size: 1.5d
+		}
+	]
 }

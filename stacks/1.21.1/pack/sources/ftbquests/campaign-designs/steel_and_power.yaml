@@ -6,77 +6,77 @@ external_quests:
   create_ore_beneficiation.operate_beneficiation_line: 6A54C26B4C23681E
 quests:
 - key: works_order
-  goal: Keep the ore preparation and casting line running. Your next project is a works that repeatedly supplies steel components and electricity.
-  purpose: Brass machining and coke production can proceed in parallel. Alone, start the coke oven before expanding the mechanical workshop.
+  goal: The next works must keep supplying steel components and electricity. Brass machining runs across the upper lane; coke and power run below it. The workshops meet at the metal press.
+  purpose: Start the coke oven, then prepare brass equipment while the first batch cooks. Keep the ore line and foundry supplying iron and non-ferrous metals. You cannot remove every wait, but you can choose what happens during it.
   prerequisites:
   - create_ore_beneficiation.operate_beneficiation_line
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: heated_brass
   goal: Use a heated mixer over a blaze burner to alloy copper and zinc into brass. Check the current alloy recipe in EMI and feed ingots from your foundry.
   purpose: Brass leads to filtering, precise logistics and chemical-machine housings. The old factory has another customer.
   prerequisites:
   - works_order
   optional: false
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: controlled_transfer
   goal: Use brass funnels and filters to separate inputs and outputs. Keep washed material on its route and keep by-products from blocking the main output.
   purpose: Briefly block the outlet, then reopen it and check that flow resumes. A line that stops and recovers predictably is easier to expand.
   prerequisites:
   - heated_brass
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: assembly
   goal: Use deployers with belts or mechanical arms to make precision mechanisms repeatedly. The finished parts can be used for rotation speed controllers.
   purpose: Separate recirculating workpieces from finished parts and failed outputs. These parts support rotation-speed control and workshop expansion.
   prerequisites:
   - controlled_transfer
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: coke_oven
   goal: Follow the Engineer’s Manual to form a 3×3×3 coke oven from 27 coke bricks with the Engineer’s Hammer. Feed coal to produce coke and creosote.
   purpose: Drain creosote for treated wood. A full fluid tank also stops coke production.
   prerequisites:
   - works_order
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: blast_furnace
   goal: Form a 3×3×3 blast furnace from 27 blast bricks with the hammer. Process your existing iron ingots with coke to obtain steel and slag.
   purpose: The first furnace is manually loaded. Its coke and iron supply remains useful when you expand to an improved furnace or electric arc furnace.
   prerequisites:
   - coke_oven
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: steel_components
   goal: Make steel mechanical components from steel plates and copper. Begin with hammer work and crafting; the components blueprint at the Engineer’s Workbench reduces steel-plate use.
   purpose: These components keep going into heavy engineering blocks, Mekanism casings and rocket engines.
   prerequisites:
   - blast_furnace
   optional: false
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: generate
   goal: Connect an IE windmill to a kinetic dynamo. Wire its output to an LV capacitor and configure the input and output faces.
   purpose: Rotation and FE now form separate networks. Wind is useful for commissioning; recalculate supply before running a press and multiple chemical machines together.
   prerequisites:
-  - coke_oven
+  - creosote_workshop
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: distribution
   goal: Connect generation, storage and the workshop with LV connectors, relays and copper wire. Check machine power ports with the hammer and observe the capacitor under load.
   purpose: Route exposed wire away from walking paths. Match voltage tiers and connector limits before expanding the grid.
   prerequisites:
   - generate
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: metal_press
   goal: Build the metal press from the Engineer’s Manual and fit the plate mold. Connect power and conveyors so steel ingots emerge as steel plates.
   purpose: Steel plates are a recurring input for machine components and rocket fins. This process needs both power and logistics.
@@ -84,16 +84,16 @@ quests:
   - steel_components
   - distribution
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: improved_steel
   goal: Move to an improved blast furnace and automate iron and coke inputs plus steel and slag outputs. Preheaters are an optional throughput upgrade that consumes more power.
   purpose: Repeated production should now run without hand loading. Choose parallel furnaces or preheating to suit steel demand and available power.
   prerequisites:
   - steel_components
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: works_online
   goal: Run ore preparation, casting, brass, automated steelmaking and the metal press together. Produce steel components and check that stored energy is not draining indefinitely.
   purpose: The campaign now branches into railways and digital chemistry. Both support the final expedition; a team can work in parallel and a solo player can complete one at a time.
@@ -102,5 +102,21 @@ quests:
   - metal_press
   - improved_steel
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: limited food or decoration
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: Limited food, lighting or decorative commemoration.
+- key: creosote_workshop
+  goal: Turn coke-oven creosote into treated wood. Bucket crafting can start the workshop; a Create spout can handle repeated production. The wood feeds generating equipment and workbenches.
+  purpose: Collecting only the coke eventually stops both outputs. Arrange the fluid store and plank supply so you can see which side needs attention.
+  prerequisites:
+  - coke_oven
+  optional: false
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
+- key: stock_control
+  goal: 'Optional workshop improvement: read an output store with a stockpile switch, pause its supply when stock is sufficient, and resume when it falls.'
+  purpose: Continuous supply need not mean endless production. Processes that drop items onto the floor especially benefit from stopping before overflow. Choose thresholds around a useful order size and your available storage.
+  prerequisites:
+  - controlled_transfer
+  optional: true
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.

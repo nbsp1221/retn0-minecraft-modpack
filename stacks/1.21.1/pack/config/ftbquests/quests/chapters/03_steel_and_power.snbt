@@ -11,7 +11,7 @@
 	progression_mode: "linear"
 	quests: [
 		{
-			x: 0.0d
+			x: -8.0d
 			y: 0.0d
 			id: "09E52EB264F0D62E"
 			shape: "hexagon"
@@ -27,9 +27,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 2.0d
+			x: -4.0d
+			y: -5.0d
 			id: "4D4AE04305D6905F"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "create:brass_ingot"
 			}
@@ -46,9 +48,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 4.0d
+			x: 0.0d
+			y: -5.0d
 			id: "7D8712ECB1E62F8A"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "create:brass_funnel"
 			}
@@ -71,9 +75,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 6.0d
+			x: 4.0d
+			y: -5.0d
 			id: "386AFF612B59E344"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "create:deployer"
 			}
@@ -96,9 +102,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
+			x: -4.0d
 			y: 2.0d
 			id: "121DED029132E060"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:cokebrick"
 			}
@@ -130,9 +138,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 0.0d
+			y: 2.0d
 			id: "54E22F25F72AF6D3"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:blastbrick"
 			}
@@ -155,9 +165,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 6.0d
+			x: 4.0d
+			y: 2.0d
 			id: "6262C835700CFE92"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:component_steel"
 			}
@@ -175,12 +187,14 @@
 		}
 		{
 			x: 0.0d
-			y: 8.0d
+			y: 6.0d
 			id: "3B5ADF95423E6744"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:dynamo"
 			}
-			dependencies: ["121DED029132E060"]
+			dependencies: ["09FF38F2AA7A5641"]
 			tasks: [
 				{
 					id: "6F3168A812564ADB"
@@ -208,9 +222,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 10.0d
+			x: 4.0d
+			y: 6.0d
 			id: "2C0A768DBB0B11B5"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:wirecoil_copper"
 			}
@@ -233,9 +249,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 10.0d
+			x: 8.0d
+			y: 4.0d
 			id: "147780A85F09F9C3"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:mold_plate"
 			}
@@ -261,9 +279,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 6.0d
-			y: 8.0d
+			x: 8.0d
+			y: -2.0d
 			id: "50DE9E20547200E4"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:blastbrick_reinforced"
 			}
@@ -286,8 +306,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 13.0d
+			x: 12.0d
+			y: 0.0d
 			id: "16CEC8735E222895"
 			shape: "hexagon"
 			size: 1.5d
@@ -299,6 +319,14 @@
 				"147780A85F09F9C3"
 				"50DE9E20547200E4"
 			]
+			dep_control_pts: {
+				386AFF612B59E344: [
+					10.0d
+					-5.0d
+					12.0d
+					-4.0d
+				]
+			}
 			tasks: [{
 				id: "0237E0B80F18C8CF"
 				type: "checkmark"
@@ -307,11 +335,60 @@
 				id: "7FE87E6706459307"
 				type: "item"
 				item: {
-					id: "minecraft:golden_carrot"
+					id: "create:builders_tea"
 					count: 1
 				}
-				count: 8
+				count: 2
 			}]
+		}
+		{
+			x: -4.0d
+			y: 6.0d
+			id: "09FF38F2AA7A5641"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:treated_wood_horizontal"
+			}
+			dependencies: ["121DED029132E060"]
+			tasks: [{
+				id: "7BB67964F11C5521"
+				type: "item"
+				item: {
+					id: "immersiveengineering:treated_wood_horizontal"
+					count: 1
+				}
+				count: 8L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -8.0d
+			id: "03E55EB4AE0575A6"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "create:stockpile_switch"
+			}
+			optional: true
+			dependencies: ["7D8712ECB1E62F8A"]
+			tasks: [
+				{
+					id: "3070382A51F9B57E"
+					type: "item"
+					item: {
+						id: "create:stockpile_switch"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "63CF14E41929E0F0"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
 		}
 	]
 }

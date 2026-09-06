@@ -72,6 +72,25 @@ def valid_document() -> dict:
 
 
 class QuestToolTest(unittest.TestCase):
+    def test_quest_link_preserves_target_without_duplicating_tasks(self):
+        document = valid_document()
+        document["external_quests"] = {"previous.exit": "1234567890ABCDEF"}
+        document["chapter"]["quest_links"] = [{"key": "previous", "quest": "previous.exit", "position": [2.5, -1], "size": 1.5}]
+        result = quest_tool.compile_spec(self.model(document))
+        link = result.chapter["quest_links"][0]
+        self.assertEqual(str(link["linked_quest"]), "1234567890ABCDEF")
+        self.assertIsInstance(link["x"], quest_tool.snbt.Double)
+        self.assertIsInstance(link["size"], quest_tool.snbt.Double)
+        self.assertEqual(len(result.chapter["quests"]), 2)
+        self.assertNotIn("tasks", link)
+        self.assertEqual(quest_tool.typed_value(result.chapter), quest_tool.typed_value(quest_tool.snbt.loads(quest_tool.snbt.dumps(result.chapter))))
+
+    def test_quest_link_requires_declared_target(self):
+        document = valid_document()
+        document["chapter"]["quest_links"] = [{"key": "lost", "quest": "missing", "position": [0, 0]}]
+        with self.assertRaisesRegex(ValueError, "unknown quest link"):
+            self.model(document)
+
     def test_explicit_external_dependency_is_preserved(self):
         document = valid_document()
         document["external_quests"] = {"previous.exit": "1234567890ABCDEF"}
@@ -608,6 +627,25 @@ class QuestToolTest(unittest.TestCase):
             del chapter["quests"][0]["tasks"][0]["count"]
             chapter["order_index"] = quest_tool.snbt.Integer(2)
             quest_tool.write_tag(saved, chapter)
+            with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
+                quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+
+    def test_runtime_item_reward_default_is_equivalent_but_quantity_change_is_not(self):
+        result = quest_tool.compile_spec(self.model())
+        with tempfile.TemporaryDirectory() as parent:
+            authored, runtime = Path(parent) / "authored", Path(parent) / "runtime"
+            quest_tool.atomic_write_new_directory(result.files, authored)
+            path = authored / "chapters/test.snbt"
+            chapter = quest_tool.load_snbt(path)
+            reward = quest_tool.to_tag({"id": "1234", "type": "item", "item": {"id": "minecraft:bread", "count": 1}, "count": 1})
+            chapter["quests"][0]["rewards"] = quest_tool.snbt.List([reward])
+            quest_tool.write_tag(path, chapter)
+            shutil.copytree(authored, runtime)
+            del reward["count"]
+            quest_tool.write_tag(runtime / "chapters/test.snbt", chapter)
+            quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
+            reward["count"] = quest_tool.snbt.Integer(2)
+            quest_tool.write_tag(runtime / "chapters/test.snbt", chapter)
             with self.assertRaisesRegex(ValueError, "runtime changed authored semantics"):
                 quest_tool.assert_runtime_equivalent(authored, runtime, ["en_us", "ko_kr"])
 

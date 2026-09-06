@@ -6,37 +6,62 @@ external_quests:
   digital_chemistry.chemical_orders: 71279875EB66EA4B
 quests:
 - key: fuel_chemistry
-  goal: Enrich uranium ingots into yellowcake and process it into uranium oxide in a chemical oxidizer. React sulfuric acid and fluorite in a chemical dissolution chamber to obtain hydrofluoric acid, then combine it with uranium oxide in a chemical infuser to make uranium hexafluoride.
-  purpose: Inspect chemical containers and pipes as you connect each stage. Nuclear fuel production is more than putting an ore directly into a reactor.
+  goal: The project is a power station with working fuel, coolant and waste systems. Enrich uranium ingots into yellow cake, then use a chemical oxidizer to produce uranium oxide.
+  purpose: The acid line beside it can be built independently. Uranium oxide must meet hydrofluoric acid before the feed is ready for centrifuging. The machines compress a much longer real fuel-manufacturing process while retaining its need for two supply streams.
   prerequisites:
   - digital_chemistry.chemical_orders
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
+- key: acid_plant
+  goal: Oxidize sulfur into sulfur dioxide, chemically infuse it with oxygen to make sulfur trioxide, then combine it with water vapor for sulfuric acid. A rotary condensentrator can supply vapor from water.
+  purpose: Sulfur supplied through the dissolution chamber’s conversion slot can bootstrap small amounts. For repeated fuel production, choose a route with replenishing oxygen, water and sulfur. A full acid tank is a reserve, not a production rate.
+  prerequisites:
+  - digital_chemistry.chemical_orders
+  optional: false
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
+- key: fluoride_feed
+  goal: Supply fluorite and sulfuric acid to a chemical dissolution chamber to make hydrofluoric acid. Separate item and chemical ports and verify the substance in each pipe.
+  purpose: This line produces the reaction partner for uranium processing. Label its tanks so future pipe extensions do not depend on remembering which one was which.
+  prerequisites:
+  - acid_plant
+  optional: false
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
+- key: fuel_blending
+  goal: Combine uranium oxide and hydrofluoric acid in a chemical infuser to make uranium hexafluoride. Check which upstream line needs attention when either input runs short.
+  purpose: The next centrifuge abstracts isotope separation into fissile fuel. Before enlarging the feed store, test isolating and reconnecting the supply.
+  prerequisites:
+  - fuel_chemistry
+  - fluoride_feed
+  optional: false
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: fissile_fuel
   goal: Feed uranium hexafluoride to an isotopic centrifuge to produce fissile fuel. Arrange the supply so it can be isolated and reconnected before starting the reactor.
   purpose: Set a conservative burn rate from fuel production. A rate that empties your initial stockpile is not a sustainable operating rate.
   prerequisites:
-  - fuel_chemistry
+  - fuel_blending
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: cooling
   goal: Assemble the fission reactor but leave it off. Build the water-cooling loop, sufficient supply and heated-coolant outlet first. Begin with water cooling at a low burn rate.
   purpose: Check port modes and coolant inventory. Plan for pump-power loss or a blocked outlet; watch coolant, temperature and damage throughout commissioning.
   prerequisites:
   - fissile_fuel
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: waste_system
   goal: Connect the radioactive-waste output to dedicated piping and waste treatment or storage. Complete this route and provide capacity before starting the reactor.
   purpose: Breaking or dumping radioactive contents can release radiation. Keep the system away from living areas and prepare protective clothing. More storage alone is not permanent disposal.
   prerequisites:
   - fissile_fuel
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: scram
   goal: Connect reactor logic adapters and redstone control and test external shutdown. Permit operation only under healthy conditions and stop on faults such as low coolant or high temperature.
   purpose: Crafting an adapter is not a completed interlock. With the reactor off, change the inputs and verify that the shutdown path behaves as intended.
@@ -44,40 +69,40 @@ quests:
   - cooling
   - waste_system
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: first_burn
   goal: Recheck coolant and waste handling, then activate the reactor at a low burn rate. Watch temperature, coolant, damage and waste storage, and test a normal shutdown.
   purpose: You do not need to cause an accident by cutting coolant. Stop and repair the supply system if anything drifts; do not increase output.
   prerequisites:
   - scram
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: turbine
   goal: Send reactor steam to an industrial turbine, generate power and return condensate to cooling. Turbine exhaust capacity and reactor coolant supply must work together.
   purpose: Check whether stopping the turbine also blocks the reactor’s steam outlet. Inspect both the electrical and fluid systems.
   prerequisites:
   - first_burn
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: plutonium
   goal: Process nuclear waste into plutonium in an isotopic centrifuge, then react it with water and fluorite in a pressurized reaction chamber to make plutonium pellets. The spent nuclear waste also needs an outlet and storage.
   purpose: Pellets go into a shielded power component in the rocket nose. You process a fission by-product; you do not put the reactor aboard the rocket.
   prerequisites:
   - first_burn
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: polonium
   goal: Optionally turn nuclear waste into polonium with a solar neutron activator and make pellets. Check sunlight conditions and the separate spent-waste outlet.
   purpose: This branch leads to additional advanced Mekanism equipment. Plutonium is sufficient for the first rocket; waiting for sunlight is not a campaign gate.
   prerequisites:
   - first_burn
   optional: true
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: nuclear_online
   goal: Operate fuel production, reactor, turbine, coolant return and waste treatment together. Shut down, restart safely and produce another pellet for rocket noses.
   purpose: Maximum burn rate is not the objective. Sustainable feed and waste handling let you supply spacecraft manufacturing with power and power-source materials.
@@ -85,5 +110,5 @@ quests:
   - turbine
   - plutonium
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: limited food or decoration
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: Limited food, lighting or decorative commemoration.

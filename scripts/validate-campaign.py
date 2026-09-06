@@ -56,12 +56,20 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None) -> dict:
             assert q["optional"] == actual.get("optional", False), q["key"]
             assert q["goal"] == actual["description"]["en_us"][0], q["key"]
             assert all(q[field] for field in ("goal", "purpose", "proof", "reward_role")), q["key"]
-            if any(t["type"] == "checkmark" for t in actual["tasks"]):
-                assert "cannot automatically verify" in " ".join(actual["description"]["en_us"]), q["key"]
+            for task in actual["tasks"]:
+                if task["type"] == "checkmark":
+                    # Explain the detection boundary once in onboarding; each
+                    # check must still identify its own manual test or reading.
+                    assert task.get("title", {}).get("en_us", "").startswith(("Confirm:", "Read:")), q["key"]
+                    assert task.get("title", {}).get("ko_kr", "").startswith(("직접 확인:", "읽음:")), q["key"]
         semantic_count += len(implementation)
     for chapter, model in models.items():
         for name, identifier in model.external_quests.items():
             assert ids.get(name) == identifier, f"{chapter}: external ID drift: {name}"
+        for link in model.chapter.quest_links:
+            assert link.quest in model.external_quests or any(q.key == link.quest for q in model.chapter.quests), f"{chapter}: undeclared quest link"
+    briefing = authored["campaign_briefing"]["chapter"]["quests"][0]
+    assert "cannot automatically verify" in " ".join(briefing["description"]["en_us"])
 
     # A locked return must not complete merely because the player starts on Earth.
     for chapter, expected in {

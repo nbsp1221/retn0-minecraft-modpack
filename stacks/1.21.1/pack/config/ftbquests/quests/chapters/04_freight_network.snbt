@@ -11,7 +11,7 @@
 	progression_mode: "linear"
 	quests: [
 		{
-			x: 0.0d
+			x: -6.0d
 			y: 0.0d
 			id: "3A502881EDE92253"
 			shape: "hexagon"
@@ -27,9 +27,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.0d
-			y: 2.0d
+			x: -2.0d
+			y: -4.0d
 			id: "309F790619302F4D"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "create:track_station"
 			}
@@ -61,9 +63,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 2.0d
+			x: -2.0d
+			y: 3.0d
 			id: "15592EA4AB975EEA"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_manual"
 			}
@@ -91,9 +95,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 2.0d
+			y: 3.0d
 			id: "1928FF198912A249"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_cast_rail"
 			}
@@ -125,9 +131,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 6.0d
+			x: 6.0d
+			y: 3.0d
 			id: "3C3FFB0E387245E4"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_rail"
 			}
@@ -150,9 +158,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 8.0d
+			x: 10.0d
+			y: 3.0d
 			id: "5A878ABA38D47639"
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiverailroading:item_hook"
 			}
@@ -175,8 +185,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 11.0d
+			x: 14.0d
+			y: 0.0d
 			id: "02C15580A6D6080D"
 			shape: "hexagon"
 			size: 1.5d
@@ -184,7 +194,7 @@
 				id: "minecraft:chest"
 			}
 			dependencies: [
-				"309F790619302F4D"
+				"60675E4A60A147FD"
 				"5A878ABA38D47639"
 			]
 			tasks: [{
@@ -195,11 +205,55 @@
 				id: "7C133235819AAE89"
 				type: "item"
 				item: {
-					id: "minecraft:sea_lantern"
+					id: "minecraft:lantern"
 					count: 1
 				}
-				count: 8
+				count: 4
 			}]
+		}
+		{
+			x: 6.0d
+			y: -4.0d
+			id: "60675E4A60A147FD"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			dependencies: ["309F790619302F4D"]
+			tasks: [
+				{
+					id: "20A99C4962808F4B"
+					type: "item"
+					item: {
+						id: "create:portable_storage_interface"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "69DDB34F610E6497"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 10.0d
+			y: 7.0d
+			id: "3EE8F275943B523D"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiverailroading:item_hook"
+			}
+			optional: true
+			dependencies: ["5A878ABA38D47639"]
+			tasks: [{
+				id: "28CED3E45154D4BF"
+				type: "checkmark"
+			}]
+			rewards: [ ]
 		}
 	]
 }

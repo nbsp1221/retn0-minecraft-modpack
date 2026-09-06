@@ -11,53 +11,53 @@ quests:
   prerequisites:
   - space_expedition.moon_return
   optional: false
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: mars_materials
-  goal: Obtain and process Martian tharsite ingots and expand Stellaris fluid storage. Decide which supplies to produce locally and which to bring from Earth.
-  purpose: Test oxygen and fuel replenishment at the Martian base. Local materials should support outpost operation as well as a collection.
+  goal: Process Martian tharsite into ingots, then make a fluid cell and a Stellaris storage tank. Give oxygen and fuel separate stores and test refueling.
+  purpose: Mars expands the supply capacity for later expeditions. Separate locally produced goods from Earth deliveries; you need not duplicate every factory on every planet.
   prerequisites:
   - mars
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: venus
   goal: Maintain the supply procedure from the Mars expedition and land on Venus. Fuel cost changes with the departure world, so check remaining fuel whenever you change destination.
   purpose: Venus has no breathable oxygen and has storms. Protect the rocket and supplies on arrival and mark the return site.
   prerequisites:
   - mars_materials
   optional: false
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: venus_materials
-  goal: Mine Venus corronium and process it into an ingot. Confirm that you can recover the sample while maintaining local oxygen, power and storage.
-  purpose: A sample records the visit; a supply shelter makes another visit possible. Leave both outcomes behind.
+  goal: Process Venusian corronium into an ingot for the geological collection. The field project is redeploying supply equipment proven on the Moon and Mars. Sample collection and base operation need different preparations.
+  purpose: Set up power, oxygen charging, return fuel and an enclosed shelter. Unpack the supplies and actually recharge and refuel. If a part is missing, improve the next expedition crate.
   prerequisites:
   - venus
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: mercury
   goal: Mercury is next. Prepare a full tank, separate fuel for returning to Earth, and a way to replenish oxygen.
   purpose: Returning from Mercury to Earth needs about 4,787 mB of standard fuel. Use the large tank and refuel locally before the return.
   prerequisites:
   - venus_materials
   optional: false
-  proof: inventory possession or dimension arrival; not proof of production or a sustained factory
-  reward_role: none
+  proof: Inventory possession or dimension arrival; not proof of production.
+  reward_role: None.
 - key: mercury_materials
-  goal: Obtain and process raw solerium on Mercury. Test oxygen, power and fuel replenishment, then prepare the sample and rocket for Earth.
-  purpose: An outpost is a working departure point, not just a chest. Keep reserve oxygen and return fuel apart from normal operations.
+  goal: Collect Mercury’s solerium. It feeds higher-tier Stellaris cables and energy banks. Keep a sample and upgrade an energy bank for the local charging station.
+  purpose: The important direction now is home. Actually fill the oxygen and fuel needed for departure, then leave emergency supplies separate from the normal stores.
   prerequisites:
   - mercury
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: none
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: None.
 - key: home
-  goal: Return to Earth in the rocket refueled on Mercury. Leave the Moon, Mars, Venus and Mercury supply sites reusable and organize your expedition samples.
-  purpose: Produce another set of rocket parts or a new fuel shipment at the Earth factory. A production network that explored four worlds and brought you home completes this campaign.
+  goal: Refuel the rocket and return to Earth. Leave the lunar, Martian, Venusian and Mercurian depots able to recharge and support another departure. In a team, account for the last person home.
+  purpose: 'Arrange the samples, then order supplies for another expedition. If the ore line, steelworks, railway, chemical plant and power station can respond, the original project is complete: you built somewhere to return to.'
   prerequisites:
   - mercury_materials
   optional: false
-  proof: player confirmation plus inventory/arrival where present
-  reward_role: limited food or decoration
+  proof: Explicitly labelled manual confirmation; item ownership and arrival remain proxies.
+  reward_role: Limited food, lighting or decorative commemoration.

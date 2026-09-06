@@ -26,7 +26,7 @@ chapter:
   - key: mission_order
     position:
     - 0
-    - 0
+    - -6
     title:
       ko_kr: 우주선 공장의 주문서
       en_us: The Spacecraft Work Order
@@ -55,8 +55,8 @@ chapter:
     size: 1.5
   - key: air_supply
     position:
-    - -3
-    - 2
+    - -6
+    - -2
     title:
       ko_kr: 숨도 공장에서 준비한다
       en_us: Breathing Is a Supply Job
@@ -66,11 +66,9 @@ chapter:
       ko_kr:
       - Stellaris 물 분리기에 물과 전력을 공급해 산소를 만들고 우주복 흉갑을 산소 출력 슬롯에서 충전하세요. 물 분리기의 수소 출력에도 공간을 마련하세요.
       - Mekanism 기체 산소와 Stellaris 액체 산소는 같은 이름의 다른 자원입니다. 직접 같은 파이프로 연결된다고 가정하지 말고 Stellaris 충전 경로를 사용하세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Supply a Stellaris water separator with water and power to make oxygen, and fill the spacesuit chestplate in its oxygen output slot. Provide space for its hydrogen output too.
       - Mekanism’s oxygen chemical and Stellaris oxygen fluid are different resources despite sharing a name. Use the Stellaris filling route rather than assuming direct pipe compatibility.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: mission_order
     tasks:
@@ -84,13 +82,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 숨도 공장에서 준비한다'
+        en_us: 'Confirm: Breathing Is a Supply Job'
     rewards: []
+    shape: square
+    size: 1.0
   - key: suit
     position:
-    - -3
-    - 4
+    - -6
+    - 2
     title:
       ko_kr: 벗으면 안 되는 작업복
       en_us: Workwear You Keep On
@@ -100,11 +100,9 @@ chapter:
       ko_kr:
       - 우주복 네 부위를 준비하고 흉갑의 산소가 찼는지 확인하세요. 예비 산소, 음식, 공구와 귀환용 연료도 별도로 준비하세요.
       - 아이템 감지는 소유만 확인합니다. 착용·충전·잔량 확인은 직접 해야 합니다. 출발 전 보급 절차를 지구에서 한 번 시험하세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Prepare all four spacesuit pieces and verify that the chestplate contains oxygen. Pack reserve oxygen, food, tools and return fuel separately.
       - Item detection checks possession only. You must confirm equipment, filling and remaining supply yourself. Rehearse replenishment on Earth before departure.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: air_supply
     tasks:
@@ -139,13 +137,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 벗으면 안 되는 작업복'
+        en_us: 'Confirm: Workwear You Keep On'
     rewards: []
+    shape: square
+    size: 1.0
   - key: propellant
     position:
     - 0
-    - 4
+    - -2
     title:
       ko_kr: 연료와 부산물의 두 출구
       en_us: Two Outlets at the Refinery
@@ -155,11 +155,9 @@ chapter:
       ko_kr:
       - Stellaris 원유를 연료 정제기에 공급해 로켓 연료와 디젤을 생산하세요. 에너지와 두 액체의 저장·배출 경로를 마련하고 연료 양동이를 채우세요.
       - 디젤은 기본 로켓의 추진제가 아닙니다. 연료 종류를 확인하고 반복 원정에 필요한 보급 저장고를 두세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Feed Stellaris oil to a fuel refinery to produce rocket fuel and diesel. Provide power and storage or outlets for both fluids, then fill fuel buckets.
       - Diesel is not propellant for the basic rocket. Check fuel type and maintain a depot for repeated expeditions.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: mission_order
     tasks:
@@ -173,13 +171,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 연료와 부산물의 두 출구'
+        en_us: 'Confirm: Two Outlets at the Refinery'
     rewards: []
+    shape: square
+    size: 1.0
   - key: airframe
     position:
-    - 3
-    - 4
+    - 8
+    - -2
     title:
       ko_kr: 날개는 프레스에서
       en_us: Fins from the Press
@@ -210,26 +210,26 @@ chapter:
           count: 1
         count: 1
     rewards: []
+    shape: square
+    size: 1.0
   - key: engine
     position:
-    - 3
-    - 6
+    - 4
+    - 1
     title:
       ko_kr: 공장들이 만나는 엔진
-      en_us: The Engine Brings the Factories Together
+      en_us: An Engine from Every Factory
     icon:
       id: stellaris:rocket_engine
     description:
       ko_kr:
       - 최종 제어 회로, HDPE 시트, 강철 기계 부품과 중금속 블록으로 로켓 엔진을 조립하세요. 중금속은 Stellaris의 기존 가열 경로로 만듭니다.
       - 주문 후 소모된 회로와 플라스틱이 다시 생산되는지 확인하세요. 첫 엔진을 만들고 생산선을 해체하면 다음 원정도 처음부터입니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Assemble the rocket engine from ultimate control circuits, HDPE sheet, steel mechanical components and a heavy-metal block. Use Stellaris’s existing heating route for heavy metal.
       - Check that used circuits and plastics are replenished after the order. Keep these production lines available for the next expedition.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
-    - quest: airframe
+    - quest: mission_order
     tasks:
     - key: part_1
       type: item
@@ -241,13 +241,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 공장들이 만나는 엔진'
+        en_us: 'Confirm: The Engine Brings the Factories Together'
     rewards: []
+    shape: square
+    size: 1.0
   - key: rocket
     position:
     - 0
-    - 8
+    - 5
     title:
       ko_kr: 부품이 아닌 우주선
       en_us: A Spacecraft, Fully Assembled
@@ -257,15 +259,19 @@ chapter:
       ko_kr:
       - 로켓 작업대에서 기수, 날개, 엔진과 강철을 조립해 완성 로켓을 만드세요. 발사대를 설치하고 로켓을 배치한 뒤 연료를 채우세요.
       - 기본 탱크 용량은 3,000mB입니다. 출발 연료와 귀환 연료는 별개의 예산이며 탑승 인원마다 우주복과 보급품을 확인해야 합니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Assemble the nose, fins, engine and steel into a complete rocket at the rocket station. Install a launch pad, place the rocket and fill it with fuel.
       - The basic tank holds 3,000 mB. Outbound and return fuel are separate budgets; check suits and supplies for every passenger.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: suit
-    - quest: propellant
+    - quest: fuel_reserve
     - quest: engine
+    - quest: airframe
+      control_points:
+      - - 9
+        - 4
+      - - 4
+        - 5
     tasks:
     - key: part_1
       type: item
@@ -284,8 +290,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 부품이 아닌 우주선'
+        en_us: 'Confirm: A Spacecraft, Fully Assembled'
     rewards:
     - key: supplies
       type: item
@@ -295,11 +301,11 @@ chapter:
           count: 1
         count: 8
     shape: hexagon
-    size: 1.5
+    size: 1.7
   - key: moon
     position:
     - 0
-    - 10
+    - 9
     title:
       ko_kr: '첫 착륙: 달'
       en_us: 'First Landing: Moon'
@@ -320,11 +326,11 @@ chapter:
       fields:
         dimension: stellaris:moon
     rewards: []
-    shape: hexagon
+    shape: octagon
     size: 1.5
   - key: moon_depot
     position:
-    - -3
+    - -5
     - 12
     title:
       ko_kr: 산소와 연료가 기다리는 곳
@@ -335,11 +341,9 @@ chapter:
       ko_kr:
       - 달에 닫힌 거주 공간, 산소 분배기, 전력·물·산소 충전과 연료 저장고를 설치하세요. 분배기의 범위와 실제 산소 상태를 확인한 뒤 내부에서 보급을 시험하세요.
       - 분배기를 소유하는 것으로 기지가 완성되지는 않습니다. 문을 닫은 상태, 재충전, 다음 출발 준비와 예비 보급품까지 직접 확인하세요.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Build an enclosed lunar shelter with an oxygen distributor, power, water, oxygen filling and a fuel depot. Check the distributor range and actual oxygen status, then test replenishment inside.
       - Possessing a distributor is not a completed base. Confirm the enclosed state, refilling, preparation for the next launch and reserve supplies.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: moon
     tasks:
@@ -353,12 +357,14 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 산소와 연료가 기다리는 곳'
+        en_us: 'Confirm: Where Air and Fuel Wait'
     rewards: []
+    shape: square
+    size: 1.0
   - key: desh_tank
     position:
-    - 3
+    - 5
     - 12
     title:
       ko_kr: 연료를 더 싣는 선택
@@ -369,11 +375,9 @@ chapter:
       ko_kr:
       - 달에서 데시를 확보해 대형 연료 탱크 업그레이드를 만드세요. 로켓에 장착한 뒤 용량이 5,000mB인지 확인하세요.
       - 이동 가능 여부는 연료 종류와 잔량으로 결정되며 큰 탱크도 귀환 연료를 무한히 만들어 주지는 않습니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Obtain desh on Moon and make the big fuel tank upgrade. Install it in the rocket and check the 5,000 mB capacity.
       - Fuel type and remaining quantity determine range, and a larger tank does not create unlimited return fuel.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: moon
     tasks:
@@ -387,13 +391,15 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 연료를 더 싣는 선택'
+        en_us: 'Confirm: Carry More Fuel'
     rewards: []
+    shape: square
+    size: 1.0
   - key: moon_return
     position:
     - 0
-    - 14
+    - 16
     title:
       ko_kr: 가까울 때 귀환을 연습
       en_us: Rehearse the Return Nearby
@@ -403,11 +409,9 @@ chapter:
       ko_kr:
       - 달에서 다시 급유하고 지구로 돌아오세요. 로켓 회수·재배치와 산소 재충전까지 확인하면 더 먼 원정의 보급 절차를 반복할 수 있습니다.
       - 첫 귀환은 종료가 아니라 시험 비행의 완성입니다. 다음 목표는 Mars입니다.
-      - 체크는 직접 확인하는 항목입니다. 퀘스트북은 설비의 연결·연속 운전을 자동 판정하지 않습니다.
       en_us:
       - Refuel on Moon and return to Earth. Check rocket recovery, redeployment and oxygen refilling so you can repeat the supply procedure on longer missions.
       - This return completes the test flight, not the campaign. Mars is next.
-      - This check is your confirmation. The quest book cannot automatically verify connected machinery or continuous operation.
     dependencies:
     - quest: moon_depot
     - quest: desh_tank
@@ -419,6 +423,73 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 설명한 운전 상태를 직접 확인
-        en_us: Confirm the described operating state
+        ko_kr: '직접 확인: 가까울 때 귀환을 연습'
+        en_us: 'Confirm: Rehearse the Return Nearby'
+    rewards:
+    - key: supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blue_banner
+          count: 1
+        count: 1
+      title:
+        ko_kr: 달 기지의 깃발
+        en_us: A flag for the lunar depot
+    shape: square
+    size: 1.0
+  - key: ground_rehearsal
+    position:
+    - -6
+    - 5
+    title:
+      ko_kr: 발사하지 않는 발사 연습
+      en_us: Rehearse on the Ground
+    icon:
+      id: stellaris:space_suit_chestplate
+    shape: circle
+    size: 1.0
+    description:
+      ko_kr:
+      - 선택 점검입니다. 지구에서 실제 원정 장비를 착용하고, 보급 상자에서 산소·음식·공구·예비 연료를 꺼내 다시 정리해 보세요. 돌아온 뒤 로켓에 연료를 넣는 절차도 여기서 연습할 수 있습니다.
+      - 팀 진행 표시가 같아도 각자의 흉갑 산소는 따로 확인해야 합니다. 체크 하나가 전원의 생명 유지 장치를 채워 주지는 않습니다.
+      en_us:
+      - 'Optional ground rehearsal: wear the expedition equipment and practice unpacking and repacking oxygen, food, tools and reserve fuel. Rehearse the refueling procedure here as well.'
+      - Shared quest progress does not fill every traveler’s chestplate. Check each person’s oxygen separately before departure.
+    dependencies:
+    - quest: suit
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 각 탑승자의 착용·충전·보급 확인'
+        en_us: 'Confirm: each traveler checks equipment, charge and supplies'
+    rewards: []
+    optional: true
+  - key: fuel_reserve
+    position:
+    - 0
+    - 1
+    title:
+      ko_kr: 돌아올 몫은 따로
+      en_us: Set Aside the Return Fuel
+    icon:
+      id: stellaris:fuel_bucket
+    shape: square
+    size: 1.0
+    description:
+      ko_kr:
+      - 로켓에 넣을 연료와 귀환 때 넣을 연료를 따로 보관하세요. 정제기의 디젤 출구가 가득 찬 상태에서도 연료가 계속 나올 것이라고 기대하면 안 됩니다.
+      - 발사대 옆 저장고에서 출발용 용기에 연료를 옮기고, 꺼낸 만큼 다시 보충해 보세요. 귀환용 비축분은 그대로 남아 있어야 합니다. 로켓을 조립한 뒤에는 이 저장고에서 급유합니다.
+      en_us:
+      - Store departure fuel separately from the fuel you will load for the return. The refinery cannot keep producing fuel indefinitely against a full diesel outlet.
+      - Transfer fuel from the launch-site store into departure containers, then replenish what you took. Keep the return reserve untouched. Once the rocket is assembled, this store will supply its fuel.
+    dependencies:
+    - quest: propellant
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 출발용 연료를 꺼내고 저장고 재보충'
+        en_us: 'Confirm: withdraw departure fuel and replenish the store'
     rewards: []

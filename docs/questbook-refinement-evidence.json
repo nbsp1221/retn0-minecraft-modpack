@@ -1,0 +1,175 @@
+{
+  "schema": 1,
+  "date": "2026-09-06",
+  "pack_version": "0.2.0-rc2",
+  "baseline_commit": "61aca67",
+  "workbench_commit": "ba43a5237ea46a0026539a0b2a9a6deecb069602",
+  "pack_sha256": "6f09e61b882c4ecbc4d1a91a6168e1ffaab11fb91c935b859dfb41535de12563",
+  "index_sha256": "ca0782e816303d043071c209a0c44143cb260f713d82cd0f03172672140fc509",
+  "distribution": {
+    "path": ".cache/questbook-refinement/retn0-1.21.1-0.2.0-rc2.mrpack",
+    "sha256": "e8dfa91d1626e744a4da249369624db4bf44da172d1542548d470d95c201d832",
+    "validation": "artifacts=144/144 overrides=209 sides={'client': 21, 'both': 112, 'server': 11} client=133 server=123 errors=0"
+  },
+  "semantic_diff": {
+    "preserved_quest_ids": 194,
+    "added_quest_ids": 11,
+    "removed_quest_ids": 0,
+    "summary": {
+      "chapter_count": 11,
+      "quest_count": 205,
+      "task_count": 318,
+      "reward_count": 145,
+      "root_count": 29,
+      "max_depth": 48,
+      "edges": 199,
+      "leaves": 70,
+      "checkmark_only_quests": 18,
+      "checkmark_only_ratio": 0.08780487804878048,
+      "observable_quests": 187,
+      "observable_quest_ratio": 0.9121951219512195,
+      "tasks_per_quest": 1.551219512195122
+    }
+  },
+  "native_quest_links": 9,
+  "pack_validation": "metadata=144 indexed_runtime=353 projects=144 sides={'both': 112, 'client': 21, 'server': 11} errors=0",
+  "content_validation": "scripts=8 custom_items=2 process_supplements=1 progression_contracts=1 chapters=11 quests=205 quest_sources=11 errors=0",
+  "roundtrip": {
+    "files": 15,
+    "passed": 15,
+    "failed": 0
+  },
+  "campaign_runtime_checks": {
+    "campaign_quests": 71,
+    "external_references": 16,
+    "runtime_resource_checks": 149,
+    "runtime_recipe_handoffs": 9
+  },
+  "recipe_evidence": {
+    "runtime_capture": ".cache/campaign/rc-runtime",
+    "graph": ".cache/campaign/rc-graph/graph-chemical.json",
+    "scope": "Exact same installed artifacts and recipe sources as rc1; this revision changes no recipes. Fresh rc2 server loads 19181 recipes.",
+    "industrial_recipe_source_sha256": "a5f50d287105eeebeced4f06851cb6bdb8003955e4042d64ac44846c8afb95f1"
+  },
+  "fresh_server": {
+    "project": "minecraft-server-check-2785704",
+    "install": "passed",
+    "shutdown": "normal, exit 0, all dimensions saved",
+    "restart": "same volume and world, healthy",
+    "ftb_runtime_serialization": "equivalent",
+    "ftb_loaded": {
+      "groups": 3,
+      "chapters": 11,
+      "quests": 205,
+      "locales": 2
+    },
+    "log_sha256": "f25068be830fbf7c35262abdd87ab6cae9733acea30592cd1ed33cfab935b49f",
+    "runtime_saved": ".cache/questbook-refinement/runtime-saved-final"
+  },
+  "runtime_comparison_correction": "Initial comparison rejected omitted default count=1 on three item rewards. Exact ItemReward bytecode confirmed default elision. The comparator now normalizes only this one-item-stack default; a regression test still rejects changed quantities. Clean install, save, stop and restart were repeated afterward.",
+  "tests": {
+    "quest_compiler": 38,
+    "quest_design": 17,
+    "project_regressions": 38,
+    "workbench": 74,
+    "compose_lint": "passed",
+    "javascript_syntax": "passed",
+    "diff_whitespace": "passed"
+  },
+  "visual_review": {
+    "renderer": "existing modpack-workbench",
+    "viewport": [
+      1600,
+      1000
+    ],
+    "locales": [
+      "ko_kr",
+      "en_us"
+    ],
+    "changed_chapters": 9,
+    "views": [
+      "overview",
+      "working with selected details"
+    ],
+    "working_view_width_quest_units": 12,
+    "browser_detail_checks": 410,
+    "native_link_navigation_checks": 9,
+    "main_chapter_geometry": {
+      "node_overlaps": 0,
+      "edge_crossings": 0,
+      "unresolved_dependencies_or_links": 0
+    },
+    "screenshots": {
+      "refinement-en_us-0-overview.png": "9fedbcf000dbddde99908d2d48ed3ae793669dd734f97bc23eb667cf6822819a",
+      "refinement-en_us-0-working.png": "d2c8fbda84caf3a8b707bc279730d7a08bc3a6276300ef73b1188ba20bc1b2cc",
+      "refinement-en_us-1-overview.png": "f877c34c394f777aa7aef5a43332f841c4cdbd5a89866476d47f1319e0db827c",
+      "refinement-en_us-1-working.png": "f2fdc0a80d24f9e8903a5114bc97372b7a9e672af1213d319e9f8c8d51099f8d",
+      "refinement-en_us-2-overview.png": "bd5277d97873f3b6233ab3109ae6a02dfdc30984b69956c791c2680b27249196",
+      "refinement-en_us-2-working.png": "0d56b0f3351120ed365ab0357fc908c63ded6834280e98108da98ee68addc9f1",
+      "refinement-en_us-3-overview.png": "8a352bd3e50291a89dc77316f731f193f5e5fad6b993f8d78013d6c890d036c0",
+      "refinement-en_us-3-working.png": "1b459deac58078f7f13d775c6a2a4511063ae51e1ed38dfa2b118dd0d51687fa",
+      "refinement-en_us-4-overview.png": "38c2f54ca31399fe7de96bdc55376b4d9908b52080548e4ee3fa07fe4cc7f16b",
+      "refinement-en_us-4-working.png": "4483352326f0512c184324d387bc9a4de4bc66218caa29b101b3ddad484bb182",
+      "refinement-en_us-5-overview.png": "01ea44c5a4103b941ea5b742d2029d530a8eea3ebcc13a0d4d9b99e6b16fb550",
+      "refinement-en_us-5-working.png": "7b3c7e97d60c5d617e71786623386bc1ada8550fd094cd8da914fd2aba8bf9a3",
+      "refinement-en_us-6-overview.png": "3128a0cbb72581e84adea73ff6754d812036970455c9b16c91d77ec41f13dd78",
+      "refinement-en_us-6-working.png": "59bfede0020fbb5fa102e8ca9c17ee54c597560942c975d59cf97f91f051da7e",
+      "refinement-en_us-7-overview.png": "501f8fd3cc7429cc1f39ed60d51d54e8a37e18f0398512b962213263c592f11d",
+      "refinement-en_us-7-working.png": "a65e6fbecf59684c1f223b0a58a909ad4476ec9f066d5ea6b9016de6fcd06a0b",
+      "refinement-en_us-8-overview.png": "b5ecfd7e7e76511ee124f50dcd39669740010dc6a88cb6336bb7d8c2b00b0334",
+      "refinement-en_us-8-working.png": "da4323c6397fdb6b9139abf2a29a638bc2cfb5df69bc26ad3508790b859e91cf",
+      "refinement-ko_kr-0-overview.png": "a4230f3b14dfd4e36e4d2f9388b534970408cb0f77f9e4d869cfa36bd4b413fa",
+      "refinement-ko_kr-0-working.png": "6553d681e907ecdaf9beb8ecfafdbdbff4800ac7eafc716cfa80e82bbbbe2680",
+      "refinement-ko_kr-1-overview.png": "4d259ba68bc9e5bc9259bc136a732496a0ce53fcba0ae21ed5ab8a808aef1f22",
+      "refinement-ko_kr-1-working.png": "b89228de3a2615046ca6f994597adbdc31121ffee30599c0b206953e31e43855",
+      "refinement-ko_kr-2-overview.png": "cef3d5eadd30d47ba0312300f48ce2b2639d3006ed292d0d3e8046fb29fc3b34",
+      "refinement-ko_kr-2-working.png": "044cccd23849bf075c3f389923af1c8962dc34d9871d951406383efcfdfac9cf",
+      "refinement-ko_kr-3-overview.png": "0587bdca6e895aff923c85bdeaa5f5191f8f01ffe38e4bf5030031765b34071d",
+      "refinement-ko_kr-3-working.png": "514d1b2b8b404b3be67607e540d3f0b0aa3f04abd073d44df8b147f9a868ae96",
+      "refinement-ko_kr-4-overview.png": "33c0f33af4c567d7873db7de63d485bcfa9d50b17cd36eed012ebe9d33365e2d",
+      "refinement-ko_kr-4-working.png": "2078e2a2968bafbac66a4cddb21c4456af92d4b03df0cf7416287b6ed7961553",
+      "refinement-ko_kr-5-overview.png": "15ea6184d247c6a54e072996d125266c7d1685f8970eda9f2281f7b1d848f700",
+      "refinement-ko_kr-5-working.png": "8b064d8fbe877e8e16a9e2b981e424765a7f4a6ce6900cc2e499913b15c72c48",
+      "refinement-ko_kr-6-overview.png": "babfabffd65a581227bbf1ea89b67b74f4a834d1baebf96f1ec78e4009cf4420",
+      "refinement-ko_kr-6-working.png": "bfb045cd09da7793e6856ebb4901d0272909ab9332be2fe76d87a29569fb32bb",
+      "refinement-ko_kr-7-overview.png": "23835eb4e6f0af0bda697ac2da25d9d4e78f9d08f85adec4784f311225d03f26",
+      "refinement-ko_kr-7-working.png": "441153cc35e1df9f54d90490bb2fe0eb241de6100d55c6a165dcca41e5539143",
+      "refinement-ko_kr-8-overview.png": "308eaa84a0a3af6aa872fc68e19ac28762faf72890783e9f64e829cb73cce158",
+      "refinement-ko_kr-8-working.png": "dec01b219f5fdc870eb7a4f439b70bf6693ce564aeebb875b6c90f6551744bee"
+    },
+    "limitations": [
+      "Missing atlas icons use abbreviations; no custom 3D item parity",
+      "No native Minecraft client rendering or actual team-state evidence",
+      "No human playthrough; fun, comprehension, fatigue, pacing and multiplayer behavior remain hypotheses"
+    ]
+  },
+  "workbench_source_check": {
+    "pack": "retn0",
+    "quest_source_files": {
+      "chapter_groups.snbt": "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb",
+      "chapters/00_campaign_briefing.snbt": "bdf6554ed4c2e7dbea4a82649a6e02ab3386decaa687d233d07e472f8648da0e",
+      "chapters/01_manual_metallurgy.snbt": "5f826de62de2b369f0307a39de395f70c28422cf2b015f693027194f91ef6534",
+      "chapters/02_create_ore_beneficiation.snbt": "8477fa49d9b3a07f6784eaa2538bbe024d5332170b43505c4d575e4a8be0c416",
+      "chapters/03_steel_and_power.snbt": "067c1b4538919e773cdcd567f431925453eac4edd9cd0b005b02bd6c25d98f7e",
+      "chapters/04_freight_network.snbt": "faf4d18131e9386a531d7b80b15be2aed6fc71d72857f35d214f402c190f819d",
+      "chapters/05_digital_chemistry.snbt": "dce0fc9b0e017d4b4dc453c4716fdf17b05b424f0ae0005efe3402bf2d824192",
+      "chapters/06_nuclear_operations.snbt": "72eb04a0b9ce6296e9b50ab5023681bb51eda154328aa4b88623b36a30f8eaa1",
+      "chapters/07_space_expedition.snbt": "27b25535054939baec51ddee617582a2d9d6d43bc3a5a2cf6a326821f6487b60",
+      "chapters/08_twilight_expedition.snbt": "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff",
+      "chapters/09_planetary_logistics.snbt": "a01924dd166bd6203b3fb27f8e74d1fd8251a8582c66eb4bcda3ff247381140b",
+      "chapters/10_bounty_hunter.snbt": "de08f24aa838a0c94d8f7a15961c2389cee111e4813505881eeb4e2fbe7f91d1",
+      "data.snbt": "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81",
+      "lang/en_us.snbt": "d5f117406353c442fe1e1aa4a840b6757fc0ce5d2b96d13b2b44e6542c484b7e",
+      "lang/ko_kr.snbt": "41bd4b326ec13f8cccb2eaa86014caa9390f44e98b256b975923217d7bbde6ef"
+    },
+    "all_match": true,
+    "parserSha256": "06078d0d89a98331320c412d832542910503cac2d11800f6bf33d1be5d50838a"
+  },
+  "development_server": {
+    "profile": "stacks/1.21.1/server/compose.yaml",
+    "state": "healthy with final pack",
+    "log_sha256": "9a34942c30614a4106a0c9bc871000ea46008f6cbc8dd283a659476fcacebcc6",
+    "quest_semantics": "equivalent to final pack; all nine changed chapter files and both locale files are byte-identical",
+    "quest_equivalence_log_sha256": "5093ab29a6798bee5a506cdb0e420cb66bce2fdea69a04ee33070e1ec4e7adc6"
+  }
+}

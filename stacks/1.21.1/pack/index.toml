@@ -26,7 +26,7 @@ hash = "830dc6757d7aa7644c1cd027f0cf52d96c20a1122730ba840f3e777a3df3871e"
 
 [[files]]
 file = "config/bcc-common.toml"
-hash = "746e5aa65e4a415b6a0643f7532609ed9dd7af4561c139cd7e0c6e6208edc52c"
+hash = "013b8ba59923b478b5500523d43867b8c4643bc76e35ef5920e6f28ee69f2883"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
@@ -42,35 +42,35 @@ hash = "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_campaign_briefing.snbt"
-hash = "7552f61250fb8292ab5041626f887bf8e061bd2e720281ddfface33e85a440c5"
+hash = "bdf6554ed4c2e7dbea4a82649a6e02ab3386decaa687d233d07e472f8648da0e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
-hash = "f4fdbe962b2d03351e3d2a8c6cf908e61b00767898a4d5e6674ddb3cda957a44"
+hash = "5f826de62de2b369f0307a39de395f70c28422cf2b015f693027194f91ef6534"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
-hash = "88fddf9b704b38750952e8198a88b63a32b4324ca190c5c8523256601217bce1"
+hash = "8477fa49d9b3a07f6784eaa2538bbe024d5332170b43505c4d575e4a8be0c416"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_steel_and_power.snbt"
-hash = "d8b3246ab50e58dea74d491c708612fd9c8b23ac694d9661276d0310be2b2723"
+hash = "067c1b4538919e773cdcd567f431925453eac4edd9cd0b005b02bd6c25d98f7e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_freight_network.snbt"
-hash = "a01442b91415988189582c70a0d7dcb224c55ba2a44369381b3bde522804659a"
+hash = "faf4d18131e9386a531d7b80b15be2aed6fc71d72857f35d214f402c190f819d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_digital_chemistry.snbt"
-hash = "bb67a11839d2c2b52813dae7c915d968d921f93d34b3da759deeff5776bc8510"
+hash = "dce0fc9b0e017d4b4dc453c4716fdf17b05b424f0ae0005efe3402bf2d824192"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_nuclear_operations.snbt"
-hash = "ac3b95989c51d2e2bf5d271075bcc0cbc706b2561663415af5c11dff9d50093b"
+hash = "72eb04a0b9ce6296e9b50ab5023681bb51eda154328aa4b88623b36a30f8eaa1"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/07_space_expedition.snbt"
-hash = "604a1af615470faf2fe422dc911471ff55f2260bb1e235fc256438167f83fd0e"
+hash = "27b25535054939baec51ddee617582a2d9d6d43bc3a5a2cf6a326821f6487b60"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
@@ -78,7 +78,7 @@ hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_planetary_logistics.snbt"
-hash = "8caf1c03e37d9bb533f7cd344a58867e5c42be2bd9c6d6f783456f6782a8402a"
+hash = "a01924dd166bd6203b3fb27f8e74d1fd8251a8582c66eb4bcda3ff247381140b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/10_bounty_hunter.snbt"
@@ -90,11 +90,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "3e13e42ac2192e9e861865db7f9cabe79c4fedbdf7cccfb65af9faea3670b2e1"
+hash = "d5f117406353c442fe1e1aa4a840b6757fc0ce5d2b96d13b2b44e6542c484b7e"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "583cfffb227d9994a5d99321bc515ed02ad2e0436cb690cf9807598555e7380c"
+hash = "41bd4b326ec13f8cccb2eaa86014caa9390f44e98b256b975923217d7bbde6ef"
 
 [[files]]
 file = "config/stellaris-config.json"

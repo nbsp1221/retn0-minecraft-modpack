@@ -5,6 +5,9 @@ from __future__ import annotations
 
 import importlib.util
 import sys
+import tempfile
+from types import SimpleNamespace
+from unittest.mock import patch
 import unittest
 from pathlib import Path
 
@@ -53,6 +56,16 @@ class SmokeToolingTest(unittest.TestCase):
         SMOKE.require_done_marker(valid)
         with self.assertRaisesRegex(SMOKE.SmokeFailure, "missing"):
             SMOKE.require_done_marker("server still starting")
+
+    def test_runtime_hook_is_removed_when_reload_fails(self):
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(SMOKE, "run", return_value=SimpleNamespace(stdout="container")) as run, \
+                patch.object(SMOKE, "started_at", return_value="2026-09-06T00:00:00Z"), \
+                patch.object(SMOKE, "rcon", side_effect=SMOKE.SmokeFailure("reload failed")):
+            with self.assertRaisesRegex(SMOKE.SmokeFailure, "reload failed"):
+                SMOKE.verify_quest_serialization(["docker", "compose"], ROOT, Path(folder) / "saved")
+            self.assertEqual(run.call_args.args[0][-3:-1], ["rm", "-f"])
+            self.assertTrue(run.call_args.args[0][-1].endswith("quest_runtime_serialization_check.js"))
 
     def test_fresh_override_removes_ports_and_uses_named_volume(self):
         override = SMOKE.fresh_override()
