@@ -118,10 +118,11 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
             assert all(q[field] for field in ("goal", "purpose", "proof", "reward_role")), q["key"]
             for task in actual["tasks"]:
                 if task["type"] == "checkmark":
-                    # Explain the detection boundary once in onboarding; each
-                    # check must still identify its own manual test or reading.
-                    assert task.get("title", {}).get("en_us", "").startswith(("Confirm:", "Read:")), q["key"]
-                    assert task.get("title", {}).get("ko_kr", "").startswith(("직접 확인:", "읽음:")), q["key"]
+                    # Onboarding explains the detection boundary once. A
+                    # visible checkmark title should name the observed state
+                    # naturally instead of repeating a QA-style prefix.
+                    assert task.get("title", {}).get("en_us", "").strip(), q["key"]
+                    assert task.get("title", {}).get("ko_kr", "").strip(), q["key"]
         semantic_count += len(implementation)
     for chapter, model in models.items():
         for name, identifier in model.external_quests.items():

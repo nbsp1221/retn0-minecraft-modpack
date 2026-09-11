@@ -11,10 +11,10 @@
 	quests: [
 		{
 			x: -4.0d
-			y: -3.0d
+			y: -8.0d
 			id: "7C0EA3857F67DABF"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "immersiveengineering:dynamo"
 			}
@@ -31,49 +31,115 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -3.0d
-			id: "7B4A890FAE138EEC"
+			x: -7.0d
+			y: -6.0d
+			id: "37C5ED9D285C3327"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
-				id: "immersiveengineering:watermill"
+				id: "immersiveengineering:windmill"
 			}
 			optional: true
 			dependencies: ["7C0EA3857F67DABF"]
-			tasks: [{
-				id: "6303701AAD38E5E1"
-				type: "item"
-				item: {
-					id: "immersiveengineering:watermill"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -2.0d
-			y: -3.0d
-			id: "096899AA35E29A95"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "immersiveengineering:connector_lv"
-			}
-			optional: true
 			tasks: [
 				{
-					id: "5980A4255A6F987D"
+					id: "568D5DFFE063A716"
 					type: "item"
 					item: {
-						id: "immersiveengineering:connector_lv"
+						id: "immersiveengineering:windmill"
 						count: 1
 					}
 					count: 1L
 				}
 				{
-					id: "068B43EE4518A167"
+					id: "71B8D641575D6D4E"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: -6.0d
+			id: "7B4A890FAE138EEC"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:watermill"
+			}
+			optional: true
+			dependencies: ["7C0EA3857F67DABF"]
+			tasks: [
+				{
+					id: "6303701AAD38E5E1"
+					type: "item"
+					item: {
+						id: "immersiveengineering:watermill"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3BEC48D55D7FDBE5"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -6.0d
+			id: "6BBAB7D74B12F2CF"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:thermoelectric_generator"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "6FEC1A61D0C98BE4"
+					type: "item"
+					item: {
+						id: "immersiveengineering:thermoelectric_generator"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4DFE5FB14C128DC4"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -3.5d
+			id: "096899AA35E29A95"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:connector_lv"
+			}
+			dependencies: [
+				"37C5ED9D285C3327"
+				"7B4A890FAE138EEC"
+				"6BBAB7D74B12F2CF"
+			]
+			dependency_requirement: "one_completed"
+			tasks: [
+				{
+					id: "08B5D1D84B174AE3"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_lv"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "6CB6EF005B57D2C3"
 					type: "item"
 					item: {
 						id: "immersiveengineering:wirecoil_copper"
@@ -81,57 +147,52 @@
 					}
 					count: 1L
 				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 0.0d
-			y: -3.0d
-			id: "041729D691B49CFF"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "immersiveengineering:capacitor_lv"
-			}
-			optional: true
-			tasks: [{
-				id: "74DA1779632EAA91"
-				type: "item"
-				item: {
-					id: "immersiveengineering:capacitor_lv"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -2.0d
-			y: -1.0d
-			id: "38D11241ABEF85D0"
-			shape: "hexagon"
-			size: 1.25d
-			icon: {
-				id: "alltheores:steel_plate"
-			}
-			dependencies: ["73BC44EABA29047D"]
-			tasks: [
 				{
-					id: "04B13611EF49514A"
+					id: "7A1D02DA72109CDF"
 					type: "item"
 					item: {
-						id: "alltheores:steel_plate"
+						id: "immersiveengineering:connector_lv_relay"
 						count: 1
 					}
 					count: 1L
 				}
 				{
-					id: "2E946D7DF0D7624B"
+					id: "74F1689F785F1830"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -1.5d
+			id: "38D11241ABEF85D0"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: [
+				"096899AA35E29A95"
+				"73BC44EABA29047D"
+			]
+			tasks: [
+				{
+					id: "6AE5B21E3AF7396E"
+					type: "item"
+					item: {
+						id: "alltheores:steel_plate"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "79FA5413E4465FAF"
 					type: "checkmark"
 				}
 			]
 			rewards: [{
-				id: "536DFD896C671FB4"
+				id: "15B664EE28580A10"
 				type: "item"
 				item: {
 					id: "minecraft:lantern"
@@ -141,68 +202,47 @@
 			}]
 		}
 		{
-			x: 0.0d
-			y: -1.0d
+			x: -5.5d
+			y: 0.5d
 			id: "025D182448BAB477"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:voltmeter"
 			}
 			optional: true
-			tasks: [{
-				id: "3B5A6FE95FCE5652"
-				type: "item"
-				item: {
-					id: "immersiveengineering:voltmeter"
-					count: 1
+			dependencies: ["38D11241ABEF85D0"]
+			tasks: [
+				{
+					id: "09FDFB1F4DBA1192"
+					type: "item"
+					item: {
+						id: "immersiveengineering:voltmeter"
+						count: 1
+					}
+					count: 1L
 				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 2.5d
-			y: 1.0d
-			id: "001583FFFBCFBD45"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "immersiveengineering:capacitor_lv"
-			}
-			optional: true
-			dependencies: [
-				"38D11241ABEF85D0"
-				"6AE8C4EDEB92E621"
+				{
+					id: "60E17FF547F52730"
+					type: "checkmark"
+				}
 			]
-			tasks: [{
-				id: "19E75F5EE569791A"
-				type: "checkmark"
-			}]
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -1.0d
+			x: -5.5d
+			y: 2.5d
 			id: "5424E2CB7F1AA84F"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:breaker_switch"
 			}
 			optional: true
 			dependencies: ["38D11241ABEF85D0"]
-			dep_control_pts: {
-				38D11241ABEF85D0: [
-					-2.0d
-					-2.0d
-					2.0d
-					-2.0d
-				]
-			}
 			tasks: [
 				{
-					id: "5EDB23EAAACF56C3"
+					id: "4E14358B66813D1B"
 					type: "item"
 					item: {
 						id: "immersiveengineering:breaker_switch"
@@ -211,38 +251,98 @@
 					count: 1L
 				}
 				{
-					id: "76E4872FF14BF6E9"
+					id: "17312EDE8F4BF4FF"
 					type: "checkmark"
 				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -0.5d
-			id: "35DE6C36DF6756BA"
-			shape: "circle"
-			size: 0.8d
+			x: -2.0d
+			y: 0.5d
+			id: "2C70F85BF16018A6"
+			shape: "square"
+			size: 1.0d
 			icon: {
-				id: "minecraft:wheat"
+				id: "immersiveengineering:redstone_acid_bucket"
 			}
-			optional: true
+			dependencies: ["38D11241ABEF85D0"]
 			tasks: [{
-				id: "1F329D2C096C3D22"
-				type: "checkmark"
+				id: "1C80741DB1617B3C"
+				type: "item"
+				item: {
+					id: "immersiveengineering:redstone_acid_bucket"
+					count: 1
+				}
+				count: 1L
 			}]
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 1.0d
+			x: -2.0d
+			y: 2.5d
+			id: "041729D691B49CFF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			dependencies: ["2C70F85BF16018A6"]
+			tasks: [
+				{
+					id: "69C1A4EAF29ABBEE"
+					type: "item"
+					item: {
+						id: "immersiveengineering:capacitor_lv"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1C17967015111C82"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 4.5d
+			id: "001583FFFBCFBD45"
+			shape: "hexagon"
+			size: 1.3d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			dependencies: [
+				"041729D691B49CFF"
+				"6AE8C4EDEB92E621"
+			]
+			tasks: [{
+				id: "57EA692A10035989"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "42975BB910FE242B"
+				type: "item"
+				item: {
+					id: "minecraft:baked_potato"
+					count: 1
+				}
+				count: 8
+			}]
+		}
+		{
+			x: 3.0d
+			y: -0.5d
 			id: "3BB12E3204CDC5DC"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:squeezer"
 			}
 			optional: true
+			dependencies: ["38D11241ABEF85D0"]
 			tasks: [{
 				id: "5EDFFF42FC241B8B"
 				type: "advancement"
@@ -252,36 +352,18 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 1.0d
-			id: "581EDA26290CFAF9"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "immersiveengineering:fermenter"
-			}
-			optional: true
-			tasks: [{
-				id: "20526BF0901CFD0C"
-				type: "advancement"
-				advancement: "immersiveengineering:multiblocks/mb_fermenter"
-				criterion: ""
-			}]
-			rewards: [ ]
-		}
-		{
-			x: -4.0d
-			y: 3.0d
+			x: 3.0d
+			y: 1.5d
 			id: "55602FF23883D2FB"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:plantoil_bucket"
 			}
 			optional: true
 			dependencies: ["3BB12E3204CDC5DC"]
 			tasks: [{
-				id: "08DADA3867278356"
+				id: "10FB0B5EF07C4F58"
 				type: "item"
 				item: {
 					id: "immersiveengineering:plantoil_bucket"
@@ -292,18 +374,37 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 3.0d
+			x: 5.5d
+			y: -2.0d
+			id: "581EDA26290CFAF9"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:fermenter"
+			}
+			optional: true
+			dependencies: ["38D11241ABEF85D0"]
+			tasks: [{
+				id: "20526BF0901CFD0C"
+				type: "advancement"
+				advancement: "immersiveengineering:multiblocks/mb_fermenter"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.5d
+			y: 0.0d
 			id: "26EAEB189DA3B098"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
 				id: "immersiveengineering:ethanol_bucket"
 			}
 			optional: true
 			dependencies: ["581EDA26290CFAF9"]
 			tasks: [{
-				id: "484176B64A6F5AC3"
+				id: "39EE9FAE71E272EE"
 				type: "item"
 				item: {
 					id: "immersiveengineering:ethanol_bucket"
@@ -314,21 +415,82 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 4.0d
-			id: "51CEEDEC0AAE5B7D"
+			x: 8.0d
+			y: -3.5d
+			id: "5C3FD49518F61ADD"
 			shape: "circle"
-			size: 0.8d
+			size: 0.85d
 			icon: {
-				id: "immersiveengineering:biodiesel_bucket"
+				id: "immersiveengineering:crusher"
+			}
+			optional: true
+			dependencies: ["38D11241ABEF85D0"]
+			tasks: [{
+				id: "7DF6954784671EFB"
+				type: "advancement"
+				advancement: "immersiveengineering:multiblocks/mb_crusher"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.0d
+			y: -1.5d
+			id: "7A725DFC45A8F1E9"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:dust_saltpeter"
+			}
+			optional: true
+			dependencies: ["5C3FD49518F61ADD"]
+			tasks: [{
+				id: "4CD9EE2FB59E01D8"
+				type: "item"
+				item: {
+					id: "immersiveengineering:dust_saltpeter"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 2.5d
+			id: "19FE90A6A3515BE1"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "immersiveengineering:refinery"
 			}
 			optional: true
 			dependencies: [
 				"55602FF23883D2FB"
 				"26EAEB189DA3B098"
+				"7A725DFC45A8F1E9"
 			]
 			tasks: [{
-				id: "65DEC0BBCBA905C6"
+				id: "00A903B90B59CCC8"
+				type: "advancement"
+				advancement: "immersiveengineering:multiblocks/mb_refinery"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 4.5d
+			id: "51CEEDEC0AAE5B7D"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersiveengineering:biodiesel_bucket"
+			}
+			optional: true
+			dependencies: ["19FE90A6A3515BE1"]
+			tasks: [{
+				id: "2681E48BB57848ED"
 				type: "item"
 				item: {
 					id: "immersiveengineering:biodiesel_bucket"
@@ -339,8 +501,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 6.0d
+			x: 6.0d
+			y: 6.5d
 			id: "7321431ACA799C21"
 			shape: "hexagon"
 			size: 1.25d
@@ -358,33 +520,71 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 8.0d
+			x: 6.0d
+			y: 8.5d
+			id: "24A400C6BB87A571"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:transformer_hv"
+			}
+			optional: true
+			dependencies: ["7321431ACA799C21"]
+			tasks: [
+				{
+					id: "4F8BBD6669EC5069"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_hv"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "1AE520941F362203"
+					type: "item"
+					item: {
+						id: "immersiveengineering:wirecoil_steel"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3D9D7574AA59E94A"
+					type: "item"
+					item: {
+						id: "immersiveengineering:transformer_hv"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "11D651939B4DE9B4"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 10.5d
 			id: "175BA3CC69EF71E0"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "immersiveengineering:diesel_generator"
 			}
 			optional: true
 			dependencies: [
-				"7321431ACA799C21"
-				"38D11241ABEF85D0"
+				"24A400C6BB87A571"
+				"041729D691B49CFF"
 			]
-			dep_control_pts: {
-				38D11241ABEF85D0: [
-					-8.0d
-					-1.0d
-					-8.0d
-					8.0d
-				]
-			}
 			tasks: [{
-				id: "787D5BD07203FA25"
+				id: "6EADF4273E28269A"
 				type: "checkmark"
 			}]
 			rewards: [{
-				id: "56795C477CDA2D8D"
+				id: "0CB3F3A67751A465"
 				type: "item"
 				item: {
 					id: "minecraft:cake"
@@ -394,21 +594,59 @@
 			}]
 		}
 		{
-			x: 0.0d
-			y: 8.0d
+			x: 7.5d
+			y: 10.5d
 			id: "6975241B8A3C33D9"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "immersiveengineering:capacitor_lv"
 			}
 			optional: true
-			dependencies: ["7321431ACA799C21"]
+			dependencies: ["175BA3CC69EF71E0"]
 			tasks: [{
-				id: "0A48B56A8F43E58E"
+				id: "4EB446F910FE3F3D"
 				type: "checkmark"
 			}]
 			rewards: [ ]
+		}
+	]
+	images: [
+		{
+			x: -3.5d
+			y: -9.5d
+			width: 8.0d
+			height: 0.5d
+			rotation: 0.0d
+			id: "4D362B6CD21DE24E"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: -5.0d
+			y: -3.5d
+			width: 4.0d
+			height: 0.5d
+			rotation: 0.0d
+			id: "509BC9E04D00ADF7"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: 6.0d
+			y: -5.0d
+			width: 8.0d
+			height: 0.5d
+			rotation: 0.0d
+			id: "6591CF569B42D10D"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
 		}
 	]
 }

@@ -62,7 +62,7 @@ hash = "295936869caa9e9326c5e62f266bca52cdb027400d9d1b24bab845ede7cb3bd7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_power_grid.snbt"
-hash = "ecaffdc38798bc9ab5ef6d973622ec32b53f1978f07b819aa5969a2d0ab66b42"
+hash = "d3706de74fbcb318e3761984b9b513411f90c7f15213106e234e551477be92e4"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_digital_chemistry.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "c86c6ab6543d62cc06ddc630ac1d80259c9b56f2bb2a2c95809769332591ad4e"
+hash = "98b9d01bf8b5293269d872d6fe9efe48e702932ac1b0fee0f74df55f40129ab3"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "7f223afa405546bd80ee0d0476c642264a84a48eb4f5da52905fdbd9232662a0"
+hash = "d3d30c70b281c45f261795997d5fefb7f7602255e889b15d1ef2f39b2afa6dc7"
 
 [[files]]
 file = "config/stellaris-config.json"

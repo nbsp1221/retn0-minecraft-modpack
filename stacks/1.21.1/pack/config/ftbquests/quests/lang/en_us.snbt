@@ -1182,8 +1182,8 @@
 	quest.205AFFB9F96CABF8.title: "The Field’s Loading Bay"
 	quest.205AFFB9F96CABF8.quest_desc: ["Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate."]
 	task.2B4BB649D5638A1D.title: "Confirm: replenish biofuel inputs from harvests"
-	chapter.6FEF6E7872CB84C4.title: "4 · The Factory Goes Electric"
-	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Connect a starter source to a real press order. Crops, fermentation and squeezing below join into fuel-fired generation."]
+	chapter.6FEF6E7872CB84C4.title: "4 · When the Factory Gets Power"
+	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Choose a source, deliver power to the press and build a grid that recovers after overlapping orders. The biodiesel station on the right is an independent expansion."]
 	task.518AED5BE3448DA1.title: "Confirm: observe generated FE"
 	quest.15D5F251AA06D312.title: "Bank the Surplus"
 	quest.15D5F251AA06D312.quest_desc: ["Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation."]
@@ -1203,20 +1203,20 @@
 	quest.3D338C56780B3360.title: "The Shop That Can Wait"
 	quest.3D338C56780B3360.quest_desc: ["Choose a nonessential line that can stop during a power shortage and give it a switch. Decorative blocks can wait more comfortably than cooling or life support."]
 	task.76E4872FF14BF6E9.title: "Confirm: isolate only the press branch while another load stays powered"
-	quest.55602FF23883D2FB.title: "Plant Oil"
-	quest.55602FF23883D2FB.quest_desc: ["Squeeze plant oil from seeds in the IE squeezer. Reserve the next planting first. Yields vary, so start with what you already grow. A power station should not consume its next harvest before it is planted."]
-	quest.26EAEB189DA3B098.title: "Ethanol"
-	quest.26EAEB189DA3B098.quest_desc: ["Ferment compatible crops such as sugar cane or potatoes into ethanol. Honey returns glass bottles too. A fermenter with perfect plumbing can still be brought down by an empty bottle."]
-	quest.51CEEDEC0AAE5B7D.title: "Meet in Equal Parts"
-	quest.51CEEDEC0AAE5B7D.quest_desc: ["Feed equal amounts of plant oil and ethanol to the IE refinery. Expanding only one side will not make more fuel; the two harvests meet here."]
+	quest.55602FF23883D2FB.title: "Leave the Next Planting"
+	quest.55602FF23883D2FB.quest_desc: ["Squeeze a crop you can replenish and collect plant oil without consuming the next planting. Different seeds yield different amounts, so the best feed is the one your farm can keep supplying."]
+	quest.26EAEB189DA3B098.title: "A Bucket from the Fermenter"
+	quest.26EAEB189DA3B098.quest_desc: ["Ferment a renewable crop and collect ethanol. If honey is the feed, give the returned bottles an item exit as well as providing a tank for the fluid."]
+	quest.51CEEDEC0AAE5B7D.title: "Two Fluids and One Lasting Pinch"
+	quest.51CEEDEC0AAE5B7D.quest_desc: ["Bring plant oil and ethanol to the refinery in equal amounts and leave saltpeter in the catalyst slot. The catalyst remains; the two fluids become biodiesel together, so either empty tank stops the order."]
 	quest.5E69329D213550FC.title: "The Seed Shipment"
 	quest.5E69329D213550FC.quest_desc: ["Replenish the pressed seeds through growing, harvesting and transport. Reserve food and planting stock before dispatching the factory’s share."]
 	task.6834ED789353E843.title: "Confirm: resupply seeds while retaining planting stock"
 	quest.5FE89BD74634F485.title: "Keep the Fermenter Fed"
 	quest.5FE89BD74634F485.quest_desc: ["Harvest and feed another batch of your chosen fermentation crop. Equal fluid volumes can require different harvest sizes; the two fields need not be equally large."]
 	task.4633199AB2FFFFFB.title: "Confirm: replenish fermentation feedstock"
-	quest.6975241B8A3C33D9.title: "Restart Reserve"
-	quest.6975241B8A3C33D9.quest_desc: ["Stop the generator, then restart fuel production using reserved energy or another generator. Break the loop where an empty fuel tank also shuts down the factory that refills it."]
+	quest.6975241B8A3C33D9.title: "The Morning After an Empty Tank"
+	quest.6975241B8A3C33D9.quest_desc: ["Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday."]
 	task.0A48B56A8F43E58E.title: "Confirm: restart fuel production from reserve or backup power"
 	quest.3CFE7C6DA5AA4216.title: "Power Left for the Factory"
 	quest.3CFE7C6DA5AA4216.quest_desc: ["Run the fuel plant and its customer machines together. Find an operating pattern that does not keep draining fuel and stored energy. Stagger loads or expand the limiting process."]
@@ -1562,33 +1562,33 @@
 	quest.2FB69DFE25A5A65C.quest_desc: ["Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful."]
 	quest.44D599C4FE8B54A2.title: "Module Stock"
 	quest.44D599C4FE8B54A2.quest_desc: ["Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production."]
-	quest.7C0EA3857F67DABF.title: "Rotation to FE"
-	quest.7C0EA3857F67DABF.quest_desc: ["Connect a windmill to a kinetic dynamo to produce FE. If another FE generator already powers your factory, keep using it."]
-	quest.7B4A890FAE138EEC.title: "River Power"
-	quest.7B4A890FAE138EEC.quest_desc: ["Connect an IE water wheel to a kinetic dynamo. This is separate from Create shaft power. Flowing water fuels this starter source."]
-	quest.096899AA35E29A95.title: "Wire the Route"
-	quest.096899AA35E29A95.quest_desc: ["Connect a source and consumer with LV connectors and copper wire. Relays support the route between them. Keep the workshop walkway clear of live wire."]
-	quest.041729D691B49CFF.title: "A Power Reserve"
-	quest.041729D691B49CFF.quest_desc: ["Place an LV capacitor and configure its input and output faces. Stored power can bridge a short peak; it cannot cover a permanent generation deficit."]
-	quest.38D11241ABEF85D0.title: "The First Order"
-	quest.38D11241ABEF85D0.quest_desc: ["Choose a power source and press a steel plate in the IE metal press. Completing one order exposes which link—source, distribution or machine—is still missing."]
-	quest.025D182448BAB477.title: "Read the Meter"
-	quest.025D182448BAB477.quest_desc: ["Use the voltmeter to inspect transfer loss and stored energy. Before adding machines, distinguish a weak source from a constrained route."]
-	quest.001583FFFBCFBD45.title: "Print Together"
-	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press and inscriber from the same supply. If stored energy keeps falling while both steel plates and processor prints emerge, reduce simultaneous work or expand generation."]
-	quest.5424E2CB7F1AA84F.title: "Isolate a Branch"
-	quest.5424E2CB7F1AA84F.quest_desc: ["Isolate the press branch with an IE breaker switch while another machine keeps working. You can now service one workshop without stopping the whole factory."]
+	quest.7C0EA3857F67DABF.title: "A Dynamo, Not a Shaft"
+	quest.7C0EA3857F67DABF.quest_desc: ["Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns."]
+	quest.7B4A890FAE138EEC.title: "The River Takes No Shift"
+	quest.7B4A890FAE138EEC.quest_desc: ["Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows."]
+	quest.096899AA35E29A95.title: "Give Power a Route"
+	quest.096899AA35E29A95.quest_desc: ["Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Connectors exchange power; relays only carry the line onward."]
+	quest.041729D691B49CFF.title: "Power Between Orders"
+	quest.041729D691B49CFF.quest_desc: ["Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; the stored charge covers a short surge, not a permanently undersized source."]
+	quest.38D11241ABEF85D0.title: "The First Order on the Line"
+	quest.38D11241ABEF85D0.quest_desc: ["Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system."]
+	quest.025D182448BAB477.title: "Measure Before Building More"
+	quest.025D182448BAB477.quest_desc: ["Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator."]
+	quest.001583FFFBCFBD45.title: "A Second Shift for Two Shops"
+	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press and inscriber from the buffered grid at the same time. If the capacitor does not recover after the order ends, stagger the work or expand generation before adding the next customer."]
+	quest.5424E2CB7F1AA84F.title: "Give Only the Press a Break"
+	quest.5424E2CB7F1AA84F.quest_desc: ["Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line."]
 	quest.35DE6C36DF6756BA.title: "A Fuel Harvest"
 	quest.35DE6C36DF6756BA.quest_desc: ["Reserve food and replanting stock, then harvest a fuel allotment. Compare squeezer and fermenter yields to choose inputs that fit your fields."]
 	task.1F329D2C096C3D22.title: "Confirm: harvest oil and ethanol feedstock while reserving food and replanting stock"
-	quest.3BB12E3204CDC5DC.title: "Squeeze the Seeds"
-	quest.3BB12E3204CDC5DC.quest_desc: ["Form the IE squeezer. Seeds enter and plant oil leaves this first fuel workshop. Plan the input inventory separately from the fluid outlet."]
-	quest.581EDA26290CFAF9.title: "Ferment the Crop"
-	quest.581EDA26290CFAF9.quest_desc: ["Form the IE fermenter to turn compatible crops into ethanol. Keep its harvest separate from the squeezer’s orders."]
-	quest.7321431ACA799C21.title: "Fields into Power"
-	quest.7321431ACA799C21.quest_desc: ["Form the diesel generator and supply biodiesel. It must also pay the power bill of the works that make its fuel."]
-	quest.175BA3CC69EF71E0.title: "Net Power"
-	quest.175BA3CC69EF71E0.quest_desc: ["Keep the squeezer, fermenter and refinery running while the press takes a steel-plate order. Watch whether fuel and energy reserves recover. What reaches the factory matters more than the generator’s headline output."]
+	quest.3BB12E3204CDC5DC.title: "Two Exits for a Seed"
+	quest.3BB12E3204CDC5DC.quest_desc: ["Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go."]
+	quest.581EDA26290CFAF9.title: "Another Career for Crops"
+	quest.581EDA26290CFAF9.quest_desc: ["Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes."]
+	quest.7321431ACA799C21.title: "When Fields Become a Power Plant"
+	quest.7321431ACA799C21.quest_desc: ["Form the diesel generator and feed it biodiesel. It supplies HV power only while an output accepts energy, and its 4096 IF/t output is split among the connected plugs."]
+	quest.175BA3CC69EF71E0.title: "What the Station Leaves Behind"
+	quest.175BA3CC69EF71E0.quest_desc: ["Keep the squeezer, fermenter and refinery supplied while the press takes an order. The station succeeds when fuel and stored energy recover afterward; gross generator output does not pay a factory bill by itself."]
 	quest.754BC1CD84F600B0.title: "Heavy Metal"
 	quest.754BC1CD84F600B0.quest_desc: ["Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal."]
 	quest.60A9C021C1CAFBDE.title: "Launch Again"
@@ -1641,4 +1641,33 @@
 	quest.1EB7FC5B1BDD25B5.title: "Clock Out When Full"
 	quest.1EB7FC5B1BDD25B5.quest_desc: ["Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full."]
 	task.2E965F096EA08FCE.title: "Confirm: restart after a shipment and stop at the upper stock limit"
+	quest.37C5ED9D285C3327.title: "Wind Above the Roof"
+	quest.37C5ED9D285C3327.quest_desc: ["Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station."]
+	task.71B8D641575D6D4E.title: "The windmill turns the dynamo in open air"
+	task.3BEC48D55D7FDBE5.title: "Flowing water turns the installed wheel"
+	quest.6BBAB7D74B12F2CF.title: "Between Hot and Cold"
+	quest.6BBAB7D74B12F2CF.quest_desc: ["Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference."]
+	task.4DFE5FB14C128DC4.title: "Opposing hot and cold sides produce power"
+	task.74F1689F785F1830.title: "The selected source reaches the press through IE wire"
+	task.79FA5413E4465FAF.title: "The powered IE press produced steel plates"
+	task.60E17FF547F52730.title: "Three points in the working grid have been compared"
+	task.17312EDE8F4BF4FF.title: "Only the press branch is off; another load remains live"
+	quest.2C70F85BF16018A6.title: "Acid for Holding Power"
+	quest.2C70F85BF16018A6.quest_desc: ["Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid."]
+	task.1C17967015111C82.title: "The blue side charges and the orange side feeds the factory"
+	task.57EA692A10035989.title: "Both machines finished and stored power recovered afterward"
+	quest.7A725DFC45A8F1E9.title: "A Catalyst from Sandstone"
+	quest.7A725DFC45A8F1E9.quest_desc: ["Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty."]
+	quest.19FE90A6A3515BE1.title: "Where Four Lines Meet"
+	quest.19FE90A6A3515BE1.quest_desc: ["Bring the three supply lines together. Form an IE refinery with two fluid inputs, a front fluid output and an accessible catalyst slot so a dry feed is obvious at a glance."]
+	quest.24A400C6BB87A571.title: "Step It Down at the Door"
+	quest.24A400C6BB87A571.quest_desc: ["Carry the diesel generator's output on HV connectors and steel wire, then step it down with an HV transformer before feeding the existing LV workshop. High output is useful only when the route matches its voltage."]
+	task.11D651939B4DE9B4.title: "Power beyond the transformer runs an LV customer"
+	task.6EADF4273E28269A.title: "Stored power recovered after the fuel works and press ran"
+	task.4EB446F910FE3F3D.title: "Reserve power restarted fuel production first"
+	image.4D362B6CD21DE24E.title: "Choose a Source · Fit the Site and Materials"
+	image.509BC9E04D00ADF7.title: "Electrify the Factory · Main Line"
+	image.6591CF569B42D10D.title: "Optional Expansion · Biodiesel Power Station"
+	quest.5C3FD49518F61ADD.title: "A New Job for the Crusher"
+	quest.5C3FD49518F61ADD.quest_desc: ["Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line."]
 }

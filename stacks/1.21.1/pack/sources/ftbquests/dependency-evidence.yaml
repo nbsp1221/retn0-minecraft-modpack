@@ -159,35 +159,56 @@ dependencies:
   freight_network.return_load:
     commission_train: The optional return-cargo test needs a working train; no return load is required without a customer.
   power_grid.generate: {}
+  power_grid.wind_source:
+    generate: The IE windmill attaches to the kinetic dynamo that converts its rotation into FE.
   power_grid.water_rotor:
-    generate: The water wheel drives the kinetic dynamo.
-  power_grid.wire: {}
-  power_grid.buffer: {}
+    generate: The IE water wheel attaches to the kinetic dynamo that converts its rotation into FE.
+  power_grid.thermoelectric: {}
+  power_grid.wire:
+    wind_source: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
+    water_rotor: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
+    thermoelectric: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
   power_grid.grid_load:
+    wire: The useful press order requires an IE electrical route from the chosen source.
     steel_and_power.metal_press: This order uses the formed metal press.
-  power_grid.voltmeter: {}
+  power_grid.voltmeter:
+    grid_load: Diagnosis is practiced on an operating source, route and customer.
   power_grid.power_budget:
-    grid_load: A powered press is the first customer.
+    buffer: Simultaneous customers test the buffered grid rather than the temporary first connection.
     digital_chemistry.processor_workshop: The inscriber is the second actual load.
   power_grid.load_shedding:
     grid_load: Branch isolation is demonstrated on the powered press.
-  power_grid.crop_contract: {}
-  power_grid.squeezer: {}
-  power_grid.fermenter: {}
+  power_grid.redstone_acid:
+    grid_load: The operating grid provides the reason to invest in electrical storage.
+  power_grid.buffer:
+    redstone_acid: The LV capacitor recipe consumes redstone acid as its electrolyte.
+  power_grid.squeezer:
+    grid_load: The powered workshop is required before the optional fuel-processing line can operate.
+  power_grid.fermenter:
+    grid_load: The powered workshop is required before the optional fuel-processing line can operate.
   power_grid.plant_oil:
     squeezer: The squeezer processes crops into plant oil.
   power_grid.ethanol:
     fermenter: The fermenter processes crops into ethanol.
+  power_grid.crusher:
+    grid_load: The powered workshop is required before the optional catalyst-processing line can operate.
+  power_grid.crusher_catalyst:
+    crusher: The formed crusher processes sandstone into the refinery catalyst.
+  power_grid.refinery:
+    plant_oil: The refinery is commissioned only after its first fluid feed is available.
+    ethanol: The refinery is commissioned only after its second fluid feed is available.
+    crusher_catalyst: The refinery is commissioned with the retained catalyst ready.
   power_grid.biodiesel:
-    plant_oil: Biodiesel consumes plant oil.
-    ethanol: Biodiesel consumes ethanol.
+    refinery: The refinery combines the two fluid feeds in the presence of the catalyst.
   power_grid.diesel_option:
     biodiesel: The generator consumes the produced biodiesel.
+  power_grid.high_voltage:
+    diesel_option: The diesel generator outputs HV power that needs matching transmission and voltage conversion.
   power_grid.net_power:
-    diesel_option: This trial uses the commissioned biodiesel plant.
-    grid_load: The metal press is the external customer.
+    high_voltage: The optional plant must deliver its HV output through a usable stepped-down route.
+    buffer: Stored energy reveals whether the station recovers after its own process load and a customer order.
   power_grid.black_start:
-    diesel_option: A fuel-powered factory needs a restart path independent of its running generator.
+    net_power: A self-powering station must first operate before its restart path can be tested.
   steel_and_power.blastbrick: {}
   steel_and_power.blast_furnace:
     blastbrick: The blast furnace performs the approved steel process.
