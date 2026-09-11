@@ -12,11 +12,65 @@ ServerEvents.recipes(event => {
   }).id('kubejs:campaign/inscriber')
 
   event.remove({ id: 'mekanism:metallurgic_infuser' })
-  event.shaped('mekanism:metallurgic_infuser', ['IRI', 'FHF', 'OCO'], {
-    I: '#c:ingots/steel', R: 'minecraft:redstone', F: 'minecraft:furnace',
+  event.shaped('mekanism:metallurgic_infuser', ['ICI', 'FHF', 'OBO'], {
+    I: '#c:ingots/steel', C: 'immersiveengineering:capacitor_lv', F: 'minecraft:furnace',
     H: 'immersiveengineering:heavy_engineering', O: '#c:ingots/osmium',
-    C: 'create:brass_casing'
+    B: 'create:brass_casing'
   }).id('kubejs:campaign/metallurgic_infuser')
+
+  // IE owns the first factory grid. Competing generators and transmission
+  // become legitimate upgrades after that grid has powered Mekanism's first
+  // infusion orders, rather than replacing the electrical era at the bench.
+  event.remove({ id: 'mekanismgenerators:generator/heat' })
+  event.shaped('mekanismgenerators:heat_generator', ['IAI', 'WOW', 'CFC'], {
+    I: '#c:ingots/iron', A: 'mekanism:alloy_infused', W: '#minecraft:planks',
+    O: '#c:ingots/osmium', C: '#c:ingots/copper', F: 'minecraft:furnace'
+  }).id('kubejs:campaign/heat_generator')
+
+  event.remove({ id: 'mekanism:transmitter/universal_cable/basic' })
+  event.shaped(Item.of('mekanism:basic_universal_cable', 8), ['SAS'], {
+    S: '#c:ingots/steel', A: 'mekanism:alloy_infused'
+  }).id('kubejs:campaign/basic_universal_cable')
+
+  event.remove({ id: 'createaddition:mechanical_crafting/alternator' })
+  event.custom({
+    type: 'create:mechanical_crafting', accept_mirrored: true,
+    pattern: ['  A  ', ' ISI ', 'ISMSI', ' ISI ', '  A  '],
+    key: {
+      A: { item: 'create:andesite_alloy' }, I: { tag: 'c:plates/iron' },
+      S: { item: 'createaddition:copper_spool' }, M: { item: 'mekanism:alloy_infused' }
+    },
+    result: { id: 'createaddition:alternator', count: 1 }
+  }).id('kubejs:campaign/alternator')
+
+  event.remove({ id: 'createaddition:crafting/connector' })
+  event.shapeless(Item.of('createaddition:connector', 3), [
+    'mekanism:alloy_infused', '#c:rods/copper', '#c:slime_balls'
+  ]).id('kubejs:campaign/createaddition_connector')
+
+  event.remove({ id: 'createaddition:crafting/large_connector' })
+  event.shapeless(Item.of('createaddition:large_connector', 2), [
+    'mekanism:alloy_infused', 'mekanism:alloy_infused',
+    '#createaddition:large_connector_usable_rods', '#c:slime_balls'
+  ]).id('kubejs:campaign/createaddition_large_connector')
+
+  event.remove({ id: 'stellaris:misc/coal_generator' })
+  event.shaped('stellaris:coal_generator', ['#C#', '#X#', '###'], {
+    '#': '#c:ingots/steel', C: 'mekanism:basic_control_circuit',
+    X: 'minecraft:blast_furnace'
+  }).id('kubejs:campaign/stellaris_coal_generator')
+
+  event.remove({ id: 'stellaris:misc/radioactive_generator' })
+  event.shaped('stellaris:radioactive_generator', ['#C#', '#U#', '###'], {
+    '#': '#c:ingots/steel', C: 'mekanism:basic_control_circuit',
+    U: '#c:ingots/uranium'
+  }).id('kubejs:campaign/stellaris_radioactive_generator')
+
+  event.remove({ id: 'stellaris:misc/solar_panel' })
+  event.shaped('stellaris:solar_panel', ['AAA', '#C#', '#R#'], {
+    A: 'minecraft:amethyst_block', '#': '#c:ingots/steel',
+    C: 'mekanism:basic_control_circuit', R: 'minecraft:redstone_block'
+  }).id('kubejs:campaign/stellaris_solar_panel')
 
   // Repeated machine demand retains both the steelworks and processor line.
   event.remove({ id: 'mekanism:steel_casing' })

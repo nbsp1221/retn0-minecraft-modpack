@@ -1,9 +1,9 @@
 schema_version: 1
 chapter: power_grid
-entry: The steelworks has formed and briefly powered an IE metal press. The team can make steel, treated wood, copper wire and the basic IE components used by the first generators.
-exit: The factory has a buffered LV grid that can run the press and inscriber together. Players can diagnose and isolate a branch, and may expand into a complete biodiesel-to-HV power station without making that generator the only legal source.
+entry: The steelworks has formed an unpowered IE metal press and can supply steel, treated wood, copper wire and the basic components used by the first generators.
+exit: The factory has a buffered IE LV grid that can run the metal press and an electrified steelworks together. This proven grid is the only bootstrap for the first Mekanism infusion orders; later generator and cable families become alternatives after that handoff.
 external_quests:
-  digital_chemistry.processor_workshop: 6AE8C4EDEB92E621
+  steel_and_power.improved_steel: 50DE9E20547200E4
   steel_and_power.metal_press: 73BC44EABA29047D
 quests:
 - key: generate
@@ -51,14 +51,14 @@ quests:
 - key: voltmeter
   goal: Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator.
   purpose: Give players a diagnostic method instead of encouraging blind generator spam.
-  prerequisites: [grid_load]
+  prerequisites: [buffer]
   optional: true
   proof: Observe one voltmeter item and confirm readings were compared at three points in the working grid.
   reward_role: The diagnostic capability is the reward.
 - key: load_shedding
   goal: Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
   purpose: Teach branch isolation as a practical maintenance and load-management tool.
-  prerequisites: [grid_load]
+  prerequisites: [preheater]
   optional: true
   proof: Observe one breaker switch item and confirm only the press branch was isolated.
   reward_role: The safer, serviceable layout is the reward.
@@ -76,10 +76,17 @@ quests:
   optional: false
   proof: Observe one LV capacitor and confirm its configured faces charge and discharge in the working route.
   reward_role: The durable buffer is the reward.
+- key: preheater
+  goal: Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
+  purpose: Heat Joins the Grid
+  prerequisites: [buffer, steel_and_power.improved_steel]
+  optional: false
+  proof: Observe one blast-furnace preheater and confirm that the powered attachment accelerates the improved furnace.
+  reward_role: The faster steelworks is the reward.
 - key: power_budget
-  goal: Run the metal press and inscriber from the buffered grid at the same time. If the capacitor does not recover after the order ends, stagger the work or expand generation before adding the next customer.
-  purpose: Require independent application of source, distribution, storage and load knowledge at real factory scale.
-  prerequisites: [buffer, digital_chemistry.processor_workshop]
+  goal: Run the metal press while the preheater is working, then watch the LV capacitor recover after both orders end. If it does not, stagger the work or expand generation.
+  purpose: Require independent application of source, distribution, storage and load knowledge before electricity opens the chemical era.
+  prerequisites: [preheater]
   optional: false
   proof: Confirm both machines produced their outputs and the capacitor's charge recovered after the order.
   reward_role: A modest meal marks a stable second shift without affecting progression.

@@ -19,6 +19,7 @@
 				id: "ae2:inscriber"
 			}
 			dependencies: [
+				"001583FFFBCFBD45"
 				"6FE59791FF428B2B"
 				"23470AF86D2729A6"
 			]
@@ -180,6 +181,7 @@
 				id: "mekanism:metallurgic_infuser"
 			}
 			dependencies: [
+				"001583FFFBCFBD45"
 				"48A76D4680857A60"
 				"5AD1E265F1000D51"
 			]
@@ -451,8 +453,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -5.0d
-			y: 6.0d
+			x: 9.0d
+			y: 4.0d
 			id: "32B6B6B50876EC90"
 			shape: "circle"
 			size: 0.8d
@@ -465,11 +467,17 @@
 				"792B9ED15254E945"
 			]
 			dep_control_pts: {
+				7D2C1DC354230E23: [
+					-5.0d
+					9.0d
+					9.0d
+					9.0d
+				]
 				792B9ED15254E945: [
-					8.0d
+					9.0d
 					0.0d
-					8.0d
-					8.0d
+					9.0d
+					2.0d
 				]
 			}
 			tasks: [{

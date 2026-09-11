@@ -1,8 +1,9 @@
 schema_version: 1
 chapter: digital_chemistry
-entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Printed circuits split into three customers on the left. Infused circuits grow by changing materials on the right. Both workshops supply new machinery.
+entry: The IE grid has proven that it can power two industrial loads and recover. Steel, brass and electrical storage can now be assembled into the first digital and chemical machines.
+exit: Printed circuits split into three customers on the left. IE-powered infusion grows through alloy and control tiers on the right. Both workshops supply new machinery.
 external_quests:
+  power_grid.power_budget: 001583FFFBCFBD45
   steel_and_power.blast_furnace: 6FE59791FF428B2B
   steel_and_power.electron_tubes: 23470AF86D2729A6
   steel_and_power.engineering_block: 48A76D4680857A60
@@ -13,6 +14,7 @@ quests:
   goal: Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
   purpose: Keep the Presses
   prerequisites:
+  - power_grid.power_budget
   - steel_and_power.blast_furnace
   - steel_and_power.electron_tubes
   optional: false
@@ -67,9 +69,10 @@ quests:
   proof: item observation
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: infuser
-  goal: Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently.
-  purpose: Infusion Begins
+  goal: Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders.
+  purpose: The Grid Opens Infusion
   prerequisites:
+  - power_grid.power_budget
   - steel_and_power.engineering_block
   - steel_and_power.heated_brass
   optional: false

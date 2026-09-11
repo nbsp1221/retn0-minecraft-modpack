@@ -230,15 +230,15 @@ chapter:
     - -4
     - 2
     title:
-      ko_kr: 망치질을 내려놓다
-      en_us: Press the Steel
+      ko_kr: 전기를 기다리는 프레스
+      en_us: A Press Waiting for Power
     icon:
       id: immersiveengineering:mold_plate
     description:
       ko_kr:
-      - IE 금속 프레스를 만들고 판 금형을 장착하세요. 전력을 공급해 강철판을 찍으면, 재료를 넣는 일과 성형하는 일이 분리됩니다.
+      - IE 금속 프레스를 세우고 판 금형을 장착하세요. 투입·배출 컨베이어가 움직일 자리도 남겨 둡니다. 기계는 다음 장에서 전력망이 들어오면 첫 주문을 받습니다.
       en_us:
-      - 'Build the IE metal press and fit a plate mold. Power it and press steel: supplying the stock and forming it are now separate jobs.'
+      - Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter.
     dependencies:
     - quest: steel_components
     tasks:
@@ -247,11 +247,11 @@ chapter:
       fields:
         advancement: immersiveengineering:multiblocks/mb_metalpress
         criterion: ''
-    - key: operate
+    - key: commissioned
       type: checkmark
       title:
-        ko_kr: '직접 확인: 판 금형을 장착하고 강철판 압착'
-        en_us: 'Confirm: fit the plate mold and press steel'
+        ko_kr: 판 금형과 투입·배출 자리를 마련했다
+        en_us: The plate mold and clear input and output are ready
     rewards: []
     shape: hexagon
     size: 1.25
@@ -275,12 +275,7 @@ chapter:
       - ''
       - Preheaters trade electricity for throughput. Choose parallel furnaces or preheating to suit the steel demand and the power you can spare.
     dependencies:
-    - quest: steel_components
-      control_points:
-      - - -3
-        - -1
-      - - -6
-        - -1
+    - quest: steel_plate
     tasks:
     - key: part_1
       type: item
@@ -295,38 +290,8 @@ chapter:
         ko_kr: '직접 확인: 고로를 자동 장입으로'
         en_us: 'Confirm: Automate Furnace Charging'
     rewards: []
-    shape: circle
-    size: 0.8
-    optional: true
-  - key: preheater
-    tasks:
-    - key: immersiveengineering_blastfurnace_preheater
-      type: item
-      fields:
-        item:
-          id: immersiveengineering:blastfurnace_preheater
-          count: 1
-        count: 1
-    description:
-      ko_kr:
-      - 개량 고로에 예열기를 붙이고 전력을 공급하세요. 제철 속도를 올리는 대신 전력망에 새 손님이 생깁니다. 고로가 먼저 필요합니다.
-      en_us:
-      - Fit and power a preheater on the improved blast furnace. Faster steelmaking brings a new customer to the grid; build the furnace first.
-    title:
-      ko_kr: 고로의 전기 주문
-      en_us: Heat on the Grid
-    position:
-    - -7
-    - 2
-    id: 23020D6B5DFA4982
-    dependencies:
-    - quest: improved_steel
-    optional: true
-    shape: circle
-    size: 0.8
-    icon:
-      id: immersiveengineering:blastfurnace_preheater
-    rewards: []
+    shape: square
+    size: 1
   - key: engineering_block
     position:
     - -1

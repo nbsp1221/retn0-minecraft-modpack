@@ -59,28 +59,20 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: metal_press
-  goal: 'Build the IE metal press and fit a plate mold. Power it and press steel: supplying the stock and forming it are now separate jobs.'
-  purpose: Press the Steel
+  goal: Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter.
+  purpose: A Press Waiting for Power
   prerequisites:
   - steel_components
   optional: false
-  proof: 'advancement observation; Confirm: fit the plate mold and press steel'
+  proof: 'advancement observation; Confirm: fit the plate mold and leave a clear input and output'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: improved_steel
   goal: Are steel orders queuing outside the furnace? Upgrade it, automate iron and charcoal or coke input, and collect both steel and slag.
   purpose: Charge from Above
   prerequisites:
-  - steel_components
-  optional: true
+  - steel_plate
+  optional: false
   proof: 'item observation; Confirm: Automate Furnace Charging'
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: preheater
-  goal: Fit and power a preheater on the improved blast furnace. Faster steelmaking brings a new customer to the grid; build the furnace first.
-  purpose: Heat on the Grid
-  prerequisites:
-  - improved_steel
-  optional: true
-  proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: engineering_block
   goal: 'Assemble heavy engineering blocks from steel components. They serve IE multiblocks and the next metallurgic infuser: the steelworks becomes the chemical plant’s skeleton.'

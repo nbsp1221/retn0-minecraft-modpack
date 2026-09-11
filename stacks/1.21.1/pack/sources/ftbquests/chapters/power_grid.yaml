@@ -11,8 +11,8 @@ chapter:
     ko_kr: 4 · 공장에 전기가 들어오면
     en_us: 4 · When the Factory Gets Power
   description:
-    ko_kr: 전원 하나를 골라 프레스까지 전기를 보내고, 주문이 겹쳐도 회복하는 공장 전력망을 만듭니다. 바이오디젤 발전소는 오른쪽의 독립 확장 사업입니다.
-    en_us: Choose a source, deliver power to the press and build a grid that recovers after overlapping orders. The biodiesel station on the right is an independent expansion.
+    ko_kr: IE 전원 하나를 골라 프레스와 제철소에 전기를 보내고, 주문 뒤에도 회복하는 공장 전력망을 만듭니다. 이 전력망이 다음 화학 공장의 첫 전원입니다.
+    en_us: Choose an IE source, electrify the press and steelworks, and build a grid that recovers after their orders. This grid becomes the first power supply for the chemical plant.
   default_quest_shape: square
   quests:
   - key: generate
@@ -171,7 +171,7 @@ chapter:
       en_us:
       - >-
         Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator.
-    dependencies: [{quest: grid_load}]
+    dependencies: [{quest: buffer}]
     tasks:
     - key: voltmeter
       type: item
@@ -185,7 +185,7 @@ chapter:
     optional: true
     id: 025D182448BAB477
   - key: load_shedding
-    position: [-5.5, 2.5]
+    position: [-5.5, 4.5]
     title: {ko_kr: 프레스만 쉬는 날, en_us: Give Only the Press a Break}
     icon: {id: immersiveengineering:breaker_switch}
     description:
@@ -195,7 +195,7 @@ chapter:
       en_us:
       - >-
         Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
-    dependencies: [{quest: grid_load}]
+    dependencies: [{quest: preheater}]
     tasks:
     - key: breaker
       type: item
@@ -250,22 +250,45 @@ chapter:
     shape: square
     size: 1
     id: 041729D691B49CFF
-  - key: power_budget
+  - key: preheater
     position: [-2, 4.5]
-    title: {ko_kr: 두 작업장의 두 번째 교대, en_us: A Second Shift for Two Shops}
+    title: {ko_kr: 고로에도 전기가 필요하다, en_us: The Furnace Joins the Grid}
+    icon: {id: immersiveengineering:blastfurnace_preheater}
+    description:
+      ko_kr:
+      - >-
+        개량 고로에 예열기를 붙여 전력망의 두 번째 소비처로 삼으세요. 이제 전기는 망치질만 대신하는 것이 아니라 강철 생산 속도를 사는 설비가 됩니다.
+      en_us:
+      - >-
+        Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
+    dependencies: [{quest: buffer}, {quest: steel_and_power.improved_steel}]
+    tasks:
+    - key: immersiveengineering_blastfurnace_preheater
+      type: item
+      fields: {item: {id: immersiveengineering:blastfurnace_preheater, count: 1}, count: 1}
+    - key: heating
+      type: checkmark
+      title: {ko_kr: 전력 공급 중인 예열기가 개량 고로를 가속한다, en_us: The powered preheater accelerates the improved furnace}
+    rewards: []
+    shape: square
+    size: 1
+    id: 23020D6B5DFA4982
+  - key: power_budget
+    position: [-2, 6.5]
+    title: {ko_kr: 전력망이 감당할 몫, en_us: What the Grid Can Carry}
     icon: {id: immersiveengineering:capacitor_lv}
     description:
       ko_kr:
       - >-
-        금속 프레스와 인스크라이버를 축전된 전력망에서 함께 돌리세요. 주문이 끝난 뒤에도 축전량이 회복되지 않으면 작업 시간을 나누거나 다음 발전 설비를 지을 때입니다.
+        예열기가 작동하는 동안 금속 프레스에도 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
       en_us:
       - >-
-        Run the metal press and inscriber from the buffered grid at the same time. If the capacitor does not recover after the order ends, stagger the work or expand generation before adding the next customer.
-    dependencies: [{quest: buffer}, {quest: digital_chemistry.processor_workshop}]
+        Run the metal press while the preheater is working, then watch the LV capacitor recover after both orders end. If it does not, stagger the work or expand generation.
+    dependencies: [{quest: preheater}]
     tasks:
     - key: shared_shift
       type: checkmark
-      title: {ko_kr: 두 기계가 생산을 마치고 축전량도 다시 회복됐다, en_us: Both machines finished and stored power recovered afterward}
+      title: {ko_kr: 프레스와 예열기가 일한 뒤 축전량도 회복됐다, en_us: Stored power recovered after the press and preheater worked}
     rewards:
     - key: second_shift_meal
       type: item
@@ -532,5 +555,5 @@ chapter:
   images: []
   quest_links: []
 external_quests:
-  digital_chemistry.processor_workshop: 6AE8C4EDEB92E621
+  steel_and_power.improved_steel: 50DE9E20547200E4
   steel_and_power.metal_press: 73BC44EABA29047D

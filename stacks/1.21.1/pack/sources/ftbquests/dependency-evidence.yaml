@@ -172,12 +172,14 @@ dependencies:
     wire: The useful press order requires an IE electrical route from the chosen source.
     steel_and_power.metal_press: This order uses the formed metal press.
   power_grid.voltmeter:
-    grid_load: Diagnosis is practiced on an operating source, route and customer.
+    buffer: Diagnosis compares generation, delivery and stored energy on the completed buffered route.
+  power_grid.preheater:
+    buffer: The second industrial load is attached only after the grid has storage for demand spikes.
+    steel_and_power.improved_steel: The preheater attaches to the improved blast furnace.
   power_grid.power_budget:
-    buffer: Simultaneous customers test the buffered grid rather than the temporary first connection.
-    digital_chemistry.processor_workshop: The inscriber is the second actual load.
+    preheater: The press and powered preheater are the two loads used by the capacity test.
   power_grid.load_shedding:
-    grid_load: Branch isolation is demonstrated on the powered press.
+    preheater: Branch isolation is demonstrated only after the grid has another load that can remain live.
   power_grid.redstone_acid:
     grid_load: The operating grid provides the reason to invest in electrical storage.
   power_grid.buffer:
@@ -224,9 +226,7 @@ dependencies:
   steel_and_power.metal_press:
     steel_components: The press structure uses steel machinery fittings.
   steel_and_power.improved_steel:
-    steel_components: Reinforced blast bricks consume steel available from the steelmaking path; this capacity upgrade is optional.
-  steel_and_power.preheater:
-    improved_steel: Preheaters attach to the improved blast furnace.
+    steel_plate: Reinforced blast bricks consume steel plates and prepare the steelworks for electrified throughput.
   steel_and_power.engineering_block:
     steel_components: Heavy engineering consumes steel components.
   steel_and_power.rose_quartz: {}
@@ -392,6 +392,7 @@ dependencies:
     propellant: The installed engine needs suitable propellant.
     oxygen_charge: A charged spacesuit is essential survival preparation.
   digital_chemistry.processor_workshop:
+    power_grid.power_budget: The inscriber joins only after the IE grid has sustained two industrial loads.
     steel_and_power.blast_furnace: The inscriber consumes steel.
     steel_and_power.electron_tubes: The inscriber consumes an electron tube.
   digital_chemistry.silicon: {}
@@ -407,6 +408,7 @@ dependencies:
     calculation_processor: A steel casing consumes two calculation processors.
     steel_and_power.steel_components: A steel casing consumes four steel components.
   digital_chemistry.infuser:
+    power_grid.power_budget: The first Mekanism machine is powered from the commissioned IE grid, and its recipe consumes the grid's LV capacitor technology.
     steel_and_power.engineering_block: The infuser consumes heavy engineering.
     steel_and_power.heated_brass: The infuser consumes a brass casing.
   digital_chemistry.infusion:

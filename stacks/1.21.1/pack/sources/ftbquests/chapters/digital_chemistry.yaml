@@ -14,8 +14,8 @@ chapter:
     ko_kr: 5 · 공장이 주문하는 회로
     en_us: 5 · Circuits the Factory Orders
   description:
-    ko_kr: 인쇄 회로는 왼쪽에서 세 고객으로 갈라지고, 오른쪽 주입 회로는 재료를 바꾸며 성장합니다. 두 작업장의 공통 고객은 새 기계입니다.
-    en_us: Printed circuits split into three customers on the left. Infused circuits grow by changing materials on the right. Both workshops supply new machinery.
+    ko_kr: IE 전력망에서 인쇄 회로와 주입 공정이 갈라집니다. 왼쪽 회로 공방과 오른쪽 합금·제어 회로가 새 화학 설비에서 다시 만납니다.
+    en_us: Printed circuits and infusion branch from the IE grid. The circuit workshop on the left and alloy-control line on the right meet again in new chemical machinery.
   default_quest_shape: square
   quests:
   - key: processor_workshop
@@ -33,6 +33,7 @@ chapter:
       en_us:
       - Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
     dependencies:
+    - quest: power_grid.power_budget
     - quest: steel_and_power.blast_furnace
     - quest: steel_and_power.electron_tubes
     tasks:
@@ -228,15 +229,15 @@ chapter:
     - 4
     - -4
     title:
-      ko_kr: 스며드는 재료
-      en_us: Infusion Begins
+      ko_kr: 전력망이 여는 주입 공정
+      en_us: The Grid Opens Infusion
     icon:
       id: mekanism:metallurgic_infuser
     description:
       ko_kr:
-      - 중공업 블록과 황동 케이스로 야금 주입기를 만드세요. 구리 합금과 오스뮴 회로를 따로 시작할 수 있습니다.
+      - IE LV 축전기와 중공업 블록, 황동 케이스를 묶어 야금 주입기를 만드세요. 제철소를 움직였던 전력망에 연결하면 구리 합금과 오스뮴 회로라는 두 주문이 열립니다.
       en_us:
-      - Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently.
+      - Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders.
     tasks:
     - key: mekanism_metallurgic_infuser
       type: item
@@ -248,6 +249,7 @@ chapter:
     shape: square
     size: 1
     dependencies:
+    - quest: power_grid.power_budget
     - quest: steel_and_power.engineering_block
     - quest: steel_and_power.heated_brass
     rewards: []
@@ -592,17 +594,22 @@ chapter:
       ko_kr: 광석에 산소를 쓰다
       en_us: Put Oxygen into Ore
     position:
-    - -5
-    - 6
+    - 9
+    - 4
     id: 32B6B6B50876EC90
     dependencies:
     - quest: enrichment_machine
+      control_points:
+      - - -5
+        - 9
+      - - 9
+        - 9
     - quest: advanced_circuit
       control_points:
-      - - 8
+      - - 9
         - 0
-      - - 8
-        - 8
+      - - 9
+        - 2
     optional: true
     shape: circle
     size: 0.8
@@ -612,6 +619,7 @@ chapter:
   images: []
   quest_links: []
 external_quests:
+  power_grid.power_budget: 001583FFFBCFBD45
   steel_and_power.blast_furnace: 6FE59791FF428B2B
   steel_and_power.electron_tubes: 23470AF86D2729A6
   steel_and_power.engineering_block: 48A76D4680857A60

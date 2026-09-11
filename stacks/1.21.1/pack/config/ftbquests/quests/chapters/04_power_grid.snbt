@@ -211,7 +211,7 @@
 				id: "immersiveengineering:voltmeter"
 			}
 			optional: true
-			dependencies: ["38D11241ABEF85D0"]
+			dependencies: ["041729D691B49CFF"]
 			tasks: [
 				{
 					id: "09FDFB1F4DBA1192"
@@ -231,7 +231,7 @@
 		}
 		{
 			x: -5.5d
-			y: 2.5d
+			y: 4.5d
 			id: "5424E2CB7F1AA84F"
 			shape: "circle"
 			size: 0.85d
@@ -239,7 +239,7 @@
 				id: "immersiveengineering:breaker_switch"
 			}
 			optional: true
-			dependencies: ["38D11241ABEF85D0"]
+			dependencies: ["23020D6B5DFA4982"]
 			tasks: [
 				{
 					id: "4E14358B66813D1B"
@@ -308,16 +308,43 @@
 		{
 			x: -2.0d
 			y: 4.5d
+			id: "23020D6B5DFA4982"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:blastfurnace_preheater"
+			}
+			dependencies: [
+				"041729D691B49CFF"
+				"50DE9E20547200E4"
+			]
+			tasks: [
+				{
+					id: "55219BD2E41FEA1A"
+					type: "item"
+					item: {
+						id: "immersiveengineering:blastfurnace_preheater"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "774519A8E811C490"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 6.5d
 			id: "001583FFFBCFBD45"
 			shape: "hexagon"
 			size: 1.3d
 			icon: {
 				id: "immersiveengineering:capacitor_lv"
 			}
-			dependencies: [
-				"041729D691B49CFF"
-				"6AE8C4EDEB92E621"
-			]
+			dependencies: ["23020D6B5DFA4982"]
 			tasks: [{
 				id: "57EA692A10035989"
 				type: "checkmark"

@@ -183,7 +183,7 @@
 					criterion: ""
 				}
 				{
-					id: "0C37A60C918F1FBC"
+					id: "1CDE922421F128FA"
 					type: "checkmark"
 				}
 			]
@@ -193,21 +193,12 @@
 			x: -7.0d
 			y: 0.0d
 			id: "50DE9E20547200E4"
-			shape: "circle"
-			size: 0.8d
+			shape: "square"
+			size: 1.0d
 			icon: {
 				id: "immersiveengineering:blastbrick_reinforced"
 			}
-			optional: true
-			dependencies: ["62C00716E2134C02"]
-			dep_control_pts: {
-				62C00716E2134C02: [
-					-3.0d
-					-1.0d
-					-6.0d
-					-1.0d
-				]
-			}
+			dependencies: ["49C5BB5184E15FA4"]
 			tasks: [
 				{
 					id: "1275A31ABE051D2A"
@@ -223,28 +214,6 @@
 					type: "checkmark"
 				}
 			]
-			rewards: [ ]
-		}
-		{
-			x: -7.0d
-			y: 2.0d
-			id: "23020D6B5DFA4982"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "immersiveengineering:blastfurnace_preheater"
-			}
-			optional: true
-			dependencies: ["50DE9E20547200E4"]
-			tasks: [{
-				id: "6C6DBB247CAD9B95"
-				type: "item"
-				item: {
-					id: "immersiveengineering:blastfurnace_preheater"
-					count: 1
-				}
-				count: 1L
-			}]
 			rewards: [ ]
 		}
 		{

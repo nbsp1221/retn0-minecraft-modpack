@@ -70,12 +70,30 @@ def validate_player_routes(authored: dict) -> int:
         ("planetary_logistics.outpost_refuel", {"planetary_logistics.outpost_power", "planetary_logistics.home"}, "portable refuelling without a powered outpost"),
     ]
     optional = {name for name, quest in quests.items() if quest.get("optional", False)}
+    # An individually skippable quest can still be one member of a required
+    # OR choice. Keep those alternatives (and their prerequisites) available
+    # when proving that the main campaign works without optional investments.
+    required_choice_nodes = set()
+    pending = [
+        parent
+        for name, quest in quests.items()
+        if not quest.get("optional", False)
+        and quest.get("fields", {}).get("dependency_requirement") == "one_completed"
+        for parent in parents(name)
+    ]
+    while pending:
+        name = pending.pop()
+        if name in required_choice_nodes:
+            continue
+        required_choice_nodes.add(name)
+        pending.extend(parents(name))
+    optional_investments = optional - required_choice_nodes
     railway = {name for name in quests if name.startswith("freight_network.")}
     assert railway <= optional, "railway projects must remain optional"
     destinations = [f"planetary_logistics.{planet}" for planet in ("moon", "mars", "venus", "mercury")]
-    cases.append(("space_expedition.rocket", optional | railway, "rocket without optional investments"))
+    cases.append(("space_expedition.rocket", optional_investments | railway, "rocket without optional investments"))
     for destination in destinations:
-        cases.append((destination, (set(destinations) - {destination}) | optional | railway, "independent arrival: " + destination))
+        cases.append((destination, (set(destinations) - {destination}) | optional_investments | railway, "independent arrival: " + destination))
         for target in ("planetary_logistics.home", "planetary_logistics.outpost_refuel", "planetary_logistics.habitat"):
             exclusions = (set(destinations) - {destination}) | railway
             if target != "planetary_logistics.home":
@@ -205,7 +223,7 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
         processes = {p["id"]: p for p in data["processes"]}
         required = {
             "inscriber": ("ae2:inscriber", {"item:create:electron_tube": 1, "tag:c:ingots/steel": 4}),
-            "metallurgic_infuser": ("mekanism:metallurgic_infuser", {"item:immersiveengineering:heavy_engineering": 1, "item:create:brass_casing": 1}),
+            "metallurgic_infuser": ("mekanism:metallurgic_infuser", {"item:immersiveengineering:heavy_engineering": 1, "item:immersiveengineering:capacitor_lv": 1, "item:create:brass_casing": 1}),
             "steel_casing": ("mekanism:steel_casing", {"item:ae2:calculation_processor": 2, "item:immersiveengineering:component_steel": 4}),
             "rocket_nose_cone": ("stellaris:rocket_nose_cone", {"item:mekanism:pellet_plutonium": 1, "item:ae2:engineering_processor": 1}),
             "rocket_engine": ("stellaris:rocket_engine", {"item:mekanism:hdpe_sheet": 1, "item:mekanism:ultimate_control_circuit": 2}),
@@ -218,9 +236,30 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
             producers = [p["id"] for p in processes.values() if f"item:{output}" in p.get("out", {}) and p.get("processKind") == "production"]
             assert producers == [f"kubejs:campaign/{name}"], (name, producers)
             recipe_checks += 1
+        bootstrap_gates = {
+            "heat_generator": ("mekanismgenerators:heat_generator", 1, {"item:mekanism:alloy_infused": 1}),
+            "basic_universal_cable": ("mekanism:basic_universal_cable", 8, {"item:mekanism:alloy_infused": 1}),
+            "alternator": ("createaddition:alternator", 1, {"item:mekanism:alloy_infused": 1}),
+            "createaddition_connector": ("createaddition:connector", 3, {"item:mekanism:alloy_infused": 1}),
+            "createaddition_large_connector": ("createaddition:large_connector", 2, {"item:mekanism:alloy_infused": 2}),
+            "stellaris_coal_generator": ("stellaris:coal_generator", 1, {"item:mekanism:basic_control_circuit": 1}),
+            "stellaris_radioactive_generator": ("stellaris:radioactive_generator", 1, {"item:mekanism:basic_control_circuit": 1}),
+            "stellaris_solar_panel": ("stellaris:solar_panel", 1, {"item:mekanism:basic_control_circuit": 1}),
+        }
+        for name, (output, count, inputs) in bootstrap_gates.items():
+            p = processes[f"kubejs:campaign/{name}"]
+            assert p["out"].get(f"item:{output}") == count, (name, p)
+            assert all(p["in"].get(k) == v for k, v in inputs.items()), (name, p)
+            producers = [p["id"] for p in processes.values() if f"item:{output}" in p.get("out", {}) and p.get("processKind") == "production"]
+            assert producers == [f"kubejs:campaign/{name}"], (name, producers)
+            recipe_checks += 1
         for identifier in [
             "alltheores:arcfurnace/steel/ingot", "ae2:network/blocks/inscribers",
             "mekanism:metallurgic_infuser", "mekanism:steel_casing",
+            "mekanismgenerators:generator/heat", "mekanism:transmitter/universal_cable/basic",
+            "createaddition:mechanical_crafting/alternator", "createaddition:crafting/connector",
+            "createaddition:crafting/large_connector", "stellaris:misc/coal_generator",
+            "stellaris:misc/radioactive_generator", "stellaris:misc/solar_panel",
             "stellaris:misc/rocket_nose_cone", "stellaris:misc/rocket_engine", "stellaris:misc/rocket_fin",
         ]:
             assert identifier not in processes, f"shortcut remains: {identifier}"

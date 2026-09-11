@@ -26,7 +26,7 @@ hash = "830dc6757d7aa7644c1cd027f0cf52d96c20a1122730ba840f3e777a3df3871e"
 
 [[files]]
 file = "config/bcc-common.toml"
-hash = "bb903d636ef1641f9ef281ed5079354000e6ea9157d6c80b233328d25072b62f"
+hash = "760c230d026f023cc63c11e0743c904e4359e04bfbbc31aa9017dcdf04c0e443"
 
 [[files]]
 file = "config/everycomp-hazardous.toml"
@@ -54,7 +54,7 @@ hash = "0c3dc0d997ffeb8fa4bd84889f96352889be4ffde6ddcfa019ce86ce3b3902be"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_steel_and_power.snbt"
-hash = "ca0f2e1dc54877a40cfc20775ad339157f045893ad2e8ec4b00ddbc4b697a66a"
+hash = "f890d0d13954c079fe9cc892a862e31b689a70a3e09721b54e69434b557635e8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_freight_network.snbt"
@@ -62,11 +62,11 @@ hash = "295936869caa9e9326c5e62f266bca52cdb027400d9d1b24bab845ede7cb3bd7"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/04_power_grid.snbt"
-hash = "7a6d2489ef7be38e626af17cddd3391b5a2438bcdcfa68edb8949bf0814fe3d4"
+hash = "2441260755ef31044e0b3e610d3bc1568ae0f45db6c9bfc6e2f124287621f5ee"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_digital_chemistry.snbt"
-hash = "751c7f97a01fd2d2041e08b8e1c1556f17bd2445962b16c3f3f77c630dc12dee"
+hash = "2fdb0b2da0a6426eb3396fbb9c4b9cbe287cff0d618a4613c85fb1d19f8ed67c"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05b_factory_network.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "6d14d870317a4c64aae83db09ec531f006107bca078cce1b394aa5a4a47ca329"
+hash = "f0c77df1dc2340f829ff63b5ad7058116e82e62ff5fe0061aa35a05acc12e95b"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "fd51bbe313f3451faf266a1781394a67537b9b22c79b864db490f90eb5d4d156"
+hash = "408d0a32cdca1ef562f5f9baf6c644530e424fc0daba1fa2c03fd9791c65f1dd"
 
 [[files]]
 file = "config/stellaris-config.json"
@@ -834,7 +834,7 @@ hash = "69c2154d44a49f00c2b3b7c3807ea00bb503c0878a579d4ea57b44e2202c4e1e"
 
 [[files]]
 file = "kubejs/server_scripts/progression/industrial_campaign.js"
-hash = "a5f50d287105eeebeced4f06851cb6bdb8003955e4042d64ac44846c8afb95f1"
+hash = "4c6b31a282b8f34cfea6da294cb83c761ad4e89c805abd3689563548f31a33d0"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"

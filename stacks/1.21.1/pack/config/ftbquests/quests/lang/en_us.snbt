@@ -700,7 +700,7 @@
 	]
 	task.54F82ECA6FA827C1.title: "Confirm: This Load Builds the Next Factory"
 	chapter.1CA66F27A24E67BB.title: "5 · Circuits the Factory Orders"
-	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Printed circuits split into three customers on the left. Infused circuits grow by changing materials on the right. Both workshops supply new machinery."]
+	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Printed circuits and infusion branch from the IE grid. The circuit workshop on the left and alloy-control line on the right meet again in new chemical machinery."]
 	quest.7C8D90EFC86C3C48.title: "Keep the Presses"
 	quest.7C8D90EFC86C3C48.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.470F8C4ACC40F6C9.title: "Which Chest?"
@@ -1183,7 +1183,7 @@
 	quest.205AFFB9F96CABF8.quest_desc: ["Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate."]
 	task.2B4BB649D5638A1D.title: "Confirm: replenish biofuel inputs from harvests"
 	chapter.6FEF6E7872CB84C4.title: "4 · When the Factory Gets Power"
-	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Choose a source, deliver power to the press and build a grid that recovers after overlapping orders. The biodiesel station on the right is an independent expansion."]
+	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Choose an IE source, electrify the press and steelworks, and build a grid that recovers after their orders. This grid becomes the first power supply for the chemical plant."]
 	task.518AED5BE3448DA1.title: "Confirm: observe generated FE"
 	quest.15D5F251AA06D312.title: "Bank the Surplus"
 	quest.15D5F251AA06D312.quest_desc: ["Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation."]
@@ -1417,8 +1417,8 @@
 	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.4A0C2DF154EA3504.title: "Common Ground"
 	quest.4A0C2DF154EA3504.quest_desc: ["Smelt certus quartz dust into silicon. Enriching the dust or crushing sand are other supply routes. All three processors share this base."]
-	quest.5D847EFB88535B54.title: "Infusion Begins"
-	quest.5D847EFB88535B54.quest_desc: ["Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently."]
+	quest.5D847EFB88535B54.title: "The Grid Opens Infusion"
+	quest.5D847EFB88535B54.quest_desc: ["Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders."]
 	quest.0CF29C5B27662791.title: "Diamond Infusion"
 	quest.0CF29C5B27662791.quest_desc: ["Infuse diamond into infused alloy to make reinforced alloy. It serves both advanced electronics and stronger transport fittings."]
 	quest.792B9ED15254E945.title: "Control for Oxygen"
@@ -1574,8 +1574,8 @@
 	quest.38D11241ABEF85D0.quest_desc: ["Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system."]
 	quest.025D182448BAB477.title: "Measure Before Building More"
 	quest.025D182448BAB477.quest_desc: ["Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator."]
-	quest.001583FFFBCFBD45.title: "A Second Shift for Two Shops"
-	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press and inscriber from the buffered grid at the same time. If the capacitor does not recover after the order ends, stagger the work or expand generation before adding the next customer."]
+	quest.001583FFFBCFBD45.title: "What the Grid Can Carry"
+	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press while the preheater is working, then watch the LV capacitor recover after both orders end. If it does not, stagger the work or expand generation."]
 	quest.5424E2CB7F1AA84F.title: "Give Only the Press a Break"
 	quest.5424E2CB7F1AA84F.quest_desc: ["Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line."]
 	quest.35DE6C36DF6756BA.title: "A Fuel Harvest"
@@ -1620,11 +1620,11 @@
 	quest.3A55FE106D221046.quest_desc: ["Collect slag separately. Emptying only the steel output misses another reason production stops. Slag also has a future in concrete."]
 	quest.49C5BB5184E15FA4.title: "Flatten the Steel"
 	quest.49C5BB5184E15FA4.quest_desc: ["Make steel plates. The Engineer’s Hammer is enough to start; the press below is an investment in taking that recurring order off your hands."]
-	quest.73BC44EABA29047D.title: "Press the Steel"
-	quest.73BC44EABA29047D.quest_desc: ["Build the IE metal press and fit a plate mold. Power it and press steel: supplying the stock and forming it are now separate jobs."]
+	quest.73BC44EABA29047D.title: "A Press Waiting for Power"
+	quest.73BC44EABA29047D.quest_desc: ["Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter."]
 	task.0C37A60C918F1FBC.title: "Confirm: fit the plate mold and press steel"
-	quest.23020D6B5DFA4982.title: "Heat on the Grid"
-	quest.23020D6B5DFA4982.quest_desc: ["Fit and power a preheater on the improved blast furnace. Faster steelmaking brings a new customer to the grid; build the furnace first."]
+	quest.23020D6B5DFA4982.title: "The Furnace Joins the Grid"
+	quest.23020D6B5DFA4982.quest_desc: ["Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work."]
 	quest.3B031C21E6AD9A99.title: "A Red Crystal"
 	quest.3B031C21E6AD9A99.quest_desc: ["Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next."]
 	quest.435BAE011D3B5614.title: "Polish the Quartz"
@@ -1655,7 +1655,7 @@
 	quest.2C70F85BF16018A6.title: "Acid for Holding Power"
 	quest.2C70F85BF16018A6.quest_desc: ["Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid."]
 	task.1C17967015111C82.title: "The blue side charges and the orange side feeds the factory"
-	task.57EA692A10035989.title: "Both machines finished and stored power recovered afterward"
+	task.57EA692A10035989.title: "Stored power recovered after the press and preheater worked"
 	quest.7A725DFC45A8F1E9.title: "A Catalyst from Sandstone"
 	quest.7A725DFC45A8F1E9.quest_desc: ["Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty."]
 	quest.19FE90A6A3515BE1.title: "Where Four Lines Meet"
@@ -1667,4 +1667,6 @@
 	task.4EB446F910FE3F3D.title: "Reserve power restarted fuel production first"
 	quest.5C3FD49518F61ADD.title: "A New Job for the Crusher"
 	quest.5C3FD49518F61ADD.quest_desc: ["Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line."]
+	task.1CDE922421F128FA.title: "The plate mold and clear input and output are ready"
+	task.774519A8E811C490.title: "The powered preheater accelerates the improved furnace"
 }
