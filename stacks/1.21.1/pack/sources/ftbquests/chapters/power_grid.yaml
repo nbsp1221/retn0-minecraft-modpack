@@ -529,25 +529,7 @@ chapter:
     shape: circle
     size: 0.9
     optional: true
-  images:
-  - key: source_choice
-    position: [-3.5, -9.5]
-    size: [8, 0.5]
-    image: ftbquests:textures/gui/alert.png
-    title: {ko_kr: 전원 선택 · 지형과 재료에 맞는 하나, en_us: Choose a Source · Fit the Site and Materials}
-    fields: {alpha: 0, text_on_image: true, text_shadow: true}
-  - key: factory_grid
-    position: [-5, -3.5]
-    size: [4, 0.5]
-    image: ftbquests:textures/gui/alert.png
-    title: {ko_kr: 공장 전력화 · 이 장의 본선, en_us: Electrify the Factory · Main Line}
-    fields: {alpha: 0, text_on_image: true, text_shadow: true}
-  - key: fuel_station
-    position: [6, -5]
-    size: [8, 0.5]
-    image: ftbquests:textures/gui/alert.png
-    title: {ko_kr: 선택 확장 · 바이오디젤 발전소, en_us: Optional Expansion · Biodiesel Power Station}
-    fields: {alpha: 0, text_on_image: true, text_shadow: true}
+  images: []
   quest_links: []
 external_quests:
   digital_chemistry.processor_workshop: 6AE8C4EDEB92E621

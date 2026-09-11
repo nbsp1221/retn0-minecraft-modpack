@@ -1665,9 +1665,6 @@
 	task.11D651939B4DE9B4.title: "Power beyond the transformer runs an LV customer"
 	task.6EADF4273E28269A.title: "Stored power recovered after the fuel works and press ran"
 	task.4EB446F910FE3F3D.title: "Reserve power restarted fuel production first"
-	image.4D362B6CD21DE24E.title: "Choose a Source · Fit the Site and Materials"
-	image.509BC9E04D00ADF7.title: "Electrify the Factory · Main Line"
-	image.6591CF569B42D10D.title: "Optional Expansion · Biodiesel Power Station"
 	quest.5C3FD49518F61ADD.title: "A New Job for the Crusher"
 	quest.5C3FD49518F61ADD.quest_desc: ["Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line."]
 }

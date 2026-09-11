@@ -1665,9 +1665,6 @@
 	task.11D651939B4DE9B4.title: "변압기를 지난 전력이 LV 작업장을 움직인다"
 	task.6EADF4273E28269A.title: "연료 공장과 프레스가 일한 뒤 전력 비축이 회복됐다"
 	task.4EB446F910FE3F3D.title: "예비 전원이 연료 생산을 먼저 되살렸다"
-	image.4D362B6CD21DE24E.title: "전원 선택 · 지형과 재료에 맞는 하나"
-	image.509BC9E04D00ADF7.title: "공장 전력화 · 이 장의 본선"
-	image.6591CF569B42D10D.title: "선택 확장 · 바이오디젤 발전소"
 	quest.5C3FD49518F61ADD.title: "사암을 깨는 새 일"
 	quest.5C3FD49518F61ADD.quest_desc: ["IE 분쇄기를 세우고 투입 컨베이어와 배출구를 비워 두세요. 이 발전소에서 분쇄기의 첫 고객은 광석이 아니라 정제기에 들어갈 사암입니다."]
 }

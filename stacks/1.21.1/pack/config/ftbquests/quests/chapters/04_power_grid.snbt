@@ -611,42 +611,4 @@
 			rewards: [ ]
 		}
 	]
-	images: [
-		{
-			x: -3.5d
-			y: -9.5d
-			width: 8.0d
-			height: 0.5d
-			rotation: 0.0d
-			id: "4D362B6CD21DE24E"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-		{
-			x: -5.0d
-			y: -3.5d
-			width: 4.0d
-			height: 0.5d
-			rotation: 0.0d
-			id: "509BC9E04D00ADF7"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-		{
-			x: 6.0d
-			y: -5.0d
-			width: 8.0d
-			height: 0.5d
-			rotation: 0.0d
-			id: "6591CF569B42D10D"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-	]
 }
