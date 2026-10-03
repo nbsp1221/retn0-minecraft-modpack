@@ -1246,7 +1246,7 @@
 		""
 		"Use the rocket without sneaking to board. Press Jump (Space by default) to start the launch countdown. After ascent, choose a route within your fuel range on the destination screen. You do not have to visit the Moon first."
 		""
-		"Hold Jump in the lander to slow your descent. After touchdown, dismount and sneak-use the lander to open its inventory, then take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg."
+		"Keep holding Jump until the lander touches down and stops. Then dismount and sneak-use the lander to open its inventory and take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg."
 	]
 	task.776C60B363A3010A.title: "Confirm: check fuel and departure equipment"
 	quest.43D6B40A8499EEB9.title: "Hire Some Heat"

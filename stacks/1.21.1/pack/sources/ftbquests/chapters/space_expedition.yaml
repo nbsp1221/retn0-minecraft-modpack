@@ -538,13 +538,13 @@ chapter:
       - ''
       - 웅크리지 않고 로켓을 사용하면 탑승합니다. 점프 키(기본 Space)로 발사 카운트다운을 시작하세요. 상승 후 목적지 화면에서 현재 연료로 갈 수 있는 항로를 고릅니다. 달을 먼저 갈 필요는 없습니다.
       - ''
-      - 착륙선에서는 점프 키를 누르고 있어 하강을 늦추세요. 착지 후 내려서 웅크린 채 착륙선을 사용해 인벤토리를 열고 로켓과 화물을 꺼내세요. 로켓에는 남은 연료가 보존됩니다. 다음 출발에는 발사대에 다시 배치하고 잔량과 다음 구간의 급유분을 확인하세요.
+      - 착륙선이 지면에 닿아 멈출 때까지 점프 키를 계속 누르세요. 착지가 끝나면 내려서 웅크린 채 착륙선을 사용해 인벤토리를 열고 로켓과 화물을 꺼내세요. 로켓에는 남은 연료가 보존됩니다. 다음 출발에는 발사대에 다시 배치하고 잔량과 다음 구간의 급유분을 확인하세요.
       en_us:
       - Hold a bucket of compatible fuel in your main hand and sneak-use the rocket to refuel. Sneak-use with an empty hand to open its inventory. Pack oxygen, food, tools and pads for a local launch. Empty the fuel-input and empty-bucket slots before flight; they do not transfer to the lander. Keep reserve fuel in your own inventory.
       - ''
       - Use the rocket without sneaking to board. Press Jump (Space by default) to start the launch countdown. After ascent, choose a route within your fuel range on the destination screen. You do not have to visit the Moon first.
       - ''
-      - Hold Jump in the lander to slow your descent. After touchdown, dismount and sneak-use the lander to open its inventory, then take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg.
+      - Keep holding Jump until the lander touches down and stops. Then dismount and sneak-use the lander to open its inventory and take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg.
     tasks:
     - key: operate
       type: checkmark
