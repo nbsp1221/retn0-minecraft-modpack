@@ -2,6 +2,8 @@
 
 ## Verdict and scope
 
+This document preserves the initial audit baseline. For subsequent fixes, current pack fingerprints, strict server results and outstanding evidence gaps, see [staged remediation](staged-remediation.md), most recently Stage 16. Historical hashes and counts below are not the current release qualification.
+
 The full industrial campaign and the rc8 IE-first electricity redesign are implemented. Current static checks, generated content, the archived distribution and archived server-serialized quests agree. This is a technically substantial implemented candidate, not a project that still needs a campaign skeleton.
 
 It is **not yet justified to call the whole current candidate freshly release-validated, fully bypass-proof or proven to deliver the intended month-long experience**. The important remaining work is evidence provenance, targeted gameplay and progression review, native-client validation, safe server revalidation and player calibration. Another indiscriminate campaign rewrite is not an audit conclusion.
