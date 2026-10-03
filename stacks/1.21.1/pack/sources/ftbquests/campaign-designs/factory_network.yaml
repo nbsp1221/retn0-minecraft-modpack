@@ -55,7 +55,7 @@ quests:
   - network_power
   - digital_chemistry.logic_processor
   optional: false
-  proof: 'item observation; Confirm: An Address Book for Chests'
+  proof: 'item observation; Confirm: insert and retrieve stock through the terminal'
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: encode
   goal: Prepare a pattern encoding terminal and blank patterns. Crafting and processing patterns share a screen but send work to different places.
@@ -136,7 +136,7 @@ quests:
   prerequisites:
   - first_network
   optional: true
-  proof: 'item observation; Confirm: Connections Are a Resource'
+  proof: 'item observation; Confirm: install a controller and check device channels'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: dense_cable
   goal: Run smart dense cable as a trunk to a group of devices. Use its channel display to check how many devices each branch serves.

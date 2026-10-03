@@ -9,7 +9,7 @@ quests:
   purpose: Choose the Customer
   prerequisites: []
   optional: true
-  proof: 'Confirm: A Destination before a Track'
+  proof: 'Confirm: choose recurring cargo and its receiving works'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: tracks
   goal: Lay Create track and plan how the train will turn or reverse. Preparing an empty-train route first keeps loading problems separate.
@@ -80,7 +80,7 @@ quests:
   prerequisites:
   - rail_workshop
   optional: true
-  proof: 'item observation; Confirm: A Locomotive Is Not a Delivery'
+  proof: 'item observation; Confirm: couple a locomotive and freight car of one gauge, then test movement and braking'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mainline
   goal: Use track blueprints to build a mainline of one gauge between the sites. Provide curves, gradients and turning space appropriate to the terrain, then test it with empty stock.
@@ -88,7 +88,7 @@ quests:
   prerequisites:
   - rolling_and_casting
   optional: true
-  proof: 'item observation; Confirm: A Route for the Load'
+  proof: 'item observation; Confirm: connect both sites with one gauge and test the route with empty stock'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: freight_service
   goal: Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
@@ -97,7 +97,7 @@ quests:
   - mainline
   - commission_train
   optional: true
-  proof: 'Confirm: This Load Builds the Next Factory'
+  proof: 'Confirm: use materials delivered by IR train in the next build'
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: return_load
   goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'

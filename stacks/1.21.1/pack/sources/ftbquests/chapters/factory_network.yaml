@@ -193,8 +193,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 상자 주소록'
-        en_us: 'Confirm: An Address Book for Chests'
+        ko_kr: '직접 확인: 터미널에서 재고를 넣고 꺼내기'
+        en_us: 'Confirm: insert and retrieve stock through the terminal'
       id: 1A4B0CB2DC76BBD6
     rewards:
     - key: workshop_reward
@@ -524,8 +524,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 연결 개수도 자원이다'
-        en_us: 'Confirm: Connections Are a Resource'
+        ko_kr: '직접 확인: 컨트롤러를 설치하고 장치별 채널 확인'
+        en_us: 'Confirm: install a controller and check device channels'
       id: 508CD82B96773021
     rewards: []
     shape: circle

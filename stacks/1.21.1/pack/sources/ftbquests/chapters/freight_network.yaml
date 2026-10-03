@@ -37,8 +37,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 선로보다 먼저 목적지'
-        en_us: 'Confirm: A Destination before a Track'
+        ko_kr: '직접 확인: 반복 운송할 화물과 받는 공장 선정'
+        en_us: 'Confirm: choose recurring cargo and its receiving works'
     rewards: []
     shape: circle
     size: 0.8
@@ -338,8 +338,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 기관차 혼자서는 배송이 안 된다'
-        en_us: 'Confirm: A Locomotive Is Not a Delivery'
+        ko_kr: '직접 확인: 같은 궤간의 기관차·화차를 연결하고 주행·제동 시험'
+        en_us: 'Confirm: couple a locomotive and freight car of one gauge, then test movement and braking'
     rewards: []
     shape: circle
     size: 0.8
@@ -375,8 +375,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 화물이 탈 길'
-        en_us: 'Confirm: A Route for the Load'
+        ko_kr: '직접 확인: 두 거점을 같은 궤간의 선로로 잇고 빈 차량으로 통과'
+        en_us: 'Confirm: connect both sites with one gauge and test the route with empty stock'
     rewards: []
     shape: circle
     size: 0.8
@@ -411,8 +411,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 이번 화물은 다음 공장의 재료'
-        en_us: 'Confirm: This Load Builds the Next Factory'
+        ko_kr: '직접 확인: IR 열차로 배송한 자재를 다음 제작에 사용'
+        en_us: 'Confirm: use materials delivered by IR train in the next build'
     rewards:
     - key: workshop_reward
       type: item

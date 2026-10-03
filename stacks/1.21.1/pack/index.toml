@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "7a0d7e16c205d723b0051b8688d2dcf307dfbd970897c3e4d63f4f9026032485"
+hash = "c138cc317a7da6d58515fd0398ccbd5397fd47f117331b5a1933be042d03f3b0"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "79b17eba6c5d0f8a3abfd06c1cb19c971673048e1184be8c9e859d4b0c0f340d"
+hash = "bc3885aa25ac2b3a3eb021020962d1e88746e2c55ff40714ce5c997402f40003"
 
 [[files]]
 file = "config/stellaris-config.json"

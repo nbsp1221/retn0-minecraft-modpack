@@ -657,7 +657,7 @@
 	chapter.2A3CD365974FFAAA.chapter_subtitle: ["Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Neither railway grants permission to build a rocket."]
 	quest.3A502881EDE92253.title: "Choose the Customer"
 	quest.3A502881EDE92253.quest_desc: ["Choose a recurring cargo and a receiving works, such as alloy feed or fuel crops. Rails can be beautiful curves; for this project, they also refill an empty store."]
-	task.747E3AF49393D8EC.title: "Confirm: A Destination before a Track"
+	task.747E3AF49393D8EC.title: "Confirm: choose recurring cargo and its receiving works"
 	quest.309F790619302F4D.title: "The Factory Shuttle"
 	quest.309F790619302F4D.quest_desc: [
 		"Build two Create stations and a train, then run a local schedule. Transfer cargo while stopped through portable storage interfaces."
@@ -684,31 +684,31 @@
 		""
 		"A gradient your loaded train can climb matters more than a short route. A simple out-and-back line is a valid starting point."
 	]
-	task.621AA846A3775CD3.title: "Confirm: A Route for the Load"
+	task.621AA846A3775CD3.title: "Confirm: connect both sites with one gauge and test the route with empty stock"
 	quest.5A878ABA38D47639.title: "Build the Train"
 	quest.5A878ABA38D47639.quest_desc: [
 		"Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings."
 		""
 		"Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task."
 	]
-	task.540A561336939666.title: "Confirm: A Locomotive Is Not a Delivery"
+	task.540A561336939666.title: "Confirm: couple a locomotive and freight car of one gauge, then test movement and braking"
 	quest.02C15580A6D6080D.title: "The First Delivery"
 	quest.02C15580A6D6080D.quest_desc: [
 		"Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build."
 		""
 		"A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load."
 	]
-	task.54F82ECA6FA827C1.title: "Confirm: This Load Builds the Next Factory"
+	task.54F82ECA6FA827C1.title: "Confirm: use materials delivered by IR train in the next build"
 	chapter.1CA66F27A24E67BB.title: "5 · Circuits the Factory Orders"
 	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Printed circuits and infusion branch from the IE grid. The circuit workshop on the left and alloy-control line on the right meet again in new chemical machinery."]
 	quest.7C8D90EFC86C3C48.title: "Keep the Presses"
 	quest.7C8D90EFC86C3C48.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.470F8C4ACC40F6C9.title: "Which Chest?"
 	quest.470F8C4ACC40F6C9.quest_desc: ["Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first."]
-	task.1A4B0CB2DC76BBD6.title: "Confirm: An Address Book for Chests"
+	task.1A4B0CB2DC76BBD6.title: "Confirm: insert and retrieve stock through the terminal"
 	quest.359B3DEEA8AC5D26.title: "Beyond Eight"
 	quest.359B3DEEA8AC5D26.quest_desc: ["Install a controller and check channels per device. As printers and presses multiply, consider splitting routes as well as widening cable."]
-	task.508CD82B96773021.title: "Confirm: Connections Are a Resource"
+	task.508CD82B96773021.title: "Confirm: install a controller and check device channels"
 	quest.7A8256374F75CD8B.title: "Order Production"
 	quest.7A8256374F75CD8B.quest_desc: ["Request a component and retrieve it. Patterns, CPU and assembler now meet in an actual order. Start with something inexpensive."]
 	task.28F8235C212ABA2D.title: "Confirm: Order Production"
