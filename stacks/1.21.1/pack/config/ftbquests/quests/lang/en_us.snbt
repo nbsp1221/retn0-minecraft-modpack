@@ -724,7 +724,7 @@
 	quest.67BE9C9EC6AF5FB0.quest_desc: ["React biofuel, water and hydrogen into ethylene and substrate. Gas and solid emerge together; substrate is feedstock for the next reaction, not rubbish."]
 	task.6F7C069668615BE6.title: "Confirm: produce ethylene and substrate together"
 	quest.14E7FAE4FF2323A9.title: "Sheets for Engines"
-	quest.14E7FAE4FF2323A9.quest_desc: ["Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber. The neighbouring rod order uses the same pellet stock."]
+	quest.14E7FAE4FF2323A9.quest_desc: ["Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber."]
 	task.77969C992247212A.title: "Confirm: From Gas to Sheet"
 	quest.730D4829EF2C607E.title: "Ultimate Circuit"
 	quest.730D4829EF2C607E.quest_desc: ["Upgrade an elite circuit with atomic alloy or direct refined-obsidian infusion. Nuclear-fuel machinery and rocket engines share the result; avoid reserving the entire stock for one order."]
@@ -1215,7 +1215,7 @@
 	quest.5FE89BD74634F485.title: "Keep the Fermenter Fed"
 	quest.5FE89BD74634F485.quest_desc: ["Harvest and feed another batch of your chosen fermentation crop. Equal fluid volumes can require different harvest sizes; the two fields need not be equally large."]
 	task.4633199AB2FFFFFB.title: "Confirm: replenish fermentation feedstock"
-	quest.6975241B8A3C33D9.title: "The Morning After an Empty Tank"
+	quest.6975241B8A3C33D9.title: "Black Start"
 	quest.6975241B8A3C33D9.quest_desc: ["Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday."]
 	task.0A48B56A8F43E58E.title: "Confirm: restart fuel production from reserve or backup power"
 	quest.3CFE7C6DA5AA4216.title: "Power Left for the Factory"
@@ -1340,7 +1340,7 @@
 	quest.297C64061FE975E2.quest_desc: ["Enrich uranium into yellowcake, then oxidize it into uranium oxide. This is not reactor fuel yet. It is one feed waiting for hydrogen fluoride at the next infuser."]
 	quest.0BD0293AC6217712.title: "Test the Stop"
 	quest.0BD0293AC6217712.quest_desc: ["Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency."]
-	task.00972A980C0448E7.title: "Confirm: test external and fault-condition shutdown paths before operation"
+	task.00972A980C0448E7.title: "Confirm: test shutdown by changing the external stop signal before operation"
 	quest.4E082107AFC9817F.title: "Mission Power"
 	quest.4E082107AFC9817F.quest_desc: ["React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power."]
 	task.65951750486260EB.title: "Confirm: route spent nuclear waste into containment during pellet production"
@@ -1361,7 +1361,7 @@
 	task.1D26C6111A23855F.title: "Confirm: produce hydrogen and oxygen from water and separate both outputs"
 	quest.37C94649FAB6C306.title: "Ship and Refill"
 	quest.37C94649FAB6C306.quest_desc: ["Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick."]
-	task.24B4C91CA0314DF8.title: "Confirm: collect sheets, clear a backed-up output and resume production"
+	task.24B4C91CA0314DF8.title: "Confirm: collect sheets, replenish the short feed and refill the same store"
 	quest.003D26889F5ED3CA.title: "Power Does a Job"
 	quest.003D26889F5ED3CA.quest_desc: ["Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge."]
 	quest.6A6714F62960F1FA.title: "What the Power Station Leaves"
@@ -1575,7 +1575,7 @@
 	quest.025D182448BAB477.title: "Measure Before Building More"
 	quest.025D182448BAB477.quest_desc: ["Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator."]
 	quest.001583FFFBCFBD45.title: "What the Grid Can Carry"
-	quest.001583FFFBCFBD45.quest_desc: ["Run the metal press while the preheater is working, then watch the LV capacitor recover after both orders end. If it does not, stagger the work or expand generation."]
+	quest.001583FFFBCFBD45.quest_desc: ["Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation."]
 	quest.5424E2CB7F1AA84F.title: "Give Only the Press a Break"
 	quest.5424E2CB7F1AA84F.quest_desc: ["Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line."]
 	quest.35DE6C36DF6756BA.title: "A Fuel Harvest"
@@ -1587,7 +1587,7 @@
 	quest.581EDA26290CFAF9.quest_desc: ["Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes."]
 	quest.7321431ACA799C21.title: "When Fields Become a Power Plant"
 	quest.7321431ACA799C21.quest_desc: ["Form the diesel generator and feed it biodiesel. It supplies HV power only while an output accepts energy, and its 4096 IF/t output is split among the connected plugs."]
-	quest.175BA3CC69EF71E0.title: "What the Station Leaves Behind"
+	quest.175BA3CC69EF71E0.title: "Net Power"
 	quest.175BA3CC69EF71E0.quest_desc: ["Keep the squeezer, fermenter and refinery supplied while the press takes an order. The station succeeds when fuel and stored energy recover afterward; gross generator output does not pay a factory bill by itself."]
 	quest.754BC1CD84F600B0.title: "Heavy Metal"
 	quest.754BC1CD84F600B0.quest_desc: ["Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal."]
@@ -1655,7 +1655,7 @@
 	quest.2C70F85BF16018A6.title: "Acid for Holding Power"
 	quest.2C70F85BF16018A6.quest_desc: ["Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid."]
 	task.1C17967015111C82.title: "The blue side charges and the orange side feeds the factory"
-	task.57EA692A10035989.title: "Stored power recovered after the press and preheater worked"
+	task.57EA692A10035989.title: "Confirm stored power recovers after the press and another chosen machine work"
 	quest.7A725DFC45A8F1E9.title: "A Catalyst from Sandstone"
 	quest.7A725DFC45A8F1E9.quest_desc: ["Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty."]
 	quest.19FE90A6A3515BE1.title: "Where Four Lines Meet"

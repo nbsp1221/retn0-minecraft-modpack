@@ -126,7 +126,7 @@ chapter:
       fields: {item: {id: immersiveengineering:wirecoil_copper, count: 1}, count: 1}
     - key: relay
       type: item
-      fields: {item: {id: immersiveengineering:connector_lv_relay, count: 1}, count: 1}
+      fields: {item: {id: immersiveengineering:connector_lv_relay, count: 1}, count: 1, optional_task: true}
     - key: powered_route
       type: checkmark
       title: {ko_kr: 선택한 전원과 프레스가 IE 전선으로 이어졌다, en_us: The selected source reaches the press through IE wire}
@@ -195,7 +195,7 @@ chapter:
       en_us:
       - >-
         Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
-    dependencies: [{quest: preheater}]
+    dependencies: [{quest: buffer}]
     tasks:
     - key: breaker
       type: item
@@ -251,7 +251,7 @@ chapter:
     size: 1
     id: 041729D691B49CFF
   - key: preheater
-    position: [-2, 4.5]
+    position: [0.5, 4.5]
     title: {ko_kr: 고로에도 전기가 필요하다, en_us: The Furnace Joins the Grid}
     icon: {id: immersiveengineering:blastfurnace_preheater}
     description:
@@ -270,25 +270,26 @@ chapter:
       type: checkmark
       title: {ko_kr: 전력 공급 중인 예열기가 개량 고로를 가속한다, en_us: The powered preheater accelerates the improved furnace}
     rewards: []
-    shape: square
-    size: 1
+    optional: true
+    shape: circle
+    size: 0.9
     id: 23020D6B5DFA4982
   - key: power_budget
-    position: [-2, 6.5]
+    position: [-2, 4.5]
     title: {ko_kr: 전력망이 감당할 몫, en_us: What the Grid Can Carry}
     icon: {id: immersiveengineering:capacitor_lv}
     description:
       ko_kr:
       - >-
-        예열기가 작동하는 동안 금속 프레스에도 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
+        금속 프레스와 다른 전기 설비 하나에 함께 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 두 번째 설비는 예열기·압착기·분쇄기처럼 지금 공장에 필요한 것으로 고르세요. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
       en_us:
       - >-
-        Run the metal press while the preheater is working, then watch the LV capacitor recover after both orders end. If it does not, stagger the work or expand generation.
-    dependencies: [{quest: preheater}]
+        Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation.
+    dependencies: [{quest: buffer}]
     tasks:
     - key: shared_shift
       type: checkmark
-      title: {ko_kr: 프레스와 예열기가 일한 뒤 축전량도 회복됐다, en_us: Stored power recovered after the press and preheater worked}
+      title: {ko_kr: "직접 확인: 프레스와 선택한 다른 설비의 작업 뒤 축전량 회복", en_us: Confirm stored power recovers after the press and another chosen machine work}
     rewards:
     - key: second_shift_meal
       type: item
@@ -510,7 +511,7 @@ chapter:
     optional: true
   - key: net_power
     position: [4.5, 10.5]
-    title: {ko_kr: 발전소가 먹고 남긴 몫, en_us: What the Station Leaves Behind}
+    title: {ko_kr: 발전소가 먹고 남긴 몫, en_us: Net Power}
     icon: {id: immersiveengineering:diesel_generator}
     description:
       ko_kr:
@@ -534,7 +535,7 @@ chapter:
     id: 175BA3CC69EF71E0
   - key: black_start
     position: [7.5, 10.5]
-    title: {ko_kr: 빈 연료통 다음 날, en_us: The Morning After an Empty Tank}
+    title: {ko_kr: 빈 연료통 다음 날, en_us: Black Start}
     icon: {id: immersiveengineering:capacitor_lv}
     description:
       ko_kr:

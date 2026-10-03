@@ -177,9 +177,9 @@ dependencies:
     buffer: The second industrial load is attached only after the grid has storage for demand spikes.
     steel_and_power.improved_steel: The preheater attaches to the improved blast furnace.
   power_grid.power_budget:
-    preheater: The press and powered preheater are the two loads used by the capacity test.
+    buffer: Stored energy makes recovery after the press and a chosen second useful electrical load observable.
   power_grid.load_shedding:
-    preheater: Branch isolation is demonstrated only after the grid has another load that can remain live.
+    buffer: The buffered grid supplies the live and isolated branches during this optional switching exercise.
   power_grid.redstone_acid:
     grid_load: The operating grid provides the reason to invest in electrical storage.
   power_grid.buffer:

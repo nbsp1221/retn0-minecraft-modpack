@@ -106,7 +106,7 @@ quests:
   proof: item observation
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: polymer
-  goal: Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber. The neighbouring rod order uses the same pellet stock.
+  goal: Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber.
   purpose: Sheets for Engines
   prerequisites:
   - hdpe_pellet
@@ -119,7 +119,7 @@ quests:
   prerequisites:
   - polymer
   optional: true
-  proof: 'Confirm: collect sheets, clear a backed-up output and resume production'
+  proof: Confirm the short input feed is replenished and the sheet store refills after dispatch.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: plastic_workshop
   goal: Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful.

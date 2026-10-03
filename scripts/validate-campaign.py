@@ -56,6 +56,8 @@ def validate_player_routes(authored: dict) -> int:
     cases = [
         ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust"}, "raw iron without bronze or hammer"),
         ("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}, "charcoal steel"),
+        ("digital_chemistry.processor_workshop", {"power_grid.preheater", "steel_and_power.improved_steel"}, "processor workshop without furnace upgrades"),
+        ("digital_chemistry.infuser", {"power_grid.preheater", "steel_and_power.improved_steel"}, "infuser without furnace upgrades"),
         ("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}, "independent wing production"),
         ("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}, "casing without infused alloy"),
         ("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform", "digital_chemistry.atomic_alloy", "digital_chemistry.enrichment_savings"}, "direct circuit infusion bootstrap"),

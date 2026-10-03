@@ -39,6 +39,16 @@ class PlayerRoutesTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'charcoal'):
             campaign.validate_player_routes(self.docs)
 
+    def test_preheater_does_not_gate_digital_entry(self):
+        self.quest('power_grid', 'power_budget')['dependencies'] = [{'quest': 'preheater'}]
+        with self.assertRaisesRegex(AssertionError, 'processor workshop without furnace upgrades'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_improved_furnace_does_not_gate_infuser(self):
+        self.quest('digital_chemistry', 'infuser')['dependencies'].append({'quest': 'steel_and_power.improved_steel'})
+        with self.assertRaisesRegex(AssertionError, 'infuser without furnace upgrades'):
+            campaign.validate_player_routes(self.docs)
+
     def test_nose_materials_do_not_gate_wing_production(self):
         self.quest('space_expedition', 'airframe')['dependencies'].append({'quest': 'nuclear_operations.plutonium'})
         with self.assertRaisesRegex(AssertionError, 'independent wing production'):

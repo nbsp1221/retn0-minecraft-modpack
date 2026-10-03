@@ -387,8 +387,8 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 외부 신호와 이상 조건의 정지 연결을 가동 전에 시험'
-        en_us: 'Confirm: test external and fault-condition shutdown paths before operation'
+        ko_kr: '직접 확인: 가동 전에 외부 정지 신호를 바꾸어 차단 동작 시험'
+        en_us: 'Confirm: test shutdown by changing the external stop signal before operation'
     rewards: []
     shape: hexagon
     size: 1.25
