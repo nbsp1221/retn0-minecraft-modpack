@@ -41,6 +41,7 @@ from pack_paths import (  # noqa: E402
 )
 from server_resources import ResourceFailure, ResourceGuard  # noqa: E402
 from runtime_capture import capture_runtime  # noqa: E402
+from server_soak import exercise as exercise_soak, partition_soak_log  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -466,6 +467,10 @@ def validate_heap_budget(compose: list[str], memory_gib: int) -> None:
 
 def parse_args() -> argparse.Namespace:
     parser = argparse.ArgumentParser(description=__doc__)
+    parser.add_argument("--soak-duration", type=int, default=0, help="seconds of observed Chunky load; fresh restart mode only")
+    parser.add_argument("--soak-radius", type=int, default=2048)
+    parser.add_argument("--soak-poll", type=int, default=30)
+    parser.add_argument("--soak-save-interval", type=int, default=300)
     parser.add_argument("--evidence-dir", type=Path, help="new directory for resource and lifecycle evidence")
     parser.add_argument("--container-memory-gib", type=int, default=18,
                         help="fresh server container ceiling, without swap (default: 18)")
@@ -519,6 +524,15 @@ def main() -> int:
     CLEANING_UP = False
     ABORT_REQUESTED = None
     args = parse_args()
+    if args.soak_duration < 0 or min(args.soak_radius, args.soak_poll, args.soak_save_interval) <= 0:
+        raise SystemExit("soak duration must be nonnegative; radius and intervals must be positive")
+    if args.soak_duration:
+        if not args.fresh_volume or not args.restart:
+            raise SystemExit("soak requires --fresh-volume and --restart")
+        if args.soak_duration <= args.soak_poll:
+            raise SystemExit("soak duration must exceed its poll interval")
+        if not pack_has_curseforge_project(args.pack, 485681):
+            raise SystemExit("the selected pack does not provide Chunky")
     if not math.isfinite(args.timeout) or args.timeout <= 0:
         raise SystemExit("--timeout must be positive")
     if args.quest_runtime_output and (not args.fresh_volume or not args.restart):
@@ -626,6 +640,30 @@ def main() -> int:
             failures.append(str(error))
         if failures:
             raise SmokeFailure("\n".join(failures))
+        if args.soak_duration:
+            GUARD.set_phase("soak")
+            pre_soak_log = current_log(compose, "minecraft-server", started_at(minecraft_id))
+            (evidence / "pre-soak.log").write_text(pre_soak_log)
+            def check_soak_alive():
+                if container_id(compose, "minecraft-server") != minecraft_id:
+                    raise SmokeFailure("soak container was replaced")
+                state = inspect_container(minecraft_id)["State"]
+                if not state["Running"] or state.get("Health", {}).get("Status") != "healthy":
+                    raise SmokeFailure("soak server is no longer healthy")
+            manifest["soak"] = exercise_soak(
+                duration=args.soak_duration, radius=args.soak_radius,
+                poll=args.soak_poll, save_interval=args.soak_save_interval,
+                evidence=evidence / "soak.json", command=lambda text: rcon(compose, text),
+                check_alive=check_soak_alive, check_abort=check_abort,
+                disk_roots=(ROOT, docker_root), minimum_disk_gib=args.minimum_disk_gib,
+            )
+            soak_log = current_log(compose, "minecraft-server", started_at(minecraft_id))
+            (evidence / "soak.log").write_text(soak_log)
+            structural_log, performance = partition_soak_log(pre_soak_log, soak_log)
+            manifest["soak_performance"] = performance
+            (evidence / "soak-performance.json").write_text(json.dumps(performance, indent=2) + "\n")
+            if not args.readiness_only:
+                audit(structural_log)
         if args.recipe_runtime_output:
             GUARD.set_phase("recipe-capture")
             GUARD.admit()

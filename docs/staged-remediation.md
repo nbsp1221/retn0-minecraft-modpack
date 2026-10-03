@@ -196,3 +196,38 @@ uv run python scripts/quest_graph_lineage.py \
 ```
 
 Resource-monitored command, regression and consumer evidence is under `.cache/stage6-lineage/`. All 129 root tests, lint and whitespace checks pass; available host memory remained above 42.40 GiB. The lineage report SHA-256 is `ee4a74830877ee606b12406326b51f4cb3d0a5b175260523ec14c92e2a929338`. No Minecraft server, browser or gameplay change was needed. This resolves the immediate Stage 6b provenance-bridge follow-up; it does not close A4's outstanding process domains, native-client/whole-book review, remaining workload guards or final distribution qualification.
+
+## Stage 7 — Put the soak workload inside the guarded fresh lifecycle
+
+The old soak entry point targeted an already running deployment, cancelled its Chunky work and restarted it. It now replaces its own process with the guarded smoke runner, always requiring a fresh isolated project and same-volume restart. It inherits admission, the per-user host lock, memory/swap ceilings, one-second host/cgroup monitoring, abort-aware commands, verified normal shutdown and preserved failed worlds. Existing deployments and Chunky jobs are untouched. The workload does not send `chunky cancel` or `chunky confirm`.
+
+The new `server_soak.py` workload checks command acknowledgements against the installed Chunky 1.4.23 messages, observes increasing processed chunks, checks health/container identity and disk reserve, periodically saves, and requires active generation at the duration endpoint followed by an acknowledged pause. Early completion, stagnant progress and rejected setup commands fail. Partial workload evidence survives exceptions. The first-lifecycle log is preserved and audited after generation before restart under the scoped performance policy below; a healthy RCON response cannot hide a generation error.
+
+Independent technical review initially found two false-pass possibilities: an early-finished task between the last poll and deadline, and unexamined generation errors before restart. Both were repaired and covered by regressions, then accepted for a bounded live run. All 137 root tests, lint and whitespace checks pass. Evidence is under `.cache/stage7-soak/`; this does not claim the default 30-minute workload or player/multiplayer performance has been qualified.
+
+### First live attempt: startup failure, safely retained
+
+The first fresh project, `minecraft-server-check-3108234-68b8c491d0b0`, exited before startup completion or any soak commands. Minecraft exited 1 with Docker `OOMKilled=false`; no crash report or fatal cause was found in the retained latest/debug logs. The guard detected the disappearing cgroup, refused a pass, and stopped the pack server. Both containers are verified stopped and the volume is retained. The 121 samples reached 13.51 GiB peak cgroup memory and 29.13 GiB minimum available host memory. An absent OOM flag is not a diagnosed root cause. Do not describe this first run as passing or the unexplained exit as fixed.
+
+A second fresh project uses the same pack, heap and container limits with bounded GC/error-file logging added solely for diagnosis. Its outcome is recorded separately below.
+
+### Native-client preparation boundary
+
+The initial environment check found Xvfb and xdotool, system Java 11, and the already-used Java 21 test container, but no Prism/MultiMC launcher or instance in the checked standard locations. No account-cache contents were read. An optional asynchronous question requests an existing instance path; absent one, a project-local isolated client remains the next preparation route. Native-client captures and their workload guard remain open; this soak change does not substitute for them.
+
+### Diagnostic retry: observed load and normal cleanup under the original strict policy
+
+Fresh project `minecraft-server-check-3141705-395e5c35ba18` completed the requested workload. At the 60-second endpoint the task was still active and its processed count had advanced from 0 to 952; pause/save completed at 62.54 seconds. Both services then exited normally with code zero and no OOM flag. The 161 resource samples recorded 12.38 GiB peak cgroup memory and 30.12 GiB minimum host available memory, without a monitor failure.
+
+The overall run correctly remains **failed**: the post-workload audit found two `Can't keep up` warnings, 6,368 ms/127 ticks and 2,121 ms/42 ticks. The strict audit prevented the planned restart; this run therefore does not prove soak-plus-restart success. The result is evidence that load execution, warning detection and normal failed-run cleanup work, not a release-performance pass. The first unexplained startup exit remains separate and unresolved; an independent log review also found no established cause.
+
+The user subsequently approved recording player-free pre-generation lag separately from actual play performance. This decision is recorded in the product contract. The helper now extracts only exact MinecraftServer lag warnings after an intact pre-soak log snapshot into `soak-performance.json`; it keeps the raw log and snapshot hashes. Startup/restart warnings, other errors and changed/truncated log boundaries still fail. Both historical failures retain their original results. A new fresh run is required to establish success under this policy; readiness-only mode is not used. The final 140 root regressions, lint and whitespace checks pass.
+
+
+### Final bounded run under the approved performance policy
+
+Fresh project `minecraft-server-check-3224239-5d67389d4e39` passed startup, 60 seconds of observed generation (0 → 790 processed chunks), acknowledged pause/save, same-volume restart, strict restart log audit and final saved-world shutdown. Both owned containers exited zero without OOM and are verified stopped. The 265 samples recorded 12.02 GiB peak cgroup memory and 30.39 GiB minimum available host memory; no monitor failure occurred. Evidence is preserved in `.cache/stage7-soak/live-final/`.
+
+Two workload-local lag warnings, 6,916 ms/138 ticks and 6,594 ms/131 ticks, remain in the raw logs and separate performance report. Actual player performance is explicitly unmeasured. This proves the bounded lifecycle integration, not the default 30-minute soak or long-term performance. The exact local NeoForge installer override and bounded GC diagnostic flags were used again; default installer metadata availability remains unproven.
+
+Independent review found and corrected two narrow log-classification defects: arbitrary pipe splitting could hide an ERROR quoting the lag message, and an incomplete trailing record could be extracted. Regression tests now preserve both cases. The live process had loaded the earlier partition function; final-source replay against its preserved snapshots produces exactly the same structural audit input and full performance report, and the strict audit passes again. `final-partition-equivalence.json` pins the final source and log hashes. The independent reviewer accepted this bounded equivalence verification. Earlier failed attempts and the unexplained first startup exit remain preserved; neither is retroactively declared fixed.

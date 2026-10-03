@@ -189,13 +189,18 @@ class SmokeToolingTest(unittest.TestCase):
             os.close(SMOKE.acquire_test_lock())
 
     def exercise_main(self, folder, *, cleanup_errors=(), stop_failure=None, fresh=True,
-                      capture_failure=None, capture=False):
+                      capture_failure=None, capture=False, soak_failure=None, soak=False,
+                      workload_audit_failure=None):
         args = SimpleNamespace(timeout=10, quest_runtime_output=None, restart=False,
+                               soak_duration=60 if soak else 0, soak_radius=2048,
+                               soak_poll=10, soak_save_interval=30,
                                recipe_runtime_output=Path(folder)/"recipes" if capture else None,
                                fresh_volume=fresh, destroy_fresh_volume=fresh, readiness_only=False,
                                container_memory_gib=18, minimum_available_gib=29,
                                minimum_disk_gib=1, evidence_dir=Path(folder)/"evidence",
                                pack=ROOT/"stacks/1.21.1/pack", server_root=ROOT/"stacks/1.21.1/server")
+        if soak:
+            args.restart = True
         guard = Mock(failure=None)
         guard.summary.return_value = {"failure": None}
         if stop_failure:
@@ -212,13 +217,39 @@ class SmokeToolingTest(unittest.TestCase):
                 "run": Mock(side_effect=run), "validate_heap_budget": Mock(),
                 "container_id": Mock(return_value="id"), "inspect_container": Mock(return_value={"State":{"Running":True}}),
                 "verify_isolation": Mock(), "wait_for_health": Mock(), "attach_monitor": Mock(),
-                "started_at": Mock(return_value="now"), "current_log": Mock(return_value="server log"),
-                "require_done_marker": Mock(), "audit": Mock(), "rcon_smoke": Mock(),
-                "cleanup_owned": Mock(return_value=list(cleanup_errors)),
+                "started_at": Mock(return_value="now"), "current_log": Mock(return_value="server log\n"),
+                "require_done_marker": Mock(),
+                "audit": Mock(side_effect=[None, workload_audit_failure] if workload_audit_failure else None),
+                "rcon_smoke": Mock(),
+                "cleanup_owned": Mock(side_effect=lambda *a, **k: calls.append(['cleanup']) or list(cleanup_errors)),
                 "capture_runtime": Mock(side_effect=capture_failure, return_value={"schema": 1}),
+                "exercise_soak": Mock(side_effect=soak_failure, return_value={"passed": True}),
             }.items(): stack.enter_context(patch.object(SMOKE, name, value))
             result = SMOKE.main()
         return result, calls, guard, json.loads((args.evidence_dir/"result.json").read_text())
+
+    def test_soak_failure_still_runs_owned_cleanup_and_fails(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, calls, _, evidence = self.exercise_main(folder, soak=True, soak_failure=ValueError('workload failed'))
+        self.assertEqual(result, 1)
+        self.assertFalse(evidence['passed'])
+        self.assertIn('workload failed', evidence['failures'])
+        self.assertIn(['cleanup'], calls)
+
+    def test_soak_rejects_existing_deployment_before_launch(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(SystemExit, 'fresh-volume'):
+                self.exercise_main(folder, soak=True, fresh=False)
+
+    def test_soak_log_error_fails_even_when_workload_health_passed(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, calls, _, evidence = self.exercise_main(
+                folder, soak=True, workload_audit_failure=SMOKE.SmokeFailure('generation error'))
+            self.assertTrue((Path(folder)/'evidence/soak.log').is_file())
+        self.assertEqual(result, 1)
+        self.assertTrue(evidence['soak']['passed'])
+        self.assertIn('generation error', evidence['failures'])
+        self.assertIn(['cleanup'], calls)
 
     def test_main_propagates_cleanup_and_late_monitor_failure(self):
         for cleanup, monitor in [(["could not clean"], None), ([], "thread did not stop")]:
@@ -278,6 +309,9 @@ class SoakToolingTest(unittest.TestCase):
         self.assertEqual(command[command.index("--pack") + 1], str(pack))
         self.assertEqual(command[command.index("--server-root") + 1], str(server))
         self.assertIn("--timeout", command)
+        self.assertIn("--fresh-volume", command)
+        self.assertIn("--restart", command)
+        self.assertIn("--soak-duration", command)
 
 
 if __name__ == "__main__":

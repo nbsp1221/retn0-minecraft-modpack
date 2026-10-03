@@ -38,7 +38,7 @@ Minecraft Java TCP ports are bound on all host interfaces: `25565` for 1.21.1 an
 
 ## Verification
 
-Before starting memory-intensive validation, follow the [resource-safety procedure](docs/testing-resource-safety.md). Fresh smoke tests now enforce admission, isolated memory/swap limits, continuous monitoring and verified cleanup. The default smoke mode only inspects an already running deployment; it does not start or stop it. The soak helper still needs the same execution envelope before use.
+Before starting memory-intensive validation, follow the [resource-safety procedure](docs/testing-resource-safety.md). Fresh smoke tests now enforce admission, isolated memory/swap limits, continuous monitoring and verified cleanup. The default smoke mode only inspects an already running deployment; it does not start or stop it. The soak helper now delegates to that same fresh lifecycle and never targets an existing play world.
 
 ```bash
 PACK_ROOT=stacks/1.21.1/pack
@@ -72,6 +72,12 @@ Restart validation requires `--fresh-volume`. Fresh runs always stop their serve
 
 Add `--recipe-runtime-output <new-directory>` to a fresh run to capture KubeJS recipe data and its installed-input provenance under the same resource monitor and cleanup procedure. Capture precedes the optional quest serialization reload. A capture manifest identifies the selected pack and installed artifacts; it does not establish complete recipe coverage, balance or the correctness of downstream graph adapters. Derive graphs separately with equivalent resource monitoring and retain their source-manifest and tool fingerprints.
 
-The soak helper tests sustained Chunky world-generation load, but has not yet been integrated with the smoke test's resource envelope. Establish equivalent isolation, monitoring and shutdown handling under the [resource-safety procedure](docs/testing-resource-safety.md) before using it. It replaces any existing Chunky task, so never run it against a live play world.
+The soak helper runs Chunky generation in a new isolated world under the same memory cap, host lock, monitor and verified cleanup as fresh smoke tests. It always validates a same-volume restart. It never cancels an existing Chunky task or sends a confirmation command. Ongoing generation must be observed through the requested duration, with increasing processed chunks, a confirmed pause, and structurally valid workload logs; early completion or a stalled counter fails the run. Disk headroom is also checked during polling. Exact Minecraft lag warnings emitted during isolated pre-generation are retained in `soak-performance.json` as a separate performance result; they do not qualify actual player performance. Startup/restart warnings and all other workload findings remain subject to the strict audit.
+
+```sh
+python scripts/server-soak-test.py --pack stacks/1.21.1/pack --server-root stacks/1.21.1/server --duration 1800 --radius 2048
+```
+
+Use `--poll`, `--save-interval`, `--evidence-dir` and the same memory/disk budget options to tune a bounded run. The duration must exceed the poll interval. The smoke entry point also accepts `--soak-duration`, `--soak-radius`, `--soak-poll` and `--soak-save-interval` with `--fresh-volume --restart`. Failed state is preserved; successful state is removed only with `--destroy-fresh-volume`. A short integration run does not qualify the default 30-minute workload or multiplayer behavior.
 
 Use the domain skill that owns a changed surface for its additional checks. Items that require hands-on play are kept in the [playtest checklist](docs/playtest-checklist.md).
