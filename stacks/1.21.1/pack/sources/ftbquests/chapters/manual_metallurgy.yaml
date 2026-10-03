@@ -137,9 +137,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 내부 바닥을 액체 가열 코일로 채우세요. 벽 안쪽의 빈칸과 가열 바닥을 구분해야 구조가 제대로 작동합니다.
+      - 첫 코일의 유체 파이프에 쓸 구리판은 AllTheOres 구리 광물 망치와 구리 주괴로 만들 수 있습니다. 내부 바닥을 액체 가열 코일로 채우고 그 위의 작업 공간은 비워 두세요.
       en_us:
-      - Cover the inner floor with liquid heating coils. Leave the working space above it clear; a hot floor is not another layer of wall.
+      - For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots. Cover the inner floor with liquid heating coils and leave the working space above it clear.
     title:
       ko_kr: 바닥부터 뜨겁게
       en_us: Heat from Below

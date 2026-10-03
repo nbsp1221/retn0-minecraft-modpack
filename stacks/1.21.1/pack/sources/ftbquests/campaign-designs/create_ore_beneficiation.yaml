@@ -87,7 +87,7 @@ quests:
   proof: 'item observation; Confirm: cast dust from the connected crushing, washing and collection line'
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: improve_crushing_throughput
-  goal: If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast.
+  goal: If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. The ore products stay the same; compare how well the wheels keep your washing line supplied at your chosen speed and batch size.
   purpose: Crush More
   prerequisites:
   - mill_raw_ore

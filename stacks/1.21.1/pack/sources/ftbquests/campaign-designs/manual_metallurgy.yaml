@@ -35,7 +35,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: heating_floor
-  goal: Cover the inner floor with liquid heating coils. Leave the working space above it clear; a hot floor is not another layer of wall.
+  goal: For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots. Cover the inner floor with liquid heating coils and leave the working space above it clear.
   purpose: Heat from Below
   prerequisites:
   - fire_refractory_bricks

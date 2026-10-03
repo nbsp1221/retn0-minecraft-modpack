@@ -488,7 +488,7 @@
 	]
 	quest.2DE20396CE4B36C4.title: "Crush More"
 	quest.2DE20396CE4B36C4.quest_desc: [
-		"If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. They keep the same output and process ore twice as fast."
+		"If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. The ore products stay the same; compare how well the wheels keep your washing line supplied at your chosen speed and batch size."
 		""
 		"This is a throughput upgrade, not another yield multiplier."
 	]
@@ -1476,7 +1476,7 @@
 	quest.15426B839DAB6457.title: "The Control Wall"
 	quest.15426B839DAB6457.quest_desc: ["Put the controller in the wall: this is where the structure reports its state. With no heat source yet, adding more iron will not help."]
 	quest.1C05086AF6F3898D.title: "Heat from Below"
-	quest.1C05086AF6F3898D.quest_desc: ["Cover the inner floor with liquid heating coils. Leave the working space above it clear; a hot floor is not another layer of wall."]
+	quest.1C05086AF6F3898D.quest_desc: ["For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots. Cover the inner floor with liquid heating coils and leave the working space above it clear."]
 	quest.17AA757A93E937A8.title: "Feed the Fire"
 	quest.17AA757A93E937A8.quest_desc: ["Fit a black foundry tank and fill it with an accepted fuel. Fuel and molten metal have separate homes."]
 	quest.6F58464F9B0A4C6D.title: "The First Melt"
