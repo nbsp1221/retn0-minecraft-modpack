@@ -237,6 +237,10 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
             assert producers == [f"kubejs:campaign/{name}"], (name, producers)
             recipe_checks += 1
         bootstrap_gates = {
+            "electrum_amulet": ("createaddition:electrum_amulet", 1, {
+                "item:mekanism:alloy_infused": 1, "tag:c:ingots/electrum": 2,
+                "tag:c:dusts/diamond": 1, "tag:c:wires/electrum": 3, "tag:c:plates/zinc": 1,
+            }),
             "heat_generator": ("mekanismgenerators:heat_generator", 1, {"item:mekanism:alloy_infused": 1}),
             "basic_universal_cable": ("mekanism:basic_universal_cable", 8, {"item:mekanism:alloy_infused": 1}),
             "alternator": ("createaddition:alternator", 1, {"item:mekanism:alloy_infused": 1}),
@@ -256,6 +260,8 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
         for identifier in [
             "alltheores:arcfurnace/steel/ingot", "ae2:network/blocks/inscribers",
             "mekanism:metallurgic_infuser", "mekanism:steel_casing",
+            "mekanism:energy_conversion/redstone", "mekanism:energy_conversion/redstone_block",
+            "createaddition:crafting/electrum_amulet",
             "mekanismgenerators:generator/heat", "mekanism:transmitter/universal_cable/basic",
             "createaddition:mechanical_crafting/alternator", "createaddition:crafting/connector",
             "createaddition:crafting/large_connector", "stellaris:misc/coal_generator",
@@ -265,6 +271,8 @@ def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | 
             assert identifier not in processes, f"shortcut remains: {identifier}"
         for identifier in [
             "immersiveengineering:blastfurnace/steel", "immersiveengineering:arcfurnace/steel",
+            "mekanism:metallurgic_infusing/alloy/infused",
+            "createaddition:crafting/capacitor_1", "createaddition:crafting/capacitor_2",
             "stellaris:rocket", "stellaris:fuel_refining", "stellaris:water_separation",
             "mekanism:processing/lategame/plutonium_pellet/from_reaction",
         ]:

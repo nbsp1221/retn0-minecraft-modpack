@@ -834,7 +834,7 @@ hash = "69c2154d44a49f00c2b3b7c3807ea00bb503c0878a579d4ea57b44e2202c4e1e"
 
 [[files]]
 file = "kubejs/server_scripts/progression/industrial_campaign.js"
-hash = "4c6b31a282b8f34cfea6da294cb83c761ad4e89c805abd3689563548f31a33d0"
+hash = "85139e2de4d8511f463f6ba4cba0b3e8c38a6777da62a4286df4487882f2db87"
 
 [[files]]
 file = "kubejs/startup_scripts/progression_items.js"

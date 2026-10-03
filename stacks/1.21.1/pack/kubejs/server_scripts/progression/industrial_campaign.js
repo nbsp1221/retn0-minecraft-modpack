@@ -21,6 +21,19 @@ ServerEvents.recipes(event => {
   // IE owns the first factory grid. Competing generators and transmission
   // become legitimate upgrades after that grid has powered Mekanism's first
   // infusion orders, rather than replacing the electrical era at the bench.
+  // The infuser also accepts fuel in its energy slot. Keep redstone as an
+  // infusion reagent, but not as a substitute for the first electrical supply.
+  event.remove({ id: 'mekanism:energy_conversion/redstone' })
+  event.remove({ id: 'mekanism:energy_conversion/redstone_block' })
+
+  // The amulet can charge a portable capacitor without a generator. Preserve
+  // its original materials and later charging role after the first infusion.
+  event.remove({ id: 'createaddition:crafting/electrum_amulet' })
+  event.shaped('createaddition:electrum_amulet', ['AWW', 'EZW', 'GE '], {
+    A: 'mekanism:alloy_infused', E: '#c:ingots/electrum',
+    G: '#c:dusts/diamond', W: '#c:wires/electrum', Z: '#c:plates/zinc'
+  }).id('kubejs:campaign/electrum_amulet')
+
   event.remove({ id: 'mekanismgenerators:generator/heat' })
   event.shaped('mekanismgenerators:heat_generator', ['IAI', 'WOW', 'CFC'], {
     I: '#c:ingots/iron', A: 'mekanism:alloy_infused', W: '#minecraft:planks',
