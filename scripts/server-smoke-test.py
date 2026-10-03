@@ -40,6 +40,7 @@ from pack_paths import (  # noqa: E402
     server_root,
 )
 from server_resources import ResourceFailure, ResourceGuard  # noqa: E402
+from runtime_capture import capture_runtime  # noqa: E402
 
 
 ROOT = Path(__file__).resolve().parents[1]
@@ -474,6 +475,8 @@ def parse_args() -> argparse.Namespace:
                         help="free space required on repository and Docker filesystems (default: 8 GiB)")
     parser.add_argument("--quest-runtime-output", type=Path,
                         help="Save and compare FTB Quests through installed KubeJS; fresh restart mode only")
+    parser.add_argument("--recipe-runtime-output", type=Path,
+                        help="Capture fresh KubeJS recipes and installed-input provenance; fresh mode only")
     parser.add_argument("--pack", type=pack_root, required=True, help="managed pack root")
     parser.add_argument(
         "--server-root",
@@ -522,6 +525,10 @@ def main() -> int:
         raise SystemExit("--quest-runtime-output requires --fresh-volume and --restart")
     if args.quest_runtime_output and args.quest_runtime_output.exists():
         raise SystemExit("--quest-runtime-output must be a new directory")
+    if args.recipe_runtime_output and not args.fresh_volume:
+        raise SystemExit("--recipe-runtime-output requires --fresh-volume")
+    if args.recipe_runtime_output and args.recipe_runtime_output.exists():
+        raise SystemExit("--recipe-runtime-output must be a new directory")
     if args.destroy_fresh_volume and not args.fresh_volume:
         raise SystemExit("--destroy-fresh-volume requires --fresh-volume")
     if args.restart and not args.fresh_volume:
@@ -619,6 +626,16 @@ def main() -> int:
             failures.append(str(error))
         if failures:
             raise SmokeFailure("\n".join(failures))
+        if args.recipe_runtime_output:
+            GUARD.set_phase("recipe-capture")
+            GUARD.admit()
+            capture = capture_runtime(
+                compose, args.pack, args.recipe_runtime_output.resolve(), manifest["pack_hashes"],
+                run=run, rcon=rcon, check_abort=check_abort,
+            )
+            manifest["recipe_capture"] = {"path": str(args.recipe_runtime_output.resolve()),
+                                          "manifest": capture}
+            print("recipe_runtime_capture=verified", flush=True)
         if args.quest_runtime_output:
             GUARD.set_phase("quest-reload")
             GUARD.admit()

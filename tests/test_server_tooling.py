@@ -188,8 +188,10 @@ class SmokeToolingTest(unittest.TestCase):
                 os.close(descriptor)
             os.close(SMOKE.acquire_test_lock())
 
-    def exercise_main(self, folder, *, cleanup_errors=(), stop_failure=None, fresh=True):
+    def exercise_main(self, folder, *, cleanup_errors=(), stop_failure=None, fresh=True,
+                      capture_failure=None, capture=False):
         args = SimpleNamespace(timeout=10, quest_runtime_output=None, restart=False,
+                               recipe_runtime_output=Path(folder)/"recipes" if capture else None,
                                fresh_volume=fresh, destroy_fresh_volume=fresh, readiness_only=False,
                                container_memory_gib=18, minimum_available_gib=29,
                                minimum_disk_gib=1, evidence_dir=Path(folder)/"evidence",
@@ -213,6 +215,7 @@ class SmokeToolingTest(unittest.TestCase):
                 "started_at": Mock(return_value="now"), "current_log": Mock(return_value="server log"),
                 "require_done_marker": Mock(), "audit": Mock(), "rcon_smoke": Mock(),
                 "cleanup_owned": Mock(return_value=list(cleanup_errors)),
+                "capture_runtime": Mock(side_effect=capture_failure, return_value={"schema": 1}),
             }.items(): stack.enter_context(patch.object(SMOKE, name, value))
             result = SMOKE.main()
         return result, calls, guard, json.loads((args.evidence_dir/"result.json").read_text())
@@ -243,6 +246,26 @@ class SmokeToolingTest(unittest.TestCase):
         self.assertEqual(result, 0)
         self.assertTrue(evidence["passed"])
         self.assertFalse(any(word in c for c in calls for word in ("start", "stop", "up", "down", "create")))
+
+    def test_recipe_capture_readmits_and_records_result(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, _, guard, evidence = self.exercise_main(folder, capture=True)
+        self.assertEqual(result, 0)
+        self.assertEqual(guard.admit.call_count, 2)
+        self.assertIn("recipe_capture", evidence)
+
+    def test_recipe_capture_failure_prevents_success(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, _, _, evidence = self.exercise_main(
+                folder, capture=True, capture_failure=ValueError("partial export"))
+        self.assertEqual(result, 1)
+        self.assertFalse(evidence["passed"])
+        self.assertIn("partial export", evidence["failures"])
+
+    def test_recipe_capture_cannot_mutate_existing_deployment(self):
+        with tempfile.TemporaryDirectory() as folder:
+            with self.assertRaisesRegex(SystemExit, "requires --fresh-volume"):
+                self.exercise_main(folder, capture=True, fresh=False)
 
 
 class SoakToolingTest(unittest.TestCase):
