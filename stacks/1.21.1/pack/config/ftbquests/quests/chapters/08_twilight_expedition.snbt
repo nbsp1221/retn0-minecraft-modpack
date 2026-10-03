@@ -298,8 +298,8 @@
 			}]
 		}
 		{
-			x: 8.5d
-			y: 1.0d
+			x: 9.0d
+			y: -2.0d
 			id: "04440BB2EFFD6DD9"
 			icon: {
 				id: "twilightforest:minoshroom_trophy"
@@ -330,8 +330,8 @@
 			}]
 		}
 		{
-			x: 10.0d
-			y: -0.5d
+			x: 12.0d
+			y: -2.0d
 			id: "7026E46FD8B3A81D"
 			dependencies: ["04440BB2EFFD6DD9"]
 			tasks: [{
@@ -349,10 +349,18 @@
 			}]
 		}
 		{
-			x: 11.5d
-			y: -2.0d
+			x: 9.0d
+			y: -5.0d
 			id: "3DCF26B53AE1EBF6"
-			dependencies: ["7026E46FD8B3A81D"]
+			dependencies: ["0107D516E038E0DB"]
+			dep_control_pts: {
+				0107D516E038E0DB: [
+					4.8d
+					1.0d
+					4.8d
+					-5.0d
+				]
+			}
 			tasks: [{
 				id: "4E03E4FCB1B4DE05"
 				type: "item"
@@ -368,8 +376,8 @@
 			}]
 		}
 		{
-			x: 14.0d
-			y: -2.0d
+			x: 15.0d
+			y: -5.0d
 			id: "688C911ECFB2F134"
 			dependencies: ["3DCF26B53AE1EBF6"]
 			tasks: [{
@@ -387,10 +395,18 @@
 			}]
 		}
 		{
-			x: 16.5d
-			y: -2.0d
+			x: 9.0d
+			y: -8.0d
 			id: "31BB7EB95CE73C1A"
-			dependencies: ["688C911ECFB2F134"]
+			dependencies: ["0107D516E038E0DB"]
+			dep_control_pts: {
+				0107D516E038E0DB: [
+					4.3d
+					1.0d
+					4.3d
+					-8.0d
+				]
+			}
 			tasks: [{
 				id: "45C67776B86B2301"
 				type: "item"
@@ -406,8 +422,8 @@
 			}]
 		}
 		{
-			x: 18.0d
-			y: -0.5d
+			x: 15.0d
+			y: -8.0d
 			id: "6FD41DF7704466A4"
 			dependencies: ["31BB7EB95CE73C1A"]
 			tasks: [{
@@ -581,7 +597,7 @@
 		}
 		{
 			x: 6.0d
-			y: 1.0d
+			y: -2.0d
 			id: "4B95D48D7525FFAD"
 			icon: {
 				id: "twilightforest:maze_map"
@@ -730,8 +746,8 @@
 			}]
 		}
 		{
-			x: 9.0d
-			y: -0.5d
+			x: 11.5d
+			y: -0.8d
 			id: "1FF5906DF721D091"
 			dependencies: ["7026E46FD8B3A81D"]
 			tasks: [
@@ -775,8 +791,8 @@
 			}]
 		}
 		{
-			x: 11.5d
-			y: -3.5d
+			x: 9.0d
+			y: -6.5d
 			id: "0A207A437AF153AA"
 			shape: "diamond"
 			dependencies: ["3DCF26B53AE1EBF6"]
@@ -805,8 +821,8 @@
 			}]
 		}
 		{
-			x: 11.0d
-			y: -3.0d
+			x: 8.5d
+			y: -6.0d
 			id: "25906B43A198B72F"
 			shape: "diamond"
 			dependencies: ["3DCF26B53AE1EBF6"]
@@ -917,7 +933,7 @@
 		}
 		{
 			x: 5.5d
-			y: 0.10000000000000009d
+			y: -0.9d
 			id: "610F9E9D0B5131C7"
 			shape: "diamond"
 			dependencies: ["4B95D48D7525FFAD"]
@@ -937,7 +953,7 @@
 		}
 		{
 			x: 6.5d
-			y: 0.10000000000000009d
+			y: -0.9d
 			id: "4665E6FD0AAED164"
 			shape: "diamond"
 			dependencies: ["610F9E9D0B5131C7"]
@@ -957,7 +973,7 @@
 		}
 		{
 			x: 6.0d
-			y: -0.5d
+			y: -0.3d
 			id: "3A3ED88027331A6C"
 			shape: "diamond"
 			size: 1.25d
@@ -999,8 +1015,8 @@
 			}]
 		}
 		{
-			x: 17.0d
-			y: -3.0d
+			x: 9.5d
+			y: -9.0d
 			id: "3C8724C3A9459507"
 			dependencies: ["31BB7EB95CE73C1A"]
 			tasks: [
@@ -1044,8 +1060,8 @@
 			}]
 		}
 		{
-			x: 16.0d
-			y: -3.0d
+			x: 8.5d
+			y: -9.0d
 			id: "2A0B3C91D72E8B75"
 			dependencies: ["31BB7EB95CE73C1A"]
 			tasks: [
@@ -1089,8 +1105,8 @@
 			}]
 		}
 		{
-			x: 6.5d
-			y: 2.0d
+			x: 7.5d
+			y: -1.0d
 			id: "51BC981AB4CFAD95"
 			shape: "hexagon"
 			dependencies: ["4B95D48D7525FFAD"]
@@ -1109,8 +1125,8 @@
 			}]
 		}
 		{
-			x: 19.0d
-			y: -0.5d
+			x: 16.0d
+			y: -9.0d
 			id: "53A79338994088FD"
 			dependencies: ["6FD41DF7704466A4"]
 			tasks: [{
@@ -1128,8 +1144,8 @@
 			}]
 		}
 		{
-			x: 18.0d
-			y: -1.5d
+			x: 15.0d
+			y: -9.0d
 			id: "7509E4093010EA4C"
 			dependencies: ["6FD41DF7704466A4"]
 			tasks: [{
@@ -1301,8 +1317,8 @@
 			}]
 		}
 		{
-			x: 5.5d
-			y: 2.0d
+			x: 7.5d
+			y: -3.0d
 			id: "6F957D07AA74F16E"
 			shape: "hexagon"
 			optional: true
@@ -1341,8 +1357,8 @@
 			}]
 		}
 		{
-			x: 10.0d
-			y: -1.5d
+			x: 12.5d
+			y: -0.8d
 			id: "111F2EE85FB0A455"
 			dependencies: ["7026E46FD8B3A81D"]
 			tasks: [
@@ -1370,8 +1386,8 @@
 			}]
 		}
 		{
-			x: 8.5d
-			y: 2.0d
+			x: 9.0d
+			y: -1.0d
 			id: "730AF9210F00018E"
 			dependencies: ["04440BB2EFFD6DD9"]
 			tasks: [{
@@ -1389,8 +1405,8 @@
 			}]
 		}
 		{
-			x: 12.0d
-			y: -3.0d
+			x: 9.5d
+			y: -6.0d
 			id: "607D592CE102C82E"
 			shape: "diamond"
 			dependencies: ["3DCF26B53AE1EBF6"]
@@ -1443,8 +1459,8 @@
 			}]
 		}
 		{
-			x: 14.5d
-			y: -3.0d
+			x: 15.5d
+			y: -6.0d
 			id: "01748C2CD9C97523"
 			shape: "rsquare"
 			dependencies: ["688C911ECFB2F134"]
@@ -1473,8 +1489,8 @@
 			}]
 		}
 		{
-			x: 13.5d
-			y: -3.0d
+			x: 14.5d
+			y: -6.0d
 			id: "7B4A687EB505C2FF"
 			shape: "rsquare"
 			dependencies: ["688C911ECFB2F134"]
@@ -1504,12 +1520,30 @@
 		}
 		{
 			x: 19.5d
-			y: 1.0d
+			y: -2.0d
 			id: "58BD1063A19777DC"
 			icon: {
 				id: "twilightforest:magic_beans"
 			}
-			dependencies: ["6FD41DF7704466A4"]
+			dependencies: [
+				"6FD41DF7704466A4"
+				"7026E46FD8B3A81D"
+				"688C911ECFB2F134"
+			]
+			dep_control_pts: {
+				6FD41DF7704466A4: [
+					20.0d
+					-8.0d
+					20.0d
+					-4.0d
+				]
+				688C911ECFB2F134: [
+					18.0d
+					-5.0d
+					19.5d
+					-5.0d
+				]
+			}
 			tasks: [
 				{
 					id: "03833E1286B5C7BC"

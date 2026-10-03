@@ -54,6 +54,9 @@ def validate_player_routes(authored: dict) -> int:
         return any(result) if mode == "one_completed" else all(result)
 
     cases = [
+        ("twilight_expedition.defeat_ur_ghast", {"twilight_expedition.defeat_hydra", "twilight_expedition.defeat_alpha_yeti"}, "independent dark forest branch"),
+        ("twilight_expedition.defeat_snow_queen", {"twilight_expedition.defeat_hydra", "twilight_expedition.defeat_ur_ghast"}, "independent snow branch"),
+        ("twilight_expedition.defeat_hydra", {"twilight_expedition.defeat_knight_phantoms", "twilight_expedition.defeat_alpha_yeti"}, "independent swamp branch"),
         ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust"}, "raw iron without bronze or hammer"),
         ("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}, "charcoal steel"),
         ("digital_chemistry.processor_workshop", {"power_grid.preheater", "steel_and_power.improved_steel"}, "processor workshop without furnace upgrades"),
@@ -107,7 +110,12 @@ def validate_player_routes(authored: dict) -> int:
     assert home.get("fields", {}).get("dependency_requirement") == "one_completed"
     assert set(parents("planetary_logistics.home")) == set(destinations)
     assert not available("planetary_logistics.home", set(destinations)), "homecoming completes before departure"
-    return len(cases) + 3
+    # Exact Twilight 4.8.3345 progress_merge ANDs these three branches.
+    # Possession tasks remain proxies; this checks the guidance graph only.
+    for boss in ("defeat_hydra", "defeat_ur_ghast", "defeat_snow_queen"):
+        assert not available("twilight_expedition.find_giants", {"twilight_expedition." + boss}), f"Highlands missing branch: {boss}"
+    assert available("twilight_expedition.find_giants", set()), "Highlands merge is unreachable"
+    return len(cases) + 7
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | None = None) -> dict:
     sources = pack / "sources/ftbquests"

@@ -24,6 +24,32 @@ class PlayerRoutesTest(unittest.TestCase):
         with self.assertRaisesRegex(AssertionError, 'rocket without optional'):
             campaign.validate_player_routes(self.docs)
 
+    def test_twilight_branches_do_not_force_a_tour_order(self):
+        for target, parent, message in (
+            ('defeat_knight_phantoms', 'defeat_hydra', 'independent dark forest'),
+            ('defeat_alpha_yeti', 'defeat_ur_ghast', 'independent snow'),
+        ):
+            with self.subTest(target=target):
+                quest = self.quest('twilight_expedition', target)
+                original = quest['dependencies']
+                quest['dependencies'] = [{'quest': parent}]
+                with self.assertRaisesRegex(AssertionError, message):
+                    campaign.validate_player_routes(self.docs)
+                quest['dependencies'] = original
+
+    def test_highlands_requires_every_boss_branch(self):
+        quest = self.quest('twilight_expedition', 'find_giants')
+        original = quest['dependencies']
+        for parent in original:
+            with self.subTest(parent=parent):
+                quest['dependencies'] = [edge for edge in original if edge != parent]
+                with self.assertRaisesRegex(AssertionError, 'Highlands missing branch'):
+                    campaign.validate_player_routes(self.docs)
+        quest['dependencies'] = original
+        quest.setdefault('fields', {})['dependency_requirement'] = 'one_completed'
+        with self.assertRaisesRegex(AssertionError, 'Highlands missing branch'):
+            campaign.validate_player_routes(self.docs)
+
     def test_return_before_next_planet_is_rejected(self):
         self.quest('planetary_logistics', 'venus')['dependencies'].append({'quest': 'planetary_logistics.home'})
         with self.assertRaisesRegex(AssertionError, 'independent arrival'):

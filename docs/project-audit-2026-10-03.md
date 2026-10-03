@@ -2,7 +2,7 @@
 
 ## Verdict and scope
 
-This document preserves the initial audit baseline. For subsequent fixes, current pack fingerprints, strict server results and outstanding evidence gaps, see [staged remediation](staged-remediation.md), most recently Stage 16. Historical hashes and counts below are not the current release qualification.
+This document preserves the initial audit baseline. For subsequent fixes, current pack fingerprints, strict server results and outstanding evidence gaps, see [staged remediation](staged-remediation.md), most recently Stage 17. Historical hashes and counts below are not the current release qualification.
 
 The full industrial campaign and the rc8 IE-first electricity redesign are implemented. Current static checks, generated content, the archived distribution and archived server-serialized quests agree. This is a technically substantial implemented candidate, not a project that still needs a campaign skeleton.
 
