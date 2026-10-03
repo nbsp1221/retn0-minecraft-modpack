@@ -218,8 +218,10 @@ chapter:
     description:
       ko_kr:
       - 발사대 9개를 3×3으로 놓고 활성화된 중앙에 로켓을 배치하세요. 회수한 로켓도 같은 구조에 다시 세울 수 있습니다. 중앙이 활성화되지 않았다면 배열부터 확인하세요.
+      - 현지에 발사대가 없다면 재출발용 9개도 챙기세요. 출발지의 발사대는 로켓을 따라오지 않습니다.
       en_us:
       - Place nine launch pads in a 3×3 square and put the rocket on the activated centre. A recovered rocket can use the same structure again. If the centre is inactive, check the arrangement first.
+      - If your destination has no launchpad, carry nine more pads for the next launch. The departure pad does not travel with the rocket.
     tasks:
     - key: stellaris_rocket_launch_pad
       type: item
@@ -532,9 +534,17 @@ chapter:
       id: stellaris:rocket
     description:
       ko_kr:
-      - 장착 엔진에 맞는 연료를 넣고 실제 목적지의 필요량을 확인하세요. 탑승자의 산소·음식·공구와 착륙 후 급유분을 챙깁니다. 달 왕복도, 다른 행성으로 가는 항로도 다음 장에서 고를 수 있습니다. 이 공장이 만든 것은 로켓 한 대와, 다시 출하할 수 있는 능력입니다.
+      - 엔진에 맞는 연료 양동이를 주 손에 들고 웅크린 채 로켓을 사용해 급유하세요. 빈손으로 같은 조작을 하면 인벤토리를 엽니다. 산소·음식·공구와 현지 재출발용 발사대를 챙기세요. 연료 투입칸과 빈 양동이 칸은 착륙선으로 옮겨지지 않으니 출발 전에 비우고, 예비 연료는 자신의 보관함에 넣으세요.
+      - ''
+      - 웅크리지 않고 로켓을 사용하면 탑승합니다. 점프 키(기본 Space)로 발사 카운트다운을 시작하세요. 상승 후 목적지 화면에서 현재 연료로 갈 수 있는 항로를 고릅니다. 달을 먼저 갈 필요는 없습니다.
+      - ''
+      - 착륙선에서는 점프 키를 누르고 있어 하강을 늦추세요. 착지 후 내려서 웅크린 채 착륙선을 사용해 인벤토리를 열고 로켓과 화물을 꺼내세요. 로켓에는 남은 연료가 보존됩니다. 다음 출발에는 발사대에 다시 배치하고 잔량과 다음 구간의 급유분을 확인하세요.
       en_us:
-      - Load fuel compatible with the installed engine and check the cost to your destination. Pack oxygen, food, tools and fuel for after landing. Choose a Moon round trip or another planetary route in the next chapter. This factory has made a rocket—and the ability to ship again.
+      - Hold a bucket of compatible fuel in your main hand and sneak-use the rocket to refuel. Sneak-use with an empty hand to open its inventory. Pack oxygen, food, tools and pads for a local launch. Empty the fuel-input and empty-bucket slots before flight; they do not transfer to the lander. Keep reserve fuel in your own inventory.
+      - ''
+      - Use the rocket without sneaking to board. Press Jump (Space by default) to start the launch countdown. After ascent, choose a route within your fuel range on the destination screen. You do not have to visit the Moon first.
+      - ''
+      - Hold Jump in the lander to slow your descent. After touchdown, dismount and sneak-use the lander to open its inventory, then take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg.
     tasks:
     - key: operate
       type: checkmark

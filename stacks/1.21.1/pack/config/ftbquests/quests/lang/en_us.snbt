@@ -837,7 +837,7 @@
 	]
 	task.04BBD3D966F15890.title: "Confirm: Rehearse the Return Nearby"
 	chapter.5117CC95E28C96C8.title: "10 · Leave, Stay, Go Further"
-	chapter.5117CC95E28C96C8.chapter_subtitle: ["The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below."]
+	chapter.5117CC95E28C96C8.chapter_subtitle: ["The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below. For shared launch, landing and recovery controls, see 'The Route Is Yours' in the previous chapter."]
 	quest.056FD772D4894196.title: "Mars: A Fuel Stop"
 	quest.056FD772D4894196.quest_desc: [
 		"Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home."
@@ -1241,7 +1241,13 @@
 	quest.19FBD4F25C4B1BD0.quest_desc: ["Charge the chestplate in the separator’s oxygen output slot. Keep hydrogen moving too. Each wearer has their own oxygen reserve."]
 	task.752B125FDEB58620.title: "Confirm: check every traveller’s worn suit and filled chestplate"
 	quest.36D251DBD679CEC3.title: "The Route Is Yours"
-	quest.36D251DBD679CEC3.quest_desc: ["Load fuel compatible with the installed engine and check the cost to your destination. Pack oxygen, food, tools and fuel for after landing. Choose a Moon round trip or another planetary route in the next chapter. This factory has made a rocket—and the ability to ship again."]
+	quest.36D251DBD679CEC3.quest_desc: [
+		"Hold a bucket of compatible fuel in your main hand and sneak-use the rocket to refuel. Sneak-use with an empty hand to open its inventory. Pack oxygen, food, tools and pads for a local launch. Empty the fuel-input and empty-bucket slots before flight; they do not transfer to the lander. Keep reserve fuel in your own inventory."
+		""
+		"Use the rocket without sneaking to board. Press Jump (Space by default) to start the launch countdown. After ascent, choose a route within your fuel range on the destination screen. You do not have to visit the Moon first."
+		""
+		"Hold Jump in the lander to slow your descent. After touchdown, dismount and sneak-use the lander to open its inventory, then take the rocket and cargo. The rocket retains its remaining fuel. For the next launch, place it on a launchpad again and check its fuel and supplies for the next leg."
+	]
 	task.776C60B363A3010A.title: "Confirm: check fuel and departure equipment"
 	quest.43D6B40A8499EEB9.title: "Hire Some Heat"
 	quest.43D6B40A8499EEB9.quest_desc: ["Capture a blaze in an empty burner. Fed fuel, it supplies heat for the mixer. Our first employee prefers payment in kind."]
@@ -1598,7 +1604,10 @@
 	quest.754BC1CD84F600B0.title: "Heavy Metal"
 	quest.754BC1CD84F600B0.quest_desc: ["Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal."]
 	quest.60A9C021C1CAFBDE.title: "Launch Again"
-	quest.60A9C021C1CAFBDE.quest_desc: ["Place nine launch pads in a 3×3 square and put the rocket on the activated centre. A recovered rocket can use the same structure again. If the centre is inactive, check the arrangement first."]
+	quest.60A9C021C1CAFBDE.quest_desc: [
+		"Place nine launch pads in a 3×3 square and put the rocket on the activated centre. A recovered rocket can use the same structure again. If the centre is inactive, check the arrangement first."
+		"If your destination has no launchpad, carry nine more pads for the next launch. The departure pad does not travel with the rocket."
+	]
 	quest.20E45D7592A541EB.title: "Wear, Do Not Pack"
 	quest.20E45D7592A541EB.quest_desc: [
 		"Prepare all four suit pieces. Charge the chestplate before wearing it, with spare oxygen, food and tools within reach."

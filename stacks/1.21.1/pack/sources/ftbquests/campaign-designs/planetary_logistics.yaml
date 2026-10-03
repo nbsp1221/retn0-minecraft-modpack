@@ -1,7 +1,7 @@
 schema_version: 1
 chapter: planetary_logistics
 entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below.
+exit: The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below. For shared launch, landing and recovery controls, see 'The Route Is Yours' in the previous chapter.
 external_quests:
   space_expedition.rocket: 7BD9E0EEF7834684
 quests:

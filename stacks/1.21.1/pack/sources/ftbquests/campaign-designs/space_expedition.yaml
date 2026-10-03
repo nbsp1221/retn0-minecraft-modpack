@@ -139,7 +139,7 @@ quests:
   proof: 'Confirm: withdraw departure fuel and replenish the store'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: departure
-  goal: Load fuel compatible with the installed engine and check the cost to your destination. Pack oxygen, food, tools and fuel for after landing. Choose a Moon round trip or another planetary route in the next chapter. This factory has made a rocket—and the ability to ship again.
+  goal: Hold a bucket of compatible fuel in your main hand and sneak-use the rocket to refuel. Sneak-use with an empty hand to open its inventory. Pack oxygen, food, tools and pads for a local launch. Empty the fuel-input and empty-bucket slots before flight; they do not transfer to the lander. Keep reserve fuel in your own inventory.
   purpose: The Route Is Yours
   prerequisites:
   - launch_pad
