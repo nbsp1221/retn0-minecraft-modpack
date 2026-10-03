@@ -51,7 +51,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: steel_components
-  goal: Make steel mechanical components from plates and copper. Every machine casing needs four, so reserve them a place in the steelworks dispatch chest.
+  goal: Make steel mechanical components from plates and copper. Each steel casing needs four, so reserve them a place in the steelworks dispatch chest.
   purpose: Parts on Order
   prerequisites:
   - steel_plate

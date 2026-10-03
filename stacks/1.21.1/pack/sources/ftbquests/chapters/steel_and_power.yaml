@@ -208,9 +208,9 @@ chapter:
       id: immersiveengineering:component_steel
     description:
       ko_kr:
-      - 강철판과 구리로 강철 기계 부품을 만드세요. 케이스 한 개에 네 개가 들어가니, 제철소 출하함에 자리를 마련해 둡시다.
+      - 강철판과 구리로 강철 기계 부품을 만드세요. 강철 케이스 한 개에 네 개가 들어가니, 제철소 출하함에 자리를 마련해 둡시다.
       en_us:
-      - Make steel mechanical components from plates and copper. Every machine casing needs four, so reserve them a place in the steelworks dispatch chest.
+      - Make steel mechanical components from plates and copper. Each steel casing needs four, so reserve them a place in the steelworks dispatch chest.
     dependencies:
     - quest: steel_plate
     tasks:

@@ -35,7 +35,7 @@ quests:
   proof: Observe one thermoelectric generator item; the player confirms an opposing hot-cold pair produces energy.
   reward_role: The completed source is the reward.
 - key: wire
-  goal: Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Connectors exchange power; relays only carry the line onward.
+  goal: Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
   purpose: Teach the electrical network vocabulary by wiring an actual customer.
   prerequisites: [wind_source, water_rotor, thermoelectric]
   optional: false
@@ -49,11 +49,11 @@ quests:
   proof: Observe pressed steel plates and confirm they were produced by the powered IE press.
   reward_role: A few workshop lights celebrate the first working circuit without skipping progression.
 - key: voltmeter
-  goal: Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator.
+  goal: Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
   purpose: Give players a diagnostic method instead of encouraging blind generator spam.
   prerequisites: [buffer]
   optional: true
-  proof: Observe one voltmeter item and confirm readings were compared at three points in the working grid.
+  proof: Observe one multimeter item and confirm capacitor storage changes and loss between two connected wire endpoints were checked.
   reward_role: The diagnostic capability is the reward.
 - key: load_shedding
   goal: Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.

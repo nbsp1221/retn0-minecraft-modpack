@@ -111,10 +111,10 @@ chapter:
     description:
       ko_kr:
       - >-
-        고른 전원에서 프레스까지 구리 전선을 거세요. 양 끝에는 LV 커넥터를, 꺾이거나 갈라지는 곳에만 릴레이를 씁니다. 커넥터는 전기를 주고받고 릴레이는 선을 이어 줄 뿐입니다.
+        고른 전원에서 프레스까지 구리 전선을 거세요. 프레스 쪽 커넥터는 피스톤 위 전력 단자에 붙입니다. 양 끝에는 LV 커넥터를, 꺾이거나 갈라지는 곳에만 릴레이를 씁니다. 커넥터는 전기를 주고받고 릴레이는 선을 이어 줄 뿐입니다.
       en_us:
       - >-
-        Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Connectors exchange power; relays only carry the line onward.
+        Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
     dependencies: [{quest: wind_source}, {quest: water_rotor}, {quest: thermoelectric}]
     fields: {dependency_requirement: one_completed}
     tasks:
@@ -167,10 +167,10 @@ chapter:
     description:
       ko_kr:
       - >-
-        전압계로 전원과 커넥터, 축전기를 차례로 읽어 보세요. 기계가 멈췄다면 발전량·선로 도달량·저장량 중 무엇이 모자란지부터 찾습니다.
+        전압계로 축전기를 우클릭해 프레스 작동 전후의 저장량을 비교하세요. 웅크린 채 전선으로 이어진 커넥터 두 곳을 차례로 우클릭하면 경로 손실률을 확인합니다. 발전기를 더 짓기 전에 저장량 변화와 선로 손실부터 살펴보세요.
       en_us:
       - >-
-        Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator.
+        Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
     dependencies: [{quest: buffer}]
     tasks:
     - key: voltmeter
@@ -178,7 +178,7 @@ chapter:
       fields: {item: {id: immersiveengineering:voltmeter, count: 1}, count: 1}
     - key: readings
       type: checkmark
-      title: {ko_kr: 작동 중인 전력망의 세 지점을 비교했다, en_us: Three points in the working grid have been compared}
+      title: {ko_kr: 축전량 변화와 두 연결점 사이의 손실률을 확인했다, en_us: Stored energy changes and loss between two connected endpoints have been checked}
     rewards: []
     shape: circle
     size: 0.85

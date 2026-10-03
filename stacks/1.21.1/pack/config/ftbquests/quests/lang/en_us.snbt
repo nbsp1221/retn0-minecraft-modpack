@@ -1378,7 +1378,7 @@
 	image.577BDBEB71A3B9E8.title: "Three shops, one assembly"
 	image.62DE6C9D64823BC0.title: "Supplies for the engine"
 	quest.62C00716E2134C02.title: "Parts on Order"
-	quest.62C00716E2134C02.quest_desc: ["Make steel mechanical components from plates and copper. Every machine casing needs four, so reserve them a place in the steelworks dispatch chest."]
+	quest.62C00716E2134C02.quest_desc: ["Make steel mechanical components from plates and copper. Each steel casing needs four, so reserve them a place in the steelworks dispatch chest."]
 	quest.23470AF86D2729A6.title: "Control in Glass"
 	quest.23470AF86D2729A6.quest_desc: ["Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component."]
 	quest.4DE6B3BACCAFBE7D.title: "Brass Needs Heat"
@@ -1570,13 +1570,13 @@
 	quest.7B4A890FAE138EEC.title: "The River Takes No Shift"
 	quest.7B4A890FAE138EEC.quest_desc: ["Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows."]
 	quest.096899AA35E29A95.title: "Give Power a Route"
-	quest.096899AA35E29A95.quest_desc: ["Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Connectors exchange power; relays only carry the line onward."]
+	quest.096899AA35E29A95.quest_desc: ["Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward."]
 	quest.041729D691B49CFF.title: "Power Between Orders"
 	quest.041729D691B49CFF.quest_desc: ["Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; the stored charge covers a short surge, not a permanently undersized source."]
 	quest.38D11241ABEF85D0.title: "The First Order on the Line"
 	quest.38D11241ABEF85D0.quest_desc: ["Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system."]
 	quest.025D182448BAB477.title: "Measure Before Building More"
-	quest.025D182448BAB477.quest_desc: ["Read the source, a connector and the capacitor with a voltmeter. When a machine stalls, compare what is generated, what reaches the line and what remains stored before building another generator."]
+	quest.025D182448BAB477.quest_desc: ["Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator."]
 	quest.001583FFFBCFBD45.title: "What the Grid Can Carry"
 	quest.001583FFFBCFBD45.quest_desc: ["Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation."]
 	quest.5424E2CB7F1AA84F.title: "Give Only the Press a Break"
@@ -1653,7 +1653,7 @@
 	task.4DFE5FB14C128DC4.title: "Opposing hot and cold sides produce power"
 	task.74F1689F785F1830.title: "The selected source reaches the press through IE wire"
 	task.79FA5413E4465FAF.title: "The powered IE press produced steel plates"
-	task.60E17FF547F52730.title: "Three points in the working grid have been compared"
+	task.60E17FF547F52730.title: "Stored energy changes and loss between two connected endpoints have been checked"
 	task.17312EDE8F4BF4FF.title: "Only the press branch is off; another load remains live"
 	quest.2C70F85BF16018A6.title: "Acid for Holding Power"
 	quest.2C70F85BF16018A6.quest_desc: ["Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid."]
