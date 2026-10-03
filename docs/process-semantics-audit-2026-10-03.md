@@ -2,7 +2,7 @@
 
 This is evidence for A4, not a change to product intent or pack behavior. The selected runtime is `.cache/stage4-fix/runtime/` and graph is `.cache/stage4-fix/graph/graph.json`, with the fingerprints recorded in [Stage 4](staged-remediation.md#current-evidence-selection). Current pack and index fingerprints still match that capture. Separate investigators inspected exact AE2 and Stellaris artifacts; the main investigation inspected IE and NeoForge fluid/container code. No server was started for this inspection.
 
-The seven dynamic graph records do not mean seven unknown sets of game rules. Their installed implementations establish considerably more than the current graph expresses. Conversely, several records labelled `exact` omit conditions that can change actual yields. The graph remains the Stage 4 graph: these findings have not yet been applied to its representation or validated through a new in-world process probe. Do not use it for unconditional material-cost or complete reachability claims.
+The seven dynamic graph records do not mean seven unknown sets of game rules. Their installed implementations establish considerably more than the original graph expresses. Conversely, several records labelled `exact` omit conditions that can change actual yields. Stage 5b below applies these findings as conditional qualifications; a new in-world process probe remains pending. Do not use either graph for unconditional material-cost or complete reachability claims.
 
 ## AE2 condenser: achievable ratios, state-dependent losses
 
@@ -59,3 +59,13 @@ Evidence: `.cache/stage5-semantics/fluids/evidence.json` hashes the exact IE/Neo
 ## Remaining verification
 
 Apply these facts to reproducible graph representation with provenance and tests covering rounding, overflow, blocked/partially full output tanks and container returns. Then run focused guarded runtime probes where handler integration or serializer dispatch matters. Preserve distinction between conditional exact behavior and partial process coverage; do not turn this audit into a zero-unknown or no-exploit claim. Twilight reverse crafting, extension key types, broader acquisition routes and the separately scoped quest/client review remain open. No gameplay recipe or protected progression was changed in this investigation.
+
+## Stage 5b implementation
+
+`scripts/process_semantics.py` now qualifies the exact audited Stage 4 capture, verifies current pack fingerprints, relevant installed artifacts, AE2 configuration, all captured recipe hashes and pinned evidence inventories/payloads, and refuses different input graphs/captures. A new pack or capture requires renewed qualification rather than silent reuse. The output report binds input/output/tool/evidence fingerprints. Archived local evidence must be retained to reproduce this version.
+
+The overlay replaces Stellaris opaque I/O with explicit conditional full-yield quantities and positional rocket slots, gives AE2 capacity units and handler/state constraints, and downgrades fifteen custom-fluid recipes from exact to structural. It provides executable condenser/refinery/separator transition models. Ten tests cover rounding, pre-output clamping, empty transfers, blocked and partially full tanks, tampered evidence inventories/payloads, preserved unrelated graph content and explicit recipe constraints. Independent technical review found and resolved the empty-transfer and evidence-binding defects.
+
+The selected qualified graph is `.cache/stage5-graph/graph-final.json`, SHA-256 `42b759a8af12d08eb7416b47108cfc7b992c0f9424af4ab2c30b55e4e22326d5`, with 41,155 processes and 15,453 resources. Its `.qualification.json` records the evidence chain; the original Stage 4 graph is preserved. Structural audit, campaign checks and the actual Workbench handler probe pass. The cycle solver reproduces the same seven witnesses, with 22 explicit review items instead of seven.
+
+This qualification is not a new complete simulator. The Workbench cycle solver excludes the seven dynamic processes and does not execute the Python transition models. It still numerically includes the fifteen fluid recipes despite their review flag; those coefficients omit container accounting. Therefore any witness using them requires manual container validation. Full container-route representation, focused in-world handler/serializer probes and broader domain coverage remain required. `time=1` is explicitly a placeholder for these dynamic records, not a throughput estimate. No game recipe, saved world or protected content changed.
