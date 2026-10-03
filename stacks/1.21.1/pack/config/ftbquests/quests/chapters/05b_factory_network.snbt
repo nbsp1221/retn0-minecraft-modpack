@@ -353,6 +353,8 @@
 			}
 			dependencies: [
 				"23A7D072D95AA99E"
+				"44AD80FF83A45B52"
+				"23C409C9D914987B"
 				"47F00D8FC6A97A09"
 			]
 			dep_control_pts: {
@@ -361,6 +363,12 @@
 					3.0d
 					-7.0d
 					6.0d
+				]
+				23C409C9D914987B: [
+					-8.0d
+					2.0d
+					-9.0d
+					5.0d
 				]
 			}
 			tasks: [{

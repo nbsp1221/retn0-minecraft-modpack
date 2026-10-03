@@ -420,9 +420,9 @@ chapter:
         en_us: 'Confirm: complete an automated calculation-processor order through printing and assembly'
     description:
       ko_kr:
-      - 계산 회로 인쇄, 실리콘 인쇄, 프로세서 조립을 각각 처리 패턴으로 등록하세요. 프레스는 공급기에 넣지 않습니다. 단계마다 입력 슬롯과 반환 경로를 맞추세요.
+      - CPU와 패턴 공급기를 ME에 연결하세요. 계산 회로 인쇄, 실리콘 인쇄, 프로세서 조립을 각각 처리 패턴으로 만들어 공급기에 넣습니다. 프레스는 기계에 남겨 두세요. 단계마다 입력 슬롯과 자동 반환 경로를 맞춘 뒤 터미널에서 계산 프로세서를 주문하세요.
       en_us:
-      - Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route.
+      - Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal.
     title:
       ko_kr: 인쇄실의 주문서
       en_us: Order a Processor
@@ -437,6 +437,13 @@ chapter:
         - 3
       - - -7
         - 6
+    - quest: cpu
+    - quest: provider
+      control_points:
+      - - -8
+        - 2
+      - - -9
+        - 5
     - quest: digital_chemistry.calculation_processor
     shape: square
     size: 1

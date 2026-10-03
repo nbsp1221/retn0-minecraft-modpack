@@ -1417,7 +1417,7 @@
 		"The final alloy craft can remain manual for now. Hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. As demand grows, consider mixing the alloy to halve both material inputs."
 	]
 	quest.6AE8C4EDEB92E621.title: "Keep the Presses"
-	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
+	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes, then connect FE power from the IE grid. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.4A0C2DF154EA3504.title: "Common Ground"
 	quest.4A0C2DF154EA3504.quest_desc: ["Smelt certus quartz dust into silicon. Enriching the dust or crushing sand are other supply routes. All three processors share this base."]
 	quest.5D847EFB88535B54.title: "The Grid Opens Infusion"
@@ -1449,7 +1449,7 @@
 	quest.77C260E267FBFDA9.title: "Return the Work"
 	quest.77C260E267FBFDA9.quest_desc: ["Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically."]
 	quest.1062B994F0F9F721.title: "Order a Processor"
-	quest.1062B994F0F9F721.quest_desc: ["Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route."]
+	quest.1062B994F0F9F721.quest_desc: ["Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal."]
 	task.2034B56C85DA3209.title: "Confirm: complete an automated calculation-processor order through printing and assembly"
 	quest.04220C09F7BDDDDA.title: "Order a Steel Casing"
 	quest.04220C09F7BDDDDA.quest_desc: ["Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders."]

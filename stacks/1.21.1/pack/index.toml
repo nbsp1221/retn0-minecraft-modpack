@@ -66,11 +66,11 @@ hash = "6fd55d2f2a742110d86f0a646e4272f1aad5cbbb085fde8d4dfcea3374999b3e"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05_digital_chemistry.snbt"
-hash = "2fdb0b2da0a6426eb3396fbb9c4b9cbe287cff0d618a4613c85fb1d19f8ed67c"
+hash = "d0f78da533b9adc97db3f7024b3eddbdcc822634a14f9411a17f3fa521452f24"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05b_factory_network.snbt"
-hash = "e91016b785cbc07770b9f373a0846253b0df815725b75d691aa887551a1b61f7"
+hash = "ed3f2ccbc6aeb115897da90f87b5d53c965649e8bd126f9f445e4ea670c60050"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05c_polymer_chemistry.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "f4609922a590af81584555c3a13361df85e360759c7f5a67dcbc225034f02bf8"
+hash = "45e2ec83fb4077ec6ab78cb75b24d076b5f27f929acfc6a642530d8fd7b37340"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "493ad30ee4a198d46cb0d99dd4d35ad2e5baf49a51a4f42a549de1a1b63b14d4"
+hash = "74aa61a9eb2803d603cd708c99de8d61795b836e82c91c086ab922b8b4782cb7"
 
 [[files]]
 file = "config/moonlight-common.toml"

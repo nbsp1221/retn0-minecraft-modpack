@@ -112,10 +112,12 @@ quests:
   proof: 'Confirm: complete a steel-plate request with the press output automatically returned to ME'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: processor_patterns
-  goal: Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route.
+  goal: Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal.
   purpose: Order a Processor
   prerequisites:
   - encode
+  - cpu
+  - provider
   - digital_chemistry.calculation_processor
   optional: false
   proof: 'Confirm: complete an automated calculation-processor order through printing and assembly'

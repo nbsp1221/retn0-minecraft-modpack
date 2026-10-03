@@ -118,7 +118,7 @@ quests:
   proof: 'item observation; Confirm: automatically wash stored sand and collect the clay'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mixer
-  goal: Prepare a mechanical mixer and basin. Recurring inputs let the equipment take over a blend you first made by hand.
+  goal: Prepare a mechanical mixer and basin. First, use them to mix automatically supplied kelp and clay. Once the bricks are fired, a mixer can also take over the final alloy recipe.
   purpose: Put the Basin to Work
   prerequisites:
   - make_andesite_alloy
@@ -144,7 +144,7 @@ quests:
   proof: 'item observation; Confirm: automatically fire the blend and collect the bricks'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: alloy_supply
-  goal: Make alloy from the fired bricks and andesite, then use it in your next machine. Automate mixing and heating; the last craft can remain manual for now. You can finally see where orders queue.
+  goal: Add andesite to your automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
   purpose: Alloy on Tap
   prerequisites:
   - brick_supply

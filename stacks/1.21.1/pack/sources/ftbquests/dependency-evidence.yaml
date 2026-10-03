@@ -83,6 +83,8 @@ dependencies:
     cpu: The CPU waits for its returned output.
   factory_network.processor_patterns:
     encode: Printing jobs require processing patterns.
+    cpu: An actual processor request needs a crafting CPU to hold and track the job.
+    provider: Processing patterns need a provider to dispatch ingredients to the inscribers.
     digital_chemistry.calculation_processor: The known processor process is now automated.
   factory_network.order_trial:
     return_path: Steel-plate processing supplies the mechanical components.
@@ -392,7 +394,7 @@ dependencies:
     propellant: The installed engine needs suitable propellant.
     oxygen_charge: A charged spacesuit is essential survival preparation.
   digital_chemistry.processor_workshop:
-    power_grid.power_budget: The inscriber joins only after the IE grid has sustained two industrial loads.
+    power_grid.grid_load: First powered IE production teaches the source-line-load connection reused to supply the inscriber directly with FE; a two-load recovery test is not required to begin printing.
     steel_and_power.blast_furnace: The inscriber consumes steel.
     steel_and_power.electron_tubes: The inscriber consumes an electron tube.
   digital_chemistry.silicon: {}

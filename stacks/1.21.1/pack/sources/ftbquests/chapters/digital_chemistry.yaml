@@ -29,11 +29,11 @@ chapter:
       id: ae2:inscriber
     description:
       ko_kr:
-      - 강철과 전자관으로 인스크라이버를 만드세요. 필요한 프레스는 운석에서 찾고 철 블록에 복제할 수 있습니다. 인쇄물은 나가고 프레스는 남습니다. 공구까지 출하하는 공장은 오래 못 갑니다.
+      - 강철과 전자관으로 인스크라이버를 만들고 IE 전력망의 FE 전원을 연결하세요. 필요한 프레스는 운석에서 찾고 철 블록에 복제할 수 있습니다. 인쇄물은 나가고 프레스는 남습니다. 공구까지 출하하는 공장은 오래 못 갑니다.
       en_us:
-      - Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
+      - Build an inscriber from steel and electron tubes, then connect FE power from the IE grid. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
     dependencies:
-    - quest: power_grid.power_budget
+    - quest: power_grid.grid_load
     - quest: steel_and_power.blast_furnace
     - quest: steel_and_power.electron_tubes
     tasks:
@@ -619,6 +619,7 @@ chapter:
   images: []
   quest_links: []
 external_quests:
+  power_grid.grid_load: 38D11241ABEF85D0
   power_grid.power_budget: 001583FFFBCFBD45
   steel_and_power.blast_furnace: 6FE59791FF428B2B
   steel_and_power.electron_tubes: 23470AF86D2729A6
