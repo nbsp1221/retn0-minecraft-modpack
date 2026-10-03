@@ -42,7 +42,7 @@ hash = "43193799c2b7bc334358f6d7abff87ab1de71181f9a3ca0f7250a20208e0dbcb"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/00_campaign_briefing.snbt"
-hash = "9bd8510dc2d5d8a59dde331298c5b36676584b8d022419916d3f4455e3b6a631"
+hash = "d231c5013c970cdf00a3d33f01ebd0deeb96b6f1609ca82d93f4f9b88814bcd5"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"

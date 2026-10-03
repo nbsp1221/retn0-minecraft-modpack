@@ -8,6 +8,7 @@
 	}
 	default_quest_shape: "square"
 	default_hide_dependency_lines: false
+	autofocus_id: "38C4C1840E4A4C33"
 	quests: [{
 		x: 0.0d
 		y: -5.0d

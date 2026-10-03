@@ -17,6 +17,8 @@ chapter:
     ko_kr: 지도는 권장 흐름이며 허가 조건이 아닙니다. 각 노드를 눌러 실제 작업장으로 이동하세요.
     en_us: This map recommends a flow; it does not grant permission. Open a link to visit its workshop.
   default_quest_shape: square
+  fields:
+    autofocus_id: '38C4C1840E4A4C33'
   quests:
   - key: departure_brief
     position:
