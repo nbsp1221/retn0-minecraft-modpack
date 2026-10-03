@@ -1,5 +1,7 @@
 # Electricity redesign — 0.2.0-rc8
 
+Historical implementation report: the audit subsequently found power bypasses and limits in the original graph, container and visual evidence. Use [the staged remediation record](staged-remediation.md) for current status and [the process semantics audit](process-semantics-audit-2026-10-03.md) for conditional yields and container limitations. Claims below describe the original report and are not current qualification of the amended candidate; its final archive/client qualification remains pending.
+
 Open [Modpack Workbench](http://localhost:52830/) and select `retn0 · 0.2.0-rc8`. The current Korean and English questbook can be inspected beside rc6, rc5, CABIN, StaTech Industry and ATM10. This document records the implemented result and its evidence; [the product contract](product-contract.md) remains the product authority.
 
 ## Player progression
