@@ -109,6 +109,10 @@ file = "config/ftbquests/quests/lang/ko_kr.snbt"
 hash = "89de4bee9cbbde12b9b7e5b169ad2083b27fa686ab3383d03b345d84022590a3"
 
 [[files]]
+file = "config/moonlight-common.toml"
+hash = "9ad0f77af13d183b6d8d4eeb4c82f909b413afc65abb9c63a22022ddfccaf199"
+
+[[files]]
 file = "config/stellaris-config.json"
 hash = "cc25ce3b6dbd006c72809391167a804f0ae95acf77a0fb99c6e0b49348fed285"
 
