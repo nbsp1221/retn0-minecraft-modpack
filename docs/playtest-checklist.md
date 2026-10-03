@@ -28,7 +28,7 @@ Technical release-candidate checks do not establish enjoyment, comprehension, pa
 
 ## Time, difficulty and fatigue
 
-- Target first rocket: approximately 100–140 team elapsed hours. Target stable off-world outposts and return: approximately 140–200 hours. These are calibration targets, not measured claims or minimum waits.
+- Target the full campaign at approximately one month of actual team elapsed play, as defined by the [product contract](product-contract.md). This replaces the former first-rocket 100–140-hour and campaign 140–200-hour assumptions; it is neither a calendar-month schedule nor the sum of individual player hours. Treat it as an unmeasured calibration target, not a minimum wait or a reason to inflate deliveries and checklists.
 - Record active session hours at first cast metal, automated beneficiation, steel, working freight, ordered chemical production, controlled fission, rocket, each outpost and Earth return. Five hours played together counts as five team hours.
 - Compare the burden with CABIN through factory integration, capacity, byproducts and recovery planning. Record mining volume, repetitive crafting and passive waiting so that apparent difficulty is not confused with those costs.
 - Observe whether parallel jobs create useful cooperation or leave one player waiting for another. Record communication failures and recovery time rather than inferring cooperation from a dependency graph.
