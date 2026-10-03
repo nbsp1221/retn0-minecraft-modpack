@@ -754,7 +754,7 @@
 	quest.2D3FCF6457348EDB.quest_desc: ["Centrifuge uranium hexafluoride into fissile fuel. Observe the real supply rate while filling the first tank. Test feed isolation before consuming the fuel."]
 	task.265E07D08B37937D.title: "Confirm: produce fissile fuel and test supply isolation"
 	quest.6799C6D7FFA5EB91.title: "Water Takes the Heat"
-	quest.6799C6D7FFA5EB91.quest_desc: ["Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear."]
+	quest.6799C6D7FFA5EB91.quest_desc: ["Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected."]
 	task.23C470BE2872C204.title: "Confirm: connect coolant supply and steam discharge"
 	quest.0A620B0C683343FA.title: "An Outlet You Cannot Discard"
 	quest.0A620B0C683343FA.quest_desc: ["Connect the waste port to sealed piping and radioactive waste barrels. Do not dismantle radioactive contents. Recommended hazmat equipment does not replace containment and remote operation."]
@@ -1339,8 +1339,11 @@
 	quest.297C64061FE975E2.title: "Uranium into the Pipes"
 	quest.297C64061FE975E2.quest_desc: ["Enrich uranium into yellowcake, then oxidize it into uranium oxide. This is not reactor fuel yet. It is one feed waiting for hydrogen fluoride at the next infuser."]
 	quest.0BD0293AC6217712.title: "Test the Stop"
-	quest.0BD0293AC6217712.quest_desc: ["Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency."]
-	task.00972A980C0448E7.title: "Confirm: test shutdown by changing the external stop signal before operation"
+	quest.0BD0293AC6217712.quest_desc: [
+		"Set the logic adapter to 'Activation' with 'Redstone Detection: NORMAL', then connect an external circuit. A signal enables operation; removing it stops the reactor. The default 'Disabled' mode does not provide this control."
+		"Prepare cooling and waste paths. With the reactor formed but unfueled, turn the signal on and off, confirm that its active state changes, and leave it stopped. Do not test by removing actual coolant."
+	]
+	task.00972A980C0448E7.title: "Confirm: switch the unfueled reactor on and off by signal, then leave it stopped"
 	quest.4E082107AFC9817F.title: "Mission Power"
 	quest.4E082107AFC9817F.quest_desc: ["React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power."]
 	task.65951750486260EB.title: "Confirm: route spent nuclear waste into containment during pellet production"
@@ -1502,7 +1505,7 @@
 	quest.0E5DEFD565F9C487.title: "The Fuel Columns"
 	quest.0E5DEFD565F9C487.quest_desc: ["Prepare fuel and control rod assemblies. Start with an internal layout that cooling can support. Every empty space need not become fuel."]
 	quest.6A3D878BC73BBF35.title: "Contain the Waste"
-	quest.6A3D878BC73BBF35.quest_desc: ["Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage."]
+	quest.6A3D878BC73BBF35.quest_desc: ["Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage."]
 	task.733DCEF197D66395.title: "Confirm: connect the waste port to safe storage"
 	quest.1F708145F5676140.title: "Dress for the Job"
 	quest.1F708145F5676140.quest_desc: ["Prepare all four hazmat pieces and wear them before working around radioactive equipment. Running for the wardrobe after an accident is a poor plan."]

@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "8aa00e956c8ba45d659f0bc92cbf69e499b12d8eee9bb04bc951674cfb9d447c"
+hash = "8a28da9119c6ac80a5ad7077ea9fe391a1b9a69564ea52602e4a4f58a77c4224"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "ffafb55ce87512c46f072d1c01086d7d084d70f7696369f5bc42d93f127d4284"
+hash = "10907aec219347295f86d6b58dcdd6ee5c5b961e85d3c2004e9d8a81b9cf90ed"
 
 [[files]]
 file = "config/moonlight-common.toml"

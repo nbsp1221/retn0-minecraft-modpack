@@ -256,9 +256,9 @@ chapter:
       id: mekanismgenerators:fission_reactor_port
     description:
       ko_kr:
-      - 입출력 포트에 물 공급과 증기 출구를 연결하세요. 연료를 넣기 전에 냉각수가 채워지고 출력이 막히지 않는지 확인합니다.
+      - 물 공급 포트는 '투입 전용', 증기 배출 포트는 '냉각재 방출'로 설정하세요. 연료를 넣기 전에 냉각수가 채워지고 배출 경로가 연결되어 있는지 확인합니다.
       en_us:
-      - Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear.
+      - Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected.
     dependencies:
     - quest: reactor_shell
     tasks:
@@ -288,9 +288,9 @@ chapter:
       id: mekanism:radioactive_waste_barrel
     description:
       ko_kr:
-      - 방사성 폐기물을 가압 튜브로 폐기물 통에 연결하세요. 차 있는 설비를 철거하면 방사능이 새어 나올 수 있습니다. 방호복은 냉각이나 안전한 저장을 대신하지 않습니다.
+      - 원자로 포트를 '핵폐기물 방출'로 설정하고 가압 튜브로 방사성 폐기물 통에 연결하세요. 차 있는 설비를 철거하면 방사능이 새어 나올 수 있습니다. 방호복은 냉각이나 안전한 저장을 대신하지 않습니다.
       en_us:
-      - Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
+      - Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
     dependencies:
     - quest: reactor_shell
     tasks:
@@ -370,9 +370,11 @@ chapter:
       id: mekanismgenerators:fission_reactor_logic_adapter
     description:
       ko_kr:
-      - 논리 어댑터에 외부 정지 회로를 연결하세요. 냉각·폐기물 경로를 준비한 뒤, 가동 전에 신호를 바꾸어 차단 동작을 확인합니다. 실제 냉각수를 끊어 시험하지 마세요. 비상 버튼이 작동하는지 알아내는 데 사고까지 필요하지는 않습니다.
+      - 논리 어댑터를 '활성화' 모드로 설정하고 레드스톤 인식을 '일반'으로 맞춘 뒤 외부 회로를 연결하세요. 신호가 있으면 가동하고, 끊으면 정지합니다. 기본 '비활성화됨' 모드에서는 이 제어가 작동하지 않습니다.
+      - 냉각·폐기물 경로를 준비한 뒤, 연료가 없는 완성된 원자로에서 신호를 켰다 꺼 가동·정지 상태가 바뀌는지 확인하고 정지 상태로 남기세요. 실제 냉각수를 끊어 시험하지 마세요.
       en_us:
-      - Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency.
+      - "Set the logic adapter to 'Activation' with 'Redstone Detection: NORMAL', then connect an external circuit. A signal enables operation; removing it stops the reactor. The default 'Disabled' mode does not provide this control."
+      - Prepare cooling and waste paths. With the reactor formed but unfueled, turn the signal on and off, confirm that its active state changes, and leave it stopped. Do not test by removing actual coolant.
     dependencies:
     - quest: cooling
     - quest: waste_system
@@ -387,8 +389,8 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 가동 전에 외부 정지 신호를 바꾸어 차단 동작 시험'
-        en_us: 'Confirm: test shutdown by changing the external stop signal before operation'
+        ko_kr: '직접 확인: 연료 투입 전 신호로 가동·정지 상태를 바꾸고 정지 유지'
+        en_us: 'Confirm: switch the unfueled reactor on and off by signal, then leave it stopped'
     rewards: []
     shape: hexagon
     size: 1.25

@@ -67,7 +67,7 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: cooling
-  goal: Connect water supply and steam discharge through the ports. Before adding fuel, verify that coolant fills and the output route stays clear.
+  goal: "Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected."
   purpose: Water Takes the Heat
   prerequisites:
   - reactor_shell
@@ -75,7 +75,7 @@ quests:
   proof: 'item observation; Confirm: connect coolant supply and steam discharge'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: waste_system
-  goal: Connect radioactive waste to waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
+  goal: "Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage."
   purpose: Contain the Waste
   prerequisites:
   - reactor_shell
@@ -90,13 +90,13 @@ quests:
   proof: item observation; item observation; item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: scram
-  goal: Connect an external shutdown circuit to the logic adapter. Prepare cooling and waste paths, then test the stop signal before operation. Do not test it by removing actual coolant. Finding out whether the emergency control works should not require an emergency.
+  goal: "Set the logic adapter to 'Activation' with 'Redstone Detection: NORMAL', then connect an external circuit. A signal enables operation; removing it stops the reactor. The default 'Disabled' mode does not provide this control."
   purpose: Test the Stop
   prerequisites:
   - cooling
   - waste_system
   optional: false
-  proof: Observe the logic adapter; confirm external stop-signal switching before operation. Automatic fault sensors are not claimed by this task.
+  proof: Observe the logic adapter; manually confirm active-state switching in Activation mode with normal redstone detection and a formed, unfueled reactor, then leave it stopped. Automatic fault sensors are not claimed by this task.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: first_burn
   goal: Fuel and safety systems meet here. Start at a low burn rate, observe temperature, coolant, damage and waste, then stop normally. Do not raise output before stability.
