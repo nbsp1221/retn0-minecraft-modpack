@@ -369,10 +369,7 @@
 				id: "mekanism:module_base"
 			}
 			optional: true
-			dependencies: [
-				"14E7FAE4FF2323A9"
-				"6818BC8C94D85319"
-			]
+			dependencies: ["14E7FAE4FF2323A9"]
 			dep_control_pts: {
 				14E7FAE4FF2323A9: [
 					-1.0d

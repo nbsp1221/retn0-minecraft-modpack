@@ -284,7 +284,6 @@ dependencies:
     polymer: Plastic building blocks consume HDPE sheets.
   polymer_chemistry.module_stock:
     polymer: Module bases consume HDPE sheets.
-    digital_chemistry.advanced_controls: Module bases consume ultimate circuits.
   campaign_briefing.departure_brief: {}
   manual_metallurgy.recognize_furnace_boundary: {}
   manual_metallurgy.fire_clay: {}

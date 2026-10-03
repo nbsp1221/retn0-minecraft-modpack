@@ -3,7 +3,6 @@ chapter: polymer_chemistry
 entry: Enter with the actual materials and capabilities; displayed order is guidance.
 exit: Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait.
 external_quests:
-  digital_chemistry.advanced_controls: 6818BC8C94D85319
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
 quests:
@@ -80,7 +79,7 @@ quests:
   proof: 'Confirm: recover first-reactor substrate into the second reactor input'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: condensentrator
-  goal: Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Check the operating direction first.
+  goal: Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Set it to condensing mode to turn gas into liquid.
   purpose: Gas into Liquid
   prerequisites: []
   optional: false
@@ -114,12 +113,12 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: polymer_supply
-  goal: Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick.
+  goal: Take a sheet for the rocket engine and let the same store refill. If production stops, check the substrate, oxygen and ethylene feeds and the first reactor’s ethylene outlet. It produces more ethylene than the pellet process consumes, so that outlet can fill. Replenish a short feed or provide storage or another consumer for the surplus.
   purpose: Ship and Refill
   prerequisites:
   - polymer
   optional: true
-  proof: Confirm the short input feed is replenished and the sheet store refills after dispatch.
+  proof: Confirm feeds and outlets are checked and the sheet store refills after dispatch.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: plastic_workshop
   goal: Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful.
@@ -130,11 +129,10 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: module_stock
-  goal: Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
+  goal: Make module bases from an HDPE sheet, tin ingots and bronze nuggets. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
   purpose: Module Stock
   prerequisites:
   - polymer
-  - digital_chemistry.advanced_controls
   optional: true
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.

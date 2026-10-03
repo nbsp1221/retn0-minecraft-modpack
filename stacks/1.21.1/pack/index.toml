@@ -74,7 +74,7 @@ hash = "ed3f2ccbc6aeb115897da90f87b5d53c965649e8bd126f9f445e4ea670c60050"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/05c_polymer_chemistry.snbt"
-hash = "e9da38cca5fb26bb86b837d1c6ea510b740840ba1fcebd1dcff5156c28e3349a"
+hash = "39358e4a1c665e5b0a81bee43a24c5635ca2d44dee82bf4edbe96c1e8bdb822b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/06_nuclear_operations.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "94b2b51676aca78f66dd8d936455879c1aa86958d97d063a2f58eb19c64b7c2d"
+hash = "8aa00e956c8ba45d659f0bc92cbf69e499b12d8eee9bb04bc951674cfb9d447c"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "269e2cc7e37cf82600c8c81e47b3b1604d5f46cb8b05af10156b97be000f0100"
+hash = "ffafb55ce87512c46f072d1c01086d7d084d70f7696369f5bc42d93f127d4284"
 
 [[files]]
 file = "config/moonlight-common.toml"

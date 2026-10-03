@@ -1360,8 +1360,8 @@
 	quest.765B7D129E774212.quest_desc: ["Supply water and power to the separator for hydrogen and oxygen. Hydrogen feeds the first reaction; oxygen feeds HDPE. A full tank on the other side can stop the gas you need. This installation has two outlets to watch."]
 	task.1D26C6111A23855F.title: "Confirm: produce hydrogen and oxygen from water and separate both outputs"
 	quest.37C94649FAB6C306.title: "Ship and Refill"
-	quest.37C94649FAB6C306.quest_desc: ["Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick."]
-	task.24B4C91CA0314DF8.title: "Confirm: collect sheets, replenish the short feed and refill the same store"
+	quest.37C94649FAB6C306.quest_desc: ["Take a sheet for the rocket engine and let the same store refill. If production stops, check the substrate, oxygen and ethylene feeds and the first reactor’s ethylene outlet. It produces more ethylene than the pellet process consumes, so that outlet can fill. Replenish a short feed or provide storage or another consumer for the surplus."]
+	task.24B4C91CA0314DF8.title: "Confirm: collect sheets, check feeds and outlets, and refill the same store"
 	quest.003D26889F5ED3CA.title: "Power Does a Job"
 	quest.003D26889F5ED3CA.quest_desc: ["Run a real machine from compatible power and read stored energy before and during the job. Any suitable generator works. Check any conversion between the wire and the machine. Power now means completed work, not merely a glowing gauge."]
 	quest.6A6714F62960F1FA.title: "What the Power Station Leaves"
@@ -1558,13 +1558,13 @@
 	quest.2E5CE7D25ECB4BDB.title: "Keep the Substrate"
 	quest.2E5CE7D25ECB4BDB.quest_desc: ["Recover substrate into a separate chest and feed the second reactor’s solid input. This outlet is a returning feed line, not a waste chute."]
 	quest.6EDFBE4B787F55FA.title: "Gas into Liquid"
-	quest.6EDFBE4B787F55FA.quest_desc: ["Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Check the operating direction first."]
+	quest.6EDFBE4B787F55FA.quest_desc: ["Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Set it to condensing mode to turn gas into liquid."]
 	quest.0FD43E635DFD00F6.title: "Liquid Ethylene"
 	quest.0FD43E635DFD00F6.quest_desc: ["Condense ethylene and collect a bucket of the liquid. Use fluid transport after the condensentrator: the name stayed, the state changed."]
 	quest.2FB69DFE25A5A65C.title: "Mark the Lines"
 	quest.2FB69DFE25A5A65C.quest_desc: ["Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful."]
 	quest.44D599C4FE8B54A2.title: "Module Stock"
-	quest.44D599C4FE8B54A2.quest_desc: ["Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production."]
+	quest.44D599C4FE8B54A2.quest_desc: ["Make module bases from an HDPE sheet, tin ingots and bronze nuggets. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production."]
 	quest.7C0EA3857F67DABF.title: "A Dynamo, Not a Shaft"
 	quest.7C0EA3857F67DABF.quest_desc: ["Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns."]
 	quest.7B4A890FAE138EEC.title: "The River Takes No Shift"

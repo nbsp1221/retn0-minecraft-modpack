@@ -292,9 +292,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 회전식 응축기를 만드세요. 에틸렌을 기체에서 액체로 바꾸면 다음 반응기에 넣을 수 있습니다. 방향 설정을 먼저 확인하세요.
+      - 회전식 응축기를 만드세요. 에틸렌을 기체에서 액체로 바꾸면 다음 반응기에 넣을 수 있습니다. 기체를 액체로 바꾸는 응축 모드로 설정하세요.
       en_us:
-      - Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Check the operating direction first.
+      - Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Set it to condensing mode to turn gas into liquid.
     title:
       ko_kr: 기체에서 액체로
       en_us: Gas into Liquid
@@ -412,13 +412,13 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 시트 출하 후 부족한 공급을 보충하고 같은 저장고를 다시 채움'
-        en_us: 'Confirm: collect sheets, replenish the short feed and refill the same store'
+        ko_kr: '직접 확인: 시트 출하 후 공급·배출을 점검하고 같은 저장고를 다시 채움'
+        en_us: 'Confirm: collect sheets, check feeds and outlets, and refill the same store'
     description:
       ko_kr:
-      - 로켓 엔진용 시트를 꺼낸 뒤 같은 저장고가 다시 차게 하세요. 기질 회수와 산소·에틸렌 공급 중 비는 쪽을 찾아 보충합니다. 새 체크 표시보다 멈춘 배관 한 줄을 찾는 일이 목표입니다.
+      - 로켓 엔진용 시트를 꺼낸 뒤 같은 저장고가 다시 차게 하세요. 멈췄다면 기질·산소·에틸렌 공급과 첫 반응기의 에틸렌 출구를 확인하세요. 에틸렌은 펠릿 공정이 소비하는 양보다 많이 생겨 출구가 찰 수 있습니다. 부족한 원료를 보충하거나 남는 에틸렌이 빠져나갈 저장·소비 경로를 마련하세요.
       en_us:
-      - Take a sheet for the rocket engine and let the same store refill. Find which feed—substrate, oxygen or ethylene—runs short and replenish it. The job is to find the stalled line, not collect another tick.
+      - Take a sheet for the rocket engine and let the same store refill. If production stops, check the substrate, oxygen and ethylene feeds and the first reactor’s ethylene outlet. It produces more ethylene than the pellet process consumes, so that outlet can fill. Replenish a short feed or provide storage or another consumer for the surplus.
     icon:
       id: mekanism:hdpe_sheet
     position:
@@ -474,9 +474,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - HDPE와 최종 회로로 모듈 베이스를 만드세요. 로켓 외에도 첨단 장비가 같은 플라스틱을 주문합니다. 실제 장착할 모듈을 고른 뒤 생산량을 늘리세요.
+      - HDPE 시트·주석 주괴·청동 조각으로 모듈 베이스를 만드세요. 로켓 외에도 첨단 장비가 같은 플라스틱을 주문합니다. 실제 장착할 모듈을 고른 뒤 생산량을 늘리세요.
       en_us:
-      - Make a module base from HDPE and ultimate circuits. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
+      - Make module bases from an HDPE sheet, tin ingots and bronze nuggets. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
     title:
       ko_kr: 장비 공방의 주문
       en_us: Module Stock
@@ -491,7 +491,6 @@ chapter:
         - 5
       - - 2
         - 5
-    - quest: digital_chemistry.advanced_controls
     optional: true
     shape: circle
     size: 0.8
@@ -501,6 +500,5 @@ chapter:
   images: []
   quest_links: []
 external_quests:
-  digital_chemistry.advanced_controls: 6818BC8C94D85319
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
