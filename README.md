@@ -4,6 +4,8 @@ This repository develops a Korean-first industrial progression modpack for two t
 
 The 1.21.1 release candidate connects metallurgy, machinery, steel, electricity, chemistry and nuclear production to Stellaris spacecraft. Immersive Engineering now owns the first factory grid and bootstraps Mekanism chemistry; rail freight remains an optional industrial project, while destination order, local bases and homecoming follow the player's purpose and actual fuel and equipment limits. See the [current rc8 electricity redesign](docs/questbook-campaign-rc8.md) and the [rc7 full-campaign record](docs/questbook-campaign-rc7.md) for verification and playtest boundaries. The [rc1 implementation](docs/campaign-implementation.md) records earlier physical handoffs; its itinerary is historical.
 
+The [2026-10-03 state audit](docs/project-audit-2026-10-03.md) separates current implementation, repeated user intent, fresh and historical evidence, unresolved findings and prioritized continuation work.
+
 Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
 ## Installation
@@ -35,6 +37,8 @@ python scripts/server-smoke-test.py --pack "$PACK_ROOT" --server-root "$SERVER_R
 Minecraft Java TCP ports are bound on all host interfaces: `25565` for 1.21.1 and `21165` for 1.16.5. RCON and the internal packwiz distribution servers do not publish host ports. Configure router port forwarding, DNS, backup retention, and the host firewall at the host or network layer outside the Compose projects.
 
 ## Verification
+
+Before starting memory-intensive validation, follow the [resource-safety procedure](docs/testing-resource-safety.md). The current smoke helper does not yet provide its required memory guard or container cap; establish that isolated execution envelope before using the server command below.
 
 ```bash
 PACK_ROOT=stacks/1.21.1/pack

@@ -20,6 +20,8 @@ Choose the investigation, design, implementation, decomposition, and verificatio
 
 After testing, always shut down Minecraft servers and test-only supporting processes normally and verify that they have stopped to release memory. This includes the development server when used for validation. Keep them running only when the user explicitly requests it; preserve worlds and saved data during cleanup.
 
+Before memory-intensive validation, establish available host memory and a test-specific resource budget. Monitor host available memory, swap activity, memory pressure and the test's memory throughout startup, reload, capture, shutdown and restart; a preflight snapshot alone is insufficient. Define stop thresholds and a normal-shutdown path before launch, isolate test resource limits from unrelated services, and verify cleanup. See [the resource-safety procedure](docs/testing-resource-safety.md) for the current host's starting thresholds and tooling gaps.
+
 Do not change host-wide packages, global environment or tool configuration, operating-system services, user accounts, boot settings, firewall rules, or unrelated user data. Do not expose secrets or private data. Do not push, publish, deploy, or modify remote collaboration state without explicit authorization. Preserve unrelated worktree changes and use recoverable approaches for destructive local operations.
 
 Use packwiz for downloadable artifacts and keep one `.pw.toml` per installed artifact. Keep worlds, player data, credentials, logs, caches, backups, third-party corpora, JARs, and one-time captures outside Git. Current products live under `stacks/`; do not create a new `packs/` root.
