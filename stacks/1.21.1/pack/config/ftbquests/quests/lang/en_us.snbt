@@ -1410,9 +1410,12 @@
 	quest.30C7375E49AF7207.title: "One Dive Enough"
 	quest.30C7375E49AF7207.quest_desc: ["Grow and harvest kelp for the next blend. Cut the growing end and keep its base: the next order starts here too."]
 	quest.3DA1C094A943407B.title: "Put the Basin to Work"
-	quest.3DA1C094A943407B.quest_desc: ["Prepare a mechanical mixer and basin. Recurring inputs let the equipment take over a blend you first made by hand."]
+	quest.3DA1C094A943407B.quest_desc: ["Prepare a mechanical mixer and basin. First, use them to mix automatically supplied kelp and clay. Once the bricks are fired, a mixer can also take over the final alloy recipe."]
 	quest.047DB8DDB1B19FC3.title: "Alloy on Tap"
-	quest.047DB8DDB1B19FC3.quest_desc: ["Make alloy from the fired bricks and andesite, then use it in your next machine. Automate mixing and heating; the last craft can remain manual for now. You can finally see where orders queue."]
+	quest.047DB8DDB1B19FC3.quest_desc: [
+		"Add andesite to your automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory."
+		"The final alloy craft can remain manual for now. Hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. As demand grows, consider mixing the alloy to halve both material inputs."
+	]
 	quest.6AE8C4EDEB92E621.title: "Keep the Presses"
 	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.4A0C2DF154EA3504.title: "Common Ground"

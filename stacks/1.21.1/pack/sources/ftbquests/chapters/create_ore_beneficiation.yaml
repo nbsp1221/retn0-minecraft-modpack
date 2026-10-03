@@ -501,9 +501,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 기계식 혼합기와 대야를 준비하세요. 재료가 반복 투입되면 손조합하던 혼합물을 설비에 맡길 수 있습니다.
+      - 기계식 혼합기와 대야를 준비하세요. 켈프와 점토를 자동으로 받아 혼합물을 만드는 것이 첫 일입니다. 벽돌을 구운 뒤에는 혼합기로 마지막 합금 조합도 맡길 수 있습니다.
       en_us:
-      - Prepare a mechanical mixer and basin. Recurring inputs let the equipment take over a blend you first made by hand.
+      - Prepare a mechanical mixer and basin. First, use them to mix automatically supplied kelp and clay. Once the bricks are fired, a mixer can also take over the final alloy recipe.
     title:
       ko_kr: 대야의 새 일
       en_us: Put the Basin to Work
@@ -603,9 +603,11 @@ chapter:
       id: create:andesite_alloy
     description:
       ko_kr:
-      - 구운 벽돌과 안산암으로 합금을 만들고 실제 다음 기계에 쓰세요. 혼합·가열은 자동으로, 마지막 조합은 당분간 손으로 해도 됩니다. 주문이 어디에서 밀리는지 이제 볼 수 있습니다.
+      - 자동으로 혼합·가열한 벽돌에 안산암을 더해 합금을 만들고 다음 설비에 쓰세요. 예를 들어 합금으로 샤프트를 만들어 프레스 조립에 사용할 수 있습니다. 지금 필요한 다른 설비를 골라도 좋습니다.
+      - 마지막 합금 조합은 당분간 손으로 해도 됩니다. 손조합은 벽돌 2개와 안산암 2개로 합금 2개를, 혼합기는 각각 1개로 합금 2개를 만듭니다. 합금 수요가 늘면 같은 양을 만드는 데 두 재료가 절반씩 드는 혼합기를 활용해 보세요.
       en_us:
-      - Make alloy from the fired bricks and andesite, then use it in your next machine. Automate mixing and heating; the last craft can remain manual for now. You can finally see where orders queue.
+      - Add andesite to your automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
+      - The final alloy craft can remain manual for now. Hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. As demand grows, consider mixing the alloy to halve both material inputs.
     tasks:
     - key: create_andesite_alloy
       type: item
