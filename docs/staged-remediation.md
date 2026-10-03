@@ -172,3 +172,27 @@ The new capture has byte-identical 19,169 recipes, 144 added recipes, 379 remove
 The Stage 5 qualified graph remains historical evidence bound to its original pack/manifest. Its strict qualification commands intentionally reject the new pack fingerprint; recipe equality is not a silent requalification. Establish an explicit, checked quest-only provenance bridge or requalify the graph before calling it a current full process dataset. Current campaign handoff checks use the recipe-identical historical graph with fresh registry/JAR evidence; they do not establish new dynamic-process coverage.
 
 Next work remains bounded: resolve remaining confirmation-label and kelp capability findings; complete native-client/whole-book presentation evidence; extend AE2/Stellaris runtime-state and other A4 coverage; cover remaining heavy-workload safety paths; and qualify the final distribution. Player pacing, comprehension, multiplayer experience and fun remain unmeasured hypotheses. The overall goal stays active.
+
+## Stage 6c — Explicit quest-only graph reuse evidence
+
+`scripts/quest_graph_lineage.py` now verifies the Stage 4 → Stage 6 boundary without changing the historical qualification or bucket-witness tools. It pins the graph, witness sidecar and referenced inputs, both capture manifests, and the successful Stage 6 lifecycle. It rehashes every captured export and server input, checks the current pack/index and all indexed payloads, and verifies the exact installed server artifacts against packwiz metadata. Any change outside the three reviewed quest input paths rejects this bridge.
+
+The successful comparison establishes 32,303 byte-identical export files and 158 registry JSON files differing only in key order or terminal JVM lambda addresses. All installed artifacts and active gameplay inputs are byte-identical across captures. Three shipped configuration files are rewritten by their loaders: `everycomp-hazardous.toml`, `fml.toml` and `stellaris-config.json`. The bridge permits only those three files to differ from their shipped bytes, and only when parsed TOML/JSON values are equal; the old/new active configuration comparison still requires exact bytes. Recipe/tag changes, registry identity changes, loader/JAR drift, unexpected inputs, payload tampering and configuration value changes remain failures.
+
+The current report is `.cache/stage6-lineage/graph.lineage.json`, paired with the unchanged selected `.cache/stage5-witnesses/graph-final.json`. It explicitly labels reuse as a **partial, bounded inference**, preserves historical evidence identities, and does not claim fresh dynamic-machine execution or expanded graph coverage. A later pack/capture change requires a new audit; this is not a blanket quest-directory exception. Workbench consumes the selected graph successfully with 41,171 processes and 15,458 resources; its temporary HTTP probe shuts down normally. Workbench does not itself enforce the lineage sidecar, so selection must retain this accompanying evidence.
+
+Independent technical review accepted the final implementation after the first real execution exposed loader formatting differences. Nine focused regressions exercise rejection boundaries, and the actual pinned-data command passes. The review's optional follow-up is mocked-main failure-injection coverage for trust-chain orchestration; current positive integration and helper rejection tests do not claim that additional coverage. Existing raw semantic evidence is historical authority, not recursively requalified by this bridge.
+
+To reproduce against this exact installed state, use a fresh output path:
+
+```sh
+uv run python scripts/quest_graph_lineage.py \
+  .cache/stage5-witnesses/graph-final.json \
+  .cache/stage4-fix/runtime \
+  .cache/stage6-runtime/runtime \
+  .cache/stage6-runtime/smoke/result.json \
+  stacks/1.21.1/pack \
+  .cache/stage6-lineage/rechecked.lineage.json
+```
+
+Resource-monitored command, regression and consumer evidence is under `.cache/stage6-lineage/`. All 129 root tests, lint and whitespace checks pass; available host memory remained above 42.40 GiB. The lineage report SHA-256 is `ee4a74830877ee606b12406326b51f4cb3d0a5b175260523ec14c92e2a929338`. No Minecraft server, browser or gameplay change was needed. This resolves the immediate Stage 6b provenance-bridge follow-up; it does not close A4's outstanding process domains, native-client/whole-book review, remaining workload guards or final distribution qualification.
