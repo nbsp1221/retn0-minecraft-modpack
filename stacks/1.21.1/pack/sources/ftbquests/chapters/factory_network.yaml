@@ -14,8 +14,8 @@ chapter:
     ko_kr: 6 · 주문이 공장을 찾아간다
     en_us: 6 · Orders Find the Factory
   description:
-    ko_kr: 위쪽에서 저장 방식을 고르고 가운데서 첫 주문을 냅니다. 아래는 제철소·인쇄실을 묶어 새 기계 한 대를 만드는 작업입니다.
-    en_us: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to build a new machine.
+    ko_kr: 위쪽에서 저장 방식을 고르고 가운데서 첫 주문을 냅니다. 아래는 제철소·인쇄실을 묶어 강철 케이스를 자동 제작하는 작업입니다.
+    en_us: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing.
   default_quest_shape: square
   quests:
   - key: fluix_crystal
@@ -367,8 +367,8 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 금형을 투입물에 넣지 않은 강철판 처리 패턴 등록'
-        en_us: 'Confirm: encode steel-plate processing without listing the mold as an ingredient'
+        ko_kr: '직접 확인: 금형을 제외한 강철판 처리 패턴을 프레스 공급기에 넣기'
+        en_us: 'Confirm: install a steel-plate processing pattern in the press provider without listing the mold as an ingredient'
     shape: square
     size: 1
     optional: false
@@ -448,8 +448,8 @@ chapter:
     - -1
     - 8
     title:
-      ko_kr: 기계 하나를 주문하다
-      en_us: Order a Machine
+      ko_kr: 강철 케이스를 주문하다
+      en_us: Order a Steel Casing
     icon:
       id: mekanism:steel_casing
     shape: hexagon

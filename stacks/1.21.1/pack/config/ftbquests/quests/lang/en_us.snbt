@@ -1016,7 +1016,7 @@
 	task.432B03D3D125A3DA.title: "Confirm: make blend from both supply lines"
 	quest.76B897449BDB4D3E.title: "The Firing Shift"
 	quest.76B897449BDB4D3E.quest_desc: ["Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven."]
-	task.44F90E03661B399F.title: "Confirm: collect cooked bricks automatically"
+	task.44F90E03661B399F.title: "Confirm: automatically fire the blend and collect the bricks"
 	quest.249B407000614968.title: "Alloy for More Machines"
 	quest.249B407000614968.quest_desc: ["Mix bricks and andesite to replenish alloy. Mined andesite works well here. Keep the next batch beside the mixer so the machine workshop can place another order."]
 	task.30A19DD46288A5E7.title: "Confirm: use automatically mixed and fired materials as alloy for the next machine"
@@ -1062,7 +1062,7 @@
 	quest.104C0285267851A8.title: "A Different Kind of Workbench"
 	quest.104C0285267851A8.quest_desc: ["Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently."]
 	chapter.5AECA806391DDB97.title: "6 · Orders Find the Factory"
-	chapter.5AECA806391DDB97.chapter_subtitle: ["Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to build a new machine."]
+	chapter.5AECA806391DDB97.chapter_subtitle: ["Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing."]
 	quest.0045B5E9A69D66E0.title: "Charge the Crystal"
 	quest.0045B5E9A69D66E0.quest_desc: ["Charge certus quartz in a charger. Already found a charged crystal? Put it straight to work."]
 	quest.7836715B1C22DEA3.title: "Three Ingredients, One Pool"
@@ -1084,7 +1084,7 @@
 	task.63DAA5E73631D3D1.title: "Confirm: receive an automatically crafted chest from stored logs via planks"
 	quest.268ACE613EDCF83B.title: "An Order Leaves the Network"
 	quest.268ACE613EDCF83B.quest_desc: ["Encode a processing pattern for an inscriber or metal press. List consumed inputs only; leave presses and molds in their machines."]
-	task.087278B8C210FFED.title: "Confirm: encode steel-plate processing without listing the mold as an ingredient"
+	task.087278B8C210FFED.title: "Confirm: install a steel-plate processing pattern in the press provider without listing the mold as an ingredient"
 	quest.215715608CD20421.title: "The Return Address"
 	quest.215715608CD20421.quest_desc: ["Return a machine’s output to the ME network to finish its job. An item in a nearby chest does not satisfy a waiting CPU."]
 	task.438A3F28DE01AD14.title: "Confirm: complete a steel-plate request with the press output automatically returned to ME"
@@ -1448,7 +1448,7 @@
 	quest.1062B994F0F9F721.title: "Order a Processor"
 	quest.1062B994F0F9F721.quest_desc: ["Encode calculation printing, silicon printing and processor assembly as separate processing patterns. Do not put presses in the provider. Match each stage to its input slots and return route."]
 	task.2034B56C85DA3209.title: "Confirm: complete an automated calculation-processor order through printing and assembly"
-	quest.04220C09F7BDDDDA.title: "Order a Machine"
+	quest.04220C09F7BDDDDA.title: "Order a Steel Casing"
 	quest.04220C09F7BDDDDA.quest_desc: ["Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders."]
 	quest.6EBE5A0AB44ED5EE.title: "Trunks and Branches"
 	quest.6EBE5A0AB44ED5EE.quest_desc: ["Run smart dense cable as a trunk to a group of devices. Use its channel display to check how many devices each branch serves."]
@@ -1669,4 +1669,13 @@
 	quest.5C3FD49518F61ADD.quest_desc: ["Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line."]
 	task.1CDE922421F128FA.title: "The plate mold and clear input and output are ready"
 	task.774519A8E811C490.title: "The powered preheater accelerates the improved furnace"
+	quest.5B8C432C4BF008F0.title: "One Dive Enough"
+	quest.5B8C432C4BF008F0.quest_desc: ["Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying."]
+	task.5A7014C260368220.title: "Confirm: automatically harvest and collect regrown kelp into the supply store"
+	quest.6A1A155EBFBDD05C.title: "Wash for Clay"
+	quest.6A1A155EBFBDD05C.quest_desc: ["Stock a supply store with sand, feed it automatically through washing airflow and collect the clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share."]
+	task.54C6DCEB44ED4EA5.title: "Confirm: automatically wash stored sand and collect the clay"
+	quest.78E865A9EDC9345D.title: "Mix the Harvest"
+	quest.78E865A9EDC9345D.quest_desc: ["Automatically transfer harvested kelp and washed clay from their supply stores into a mixer. The blend you first made by hand now joins two supply lines."]
+	task.309740636D0C280D.title: "Confirm: automatically feed kelp and clay into the mixer to make blend"
 }

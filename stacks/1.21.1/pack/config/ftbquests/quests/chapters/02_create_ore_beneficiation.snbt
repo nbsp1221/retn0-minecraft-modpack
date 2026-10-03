@@ -349,7 +349,7 @@
 		{
 			x: 3.0d
 			y: -2.0d
-			id: "30C7375E49AF7207"
+			id: "5B8C432C4BF008F0"
 			shape: "circle"
 			size: 0.8d
 			icon: {
@@ -358,7 +358,7 @@
 			optional: true
 			tasks: [
 				{
-					id: "711BDC6C53D0B5CA"
+					id: "46633047B0ED06E9"
 					type: "item"
 					item: {
 						id: "minecraft:kelp"
@@ -367,7 +367,7 @@
 					count: 1L
 				}
 				{
-					id: "123D08DD681BAB0D"
+					id: "5A7014C260368220"
 					type: "checkmark"
 				}
 			]
@@ -376,7 +376,7 @@
 		{
 			x: 2.5d
 			y: 0.0d
-			id: "6146E52AE15C1720"
+			id: "6A1A155EBFBDD05C"
 			shape: "circle"
 			size: 0.8d
 			icon: {
@@ -386,7 +386,7 @@
 			dependencies: ["4D39FA7A15D6A96D"]
 			tasks: [
 				{
-					id: "389F6FE668A9AC9E"
+					id: "3C106EA54ACC9B0E"
 					type: "item"
 					item: {
 						id: "minecraft:clay_ball"
@@ -395,7 +395,7 @@
 					count: 1L
 				}
 				{
-					id: "7B436E19AEF73CF4"
+					id: "54C6DCEB44ED4EA5"
 					type: "checkmark"
 				}
 			]
@@ -445,7 +445,7 @@
 		{
 			x: 5.0d
 			y: 0.0d
-			id: "03865F3319BEE762"
+			id: "78E865A9EDC9345D"
 			shape: "circle"
 			size: 0.8d
 			icon: {
@@ -453,13 +453,13 @@
 			}
 			optional: true
 			dependencies: [
-				"30C7375E49AF7207"
-				"6146E52AE15C1720"
+				"5B8C432C4BF008F0"
+				"6A1A155EBFBDD05C"
 				"3DA1C094A943407B"
 			]
 			tasks: [
 				{
-					id: "35272A66513EAD32"
+					id: "11A18F0AA8EC5EA6"
 					type: "item"
 					item: {
 						id: "architects_palette:algal_blend"
@@ -468,7 +468,7 @@
 					count: 1L
 				}
 				{
-					id: "432B03D3D125A3DA"
+					id: "309740636D0C280D"
 					type: "checkmark"
 				}
 			]
@@ -484,7 +484,7 @@
 				id: "architects_palette:algal_brick"
 			}
 			optional: true
-			dependencies: ["03865F3319BEE762"]
+			dependencies: ["78E865A9EDC9345D"]
 			tasks: [
 				{
 					id: "73EA8F3A52F4F7A8"

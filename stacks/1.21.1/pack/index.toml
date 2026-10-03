@@ -50,7 +50,7 @@ hash = "e459847607e40c5ff9a4f1aaf609dfd186582a3bffebe8e939e7c62e754d4ca8"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
-hash = "0c3dc0d997ffeb8fa4bd84889f96352889be4ffde6ddcfa019ce86ce3b3902be"
+hash = "b06a184414e996713dad2fd0a36a5c46529a0d99c5098f24b08be387ed71d6d0"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/03_steel_and_power.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "c138cc317a7da6d58515fd0398ccbd5397fd47f117331b5a1933be042d03f3b0"
+hash = "06a0e7b77932e11bc0b3d5a5d84d6dfac31fde6a63a9d8a3609549ea152a4c3f"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "bc3885aa25ac2b3a3eb021020962d1e88746e2c55ff40714ce5c997402f40003"
+hash = "89de4bee9cbbde12b9b7e5b169ad2083b27fa686ab3383d03b345d84022590a3"
 
 [[files]]
 file = "config/stellaris-config.json"

@@ -418,7 +418,7 @@ chapter:
     size: 0.8
     optional: true
     id: 2049A23E8C5ED2D4
-  - key: kelp_crop
+  - key: kelp_automation
     position:
     - 3
     - -2
@@ -429,9 +429,9 @@ chapter:
       id: minecraft:kelp
     description:
       ko_kr:
-      - 켈프를 키우고 수확해 다음 혼합물에 보내세요. 자라는 끝을 자르고 밑동을 남기면 다음 주문도 여기서 시작합니다.
+      - 켈프 밑동을 남기고 자란 부분을 자동으로 수확·회수하는 설비를 만드세요. 다시 자란 켈프가 손을 거치지 않고 혼합물 공급 창고에 모이는지 확인합니다.
       en_us:
-      - 'Grow and harvest kelp for the next blend. Cut the growing end and keep its base: the next order starts here too.'
+      - Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying.
     tasks:
     - key: minecraft_kelp
       type: item
@@ -443,15 +443,14 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 재성장하는 켈프를 수확해 합금 원료로 공급'
-        en_us: 'Confirm: harvest regrowing kelp for the alloy supply'
+        ko_kr: '직접 확인: 재성장한 켈프를 자동 수확·회수해 공급 창고에 모으기'
+        en_us: 'Confirm: automatically harvest and collect regrown kelp into the supply store'
     shape: circle
     size: 0.8
     optional: true
     rewards: []
-    id: 30C7375E49AF7207
     dependencies: []
-  - key: clay_washing
+  - key: clay_automation
     position:
     - 2.5
     - 0
@@ -462,9 +461,9 @@ chapter:
       id: minecraft:clay_ball
     description:
       ko_kr:
-      - 세척 바람에 모래를 보내 점토를 회수하세요. 모든 모래가 점토가 되지는 않습니다. 합금과 주형이 함께 쓰는 재료이니 두 작업장의 주문을 함께 보세요.
+      - 공급 창고에 모래를 채우고 세척 바람으로 자동 운송한 뒤 점토를 회수하세요. 모든 모래가 점토가 되지는 않습니다. 합금과 주형이 함께 쓰는 재료이니 두 작업장의 주문을 함께 보세요.
       en_us:
-      - Wash sand into clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share.
+      - Stock a supply store with sand, feed it automatically through washing airflow and collect the clay. Not every grain pays out. Both alloy production and casting molds use the result; give both workshops a share.
     tasks:
     - key: clay_ball
       type: item
@@ -476,8 +475,8 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 세척 점토를 회수'
-        en_us: 'Confirm: collect clay from washing'
+        ko_kr: '직접 확인: 창고의 모래를 자동 세척하고 점토 회수'
+        en_us: 'Confirm: automatically wash stored sand and collect the clay'
     shape: circle
     size: 0.8
     optional: true
@@ -525,7 +524,7 @@ chapter:
     icon:
       id: create:mechanical_mixer
     rewards: []
-  - key: blend_supply
+  - key: blend_automation
     position:
     - 5
     - 0
@@ -536,9 +535,9 @@ chapter:
       id: architects_palette:algal_blend
     description:
       ko_kr:
-      - 수확한 켈프와 세척한 점토를 혼합기에 보내세요. 처음 손으로 만들던 혼합물이 이제 두 공급선의 합류점이 됩니다.
+      - 수확한 켈프와 세척한 점토를 각 공급 창고에서 혼합기로 자동 운송하세요. 처음 손으로 만들던 혼합물이 이제 두 공급선의 합류점이 됩니다.
       en_us:
-      - Feed harvested kelp and washed clay into a mixer. The blend you first made by hand now joins two supply lines.
+      - Automatically transfer harvested kelp and washed clay from their supply stores into a mixer. The blend you first made by hand now joins two supply lines.
     tasks:
     - key: algal_blend
       type: item
@@ -550,14 +549,14 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 두 공급선으로 혼합물 생산'
-        en_us: 'Confirm: make blend from both supply lines'
+        ko_kr: '직접 확인: 켈프·점토를 혼합기로 자동 투입해 혼합물 생산'
+        en_us: 'Confirm: automatically feed kelp and clay into the mixer to make blend'
     shape: circle
     size: 0.8
     optional: true
     dependencies:
-    - quest: kelp_crop
-    - quest: clay_washing
+    - quest: kelp_automation
+    - quest: clay_automation
     - quest: mixer
     rewards: []
   - key: brick_supply
@@ -585,13 +584,13 @@ chapter:
     - key: operate
       type: checkmark
       title:
-        ko_kr: '직접 확인: 벽돌을 자동 회수'
-        en_us: 'Confirm: collect cooked bricks automatically'
+        ko_kr: '직접 확인: 혼합물을 자동으로 굽고 벽돌 회수'
+        en_us: 'Confirm: automatically fire the blend and collect the bricks'
     shape: circle
     size: 0.8
     optional: true
     dependencies:
-    - quest: blend_supply
+    - quest: blend_automation
     rewards: []
   - key: alloy_supply
     position:

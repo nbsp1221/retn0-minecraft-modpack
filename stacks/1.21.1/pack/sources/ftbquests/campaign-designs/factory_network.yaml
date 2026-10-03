@@ -1,7 +1,7 @@
 schema_version: 1
 chapter: factory_network
 entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to build a new machine.
+exit: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing.
 external_quests:
   digital_chemistry.calculation_processor: 47F00D8FC6A97A09
   digital_chemistry.engineering_processor: 626F84F86D345A0A
@@ -100,7 +100,7 @@ quests:
   - provider
   - steel_and_power.metal_press
   optional: false
-  proof: 'Confirm: encode steel-plate processing without listing the mold as an ingredient'
+  proof: 'Confirm: install a steel-plate processing pattern in the press provider without listing the mold as an ingredient'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: return_path
   goal: Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically.
@@ -122,7 +122,7 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: order_trial
   goal: Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders.
-  purpose: Order a Machine
+  purpose: Order a Steel Casing
   prerequisites:
   - return_path
   - processor_patterns

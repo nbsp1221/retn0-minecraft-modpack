@@ -52,3 +52,21 @@ An independent reviewer reached its initial verdict without reading previous sem
 The independent review also found additional work. The optional kelp branch truthfully permits hand harvesting, but does not fulfill its role as an automatic crop supply feeding the blend line. Strengthen automatic harvesting/collection and the actual transfer into mixing while preserving manual first-alloy bootstrap, optionality and mechanism choice. The blend/firing tasks must state their automatic feed/collection boundaries consistently; manually stocked sand is not automatically generated sand. Verify a concrete installed farm route rather than treating the Create harvester's bytecode and Ponder strings as an executed farm witness.
 
 Adjacent remaining corrections include the English processing-pattern label saying only “encode” while its prose requires installation in the press provider, and “Order a Machine” naming a steel-casing order as a complete machine. The existing separate pattern setup, automatic return and processor-order jobs should remain separate. These are open findings, not covered by the six-label acceptance. Whole-book/native-client review and player-experience hypotheses remain open.
+
+## Stage 11 — Installed supply-line and casing corrections
+
+The optional supply branch now explicitly requires automatic kelp harvest/collection, automatic feeding of stocked sand through washing, automatic transfer of both ingredients to the mixer, and automatic firing/collection. Manual first-alloy bootstrap, manual stocking of sand, mechanism choice and optionality remain. Final alloy crafting is still allowed to be manual. Pattern setup explicitly includes installation, and the factory title and chapter promise identify a steel casing rather than a complete machine.
+
+Independent semantic review found the obsolete chapter promise in the first candidate; it was corrected before the final compilation. Independent bilingual Workbench review accepted the six changed presentations against actual candidate/original/reference images. The reviewed compiled fixture was installed without further content changes. This resolves the specific source-level findings above, not whole-book presentation or player-experience questions.
+
+Three confirmation meanings deliberately became stronger, so their identities were replaced:
+
+| Retired key / quest ID | Replacement key / quest ID |
+| --- | --- |
+| `kelp_crop` / `30C7375E49AF7207` | `kelp_automation` / `5B8C432C4BF008F0` |
+| `clay_washing` / `6146E52AE15C1720` | `clay_automation` / `6A1A155EBFBDD05C` |
+| `blend_supply` / `03865F3319BEE762` | `blend_automation` / `78E865A9EDC9345D` |
+
+Their item and confirmation task IDs also change. Existing completion of these retired goals does not satisfy the stronger goals. A detached test using the exact installed FTB implementation confirmed preservation of historical, unrelated and already-completed downstream records while requiring new explicit confirmation on all three replacements. No player save is rewritten. Actual player login, item detection, UI interaction and arbitrary existing-world migration remain untested.
+
+A guarded fresh-world farm witness demonstrated three controlled regrowth/automatic harvest/collection cycles with a disconnected control, followed by strict log checks and same-world restart. It proves one feasible vanilla mechanism under the stated test conditions, not natural growth rate, survival acquisition, a complete crop-to-mixer production line or player comprehension. See [Stage 11 execution evidence and shutdown limitation](staged-remediation.md#stage-11--bound-farm-setup-and-install-the-reviewed-supply-goals). The inherited shutdown-tail warning is retained separately; native-client/full-book review and player-dependent hypotheses remain open.

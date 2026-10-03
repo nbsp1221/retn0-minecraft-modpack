@@ -120,17 +120,17 @@ dependencies:
     mill_raw_ore: Optional capacity investment in the crushing operation, not a permit for another process.
   create_ore_beneficiation.build_mechanical_press:
     make_andesite_alloy: The optional press uses an andesite casing; the iron-sheet bootstrap remains independent.
-  create_ore_beneficiation.kelp_crop: {}
-  create_ore_beneficiation.clay_washing:
+  create_ore_beneficiation.kelp_automation: {}
+  create_ore_beneficiation.clay_automation:
     build_encased_fan: Bulk washing sand uses fan airflow.
   create_ore_beneficiation.mixer:
     make_andesite_alloy: The mixer uses alloy and an andesite casing.
-  create_ore_beneficiation.blend_supply:
-    kelp_crop: Kelp is a mixing input.
-    clay_washing: Recovered clay is the other input.
+  create_ore_beneficiation.blend_automation:
+    kelp_automation: Kelp is a mixing input.
+    clay_automation: Recovered clay is the other input.
     mixer: The mixer performs automated blending.
   create_ore_beneficiation.brick_supply:
-    blend_supply: Algal blend feeds the firing step.
+    blend_automation: Algal blend feeds the firing step.
   create_ore_beneficiation.alloy_supply:
     brick_supply: Fired algal brick feeds recurring alloy production.
   freight_network.route_survey: {}
