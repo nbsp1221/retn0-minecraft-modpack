@@ -1,10 +1,12 @@
 # Staged rc8 remediation
 
-## Active goal
+## Current direction and original audit scope
 
-Resolve the [2026-10-03 audit](project-audit-2026-10-03.md) in coherent implementation-and-review increments. Preserve the approved product contract and protected content. Each increment needs a concrete result, verification of its actual final state and a review of residual risks before the next area is treated as solved.
+On 2026-10-04 the user explicitly redirected work toward player value and required the goals themselves to be audited before further implementation. The current decomposition and progress baseline are [player-value goals](player-value-goals.md): industrial capability connections, balance and engineering choices, quest quality, and practical playability. The audit tasks below remain historical evidence and supporting work, not an automatic execution queue. New verification work must answer a specific player-facing design or implementation decision.
 
-The active goal includes safe test execution, exact runtime/graph provenance, IE-first progression and bypass analysis, yield-cycle/dynamic-process triage, quest observation and presentation, documentation/test-entry-point repair, and qualification of the final distribution/server. It does not authorize automatic publication or changing the protected systems. Player-only claims remain hypotheses until observed.
+The original objective was to resolve the [2026-10-03 audit](project-audit-2026-10-03.md) in coherent implementation-and-review increments. Preserve the approved product contract and protected content. Each increment needs a concrete result, verification of its actual final state and a review of residual risks before the next area is treated as solved.
+
+That audit included safe test execution, exact runtime/graph provenance, IE-first progression and bypass analysis, yield-cycle/dynamic-process triage, quest observation and presentation, documentation/test-entry-point repair, and qualification of the final distribution/server. It does not authorize automatic publication or changing the protected systems. Player-only claims remain hypotheses until observed.
 
 Mechanically testable correctness is checked through appropriate automated tests. Subjective game design, quest selection/copy and visual quality require an independent subagent with `fork_turns=none`. Its initial packet contains the actual candidate, product contract, exact mechanics, role-matched references, protected baselines and rejected candidates, but not the author's rationale or self-assessment. Require findings with specific evidence and an ACCEPT/REVISE/INSUFFICIENT-EVIDENCE verdict; resolve findings and re-review changed results. Numerical geometry or quest counts are not quality scores.
 
