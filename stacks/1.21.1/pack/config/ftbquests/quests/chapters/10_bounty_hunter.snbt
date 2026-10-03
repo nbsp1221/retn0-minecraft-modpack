@@ -1,7 +1,7 @@
 {
 	id: "469F9E96108E04E0"
 	group: "2000000000000002"
-	order_index: 1
+	order_index: 2
 	filename: "10_bounty_hunter"
 	icon: {
 		id: "minecraft:zombie_head"

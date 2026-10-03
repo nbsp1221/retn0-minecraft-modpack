@@ -15,7 +15,7 @@ chapter:
   main_or_optional: optional
   hierarchy:
     group: '2000000000000002'
-    order_index: 1
+    order_index: 2
     rationale: Keep recurring combat contracts in the optional group so the campaign briefing is the first chapter for new players.
 experience_horizons:
   action: A real player lands credited kills and sees shared task progress advance.
