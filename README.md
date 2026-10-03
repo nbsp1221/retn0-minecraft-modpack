@@ -38,7 +38,7 @@ Minecraft Java TCP ports are bound on all host interfaces: `25565` for 1.21.1 an
 
 ## Verification
 
-Before starting memory-intensive validation, follow the [resource-safety procedure](docs/testing-resource-safety.md). The current smoke helper does not yet provide its required memory guard or container cap; establish that isolated execution envelope before using the server command below.
+Before starting memory-intensive validation, follow the [resource-safety procedure](docs/testing-resource-safety.md). Fresh smoke tests now enforce admission, isolated memory/swap limits, continuous monitoring and verified cleanup. The default smoke mode only inspects an already running deployment; it does not start or stop it. The soak helper still needs the same execution envelope before use.
 
 ```bash
 PACK_ROOT=stacks/1.21.1/pack
@@ -47,12 +47,7 @@ uv sync --frozen
 uv run python tests/quest-design/test_validate_design.py
 uv run python tests/ftb-quests/test_quest_tool.py
 uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
-uv run python -m unittest \
-  tests/test_metallurgy_contract.py \
-  tests/test_pack_paths.py \
-  tests/test_server_tooling.py \
-  tests/test_campaign_evidence.py \
-  tests/test_validate_content.py
+uv run python -m unittest discover -s tests -p 'test_*.py'
 (cd "$PACK_ROOT" && packwiz refresh && packwiz list)
 python scripts/validate-pack.py "$PACK_ROOT"
 python scripts/validate-content.py "$PACK_ROOT"
@@ -72,6 +67,8 @@ python scripts/server-smoke-test.py \
 `server-smoke-test.py` rejects pack and server roots from different stacks. Use its isolated `--fresh-volume` mode to verify a clean installation without publishing the stack's host port or modifying its bind-mounted `server/data/`.
 
 Add `--restart` to require a normal shutdown with saved dimensions and a healthy restart using the same data. Run large modded server checks sequentially when the host also runs the development server.
+
+Restart validation requires `--fresh-volume`. Fresh runs always stop their servers, retain resource/lifecycle evidence under `.cache/server-checks/`, and preserve failed-run volumes for investigation. `--destroy-fresh-volume` removes disposable state only after a successful run and verified final shutdown. Defaults reserve 18 GiB for Minecraft, 512 MiB for pack distribution and require at least 29 GiB of host available memory. A per-user host lock prevents concurrent fresh validations across worktrees.
 
 Run `python scripts/server-soak-test.py --pack "$PACK_ROOT" --server-root "$SERVER_ROOT"` against an already healthy server to test sustained world-generation load and a restart. Its default duration is 30 minutes. The selected pack must provide Chunky. The soak test replaces any existing Chunky task and restarts the server at the end, so never run it against a live play world.
 

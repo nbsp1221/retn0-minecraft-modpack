@@ -4,10 +4,15 @@
 from __future__ import annotations
 
 import importlib.util
+import json
+import os
+import signal
+import subprocess
 import sys
 import tempfile
 from types import SimpleNamespace
-from unittest.mock import patch
+from unittest.mock import Mock, patch
+from contextlib import ExitStack
 import unittest
 from pathlib import Path
 
@@ -31,6 +36,14 @@ SOAK = load_script("server_soak_test", "server-soak-test.py")
 
 
 class SmokeToolingTest(unittest.TestCase):
+    def setUp(self):
+        self.saved = SMOKE.GUARD, SMOKE.CLEANING_UP, SMOKE.ABORT_REQUESTED
+        SMOKE.GUARD, SMOKE.CLEANING_UP, SMOKE.ABORT_REQUESTED = None, False, None
+        self.addCleanup(self.restore_globals)
+
+    def restore_globals(self):
+        SMOKE.GUARD, SMOKE.CLEANING_UP, SMOKE.ABORT_REQUESTED = self.saved
+
     def test_clean_shutdown_requires_saved_world_and_normal_exit(self):
         SMOKE.require_clean_shutdown("All dimensions are saved", "0", "false")
         for log, code, oom in [
@@ -78,6 +91,158 @@ class SmokeToolingTest(unittest.TestCase):
         self.assertIn("qa-server-data:/data", content)
         self.assertNotIn("../pack", content)
         self.assertNotIn("image:", content)
+        self.assertIn("mem_limit: 18g", content)
+        self.assertIn("memswap_limit: 18g", content)
+        self.assertIn("stop_grace_period: 120s", content)
+
+    def test_effective_isolation_rejects_world_bind_and_unbounded_memory(self):
+        container = {"Config": {"Labels": {"com.docker.compose.project": "test",
+                      "com.docker.compose.service": "minecraft-server"}},
+                     "HostConfig": {"Memory": 18 * 1024**3, "MemorySwap": 18 * 1024**3,
+                                    "PortBindings": {}},
+                     "Mounts": [{"Destination": "/data", "Type": "volume",
+                                 "Name": "test_qa-server-data"}]}
+        SMOKE.verify_isolation(container, "test", "minecraft-server", 18 * 1024**3)
+        for mutation in ("memory", "swap", "mount", "ports", "owner"):
+            changed = json.loads(json.dumps(container))
+            if mutation == "memory": changed["HostConfig"]["Memory"] = 0
+            if mutation == "swap": changed["HostConfig"]["MemorySwap"] = -1
+            if mutation == "mount": changed["Mounts"][0]["Type"] = "bind"
+            if mutation == "ports": changed["HostConfig"]["PortBindings"] = {"25565/tcp": [{}]}
+            if mutation == "owner": changed["Config"]["Labels"]["com.docker.compose.project"] = "production"
+            with self.subTest(mutation=mutation), self.assertRaises(SMOKE.SmokeFailure):
+                SMOKE.verify_isolation(changed, "test", "minecraft-server", 18 * 1024**3)
+
+    def test_late_abort_or_monitor_failure_preserves_volume(self):
+        for reason in ("signal", "monitor"):
+            SMOKE.ABORT_REQUESTED = None
+            guard = Mock(failure=None)
+            SMOKE.GUARD = guard
+            def stop(*_args, **_kwargs):
+                if reason == "signal": SMOKE.request_abort(signal.SIGTERM, None)
+                else: guard.check.side_effect = SMOKE.ResourceFailure("lost monitor")
+            def run(command, **kwargs):
+                return subprocess.CompletedProcess(command, 0, "owned-id\n", "")
+            with patch.object(SMOKE, "run", side_effect=run) as calls, \
+                    patch.object(SMOKE, "stop_owned", side_effect=stop):
+                errors = SMOKE.cleanup_owned(["docker", "compose"], "test", ROOT,
+                                             destroy=True, ready=True)
+            self.assertTrue(errors)
+            self.assertFalse(any("down" in c.args[0] for c in calls.call_args_list))
+
+    def test_cleanup_failure_still_attempts_other_service_and_never_removes(self):
+        with patch.object(SMOKE, "run", return_value=SimpleNamespace(stdout="id\n")) as run, \
+                patch.object(SMOKE, "stop_owned", side_effect=[SMOKE.SmokeFailure("stop failed"), None]) as stop:
+            errors = SMOKE.cleanup_owned(["docker", "compose"], "test", ROOT,
+                                         destroy=True, ready=True)
+        self.assertEqual(stop.call_count, 2)
+        self.assertIn("stop failed", errors[0])
+        self.assertFalse(any("down" in c.args[0] for c in run.call_args_list))
+
+    def test_removal_failure_is_reported(self):
+        def run(command, **kwargs):
+            if "down" in command: raise SMOKE.SmokeFailure("volume busy")
+            return SimpleNamespace(stdout="")
+        with patch.object(SMOKE, "run", side_effect=run):
+            errors = SMOKE.cleanup_owned(["docker", "compose"], "test", ROOT,
+                                         destroy=True, ready=True)
+        self.assertTrue(any("volume busy" in error for error in errors))
+
+    def test_stop_keeps_monitor_until_container_exits_and_checks_saved_data(self):
+        events = []
+        guard = Mock()
+        guard.expect_cgroup_exit.side_effect = lambda: events.append("expect-exit")
+        guard.attach_cgroup.side_effect = lambda path: events.append("detach")
+        SMOKE.GUARD = guard
+        container = {"Config": {"Labels": {"com.docker.compose.project": "test",
+                     "com.docker.compose.service": "minecraft-server"}},
+                     "State": {"Running": True, "StartedAt": "2026-10-03T00:00:00Z"}}
+        stopped = {**container, "State": {**container["State"], "Running": False,
+                                          "ExitCode": 0, "OOMKilled": False}}
+        def run(command, **kwargs):
+            events.append(command[1])
+            return subprocess.CompletedProcess(command, 0, "All dimensions are saved", "")
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(SMOKE, "inspect_container", side_effect=[container, stopped]), \
+                patch.object(SMOKE, "run", side_effect=run):
+            SMOKE.stop_owned("id", "test", "minecraft-server", Path(folder), require_saved=True)
+        self.assertLess(events.index("expect-exit"), events.index("stop"))
+        self.assertLess(events.index("stop"), events.index("detach"))
+
+    def test_blocking_command_timeout_and_abort_are_bounded(self):
+        with self.assertRaisesRegex(SMOKE.SmokeFailure, "timed out"):
+            SMOKE.run([sys.executable, "-c", "import time; time.sleep(30)"], timeout=0.05)
+        SMOKE.ABORT_REQUESTED = "test abort"
+        with patch.object(SMOKE.subprocess, "Popen") as spawn:
+            with self.assertRaisesRegex(SMOKE.SmokeFailure, "test abort"):
+                SMOKE.run([sys.executable, "-c", "pass"])
+            spawn.assert_not_called()
+
+    def test_only_one_heavy_run_can_own_admission(self):
+        with tempfile.TemporaryDirectory() as folder, patch.object(SMOKE.tempfile, "gettempdir", return_value=folder):
+            descriptor = SMOKE.acquire_test_lock()
+            try:
+                with self.assertRaisesRegex(SMOKE.SmokeFailure, "another heavy"):
+                    SMOKE.acquire_test_lock()
+            finally:
+                os.close(descriptor)
+            os.close(SMOKE.acquire_test_lock())
+
+    def exercise_main(self, folder, *, cleanup_errors=(), stop_failure=None, fresh=True):
+        args = SimpleNamespace(timeout=10, quest_runtime_output=None, restart=False,
+                               fresh_volume=fresh, destroy_fresh_volume=fresh, readiness_only=False,
+                               container_memory_gib=18, minimum_available_gib=29,
+                               minimum_disk_gib=1, evidence_dir=Path(folder)/"evidence",
+                               pack=ROOT/"stacks/1.21.1/pack", server_root=ROOT/"stacks/1.21.1/server")
+        guard = Mock(failure=None)
+        guard.summary.return_value = {"failure": None}
+        if stop_failure:
+            guard.stop.side_effect = lambda: guard.summary.configure_mock(return_value={"failure": stop_failure})
+        calls = []
+        guard.admit.side_effect = lambda: calls.append(["admit"])
+        def run(command, **kwargs):
+            calls.append(command)
+            return subprocess.CompletedProcess(command, 0, folder if "info" in command else "", "")
+        with ExitStack() as stack:
+            for name, value in {
+                "parse_args": Mock(return_value=args), "ResourceGuard": Mock(return_value=guard),
+                "acquire_test_lock": Mock(side_effect=lambda: os.open(os.devnull, os.O_RDWR)),
+                "run": Mock(side_effect=run), "validate_heap_budget": Mock(),
+                "container_id": Mock(return_value="id"), "inspect_container": Mock(return_value={"State":{"Running":True}}),
+                "verify_isolation": Mock(), "wait_for_health": Mock(), "attach_monitor": Mock(),
+                "started_at": Mock(return_value="now"), "current_log": Mock(return_value="server log"),
+                "require_done_marker": Mock(), "audit": Mock(), "rcon_smoke": Mock(),
+                "cleanup_owned": Mock(return_value=list(cleanup_errors)),
+            }.items(): stack.enter_context(patch.object(SMOKE, name, value))
+            result = SMOKE.main()
+        return result, calls, guard, json.loads((args.evidence_dir/"result.json").read_text())
+
+    def test_main_propagates_cleanup_and_late_monitor_failure(self):
+        for cleanup, monitor in [(["could not clean"], None), ([], "thread did not stop")]:
+            with tempfile.TemporaryDirectory() as folder:
+                result, _, _, evidence = self.exercise_main(folder, cleanup_errors=cleanup, stop_failure=monitor)
+            self.assertEqual(result, 1)
+            self.assertFalse(evidence["passed"])
+
+    def test_fresh_launch_readmits_after_creation(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, calls, guard, evidence = self.exercise_main(folder)
+        self.assertEqual(result, 0)
+        self.assertTrue(evidence["passed"])
+        self.assertTrue(any("create" in c for c in calls))
+        guard.admit.assert_called_once()
+        admission = calls.index(["admit"])
+        creation = next(i for i, c in enumerate(calls) if "create" in c)
+        startup = next(i for i, c in enumerate(calls) if c[-2:] == ["start", "minecraft-server"])
+        self.assertLess(creation, admission)
+        self.assertLess(admission, startup)
+
+    def test_existing_deployment_inspection_does_not_start_or_stop(self):
+        with tempfile.TemporaryDirectory() as folder:
+            result, calls, _, evidence = self.exercise_main(folder, fresh=False)
+        self.assertEqual(result, 0)
+        self.assertTrue(evidence["passed"])
+        self.assertFalse(any(word in c for c in calls for word in ("start", "stop", "up", "down", "create")))
 
 
 class SoakToolingTest(unittest.TestCase):

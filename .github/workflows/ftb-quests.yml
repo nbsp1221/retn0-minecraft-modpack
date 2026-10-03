@@ -36,7 +36,7 @@ jobs:
           uv run python tests/ftb-quests/test_quest_tool.py
           uv run python tests/quest-design/test_validate_design.py
           uv run python tests/modpack-visual-assets/test_visual_asset_tool.py
-          uv run python tests/test_validate_content.py
+          uv run python -m unittest discover -s tests -p 'test_*.py'
 
       - name: Check whitespace
         run: git diff --check
