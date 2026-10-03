@@ -33,6 +33,10 @@ def load_script(name: str, filename: str):
 
 SMOKE = load_script("server_smoke_test", "server-smoke-test.py")
 SOAK = load_script("server_soak_test", "server-soak-test.py")
+STOP_RECORD = "[12:00:00] [Server thread/INFO] [minecraft/MinecraftServer]: Stopping server\n"
+SAVED_RECORD = "[12:00:01] [Server thread/INFO] [minecraft/MinecraftServer]: ThreadedAnvilChunkStorage: All dimensions are saved\n"
+CLEAN_SHUTDOWN = STOP_RECORD + SAVED_RECORD
+LAG_RECORD = "[11:59:59] [Server thread/WARN] [minecraft/MinecraftServer]: Can't keep up! Is the server overloaded? Running 2905ms or 58 ticks behind\n"
 
 
 class SmokeToolingTest(unittest.TestCase):
@@ -45,14 +49,71 @@ class SmokeToolingTest(unittest.TestCase):
         SMOKE.GUARD, SMOKE.CLEANING_UP, SMOKE.ABORT_REQUESTED = self.saved
 
     def test_clean_shutdown_requires_saved_world_and_normal_exit(self):
-        SMOKE.require_clean_shutdown("All dimensions are saved", "0", "false")
+        SMOKE.require_clean_shutdown(CLEAN_SHUTDOWN, "0", "false")
         for log, code, oom in [
             ("Stopping server", "0", "false"),
-            ("All dimensions are saved", "137", "false"),
-            ("All dimensions are saved", "0", "true"),
+            (CLEAN_SHUTDOWN, "137", "false"),
+            (CLEAN_SHUTDOWN, "0", "true"),
         ]:
             with self.assertRaises(SMOKE.SmokeFailure):
                 SMOKE.require_clean_shutdown(log, code, oom)
+
+    def test_shutdown_audit_is_scoped_and_accepts_transport_decoration(self):
+        decorated = "".join("minecraft-server-1  | \x1b[K\x1b[32m" + line.rstrip("\n") + "\r\n"
+                            for line in CLEAN_SHUTDOWN.splitlines(keepends=True))
+        SMOKE.require_clean_shutdown(LAG_RECORD + decorated, "0", "false")
+
+    def test_shutdown_rejects_missing_ambiguous_malformed_or_quoted_marker(self):
+        for log in (
+            SAVED_RECORD,
+            STOP_RECORD + CLEAN_SHUTDOWN,
+            STOP_RECORD.rstrip("\n"),
+            STOP_RECORD.replace("Stopping server", "Stopping server extra") + SAVED_RECORD,
+            '[12:00:00] [Server thread/INFO] [example/Logger]: quoted "' + STOP_RECORD.rstrip() + '"\n' + SAVED_RECORD,
+            '[12:00:00] [Server thread/INFO] [example/Logger]: quote | ' + STOP_RECORD + SAVED_RECORD,
+            SAVED_RECORD + STOP_RECORD,
+            STOP_RECORD + 'unrelated All dimensions are saved\n',
+        ):
+            with self.subTest(log=log), self.assertRaises(SMOKE.SmokeFailure):
+                SMOKE.require_clean_shutdown(log, "0", "false")
+
+    def test_shutdown_rejects_warnings_and_errors_after_stop(self):
+        for issue in (LAG_RECORD,
+                      '[12:00:01] [Server thread/ERROR] [example/Logger]: save failed\n',
+                      '[12:00:01] [Server thread/WARN] [example/Logger]: stop warning\n'):
+            with self.subTest(issue=issue), self.assertRaisesRegex(SMOKE.SmokeFailure, "shutdown log audit"):
+                SMOKE.require_clean_shutdown(STOP_RECORD + issue + SAVED_RECORD, "0", "false")
+
+    def test_shutdown_audit_failure_stops_both_and_preserves_raw_evidence(self):
+        stopped_services = []
+        bad_log = LAG_RECORD + STOP_RECORD + LAG_RECORD + SAVED_RECORD
+        def inspect(identifier):
+            return {"Config": {"Labels": {"com.docker.compose.project": "test",
+                    "com.docker.compose.service": identifier}},
+                    "State": {"Running": identifier not in stopped_services,
+                              "StartedAt": "2026-10-03T00:00:00Z", "ExitCode": 0,
+                              "OOMKilled": False}}
+        def run(command, **kwargs):
+            output = ""
+            if command[1] == "ps":
+                output = next(value.split("=", 2)[-1] for value in command
+                              if value.startswith("label=com.docker.compose.service=")) + "\n"
+            elif command[1] == "stop":
+                stopped_services.append(command[-1])
+            elif command[1] == "logs":
+                output = bad_log if command[-1] == "minecraft-server" else "pack server stopped\n"
+            elif "down" in command:
+                self.fail("failed shutdown must preserve containers and volumes")
+            return subprocess.CompletedProcess(command, 0, output, "")
+        with tempfile.TemporaryDirectory() as folder, \
+                patch.object(SMOKE, "inspect_container", side_effect=inspect), \
+                patch.object(SMOKE, "run", side_effect=run):
+            errors = SMOKE.cleanup_owned(["docker", "compose"], "test", Path(folder),
+                                         destroy=True, ready=True)
+            self.assertEqual((Path(folder) / "minecraft-server-shutdown.log").read_text(), bad_log)
+        self.assertEqual(stopped_services, ["minecraft-server", "packwiz-server"])
+        self.assertEqual(len(errors), 1)
+        self.assertIn("shutdown log audit failed", errors[0])
 
     def test_compose_args_use_selected_server_root(self):
         selected = (ROOT / "stacks" / "1.16.5" / "server").resolve()
@@ -161,7 +222,7 @@ class SmokeToolingTest(unittest.TestCase):
                                           "ExitCode": 0, "OOMKilled": False}}
         def run(command, **kwargs):
             events.append(command[1])
-            return subprocess.CompletedProcess(command, 0, "All dimensions are saved", "")
+            return subprocess.CompletedProcess(command, 0, CLEAN_SHUTDOWN, "")
         with tempfile.TemporaryDirectory() as folder, \
                 patch.object(SMOKE, "inspect_container", side_effect=[container, stopped]), \
                 patch.object(SMOKE, "run", side_effect=run):

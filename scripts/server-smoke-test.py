@@ -21,6 +21,7 @@ import json
 import math
 import os
 import re
+import runpy
 import shutil
 import signal
 import subprocess
@@ -283,8 +284,33 @@ def require_done_marker(log: str) -> None:
 def require_clean_shutdown(log: str, exit_code: str, oom_killed: str) -> None:
     if exit_code != "0" or oom_killed != "false":
         raise SmokeFailure(f"unclean shutdown: exit={exit_code}, oom={oom_killed}")
-    if "All dimensions are saved" not in log:
+    # Use the audit's classification policy without its startup-only Done gate.
+    # Earlier workload records may have their own scoped performance audit.
+    log_audit = runpy.run_path(str(AUDIT_SCRIPT))
+    lines = log.splitlines(keepends=True)
+    record = r"\[\d{2}:\d{2}:\d{2}(?:\.\d+)?\] \[Server thread/INFO\] \[minecraft/MinecraftServer\]: "
+    normalised = []
+    for raw in lines:
+        text = ANSI_ESCAPE.sub("", raw).strip()
+        # Only a transport prefix, never arbitrary quoted text in a log message.
+        text = re.sub(r"^[A-Za-z0-9][A-Za-z0-9_.-]*\s+\|\s?", "", text)
+        normalised.append(text)
+    markers = [i for i, text in enumerate(normalised)
+               if re.fullmatch(record + r"Stopping server.*", text)]
+    if len(markers) != 1:
+        raise SmokeFailure("shutdown log requires exactly one MinecraftServer Stopping server record")
+    start = markers[0]
+    if (not re.fullmatch(record + "Stopping server", normalised[start])
+            or not lines[start].endswith("\n")):
+        raise SmokeFailure("shutdown log has a malformed Stopping server record")
+    if not any(re.fullmatch(record + "ThreadedAnvilChunkStorage: All dimensions are saved", text)
+               and lines[i].endswith("\n")
+               for i, text in enumerate(normalised) if i > start):
         raise SmokeFailure("shutdown log is missing the all-dimensions-saved marker")
+    findings, _, _ = log_audit["classify"](lines[start:])
+    if findings:
+        log_audit["print_findings"](findings, 5, 50)
+        raise SmokeFailure("server shutdown log audit failed")
     print("shutdown=normal; all dimensions saved")
 
 

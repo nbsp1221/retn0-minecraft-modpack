@@ -4,7 +4,9 @@
 from __future__ import annotations
 
 import argparse
+import hashlib
 import json
+import re
 import sys
 import tomllib
 import zipfile
@@ -127,6 +129,45 @@ def validate_overrides(root: Path, archive: zipfile.ZipFile, errors: list[str]) 
     return count
 
 
+def validate_artifact_hashes(root: Path, archive: zipfile.ZipFile, errors: list[str]) -> None:
+    """Bind named artifacts to pack metadata, including embedded CurseForge JARs."""
+    try:
+        manifest = json.loads(archive.read("modrinth.index.json"))
+    except (KeyError, json.JSONDecodeError) as exc:
+        errors.append(f"invalid manifest for artifact hash verification: {exc}")
+        return
+    entries = {entry.get("path"): entry for entry in manifest.get("files", [])}
+    prefixes = {"both": "overrides", "client": "client-overrides", "server": "server-overrides"}
+    for directory in ARTIFACT_DIRS:
+        for metadata in sorted((root / directory).glob("*.pw.toml")):
+            record = tomllib.loads(metadata.read_text(encoding="utf-8"))
+            artifact = f"{directory}/{record['filename']}"
+            download = record.get("download", {})
+            algorithm = download.get("hash-format")
+            expected = download.get("hash")
+            if algorithm not in {"sha1", "sha256", "sha512", "md5"} or not isinstance(expected, str):
+                errors.append(f"cannot verify artifact hash: {artifact} ({algorithm!r})")
+                continue
+            if not re.fullmatch(r"[0-9a-fA-F]{" + str(hashlib.new(algorithm).digest_size * 2) + "}", expected):
+                errors.append(f"invalid expected artifact hash: {artifact} ({algorithm})")
+                continue
+            if artifact in entries:
+                actual = entries[artifact].get("hashes", {}).get(algorithm)
+                if not isinstance(actual, str) or actual.lower() != expected.lower():
+                    errors.append(f"manifest artifact hash differs from pack: {artifact} ({algorithm})")
+                continue
+            member = f"{prefixes[record['side']]}/{artifact}"
+            try:
+                digest = hashlib.new(algorithm)
+                with archive.open(member) as source:
+                    for chunk in iter(lambda: source.read(1024 * 1024), b""):
+                        digest.update(chunk)
+                if digest.hexdigest() != expected.lower():
+                    errors.append(f"embedded artifact hash differs from pack: {artifact} ({algorithm})")
+            except KeyError:
+                errors.append(f"artifact missing for hash verification: {member}")
+
+
 def main() -> int:
     parser = argparse.ArgumentParser(description=__doc__)
     parser.add_argument("pack", type=pack_root, help="managed pack root")
@@ -143,6 +184,7 @@ def main() -> int:
                 errors.append(f"corrupt archive member: {bad_member}")
             exported = exported_artifacts(args.pack, archive, errors)
             override_count = validate_overrides(args.pack, archive, errors)
+            validate_artifact_hashes(args.pack, archive, errors)
     except (OSError, ValueError, zipfile.BadZipFile, tomllib.TOMLDecodeError) as exc:
         errors.append(str(exc))
         expected = {}

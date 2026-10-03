@@ -23,6 +23,8 @@ python scripts/validate-export.py "$PACK_ROOT" /tmp/modpack.mrpack
 
 The selected pack's `mods/*.pw.toml` files are the source of truth for downloadable artifacts. Do not edit `index.toml` manually.
 
+Export validation checks artifact sides, ordinary override contents and metadata-pinned hashes. Embedded artifact bytes are hashed directly; remote entries must declare the matching metadata hash. This does not download remote entries to prove current availability.
+
 ## Dedicated server
 
 Each operated stack owns an independent Compose application under its `server/` directory. The 1.21.1 deployment remains the active primary server; the 1.16.5 compatibility deployment uses its own project, host port, and generated state. Select sibling pack and server roots explicitly for all operations.
@@ -67,6 +69,8 @@ python scripts/server-smoke-test.py \
 `server-smoke-test.py` rejects pack and server roots from different stacks. Use its isolated `--fresh-volume` mode to verify a clean installation without publishing the stack's host port or modifying its bind-mounted `server/data/`.
 
 Add `--restart` to require a normal shutdown with saved dimensions and a healthy restart using the same data. Run large modded server checks sequentially when the host also runs the development server.
+
+Saved shutdowns also require an unambiguous stop record and a strict audit of the following log segment. A zero exit code does not excuse shutdown warnings. Earlier pre-generation performance records retain their separate policy; the complete raw log is preserved on failure, and cleanup still attempts both owned services.
 
 Restart validation requires `--fresh-volume`. Fresh runs always stop their servers, retain resource/lifecycle evidence under `.cache/server-checks/`, and preserve failed-run volumes for investigation. `--destroy-fresh-volume` removes disposable state only after a successful run and verified final shutdown. Defaults reserve 18 GiB for Minecraft, 512 MiB for pack distribution and require at least 29 GiB of host available memory. A per-user host lock prevents concurrent fresh validations across worktrees.
 
