@@ -2,7 +2,7 @@
 
 ## Current direction and original audit scope
 
-On 2026-10-04 the user explicitly redirected work toward player value and required the goals themselves to be audited before further implementation. The current decomposition and progress baseline are [player-value goals](player-value-goals.md): industrial capability connections, balance and engineering choices, quest quality, and practical playability. The audit tasks below remain historical evidence and supporting work, not an automatic execution queue. New verification work must answer a specific player-facing design or implementation decision.
+On 2026-10-04 the user explicitly redirected work toward player value and required the goals themselves to be audited before further implementation. The current decomposition and progress baseline are [player-value goals](player-value-goals.md): playability through space industry, gameplay-enhancing realism, and quest design quality. General production balance is a serious-obstruction check, not a separate optimization target; quest challenge, workload, and rewards remain core quality concerns. The audit tasks below remain historical evidence and supporting work, not an automatic execution queue. New verification work must answer a specific player-facing design or implementation decision.
 
 The original objective was to resolve the [2026-10-03 audit](project-audit-2026-10-03.md) in coherent implementation-and-review increments. Preserve the approved product contract and protected content. Each increment needs a concrete result, verification of its actual final state and a review of residual risks before the next area is treated as solved.
 
