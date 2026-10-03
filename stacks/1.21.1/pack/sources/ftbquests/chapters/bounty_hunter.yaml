@@ -7,7 +7,7 @@ chapter:
   key: bounty_hunter
   id: 469F9E96108E04E0
   filename: 10_bounty_hunter
-  group: ''
+  group: '2000000000000002'
   order_index: 1
   icon:
     id: minecraft:zombie_head
