@@ -501,3 +501,21 @@ An independent comparison of all 31 tags referenced by the sixteen historical bu
 All **221 root regression tests** pass, including nineteen builder tests and thirteen qualification tests; independent reviews accept their stated scopes. Compose lint and whitespace checks pass. Each complete graph build, overlay, consumer, campaign check and root regression run used the shared validation lock, continuous host monitoring and an 8 GiB address-space cap. Across 58 observations, minimum host available memory was 41.15 GiB, with no pressure warning or monitor failure, one host swap-in page and zero swap-out pages. These are host observations, not measured child cgroup peaks. No Minecraft server/client was launched, all bounded commands ended, and no test Minecraft container remained running. Failed runs and executed source snapshots are preserved.
 
 The user's repeated policy answer confirms the existing contract: player-free chunk-pregeneration lag remains a separate performance result; startup/restart/shutdown and other error criteria are unchanged. Pack content, pack/index hashes and the Stage 17 distribution/lifecycle evidence are unchanged. The next bounded stage is to finish historical state/container applicability, replay the accepted cycle evidence and evaluate relevant bypass candidates against the current graph, followed by targeted gameplay integration and native review. The native profile choice remains pending. The overall goal remains active.
+
+## 황혼의 숲 원본 복원과 UI/UX 판단 교정
+
+2026-10-04 사용자는 황혼의 숲이 이미 UI/UX까지 잘 설계된 기준선이며, 의도적 일렬 배치 자체는 큰 문제가 아니므로 원래 상태를 유지하라고 지시했다. 이에 `c8c626a` 이전의 챕터 SNBT·저작 YAML·설계 YAML을 바이트 단위로 복원하고, 그 커밋에서 바꾼 네 퀘스트의 한국어·영어 설명만 원문으로 되돌렸다. 다른 챕터의 후속 작업은 보존했다. 퀘스트의 병렬 분기를 강제하던 검사 세 개와 해당 거부 테스트를 제거했으며, 원래 순서를 통해 세 보스가 고지대에 선행하는 검사는 유지했다. 원본 문구·진행 순서의 보존은 사용자의 제품 결정이고, 과거에 확인한 모드 내부 해금 조건이 달라졌다는 주장은 아니다.
+
+새 대화 맥락을 상속하지 않은 검토자는 원본·거부안의 SNBT 해시를 기존 비교 캡처의 provenance와 대조하고 소스·화면을 함께 검토했다. 원본의 강점은 다음과 같다.
+
+- 하나로 이어진 보스 동선은 다음 탐험 지점을 찾는 기준축이다. 여러 갈래를 동시에 판단하는 부담보다 순서와 방향을 명확히 하는 역할을 한다.
+- 나가의 갑옷, 리치의 지팡이, 기사 팬텀의 장비, 예티의 갑옷이 해당 보스 가까이에 묶여 있다. 위치와 짧은 연결선이 아이템의 소속을 설명한다.
+- 일반 발견·수집 목표는 중앙에 모으고 긴 의존선을 숨겨 주 동선을 덮지 않는다. 관계가 있다는 사실과 모든 관계를 항상 그려야 한다는 주장은 다르다.
+- 입구의 1.5배 크기, 일반 노드, 마지막 마법 묘목 목표의 3배 크기와 형태 차이가 시작·경유·종착의 위계를 만든다. 모든 도형을 엄격한 유형 범례로 해석하지 않는다.
+- 아이콘과 군집으로 먼저 방향을 읽고 필요한 목표의 제목·상세를 확인하는 정보 단계가 중요하다. HTML의 제목 상시 표시에서 생긴 겹침만으로 원본의 촘촘한 군집을 해체하면 다른 사용 경험을 최적화하게 된다. 이번 검토는 실제 FTB hover 동작을 새로 시험하지 않았다.
+
+거부안은 긴 분기 곡선을 만들었고 리치 주변의 작업 확대에서는 목적지가 화면 밖으로 나갔다. 연결선 교차 감소와 실제 병렬 경로의 표현만으로 원래 탐험 안내보다 좋아졌다고 판단한 것이 잘못이었다. 원본 UI/UX의 장점을 기술 의존성 그래프의 모양과 분리해 보지 못했다. 역할 대응 ATM과 보호 Bounty도 콘텐츠의 관계를 위치·군집·반복 형태로 보여 준다는 공통점이 있다. 실제 재미·초보자 이해도는 별도 플레이 관찰이 필요한 가설이다.
+
+복원 확인은 원본 세 파일의 바이트 일치, 양 언어 설명 복원과 다른 키 보존, 팩·콘텐츠 무결성, 캠페인 경로 회귀 검사 17개 및 lint로 수행했다. 경로 검사 중 이전부터 남은 전력 예열기 테스트가 현재의 첫 실패 지점 대신 과거 프로세서 작업장 메시지를 기대해 실패했으며, 실제로 차단되는 야금 주입기 메시지로 기대값만 교정한 뒤 통과했다. 최초 packwiz 호출의 작업 디렉터리 오류로 비어 있던 인덱스는 팩 디렉터리에서 재생성하고 무결성을 재확인했다. 게임 서버나 네이티브 클라이언트는 새로 실행하지 않았고 이전 배포 파일은 복원 후보로 재사용하지 않는다.
+
+원본 데이터는 사용자가 열람 중인 Quest Workbench에 다시 가져와 반영했고 서비스는 계속 실행한다. 웹 제목 상시 표시는 별도 표시 옵션이며 원본 퀘스트 좌표를 바꾸는 이유로 사용하지 않는다. 독립 근거는 `.cache/twilight-original-ux-review.json`과 그 안의 실제 원본·비교 캡처 경로에 있다. 과거 Stage 17 수용 판정과 G01–G10 완료 기록은 당시 기록으로 보존하되, 이번 사용자 결정을 최신 판정으로 적용한다.

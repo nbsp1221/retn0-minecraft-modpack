@@ -86,7 +86,7 @@ hash = "7005396921c3716605ec6b76d1eef5b7677bf132db9eeb43d2c2789efd38a0ae"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/08_twilight_expedition.snbt"
-hash = "48029d1778d6ea69cfecb4954eed9751476da289e61025764e0be369410a3181"
+hash = "10fe7892bb7b0c5cddd0b1f2fae6c6e0cabdfcef346a3aeb54db635d5f3c71ff"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/09_planetary_logistics.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "00e8f7fc1a0479c7dbacd814ad49724c6b25ac4f31b46f03ff8a99a4e4a2d9c2"
+hash = "8d236d11fcfa12c7845e70f9d40218673e0b302a83accdb659069e4e0bff6985"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "d1a5d460e933c272f6853c7a5765709ccbd2b873dcc32886e091e4022e221ad1"
+hash = "3f8792e3e6b91a6e83ff1f687584fc5e13b46ccede39d68db9c98bb02f2d203d"
 
 [[files]]
 file = "config/moonlight-common.toml"

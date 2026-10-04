@@ -45,7 +45,7 @@ visual_grammar:
     purpose: Follow the dimension's implemented biome and boss locks.
   - key: optional-discovery
     purpose: Expose equipment, maps, tools, food, and collections near the point they become relevant.
-  line_policy: Preserve the protected discovery and collection layout; place the three Lich-unlocked boss routes in separate bands and curve their fan-out and rejoin around those collections.
+  line_policy: Preserve ATM 10 topology and coordinates exactly; omit only unavailable decorative images.
 quests:
 - key: enter_twilight
   title:
@@ -286,8 +286,6 @@ quests:
   prerequisites:
   - defeat_naga
   unlocks:
-  - defeat_knight_phantoms
-  - defeat_alpha_yeti
   - twilight_scepter
   - lifedrain_scepter
   - zombie_scepter
@@ -337,8 +335,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 9.0
-    - -2.0
+    - 8.5
+    - 1.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -353,7 +351,7 @@ quests:
   prerequisites:
   - defeat_minoshroom
   unlocks:
-  - find_giants
+  - defeat_knight_phantoms
   - fiery_armor
   - fiery_tools
   required: true
@@ -369,8 +367,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 12.0
-    - -2.0
+    - 10.0
+    - -0.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -383,7 +381,7 @@ quests:
   player_goal: Acquire twilightforest:knight_phantom_trophy.
   rationale: Represents one implemented step in the dimension's biome and boss progression.
   prerequisites:
-  - defeat_lich
+  - defeat_hydra
   unlocks:
   - defeat_ur_ghast
   - phantom_armor
@@ -402,8 +400,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 9.0
-    - -5.0
+    - 11.5
+    - -2.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -418,7 +416,7 @@ quests:
   prerequisites:
   - defeat_knight_phantoms
   unlocks:
-  - find_giants
+  - defeat_alpha_yeti
   - vanishing_blocks
   - carminite_machines
   required: true
@@ -434,8 +432,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 15.0
-    - -5.0
+    - 14.0
+    - -2.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -448,7 +446,7 @@ quests:
   player_goal: Acquire twilightforest:alpha_yeti_trophy.
   rationale: Represents one implemented step in the dimension's biome and boss progression.
   prerequisites:
-  - defeat_lich
+  - defeat_ur_ghast
   unlocks:
   - defeat_snow_queen
   - yeti_armor
@@ -466,8 +464,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 9.0
-    - -8.0
+    - 16.5
+    - -2.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -498,8 +496,8 @@ quests:
   presentation:
     visual_role: milestone
     position:
-    - 15.0
-    - -8.0
+    - 18.0
+    - -0.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -742,7 +740,7 @@ quests:
     visual_role: teach
     position:
     - 6.0
-    - -2.0
+    - 1.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -863,8 +861,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 11.5
-    - -0.8
+    - 9.0
+    - -0.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -893,8 +891,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 9.0
-    - -6.5
+    - 11.5
+    - -3.5
     shape: diamond
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -924,8 +922,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 8.5
-    - -6.0
+    - 11.0
+    - -3.0
     shape: diamond
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1047,7 +1045,7 @@ quests:
     visual_role: optional
     position:
     - 5.5
-    - -0.9
+    - 0.10000000000000009
     shape: diamond
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1078,7 +1076,7 @@ quests:
     visual_role: optional
     position:
     - 6.5
-    - -0.9
+    - 0.10000000000000009
     shape: diamond
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1108,7 +1106,7 @@ quests:
     visual_role: optional
     position:
     - 6.0
-    - -0.3
+    - -0.5
     shape: diamond
     size: 1.25
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1167,8 +1165,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 9.5
-    - -9.0
+    - 17.0
+    - -3.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1197,8 +1195,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 8.5
-    - -9.0
+    - 16.0
+    - -3.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1227,8 +1225,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 7.5
-    - -1.0
+    - 6.5
+    - 2.0
     shape: hexagon
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1257,8 +1255,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 16.0
-    - -9.0
+    - 19.0
+    - -0.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1287,8 +1285,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 15.0
-    - -9.0
+    - 18.0
+    - -1.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1527,8 +1525,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 7.5
-    - -3.0
+    - 5.5
+    - 2.0
     shape: hexagon
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1588,8 +1586,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 12.5
-    - -0.8
+    - 10.0
+    - -1.5
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1618,8 +1616,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 9.0
-    - -1.0
+    - 8.5
+    - 2.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1649,8 +1647,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 9.5
-    - -6.0
+    - 12.0
+    - -3.0
     shape: diamond
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1679,8 +1677,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 15.5
-    - -6.0
+    - 14.5
+    - -3.0
     shape: rsquare
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1709,8 +1707,8 @@ quests:
   presentation:
     visual_role: optional
     position:
-    - 14.5
-    - -6.0
+    - 13.5
+    - -3.0
     shape: rsquare
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f
@@ -1724,8 +1722,6 @@ quests:
   rationale: Represents one implemented step in the dimension's biome and boss progression.
   prerequisites:
   - defeat_snow_queen
-  - defeat_hydra
-  - defeat_ur_ghast
   unlocks:
   - giant_pickaxe
   required: true
@@ -1742,7 +1738,7 @@ quests:
     visual_role: teach
     position:
     - 19.5
-    - -2.0
+    - 1.0
     shape: chapter-default
     size: 1.0
     benchmark_evidence: ATM 10 twilight_forest.snbt at revision 2aa4377517a1c55b87790566e564ec08e3a8b96f

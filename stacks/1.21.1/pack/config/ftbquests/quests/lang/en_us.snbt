@@ -251,7 +251,7 @@
 	quest.04440BB2EFFD6DD9.quest_desc: ["In the depths of the Labyrinth Swamp is a giant &cMinoshroom&r.\\n\\nOnce defeated, it'll drop &eMeef Stroganoff&r. To unlock the next area, you must eat it."]
 	quest.7026E46FD8B3A81D.title: "&9Hydra Slayer"
 	quest.7026E46FD8B3A81D.quest_subtitle: "The Fiery Swamp"
-	quest.7026E46FD8B3A81D.quest_desc: ["The &9Hydra&r is the infamous multi-headed beast from Greek Mythology.\\n\\nRanged attacks aren't as effective, meaning you'll need to get up close and personal.\\n\\nHydra progression is one of the three branches needed to unlock the Highlands; the Dark Forest branch is available after the Lich."]
+	quest.7026E46FD8B3A81D.quest_desc: ["The &9Hydra&r is the infamous multi-headed beast from Greek Mythology.\\n\\nRanged attacks aren't as effective, meaning you'll need to get up close and personal.\\n\\nOnce defeated, you'll be able to find the next boss in the &2Dark Forest&r."]
 	quest.3DCF26B53AE1EBF6.title: "&2The Dark Forest"
 	quest.3DCF26B53AE1EBF6.quest_subtitle: "The Darkest of Forests"
 	quest.3DCF26B53AE1EBF6.quest_desc: ["Inside the &2Dark Forest&r, you'll find a structure that leads underground.\\n\\nTo enter, you'll need to place one of the boss trophies you've acquired on the nearby pedestal, don't worry about which one you place, you can pick it back up.\\n\\nOn the 3rd layer, you'll find the Knight Phantoms. Defeat these to unlock the next boss."]
@@ -260,9 +260,9 @@
 	quest.688C911ECFB2F134.quest_desc: ["Within the &2Dark Forest&r, you'll find the &8Dark Tower&r.\\n\\nTo enter, look for the reappearing blocks at the base. Find your way through the maze all the way to the final floor to fight the &cUr-Ghast&r.\\n\\nThe &cUr-Ghast&r is recommended to kill with a ranged weapon. There are 4 Ghast traps found on the boss floor, which can be used to damage the &cUr-Ghast&r.\\n\\nThese are charged with &cGhastling&r kills, then activating with Redstone. You don't have to use them, but they can prove useful."]
 	quest.31BB7EB95CE73C1A.title: "To the Snow Biomes!"
 	quest.31BB7EB95CE73C1A.quest_subtitle: "You had Snow idea"
-	quest.31BB7EB95CE73C1A.quest_desc: ["After defeating the &eLich&r, you'll unlock the Snowy Forest biomes.\\n\\nThere are many creatures to fight, but to continue your progression, you'll need to kill the Alpha Yeti.\\n\\nYou can find the Alpha Yeti in a massive Yeti cave. Defeat it to move on."]
+	quest.31BB7EB95CE73C1A.quest_desc: ["After defeating the &cUr-Ghast&r, you'll unlock the Snowy Forest biomes.\\n\\nThere are many creatures to fight, but to continue your progression, you'll need to kill the Alpha Yeti.\\n\\nYou can find the Alpha Yeti in a massive Yeti cave. Defeat it to move on."]
 	quest.6FD41DF7704466A4.title: "&bClear Skies"
-	quest.6FD41DF7704466A4.quest_desc: ["Defeating the Alpha Yeti unlocks the &9Glacier&r biome. Here, you'll find cute little Penguins and the &3Snow Queen&r.\\n\\nAt the top of the &bAurora Palace&r, the &3Snow Queen&r will summon Ice crystals to protect herself.\\n\\nShe'll also slam &3Ice&r down that can destroy the floor and deal massive damage.\\n\\nYou'll only be able to hit her top half, as she's protected by &3Ice&r.\\n\\nThe &2Highlands&r unlock once you have completed the &cHydra&r, &cUr-Ghast&r and &3Snow Queen&r progression branches."]
+	quest.6FD41DF7704466A4.quest_desc: ["Defeating the Alpha Yeti unlocks the &9Glacier&r biome. Here, you'll find cute little Penguins and the &3Snow Queen&r.\\n\\nAt the top of the &bAurora Palace&r, the &3Snow Queen&r will summon Ice crystals to protect herself.\\n\\nShe'll also slam &3Ice&r down that can destroy the floor and deal massive damage.\\n\\nYou'll only be able to hit her top half, as she's protected by &3Ice&r.\\n\\nAfter defeating the &3Snow Queen&r, you'll unlock access to the &2Highlands&r."]
 	quest.5CBA8C89FE717B9C.title: "&6Lamp of Cinders"
 	quest.5CBA8C89FE717B9C.quest_desc: ["With a &8Giant's Pickaxe&r, you'll want to head back to Troll Caves to find &5Giant Obsidian&r.\\n\\nUse the &8Giant's Pickaxe&r to break it, and you'll find some loot. Acquire the &6Lamp of Cinders&r to continue."]
 	quest.20436AFCC7E6855D.title: "&8Giant's Pickaxe"
@@ -357,7 +357,7 @@
 	quest.7B4A687EB505C2FF.quest_desc: ["&cCarminite Builders&r, when powered with a Redstone signal, will generate temporary blocks in the direction the signal came from.\\n\\nThe &cCarminite Reactor&r will convert nearby Obsidian and Netherack into &eFalse Gold&r and &3False Diamond&r. After a short period of time, this will suck up nearby blocks and explode, creating &cCarminite Ghastlings&r around it."]
 	quest.58BD1063A19777DC.title: "Visiting the Giants"
 	quest.58BD1063A19777DC.quest_subtitle: "Where's Jack?"
-	quest.58BD1063A19777DC.quest_desc: ["Complete the Hydra, Ur-Ghast and Snow Queen progression branches to unlock the Highlands. Then explore the Highlands and Troll Caves for Magic Beans and Uberous Soil. Both are needed to reach the Giants. Quest item checks track team possessions; each traveller must also have the required Twilight Forest advancements."]
+	quest.58BD1063A19777DC.quest_desc: ["After the Snow Queen, explore the Highlands and Troll Caves for Magic Beans and Uberous Soil. Both are needed to reach the Giants."]
 	quest.2951B1D7080C5EF9.title: "Every Thorn has its Rose"
 	quest.2951B1D7080C5EF9.quest_desc: ["Using the &6Lamp of Cinders&r, you are able to break the Thorns in the Thornland Biome.\\n\\nGather some &cThorn Roses&r to continue on to the &2Final Plateau&r."]
 	chapter.469F9E96108E04E0.title: "Bounty Hunter"
