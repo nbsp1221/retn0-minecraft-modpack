@@ -20,6 +20,8 @@ Obtain exact mechanics from current pack evidence. Resolve progression or recipe
 
 For substantive content revisions, read [copy-and-localization.md](references/copy-and-localization.md) before choosing how to repair a guidance gap. Missing knowledge does not automatically call for more prose: compare removal, existing UI/in-game help, placement and wording changes. Review the revised player journey against the previous version and role-matched references, including burdens introduced by the repair. Closing the initial findings is not sufficient for acceptance.
 
+For chapter restructuring, use the existing Workbench comparison signals as well as individual metrics. Investigate flagged changes before acceptance: map removed or merged goals to actual player actions, locate those actions in the candidate or later chapters, and verify claimed scope differences against the reference. Give the independent reviewer the signals and evidence, not a presumed justification. Report the triggering numbers, investigated cause, resulting change or evidence-backed reason to retain it, and unresolved uncertainty to the user. A clean geometry result or fewer words does not close a content-compression signal.
+
 ## Available knowledge and tools
 
 Use only the references relevant to the current problem:

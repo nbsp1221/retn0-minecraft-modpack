@@ -57,6 +57,8 @@ Compare chapters on:
 
 Use counts only to locate differences. Never target a benchmark's quest, edge, reward, or branch count as a quality metric.
 
+Run the Workbench comparison report when restructuring a chapter; chapter metrics alone do not emit its contraction/consolidation signals. Compare both the predecessor and role-matched human references. When count/edge reduction and task/copy concentration flag a candidate, trace what happened to the actual learning, supply, choice and operating actions. “A smaller scope” needs a concrete entry/exit and action mapping, including which work is deferred to another chapter; it is not a sufficient explanation on its own. Keep unresolved explanations visible and do not accept the chapter merely because its layout is now orderly. In the result, include the signal, cause investigation and disposition even when the final decision is to retain the difference. Thresholds select questions; changing them or adding filler nodes to silence a signal does not answer those questions.
+
 When a benchmark is marked reviewed, retain enough identity to reproduce the observation: pack, exact artifact or revision, chapter, inspected quest identifiers, transferred pattern, and transfer limits. This is evidence provenance, not a committed copy of the third-party data.
 
 ## Storage policy
