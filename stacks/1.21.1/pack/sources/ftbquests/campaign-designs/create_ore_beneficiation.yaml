@@ -21,7 +21,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: make_andesite_alloy
-  goal: Combine algal brick and andesite into alloy. Shafts, casings and transport fittings will keep coming back for it.
+  goal: Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it.
   purpose: The First Alloy
   prerequisites:
   - algal_brick
@@ -53,7 +53,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: build_encased_fan
-  goal: Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine. Water in front turns its airflow into washing; check the direction before giving only yourself a shower.
+  goal: Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine.
   purpose: Air at Work
   prerequisites:
   - make_andesite_alloy
@@ -78,14 +78,14 @@ quests:
   proof: 'item observation; Confirm: automatically carry the ore line products into storage'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: return_to_foundry
-  goal: Feed a batch through crushing, washing and collection without a hand hammer. Cast the recovered dust in the existing foundry. This turns the mine’s improved yield into usable iron. Replacing molds and casting are still your job.
-  purpose: The Mine Ships Iron
+  goal: Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job.
+  purpose: The Ore Works Delivers
   prerequisites:
   - wash_crushed_ore
   - manual_metallurgy.operate_first_foundry
   optional: false
   proof: 'item observation; Confirm: cast dust from the connected crushing, washing and collection line'
-  reward_role: Modest workshop furnishing or food; no progression skip.
+  reward_role: Lanterns mark the shipping point of the completed ore line.
 - key: improve_crushing_throughput
   goal: If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. The ore products stay the same; compare how well the wheels keep your washing line supplied at your chosen speed and batch size.
   purpose: Crush More
@@ -144,10 +144,10 @@ quests:
   proof: 'item observation; Confirm: automatically fire the blend and collect the bricks'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: alloy_supply
-  goal: Add andesite to your automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
-  purpose: Alloy on Tap
+  goal: Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
+  purpose: The Alloy Workshop Delivers
   prerequisites:
   - brick_supply
   optional: true
   proof: 'item observation; Confirm: use automatically mixed and fired materials as alloy for the next machine'
-  reward_role: Modest workshop furnishing or food; no progression skip.
+  reward_role: A meal marks the first fulfilled workshop order without granting progression materials.

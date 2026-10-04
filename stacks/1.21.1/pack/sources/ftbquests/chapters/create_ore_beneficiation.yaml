@@ -36,7 +36,7 @@ chapter:
       ko_kr: 점토와 켈프
       en_us: Clay and Kelp
     position:
-    - -4
+    - -5
     - -5
     id: 02825EACA86E9160
     dependencies: []
@@ -63,7 +63,7 @@ chapter:
       ko_kr: 먹지 말고 굽기
       en_us: Fire the Blend
     position:
-    - -2
+    - -2.5
     - -5
     id: 56DAA4504B892C8B
     dependencies:
@@ -84,9 +84,17 @@ chapter:
       en_us: The First Alloy
     description:
       ko_kr:
-      - 조류 벽돌과 안산암으로 합금을 만드세요. 축, 케이스, 운송 부품이 모두 이 재료를 다시 찾습니다.
+      - 조류 벽돌과 안산암으로 첫 합금을 만드세요. 축·케이스·운송 부품의 재료이므로 앞으로도 계속 쓰입니다.
+      - ''
+      - 아래 왼쪽에서는 철 원석을 분쇄·세척해 기존 제련소로 보냅니다. 오른쪽에서는 켈프와 점토의 공급을 합쳐, 새 기계에 쓸 벽돌과 합금을 마련합니다.
+      - ''
+      - 먼저 필요한 생산선부터 시작하세요. 물레바퀴와 프레스는 옆에 두고 필요할 때 고르는 보조 설비입니다.
       en_us:
-      - Combine algal brick and andesite into alloy. Shafts, casings and transport fittings will keep coming back for it.
+      - Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it.
+      - ''
+      - Below on the left, crush and wash raw iron for your existing foundry. On the right, combine kelp and clay supplies to make bricks and alloy for new machines.
+      - ''
+      - Start with the supply your factory needs. The nearby water wheel and press are supporting equipment to choose when useful.
     dependencies:
     - quest: algal_brick
     tasks:
@@ -99,11 +107,14 @@ chapter:
         count: 1
     rewards: []
     shape: hexagon
-    size: 1.25
+    size: 1.6
     id: 0B924538B4A521C4
+    subtitle:
+      ko_kr: 손으로 만든 합금이 두 생산선의 시작입니다
+      en_us: A hand-made alloy starts two production lines
   - key: prove_rotational_power
     position:
-    - -2
+    - -1.5
     - -2
     shape: square
     size: 1
@@ -161,14 +172,16 @@ chapter:
     - quest: make_andesite_alloy
     optional: true
     shape: circle
-    size: 0.8
+    size: 0.9
     icon:
       id: create:water_wheel
     rewards: []
+    fields:
+      hide_dependency_lines: true
   - key: mill_raw_ore
     position:
-    - -2
-    - 0
+    - -1.5
+    - 1
     icon:
       id: create:crushed_raw_iron
     title:
@@ -195,7 +208,7 @@ chapter:
     id: 4388F7DB9BD1609B
   - key: build_encased_fan
     position:
-    - 0
+    - 1.5
     - -2
     icon:
       id: create:encased_fan
@@ -204,16 +217,19 @@ chapter:
       en_us: Air at Work
     description:
       ko_kr:
-      - 철판 네 장과 안산암 합금으로 프로펠러를 만들고 케이스·축과 조립하세요. 철판은 망치로 만들어도 됩니다. 팬 앞에 물을 두면 바람이 세척 공정이 됩니다. 플레이어만 씻고 있지는 않은지 방향을 보세요.
+      - 철판 네 장과 안산암 합금으로 프로펠러를 만들고 케이스·축과 조립하세요. 철판은 망치로 만들어도 됩니다.
+      - ''
+      - 회전을 공급한 팬 앞에 물을 두고, 물을 통과한 바람에 분쇄물을 놓으세요. 철 분쇄물뿐 아니라 모래를 점토로 씻는 데도 같은 원리를 씁니다.
+      - ''
+      - 바람의 방향을 확인하세요. 플레이어만 씻고 있다면 공정이 한 칸 어긋난 셈입니다.
       en_us:
-      - Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine. Water in front turns its airflow into washing; check the direction before giving only yourself a shower.
+      - Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine.
+      - ''
+      - Power the fan and place water in front of it. Put material in the airflow after it passes through the water. The same setup washes crushed iron or turns sand into clay.
+      - ''
+      - Check the airflow direction. If only you are getting a shower, the process is a block out of place.
     dependencies:
     - quest: make_andesite_alloy
-      control_points:
-      - - 0
-        - -4
-      - - 0
-        - -3
     tasks:
     - key: create_encased_fan
       type: item
@@ -226,10 +242,13 @@ chapter:
     shape: square
     size: 1
     id: 4D39FA7A15D6A96D
+    subtitle:
+      ko_kr: 물 너머로 바람을 보내는 세척 설비
+      en_us: Send airflow through water to wash materials
   - key: wash_crushed_ore
     position:
-    - -2
-    - 2
+    - -1.5
+    - 3.5
     shape: square
     size: 1
     icon:
@@ -284,35 +303,40 @@ chapter:
       en_us: Into Storage
     position:
     - -4
-    - 2
+    - 3.5
     id: 186004E0425F4299
     dependencies:
     - quest: make_andesite_alloy
-      control_points:
-      - - -7
-        - -3
-      - - -7
-        - 2
     optional: true
     shape: circle
-    size: 0.8
+    size: 0.9
     icon:
       id: create:andesite_funnel
     rewards: []
+    fields:
+      hide_dependency_lines: true
   - key: return_to_foundry
     position:
-    - -2
-    - 4
+    - -1.5
+    - 7.5
     title:
-      ko_kr: 광산의 철 출하
-      en_us: The Mine Ships Iron
+      ko_kr: 선광장 첫 출하
+      en_us: The Ore Works Delivers
     icon:
       id: minecraft:iron_ingot
     description:
       ko_kr:
-      - 원석 한 묶음을 투입해 분쇄·세척·회수가 손망치 없이 이어지게 하세요. 회수한 가루를 기존 제련소에서 주조합니다. 이 연결로 광산의 수율이 실제 철괴가 됩니다. 주형 교체와 주조는 아직 여러분의 일입니다.
+      - 원석 한 묶음을 투입해 분쇄·세척·회수가 손망치 없이 이어지게 하세요. 모인 가루를 기존 제련소에서 주조한 뒤 체크합니다. 주형 교체와 주조는 아직 여러분의 일입니다.
+      - ''
+      - 이제 광산에서 캐 온 철을 더 알뜰하게 쓸 수 있습니다. 첫 시대의 제련소에도 새 일감이 생겼습니다. 보상으로 받은 등불은 이 생산선의 출하장에 달아 보세요.
+      - ''
+      - 가루가 바닥에 남으면 회수를, 맷돌 앞에 원석이 쌓이면 분쇄 속도를 살펴보세요. 다음 장의 제철소가 이 철의 고객입니다.
       en_us:
-      - Feed a batch through crushing, washing and collection without a hand hammer. Cast the recovered dust in the existing foundry. This turns the mine’s improved yield into usable iron. Replacing molds and casting are still your job.
+      - Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job.
+      - ''
+      - Your mined iron now goes further, and the first-era foundry has new work. Hang the reward lanterns at this line’s shipping point.
+      - ''
+      - Dust left on the floor points to collection; ore piling up before the mill points to crushing speed. The next chapter’s steelworks is a customer for this iron.
     tasks:
     - key: minecraft_iron_ingot
       type: item
@@ -327,7 +351,7 @@ chapter:
         ko_kr: '직접 확인: 자동 분쇄·세척·회수한 가루를 주조'
         en_us: 'Confirm: cast dust from the connected crushing, washing and collection line'
     shape: hexagon
-    size: 1.25
+    size: 2.0
     dependencies:
     - quest: wash_crushed_ore
     - quest: manual_metallurgy.operate_first_foundry
@@ -339,11 +363,17 @@ chapter:
           id: minecraft:lantern
           count: 1
         count: 4
+      title:
+        ko_kr: 첫 출하장을 밝힐 등불
+        en_us: Lanterns for the first shipping point
     id: 1AC2B83D2D3E484B
+    subtitle:
+      ko_kr: 분쇄·세척·회수 → 기존 제련소
+      en_us: Crush, wash, collect → the existing foundry
   - key: improve_crushing_throughput
     position:
-    - -4.5
-    - 4
+    - -4
+    - 1
     shape: circle
     icon:
       id: create:crushing_wheel
@@ -367,11 +397,11 @@ chapter:
           id: create:crushing_wheel
           count: 1
     rewards: []
-    size: 0.8
+    size: 0.9
   - key: build_mechanical_press
     position:
-    - -4
-    - 0
+    - -6
+    - -2
     icon:
       id: create:mechanical_press
     title:
@@ -384,11 +414,6 @@ chapter:
       - An IE hammer is enough for a few sheets. For recurring orders, connect a mechanical press to rotation and press iron. Its head costs an iron block; in return, each new sheet stops wearing out your hammer.
     dependencies:
     - quest: make_andesite_alloy
-      control_points:
-      - - -5
-        - -3
-      - - -6
-        - 0
     tasks:
     - key: create_mechanical_press
       type: item
@@ -411,13 +436,15 @@ chapter:
         en_us: 'Confirm: press an iron sheet with rotation'
     rewards: []
     shape: circle
-    size: 0.8
+    size: 0.9
     optional: true
     id: 2049A23E8C5ED2D4
+    fields:
+      hide_dependency_lines: true
   - key: kelp_automation
     position:
-    - 3
-    - -2
+    - 5.5
+    - 1
     title:
       ko_kr: 잠수는 한 번만
       en_us: One Dive Is Enough
@@ -442,14 +469,14 @@ chapter:
         ko_kr: '직접 확인: 재성장한 켈프를 자동 수확·회수해 공급 창고에 모으기'
         en_us: 'Confirm: automatically harvest and collect regrown kelp into the supply store'
     shape: circle
-    size: 0.8
+    size: 0.9
     optional: true
     rewards: []
     dependencies: []
   - key: clay_automation
     position:
-    - 2.5
-    - 0
+    - 3
+    - 1
     title:
       ko_kr: 모래에서 점토로
       en_us: Wash for Clay
@@ -474,7 +501,7 @@ chapter:
         ko_kr: '직접 확인: 창고의 모래를 자동 세척하고 점토 회수'
         en_us: 'Confirm: automatically wash stored sand and collect the clay'
     shape: circle
-    size: 0.8
+    size: 0.9
     optional: true
     rewards: []
     dependencies:
@@ -504,26 +531,23 @@ chapter:
       ko_kr: 대야의 새 일
       en_us: Put the Basin to Work
     position:
-    - 5.5
-    - -2
+    - 8
+    - 1
     id: 3DA1C094A943407B
     dependencies:
     - quest: make_andesite_alloy
-      control_points:
-      - - 5
-        - -5
-      - - 5
-        - -3
     optional: true
     shape: circle
-    size: 0.8
+    size: 0.9
     icon:
       id: create:mechanical_mixer
     rewards: []
+    fields:
+      hide_dependency_lines: true
   - key: blend_automation
     position:
-    - 5
-    - 0
+    - 5.5
+    - 3.5
     title:
       ko_kr: 수확과 세척의 합류
       en_us: Mix the Harvest
@@ -548,7 +572,7 @@ chapter:
         ko_kr: '직접 확인: 켈프·점토를 혼합기로 자동 투입해 혼합물 생산'
         en_us: 'Confirm: automatically feed kelp and clay into the mixer to make blend'
     shape: circle
-    size: 0.8
+    size: 0.9
     optional: true
     dependencies:
     - quest: kelp_automation
@@ -557,8 +581,8 @@ chapter:
     rewards: []
   - key: brick_supply
     position:
-    - 5
-    - 2
+    - 5.5
+    - 5.3
     title:
       ko_kr: 화로 앞의 교대
       en_us: The Firing Shift
@@ -583,27 +607,33 @@ chapter:
         ko_kr: '직접 확인: 혼합물을 자동으로 굽고 벽돌 회수'
         en_us: 'Confirm: automatically fire the blend and collect the bricks'
     shape: circle
-    size: 0.8
+    size: 0.9
     optional: true
     dependencies:
     - quest: blend_automation
     rewards: []
   - key: alloy_supply
     position:
-    - 3
-    - 4
+    - 5.5
+    - 7.5
     title:
-      ko_kr: 다음 기계의 합금
-      en_us: Alloy on Tap
+      ko_kr: 합금 공방의 첫 주문
+      en_us: The Alloy Workshop Delivers
     icon:
       id: create:andesite_alloy
     description:
       ko_kr:
-      - 자동으로 혼합·가열한 벽돌에 안산암을 더해 합금을 만들고 다음 설비에 쓰세요. 예를 들어 합금으로 샤프트를 만들어 프레스 조립에 사용할 수 있습니다. 지금 필요한 다른 설비를 골라도 좋습니다.
-      - 마지막 합금 조합은 당분간 손으로 해도 됩니다. 손조합은 벽돌 2개와 안산암 2개로 합금 2개를, 혼합기는 각각 1개로 합금 2개를 만듭니다. 합금 수요가 늘면 같은 양을 만드는 데 두 재료가 절반씩 드는 혼합기를 활용해 보세요.
+      - 자동으로 혼합·가열한 벽돌에 안산암을 더해 합금을 만들고 다음 설비에 쓰세요. 예를 들어 샤프트를 만들어 프레스 조립에 사용할 수 있습니다. 지금 필요한 다른 설비를 골라도 좋습니다.
+      - ''
+      - 처음 바다에서 구해 오던 재료가 이제 작업장으로 모입니다. 다음 기계를 만들 때마다 켈프 수확과 벽돌 굽기부터 다시 시작하지 않아도 됩니다. 첫 주문을 마쳤다면 잠깐 식사하고 다음 설비를 골라 보세요.
+      - ''
+      - '합금 수요가 늘 때: 손조합은 벽돌 2개와 안산암 2개로 합금 2개를, 혼합기는 각각 1개로 합금 2개를 만듭니다. 마지막 조합은 당분간 손으로 해도 되며, 혼합기를 쓰면 두 재료를 절반씩 아낍니다.'
       en_us:
-      - Add andesite to your automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
-      - The final alloy craft can remain manual for now. Hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. As demand grows, consider mixing the alloy to halve both material inputs.
+      - Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
+      - ''
+      - Materials you once fetched from the sea now arrive at the workshop. Each new machine no longer starts with harvesting kelp and firing bricks by hand. Finish the first order, take a meal break, and choose your next build.
+      - ''
+      - 'When alloy demand grows: hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. The final craft can remain manual for now. Mixing it halves both material inputs.'
     tasks:
     - key: create_andesite_alloy
       type: item
@@ -618,7 +648,7 @@ chapter:
         ko_kr: '직접 확인: 자동 혼합·가열한 재료를 다음 기계의 합금으로 사용'
         en_us: 'Confirm: use automatically mixed and fired materials as alloy for the next machine'
     shape: hexagon
-    size: 1.25
+    size: 2.0
     optional: true
     dependencies:
     - quest: brick_supply
@@ -630,8 +660,44 @@ chapter:
           id: minecraft:cooked_beef
           count: 1
         count: 6
+      title:
+        ko_kr: 첫 주문 뒤의 식사
+        en_us: A meal after the first order
     id: 047DB8DDB1B19FC3
-  images: []
+    subtitle:
+      ko_kr: 자동으로 준비한 재료를 다음 기계로
+      en_us: Turn automatically prepared materials into the next machine
+  images:
+  - key: ore_workshop
+    position:
+    - -4.0
+    - -0.4
+    size:
+    - 6
+    - 0.5
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 광석 → 철 출하
+      en_us: Ore → Iron
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
+  - key: alloy_workshop
+    position:
+    - 5.5
+    - -0.4
+    size:
+    - 6
+    - 0.5
+    image: ftbquests:textures/gui/alert.png
+    title:
+      ko_kr: 켈프·점토 → 합금 보급
+      en_us: Kelp + Clay → Alloy
+    fields:
+      alpha: 0
+      text_on_image: true
+      text_shadow: true
   quest_links: []
 external_quests:
   manual_metallurgy.operate_first_foundry: 6F58464F9B0A4C6D

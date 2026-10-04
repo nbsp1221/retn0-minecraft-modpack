@@ -10,7 +10,7 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -4.0d
+			x: -5.0d
 			y: -5.0d
 			id: "02825EACA86E9160"
 			shape: "square"
@@ -30,7 +30,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
+			x: -2.5d
 			y: -5.0d
 			id: "56DAA4504B892C8B"
 			shape: "square"
@@ -55,7 +55,7 @@
 			y: -5.0d
 			id: "0B924538B4A521C4"
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.6d
 			icon: {
 				id: "create:andesite_alloy"
 			}
@@ -72,7 +72,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
+			x: -1.5d
 			y: -2.0d
 			id: "219E9190C978A3D0"
 			shape: "square"
@@ -108,12 +108,13 @@
 			y: -2.0d
 			id: "0213334B3E84A3EB"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "create:water_wheel"
 			}
 			optional: true
 			dependencies: ["0B924538B4A521C4"]
+			hide_dependency_lines: true
 			tasks: [{
 				id: "2249E3EA5C966A3F"
 				type: "item"
@@ -126,8 +127,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 0.0d
+			x: -1.5d
+			y: 1.0d
 			id: "4388F7DB9BD1609B"
 			shape: "square"
 			size: 1.0d
@@ -147,7 +148,7 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
+			x: 1.5d
 			y: -2.0d
 			id: "4D39FA7A15D6A96D"
 			shape: "square"
@@ -156,14 +157,6 @@
 				id: "create:encased_fan"
 			}
 			dependencies: ["0B924538B4A521C4"]
-			dep_control_pts: {
-				0B924538B4A521C4: [
-					0.0d
-					-4.0d
-					0.0d
-					-3.0d
-				]
-			}
 			tasks: [{
 				id: "68B893E4B407764A"
 				type: "item"
@@ -176,8 +169,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 2.0d
+			x: -1.5d
+			y: 3.5d
 			id: "2EA855BA722DCA65"
 			shape: "square"
 			size: 1.0d
@@ -207,23 +200,16 @@
 		}
 		{
 			x: -4.0d
-			y: 2.0d
+			y: 3.5d
 			id: "186004E0425F4299"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "create:andesite_funnel"
 			}
 			optional: true
 			dependencies: ["0B924538B4A521C4"]
-			dep_control_pts: {
-				0B924538B4A521C4: [
-					-7.0d
-					-3.0d
-					-7.0d
-					2.0d
-				]
-			}
+			hide_dependency_lines: true
 			tasks: [
 				{
 					id: "120F06A8527AF36A"
@@ -242,11 +228,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 4.0d
+			x: -1.5d
+			y: 7.5d
 			id: "1AC2B83D2D3E484B"
 			shape: "hexagon"
-			size: 1.25d
+			size: 2.0d
 			icon: {
 				id: "minecraft:iron_ingot"
 			}
@@ -280,11 +266,11 @@
 			}]
 		}
 		{
-			x: -4.5d
-			y: 4.0d
+			x: -4.0d
+			y: 1.0d
 			id: "2DE20396CE4B36C4"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "create:crushing_wheel"
 			}
@@ -302,24 +288,17 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 0.0d
+			x: -6.0d
+			y: -2.0d
 			id: "2049A23E8C5ED2D4"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "create:mechanical_press"
 			}
 			optional: true
 			dependencies: ["0B924538B4A521C4"]
-			dep_control_pts: {
-				0B924538B4A521C4: [
-					-5.0d
-					-3.0d
-					-6.0d
-					0.0d
-				]
-			}
+			hide_dependency_lines: true
 			tasks: [
 				{
 					id: "7DBF78A5DCB559EF"
@@ -347,11 +326,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: -2.0d
+			x: 5.5d
+			y: 1.0d
 			id: "5B8C432C4BF008F0"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "minecraft:kelp"
 			}
@@ -374,11 +353,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.5d
-			y: 0.0d
+			x: 3.0d
+			y: 1.0d
 			id: "6A1A155EBFBDD05C"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "minecraft:clay_ball"
 			}
@@ -402,24 +381,17 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.5d
-			y: -2.0d
+			x: 8.0d
+			y: 1.0d
 			id: "3DA1C094A943407B"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "create:mechanical_mixer"
 			}
 			optional: true
 			dependencies: ["0B924538B4A521C4"]
-			dep_control_pts: {
-				0B924538B4A521C4: [
-					5.0d
-					-5.0d
-					5.0d
-					-3.0d
-				]
-			}
+			hide_dependency_lines: true
 			tasks: [
 				{
 					id: "7288C4A5A7F1AFFA"
@@ -443,11 +415,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.0d
-			y: 0.0d
+			x: 5.5d
+			y: 3.5d
 			id: "78E865A9EDC9345D"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "architects_palette:algal_blend"
 			}
@@ -475,11 +447,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 5.0d
-			y: 2.0d
+			x: 5.5d
+			y: 5.3d
 			id: "76B897449BDB4D3E"
 			shape: "circle"
-			size: 0.8d
+			size: 0.9d
 			icon: {
 				id: "architects_palette:algal_brick"
 			}
@@ -503,11 +475,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 3.0d
-			y: 4.0d
+			x: 5.5d
+			y: 7.5d
 			id: "047DB8DDB1B19FC3"
 			shape: "hexagon"
-			size: 1.25d
+			size: 2.0d
 			icon: {
 				id: "create:andesite_alloy"
 			}
@@ -537,6 +509,32 @@
 				}
 				count: 6
 			}]
+		}
+	]
+	images: [
+		{
+			x: -4.0d
+			y: -0.4d
+			width: 6.0d
+			height: 0.5d
+			rotation: 0.0d
+			id: "32CC290A1D7623C4"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
+		}
+		{
+			x: 5.5d
+			y: -0.4d
+			width: 6.0d
+			height: 0.5d
+			rotation: 0.0d
+			id: "24BD9F2D6F3E8FA2"
+			image: "ftbquests:textures/gui/alert.png"
+			alpha: 0
+			text_on_image: true
+			text_shadow: true
 		}
 	]
 }
