@@ -6,16 +6,16 @@ locales:
 chapter:
   key: factory_network
   filename: 05b_factory_network
-  group: '2000000000000001'
-  order_index: 6
+  group: '2000000000000003'
+  order_index: 0
   icon:
     id: ae2:pattern_provider
   title:
-    ko_kr: 6 · 주문이 공장을 찾아간다
-    en_us: 6 · Orders Find the Factory
+    ko_kr: 저장과 자동 주문 · AE2
+    en_us: Storage and Autocrafting · AE2
   description:
-    ko_kr: 위쪽에서 저장 방식을 고르고 가운데서 첫 주문을 냅니다. 아래는 제철소·인쇄실을 묶어 강철 케이스를 자동 제작하는 작업입니다.
-    en_us: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing.
+    ko_kr: 흩어진 재고를 한곳에서 찾고, 반복하는 조합과 가공을 주문으로 묶습니다. 저장망부터 시작해 필요한 공정만 연결하세요.
+    en_us: Find scattered stock in one place and turn repeated crafting and processing into orders. Start with storage and connect the processes you need.
   default_quest_shape: square
   quests:
   - key: fluix_crystal
@@ -29,9 +29,11 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 충전된 서투스·네더 석영·레드스톤을 물에서 플루익스로 바꾸세요. 전선과 제작 설비가 이 결정을 함께 씁니다.
+      - 서투스를 충전기에 넣으세요. 충전기 위나 아래에 크랭크를 붙여 우클릭하면 전력망 없이도 충전할 수 있습니다. 같은 면에 FE를 공급해도 됩니다.
+      - 충전된 서투스·네더 석영·레드스톤을 물에 던져 플루익스를 만드세요. 이 결정으로 ME 케이블과 전력 연결을 준비합니다.
       en_us:
-      - Combine charged certus, nether quartz and redstone in water to make fluix. Network wiring and crafting equipment share this crystal.
+      - Put certus quartz in a charger. Attach a crank to its top or bottom and right-click to charge it before you have a power network. You can also supply FE through those faces.
+      - Throw charged certus, nether quartz and redstone into water to make fluix. This crystal starts your ME cabling and power connection.
     title:
       ko_kr: 물속에서 만나는 셋
       en_us: Three in Water
@@ -174,9 +176,11 @@ chapter:
       id: ae2:terminal
     description:
       ko_kr:
-      - 터미널과 전원을 연결하고 저장 버스나 셀로 실제 재고를 넣고 꺼내세요. 어느 저장 방식을 먼저 택해도 됩니다.
+      - 전원이 들어오는 ME 케이블에 터미널을 붙이고 저장소를 연결하세요. 기존 상자에 저장 버스를 붙이거나, 드라이브에 아이템 셀을 넣으면 됩니다. 터미널 자체에는 재고가 보관되지 않습니다.
+      - 터미널에서 물건을 넣고 다시 꺼내 보세요. 화면이 켜져도 물건이 들어가지 않으면 저장소 연결과 빈 공간을 확인합니다. 직접 확인 과제는 이 입출력 시험을 마친 뒤 누르세요.
       en_us:
-      - Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first.
+      - Attach a terminal and storage to powered ME cable. Use a storage bus on an existing chest, or put an item cell in a drive. The terminal itself does not store your stock.
+      - Insert an item through the terminal, then retrieve it. If the screen is on but refuses items, check the storage connection and free space. Tick the confirmation after this input/output test.
     dependencies:
     - quest: fluix
     - quest: network_power
@@ -258,9 +262,11 @@ chapter:
       id: ae2:1k_crafting_storage
     description:
       ko_kr:
-      - 제작 스토리지를 포함한 CPU를 구성하세요. 단순 제작 유닛에는 주문을 담을 저장량이 없습니다. 작은 CPU부터 시작하고 주문 규모를 보고 키우세요.
+      - 1k 제작 스토리지 하나를 ME에 연결하면 작은 CPU로 쓸 수 있습니다. 일반 제작 유닛만으로는 주문을 담을 수 없습니다.
+      - CPU 하나는 한 번에 주문 하나를 맡습니다. 주문이 멈추면 CPU를 우클릭해 기다리는 재료나 결과물을 확인하세요.
       en_us:
-      - Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it.
+      - A single 1k crafting storage connected to ME is a working small CPU. A plain crafting unit cannot hold a job on its own.
+      - Each CPU handles one order at a time. If a job stalls, right-click the CPU to see which ingredients or outputs it is waiting for.
     tasks:
     - key: 1k_crafting_storage
       type: item
@@ -286,9 +292,11 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 패턴 공급기를 만드세요. 옆의 제작기나 외부 기계에 재료를 내보내는 장치입니다. 완성품이 어디로 돌아올지도 함께 정해야 합니다.
+      - 패턴은 공급기에 넣고, 공급기가 재료를 밀어 넣을 기계나 상자를 바로 옆에 두세요. 공급기에서 파이프로 재료를 뽑는 방식은 작동하지 않습니다.
+      - 떨어진 기계에는 옆 상자를 거쳐 운반하세요. 공급기는 한 번분의 재료를 모두 넣을 수 있어야 발송하므로, 입력이 막히면 받는 쪽의 공간과 슬롯을 확인합니다.
       en_us:
-      - Build a pattern provider. It sends ingredients to an adjacent assembler or external machine. Decide where the finished work returns at the same time.
+      - Put patterns in the provider and place a receiving machine or chest directly beside it. The provider pushes ingredients; pipes cannot pull ingredients out of it.
+      - For a distant machine, route ingredients through that adjacent chest. The provider must fit a whole batch at once, so check the receiving inventory and slots if dispatch stalls.
     title:
       ko_kr: 주문서를 건네다
       en_us: Send the Order
@@ -314,9 +322,11 @@ chapter:
       id: ae2:molecular_assembler
     description:
       ko_kr:
-      - 공급기 옆에 분자 조립기를 두고 판자와 상자의 조합 패턴을 넣으세요. 원목 재고로 상자를 만들도록 터미널에서 주문합니다.
+      - 공급기 옆에 분자 조립기를 두고, 판자와 상자의 조합 패턴을 공급기에 넣으세요. 원목 재고로 상자를 만들도록 터미널에서 주문합니다.
+      - 제작 계획에서 판자도 새로 만드는지 확인한 뒤 시작하세요. 상자가 ME로 돌아오면 받아 보고 직접 확인을 누릅니다. 이미 비축한 상자를 꺼내는 것과 구별하는 첫 시험입니다.
       en_us:
-      - Put a molecular assembler beside the provider and encode plank and chest crafting patterns. Request a chest from stored logs through the terminal.
+      - Put a molecular assembler beside the provider and place plank and chest crafting patterns in the provider. Request a chest from stored logs through the terminal.
+      - Check that the crafting plan will also make the planks, then start. Retrieve the returned chest before ticking the confirmation. This first trial tests a new craft rather than a withdrawal of stocked chests.
     dependencies:
     - quest: encode
     - quest: cpu
@@ -394,9 +404,11 @@ chapter:
       id: ae2:import_bus
     description:
       ko_kr:
-      - 프레스 출구를 가져오기 버스나 패턴 공급기의 반환 경로로 ME에 연결하고 강철판을 요청하세요. 같은 판을 손으로 넣어도 CPU는 완료할 수 있으니, 이번 작업에서는 실제 프레스 출하가 자동으로 돌아오는지 확인합니다.
+      - 프레스 출구에서 나온 판을 상자에 모으고 가져오기 버스로 회수하거나, 운반 장치로 패턴 공급기에 넣으세요. 공급기에 넣은 완성품도 ME로 돌아갑니다. 공급기를 가까이 두는 것만으로 출구의 물건을 끌어오지는 않습니다.
+      - 강철판을 요청한 뒤 프레스 출하가 자동으로 돌아와 주문이 끝나는지 확인하세요. 같은 판을 손으로 넣어도 CPU는 완료할 수 있으므로, 이번 시험에서는 도중에 결과물을 보충하지 않습니다.
       en_us:
-      - Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically.
+      - Collect plates from the press output in a chest and recover them with an import bus, or transport them into a pattern provider. Items inserted into a provider return to ME too; a nearby provider does not pull items from the output.
+      - Request a steel plate and confirm that the press output returns automatically and finishes the job. Manually inserting matching plates can also satisfy the CPU, so do not supply outputs by hand during this trial.
     tasks:
     - key: operate
       type: checkmark
@@ -420,9 +432,13 @@ chapter:
         en_us: 'Confirm: complete an automated calculation-processor order through printing and assembly'
     description:
       ko_kr:
-      - CPU와 패턴 공급기를 ME에 연결하세요. 계산 회로 인쇄, 실리콘 인쇄, 프로세서 조립을 각각 처리 패턴으로 만들어 공급기에 넣습니다. 프레스는 기계에 남겨 두세요. 단계마다 입력 슬롯과 자동 반환 경로를 맞춘 뒤 터미널에서 계산 프로세서를 주문하세요.
+      - 처리 패턴 세 장을 만드세요. 서투스 → 계산 회로 인쇄물, 실리콘 → 실리콘 인쇄물, 두 인쇄물 + 레드스톤 → 계산 프로세서입니다. 인쇄용 프레스는 기계에 남기고 패턴 재료에서 빼세요. 마지막 조립기는 프레스 없이 두 인쇄물을 소비합니다.
+      - 처음에는 인쇄 두 대와 조립 한 대로 나누면 경로를 확인하기 쉽습니다. 각 기계 옆 공급기에 해당 패턴을 넣으세요. 면별 분리(Separate Sides)를 끄면 한 면으로 넣은 재료가 알맞은 슬롯에 배분됩니다. 켜 두려면 위·아래·옆 슬롯으로 나누어 공급하세요.
+      - 자동 배출(Auto Export)을 켜서 결과를 옆 공급기로 돌려보내거나, 별도 회수 경로를 연결하세요. 원료 재고에서 계산 프로세서를 주문하고 두 인쇄물의 생산·조립·반환이 손을 대지 않고 끝나는지 확인합니다.
       en_us:
-      - Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal.
+      - 'Encode three processing patterns: certus → printed calculation circuit; silicon → printed silicon; both prints + redstone → calculation processor. Leave printing presses in their machines and out of the patterns. Final assembly consumes both prints and uses no press.'
+      - Two printers and one assembly inscriber make a useful first setup. Put each pattern in its machine’s adjacent provider. Turn Separate Sides off to let inputs from one face reach the correct slots. If you keep it on, route inputs to the top, bottom and side slots.
+      - Enable Auto Export to return results to the adjacent provider, or connect a separate return route. Order a calculation processor from raw stock and confirm that both printing steps, assembly and return finish without manual help.
     title:
       ko_kr: 인쇄실의 주문서
       en_us: Order a Processor
@@ -653,10 +669,18 @@ chapter:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  quest_links: []
+  quest_links:
+  - key: parts_customer
+    quest: digital_chemistry.machine_platform
+    position:
+    - -9
+    - 11
+    shape: hexagon
+    size: 1.1
 external_quests:
   digital_chemistry.calculation_processor: 47F00D8FC6A97A09
   digital_chemistry.engineering_processor: 626F84F86D345A0A
   digital_chemistry.logic_processor: 4A7D89DC41D0DCE0
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
   digital_chemistry.printed_silicon: 7FE544363F6A8170
   steel_and_power.metal_press: 73BC44EABA29047D

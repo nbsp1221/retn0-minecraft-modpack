@@ -1,7 +1,7 @@
 {
 	id: "202CCC8FEBE46D84"
 	group: "2000000000000001"
-	order_index: 9
+	order_index: 7
 	filename: "07_space_expedition"
 	icon: {
 		id: "stellaris:rocket"

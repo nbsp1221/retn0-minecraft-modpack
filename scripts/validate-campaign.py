@@ -54,11 +54,13 @@ def validate_player_routes(authored: dict) -> int:
         return any(result) if mode == "one_completed" else all(result)
 
     cases = [
+        ("steel_and_power.redstone_acid", {"steel_and_power.grid_load", "steel_and_power.wire", "steel_and_power.buffer"}, "prepare storage electrolyte before powered machinery"),
+        ("digital_chemistry.infuser", {"power_grid.power_budget", "steel_and_power.preheater", "power_grid.squeezer", "power_grid.crusher"}, "single-load grid opens infusion without expansion machinery"),
         ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust"}, "raw iron without bronze or hammer"),
         ("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}, "charcoal steel"),
-        ("digital_chemistry.processor_workshop", {"power_grid.preheater", "steel_and_power.improved_steel"}, "processor workshop without furnace upgrades"),
+        ("digital_chemistry.processor_workshop", {"steel_and_power.preheater", "steel_and_power.improved_steel"}, "processor workshop without furnace upgrades"),
         ("digital_chemistry.processor_workshop", {"power_grid.power_budget"}, "first printing before the two-load recovery exercise"),
-        ("digital_chemistry.infuser", {"power_grid.preheater", "steel_and_power.improved_steel"}, "infuser without furnace upgrades"),
+        ("digital_chemistry.infuser", {"steel_and_power.preheater", "steel_and_power.improved_steel"}, "infuser without furnace upgrades"),
         ("space_expedition.airframe", {"nuclear_operations.plutonium", "digital_chemistry.processor_workshop"}, "independent wing production"),
         ("digital_chemistry.machine_platform", {"digital_chemistry.infusion"}, "casing without infused alloy"),
         ("digital_chemistry.advanced_controls", {"digital_chemistry.machine_platform", "digital_chemistry.atomic_alloy", "digital_chemistry.enrichment_savings"}, "direct circuit infusion bootstrap"),
@@ -105,6 +107,9 @@ def validate_player_routes(authored: dict) -> int:
             cases.append((target, exclusions, "choice after " + destination))
     for target, excluded, description in cases:
         assert available(target, excluded), f"blocked legal route: {description}"
+    assert quests["power_grid.power_budget"].get("optional", False), "two-load trial must remain optional"
+    for foundation in ("grid_load", "buffer"):
+        assert not available("digital_chemistry.infuser", {"steel_and_power." + foundation}), f"infusion missing electrical foundation: {foundation}"
     home = quests["planetary_logistics.home"]
     assert home.get("fields", {}).get("dependency_requirement") == "one_completed"
     assert set(parents("planetary_logistics.home")) == set(destinations)
@@ -114,7 +119,7 @@ def validate_player_routes(authored: dict) -> int:
     for boss in ("defeat_hydra", "defeat_ur_ghast", "defeat_snow_queen"):
         assert not available("twilight_expedition.find_giants", {"twilight_expedition." + boss}), f"Highlands missing branch: {boss}"
     assert available("twilight_expedition.find_giants", set()), "Highlands merge is unreachable"
-    return len(cases) + 7
+    return len(cases) + 10
 
 def validate(pack: Path, runtime: Path | None, graph: Path | None, mods: Path | None = None) -> dict:
     sources = pack / "sources/ftbquests"

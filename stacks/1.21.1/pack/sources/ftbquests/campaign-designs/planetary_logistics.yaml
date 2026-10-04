@@ -6,7 +6,7 @@ external_quests:
   space_expedition.rocket: 7BD9E0EEF7834684
 quests:
 - key: moon
-  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine.
+  goal: Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment.
   purpose: 'Moon: A Near Test'
   prerequisites:
   - space_expedition.rocket
@@ -22,7 +22,7 @@ quests:
   proof: dimension observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: venus
-  goal: Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
+  goal: Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth.
   purpose: 'Venus: Storm Samples'
   prerequisites:
   - space_expedition.rocket
@@ -38,7 +38,7 @@ quests:
   proof: dimension observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: desh
-  goal: Mine lunar desh and process it into ingots. A nearby sample can become range for the next flight. Processing does not require a return to Earth.
+  goal: Mine lunar desh and process it into ingots. A nearby sample can become range for the next flight.
   purpose: Lunar Metal
   prerequisites:
   - moon
@@ -78,7 +78,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: venus_materials
-  goal: Process corronium into an ingot as a Venus sample. This pack’s required industrial route has no corronium customer. A sample and supplies for the next departure are enough for a short visit.
+  goal: Process corronium into an ingot as a Venus sample. With a souvenir and supplies for the next departure, you can keep the visit short.
   purpose: A Storm Sample
   prerequisites:
   - venus
@@ -102,7 +102,7 @@ quests:
   proof: 'item observation; Confirm: charge and discharge the T2 bank'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: home
-  goal: Return to Earth from any off-world destination. Replenish the works for another expedition. Other planets and outpost investments remain open without this return.
+  goal: Return to Earth from any off-world destination to replenish the works and prepare another route.
   purpose: Back to Earthworks
   prerequisites:
   - moon
@@ -143,7 +143,7 @@ quests:
   proof: 'item observation; Confirm: refuel the rocket for a next leg at an off-world outpost'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: habitat
-  goal: Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
+  goal: Prepare an enclosed habitat and oxygen distributor. Check that the room has an oxygen supply before marking this task complete.
   purpose: Room to Breathe
   prerequisites:
   - outpost_power

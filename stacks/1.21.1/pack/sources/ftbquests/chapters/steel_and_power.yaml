@@ -11,11 +11,11 @@ chapter:
   icon:
     id: immersiveengineering:component_steel
   title:
-    ko_kr: 3 · 제철소와 조립실
-    en_us: 3 · Steelworks and Assembly
+    ko_kr: 제철과 전기 프레스
+    en_us: Steelworks and the Electric Press
   description:
-    ko_kr: 왼쪽은 강철의 장입·성형·출하, 오른쪽은 황동과 전자관이 만나는 반복 조립입니다.
-    en_us: Steel is charged, formed and shipped on the left. Brass and electron tubes meet in repeat assembly on the right.
+    ko_kr: 강철을 부품으로 만들고, 발전원과 배선을 연결해 프레스의 첫 주문을 처리하세요. 이 공장은 다음 인쇄기와 주입기에도 재료와 전력을 공급합니다.
+    en_us: Make steel components and connect a source and wiring to run the first press order. This workshop supplies materials and power to the printers and infusers that follow.
   default_quest_shape: square
   quests:
   - key: blastbrick
@@ -36,8 +36,8 @@ chapter:
       ko_kr: 고로를 세우다
       en_us: Build the Furnace
     position:
-    - -4
-    - -4
+    - -6
+    - -6
     id: 78125FDC9541509F
     dependencies: []
     shape: square
@@ -47,8 +47,8 @@ chapter:
     rewards: []
   - key: blast_furnace
     position:
-    - -4
-    - -2
+    - -6
+    - -3
     title:
       ko_kr: 철에 탄소를 더하다
       en_us: Carbon Makes Steel
@@ -82,8 +82,8 @@ chapter:
     id: 6FE59791FF428B2B
   - key: coke_oven
     position:
-    - -7
-    - -4
+    - -12
+    - -6
     title:
       ko_kr: 두 가지 출하품
       en_us: Two Products
@@ -110,8 +110,8 @@ chapter:
     id: 052A48487567F8ED
   - key: creosote_workshop
     position:
-    - -7
-    - -2
+    - -12
+    - -3
     title:
       ko_kr: 액체가 목재로
       en_us: Treat the Timber
@@ -142,8 +142,8 @@ chapter:
     optional: true
   - key: slag_exit
     position:
-    - -2
-    - -2
+    - -9
+    - -3
     title:
       ko_kr: 강철 아닌 출구
       en_us: The Slag Outlet
@@ -187,7 +187,7 @@ chapter:
       ko_kr: 강철을 펴다
       en_us: Flatten the Steel
     position:
-    - -4
+    - -6
     - 0
     id: 49C5BB5184E15FA4
     dependencies:
@@ -199,8 +199,8 @@ chapter:
     rewards: []
   - key: steel_components
     position:
-    - -2
-    - 0
+    - -6
+    - 3
     title:
       ko_kr: 반복 주문 부품
       en_us: Parts on Order
@@ -227,8 +227,8 @@ chapter:
     id: 62C00716E2134C02
   - key: metal_press
     position:
-    - -4
-    - 2
+    - -2
+    - 3
     title:
       ko_kr: 전기를 기다리는 프레스
       en_us: A Press Waiting for Power
@@ -236,9 +236,9 @@ chapter:
       id: immersiveengineering:mold_plate
     description:
       ko_kr:
-      - IE 금속 프레스를 세우고 판 금형을 장착하세요. 투입·배출 컨베이어가 움직일 자리도 남겨 둡니다. 기계는 다음 장에서 전력망이 들어오면 첫 주문을 받습니다.
+      - IE 금속 프레스를 세우고 판 금형을 장착하세요. 투입·배출 컨베이어가 움직일 자리도 남겨 둡니다. 기계는 이 장의 발전·배선 작업에서 전력망이 들어오면 첫 주문을 받습니다.
       en_us:
-      - Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter.
+      - Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in this chapter’s source and wiring branch.
     dependencies:
     - quest: steel_components
     tasks:
@@ -258,7 +258,7 @@ chapter:
     id: 73BC44EABA29047D
   - key: improved_steel
     position:
-    - -7
+    - -9
     - 0
     title:
       ko_kr: 고로에 자동 장입
@@ -294,8 +294,8 @@ chapter:
     size: 1
   - key: engineering_block
     position:
-    - -1
-    - 2
+    - -6
+    - 6
     title:
       ko_kr: 화학 공장의 뼈대
       en_us: Heavy Engineering
@@ -319,320 +319,377 @@ chapter:
     dependencies:
     - quest: steel_components
     rewards: []
-  - key: rose_quartz
-    tasks:
-    - key: create_rose_quartz
-      type: item
-      fields:
-        item:
-          id: create:rose_quartz
-          count: 1
-        count: 1
-    description:
-      ko_kr:
-      - 레드스톤과 석영으로 장미 석영을 만드세요. 붉은 빛만으로는 전자관이 되지 않습니다. 다음 작업은 연마입니다.
-      en_us:
-      - Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next.
-    title:
-      ko_kr: 붉게 자란 석영
-      en_us: A Red Crystal
-    position:
-    - 2
-    - -4
-    id: 3B031C21E6AD9A99
-    dependencies: []
-    shape: square
-    size: 1
-    icon:
-      id: create:rose_quartz
-    rewards: []
-  - key: polished_quartz
-    tasks:
-    - key: create_polished_rose_quartz
-      type: item
-      fields:
-        item:
-          id: create:polished_rose_quartz
-          count: 1
-        count: 1
-    description:
-      ko_kr:
-      - 사포로 장미 석영을 연마하세요. 손으로 익힌 이 작업은 나중에 배치기로도 맡길 수 있습니다.
-      en_us:
-      - Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer.
-    title:
-      ko_kr: 거친 면을 깎다
-      en_us: Polish the Quartz
-    position:
-    - 2
-    - -2
-    id: 435BAE011D3B5614
-    dependencies:
-    - quest: rose_quartz
-    shape: square
-    size: 1
-    icon:
-      id: create:polished_rose_quartz
-    rewards: []
-  - key: electron_tubes
-    position:
-    - 2
-    - 0
-    title:
-      ko_kr: 유리 속의 제어
-      en_us: Control in Glass
-    icon:
-      id: create:electron_tube
-    description:
-      ko_kr:
-      - 연마한 석영과 철판으로 전자관을 만드세요. 배치기의 손과 인스크라이버의 인쇄기가 여기서 갈라집니다.
-      en_us:
-      - Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component.
-    tasks:
-    - key: create_electron_tube
-      type: item
-      fields:
-        item:
-          id: create:electron_tube
-          count: 1
-        count: 1
-    shape: square
-    size: 1
-    dependencies:
-    - quest: polished_quartz
-    rewards: []
-    id: 23470AF86D2729A6
-  - key: blaze_burner
-    tasks:
-    - key: create_blaze_burner
-      type: item
-      fields:
-        item:
-          id: create:blaze_burner
-          count: 1
-        count: 1
-    description:
-      ko_kr:
-      - 블레이즈 버너를 준비해 블레이즈를 포획하세요. 황동 혼합에는 가열 상태가 필요합니다. 빈 버너만 대야 아래 두어서는 따뜻한 장식입니다.
-      en_us:
-      - Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration.
-    title:
-      ko_kr: 열을 데려오다
-      en_us: Bring the Heat
+  - key: generate
     position:
     - 6
-    - -4
-    id: 1A6CF54C335FC90A
-    dependencies: []
-    shape: square
-    size: 1
-    icon:
-      id: create:blaze_burner
-    rewards: []
-  - key: heated_brass
-    position:
-    - 6
-    - -2
+    - -6
     title:
-      ko_kr: 구리와 아연
-      en_us: Copper Meets Zinc
+      ko_kr: 축이 아니라 발전기
+      en_us: A Dynamo, Not a Shaft
     icon:
-      id: create:brass_ingot
+      id: immersiveengineering:dynamo
     description:
       ko_kr:
-      - 블레이즈를 담은 버너에 연료를 주고 혼합기에서 구리와 아연을 황동으로 만드세요. 첫 황동은 배치기와 필터로, 다음 묶음은 화학 설비의 케이스로 갑니다. 식비를 주면 열심히 일하는 직원입니다.
+      - 키네틱 다이너모를 먼저 놓고 풍차나 물레바퀴를 붙이세요. Create의 회전축은 받지 않습니다. 다음 선택에서 무엇을 붙이느냐에 따라 전기가 달라집니다.
       en_us:
-      - Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
-    dependencies:
-    - quest: blaze_burner
+      - Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns.
     tasks:
-    - key: create_brass_ingot
+    - key: immersiveengineering_dynamo
       type: item
       fields:
         item:
-          id: create:brass_ingot
+          id: immersiveengineering:dynamo
           count: 1
         count: 1
+      id: 15C67C5220189F38
     rewards: []
-    shape: square
-    size: 1
-    id: 5AD1E265F1000D51
-  - key: deployer
+    shape: circle
+    size: 0.9
+    optional: true
+    id: 7C0EA3857F67DABF
+  - key: wind_source
     position:
     - 4
-    - 0
+    - -3
     title:
-      ko_kr: 빌릴 수 있는 손
-      en_us: A Hired Hand
+      ko_kr: 지붕 위의 바람
+      en_us: Wind Above the Roof
     icon:
-      id: create:deployer
+      id: immersiveengineering:windmill
     description:
       ko_kr:
-      - 배치기를 만들고 손에 재료를 쥐여 주세요. 사람이 하던 적용 작업을 반복합니다. 전자관이 달렸지만 알아서 재료를 고르지는 않습니다.
+      - IE 풍차를 다이너모에 붙이고 날개 앞을 비워 두세요. 값싸고 궂은 날에는 더 잘 돌지만, 빽빽한 지붕은 발전소 자리가 아닙니다.
       en_us:
-      - Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
+      - Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station.
+    dependencies:
+    - quest: generate
     tasks:
-    - key: deployer
+    - key: windmill
       type: item
       fields:
         item:
-          id: create:deployer
+          id: immersiveengineering:windmill
           count: 1
         count: 1
-    shape: square
-    size: 1
-    dependencies:
-    - quest: electron_tubes
-    - quest: heated_brass
-    rewards: []
-  - key: assembly
-    position:
-    - 4
-    - 2
-    title:
-      ko_kr: 다섯 바퀴의 조립
-      en_us: Five Passes
-    icon:
-      id: create:precision_mechanism
-    description:
-      ko_kr:
-      - 금판에 작은 톱니·큰 톱니·철 조각을 순서대로 배치하고 다섯 번 반복하세요. 미완성품은 되돌리고 완성품과 실패 결과는 빼야 합니다.
-      en_us:
-      - Deploy a small cog, large cog and iron nugget onto a gold sheet, repeating the sequence five times. Return unfinished work; remove completed mechanisms and failed results.
-    dependencies:
-    - quest: deployer
-    tasks:
-    - key: create_precision_mechanism
-      type: item
-      fields:
-        item:
-          id: create:precision_mechanism
-          count: 1
-        count: 1
-    - key: operate
+      id: 568D5DFFE063A716
+    - key: turning
       type: checkmark
       title:
-        ko_kr: '직접 확인: 미완성품을 순환시키는 조립선에서 정밀 기계 생산'
-        en_us: 'Confirm: produce a precision mechanism on a line that recirculates unfinished work'
-    rewards:
-    - key: workshop_reward
+        ko_kr: 바람을 받은 풍차가 다이너모를 돌린다
+        en_us: The windmill turns the dynamo in open air
+      id: 71B8D641575D6D4E
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+    id: 37C5ED9D285C3327
+  - key: water_rotor
+    position:
+    - 7
+    - -3
+    title:
+      ko_kr: 강물은 교대가 없다
+      en_us: The River Never Clocks Out
+    icon:
+      id: immersiveengineering:watermill
+    description:
+      ko_kr:
+      - 다이너모를 먼저 놓고 IE 물레바퀴를 붙인 뒤 흐르는 물을 둘러 주세요. 강철이 들지만 첫 전원으로는 한결 꾸준합니다. 공장이 자라면 한 축에 세 개까지 붙일 수 있습니다.
+      en_us:
+      - Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows.
+    dependencies:
+    - quest: generate
+    tasks:
+    - key: immersiveengineering_watermill
       type: item
       fields:
         item:
-          id: minecraft:painting
+          id: immersiveengineering:watermill
+          count: 1
+        count: 1
+      id: 6303701AAD38E5E1
+    - key: turning
+      type: checkmark
+      title:
+        ko_kr: 흐르는 물이 설치한 물레바퀴를 돌린다
+        en_us: Flowing water turns the installed wheel
+      id: 3BEC48D55D7FDBE5
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+    id: 7B4A890FAE138EEC
+  - key: thermoelectric
+    position:
+    - 10
+    - -3
+    title:
+      ko_kr: 뜨거움과 차가움 사이
+      en_us: Between Hot and Cold
+    icon:
+      id: immersiveengineering:thermoelectric_generator
+    description:
+      ko_kr:
+      - 열전 발전기의 한쪽에는 뜨거운 블록이나 유체를, 정확히 맞은편에는 더 차가운 것을 두세요. 날개 없는 작은 전원이지만 실제 온도 차가 필요합니다.
+      en_us:
+      - Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference.
+    tasks:
+    - key: generator
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:thermoelectric_generator
+          count: 1
+        count: 1
+      id: 6FEC1A61D0C98BE4
+    - key: gradient
+      type: checkmark
+      title:
+        ko_kr: 마주 본 열원과 냉원이 전기를 만든다
+        en_us: Opposing hot and cold sides produce power
+      id: 4DFE5FB14C128DC4
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+    id: 6BBAB7D74B12F2CF
+  - key: wire
+    position:
+    - 7
+    - 0
+    title:
+      ko_kr: 전기에 길을 내다
+      en_us: Give Power a Route
+    icon:
+      id: immersiveengineering:connector_lv
+    description:
+      ko_kr:
+      - 고른 전원에서 프레스까지 구리 전선을 거세요. 프레스 쪽 커넥터는 피스톤 위 전력 단자에 붙입니다. 양 끝에는 LV 커넥터를, 꺾이거나 갈라지는 곳에만 릴레이를 씁니다. 커넥터는 전기를 주고받고 릴레이는 선을 이어 줄 뿐입니다.
+      en_us:
+      - Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
+    dependencies:
+    - quest: wind_source
+    - quest: water_rotor
+    - quest: thermoelectric
+    fields:
+      dependency_requirement: one_completed
+    tasks:
+    - key: connectors
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_lv
           count: 1
         count: 2
+      id: 08B5D1D84B174AE3
+    - key: wirecoil
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_copper
+          count: 1
+        count: 1
+      id: 6CB6EF005B57D2C3
+    - key: relay
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_lv_relay
+          count: 1
+        count: 1
+        optional_task: true
+      id: 7A1D02DA72109CDF
+    - key: powered_route
+      type: checkmark
+      title:
+        ko_kr: 선택한 전원과 프레스가 IE 전선으로 이어졌다
+        en_us: The selected source reaches the press through IE wire
+      id: 74F1689F785F1830
+    rewards: []
+    shape: square
+    size: 1
+    id: 096899AA35E29A95
+  - key: grid_load
+    position:
+    - 1
+    - 3
+    title:
+      ko_kr: 전선 끝의 첫 주문
+      en_us: The First Order on the Line
+    icon:
+      id: alltheores:steel_plate
+    description:
+      ko_kr:
+      - 새 전선으로 들어온 전력으로 금속 프레스에 강철을 보내세요. 컨베이어 끝에서 판이 나오면 전원·선로·소비처가 비로소 한 시스템입니다.
+      - 프레스가 멈추면 금형·재료·전력 연결을 먼저 확인하세요. 전력 쪽이 의심된다면 이 장의 전압계 링크로 저장량과 선로 손실을 확인할 수 있습니다.
+      en_us:
+      - Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system.
+      - If the press stalls, first check the mold, material and power connection. If power is the problem, the multimeter link in this chapter explains how to inspect storage and line loss.
+    dependencies:
+    - quest: wire
+    - quest: metal_press
+    tasks:
+    - key: steel_plates
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_plate
+          count: 1
+        count: 4
+      id: 6AE5B21E3AF7396E
+    - key: pressed
+      type: checkmark
+      title:
+        ko_kr: IE 프레스가 전기로 강철판을 찍었다
+        en_us: The powered IE press produced steel plates
+      id: 79FA5413E4465FAF
+    rewards:
+    - key: workshop_lights
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+      id: 15B664EE28580A10
     shape: hexagon
     size: 1.25
-    id: 2B1B04C351D558F8
-  - key: controlled_transfer
-    position:
-    - 7
-    - 0
-    title:
-      ko_kr: 불량품의 출구
-      en_us: The Reject Lane
-    icon:
-      id: create:brass_funnel
-    description:
-      ko_kr:
-      - 황동 깔때기의 필터로 완성 정밀 기계를 출하하고 나머지 결과를 따로 회수하세요. 성공률 80%를 성공률 100%처럼 배관하면 언젠가 멈춥니다.
-      en_us:
-      - Filter completed precision mechanisms with brass funnels and collect other results separately. Plumbing an 80% success recipe as if it were 100% will eventually stop the line.
-    dependencies:
-    - quest: heated_brass
-    tasks:
-    - key: create_brass_funnel
-      type: item
-      fields:
-        item:
-          id: create:brass_funnel
-          count: 1
-        count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 정밀 기계와 실패 결과를 서로 다른 저장고로 분리'
-        en_us: 'Confirm: separate precision mechanisms and failed results into different stores'
-    rewards: []
-    shape: circle
-    size: 0.8
-    optional: true
-    id: 447CA743B970DB65
-  - key: stock_control
-    position:
-    - 7
-    - 2
-    title:
-      ko_kr: 꽉 차면 퇴근
-      en_us: Clock Out When Full
-    icon:
-      id: create:stockpile_switch
-    shape: circle
-    size: 0.8
-    description:
-      ko_kr:
-      - 재고 스위치로 합금이나 기계 부품의 상한·하한을 정하고 클러치를 제어하세요. 출하하면 다시 돌고, 가득 차면 쉬는 공장을 만듭니다.
-      en_us:
-      - Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full.
-    dependencies:
-    - quest: heated_brass
-      control_points:
-      - - 9
-        - -2
-      - - 9
-        - 2
-    tasks:
-    - key: create_stockpile_switch
-      type: item
-      fields:
-        item:
-          id: create:stockpile_switch
-          count: 1
-        count: 1
-    - key: create_clutch
-      type: item
-      fields:
-        item:
-          id: create:clutch
-          count: 1
-        count: 1
-    - key: operate
-      type: checkmark
-      title:
-        ko_kr: '직접 확인: 출하 후 재가동하고 재고 상한에서 정지'
-        en_us: 'Confirm: restart after a shipment and stop at the upper stock limit'
-    rewards: []
-    optional: true
-    id: 1EB7FC5B1BDD25B5
-  - key: speed_control
+    id: 38D11241ABEF85D0
+  - key: redstone_acid
     position:
     - 4
-    - 4
+    - 6
     title:
-      ko_kr: 속도를 맞추다
-      en_us: Set the Pace
+      ko_kr: 전기를 담을 산
+      en_us: Acid for Holding Power
     icon:
-      id: create:rotation_speed_controller
+      id: immersiveengineering:redstone_acid_bucket
     description:
       ko_kr:
-      - 정밀 메커니즘으로 회전 속도 제어기를 만드세요. 공정별 속도를 조정해 느린 구간 앞의 적체를 줄입니다. 속도를 올리기 전에 응력 여유부터 확인하세요.
+      - 레드스톤 가루 네 개와 물 양동이로 레드스톤 산을 만드세요. 평범한 금속 부품을 전력 저장 장치로 바꾸는 전해액입니다.
       en_us:
-      - Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed up.
+      - Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid.
+    dependencies: []
     tasks:
-    - key: rotation_speed_controller
+    - key: acid
       type: item
       fields:
         item:
-          id: create:rotation_speed_controller
+          id: immersiveengineering:redstone_acid_bucket
           count: 1
         count: 1
-    shape: circle
-    size: 0.8
-    optional: true
-    dependencies:
-    - quest: assembly
+      id: 1C80741DB1617B3C
     rewards: []
+    shape: square
+    size: 1
+    id: 2C70F85BF16018A6
+  - key: buffer
+    position:
+    - 1
+    - 6
+    title:
+      ko_kr: 주문 사이를 버티는 전기
+      en_us: Power Between Orders
+    icon:
+      id: immersiveengineering:capacitor_lv
+    description:
+      ko_kr:
+      - 발전기와 공장 사이에 LV 축전기를 두세요. 엔지니어의 망치로 입력 면은 파랑, 출력 면은 주황으로 맞춥니다. 프레스에 주문을 넣어 출력이 이어지는지 확인하세요. 이 배선과 저장 설비를 다음 야금 주입기에도 쓸 수 있습니다. 짧은 피크는 넘겨도 모자란 발전량을 영원히 숨기지는 못합니다.
+      - 저장량이 줄기만 한다면 오른쪽 전압계 링크에서 진단 방법을 확인하세요. 두 번째 기계가 생기면 발전소 확장의 ‘두 설비를 함께 돌리면’에서 동시 부하를 시험할 수 있습니다.
+      en_us:
+      - Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; run a press order to check the output. This wiring and storage can also supply the upcoming metallurgic infuser. Stored charge covers a short surge, not a permanently undersized source.
+      - If storage only falls, open the multimeter link on the right for diagnosis. Once you have a second machine, Two Machines on One Grid in Power Plant Expansion offers a simultaneous-load trial.
+    dependencies:
+    - quest: redstone_acid
+    - quest: grid_load
+    tasks:
+    - key: capacitor
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:capacitor_lv
+          count: 1
+        count: 1
+      id: 69C1A4EAF29ABBEE
+    - key: charging
+      type: checkmark
+      title:
+        ko_kr: 파란 면으로 충전되고 주황 면으로 공장에 공급된다
+        en_us: The blue side charges and the orange side feeds the factory
+      id: 1C17967015111C82
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    id: 041729D691B49CFF
+  - key: preheater
+    position:
+    - -9
+    - 9
+    title:
+      ko_kr: 고로에도 전기가 필요하다
+      en_us: The Furnace Joins the Grid
+    icon:
+      id: immersiveengineering:blastfurnace_preheater
+    description:
+      ko_kr:
+      - 개량 고로에 예열기를 붙여 전력망의 두 번째 소비처로 삼으세요. 이제 전기는 망치질만 대신하는 것이 아니라 강철 생산 속도를 사는 설비가 됩니다.
+      en_us:
+      - Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
+    dependencies:
+    - quest: buffer
+    - quest: improved_steel
+    tasks:
+    - key: immersiveengineering_blastfurnace_preheater
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blastfurnace_preheater
+          count: 1
+        count: 1
+      id: 55219BD2E41FEA1A
+    - key: heating
+      type: checkmark
+      title:
+        ko_kr: 전력 공급 중인 예열기가 개량 고로를 가속한다
+        en_us: The powered preheater accelerates the improved furnace
+      id: 774519A8E811C490
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.9
+    id: 23020D6B5DFA4982
   images: []
-  quest_links: []
-external_quests: {}
+  quest_links:
+  - key: find_meter
+    quest: power_grid.voltmeter
+    position:
+    - 7
+    - 6
+    shape: circle
+    size: 0.8
+  - key: next_printer
+    quest: digital_chemistry.processor_workshop
+    position:
+    - -3
+    - 9
+    shape: circle
+    size: 0.8
+  - key: next_infuser
+    quest: digital_chemistry.infuser
+    position:
+    - 1
+    - 9
+    shape: circle
+    size: 0.8
+  - key: expand_grid
+    quest: power_grid.power_budget
+    position:
+    - 7
+    - 9
+    shape: circle
+    size: 0.8
+external_quests:
+  digital_chemistry.infuser: 5D847EFB88535B54
+  digital_chemistry.processor_workshop: 6AE8C4EDEB92E621
+  power_grid.power_budget: 001583FFFBCFBD45
+  power_grid.voltmeter: 025D182448BAB477

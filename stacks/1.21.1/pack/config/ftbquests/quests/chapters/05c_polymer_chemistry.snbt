@@ -1,7 +1,7 @@
 {
 	id: "234E90676F34978C"
 	group: "2000000000000001"
-	order_index: 7
+	order_index: 5
 	filename: "05c_polymer_chemistry"
 	icon: {
 		id: "mekanism:hdpe_sheet"
@@ -390,4 +390,12 @@
 			rewards: [ ]
 		}
 	]
+	quest_links: [{
+		id: "18F2DB0EF714B476"
+		linked_quest: "32B6B6B50876EC90"
+		x: 9.0d
+		y: -2.0d
+		shape: "circle"
+		size: 0.8d
+	}]
 }

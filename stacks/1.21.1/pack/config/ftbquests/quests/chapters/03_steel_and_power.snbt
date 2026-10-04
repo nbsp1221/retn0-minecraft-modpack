@@ -10,8 +10,8 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -4.0d
-			y: -4.0d
+			x: -6.0d
+			y: -6.0d
 			id: "78125FDC9541509F"
 			shape: "square"
 			size: 1.0d
@@ -30,8 +30,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: -2.0d
+			x: -6.0d
+			y: -3.0d
 			id: "6FE59791FF428B2B"
 			shape: "hexagon"
 			size: 1.25d
@@ -59,8 +59,8 @@
 			}]
 		}
 		{
-			x: -7.0d
-			y: -4.0d
+			x: -12.0d
+			y: -6.0d
 			id: "052A48487567F8ED"
 			shape: "circle"
 			size: 0.8d
@@ -80,8 +80,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -7.0d
-			y: -2.0d
+			x: -12.0d
+			y: -3.0d
 			id: "09FF38F2AA7A5641"
 			shape: "circle"
 			size: 0.8d
@@ -102,8 +102,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: -2.0d
+			x: -9.0d
+			y: -3.0d
 			id: "3A55FE106D221046"
 			shape: "circle"
 			size: 0.8d
@@ -124,7 +124,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
+			x: -6.0d
 			y: 0.0d
 			id: "49C5BB5184E15FA4"
 			shape: "square"
@@ -145,8 +145,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 0.0d
+			x: -6.0d
+			y: 3.0d
 			id: "62C00716E2134C02"
 			shape: "square"
 			size: 1.0d
@@ -166,8 +166,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.0d
-			y: 2.0d
+			x: -2.0d
+			y: 3.0d
 			id: "73BC44EABA29047D"
 			shape: "hexagon"
 			size: 1.25d
@@ -190,7 +190,7 @@
 			rewards: [ ]
 		}
 		{
-			x: -7.0d
+			x: -9.0d
 			y: 0.0d
 			id: "50DE9E20547200E4"
 			shape: "square"
@@ -217,8 +217,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.0d
-			y: 2.0d
+			x: -6.0d
+			y: 6.0d
 			id: "48A76D4680857A60"
 			shape: "square"
 			size: 1.0d
@@ -238,102 +238,20 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -4.0d
-			id: "3B031C21E6AD9A99"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "create:rose_quartz"
-			}
-			tasks: [{
-				id: "0D4AB9533CD554DF"
-				type: "item"
-				item: {
-					id: "create:rose_quartz"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 2.0d
-			y: -2.0d
-			id: "435BAE011D3B5614"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "create:polished_rose_quartz"
-			}
-			dependencies: ["3B031C21E6AD9A99"]
-			tasks: [{
-				id: "59FF5D05C5D38316"
-				type: "item"
-				item: {
-					id: "create:polished_rose_quartz"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 2.0d
-			y: 0.0d
-			id: "23470AF86D2729A6"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "create:electron_tube"
-			}
-			dependencies: ["435BAE011D3B5614"]
-			tasks: [{
-				id: "1FBB8A25A227DB4B"
-				type: "item"
-				item: {
-					id: "create:electron_tube"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
 			x: 6.0d
-			y: -4.0d
-			id: "1A6CF54C335FC90A"
-			shape: "square"
-			size: 1.0d
+			y: -6.0d
+			id: "7C0EA3857F67DABF"
+			shape: "circle"
+			size: 0.9d
 			icon: {
-				id: "create:blaze_burner"
+				id: "immersiveengineering:dynamo"
 			}
+			optional: true
 			tasks: [{
-				id: "0C192399515AD398"
+				id: "15C67C5220189F38"
 				type: "item"
 				item: {
-					id: "create:blaze_burner"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 6.0d
-			y: -2.0d
-			id: "5AD1E265F1000D51"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "create:brass_ingot"
-			}
-			dependencies: ["1A6CF54C335FC90A"]
-			tasks: [{
-				id: "6F8F3EA368EBD82C"
-				type: "item"
-				item: {
-					id: "create:brass_ingot"
+					id: "immersiveengineering:dynamo"
 					count: 1
 				}
 				count: 1L
@@ -342,157 +260,290 @@
 		}
 		{
 			x: 4.0d
-			y: 0.0d
-			id: "0945952E8AFEAE2A"
-			shape: "square"
-			size: 1.0d
+			y: -3.0d
+			id: "37C5ED9D285C3327"
+			shape: "circle"
+			size: 0.9d
 			icon: {
-				id: "create:deployer"
+				id: "immersiveengineering:windmill"
 			}
-			dependencies: [
-				"23470AF86D2729A6"
-				"5AD1E265F1000D51"
-			]
-			tasks: [{
-				id: "1813361E93B814BB"
-				type: "item"
-				item: {
-					id: "create:deployer"
-					count: 1
-				}
-				count: 1L
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 4.0d
-			y: 2.0d
-			id: "2B1B04C351D558F8"
-			shape: "hexagon"
-			size: 1.25d
-			icon: {
-				id: "create:precision_mechanism"
-			}
-			dependencies: ["0945952E8AFEAE2A"]
+			optional: true
+			dependencies: ["7C0EA3857F67DABF"]
 			tasks: [
 				{
-					id: "5B4995E5C4FA094A"
+					id: "568D5DFFE063A716"
 					type: "item"
 					item: {
-						id: "create:precision_mechanism"
+						id: "immersiveengineering:windmill"
 						count: 1
 					}
 					count: 1L
 				}
 				{
-					id: "123C5A66008C176E"
+					id: "71B8D641575D6D4E"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 7.0d
+			y: -3.0d
+			id: "7B4A890FAE138EEC"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:watermill"
+			}
+			optional: true
+			dependencies: ["7C0EA3857F67DABF"]
+			tasks: [
+				{
+					id: "6303701AAD38E5E1"
+					type: "item"
+					item: {
+						id: "immersiveengineering:watermill"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3BEC48D55D7FDBE5"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 10.0d
+			y: -3.0d
+			id: "6BBAB7D74B12F2CF"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:thermoelectric_generator"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "6FEC1A61D0C98BE4"
+					type: "item"
+					item: {
+						id: "immersiveengineering:thermoelectric_generator"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4DFE5FB14C128DC4"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 7.0d
+			y: 0.0d
+			id: "096899AA35E29A95"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:connector_lv"
+			}
+			dependencies: [
+				"37C5ED9D285C3327"
+				"7B4A890FAE138EEC"
+				"6BBAB7D74B12F2CF"
+			]
+			dependency_requirement: "one_completed"
+			tasks: [
+				{
+					id: "08B5D1D84B174AE3"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_lv"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "6CB6EF005B57D2C3"
+					type: "item"
+					item: {
+						id: "immersiveengineering:wirecoil_copper"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "7A1D02DA72109CDF"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_lv_relay"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "74F1689F785F1830"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 3.0d
+			id: "38D11241ABEF85D0"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: [
+				"096899AA35E29A95"
+				"73BC44EABA29047D"
+			]
+			tasks: [
+				{
+					id: "6AE5B21E3AF7396E"
+					type: "item"
+					item: {
+						id: "alltheores:steel_plate"
+						count: 1
+					}
+					count: 4L
+				}
+				{
+					id: "79FA5413E4465FAF"
 					type: "checkmark"
 				}
 			]
 			rewards: [{
-				id: "050A8262EABED1B6"
+				id: "15B664EE28580A10"
 				type: "item"
 				item: {
-					id: "minecraft:painting"
+					id: "minecraft:lantern"
 					count: 1
 				}
-				count: 2
+				count: 4
 			}]
 		}
 		{
-			x: 7.0d
-			y: 0.0d
-			id: "447CA743B970DB65"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "create:brass_funnel"
-			}
-			optional: true
-			dependencies: ["5AD1E265F1000D51"]
-			tasks: [
-				{
-					id: "4C7275BF7CAB09C2"
-					type: "item"
-					item: {
-						id: "create:brass_funnel"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "1432E7816EF19A26"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 7.0d
-			y: 2.0d
-			id: "1EB7FC5B1BDD25B5"
-			shape: "circle"
-			size: 0.8d
-			icon: {
-				id: "create:stockpile_switch"
-			}
-			optional: true
-			dependencies: ["5AD1E265F1000D51"]
-			dep_control_pts: {
-				5AD1E265F1000D51: [
-					9.0d
-					-2.0d
-					9.0d
-					2.0d
-				]
-			}
-			tasks: [
-				{
-					id: "515E18F762F133A9"
-					type: "item"
-					item: {
-						id: "create:stockpile_switch"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "228DCABE8A4F8107"
-					type: "item"
-					item: {
-						id: "create:clutch"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "2E965F096EA08FCE"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
 			x: 4.0d
-			y: 4.0d
-			id: "492F62FAE47AF3C0"
-			shape: "circle"
-			size: 0.8d
+			y: 6.0d
+			id: "2C70F85BF16018A6"
+			shape: "square"
+			size: 1.0d
 			icon: {
-				id: "create:rotation_speed_controller"
+				id: "immersiveengineering:redstone_acid_bucket"
 			}
-			optional: true
-			dependencies: ["2B1B04C351D558F8"]
 			tasks: [{
-				id: "3744CC2A41E09010"
+				id: "1C80741DB1617B3C"
 				type: "item"
 				item: {
-					id: "create:rotation_speed_controller"
+					id: "immersiveengineering:redstone_acid_bucket"
 					count: 1
 				}
 				count: 1L
 			}]
 			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: 6.0d
+			id: "041729D691B49CFF"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			dependencies: [
+				"2C70F85BF16018A6"
+				"38D11241ABEF85D0"
+			]
+			tasks: [
+				{
+					id: "69C1A4EAF29ABBEE"
+					type: "item"
+					item: {
+						id: "immersiveengineering:capacitor_lv"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1C17967015111C82"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -9.0d
+			y: 9.0d
+			id: "23020D6B5DFA4982"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:blastfurnace_preheater"
+			}
+			optional: true
+			dependencies: [
+				"041729D691B49CFF"
+				"50DE9E20547200E4"
+			]
+			tasks: [
+				{
+					id: "55219BD2E41FEA1A"
+					type: "item"
+					item: {
+						id: "immersiveengineering:blastfurnace_preheater"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "774519A8E811C490"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [
+		{
+			id: "603CD5D48C1A682D"
+			linked_quest: "025D182448BAB477"
+			x: 7.0d
+			y: 6.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "368D4B500AF7AB56"
+			linked_quest: "6AE8C4EDEB92E621"
+			x: -3.0d
+			y: 9.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "4DF7E7F0194E5E67"
+			linked_quest: "5D847EFB88535B54"
+			x: 1.0d
+			y: 9.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "606865006C8250F8"
+			linked_quest: "001583FFFBCFBD45"
+			x: 7.0d
+			y: 9.0d
+			shape: "circle"
+			size: 0.8d
 		}
 	]
 }

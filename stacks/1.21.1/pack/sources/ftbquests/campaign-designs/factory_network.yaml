@@ -1,20 +1,21 @@
 schema_version: 1
 chapter: factory_network
-entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing.
+entry: Choose digital storage when scattered inventory becomes a burden; processor production remains in the electronics workshop.
+exit: Use either storage route, then optionally connect crafting and external processing with automatic returns. The integrated steel-casing order is a factory project, not a prerequisite for chemistry or space.
 external_quests:
   digital_chemistry.calculation_processor: 47F00D8FC6A97A09
   digital_chemistry.engineering_processor: 626F84F86D345A0A
   digital_chemistry.logic_processor: 4A7D89DC41D0DCE0
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
   digital_chemistry.printed_silicon: 7FE544363F6A8170
   steel_and_power.metal_press: 73BC44EABA29047D
 quests:
 - key: fluix_crystal
-  goal: Combine charged certus, nether quartz and redstone in water to make fluix. Network wiring and crafting equipment share this crystal.
+  goal: Put certus quartz in a charger. Attach a crank to its top or bottom and right-click to charge it before you have a power network. You can also supply FE through those faces.
   purpose: Three in Water
   prerequisites: []
   optional: false
-  proof: item observation
+  proof: Item possession only; does not detect the described installation or operation.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: fluix
   goal: Make glass cable from fluix. Start with nearby storage and count channels as each device joins.
@@ -48,17 +49,17 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: first_network
-  goal: Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first.
+  goal: Attach a terminal and storage to powered ME cable. Use a storage bus on an existing chest, or put an item cell in a drive. The terminal itself does not store your stock.
   purpose: Which Chest?
   prerequisites:
   - fluix
   - network_power
   - digital_chemistry.logic_processor
   optional: false
-  proof: 'item observation; Confirm: insert and retrieve stock through the terminal'
+  proof: 'item observation; Confirm: insert and retrieve stock through the terminal; player attestation of operation, not automatic observation of production provenance'
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: encode
-  goal: Prepare a pattern encoding terminal and blank patterns. Crafting and processing patterns share a screen but send work to different places.
+  goal: Prepare a pattern encoding terminal and blank patterns. Crafting patterns send work to molecular assemblers; processing patterns send it to external machines.
   purpose: Teach the Recipe
   prerequisites:
   - first_network
@@ -66,31 +67,31 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: cpu
-  goal: Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it.
+  goal: A single 1k crafting storage connected to ME is a working small CPU. A plain crafting unit cannot hold a job on its own.
   purpose: Remember the Order
   prerequisites:
   - digital_chemistry.calculation_processor
   - digital_chemistry.logic_processor
   optional: false
-  proof: item observation
+  proof: Item possession only; does not detect the described installation or operation.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: provider
-  goal: Build a pattern provider. It sends ingredients to an adjacent assembler or external machine. Decide where the finished work returns at the same time.
+  goal: Put patterns in the provider and place a receiving machine or chest directly beside it. The provider pushes ingredients; pipes cannot pull ingredients out of it.
   purpose: Send the Order
   prerequisites:
   - digital_chemistry.engineering_processor
   optional: false
-  proof: item observation
+  proof: Item possession only; does not detect the described installation or operation.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: autocrafting
-  goal: Put a molecular assembler beside the provider and teach chest crafting. Request a chest through a dependency chain from logs to planks to chest.
+  goal: Put a molecular assembler beside the provider and place plank and chest crafting patterns in the provider. Request a chest from stored logs through the terminal.
   purpose: Order a Chest
   prerequisites:
   - encode
   - cpu
   - provider
   optional: true
-  proof: 'item observation; Confirm: receive an automatically crafted chest from stored logs via planks'
+  proof: 'item observation; Confirm: receive an automatically crafted chest from stored logs via planks; player attestation of operation, not automatic observation of production provenance'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: processing_pattern
   goal: Put a steel-ingot-to-plate processing pattern in the press provider. The plate mold is a tool that stays in the machine, not a pattern ingredient.
@@ -103,16 +104,16 @@ quests:
   proof: 'Confirm: install a steel-plate processing pattern in the press provider without listing the mold as an ingredient'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: return_path
-  goal: Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically.
+  goal: Collect plates from the press output in a chest and recover them with an import bus, or transport them into a pattern provider. Items inserted into a provider return to ME too; a nearby provider does not pull items from the output.
   purpose: Return the Work
   prerequisites:
   - processing_pattern
   - cpu
   optional: false
-  proof: 'Confirm: complete a steel-plate request with the press output automatically returned to ME'
+  proof: 'Confirm: complete a steel-plate request with the press output automatically returned to ME; player attestation of operation, not automatic observation of production provenance'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: processor_patterns
-  goal: Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal.
+  goal: 'Encode three processing patterns: certus → printed calculation circuit; silicon → printed silicon; both prints + redstone → calculation processor. Leave printing presses in their machines and out of the patterns. Final assembly consumes both prints and uses no press.'
   purpose: Order a Processor
   prerequisites:
   - encode
@@ -120,7 +121,7 @@ quests:
   - provider
   - digital_chemistry.calculation_processor
   optional: false
-  proof: 'Confirm: complete an automated calculation-processor order through printing and assembly'
+  proof: 'Confirm: complete an automated calculation-processor order through printing and assembly; player attestation of operation, not automatic observation of production provenance'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: order_trial
   goal: Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders.

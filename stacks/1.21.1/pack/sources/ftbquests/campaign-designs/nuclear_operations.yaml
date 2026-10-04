@@ -67,7 +67,7 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: cooling
-  goal: "Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected."
+  goal: Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected.
   purpose: Water Takes the Heat
   prerequisites:
   - reactor_shell
@@ -75,7 +75,7 @@ quests:
   proof: 'item observation; Confirm: connect coolant supply and steam discharge'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: waste_system
-  goal: "Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage."
+  goal: Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
   purpose: Contain the Waste
   prerequisites:
   - reactor_shell
@@ -90,7 +90,7 @@ quests:
   proof: item observation; item observation; item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: scram
-  goal: "Set the logic adapter to 'Activation' with 'Redstone Detection: NORMAL', then connect an external circuit. A signal enables operation; removing it stops the reactor. The default 'Disabled' mode does not provide this control."
+  goal: 'Set the logic adapter to ''Activation'' with ''Redstone Detection: NORMAL'', then connect an external circuit. A signal enables operation; removing it stops the reactor. The default ''Disabled'' mode does not provide this control.'
   purpose: Test the Stop
   prerequisites:
   - cooling
@@ -116,7 +116,7 @@ quests:
   proof: 'item observation; Confirm: process nuclear waste into plutonium'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: plutonium
-  goal: React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. This pellet supplies the rocket nose’s shielded mission power.
+  goal: React plutonium, water and fluorite dust into pellets. Connect the spent-waste outlet too. These pellets are used to build the rocket nose.
   purpose: Mission Power
   prerequisites:
   - waste_separation
@@ -172,7 +172,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: equipment_shop
-  goal: Build a modification station from polonium and HDPE. This is a workshop for fitting equipment and modules you choose to use, not a list of every expensive material.
+  goal: Build a modification station from polonium and HDPE to fit the equipment and modules you choose to use.
   purpose: The Equipment Shop
   prerequisites:
   - polonium
@@ -181,7 +181,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: sulfur_dioxide
-  goal: Oxidize sulfur dust into sulfur dioxide. This optional route expands acid supply; the first hydrofluoric acid can still bootstrap from a direct sulfur feed.
+  goal: Oxidize sulfur dust into sulfur dioxide. When acid demand grows, extend this process into a piped supply.
   purpose: Another Sulfur Route
   prerequisites: []
   optional: true

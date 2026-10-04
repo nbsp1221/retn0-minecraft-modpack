@@ -1,7 +1,7 @@
 {
 	id: "1E558E4FFABBCAB6"
 	group: "2000000000000001"
-	order_index: 8
+	order_index: 6
 	filename: "06_nuclear_operations"
 	icon: {
 		id: "mekanismgenerators:fission_reactor_casing"

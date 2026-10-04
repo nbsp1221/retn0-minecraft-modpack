@@ -7,12 +7,12 @@ chapter:
   key: space_expedition
   filename: 07_space_expedition
   group: '2000000000000001'
-  order_index: 9
+  order_index: 7
   icon:
     id: stellaris:rocket
   title:
-    ko_kr: 9 · 로켓에 모인 공장들
-    en_us: 9 · Factories Meet in a Rocket
+    ko_kr: 로켓 제작과 발사
+    en_us: Rocket Construction and Launch
   description:
     ko_kr: 가운데 기체 주문, 왼쪽 승무원, 오른쪽 연료를 준비합니다. 어느 공장이 먼저 끝나도 부품함에서 기다릴 수 있습니다.
     en_us: Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently.

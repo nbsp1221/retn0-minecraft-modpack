@@ -7,12 +7,12 @@ chapter:
   key: polymer_chemistry
   filename: 05c_polymer_chemistry
   group: '2000000000000001'
-  order_index: 7
+  order_index: 5
   icon:
     id: mekanism:hdpe_sheet
   title:
-    ko_kr: 7 · 두 출구의 화학
-    en_us: 7 · Chemistry with Two Outlets
+    ko_kr: 고분자 생산
+    en_us: Polymer Production
   description:
     ko_kr: 물과 수확물이 만나고, 고체와 기체로 갈라졌다가 플라스틱에서 다시 합류합니다. 출구 하나를 막으면 다른 쪽도 기다립니다.
     en_us: Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait.
@@ -498,7 +498,15 @@ chapter:
       id: mekanism:module_base
     rewards: []
   images: []
-  quest_links: []
+  quest_links:
+  - key: oxygen_ore_customer
+    quest: digital_chemistry.ore_purifier
+    position:
+    - 9
+    - -2
+    shape: circle
+    size: 0.8
 external_quests:
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  digital_chemistry.ore_purifier: 32B6B6B50876EC90

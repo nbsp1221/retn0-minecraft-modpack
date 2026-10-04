@@ -1,0 +1,193 @@
+{
+  "baseline": "pre-project-restructure; preserves existing completed task and claimed reward identities",
+  "quests": [
+    {
+      "before": "power_grid.generate",
+      "after": "steel_and_power.generate",
+      "id": "7C0EA3857F67DABF",
+      "tasks": [
+        "15C67C5220189F38"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.wind_source",
+      "after": "steel_and_power.wind_source",
+      "id": "37C5ED9D285C3327",
+      "tasks": [
+        "568D5DFFE063A716",
+        "71B8D641575D6D4E"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.water_rotor",
+      "after": "steel_and_power.water_rotor",
+      "id": "7B4A890FAE138EEC",
+      "tasks": [
+        "6303701AAD38E5E1",
+        "3BEC48D55D7FDBE5"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.thermoelectric",
+      "after": "steel_and_power.thermoelectric",
+      "id": "6BBAB7D74B12F2CF",
+      "tasks": [
+        "6FEC1A61D0C98BE4",
+        "4DFE5FB14C128DC4"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.wire",
+      "after": "steel_and_power.wire",
+      "id": "096899AA35E29A95",
+      "tasks": [
+        "08B5D1D84B174AE3",
+        "6CB6EF005B57D2C3",
+        "7A1D02DA72109CDF",
+        "74F1689F785F1830"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.grid_load",
+      "after": "steel_and_power.grid_load",
+      "id": "38D11241ABEF85D0",
+      "tasks": [
+        "6AE5B21E3AF7396E",
+        "79FA5413E4465FAF"
+      ],
+      "rewards": [
+        "15B664EE28580A10"
+      ]
+    },
+    {
+      "before": "power_grid.redstone_acid",
+      "after": "steel_and_power.redstone_acid",
+      "id": "2C70F85BF16018A6",
+      "tasks": [
+        "1C80741DB1617B3C"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.buffer",
+      "after": "steel_and_power.buffer",
+      "id": "041729D691B49CFF",
+      "tasks": [
+        "69C1A4EAF29ABBEE",
+        "1C17967015111C82"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "power_grid.preheater",
+      "after": "steel_and_power.preheater",
+      "id": "23020D6B5DFA4982",
+      "tasks": [
+        "55219BD2E41FEA1A",
+        "774519A8E811C490"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.rose_quartz",
+      "after": "digital_chemistry.rose_quartz",
+      "id": "3B031C21E6AD9A99",
+      "tasks": [
+        "0D4AB9533CD554DF"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.polished_quartz",
+      "after": "digital_chemistry.polished_quartz",
+      "id": "435BAE011D3B5614",
+      "tasks": [
+        "59FF5D05C5D38316"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.electron_tubes",
+      "after": "digital_chemistry.electron_tubes",
+      "id": "23470AF86D2729A6",
+      "tasks": [
+        "1FBB8A25A227DB4B"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.blaze_burner",
+      "after": "digital_chemistry.blaze_burner",
+      "id": "1A6CF54C335FC90A",
+      "tasks": [
+        "0C192399515AD398"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.heated_brass",
+      "after": "digital_chemistry.heated_brass",
+      "id": "5AD1E265F1000D51",
+      "tasks": [
+        "6F8F3EA368EBD82C"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.deployer",
+      "after": "digital_chemistry.deployer",
+      "id": "0945952E8AFEAE2A",
+      "tasks": [
+        "1813361E93B814BB"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.assembly",
+      "after": "digital_chemistry.assembly",
+      "id": "2B1B04C351D558F8",
+      "tasks": [
+        "5B4995E5C4FA094A",
+        "123C5A66008C176E"
+      ],
+      "rewards": [
+        "050A8262EABED1B6"
+      ]
+    },
+    {
+      "before": "steel_and_power.controlled_transfer",
+      "after": "digital_chemistry.controlled_transfer",
+      "id": "447CA743B970DB65",
+      "tasks": [
+        "4C7275BF7CAB09C2",
+        "1432E7816EF19A26"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.stock_control",
+      "after": "digital_chemistry.stock_control",
+      "id": "1EB7FC5B1BDD25B5",
+      "tasks": [
+        "515E18F762F133A9",
+        "228DCABE8A4F8107",
+        "2E965F096EA08FCE"
+      ],
+      "rewards": []
+    },
+    {
+      "before": "steel_and_power.speed_control",
+      "after": "digital_chemistry.speed_control",
+      "id": "492F62FAE47AF3C0",
+      "tasks": [
+        "3744CC2A41E09010"
+      ],
+      "rewards": []
+    }
+  ]
+}

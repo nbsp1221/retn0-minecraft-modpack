@@ -75,7 +75,7 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: commission_train
-  goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
+  goal: Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test movement, brakes and couplings before checking this task.
   purpose: Build the Train
   prerequisites:
   - rail_workshop
@@ -91,7 +91,7 @@ quests:
   proof: 'item observation; Confirm: connect both sites with one gauge and test the route with empty stock'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: freight_service
-  goal: Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
+  goal: Carry needed raw materials or building supplies by IR train to the customer’s store and use them in the next build. Expand when another customer needs service; if wagons often arrive empty, adjust the service frequency or load.
   purpose: The First Delivery
   prerequisites:
   - mainline
@@ -100,7 +100,7 @@ quests:
   proof: 'Confirm: use materials delivered by IR train in the next build'
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: return_load
-  goal: 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
+  goal: Use the return leg for needed fuel, by-products or maintenance supplies. Add a return load when it has a receiving store and a customer; an empty return is fine when there is no demand.
   purpose: A Return Load
   prerequisites:
   - commission_train

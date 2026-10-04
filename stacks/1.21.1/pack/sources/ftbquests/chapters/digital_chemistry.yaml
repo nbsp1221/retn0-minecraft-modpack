@@ -7,21 +7,353 @@ chapter:
   key: digital_chemistry
   filename: 05_digital_chemistry
   group: '2000000000000001'
-  order_index: 5
+  order_index: 4
   icon:
     id: ae2:engineering_processor
   title:
-    ko_kr: 5 · 공장이 주문하는 회로
-    en_us: 5 · Circuits the Factory Orders
+    ko_kr: 전자 부품과 기계 케이스
+    en_us: Electronic Parts and Machine Casings
   description:
-    ko_kr: IE 전력망에서 인쇄 회로와 주입 공정이 갈라집니다. 왼쪽 회로 공방과 오른쪽 합금·제어 회로가 새 화학 설비에서 다시 만납니다.
-    en_us: Printed circuits and infusion branch from the IE grid. The circuit workshop on the left and alloy-control line on the right meet again in new chemical machinery.
+    ko_kr: 인쇄기는 프로세서를, 주입기는 합금과 제어 회로를 만듭니다. 필요한 기계의 주문부터 시작하세요. 정밀 조립은 회전 속도를 제어하는 별도 작업입니다.
+    en_us: The printers make processors; the infusers make alloys and control circuits. Start with the parts your next machine needs. Precision assembly is a separate project for controlling rotational speed.
   default_quest_shape: square
   quests:
+  - key: rose_quartz
+    tasks:
+    - key: create_rose_quartz
+      type: item
+      fields:
+        item:
+          id: create:rose_quartz
+          count: 1
+        count: 1
+      id: 0D4AB9533CD554DF
+    description:
+      ko_kr:
+      - 레드스톤과 석영으로 장미 석영을 만드세요. 붉은 빛만으로는 전자관이 되지 않습니다. 다음 작업은 연마입니다.
+      en_us:
+      - Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next.
+    title:
+      ko_kr: 붉게 자란 석영
+      en_us: A Red Crystal
+    position:
+    - -9
+    - -9
+    id: 3B031C21E6AD9A99
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: create:rose_quartz
+    rewards: []
+  - key: polished_quartz
+    tasks:
+    - key: create_polished_rose_quartz
+      type: item
+      fields:
+        item:
+          id: create:polished_rose_quartz
+          count: 1
+        count: 1
+      id: 59FF5D05C5D38316
+    description:
+      ko_kr:
+      - 사포로 장미 석영을 연마하세요. 손으로 익힌 이 작업은 나중에 배치기로도 맡길 수 있습니다.
+      en_us:
+      - Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer.
+    title:
+      ko_kr: 거친 면을 깎다
+      en_us: Polish the Quartz
+    position:
+    - -9
+    - -6
+    id: 435BAE011D3B5614
+    dependencies:
+    - quest: rose_quartz
+    shape: square
+    size: 1
+    icon:
+      id: create:polished_rose_quartz
+    rewards: []
+  - key: electron_tubes
+    position:
+    - -9
+    - -3
+    title:
+      ko_kr: 유리 속의 제어
+      en_us: Control in Glass
+    icon:
+      id: create:electron_tube
+    description:
+      ko_kr:
+      - 연마한 석영과 철판으로 전자관을 만드세요. 배치기의 손과 인스크라이버의 인쇄기가 여기서 갈라집니다.
+      en_us:
+      - Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component.
+    tasks:
+    - key: create_electron_tube
+      type: item
+      fields:
+        item:
+          id: create:electron_tube
+          count: 1
+        count: 1
+      id: 1FBB8A25A227DB4B
+    shape: square
+    size: 1
+    dependencies:
+    - quest: polished_quartz
+    rewards: []
+    id: 23470AF86D2729A6
+  - key: blaze_burner
+    tasks:
+    - key: create_blaze_burner
+      type: item
+      fields:
+        item:
+          id: create:blaze_burner
+          count: 1
+        count: 1
+      id: 0C192399515AD398
+    description:
+      ko_kr:
+      - 블레이즈 버너를 준비해 블레이즈를 포획하세요. 황동 혼합에는 가열 상태가 필요합니다. 빈 버너만 대야 아래 두어서는 따뜻한 장식입니다.
+      en_us:
+      - Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration.
+    title:
+      ko_kr: 열을 데려오다
+      en_us: Bring the Heat
+    position:
+    - 3
+    - -9
+    id: 1A6CF54C335FC90A
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: create:blaze_burner
+    rewards: []
+  - key: heated_brass
+    position:
+    - 3
+    - -6
+    title:
+      ko_kr: 구리와 아연
+      en_us: Copper Meets Zinc
+    icon:
+      id: create:brass_ingot
+    description:
+      ko_kr:
+      - 블레이즈를 담은 버너에 연료를 주고 혼합기에서 구리와 아연을 황동으로 만드세요. 첫 황동은 배치기와 필터로, 다음 묶음은 화학 설비의 케이스로 갑니다. 식비를 주면 열심히 일하는 직원입니다.
+      en_us:
+      - Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
+    dependencies:
+    - quest: blaze_burner
+    tasks:
+    - key: create_brass_ingot
+      type: item
+      fields:
+        item:
+          id: create:brass_ingot
+          count: 1
+        count: 1
+      id: 6F8F3EA368EBD82C
+    rewards: []
+    shape: square
+    size: 1
+    id: 5AD1E265F1000D51
+  - key: deployer
+    position:
+    - 12
+    - -3
+    title:
+      ko_kr: 빌릴 수 있는 손
+      en_us: A Hired Hand
+    icon:
+      id: create:deployer
+    description:
+      ko_kr:
+      - 배치기를 만들고 손에 재료를 쥐여 주세요. 사람이 하던 적용 작업을 반복합니다. 전자관이 달렸지만 알아서 재료를 고르지는 않습니다.
+      en_us:
+      - Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
+    tasks:
+    - key: deployer
+      type: item
+      fields:
+        item:
+          id: create:deployer
+          count: 1
+        count: 1
+      id: 1813361E93B814BB
+    shape: square
+    size: 1
+    dependencies:
+    - quest: electron_tubes
+    - quest: heated_brass
+    rewards: []
+    optional: true
+    id: 0945952E8AFEAE2A
+  - key: assembly
+    position:
+    - 12
+    - 0
+    title:
+      ko_kr: 다섯 바퀴의 조립
+      en_us: Five Passes
+    icon:
+      id: create:precision_mechanism
+    description:
+      ko_kr:
+      - 금판에 작은 톱니바퀴 → 큰 톱니바퀴 → 철 조각을 순서대로 배치하고, 이 순서를 다섯 번 반복해 정밀 기계를 만드세요. 각 재료를 맡은 디플로이어에 회전력을 공급하고 재료를 채워 두세요.
+      - 세 작업을 마친 미완성 정밀 기계만 첫 디플로이어 앞으로 돌려보내면 같은 설비를 다섯 번 쓸 수 있습니다. 반환 경로의 황동 깔때기에 미완성품을 필터로 지정하세요. 필터 아이템을 쓴다면 ‘상세정보 무시’를 선택해 조립 진행도가 달라도 통과시키세요. 완성품과 실패 결과는 순환 밖으로 회수합니다.
+      en_us:
+      - Deploy a small cogwheel, large cogwheel and iron nugget onto a gold sheet in that order, then repeat the sequence five times to make a precision mechanism. Power each deployer and keep it supplied with its assigned ingredient.
+      - Return only incomplete precision mechanisms from the third operation to the first deployer to reuse the same equipment for all five passes. Set an incomplete mechanism as the brass funnel filter on the return route. If you use a Filter item, select Ignore Data so different assembly progress still matches. Collect finished mechanisms and failed results outside the loop.
+    dependencies:
+    - quest: deployer
+    tasks:
+    - key: create_precision_mechanism
+      type: item
+      fields:
+        item:
+          id: create:precision_mechanism
+          count: 1
+        count: 1
+      id: 5B4995E5C4FA094A
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 미완성품을 순환시키는 조립선에서 정밀 기계 생산'
+        en_us: 'Confirm: produce a precision mechanism on a line that recirculates unfinished work'
+      id: 123C5A66008C176E
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:painting
+          count: 1
+        count: 2
+      id: 050A8262EABED1B6
+    shape: hexagon
+    size: 1.25
+    id: 2B1B04C351D558F8
+    optional: true
+  - key: controlled_transfer
+    position:
+    - 15
+    - 0
+    title:
+      ko_kr: 불량품의 출구
+      en_us: The Reject Lane
+    icon:
+      id: create:brass_funnel
+    description:
+      ko_kr:
+      - 황동 깔때기의 필터 칸에 정밀 기계를 지정해 완성품을 출하하고, 실패 결과는 다른 저장고로 회수하세요. 미완성품은 앞서 만든 반환 경로로 보냅니다.
+      - 예를 들어 결과를 받는 상자에서 미완성품과 정밀 기계를 각각 필터링해 꺼내고, 세 번째 출구에는 둘을 제외하는 거부 목록 필터를 쓰면 실패 결과만 빠집니다. 거부 목록은 ‘상세정보 무시’로 설정하세요. 실패 결과에는 금판도 있으므로 새 재료와 섞기 전에 분리하는 편이 좋습니다.
+      en_us:
+      - Set a precision mechanism in a brass funnel’s filter slot to send finished products to storage, and collect failed results in a separate store. Send incomplete mechanisms back through your return route.
+      - For example, collect the results in a chest and use separate filtered exits for incomplete and finished mechanisms. A third exit with a Deny-List filter excluding both will take only failed results. Set that filter to Ignore Data. Failed results can include gold sheets, so separate them before they mix with fresh inputs.
+    dependencies:
+    - quest: heated_brass
+    tasks:
+    - key: create_brass_funnel
+      type: item
+      fields:
+        item:
+          id: create:brass_funnel
+          count: 1
+        count: 1
+      id: 4C7275BF7CAB09C2
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 정밀 기계와 실패 결과를 서로 다른 저장고로 분리'
+        en_us: 'Confirm: separate precision mechanisms and failed results into different stores'
+      id: 1432E7816EF19A26
+    rewards: []
+    shape: circle
+    size: 0.8
+    optional: true
+    id: 447CA743B970DB65
+  - key: stock_control
+    position:
+    - 15
+    - -6
+    title:
+      ko_kr: 꽉 차면 퇴근
+      en_us: Clock Out When Full
+    icon:
+      id: create:stockpile_switch
+    shape: circle
+    size: 0.8
+    description:
+      ko_kr:
+      - 재고 스위치로 합금이나 기계 부품의 상한·하한을 정하고 클러치를 제어하세요. 출하하면 다시 돌고, 가득 차면 쉬는 공장을 만듭니다.
+      en_us:
+      - Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full.
+    dependencies:
+    - quest: heated_brass
+    tasks:
+    - key: create_stockpile_switch
+      type: item
+      fields:
+        item:
+          id: create:stockpile_switch
+          count: 1
+        count: 1
+      id: 515E18F762F133A9
+    - key: create_clutch
+      type: item
+      fields:
+        item:
+          id: create:clutch
+          count: 1
+        count: 1
+      id: 228DCABE8A4F8107
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 출하 후 재가동하고 재고 상한에서 정지'
+        en_us: 'Confirm: restart after a shipment and stop at the upper stock limit'
+      id: 2E965F096EA08FCE
+    rewards: []
+    optional: true
+    id: 1EB7FC5B1BDD25B5
+  - key: speed_control
+    position:
+    - 12
+    - 3
+    title:
+      ko_kr: 속도를 맞추다
+      en_us: Set the Pace
+    icon:
+      id: create:rotation_speed_controller
+    description:
+      ko_kr:
+      - 정밀 메커니즘으로 회전 속도 제어기를 만드세요. 공정별 속도를 조정해 느린 구간 앞의 적체를 줄입니다. 속도를 올리기 전에 응력 여유부터 확인하세요.
+      en_us:
+      - Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed up.
+    tasks:
+    - key: rotation_speed_controller
+      type: item
+      fields:
+        item:
+          id: create:rotation_speed_controller
+          count: 1
+        count: 1
+      id: 3744CC2A41E09010
+    shape: circle
+    size: 0.8
+    optional: true
+    dependencies:
+    - quest: assembly
+    rewards: []
+    id: 492F62FAE47AF3C0
   - key: processor_workshop
     position:
-    - -5
-    - -4
+    - -9
+    - 0
     title:
       ko_kr: 도장은 남겨 두세요
       en_us: Keep the Presses
@@ -33,9 +365,9 @@ chapter:
       en_us:
       - Build an inscriber from steel and electron tubes, then connect FE power from the IE grid. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
     dependencies:
-    - quest: power_grid.grid_load
+    - quest: steel_and_power.grid_load
     - quest: steel_and_power.blast_furnace
-    - quest: steel_and_power.electron_tubes
+    - quest: electron_tubes
     tasks:
     - key: ae2_inscriber
       type: item
@@ -45,8 +377,8 @@ chapter:
           count: 1
         count: 1
     rewards: []
-    shape: square
-    size: 1
+    shape: hexagon
+    size: 1.25
     optional: false
     id: 6AE8C4EDEB92E621
   - key: silicon
@@ -67,8 +399,8 @@ chapter:
       ko_kr: 공통 바탕
       en_us: Common Ground
     position:
-    - -7
-    - -2
+    - -12
+    - 3
     id: 4A0C2DF154EA3504
     dependencies: []
     optional: true
@@ -79,8 +411,8 @@ chapter:
     rewards: []
   - key: printed_silicon
     position:
-    - -5
-    - -2
+    - -9
+    - 3
     title:
       ko_kr: 바탕을 찍다
       en_us: Print the Base
@@ -89,8 +421,10 @@ chapter:
     description:
       ko_kr:
       - 실리콘 프레스로 실리콘을 찍으세요. 도장은 기계 안에, 인쇄물은 출구에 남깁니다.
+      - 다음 프로세서는 회로 인쇄와 최종 조립을 거칩니다. 프로세서 조립 때는 인쇄용 프레스를 빼고 위 칸에 회로 인쇄물, 가운데에 레드스톤, 아래에 인쇄 실리콘을 넣어 다시 가동하세요. 이 조립에서는 두 인쇄물과 레드스톤이 모두 소모됩니다.
       en_us:
       - Print silicon with the silicon press. Leave the press in the machine and send only prints to the outlet.
+      - The processors below need circuit printing followed by final assembly. For assembly, remove the printing press and put the circuit print in the top slot, redstone in the middle and printed silicon in the bottom, then run the inscriber again. This step consumes both prints and the redstone.
     tasks:
     - key: ae2_printed_silicon
       type: item
@@ -107,8 +441,8 @@ chapter:
     rewards: []
   - key: logic_processor
     position:
-    - -8
-    - 0
+    - -12
+    - 6
     title:
       ko_kr: 창고의 논리
       en_us: Storage Logic
@@ -117,8 +451,10 @@ chapter:
     description:
       ko_kr:
       - 금에 논리 회로를 찍고 인쇄 실리콘·레드스톤과 조립하세요. 첫 터미널이 이 회로를 기다립니다. 어느 상자였는지 외우던 일부터 기계에 넘깁시다.
+      - 논리 프로세서로 흩어진 재고를 한곳에서 찾을 수 있습니다. 왼쪽 저장망 링크가 AE2의 첫 연결로 이어집니다.
       en_us:
       - Print a logic circuit on gold and assemble it with printed silicon and redstone. Your first terminal is waiting for it. Let the machine remember which chest held what.
+      - Logic processors let you bring scattered stock into one view. The storage-network link on the left leads to your first AE2 connection.
     tasks:
     - key: ae2_logic_processor
       type: item
@@ -135,8 +471,8 @@ chapter:
     rewards: []
   - key: calculation_processor
     position:
-    - -5
-    - 0
+    - -9
+    - 6
     title:
       ko_kr: 기계의 계산
       en_us: Machine Calculation
@@ -163,8 +499,8 @@ chapter:
     rewards: []
   - key: engineering_processor
     position:
-    - -2
-    - 0
+    - -6
+    - 6
     title:
       ko_kr: 확장하는 제어실
       en_us: Engineering Control
@@ -191,8 +527,8 @@ chapter:
     rewards: []
   - key: machine_platform
     position:
-    - -5
-    - 2
+    - -9
+    - 9
     title:
       ko_kr: 제철소와 공방의 합작
       en_us: Steel Meets Silicon
@@ -201,8 +537,10 @@ chapter:
     description:
       ko_kr:
       - 계산 프로세서 두 개와 강철 기계 부품 네 개에 유리·오스뮴을 더해 케이스를 만드세요. 다음 기계를 지을 때 이 두 작업장의 주문이 다시 들어옵니다.
+      - 케이스 주문이 반복되면 ‘저장과 자동 주문 · AE2’에서 강철 부품과 프로세서 생산을 하나의 주문으로 묶어 보세요. 자동 주문은 공장을 늘리는 방법이며, 첫 화학 기계를 만드는 조건은 아닙니다.
       en_us:
       - Combine two calculation processors and four steel mechanical components with glass and osmium. Each new machine sends another order to both workshops.
+      - When casing orders repeat, Storage and Autocrafting · AE2 can combine steel parts and processor production into one order. Autocrafting helps the factory grow; it is not required to build your first chemical machine.
     dependencies:
     - quest: calculation_processor
     - quest: steel_and_power.steel_components
@@ -226,8 +564,8 @@ chapter:
     size: 1.25
   - key: infuser
     position:
-    - 4
-    - -4
+    - 3
+    - 0
     title:
       ko_kr: 전력망이 여는 주입 공정
       en_us: The Grid Opens Infusion
@@ -236,8 +574,10 @@ chapter:
     description:
       ko_kr:
       - IE LV 축전기와 중공업 블록, 황동 케이스를 묶어 야금 주입기를 만드세요. 제철소를 움직였던 전력망에 연결하면 구리 합금과 오스뮴 회로라는 두 주문이 열립니다.
+      - 프레스와 주입기를 함께 돌릴 때 전력이 모자라면 오른쪽의 두 설비 시험 링크로 돌아가 부하와 저장량을 비교하세요.
       en_us:
       - Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders.
+      - If power runs short while the press and infuser work together, use the two-machine trial link on the right to compare demand and stored energy.
     tasks:
     - key: mekanism_metallurgic_infuser
       type: item
@@ -246,18 +586,18 @@ chapter:
           id: mekanism:metallurgic_infuser
           count: 1
         count: 1
-    shape: square
-    size: 1
+    shape: hexagon
+    size: 1.25
     dependencies:
-    - quest: power_grid.power_budget
+    - quest: steel_and_power.buffer
     - quest: steel_and_power.engineering_block
-    - quest: steel_and_power.heated_brass
+    - quest: heated_brass
     rewards: []
     id: 5D847EFB88535B54
   - key: infusion
     position:
-    - 2
-    - -2
+    - 0
+    - 3
     title:
       ko_kr: 구리에 레드스톤을
       en_us: Redstone in Copper
@@ -265,9 +605,11 @@ chapter:
       id: mekanism:alloy_infused
     description:
       ko_kr:
-      - 구리와 레드스톤으로 주입 합금을 만드세요. 이 버전의 입력은 철이 아니라 구리입니다. 아이템 입력 면과 주입 재료 면을 구분하면 합금 주문과 회로 주문이 뒤섞이지 않습니다.
+      - 전력을 공급한 야금 주입기의 가공 재료 칸에 구리 주괴를, 주입 재료 칸에 레드스톤을 넣어 주입 합금을 만드세요. 구리 주괴 하나에는 레드스톤 가루 하나로 충당할 수 있는 주입물 10 mB가 필요합니다.
+      - 자동 공급은 면 설정의 아이템 항목에서 구리 쪽을 ‘입력’, 레드스톤 아이템 쪽을 ‘기타’, 완성품 쪽을 ‘출력’으로 지정하세요. 기계가 완성품을 밀어내게 하려면 아이템 자동 배출도 켜세요. 레드스톤 가루는 아이템이므로 화학물질 면 설정으로는 해당 슬롯에 들어가지 않습니다.
       en_us:
-      - Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots.
+      - Power the metallurgic infuser, put a copper ingot in its processing input and redstone in its infusion-material slot to make infused alloy. One copper ingot needs 10 mB of infusate, which one redstone dust supplies.
+      - 'For automatic feeding, open the Items section of Side Configuration: assign Input to the copper side, Extra to the redstone-item side and Output to the product side. Enable item Auto-eject if you want the machine to push finished products out. Redstone dust is an item; Chemical side settings do not feed that slot.'
     dependencies:
     - quest: infuser
     tasks:
@@ -284,7 +626,7 @@ chapter:
   - key: basic_circuit
     position:
     - 6
-    - -2
+    - 3
     title:
       ko_kr: 오스뮴 회로
       en_us: Osmium Circuits
@@ -326,8 +668,8 @@ chapter:
       ko_kr: 다이아몬드 주입
       en_us: Diamond Infusion
     position:
-    - 2
     - 0
+    - 6
     id: 0CF29C5B27662791
     dependencies:
     - quest: infusion
@@ -355,7 +697,7 @@ chapter:
       en_us: Control for Oxygen
     position:
     - 6
-    - 0
+    - 6
     id: 792B9ED15254E945
     dependencies:
     - quest: basic_circuit
@@ -366,8 +708,8 @@ chapter:
     rewards: []
   - key: refined_obsidian
     position:
-    - 0
-    - 3
+    - -3
+    - 6
     title:
       ko_kr: 흑요석 정제
       en_us: Refine Obsidian
@@ -390,11 +732,6 @@ chapter:
     size: 1
     dependencies:
     - quest: infuser
-      control_points:
-      - - 0
-        - -4
-      - - 0
-        - 1
     rewards: []
   - key: elite_circuit
     tasks:
@@ -415,7 +752,7 @@ chapter:
       en_us: Control for the Rods
     position:
     - 6
-    - 2
+    - 9
     id: 56E0505AD69D04BE
     dependencies:
     - quest: advanced_circuit
@@ -426,8 +763,8 @@ chapter:
     rewards: []
   - key: atomic_alloy
     position:
-    - 2
-    - 4
+    - 0
+    - 9
     title:
       ko_kr: 합금의 끝 단계
       en_us: Atomic Alloy
@@ -456,7 +793,7 @@ chapter:
   - key: advanced_controls
     position:
     - 6
-    - 4
+    - 12
     title:
       ko_kr: 엔진을 맡길 회로
       en_us: Engine Control
@@ -506,8 +843,8 @@ chapter:
       ko_kr: 같은 재료로 더 많이
       en_us: Enrich the Feed
     position:
-    - -5
-    - 4
+    - -12
+    - 12
     id: 7D2C1DC354230E23
     dependencies:
     - quest: machine_platform
@@ -519,8 +856,8 @@ chapter:
     rewards: []
   - key: enrichment_savings
     position:
-    - -2
-    - 4
+    - -12
+    - 15
     title:
       ko_kr: 가루 한 줌의 가치
       en_us: More per Diamond
@@ -547,8 +884,8 @@ chapter:
     rewards: []
   - key: separate_infusion
     position:
-    - 4
-    - 6
+    - 3
+    - 3
     title:
       ko_kr: 주입물은 버리지 말자
       en_us: Keep the Infusate
@@ -558,16 +895,13 @@ chapter:
     size: 0.8
     description:
       ko_kr:
-      - 반복 쓰는 주입 재료별로 주입기를 나누거나 같은 주문을 묶으세요. 레드스톤 회로 주문 뒤 다이아몬드 작업 때문에 남은 재료를 버리지 않는 구성을 시험합니다.
+      - 주입 합금과 기본 제어 회로는 레드스톤 주입물을 함께 쓰므로 가공 재료만 구리와 오스뮴으로 바꿔 생산할 수 있습니다. 강화 합금의 다이아몬드 주입물처럼 다른 종류로 바꾸려면 남은 주입물을 먼저 처리해야 합니다.
+      - 반복 쓰는 주입물별로 기계를 나누거나 같은 종류의 주문을 묶어 남은 주입물을 소비하세요. 비우기 버튼은 남은 주입물을 회수하지 않고 버립니다. 레드스톤 작업 뒤 다이아몬드 작업으로 바꿀 때 버리지 않아도 되는 구성을 시험해 보세요.
       en_us:
-      - Separate infusers by recurring feed material, or batch matching orders. Test an arrangement that avoids dumping leftover redstone just to take a diamond job.
+      - Infused alloy and basic control circuits share redstone infusate, so you can switch between them by changing the processing input from copper to osmium. Switching to another infusate, such as diamond for reinforced alloy, means dealing with what remains in the tank first.
+      - Dedicate machines to recurring infusates, or batch matching orders to consume the remainder. The dump button discards the remaining infusate rather than recovering it. Try an arrangement that can move from redstone work to diamond work without throwing material away.
     dependencies:
     - quest: infusion
-      control_points:
-      - - 4
-        - -2
-      - - 4
-        - 4
     tasks:
     - key: commission
       type: checkmark
@@ -594,22 +928,17 @@ chapter:
       ko_kr: 광석에 산소를 쓰다
       en_us: Put Oxygen into Ore
     position:
-    - 9
-    - 4
+    - 12
+    - 12
     id: 32B6B6B50876EC90
     dependencies:
     - quest: enrichment_machine
       control_points:
-      - - -5
-        - 9
-      - - 9
-        - 9
+      - - -12
+        - 18
+      - - 12
+        - 18
     - quest: advanced_circuit
-      control_points:
-      - - 9
-        - 0
-      - - 9
-        - 2
     optional: true
     shape: circle
     size: 0.8
@@ -617,12 +946,42 @@ chapter:
       id: mekanism:purification_chamber
     rewards: []
   images: []
-  quest_links: []
+  quest_links:
+  - key: first_storage
+    quest: factory_network.first_network
+    position:
+    - -15
+    - 6
+    shape: circle
+    size: 0.8
+  - key: order_casings
+    quest: factory_network.order_trial
+    position:
+    - -6
+    - 12
+    shape: circle
+    size: 0.8
+  - key: two_loads
+    quest: power_grid.power_budget
+    position:
+    - 9
+    - 0
+    shape: circle
+    size: 0.8
+  - key: oxygen_customer
+    quest: polymer_chemistry.water_and_gases
+    position:
+    - 12
+    - 6
+    shape: circle
+    size: 0.8
 external_quests:
-  power_grid.grid_load: 38D11241ABEF85D0
+  factory_network.first_network: 470F8C4ACC40F6C9
+  factory_network.order_trial: 04220C09F7BDDDDA
+  polymer_chemistry.water_and_gases: 2EACD5B2B0E49D90
   power_grid.power_budget: 001583FFFBCFBD45
   steel_and_power.blast_furnace: 6FE59791FF428B2B
-  steel_and_power.electron_tubes: 23470AF86D2729A6
+  steel_and_power.buffer: 041729D691B49CFF
   steel_and_power.engineering_block: 48A76D4680857A60
-  steel_and_power.heated_brass: 5AD1E265F1000D51
+  steel_and_power.grid_load: 38D11241ABEF85D0
   steel_and_power.steel_components: 62C00716E2134C02

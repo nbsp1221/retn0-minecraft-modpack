@@ -1,9 +1,87 @@
 schema_version: 1
 chapter: steel_and_power
-entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Steel is charged, formed and shipped on the left. Brass and electron tubes meet in repeat assembly on the right.
-external_quests: {}
+entry: Make steel components and connect a source and wiring to run the first press order. This workshop supplies materials and power to the printers and infusers that follow.
+exit: A commissioned press and configured IE capacitor support printing and infusion.
+external_quests:
+  digital_chemistry.infuser: 5D847EFB88535B54
+  digital_chemistry.processor_workshop: 6AE8C4EDEB92E621
+  power_grid.power_budget: 001583FFFBCFBD45
+  power_grid.voltmeter: 025D182448BAB477
 quests:
+- key: generate
+  goal: Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns.
+  purpose: Teach the boundary between Create rotation and IE kinetic generation before the source choice.
+  prerequisites: []
+  optional: true
+  proof: Observe one kinetic dynamo item; operation is demonstrated by the chosen rotor quest and the later grid task.
+  reward_role: The completed equipment is the reward.
+- key: wind_source
+  goal: Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station.
+  purpose: Offer a low-cost, site-sensitive starter source.
+  prerequisites:
+  - generate
+  optional: true
+  proof: Observe one windmill item; the player confirms the installed rotor is turning.
+  reward_role: The completed source is the reward.
+- key: water_rotor
+  goal: Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows.
+  purpose: Offer a steadier starter source with a higher material and siting cost.
+  prerequisites:
+  - generate
+  optional: true
+  proof: Observe one water wheel item; the player confirms flowing water turns the installed rotor.
+  reward_role: The completed source is the reward.
+- key: thermoelectric
+  goal: Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference.
+  purpose: Offer a compact starter source with a different material and layout tradeoff.
+  prerequisites: []
+  optional: true
+  proof: Observe one thermoelectric generator item; the player confirms an opposing hot-cold pair produces energy.
+  reward_role: The completed source is the reward.
+- key: wire
+  goal: Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
+  purpose: Teach the electrical network vocabulary by wiring an actual customer.
+  prerequisites:
+  - wind_source
+  - water_rotor
+  - thermoelectric
+  optional: false
+  proof: Observe the wiring parts and confirm that the selected source supplies the press through the IE wire network.
+  reward_role: The functioning route is the reward.
+- key: grid_load
+  goal: Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system.
+  purpose: Turn wiring practice into the first useful factory order and visible chapter milestone.
+  prerequisites:
+  - wire
+  - metal_press
+  optional: false
+  proof: Observe pressed steel plates and confirm they were produced by the powered IE press.
+  reward_role: A few workshop lights celebrate the first working circuit without skipping progression.
+- key: redstone_acid
+  goal: Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid.
+  purpose: Expose the otherwise hidden material reason behind electrical storage.
+  prerequisites: []
+  optional: false
+  proof: Observe one redstone acid bucket.
+  reward_role: The useful intermediate is consumed by the next investment.
+- key: buffer
+  goal: Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; run a press order to check the output. This wiring and storage can also supply the upcoming metallurgic infuser. Stored charge covers a short surge, not a permanently undersized source.
+  purpose: Teach storage configuration and the difference between peak demand and sustained deficit.
+  prerequisites:
+  - redstone_acid
+  - grid_load
+  optional: false
+  proof: Observe one LV capacitor and confirm its configured faces charge and discharge in the working route.
+  reward_role: The buffered route can supply the next infusion workshop; no second load is required.
+- key: preheater
+  goal: Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
+  purpose: Heat Joins the Grid
+  prerequisites:
+  - buffer
+  - improved_steel
+  optional: true
+  proof: Observe one blast-furnace preheater and confirm that the powered attachment accelerates the improved furnace.
+  reward_role: The faster steelworks is the reward.
 - key: blastbrick
   goal: Build a blast furnace from blast bricks and form it with the Engineer’s Hammer. Steel needs a different sort of heat from a quick furnace smelt.
   purpose: Build the Furnace
@@ -59,7 +137,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: metal_press
-  goal: Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter.
+  goal: Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in this chapter’s source and wiring branch.
   purpose: A Press Waiting for Power
   prerequisites:
   - steel_components
@@ -80,84 +158,5 @@ quests:
   prerequisites:
   - steel_components
   optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: rose_quartz
-  goal: Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next.
-  purpose: A Red Crystal
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: polished_quartz
-  goal: Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer.
-  purpose: Polish the Quartz
-  prerequisites:
-  - rose_quartz
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: electron_tubes
-  goal: Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component.
-  purpose: Control in Glass
-  prerequisites:
-  - polished_quartz
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: blaze_burner
-  goal: Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration.
-  purpose: Bring the Heat
-  prerequisites: []
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: heated_brass
-  goal: Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
-  purpose: Copper Meets Zinc
-  prerequisites:
-  - blaze_burner
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: deployer
-  goal: Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
-  purpose: A Hired Hand
-  prerequisites:
-  - electron_tubes
-  - heated_brass
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: assembly
-  goal: Deploy a small cog, large cog and iron nugget onto a gold sheet, repeating the sequence five times. Return unfinished work; remove completed mechanisms and failed results.
-  purpose: Five Passes
-  prerequisites:
-  - deployer
-  optional: false
-  proof: 'item observation; Confirm: produce a precision mechanism on a line that recirculates unfinished work'
-  reward_role: Modest workshop furnishing or food; no progression skip.
-- key: controlled_transfer
-  goal: Filter completed precision mechanisms with brass funnels and collect other results separately. Plumbing an 80% success recipe as if it were 100% will eventually stop the line.
-  purpose: The Reject Lane
-  prerequisites:
-  - heated_brass
-  optional: true
-  proof: 'item observation; Confirm: separate precision mechanisms and failed results into different stores'
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: stock_control
-  goal: Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full.
-  purpose: Clock Out When Full
-  prerequisites:
-  - heated_brass
-  optional: true
-  proof: 'item observation; item observation; Confirm: restart after a shipment and stop at the upper stock limit'
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: speed_control
-  goal: Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed up.
-  purpose: Set the Pace
-  prerequisites:
-  - assembly
-  optional: true
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.

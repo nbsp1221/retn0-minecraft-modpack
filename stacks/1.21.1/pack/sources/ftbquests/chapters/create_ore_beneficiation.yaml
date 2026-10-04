@@ -11,8 +11,8 @@ chapter:
   icon:
     id: create:crushed_raw_iron
   title:
-    ko_kr: 2 · 손을 떠난 생산
-    en_us: 2 · Production Takes Over
+    ko_kr: 선광과 합금 공방
+    en_us: Ore Preparation and Alloys
   description:
     ko_kr: 가운데 회전축에서 분쇄·세척과 합금 보급이 갈라집니다. 왼쪽은 광석을 아끼고 오른쪽은 새 기계를 먹입니다.
     en_us: Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery.
@@ -698,6 +698,22 @@ chapter:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  quest_links: []
+  quest_links:
+  - key: stock_control_help
+    quest: digital_chemistry.stock_control
+    position:
+    - 12
+    - 9
+    shape: circle
+    size: 0.8
+  - key: oxygen_ore_upgrade
+    quest: digital_chemistry.ore_purifier
+    position:
+    - -12
+    - 9
+    shape: circle
+    size: 0.8
 external_quests:
+  digital_chemistry.ore_purifier: 32B6B6B50876EC90
+  digital_chemistry.stock_control: 1EB7FC5B1BDD25B5
   manual_metallurgy.operate_first_foundry: 6F58464F9B0A4C6D

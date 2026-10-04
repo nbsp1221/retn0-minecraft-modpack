@@ -1,7 +1,7 @@
 {
 	id: "1CA66F27A24E67BB"
 	group: "2000000000000001"
-	order_index: 5
+	order_index: 4
 	filename: "05_digital_chemistry"
 	icon: {
 		id: "ae2:engineering_processor"
@@ -10,11 +10,262 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -5.0d
-			y: -4.0d
-			id: "6AE8C4EDEB92E621"
+			x: -9.0d
+			y: -9.0d
+			id: "3B031C21E6AD9A99"
 			shape: "square"
 			size: 1.0d
+			icon: {
+				id: "create:rose_quartz"
+			}
+			tasks: [{
+				id: "0D4AB9533CD554DF"
+				type: "item"
+				item: {
+					id: "create:rose_quartz"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -9.0d
+			y: -6.0d
+			id: "435BAE011D3B5614"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:polished_rose_quartz"
+			}
+			dependencies: ["3B031C21E6AD9A99"]
+			tasks: [{
+				id: "59FF5D05C5D38316"
+				type: "item"
+				item: {
+					id: "create:polished_rose_quartz"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -9.0d
+			y: -3.0d
+			id: "23470AF86D2729A6"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:electron_tube"
+			}
+			dependencies: ["435BAE011D3B5614"]
+			tasks: [{
+				id: "1FBB8A25A227DB4B"
+				type: "item"
+				item: {
+					id: "create:electron_tube"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -9.0d
+			id: "1A6CF54C335FC90A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:blaze_burner"
+			}
+			tasks: [{
+				id: "0C192399515AD398"
+				type: "item"
+				item: {
+					id: "create:blaze_burner"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -6.0d
+			id: "5AD1E265F1000D51"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:brass_ingot"
+			}
+			dependencies: ["1A6CF54C335FC90A"]
+			tasks: [{
+				id: "6F8F3EA368EBD82C"
+				type: "item"
+				item: {
+					id: "create:brass_ingot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 12.0d
+			y: -3.0d
+			id: "0945952E8AFEAE2A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:deployer"
+			}
+			optional: true
+			dependencies: [
+				"23470AF86D2729A6"
+				"5AD1E265F1000D51"
+			]
+			tasks: [{
+				id: "1813361E93B814BB"
+				type: "item"
+				item: {
+					id: "create:deployer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 12.0d
+			y: 0.0d
+			id: "2B1B04C351D558F8"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "create:precision_mechanism"
+			}
+			optional: true
+			dependencies: ["0945952E8AFEAE2A"]
+			tasks: [
+				{
+					id: "5B4995E5C4FA094A"
+					type: "item"
+					item: {
+						id: "create:precision_mechanism"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "123C5A66008C176E"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "050A8262EABED1B6"
+				type: "item"
+				item: {
+					id: "minecraft:painting"
+					count: 1
+				}
+				count: 2
+			}]
+		}
+		{
+			x: 15.0d
+			y: 0.0d
+			id: "447CA743B970DB65"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "create:brass_funnel"
+			}
+			optional: true
+			dependencies: ["5AD1E265F1000D51"]
+			tasks: [
+				{
+					id: "4C7275BF7CAB09C2"
+					type: "item"
+					item: {
+						id: "create:brass_funnel"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1432E7816EF19A26"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 15.0d
+			y: -6.0d
+			id: "1EB7FC5B1BDD25B5"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "create:stockpile_switch"
+			}
+			optional: true
+			dependencies: ["5AD1E265F1000D51"]
+			tasks: [
+				{
+					id: "515E18F762F133A9"
+					type: "item"
+					item: {
+						id: "create:stockpile_switch"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "228DCABE8A4F8107"
+					type: "item"
+					item: {
+						id: "create:clutch"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "2E965F096EA08FCE"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 12.0d
+			y: 3.0d
+			id: "492F62FAE47AF3C0"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "create:rotation_speed_controller"
+			}
+			optional: true
+			dependencies: ["2B1B04C351D558F8"]
+			tasks: [{
+				id: "3744CC2A41E09010"
+				type: "item"
+				item: {
+					id: "create:rotation_speed_controller"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -9.0d
+			y: 0.0d
+			id: "6AE8C4EDEB92E621"
+			shape: "hexagon"
+			size: 1.25d
 			icon: {
 				id: "ae2:inscriber"
 			}
@@ -35,8 +286,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -7.0d
-			y: -2.0d
+			x: -12.0d
+			y: 3.0d
 			id: "4A0C2DF154EA3504"
 			shape: "circle"
 			size: 0.8d
@@ -56,8 +307,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -5.0d
-			y: -2.0d
+			x: -9.0d
+			y: 3.0d
 			id: "7FE544363F6A8170"
 			shape: "square"
 			size: 1.0d
@@ -77,8 +328,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -8.0d
-			y: 0.0d
+			x: -12.0d
+			y: 6.0d
 			id: "4A7D89DC41D0DCE0"
 			shape: "square"
 			size: 1.0d
@@ -98,8 +349,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -5.0d
-			y: 0.0d
+			x: -9.0d
+			y: 6.0d
 			id: "47F00D8FC6A97A09"
 			shape: "square"
 			size: 1.0d
@@ -119,8 +370,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 0.0d
+			x: -6.0d
+			y: 6.0d
 			id: "626F84F86D345A0A"
 			shape: "square"
 			size: 1.0d
@@ -140,8 +391,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -5.0d
-			y: 2.0d
+			x: -9.0d
+			y: 9.0d
 			id: "4C76D1AC46A23B03"
 			shape: "hexagon"
 			size: 1.25d
@@ -172,16 +423,16 @@
 			}]
 		}
 		{
-			x: 4.0d
-			y: -4.0d
+			x: 3.0d
+			y: 0.0d
 			id: "5D847EFB88535B54"
-			shape: "square"
-			size: 1.0d
+			shape: "hexagon"
+			size: 1.25d
 			icon: {
 				id: "mekanism:metallurgic_infuser"
 			}
 			dependencies: [
-				"001583FFFBCFBD45"
+				"041729D691B49CFF"
 				"48A76D4680857A60"
 				"5AD1E265F1000D51"
 			]
@@ -197,8 +448,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: -2.0d
+			x: 0.0d
+			y: 3.0d
 			id: "4DF325A67478754A"
 			shape: "square"
 			size: 1.0d
@@ -219,7 +470,7 @@
 		}
 		{
 			x: 6.0d
-			y: -2.0d
+			y: 3.0d
 			id: "40AD7082CCD5A37A"
 			shape: "square"
 			size: 1.0d
@@ -239,8 +490,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 0.0d
+			x: 0.0d
+			y: 6.0d
 			id: "0CF29C5B27662791"
 			shape: "square"
 			size: 1.0d
@@ -261,7 +512,7 @@
 		}
 		{
 			x: 6.0d
-			y: 0.0d
+			y: 6.0d
 			id: "792B9ED15254E945"
 			shape: "square"
 			size: 1.0d
@@ -281,8 +532,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 3.0d
+			x: -3.0d
+			y: 6.0d
 			id: "522F7CCF32EAB573"
 			shape: "square"
 			size: 1.0d
@@ -290,14 +541,6 @@
 				id: "mekanism:dust_refined_obsidian"
 			}
 			dependencies: ["5D847EFB88535B54"]
-			dep_control_pts: {
-				5D847EFB88535B54: [
-					0.0d
-					-4.0d
-					0.0d
-					1.0d
-				]
-			}
 			tasks: [{
 				id: "538AD03325302A0C"
 				type: "item"
@@ -311,7 +554,7 @@
 		}
 		{
 			x: 6.0d
-			y: 2.0d
+			y: 9.0d
 			id: "56E0505AD69D04BE"
 			shape: "square"
 			size: 1.0d
@@ -331,8 +574,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.0d
-			y: 4.0d
+			x: 0.0d
+			y: 9.0d
 			id: "6E403D0091DA0A7A"
 			shape: "square"
 			size: 1.0d
@@ -356,7 +599,7 @@
 		}
 		{
 			x: 6.0d
-			y: 4.0d
+			y: 12.0d
 			id: "6818BC8C94D85319"
 			shape: "hexagon"
 			size: 1.25d
@@ -384,8 +627,8 @@
 			}]
 		}
 		{
-			x: -5.0d
-			y: 4.0d
+			x: -12.0d
+			y: 12.0d
 			id: "7D2C1DC354230E23"
 			shape: "circle"
 			size: 0.8d
@@ -406,8 +649,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.0d
-			y: 4.0d
+			x: -12.0d
+			y: 15.0d
 			id: "326BF89DABAF48E9"
 			shape: "circle"
 			size: 0.8d
@@ -428,8 +671,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.0d
-			y: 6.0d
+			x: 3.0d
+			y: 3.0d
 			id: "65E4A5E15DFB6EAE"
 			shape: "circle"
 			size: 0.8d
@@ -438,14 +681,6 @@
 			}
 			optional: true
 			dependencies: ["4DF325A67478754A"]
-			dep_control_pts: {
-				4DF325A67478754A: [
-					4.0d
-					-2.0d
-					4.0d
-					4.0d
-				]
-			}
 			tasks: [{
 				id: "01BEC24A6B5BAD9D"
 				type: "checkmark"
@@ -453,8 +688,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 9.0d
-			y: 4.0d
+			x: 12.0d
+			y: 12.0d
 			id: "32B6B6B50876EC90"
 			shape: "circle"
 			size: 0.8d
@@ -468,16 +703,10 @@
 			]
 			dep_control_pts: {
 				7D2C1DC354230E23: [
-					-5.0d
-					9.0d
-					9.0d
-					9.0d
-				]
-				792B9ED15254E945: [
-					9.0d
-					0.0d
-					9.0d
-					2.0d
+					-12.0d
+					18.0d
+					12.0d
+					18.0d
 				]
 			}
 			tasks: [{
@@ -490,6 +719,40 @@
 				count: 1L
 			}]
 			rewards: [ ]
+		}
+	]
+	quest_links: [
+		{
+			id: "3E00BAB942581E3D"
+			linked_quest: "470F8C4ACC40F6C9"
+			x: -15.0d
+			y: 6.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "3F7FAB39708F8C3F"
+			linked_quest: "04220C09F7BDDDDA"
+			x: -6.0d
+			y: 12.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "7D7B6F9130237520"
+			linked_quest: "001583FFFBCFBD45"
+			x: 9.0d
+			y: 0.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "51F9C86C08157787"
+			linked_quest: "2EACD5B2B0E49D90"
+			x: 12.0d
+			y: 6.0d
+			shape: "circle"
+			size: 0.8d
 		}
 	]
 }

@@ -1,23 +1,104 @@
 schema_version: 1
 chapter: digital_chemistry
-entry: The first powered IE production opens the processor workshop. The infusion branch follows grid storage and the two-load recovery exercise. Steel, brass and electrical storage supply the first digital and chemical machines.
-exit: Printed circuits split into three customers on the left. IE-powered infusion grows through alloy and control tiers on the right. Both workshops supply new machinery.
+entry: The printers make processors; the infusers make alloys and control circuits. Start with the parts your next machine needs. Precision assembly is a separate project for controlling rotational speed.
+exit: Processors and infused parts supply machine casings, chemical machines and later rocket components; assembly and upgrades remain demand-driven.
 external_quests:
-  power_grid.grid_load: 38D11241ABEF85D0
+  factory_network.first_network: 470F8C4ACC40F6C9
+  factory_network.order_trial: 04220C09F7BDDDDA
+  polymer_chemistry.water_and_gases: 2EACD5B2B0E49D90
   power_grid.power_budget: 001583FFFBCFBD45
   steel_and_power.blast_furnace: 6FE59791FF428B2B
-  steel_and_power.electron_tubes: 23470AF86D2729A6
+  steel_and_power.buffer: 041729D691B49CFF
   steel_and_power.engineering_block: 48A76D4680857A60
-  steel_and_power.heated_brass: 5AD1E265F1000D51
+  steel_and_power.grid_load: 38D11241ABEF85D0
   steel_and_power.steel_components: 62C00716E2134C02
 quests:
+- key: rose_quartz
+  goal: Make rose quartz from redstone and quartz. A red glow does not make an electron tube; polishing comes next.
+  purpose: A Red Crystal
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: polished_quartz
+  goal: Polish rose quartz with sandpaper. The job you learn by hand can later be handed to a deployer.
+  purpose: Polish the Quartz
+  prerequisites:
+  - rose_quartz
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: electron_tubes
+  goal: Make electron tubes from polished quartz and iron sheet. The deployer’s hand and the inscriber’s printing press branch from this component.
+  purpose: Control in Glass
+  prerequisites:
+  - polished_quartz
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: blaze_burner
+  goal: Prepare a blaze burner and capture a blaze. Brass mixing requires heat; an empty burner under a basin is still just decoration.
+  purpose: Bring the Heat
+  prerequisites: []
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: heated_brass
+  goal: Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel.
+  purpose: Copper Meets Zinc
+  prerequisites:
+  - blaze_burner
+  optional: false
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: deployer
+  goal: Build a deployer and supply its hand. It repeats item applications; the electron tube does not make it choose ingredients for you.
+  purpose: A Hired Hand
+  prerequisites:
+  - electron_tubes
+  - heated_brass
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: assembly
+  goal: Deploy a small cogwheel, large cogwheel and iron nugget onto a gold sheet in that order, then repeat the sequence five times to make a precision mechanism. Power each deployer and keep it supplied with its assigned ingredient.
+  purpose: Five Passes
+  prerequisites:
+  - deployer
+  optional: true
+  proof: 'item observation; Confirm: produce a precision mechanism on a line that recirculates unfinished work'
+  reward_role: Modest workshop furnishing or food; no progression skip.
+- key: controlled_transfer
+  goal: Set a precision mechanism in a brass funnel’s filter slot to send finished products to storage, and collect failed results in a separate store. Send incomplete mechanisms back through your return route.
+  purpose: The Reject Lane
+  prerequisites:
+  - heated_brass
+  optional: true
+  proof: 'item observation; Confirm: separate precision mechanisms and failed results into different stores'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: stock_control
+  goal: Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full.
+  purpose: Clock Out When Full
+  prerequisites:
+  - heated_brass
+  optional: true
+  proof: 'item observation; item observation; Confirm: restart after a shipment and stop at the upper stock limit'
+  reward_role: The completed capability or chosen equipment is the reward.
+- key: speed_control
+  goal: Use a precision mechanism in a rotation speed controller. Adjust individual stages to reduce queues; check spare stress capacity before turning the speed up.
+  purpose: Set the Pace
+  prerequisites:
+  - assembly
+  optional: true
+  proof: item observation
+  reward_role: The completed capability or chosen equipment is the reward.
 - key: processor_workshop
   goal: Build an inscriber from steel and electron tubes, then connect FE power from the IE grid. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long.
   purpose: Keep the Presses
   prerequisites:
-  - power_grid.grid_load
+  - steel_and_power.grid_load
   - steel_and_power.blast_furnace
-  - steel_and_power.electron_tubes
+  - electron_tubes
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
@@ -29,7 +110,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: printed_silicon
-  goal: Print silicon with the silicon press. Find presses in meteorites and duplicate them onto iron blocks. Leave the press in the machine and send only prints to the outlet.
+  goal: Print silicon with the silicon press. Leave the press in the machine and send only prints to the outlet.
   purpose: Print the Base
   prerequisites:
   - processor_workshop
@@ -45,7 +126,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: calculation_processor
-  goal: Print a calculation circuit on certus quartz and assemble it with silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines.
+  goal: Print a calculation circuit on certus quartz and assemble it with printed silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines.
   purpose: Machine Calculation
   prerequisites:
   - printed_silicon
@@ -53,7 +134,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: engineering_processor
-  goal: Combine a diamond circuit print with silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory.
+  goal: Combine a diamond circuit print with printed silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory.
   purpose: Engineering Control
   prerequisites:
   - printed_silicon
@@ -73,14 +154,14 @@ quests:
   goal: Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders.
   purpose: The Grid Opens Infusion
   prerequisites:
-  - power_grid.power_budget
+  - steel_and_power.buffer
   - steel_and_power.engineering_block
-  - steel_and_power.heated_brass
+  - heated_brass
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: infusion
-  goal: Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots.
+  goal: Power the metallurgic infuser, put a copper ingot in its processing input and redstone in its infusion-material slot to make infused alloy. One copper ingot needs 10 mB of infusate, which one redstone dust supplies.
   purpose: Redstone in Copper
   prerequisites:
   - infuser
@@ -112,7 +193,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: refined_obsidian
-  goal: Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
+  goal: Infuse obsidian dust with diamond. The refined dust can go straight into an infuser to make the final alloys and circuits.
   purpose: Refine Obsidian
   prerequisites:
   - infuser
@@ -128,7 +209,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: atomic_alloy
-  goal: Infuse refined obsidian into reinforced alloy. This finishes the alloy branch. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient.
+  goal: Infuse refined obsidian into reinforced alloy. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient.
   purpose: Atomic Alloy
   prerequisites:
   - reinforced_alloy
@@ -145,7 +226,7 @@ quests:
   proof: item observation
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: enrichment_machine
-  goal: Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work. Your first circuit need not wait for this investment.
+  goal: Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work.
   purpose: Enrich the Feed
   prerequisites:
   - machine_platform
@@ -153,7 +234,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: enrichment_savings
-  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit.
+  goal: Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem, saving material on repeat orders.
   purpose: More per Diamond
   prerequisites:
   - enrichment_machine
@@ -161,7 +242,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: separate_infusion
-  goal: Separate infusers by recurring feed material, or batch matching orders. Test an arrangement that avoids dumping leftover redstone just to take a diamond job.
+  goal: Infused alloy and basic control circuits share redstone infusate, so you can switch between them by changing the processing input from copper to osmium. Switching to another infusate, such as diamond for reinforced alloy, means dealing with what remains in the tank first.
   purpose: Keep the Infusate
   prerequisites:
   - infusion

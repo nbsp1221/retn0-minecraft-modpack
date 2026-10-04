@@ -1,560 +1,489 @@
 schema_version: 1
 namespace: retn0-minecraft-modpack
-locales: [ko_kr, en_us]
+locales:
+- ko_kr
+- en_us
 chapter:
   key: power_grid
   filename: 04_power_grid
-  group: '2000000000000001'
-  order_index: 4
-  icon: {id: immersiveengineering:capacitor_lv}
+  group: '2000000000000003'
+  order_index: 1
+  icon:
+    id: immersiveengineering:capacitor_lv
   title:
-    ko_kr: 4 · 공장에 전기가 들어오면
-    en_us: 4 · When the Factory Gets Power
+    ko_kr: 발전소 확장 · IE
+    en_us: Power Plant Expansion · IE
   description:
-    ko_kr: IE 전원 하나를 골라 프레스와 제철소에 전기를 보내고, 주문 뒤에도 회복하는 공장 전력망을 만듭니다. 이 전력망이 다음 화학 공장의 첫 전원입니다.
-    en_us: Choose an IE source, electrify the press and steelworks, and build a grid that recovers after their orders. This grid becomes the first power supply for the chemical plant.
+    ko_kr: 기계가 늘어 전력이 모자랄 때 돌아오세요. 저장량과 부하를 살피고, 작물에서 연료를 만들어 발전소를 운영합니다.
+    en_us: Return as more machines draw on your grid. Diagnose storage and demand, then turn crops into fuel for a working power plant.
   default_quest_shape: square
   quests:
-  - key: generate
-    position: [-4, -8]
-    title: {ko_kr: 축이 아니라 발전기, en_us: 'A Dynamo, Not a Shaft'}
-    icon: {id: immersiveengineering:dynamo}
-    description:
-      ko_kr:
-      - >-
-        키네틱 다이너모를 먼저 놓고 풍차나 물레바퀴를 붙이세요. Create의 회전축은 받지 않습니다. 다음 선택에서 무엇을 붙이느냐에 따라 전기가 달라집니다.
-      en_us:
-      - >-
-        Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns.
-    tasks:
-    - key: immersiveengineering_dynamo
-      type: item
-      fields: {item: {id: immersiveengineering:dynamo, count: 1}, count: 1}
-    rewards: []
-    shape: circle
-    size: 0.9
-    optional: true
-    id: 7C0EA3857F67DABF
-  - key: wind_source
-    position: [-7, -6]
-    title: {ko_kr: 지붕 위의 바람, en_us: Wind Above the Roof}
-    icon: {id: immersiveengineering:windmill}
-    description:
-      ko_kr:
-      - >-
-        IE 풍차를 다이너모에 붙이고 날개 앞을 비워 두세요. 값싸고 궂은 날에는 더 잘 돌지만, 빽빽한 지붕은 발전소 자리가 아닙니다.
-      en_us:
-      - >-
-        Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station.
-    dependencies: [{quest: generate}]
-    tasks:
-    - key: windmill
-      type: item
-      fields: {item: {id: immersiveengineering:windmill, count: 1}, count: 1}
-    - key: turning
-      type: checkmark
-      title: {ko_kr: 바람을 받은 풍차가 다이너모를 돌린다, en_us: The windmill turns the dynamo in open air}
-    rewards: []
-    shape: circle
-    size: 0.9
-    optional: true
-  - key: water_rotor
-    position: [-4, -6]
-    title: {ko_kr: 강물은 교대가 없다, en_us: The River Never Clocks Out}
-    icon: {id: immersiveengineering:watermill}
-    description:
-      ko_kr:
-      - >-
-        다이너모를 먼저 놓고 IE 물레바퀴를 붙인 뒤 흐르는 물을 둘러 주세요. 강철이 들지만 첫 전원으로는 한결 꾸준합니다. 공장이 자라면 한 축에 세 개까지 붙일 수 있습니다.
-      en_us:
-      - >-
-        Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows.
-    dependencies: [{quest: generate}]
-    tasks:
-    - key: immersiveengineering_watermill
-      type: item
-      fields: {item: {id: immersiveengineering:watermill, count: 1}, count: 1}
-    - key: turning
-      type: checkmark
-      title: {ko_kr: 흐르는 물이 설치한 물레바퀴를 돌린다, en_us: Flowing water turns the installed wheel}
-    rewards: []
-    shape: circle
-    size: 0.9
-    optional: true
-    id: 7B4A890FAE138EEC
-  - key: thermoelectric
-    position: [0, -6]
-    title: {ko_kr: 뜨거움과 차가움 사이, en_us: Between Hot and Cold}
-    icon: {id: immersiveengineering:thermoelectric_generator}
-    description:
-      ko_kr:
-      - >-
-        열전 발전기의 한쪽에는 뜨거운 블록이나 유체를, 정확히 맞은편에는 더 차가운 것을 두세요. 날개 없는 작은 전원이지만 실제 온도 차가 필요합니다.
-      en_us:
-      - >-
-        Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference.
-    tasks:
-    - key: generator
-      type: item
-      fields: {item: {id: immersiveengineering:thermoelectric_generator, count: 1}, count: 1}
-    - key: gradient
-      type: checkmark
-      title: {ko_kr: 마주 본 열원과 냉원이 전기를 만든다, en_us: Opposing hot and cold sides produce power}
-    rewards: []
-    shape: circle
-    size: 0.9
-    optional: true
-  - key: wire
-    position: [-2, -3.5]
-    title: {ko_kr: 전기에 길을 내다, en_us: Give Power a Route}
-    icon: {id: immersiveengineering:connector_lv}
-    description:
-      ko_kr:
-      - >-
-        고른 전원에서 프레스까지 구리 전선을 거세요. 프레스 쪽 커넥터는 피스톤 위 전력 단자에 붙입니다. 양 끝에는 LV 커넥터를, 꺾이거나 갈라지는 곳에만 릴레이를 씁니다. 커넥터는 전기를 주고받고 릴레이는 선을 이어 줄 뿐입니다.
-      en_us:
-      - >-
-        Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
-    dependencies: [{quest: wind_source}, {quest: water_rotor}, {quest: thermoelectric}]
-    fields: {dependency_requirement: one_completed}
-    tasks:
-    - key: connectors
-      type: item
-      fields: {item: {id: immersiveengineering:connector_lv, count: 1}, count: 2}
-    - key: wirecoil
-      type: item
-      fields: {item: {id: immersiveengineering:wirecoil_copper, count: 1}, count: 1}
-    - key: relay
-      type: item
-      fields: {item: {id: immersiveengineering:connector_lv_relay, count: 1}, count: 1, optional_task: true}
-    - key: powered_route
-      type: checkmark
-      title: {ko_kr: 선택한 전원과 프레스가 IE 전선으로 이어졌다, en_us: The selected source reaches the press through IE wire}
-    rewards: []
-    shape: square
-    size: 1
-    id: 096899AA35E29A95
-  - key: grid_load
-    position: [-2, -1.5]
-    title: {ko_kr: 전선 끝의 첫 주문, en_us: The First Order on the Line}
-    icon: {id: alltheores:steel_plate}
-    description:
-      ko_kr:
-      - >-
-        새 전선으로 들어온 전력으로 금속 프레스에 강철을 보내세요. 컨베이어 끝에서 판이 나오면 전원·선로·소비처가 비로소 한 시스템입니다.
-      en_us:
-      - >-
-        Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system.
-    dependencies: [{quest: wire}, {quest: steel_and_power.metal_press}]
-    tasks:
-    - key: steel_plates
-      type: item
-      fields: {item: {id: alltheores:steel_plate, count: 1}, count: 4}
-    - key: pressed
-      type: checkmark
-      title: {ko_kr: IE 프레스가 전기로 강철판을 찍었다, en_us: The powered IE press produced steel plates}
-    rewards:
-    - key: workshop_lights
-      type: item
-      fields: {item: {id: minecraft:lantern, count: 1}, count: 4}
-    shape: hexagon
-    size: 1.3
-    id: 38D11241ABEF85D0
   - key: voltmeter
-    position: [-5.5, 0.5]
-    title: {ko_kr: 더 짓기 전에 재기, en_us: Measure Before Building More}
-    icon: {id: immersiveengineering:voltmeter}
+    position:
+    - -6
+    - -6
+    title:
+      ko_kr: 더 짓기 전에 재기
+      en_us: Measure Before Building More
+    icon:
+      id: immersiveengineering:voltmeter
     description:
       ko_kr:
-      - >-
-        전압계로 축전기를 우클릭해 프레스 작동 전후의 저장량을 비교하세요. 웅크린 채 전선으로 이어진 커넥터 두 곳을 차례로 우클릭하면 경로 손실률을 확인합니다. 발전기를 더 짓기 전에 저장량 변화와 선로 손실부터 살펴보세요.
+      - 전압계로 축전기를 우클릭해 프레스 작동 전후의 저장량을 비교하세요. 웅크린 채 전선으로 이어진 커넥터 두 곳을 차례로 우클릭하면 경로 손실률을 확인합니다. 발전기를 더 짓기 전에 저장량 변화와 선로 손실부터 살펴보세요.
       en_us:
-      - >-
-        Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
-    dependencies: [{quest: buffer}]
+      - Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
+    dependencies:
+    - quest: steel_and_power.buffer
     tasks:
     - key: voltmeter
       type: item
-      fields: {item: {id: immersiveengineering:voltmeter, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:voltmeter
+          count: 1
+        count: 1
     - key: readings
       type: checkmark
-      title: {ko_kr: 축전량 변화와 두 연결점 사이의 손실률을 확인했다, en_us: Stored energy changes and loss between two connected endpoints have been checked}
+      title:
+        ko_kr: 축전량 변화와 두 연결점 사이의 손실률을 확인했다
+        en_us: Stored energy changes and loss between two connected endpoints have been checked
     rewards: []
     shape: circle
     size: 0.85
     optional: true
     id: 025D182448BAB477
   - key: load_shedding
-    position: [-5.5, 4.5]
-    title: {ko_kr: 프레스만 쉬는 날, en_us: Give Only the Press a Break}
-    icon: {id: immersiveengineering:breaker_switch}
+    position:
+    - -3
+    - -6
+    title:
+      ko_kr: 프레스만 쉬는 날
+      en_us: Give Only the Press a Break
+    icon:
+      id: immersiveengineering:breaker_switch
     description:
       ko_kr:
-      - >-
-        프레스 지선에 차단 스위치를 달고 다른 부하는 켠 채 이 선만 여세요. 손으로 다루는 이 스위치는 LV·MV용입니다. HV 선로에 손댈 장치는 아닙니다.
+      - 프레스 지선에 차단 스위치를 달고 다른 부하는 켠 채 이 선만 여세요. 손으로 다루는 이 스위치는 LV·MV용입니다. HV 선로에 손댈 장치는 아닙니다.
       en_us:
-      - >-
-        Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
-    dependencies: [{quest: buffer}]
+      - Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
+    dependencies:
+    - quest: steel_and_power.buffer
     tasks:
     - key: breaker
       type: item
-      fields: {item: {id: immersiveengineering:breaker_switch, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:breaker_switch
+          count: 1
+        count: 1
     - key: isolated
       type: checkmark
-      title: {ko_kr: 프레스 지선만 끊고 다른 부하는 살려 두었다, en_us: 'Only the press branch is off; another load remains live'}
+      title:
+        ko_kr: 프레스 지선만 끊고 다른 부하는 살려 두었다
+        en_us: Only the press branch is off; another load remains live
     rewards: []
     shape: circle
     size: 0.85
     optional: true
     id: 5424E2CB7F1AA84F
-  - key: redstone_acid
-    position: [-2, 0.5]
-    title: {ko_kr: 전기를 담을 산, en_us: Acid for Holding Power}
-    icon: {id: immersiveengineering:redstone_acid_bucket}
-    description:
-      ko_kr:
-      - >-
-        레드스톤 가루 네 개와 물 양동이로 레드스톤 산을 만드세요. 평범한 금속 부품을 전력 저장 장치로 바꾸는 전해액입니다.
-      en_us:
-      - >-
-        Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid.
-    dependencies: [{quest: grid_load}]
-    tasks:
-    - key: acid
-      type: item
-      fields: {item: {id: immersiveengineering:redstone_acid_bucket, count: 1}, count: 1}
-    rewards: []
-    shape: square
-    size: 1
-  - key: buffer
-    position: [-2, 2.5]
-    title: {ko_kr: 주문 사이를 버티는 전기, en_us: Power Between Orders}
-    icon: {id: immersiveengineering:capacitor_lv}
-    description:
-      ko_kr:
-      - >-
-        발전기와 공장 사이에 LV 축전기를 두세요. 엔지니어의 망치로 입력 면은 파랑, 출력 면은 주황으로 맞춥니다. 짧은 피크는 넘겨도 모자란 발전량을 영원히 숨기지는 못합니다.
-      en_us:
-      - >-
-        Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; the stored charge covers a short surge, not a permanently undersized source.
-    dependencies: [{quest: redstone_acid}]
-    tasks:
-    - key: capacitor
-      type: item
-      fields: {item: {id: immersiveengineering:capacitor_lv, count: 1}, count: 1}
-    - key: charging
-      type: checkmark
-      title: {ko_kr: 파란 면으로 충전되고 주황 면으로 공장에 공급된다, en_us: The blue side charges and the orange side feeds the factory}
-    rewards: []
-    shape: square
-    size: 1
-    id: 041729D691B49CFF
-  - key: preheater
-    position: [0.5, 4.5]
-    title: {ko_kr: 고로에도 전기가 필요하다, en_us: The Furnace Joins the Grid}
-    icon: {id: immersiveengineering:blastfurnace_preheater}
-    description:
-      ko_kr:
-      - >-
-        개량 고로에 예열기를 붙여 전력망의 두 번째 소비처로 삼으세요. 이제 전기는 망치질만 대신하는 것이 아니라 강철 생산 속도를 사는 설비가 됩니다.
-      en_us:
-      - >-
-        Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
-    dependencies: [{quest: buffer}, {quest: steel_and_power.improved_steel}]
-    tasks:
-    - key: immersiveengineering_blastfurnace_preheater
-      type: item
-      fields: {item: {id: immersiveengineering:blastfurnace_preheater, count: 1}, count: 1}
-    - key: heating
-      type: checkmark
-      title: {ko_kr: 전력 공급 중인 예열기가 개량 고로를 가속한다, en_us: The powered preheater accelerates the improved furnace}
-    rewards: []
-    optional: true
-    shape: circle
-    size: 0.9
-    id: 23020D6B5DFA4982
   - key: power_budget
-    position: [-2, 4.5]
-    title: {ko_kr: 전력망이 감당할 몫, en_us: What the Grid Can Carry}
-    icon: {id: immersiveengineering:capacitor_lv}
+    position:
+    - 0
+    - -6
+    title:
+      ko_kr: 두 설비를 함께 돌리면
+      en_us: Two Machines on One Grid
+    icon:
+      id: immersiveengineering:capacitor_lv
     description:
       ko_kr:
-      - >-
-        금속 프레스와 다른 전기 설비 하나에 함께 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 두 번째 설비는 예열기·압착기·분쇄기처럼 지금 공장에 필요한 것으로 고르세요. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
+      - 공장에 두 번째 전기 설비가 생기면 금속 프레스와 함께 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 야금 주입기·예열기·압착기처럼 실제 주문이 있는 설비를 고르세요. 이 시험만을 위해 새 기계를 만들 필요는 없습니다. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
       en_us:
-      - >-
-        Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation.
-    dependencies: [{quest: buffer}]
+      - Once your factory has a second electrical machine, run it alongside the metal press, then watch the LV capacitor recover after both orders end. Choose a machine with a real order, such as the metallurgic infuser, preheater or squeezer. There is no need to build a machine just for this trial. If storage does not recover, stagger the work or expand generation.
+    dependencies:
+    - quest: steel_and_power.buffer
     tasks:
     - key: shared_shift
       type: checkmark
-      title: {ko_kr: "직접 확인: 프레스와 선택한 다른 설비의 작업 뒤 축전량 회복", en_us: Confirm stored power recovers after the press and another chosen machine work}
+      title:
+        ko_kr: '직접 확인: 프레스와 선택한 다른 설비의 작업 뒤 축전량 회복'
+        en_us: Confirm stored power recovers after the press and another chosen machine work
     rewards:
     - key: second_shift_meal
       type: item
-      fields: {item: {id: minecraft:baked_potato, count: 1}, count: 8}
-    shape: hexagon
-    size: 1.3
+      fields:
+        item:
+          id: minecraft:baked_potato
+          count: 1
+        count: 8
+    optional: true
+    shape: circle
+    size: 0.9
     id: 001583FFFBCFBD45
   - key: squeezer
-    position: [3, -0.5]
-    title: {ko_kr: 씨앗에는 출구가 둘, en_us: Two Exits for a Seed}
-    icon: {id: immersiveengineering:squeezer}
+    position:
+    - -6
+    - -2
+    title:
+      ko_kr: 씨앗에는 출구가 둘
+      en_us: Two Exits for a Seed
+    icon:
+      id: immersiveengineering:squeezer
     description:
       ko_kr:
-      - >-
-        IE 압착기를 만들고 전력을 공급하세요. 아이템 입구·아이템 출구·유체 출구를 각각 연결합니다. 기름이 갈 곳이 있어야 씨앗도 연료가 됩니다.
+      - IE 압착기를 만들고 전력을 공급하세요. 아이템 입구·아이템 출구·유체 출구를 각각 연결합니다. 기름이 갈 곳이 있어야 씨앗도 연료가 됩니다.
       en_us:
-      - >-
-        Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go.
-    dependencies: [{quest: grid_load}]
+      - Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go.
+    dependencies:
+    - quest: steel_and_power.grid_load
     tasks:
     - key: formed
       type: advancement
-      fields: {advancement: immersiveengineering:multiblocks/mb_squeezer, criterion: ''}
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_squeezer
+        criterion: ''
     rewards: []
     shape: circle
     size: 0.85
     optional: true
     id: 3BB12E3204CDC5DC
   - key: plant_oil
-    position: [3, 1.5]
-    title: {ko_kr: 다음 파종은 남겨 두고, en_us: Leave the Next Planting}
-    icon: {id: immersiveengineering:plantoil_bucket}
+    position:
+    - -6
+    - 1
+    title:
+      ko_kr: 다음 파종은 남겨 두고
+      en_us: Leave the Next Planting
+    icon:
+      id: immersiveengineering:plantoil_bucket
     description:
       ko_kr:
-      - >-
-        다시 기를 수 있는 작물을 짜서 식물성 기름을 받으세요. 씨앗마다 수율은 다릅니다. 가장 좋은 원료는 발전소가 다음 파종까지 먹어 치우지 않는 원료입니다.
+      - 다시 기를 수 있는 작물을 짜서 식물성 기름을 받으세요. 씨앗마다 수율은 다릅니다. 가장 좋은 원료는 발전소가 다음 파종까지 먹어 치우지 않는 원료입니다.
       en_us:
-      - >-
-        Squeeze a crop you can replenish and collect plant oil without consuming the next planting. Different seeds yield different amounts, so the best feed is the one your farm can keep supplying.
-    dependencies: [{quest: squeezer}]
+      - Squeeze a crop you can replenish and collect plant oil without consuming the next planting. Different seeds yield different amounts, so the best feed is the one your farm can keep supplying.
+    dependencies:
+    - quest: squeezer
     tasks:
     - key: oil
       type: item
-      fields: {item: {id: immersiveengineering:plantoil_bucket, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:plantoil_bucket
+          count: 1
+        count: 1
     rewards: []
     shape: circle
     size: 0.85
     optional: true
   - key: fermenter
-    position: [5.5, -2]
-    title: {ko_kr: 곡물의 다른 진로, en_us: Another Career for Crops}
-    icon: {id: immersiveengineering:fermenter}
+    position:
+    - 0
+    - -2
+    title:
+      ko_kr: 곡물의 다른 진로
+      en_us: Another Career for Crops
+    icon:
+      id: immersiveengineering:fermenter
     description:
       ko_kr:
-      - >-
-        IE 발효조를 만들고 아이템과 유체 출구를 따로 연결하세요. 사탕수수·감자 등에서 팀이 꾸준히 다시 거둘 수 있는 작물을 고릅니다.
+      - IE 발효조를 만들고 아이템과 유체 출구를 따로 연결하세요. 사탕수수·감자 등에서 팀이 꾸준히 다시 거둘 수 있는 작물을 고릅니다.
       en_us:
-      - >-
-        Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes.
-    dependencies: [{quest: grid_load}]
+      - Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes.
+    dependencies:
+    - quest: steel_and_power.grid_load
     tasks:
     - key: formed
       type: advancement
-      fields: {advancement: immersiveengineering:multiblocks/mb_fermenter, criterion: ''}
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_fermenter
+        criterion: ''
     rewards: []
     shape: circle
     size: 0.85
     optional: true
     id: 581EDA26290CFAF9
   - key: ethanol
-    position: [5.5, 0]
-    title: {ko_kr: 발효조에서 한 양동이, en_us: A Bucket from the Fermenter}
-    icon: {id: immersiveengineering:ethanol_bucket}
+    position:
+    - 0
+    - 1
+    title:
+      ko_kr: 발효조에서 한 양동이
+      en_us: A Bucket from the Fermenter
+    icon:
+      id: immersiveengineering:ethanol_bucket
     description:
       ko_kr:
-      - >-
-        재배 가능한 작물을 발효해 에탄올을 받으세요. 꿀을 넣었다면 유체 탱크뿐 아니라 되돌아오는 유리병의 아이템 출구도 열어 둡니다.
+      - 재배 가능한 작물을 발효해 에탄올을 받으세요. 꿀을 넣었다면 유체 탱크뿐 아니라 되돌아오는 유리병의 아이템 출구도 열어 둡니다.
       en_us:
-      - >-
-        Ferment a renewable crop and collect ethanol. If honey is the feed, give the returned bottles an item exit as well as providing a tank for the fluid.
-    dependencies: [{quest: fermenter}]
+      - Ferment a renewable crop and collect ethanol. If honey is the feed, give the returned bottles an item exit as well as providing a tank for the fluid.
+    dependencies:
+    - quest: fermenter
     tasks:
     - key: ethanol
       type: item
-      fields: {item: {id: immersiveengineering:ethanol_bucket, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:ethanol_bucket
+          count: 1
+        count: 1
     rewards: []
     shape: circle
     size: 0.85
     optional: true
   - key: crusher
-    position: [8, -3.5]
-    title: {ko_kr: 사암을 깨는 새 일, en_us: A New Job for the Crusher}
-    icon: {id: immersiveengineering:crusher}
+    position:
+    - 6
+    - -2
+    title:
+      ko_kr: 사암을 깨는 새 일
+      en_us: A New Job for the Crusher
+    icon:
+      id: immersiveengineering:crusher
     description:
       ko_kr:
-      - >-
-        IE 분쇄기를 세우고 투입 컨베이어와 배출구를 비워 두세요. 이 발전소에서 분쇄기의 첫 고객은 광석이 아니라 정제기에 들어갈 사암입니다.
+      - IE 분쇄기를 세우고 투입 컨베이어와 배출구를 비워 두세요. 이 발전소에서 분쇄기의 첫 고객은 광석이 아니라 정제기에 들어갈 사암입니다.
       en_us:
-      - >-
-        Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line.
-    dependencies: [{quest: grid_load}]
+      - Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line.
+    dependencies:
+    - quest: steel_and_power.grid_load
     tasks:
     - key: formed
       type: advancement
-      fields: {advancement: immersiveengineering:multiblocks/mb_crusher, criterion: ''}
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_crusher
+        criterion: ''
     rewards: []
     shape: circle
     size: 0.85
     optional: true
   - key: crusher_catalyst
-    position: [8, -1.5]
-    title: {ko_kr: 모래에서 찾은 촉매, en_us: A Catalyst from Sandstone}
-    icon: {id: immersiveengineering:dust_saltpeter}
+    position:
+    - 6
+    - 1
+    title:
+      ko_kr: 모래에서 찾은 촉매
+      en_us: A Catalyst from Sandstone
+    icon:
+      id: immersiveengineering:dust_saltpeter
     description:
       ko_kr:
-      - >-
-        사암을 분쇄해 질산칼륨 가루를 얻으세요. 정제기에서 닳지는 않지만, 촉매 칸이 비면 바이오디젤도 나오지 않습니다.
+      - 사암을 분쇄해 질산칼륨 가루를 얻으세요. 정제기에서 닳지는 않지만, 촉매 칸이 비면 바이오디젤도 나오지 않습니다.
       en_us:
-      - >-
-        Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty.
-    dependencies: [{quest: crusher}]
+      - Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty.
+    dependencies:
+    - quest: crusher
     tasks:
     - key: saltpeter
       type: item
-      fields: {item: {id: immersiveengineering:dust_saltpeter, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:dust_saltpeter
+          count: 1
+        count: 1
     rewards: []
     shape: circle
     size: 0.85
     optional: true
   - key: refinery
-    position: [6, 2.5]
-    title: {ko_kr: 정제기에 모이는 원료, en_us: Feeds Meet at the Refinery}
-    icon: {id: immersiveengineering:refinery}
+    position:
+    - 0
+    - 4
+    title:
+      ko_kr: 정제기에 모이는 원료
+      en_us: Feeds Meet at the Refinery
+    icon:
+      id: immersiveengineering:refinery
     description:
       ko_kr:
-      - >-
-        이제 세 공급선을 한곳에 모으세요. 유체 입구 둘과 앞쪽 유체 출구, 손이 닿는 촉매 칸을 둔 IE 정제기를 만들면 어느 원료가 말랐는지 한눈에 보입니다.
+      - 이제 세 공급선을 한곳에 모으세요. 유체 입구 둘과 앞쪽 유체 출구, 손이 닿는 촉매 칸을 둔 IE 정제기를 만들면 어느 원료가 말랐는지 한눈에 보입니다.
       en_us:
-      - >-
-        Bring the three supply lines together. Form an IE refinery with two fluid inputs, a front fluid output and an accessible catalyst slot so a dry feed is obvious at a glance.
-    dependencies: [{quest: plant_oil}, {quest: ethanol}, {quest: crusher_catalyst}]
+      - Bring the three supply lines together. Form an IE refinery with two fluid inputs, a front fluid output and an accessible catalyst slot so a dry feed is obvious at a glance.
+    dependencies:
+    - quest: plant_oil
+    - quest: ethanol
+    - quest: crusher_catalyst
     tasks:
     - key: formed
       type: advancement
-      fields: {advancement: immersiveengineering:multiblocks/mb_refinery, criterion: ''}
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_refinery
+        criterion: ''
     rewards: []
     shape: circle
     size: 0.85
     optional: true
   - key: biodiesel
-    position: [6, 4.5]
-    title: {ko_kr: 두 액체와 닳지 않는 한 줌, en_us: Two Fluids and One Lasting Pinch}
-    icon: {id: immersiveengineering:biodiesel_bucket}
+    position:
+    - 0
+    - 7
+    title:
+      ko_kr: 두 액체와 닳지 않는 한 줌
+      en_us: Two Fluids and One Lasting Pinch
+    icon:
+      id: immersiveengineering:biodiesel_bucket
     description:
       ko_kr:
-      - >-
-        식물성 기름과 에탄올을 같은 양으로 보내고 촉매 칸에는 질산칼륨을 남겨 두세요. 촉매는 그대로지만 두 탱크 중 하나라도 마르면 바이오디젤 주문이 멈춥니다.
+      - 식물성 기름과 에탄올을 같은 양으로 보내고 촉매 칸에는 질산칼륨을 남겨 두세요. 촉매는 그대로지만 두 탱크 중 하나라도 마르면 바이오디젤 주문이 멈춥니다.
       en_us:
-      - >-
-        Bring plant oil and ethanol to the refinery in equal amounts and leave saltpeter in the catalyst slot. The catalyst remains; the two fluids become biodiesel together, so either empty tank stops the order.
-    dependencies: [{quest: refinery}]
+      - Bring plant oil and ethanol to the refinery in equal amounts and leave saltpeter in the catalyst slot. The catalyst remains; the two fluids become biodiesel together, so either empty tank stops the order.
+    dependencies:
+    - quest: refinery
     tasks:
     - key: biodiesel
       type: item
-      fields: {item: {id: immersiveengineering:biodiesel_bucket, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:biodiesel_bucket
+          count: 1
+        count: 1
     rewards: []
     shape: hexagon
     size: 1.25
     optional: true
   - key: diesel_option
-    position: [6, 6.5]
-    title: {ko_kr: 밭이 발전소가 되는 순간, en_us: When Fields Become a Power Plant}
-    icon: {id: immersiveengineering:diesel_generator}
+    position:
+    - 0
+    - 10
+    title:
+      ko_kr: 밭이 발전소가 되는 순간
+      en_us: When Fields Become a Power Plant
+    icon:
+      id: immersiveengineering:diesel_generator
     description:
       ko_kr:
-      - >-
-        디젤 발전기를 만들고 바이오디젤을 공급하세요. 전력을 받을 곳이 있을 때만 돌며 4096 IF/t를 연결된 출력 단자끼리 나눕니다.
+      - 디젤 발전기를 만들고 바이오디젤을 공급하세요. 전력을 받을 곳이 있을 때만 돌며 4096 IF/t를 연결된 출력 단자끼리 나눕니다.
       en_us:
-      - >-
-        Form the diesel generator and feed it biodiesel. It supplies HV power only while an output accepts energy, and its 4096 IF/t output is split among the connected plugs.
-    dependencies: [{quest: biodiesel}]
+      - Form the diesel generator and feed it biodiesel. It supplies HV power only while an output accepts energy, and its 4096 IF/t output is split among the connected plugs.
+    dependencies:
+    - quest: biodiesel
     tasks:
     - key: formed
       type: advancement
-      fields: {advancement: immersiveengineering:multiblocks/mb_dieselgen, criterion: ''}
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_dieselgen
+        criterion: ''
     rewards: []
     shape: hexagon
     size: 1.25
     optional: true
     id: 7321431ACA799C21
   - key: high_voltage
-    position: [6, 8.5]
-    title: {ko_kr: 큰 전기는 문 앞에서 낮춘다, en_us: Step It Down at the Door}
-    icon: {id: immersiveengineering:transformer_hv}
+    position:
+    - 0
+    - 13
+    title:
+      ko_kr: 큰 전기는 문 앞에서 낮춘다
+      en_us: Step It Down at the Door
+    icon:
+      id: immersiveengineering:transformer_hv
     description:
       ko_kr:
-      - >-
-        발전기 출력은 HV 커넥터와 강철 전선으로 옮기고, 기존 LV 작업장에 넣기 전에 HV 변압기로 낮추세요. 큰 출력도 전압이 맞는 길이 있어야 쓸 수 있습니다.
+      - 발전기 출력은 HV 커넥터와 강철 전선으로 옮기고, 기존 LV 작업장에 넣기 전에 HV 변압기로 낮추세요. 큰 출력도 전압이 맞는 길이 있어야 쓸 수 있습니다.
       en_us:
-      - >-
-        Carry the diesel generator's output on HV connectors and steel wire, then step it down with an HV transformer before feeding the existing LV workshop. High output is useful only when the route matches its voltage.
-    dependencies: [{quest: diesel_option}]
+      - Carry the diesel generator's output on HV connectors and steel wire, then step it down with an HV transformer before feeding the existing LV workshop. High output is useful only when the route matches its voltage.
+    dependencies:
+    - quest: diesel_option
     tasks:
     - key: hv_connectors
       type: item
-      fields: {item: {id: immersiveengineering:connector_hv, count: 1}, count: 2}
+      fields:
+        item:
+          id: immersiveengineering:connector_hv
+          count: 1
+        count: 2
     - key: hv_wire
       type: item
-      fields: {item: {id: immersiveengineering:wirecoil_steel, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_steel
+          count: 1
+        count: 1
     - key: transformer
       type: item
-      fields: {item: {id: immersiveengineering:transformer_hv, count: 1}, count: 1}
+      fields:
+        item:
+          id: immersiveengineering:transformer_hv
+          count: 1
+        count: 1
     - key: stepped_down
       type: checkmark
-      title: {ko_kr: 변압기를 지난 전력이 LV 작업장을 움직인다, en_us: Power beyond the transformer runs an LV customer}
+      title:
+        ko_kr: 변압기를 지난 전력이 LV 작업장을 움직인다
+        en_us: Power beyond the transformer runs an LV customer
     rewards: []
     shape: circle
     size: 0.9
     optional: true
   - key: net_power
-    position: [4.5, 10.5]
-    title: {ko_kr: 발전소가 먹고 남긴 몫, en_us: Net Power}
-    icon: {id: immersiveengineering:diesel_generator}
+    position:
+    - 0
+    - 16
+    title:
+      ko_kr: 발전소가 먹고 남긴 몫
+      en_us: Net Power
+    icon:
+      id: immersiveengineering:diesel_generator
     description:
       ko_kr:
-      - >-
-        압착기·발효조·정제기에 원료를 보내면서 프레스 주문도 받으세요. 작업 뒤 연료와 축전량이 회복되어야 성공입니다. 발전기 명판만으로 공장 전기요금이 납부되지는 않습니다.
+      - 압착기·발효조·정제기에 원료를 보내면서 프레스 주문도 받으세요. 작업 뒤 연료와 축전량이 회복되어야 성공입니다. 발전기 명판만으로 공장 전기요금이 납부되지는 않습니다.
       en_us:
-      - >-
-        Keep the squeezer, fermenter and refinery supplied while the press takes an order. The station succeeds when fuel and stored energy recover afterward; gross generator output does not pay a factory bill by itself.
-    dependencies: [{quest: high_voltage}, {quest: buffer}]
+      - Keep the squeezer, fermenter and refinery supplied while the press takes an order. The station succeeds when fuel and stored energy recover afterward; gross generator output does not pay a factory bill by itself.
+    dependencies:
+    - quest: high_voltage
+    - quest: steel_and_power.buffer
     tasks:
     - key: recovered
       type: checkmark
-      title: {ko_kr: 연료 공장과 프레스가 일한 뒤 전력 비축이 회복됐다, en_us: Stored power recovered after the fuel works and press ran}
+      title:
+        ko_kr: 연료 공장과 프레스가 일한 뒤 전력 비축이 회복됐다
+        en_us: Stored power recovered after the fuel works and press ran
     rewards:
     - key: station_cake
       type: item
-      fields: {item: {id: minecraft:cake, count: 1}, count: 1}
+      fields:
+        item:
+          id: minecraft:cake
+          count: 1
+        count: 1
     shape: circle
     size: 0.9
     optional: true
     id: 175BA3CC69EF71E0
   - key: black_start
-    position: [7.5, 10.5]
-    title: {ko_kr: 빈 연료통 다음 날, en_us: Black Start}
-    icon: {id: immersiveengineering:capacitor_lv}
+    position:
+    - 0
+    - 19
+    title:
+      ko_kr: 빈 연료통 다음 날
+      en_us: Black Start
+    icon:
+      id: immersiveengineering:capacitor_lv
     description:
       ko_kr:
-      - >-
-        디젤 발전기를 멈춘 뒤 비축 전력이나 처음 골랐던 전원으로 연료 공장을 다시 켜세요. 빈 연료통이 연료 생산까지 막는 발전소라면 휴일만큼은 확실합니다.
+      - 디젤 발전기를 멈춘 뒤 비축 전력이나 처음 골랐던 전원으로 연료 공장을 다시 켜세요. 빈 연료통이 연료 생산까지 막는 발전소라면 휴일만큼은 확실합니다.
       en_us:
-      - >-
-        Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday.
-    dependencies: [{quest: net_power}]
+      - Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday.
+    dependencies:
+    - quest: net_power
     tasks:
     - key: restarted
       type: checkmark
-      title: {ko_kr: 예비 전원이 연료 생산을 먼저 되살렸다, en_us: Reserve power restarted fuel production first}
+      title:
+        ko_kr: 예비 전원이 연료 생산을 먼저 되살렸다
+        en_us: Reserve power restarted fuel production first
     rewards: []
     shape: circle
     size: 0.9
     optional: true
   images: []
-  quest_links: []
+  quest_links:
+  - key: grid_foundation
+    quest: steel_and_power.buffer
+    position:
+    - 3
+    - -9
+    shape: circle
+    size: 0.8
 external_quests:
-  steel_and_power.improved_steel: 50DE9E20547200E4
-  steel_and_power.metal_press: 73BC44EABA29047D
+  steel_and_power.buffer: 041729D691B49CFF
+  steel_and_power.grid_load: 38D11241ABEF85D0

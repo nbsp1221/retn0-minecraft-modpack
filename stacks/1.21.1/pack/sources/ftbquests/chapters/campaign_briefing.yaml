@@ -11,8 +11,8 @@ chapter:
   icon:
     id: minecraft:compass
   title:
-    ko_kr: 공장과 원정의 지도
-    en_us: Factories and Expeditions
+    ko_kr: 산업 진행 지도
+    en_us: Industrial Progress Map
   description:
     ko_kr: 공장이 성장하는 추천 경로입니다. 각 아이콘을 눌러 해당 작업장으로 이동하세요.
     en_us: Follow the suggested route as your factory grows. Select an icon to visit its workshop.
@@ -32,11 +32,11 @@ chapter:
     description:
       ko_kr:
       - 공장을 키워 로켓과 보급품을 만들고 네 천체로 원정을 떠나세요. 앞 시대의 설비는 다음 주문에도 쓰입니다. 혼자라면 공정이 도는 동안 다음 작업을, 함께라면 서로 다른 공장 주문을 맡아 보세요.
-      - 네모는 작업, 큰 육각형은 합류와 새 능력, 작은 원은 선택 투자입니다. 연결선은 실제 선행관계를 나타냅니다. 철도·탐험은 독립 사업이며 행성 방문 순서와 귀환은 여러분이 정합니다.
+      - 제철소의 프레스와 전력망에서 전자 부품·기계 케이스로 이어집니다. 고분자와 핵연료 공장은 병행해 로켓 부품을 공급합니다. 저장·자동 주문과 발전소 확장은 공장이 커질 때 돌아올 작업입니다. 행성 방문 순서와 귀환은 여러분이 정합니다.
       - 아이템 과제는 소유를 감지합니다. 배관·가동·수율은 자동 검증하지 못하므로 ‘직접 확인’은 적힌 실제 작업을 수행한 뒤 눌러 주세요.
       en_us:
       - Grow a factory that can build rockets and supplies for expeditions to four worlds. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders.
-      - Squares are jobs, large hexagons are joins and new capabilities, and small circles are optional investments. Lines show actual prerequisites. Rail and exploration are independent projects; choose your own planet order and returns.
+      - The steelworks press and grid lead to electronic parts and machine casings. Polymer and nuclear-fuel workshops can work in parallel toward rocket components. Return to storage, autocrafting and power expansion as the factory grows. Choose your own planet order and returns.
       - Item tasks detect possession. The book cannot automatically verify plumbing, operation or yield. Press a Confirm task only after performing its stated practical job.
     dependencies: []
     tasks:
@@ -71,7 +71,7 @@ chapter:
     shape: hexagon
     size: 1.15
   - key: route_3
-    quest: power_grid.grid_load
+    quest: steel_and_power.grid_load
     position:
     - -4
     - 1
@@ -87,10 +87,10 @@ chapter:
   - key: route_5
     quest: factory_network.order_trial
     position:
-    - 4
+    - 9
     - 1
-    shape: hexagon
-    size: 1.15
+    shape: circle
+    size: 0.85
   - key: route_6
     quest: polymer_chemistry.polymer
     position:
@@ -161,6 +161,13 @@ chapter:
     - 9.5
     shape: circle
     size: 0.85
+  - key: grid_expansion
+    quest: power_grid.power_budget
+    position:
+    - 9
+    - 4
+    shape: circle
+    size: 0.85
   images:
   - key: industrial_map
     position:
@@ -192,21 +199,6 @@ chapter:
       alpha: 0
       text_on_image: true
       text_shadow: true
-  - key: independent_map
-    position:
-    - 0
-    - 11.5
-    size:
-    - 11
-    - 0.5
-    image: ftbquests:textures/gui/alert.png
-    title:
-      ko_kr: 독립 사업 · 철도를 즐기려면
-      en_us: Independent Project · Take the Railway
-    fields:
-      alpha: 0
-      text_on_image: true
-      text_shadow: true
 external_quests:
   create_ore_beneficiation.return_to_foundry: 1AC2B83D2D3E484B
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
@@ -221,6 +213,7 @@ external_quests:
   planetary_logistics.outpost_refuel: 6BB36609A3B47DE1
   planetary_logistics.venus: 27B5A34F2D1BB688
   polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  power_grid.grid_load: 38D11241ABEF85D0
+  power_grid.power_budget: 001583FFFBCFBD45
   space_expedition.departure: 36D251DBD679CEC3
+  steel_and_power.grid_load: 38D11241ABEF85D0
   steel_and_power.metal_press: 73BC44EABA29047D

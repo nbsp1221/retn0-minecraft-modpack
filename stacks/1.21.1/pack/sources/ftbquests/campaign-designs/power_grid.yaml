@@ -1,176 +1,131 @@
 schema_version: 1
 chapter: power_grid
-entry: The steelworks has formed an unpowered IE metal press and can supply steel, treated wood, copper wire and the basic components used by the first generators.
-exit: The factory has a buffered IE LV grid tested with the metal press and another chosen useful electrical load. The grid supplies the first infusion orders; preheating is an optional throughput investment.
+entry: Return as more machines draw on your grid. Diagnose storage and demand, then turn crops into fuel for a working power plant.
+exit: The player can diagnose demand and operate a crop-fed power plant when the factory needs expansion.
 external_quests:
-  steel_and_power.improved_steel: 50DE9E20547200E4
-  steel_and_power.metal_press: 73BC44EABA29047D
+  steel_and_power.buffer: 041729D691B49CFF
+  steel_and_power.grid_load: 38D11241ABEF85D0
 quests:
-- key: generate
-  goal: Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns.
-  purpose: Teach the boundary between Create rotation and IE kinetic generation before the source choice.
-  prerequisites: []
-  optional: true
-  proof: Observe one kinetic dynamo item; operation is demonstrated by the chosen rotor quest and the later grid task.
-  reward_role: The completed equipment is the reward.
-- key: wind_source
-  goal: Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station.
-  purpose: Offer a low-cost, site-sensitive starter source.
-  prerequisites: [generate]
-  optional: true
-  proof: Observe one windmill item; the player confirms the installed rotor is turning.
-  reward_role: The completed source is the reward.
-- key: water_rotor
-  goal: Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows.
-  purpose: Offer a steadier starter source with a higher material and siting cost.
-  prerequisites: [generate]
-  optional: true
-  proof: Observe one water wheel item; the player confirms flowing water turns the installed rotor.
-  reward_role: The completed source is the reward.
-- key: thermoelectric
-  goal: Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference.
-  purpose: Offer a compact starter source with a different material and layout tradeoff.
-  prerequisites: []
-  optional: true
-  proof: Observe one thermoelectric generator item; the player confirms an opposing hot-cold pair produces energy.
-  reward_role: The completed source is the reward.
-- key: wire
-  goal: Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward.
-  purpose: Teach the electrical network vocabulary by wiring an actual customer.
-  prerequisites: [wind_source, water_rotor, thermoelectric]
-  optional: false
-  proof: Observe the wiring parts and confirm that the selected source supplies the press through the IE wire network.
-  reward_role: The functioning route is the reward.
-- key: grid_load
-  goal: Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system.
-  purpose: Turn wiring practice into the first useful factory order and visible chapter milestone.
-  prerequisites: [wire, steel_and_power.metal_press]
-  optional: false
-  proof: Observe pressed steel plates and confirm they were produced by the powered IE press.
-  reward_role: A few workshop lights celebrate the first working circuit without skipping progression.
 - key: voltmeter
   goal: Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
   purpose: Give players a diagnostic method instead of encouraging blind generator spam.
-  prerequisites: [buffer]
+  prerequisites:
+  - steel_and_power.buffer
   optional: true
   proof: Observe one multimeter item and confirm capacitor storage changes and loss between two connected wire endpoints were checked.
   reward_role: The diagnostic capability is the reward.
 - key: load_shedding
   goal: Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
   purpose: Teach branch isolation as a practical maintenance and load-management tool.
-  prerequisites: [buffer]
+  prerequisites:
+  - steel_and_power.buffer
   optional: true
   proof: Observe one breaker switch item and confirm only the press branch was isolated.
   reward_role: The safer, serviceable layout is the reward.
-- key: redstone_acid
-  goal: Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid.
-  purpose: Expose the otherwise hidden material reason behind electrical storage.
-  prerequisites: [grid_load]
-  optional: false
-  proof: Observe one redstone acid bucket.
-  reward_role: The useful intermediate is consumed by the next investment.
-- key: buffer
-  goal: Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; the stored charge covers a short surge, not a permanently undersized source.
-  purpose: Teach storage configuration and the difference between peak demand and sustained deficit.
-  prerequisites: [redstone_acid]
-  optional: false
-  proof: Observe one LV capacitor and confirm its configured faces charge and discharge in the working route.
-  reward_role: The durable buffer is the reward.
-- key: preheater
-  goal: Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
-  purpose: Heat Joins the Grid
-  prerequisites: [buffer, steel_and_power.improved_steel]
-  optional: true
-  proof: Observe one blast-furnace preheater and confirm that the powered attachment accelerates the improved furnace.
-  reward_role: The faster steelworks is the reward.
 - key: power_budget
-  goal: Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation.
-  purpose: Require independent application of source, distribution, storage and load knowledge before electricity opens the chemical era.
-  prerequisites: [buffer]
-  optional: false
+  goal: Once your factory has a second electrical machine, run it alongside the metal press, then watch the LV capacitor recover after both orders end. Choose a machine with a real order, such as the metallurgic infuser, preheater or squeezer. There is no need to build a machine just for this trial. If storage does not recover, stagger the work or expand generation.
+  purpose: Offer a demand-driven expansion trial after a real second customer exists; do not gate chemical entry on this exercise.
+  prerequisites:
+  - steel_and_power.buffer
+  optional: true
   proof: Confirm the press and one other chosen electrical machine complete useful work and stored charge recovers afterward.
   reward_role: A modest meal marks a stable second shift without affecting progression.
 - key: squeezer
   goal: Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go.
   purpose: Start the optional plant-oil supply line and teach its distinct ports.
-  prerequisites: [grid_load]
+  prerequisites:
+  - steel_and_power.grid_load
   optional: true
   proof: The IE advancement observes formation of the multiblock.
   reward_role: The reusable processing machine is the reward.
 - key: plant_oil
   goal: Squeeze a crop you can replenish and collect plant oil without consuming the next planting. Different seeds yield different amounts, so the best feed is the one your farm can keep supplying.
   purpose: Prove the oil line operates and connect fuel production to sustainable farm throughput.
-  prerequisites: [squeezer]
+  prerequisites:
+  - squeezer
   optional: true
   proof: Observe one plant-oil bucket.
   reward_role: The produced feedstock is the reward.
 - key: fermenter
   goal: Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes.
   purpose: Start the independent ethanol supply line and teach its output handling.
-  prerequisites: [grid_load]
+  prerequisites:
+  - steel_and_power.grid_load
   optional: true
   proof: The IE advancement observes formation of the multiblock.
   reward_role: The reusable processing machine is the reward.
 - key: ethanol
   goal: Ferment a renewable crop and collect ethanol. If honey is the feed, give the returned bottles an item exit as well as providing a tank for the fluid.
   purpose: Prove the ethanol line operates and reveal a feed-dependent secondary output.
-  prerequisites: [fermenter]
+  prerequisites:
+  - fermenter
   optional: true
   proof: Observe one ethanol bucket.
   reward_role: The produced feedstock is the reward.
 - key: crusher
   goal: Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line.
   purpose: Install the third supply line as a machine with a concrete customer instead of bundling construction and production into one checklist.
-  prerequisites: [grid_load]
+  prerequisites:
+  - steel_and_power.grid_load
   optional: true
   proof: The IE advancement observes formation of the crusher multiblock.
   reward_role: The reusable crusher capability is the reward.
 - key: crusher_catalyst
   goal: Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty.
   purpose: Make the third, non-fluid refinery input visible through an actual production order.
-  prerequisites: [crusher]
+  prerequisites:
+  - crusher
   optional: true
   proof: Observe saltpeter dust produced after the crusher is commissioned.
   reward_role: The reusable catalyst is the reward.
 - key: refinery
   goal: Bring the three supply lines together. Form an IE refinery with two fluid inputs, a front fluid output and an accessible catalyst slot so a dry feed is obvious at a glance.
   purpose: Make the refinery a visible integration milestone where the two fluids and retained catalyst converge.
-  prerequisites: [plant_oil, ethanol, crusher_catalyst]
+  prerequisites:
+  - plant_oil
+  - ethanol
+  - crusher_catalyst
   optional: true
   proof: The IE advancement observes formation of the multiblock.
   reward_role: The reusable mixing machine is the reward.
 - key: biodiesel
   goal: Bring plant oil and ethanol to the refinery in equal amounts and leave saltpeter in the catalyst slot. The catalyst remains; the two fluids become biodiesel together, so either empty tank stops the order.
   purpose: Integrate the oil, ethanol, catalyst and refinery branches into one observable fuel batch.
-  prerequisites: [refinery]
+  prerequisites:
+  - refinery
   optional: true
   proof: Observe one biodiesel bucket.
   reward_role: The finished fuel is used by the next project.
 - key: diesel_option
   goal: Form the diesel generator and feed it biodiesel. It supplies HV power only while an output accepts energy, and its 4096 IF/t output is split among the connected plugs.
   purpose: Offer industrial-scale generation after players have built its complete fuel economy.
-  prerequisites: [biodiesel]
+  prerequisites:
+  - biodiesel
   optional: true
   proof: The IE advancement observes formation of the multiblock; operation is proven after voltage conversion.
   reward_role: The large generator is the reward.
 - key: high_voltage
   goal: Carry the diesel generator's output on HV connectors and steel wire, then step it down with an HV transformer before feeding the existing LV workshop. High output is useful only when the route matches its voltage.
   purpose: Prevent the generator milestone from hiding the required HV-to-LV distribution capability.
-  prerequisites: [diesel_option]
+  prerequisites:
+  - diesel_option
   optional: true
   proof: Observe the HV wire, connectors and transformer and confirm the stepped-down side powers an LV customer.
   reward_role: The scalable distribution infrastructure is the reward.
 - key: net_power
   goal: Keep the squeezer, fermenter and refinery supplied while the press takes an order. The station succeeds when fuel and stored energy recover afterward; gross generator output does not pay a factory bill by itself.
   purpose: Test whether the optional fuel station produces useful net power under its own process load.
-  prerequisites: [high_voltage, buffer]
+  prerequisites:
+  - high_voltage
+  - steel_and_power.buffer
   optional: true
   proof: Confirm fuel production continued, the press completed its order and stored energy recovered.
   reward_role: A small celebratory cake marks a functioning power station.
 - key: black_start
   goal: Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday.
   purpose: Teach recovery from the self-powering fuel loop's distinctive failure state.
-  prerequisites: [net_power]
+  prerequisites:
+  - net_power
   optional: true
   proof: Confirm the reserve or backup source restarted fuel production before the diesel generator returned.
   reward_role: Recovery confidence is the reward.

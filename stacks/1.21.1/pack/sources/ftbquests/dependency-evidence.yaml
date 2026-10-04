@@ -160,42 +160,42 @@ dependencies:
     commission_train: The actual delivery requires commissioned rolling stock of the matching gauge.
   freight_network.return_load:
     commission_train: The optional return-cargo test needs a working train; no return load is required without a customer.
-  power_grid.generate: {}
-  power_grid.wind_source:
+  steel_and_power.generate: {}
+  steel_and_power.wind_source:
     generate: The IE windmill attaches to the kinetic dynamo that converts its rotation into FE.
-  power_grid.water_rotor:
+  steel_and_power.water_rotor:
     generate: The IE water wheel attaches to the kinetic dynamo that converts its rotation into FE.
-  power_grid.thermoelectric: {}
-  power_grid.wire:
+  steel_and_power.thermoelectric: {}
+  steel_and_power.wire:
     wind_source: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
     water_rotor: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
     thermoelectric: Completing any one starter source supplies the electrical route; the quest uses one-completed dependency semantics.
-  power_grid.grid_load:
+  steel_and_power.grid_load:
     wire: The useful press order requires an IE electrical route from the chosen source.
-    steel_and_power.metal_press: This order uses the formed metal press.
+    metal_press: This order uses the formed metal press.
   power_grid.voltmeter:
-    buffer: Diagnosis compares generation, delivery and stored energy on the completed buffered route.
-  power_grid.preheater:
+    steel_and_power.buffer: Diagnosis compares generation, delivery and stored energy on the completed buffered route.
+  steel_and_power.preheater:
     buffer: The second industrial load is attached only after the grid has storage for demand spikes.
-    steel_and_power.improved_steel: The preheater attaches to the improved blast furnace.
+    improved_steel: The preheater attaches to the improved blast furnace.
   power_grid.power_budget:
-    buffer: Stored energy makes recovery after the press and a chosen second useful electrical load observable.
+    steel_and_power.buffer: Stored energy makes recovery after the press and a chosen second useful electrical load observable.
   power_grid.load_shedding:
-    buffer: The buffered grid supplies the live and isolated branches during this optional switching exercise.
-  power_grid.redstone_acid:
-    grid_load: The operating grid provides the reason to invest in electrical storage.
-  power_grid.buffer:
+    steel_and_power.buffer: The buffered grid supplies the live and isolated branches during this optional switching exercise.
+  steel_and_power.redstone_acid: {}
+  steel_and_power.buffer:
+    grid_load: The storage output check reuses the commissioned press as a real load; the same press order can demonstrate both operation and capacitor output.
     redstone_acid: The LV capacitor recipe consumes redstone acid as its electrolyte.
   power_grid.squeezer:
-    grid_load: The powered workshop is required before the optional fuel-processing line can operate.
+    steel_and_power.grid_load: The powered workshop is required before the optional fuel-processing line can operate.
   power_grid.fermenter:
-    grid_load: The powered workshop is required before the optional fuel-processing line can operate.
+    steel_and_power.grid_load: The powered workshop is required before the optional fuel-processing line can operate.
   power_grid.plant_oil:
     squeezer: The squeezer processes crops into plant oil.
   power_grid.ethanol:
     fermenter: The fermenter processes crops into ethanol.
   power_grid.crusher:
-    grid_load: The powered workshop is required before the optional catalyst-processing line can operate.
+    steel_and_power.grid_load: The powered workshop is required before the optional catalyst-processing line can operate.
   power_grid.crusher_catalyst:
     crusher: The formed crusher processes sandstone into the refinery catalyst.
   power_grid.refinery:
@@ -210,7 +210,7 @@ dependencies:
     diesel_option: The diesel generator outputs HV power that needs matching transmission and voltage conversion.
   power_grid.net_power:
     high_voltage: The optional plant must deliver its HV output through a usable stepped-down route.
-    buffer: Stored energy reveals whether the station recovers after its own process load and a customer order.
+    steel_and_power.buffer: Stored energy reveals whether the station recovers after its own process load and a customer order.
   power_grid.black_start:
     net_power: A self-powering station must first operate before its restart path can be tested.
   steel_and_power.blastbrick: {}
@@ -231,24 +231,24 @@ dependencies:
     steel_plate: Reinforced blast bricks consume steel plates and prepare the steelworks for electrified throughput.
   steel_and_power.engineering_block:
     steel_components: Heavy engineering consumes steel components.
-  steel_and_power.rose_quartz: {}
-  steel_and_power.polished_quartz:
+  digital_chemistry.rose_quartz: {}
+  digital_chemistry.polished_quartz:
     rose_quartz: Polishing consumes rose quartz.
-  steel_and_power.electron_tubes:
+  digital_chemistry.electron_tubes:
     polished_quartz: Electron tubes consume polished quartz.
-  steel_and_power.blaze_burner: {}
-  steel_and_power.heated_brass:
+  digital_chemistry.blaze_burner: {}
+  digital_chemistry.heated_brass:
     blaze_burner: Heated brass mixing requires a fueled blaze burner.
-  steel_and_power.deployer:
+  digital_chemistry.deployer:
     electron_tubes: Deployer construction uses electron tubes.
     heated_brass: Its casing uses brass.
-  steel_and_power.assembly:
+  digital_chemistry.assembly:
     deployer: Sequenced assembly uses deployers.
-  steel_and_power.controlled_transfer:
+  digital_chemistry.controlled_transfer:
     heated_brass: Filtered funnels use brass.
-  steel_and_power.stock_control:
+  digital_chemistry.stock_control:
     heated_brass: The stockpile switch uses brass fittings.
-  steel_and_power.speed_control:
+  digital_chemistry.speed_control:
     assembly: Precision mechanisms are used in rotation speed controllers.
   polymer_chemistry.crusher:
     digital_chemistry.machine_platform: The crusher consumes a steel casing.
@@ -393,9 +393,9 @@ dependencies:
     propellant: The installed engine needs suitable propellant.
     oxygen_charge: A charged spacesuit is essential survival preparation.
   digital_chemistry.processor_workshop:
-    power_grid.grid_load: First powered IE production teaches the source-line-load connection reused to supply the inscriber directly with FE; a two-load recovery test is not required to begin printing.
+    steel_and_power.grid_load: First powered IE production teaches the source-line-load connection reused to supply the inscriber directly with FE; a two-load recovery test is not required to begin printing.
     steel_and_power.blast_furnace: The inscriber consumes steel.
-    steel_and_power.electron_tubes: The inscriber consumes an electron tube.
+    electron_tubes: The inscriber consumes an electron tube.
   digital_chemistry.silicon: {}
   digital_chemistry.printed_silicon:
     processor_workshop: Printing uses an inscriber; any accepted silicon feed remains valid.
@@ -409,9 +409,9 @@ dependencies:
     calculation_processor: A steel casing consumes two calculation processors.
     steel_and_power.steel_components: A steel casing consumes four steel components.
   digital_chemistry.infuser:
-    power_grid.power_budget: The first Mekanism machine is powered from the commissioned IE grid, and its recipe consumes the grid's LV capacitor technology.
+    steel_and_power.buffer: The infuser recipe consumes an LV capacitor, and configured storage supplies the new workshop; a second-load trial is not a prerequisite.
     steel_and_power.engineering_block: The infuser consumes heavy engineering.
-    steel_and_power.heated_brass: The infuser consumes a brass casing.
+    heated_brass: The infuser consumes a brass casing.
   digital_chemistry.infusion:
     infuser: The alloy is made in the infuser.
   digital_chemistry.basic_circuit:

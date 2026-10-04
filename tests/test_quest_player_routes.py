@@ -50,8 +50,8 @@ class PlayerRoutesTest(unittest.TestCase):
             campaign.validate_player_routes(self.docs)
 
     def test_preheater_does_not_gate_digital_entry(self):
-        self.quest('power_grid', 'power_budget')['dependencies'] = [{'quest': 'preheater'}]
-        with self.assertRaisesRegex(AssertionError, 'infuser without furnace upgrades'):
+        self.quest('digital_chemistry', 'infuser')['dependencies'].append({'quest': 'steel_and_power.preheater'})
+        with self.assertRaisesRegex(AssertionError, 'single-load grid'):
             campaign.validate_player_routes(self.docs)
 
     def test_improved_furnace_does_not_gate_infuser(self):
@@ -103,6 +103,28 @@ class PlayerRoutesTest(unittest.TestCase):
         self.quest('planetary_logistics', 'outpost_refuel')['dependencies'] = [{'quest': 'outpost_power'}]
         with self.assertRaisesRegex(AssertionError, 'portable refuelling'):
             campaign.validate_player_routes(self.docs)
+
+    def test_storage_material_can_be_prepared_before_power(self):
+        self.quest('steel_and_power', 'redstone_acid')['dependencies'] = [{'quest': 'grid_load'}]
+        with self.assertRaisesRegex(AssertionError, 'prepare storage electrolyte'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_second_load_cannot_gate_first_infusion(self):
+        self.quest('digital_chemistry', 'infuser')['dependencies'].append({'quest': 'power_grid.power_budget'})
+        with self.assertRaisesRegex(AssertionError, 'single-load grid'):
+            campaign.validate_player_routes(self.docs)
+
+    def test_first_electrical_operation_still_matters(self):
+        for foundation in ('grid_load', 'buffer'):
+            with self.subTest(foundation=foundation):
+                quest = self.quest('steel_and_power', 'buffer') if foundation == 'grid_load' else self.quest('digital_chemistry', 'infuser')
+                excluded = 'grid_load' if foundation == 'grid_load' else 'steel_and_power.buffer'
+                original = quest['dependencies']
+                quest['dependencies'] = [d for d in original if d['quest'] != excluded]
+                with self.assertRaisesRegex(AssertionError, 'infusion missing electrical foundation'):
+                    campaign.validate_player_routes(self.docs)
+                quest['dependencies'] = original
+
 
 if __name__ == '__main__':
     unittest.main()

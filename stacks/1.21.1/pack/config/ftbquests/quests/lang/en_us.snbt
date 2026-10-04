@@ -428,7 +428,7 @@
 	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
-	chapter.7D3E53A770C86214.title: "1 · Working with Fire"
+	chapter.7D3E53A770C86214.title: "The Foundry"
 	chapter.7D3E53A770C86214.chapter_subtitle: ["Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying."]
 	quest.059E401899D0BEC9.title: "Furnace or Foundry"
 	quest.059E401899D0BEC9.quest_desc: ["Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal."]
@@ -458,7 +458,7 @@
 		""
 		"The Create workshop is your next customer. Its first press and propeller use 13 iron, but you need not stockpile it all at once."
 	]
-	chapter.53DEFC335652EF26.title: "2 · Production Takes Over"
+	chapter.53DEFC335652EF26.title: "Ore Preparation and Alloys"
 	chapter.53DEFC335652EF26.chapter_subtitle: ["Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery."]
 	quest.7B70FAB5843A97BB.title: "An Andesite Machine Frame"
 	quest.7B70FAB5843A97BB.quest_desc: ["Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines."]
@@ -564,17 +564,17 @@
 	quest.3F1C3FC33E75350F.quest_desc: ["Combine the propeller with an andesite casing and a shaft to build an encased fan. Its airflow changes behavior according to the block it passes through."]
 	quest.51B23D363AF1C93E.title: "Millstone"
 	quest.51B23D363AF1C93E.quest_desc: ["Combine a cogwheel, andesite casing, and stone to make a millstone. Power enters from its side; items enter from above and leave from the side."]
-	chapter.5761727DE401EC58.title: "Factories and Expeditions"
+	chapter.5761727DE401EC58.title: "Industrial Progress Map"
 	chapter.5761727DE401EC58.chapter_subtitle: ["Follow the suggested route as your factory grows. Select an icon to visit its workshop."]
 	quest.38C4C1840E4A4C33.title: "From First Iron to the Next Route"
 	quest.38C4C1840E4A4C33.quest_desc: [
 		"Grow a factory that can build rockets and supplies for expeditions to four worlds. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders."
-		"Squares are jobs, large hexagons are joins and new capabilities, and small circles are optional investments. Lines show actual prerequisites. Rail and exploration are independent projects; choose your own planet order and returns."
+		"The steelworks press and grid lead to electronic parts and machine casings. Polymer and nuclear-fuel workshops can work in parallel toward rocket components. Return to storage, autocrafting and power expansion as the factory grows. Choose your own planet order and returns."
 		"Item tasks detect possession. The book cannot automatically verify plumbing, operation or yield. Press a Confirm task only after performing its stated practical job."
 	]
 	task.02747957FBCB74A5.title: "Read: campaign goals and how to complete tasks"
-	chapter.4DA4B9EFCB5B463B.title: "3 · Steelworks and Assembly"
-	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["Steel is charged, formed and shipped on the left. Brass and electron tubes meet in repeat assembly on the right."]
+	chapter.4DA4B9EFCB5B463B.title: "Steelworks and the Electric Press"
+	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["Make steel components and connect a source and wiring to run the first press order. This workshop supplies materials and power to the printers and infusers that follow."]
 	quest.09E52EB264F0D62E.title: "The Next Work Order"
 	quest.09E52EB264F0D62E.quest_desc: [
 		"Three jobs are waiting at the works: steel parts, brass machinery and a creosote-fed electrical workshop. Start with the product your factory is waiting for."
@@ -687,12 +687,15 @@
 	quest.02C15580A6D6080D.title: "The First Delivery"
 	quest.02C15580A6D6080D.quest_desc: ["Carry needed raw materials or building supplies by IR train to the customer’s store and use them in the next build. Expand when another customer needs service; if wagons often arrive empty, adjust the service frequency or load."]
 	task.54F82ECA6FA827C1.title: "Confirm: use materials delivered by IR train in the next build"
-	chapter.1CA66F27A24E67BB.title: "5 · Circuits the Factory Orders"
-	chapter.1CA66F27A24E67BB.chapter_subtitle: ["Printed circuits and infusion branch from the IE grid. The circuit workshop on the left and alloy-control line on the right meet again in new chemical machinery."]
+	chapter.1CA66F27A24E67BB.title: "Electronic Parts and Machine Casings"
+	chapter.1CA66F27A24E67BB.chapter_subtitle: ["The printers make processors; the infusers make alloys and control circuits. Start with the parts your next machine needs. Precision assembly is a separate project for controlling rotational speed."]
 	quest.7C8D90EFC86C3C48.title: "Keep the Presses"
 	quest.7C8D90EFC86C3C48.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
 	quest.470F8C4ACC40F6C9.title: "Which Chest?"
-	quest.470F8C4ACC40F6C9.quest_desc: ["Connect a terminal and power, then insert and retrieve real stock through a storage bus or cell. Either storage choice can come first."]
+	quest.470F8C4ACC40F6C9.quest_desc: [
+		"Attach a terminal and storage to powered ME cable. Use a storage bus on an existing chest, or put an item cell in a drive. The terminal itself does not store your stock."
+		"Insert an item through the terminal, then retrieve it. If the screen is on but refuses items, check the storage connection and free space. Tick the confirmation after this input/output test."
+	]
 	task.1A4B0CB2DC76BBD6.title: "Confirm: insert and retrieve stock through the terminal"
 	quest.359B3DEEA8AC5D26.title: "Beyond Eight"
 	quest.359B3DEEA8AC5D26.quest_desc: ["Install a controller and check channels per device. As printers and presses multiply, consider splitting routes as well as widening cable."]
@@ -701,10 +704,16 @@
 	quest.7A8256374F75CD8B.quest_desc: ["Request a component and retrieve it. Patterns, CPU and assembler now meet in an actual order. Start with something inexpensive."]
 	task.28F8235C212ABA2D.title: "Confirm: Order Production"
 	quest.4DF325A67478754A.title: "Redstone in Copper"
-	quest.4DF325A67478754A.quest_desc: ["Infuse copper with redstone to make infused alloy. This version uses copper, not iron. Separate the item input from the infusion-material input so alloy orders and circuit orders reach the right slots."]
+	quest.4DF325A67478754A.quest_desc: [
+		"Power the metallurgic infuser, put a copper ingot in its processing input and redstone in its infusion-material slot to make infused alloy. One copper ingot needs 10 mB of infusate, which one redstone dust supplies."
+		"For automatic feeding, open the Items section of Side Configuration: assign Input to the copper side, Extra to the redstone-item side and Output to the product side. Enable item Auto-eject if you want the machine to push finished products out. Redstone dust is an item; Chemical side settings do not feed that slot."
+	]
 	task.37E9925CDD9A89CE.title: "Confirm: Material Treatment"
 	quest.4C76D1AC46A23B03.title: "Steel Meets Silicon"
-	quest.4C76D1AC46A23B03.quest_desc: ["Combine two calculation processors and four steel mechanical components with glass and osmium. Each new machine sends another order to both workshops."]
+	quest.4C76D1AC46A23B03.quest_desc: [
+		"Combine two calculation processors and four steel mechanical components with glass and osmium. Each new machine sends another order to both workshops."
+		"When casing orders repeat, Storage and Autocrafting · AE2 can combine steel parts and processor production into one order. Autocrafting helps the factory grow; it is not required to build your first chemical machine."
+	]
 	quest.03D9BB9DFAC1A2D0.title: "Water into Gases"
 	quest.03D9BB9DFAC1A2D0.quest_desc: ["Split water into hydrogen and oxygen. Give each gas its own outlet; a full output can halt the other one too."]
 	task.73D0EAB978558C6F.title: "Confirm: Two Gases from Water"
@@ -733,7 +742,7 @@
 		"If remote storage would help, Ender Storage becomes available after teleportation cores. An existing transport network can take the job too."
 	]
 	task.56EDAA9A24FB386C.title: "Confirm: resolve competing machine and rocket-material orders"
-	chapter.1E558E4FFABBCAB6.title: "8 · From Reactor to Power Plant"
+	chapter.1E558E4FFABBCAB6.title: "Nuclear Fuel and Reactors"
 	chapter.1E558E4FFABBCAB6.chapter_subtitle: ["Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into rocket-component materials and steam into electricity."]
 	quest.7BB8A1B23FAD6F96.title: "Fuel Feedstock"
 	quest.7BB8A1B23FAD6F96.quest_desc: ["Oxidize yellowcake into uranium oxide. It will meet the hydrofluoric acid being prepared alongside it."]
@@ -764,7 +773,7 @@
 	quest.1E54E6F81CC433AB.title: "When Loads Stop"
 	quest.1E54E6F81CC433AB.quest_desc: ["Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output."]
 	task.51E68B206F16ACF1.title: "Confirm: check steam and coolant flow with and without factory load"
-	chapter.202CCC8FEBE46D84.title: "9 · Factories Meet in a Rocket"
+	chapter.202CCC8FEBE46D84.title: "Rocket Construction and Launch"
 	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently."]
 	quest.56D92A4876D67A0A.title: "Workshop Orders"
 	quest.56D92A4876D67A0A.quest_desc: [
@@ -824,7 +833,7 @@
 		"This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination, fuel remaining and equipment for each leg."
 	]
 	task.04BBD3D966F15890.title: "Confirm: Rehearse the Return Nearby"
-	chapter.5117CC95E28C96C8.title: "10 · Leave, Stay, Go Further"
+	chapter.5117CC95E28C96C8.title: "Planetary Exploration and Supply"
 	chapter.5117CC95E28C96C8.chapter_subtitle: ["The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below. For shared launch, landing and recovery controls, see 'The Route Is Yours' in the previous chapter."]
 	quest.056FD772D4894196.title: "Mars: A Fuel Stop"
 	quest.056FD772D4894196.quest_desc: [
@@ -868,7 +877,10 @@
 	]
 	task.0D55E6C72CADA221.title: "Confirm: two orders for the same component both return"
 	quest.65E4A5E15DFB6EAE.title: "Keep the Infusate"
-	quest.65E4A5E15DFB6EAE.quest_desc: ["Separate infusers by recurring feed material, or batch matching orders. Test an arrangement that avoids dumping leftover redstone just to take a diamond job."]
+	quest.65E4A5E15DFB6EAE.quest_desc: [
+		"Infused alloy and basic control circuits share redstone infusate, so you can switch between them by changing the processing input from copper to osmium. Switching to another infusate, such as diamond for reinforced alloy, means dealing with what remains in the tank first."
+		"Dedicate machines to recurring infusates, or batch matching orders to consume the remainder. The dump button discards the remaining infusate rather than recovering it. Try an arrangement that can move from redstone work to diamond work without throwing material away."
+	]
 	task.01BEC24A6B5BAD9D.title: "Confirm: dedicated machines or batches avoid discarding infusion material"
 	reward.7C133235819AAE89.title: "Light the platform"
 	quest.60675E4A60A147FD.title: "Unload to Storage"
@@ -1022,8 +1034,8 @@
 	task.23F92601A9CE5DEB.title: "Confirm: replenish inputs after dispatching a casing"
 	quest.104C0285267851A8.title: "A Different Kind of Workbench"
 	quest.104C0285267851A8.quest_desc: ["Build the metallurgic infuser from heavy engineering and a brass casing. Copper alloy and osmium circuits can start independently."]
-	chapter.5AECA806391DDB97.title: "6 · Orders Find the Factory"
-	chapter.5AECA806391DDB97.chapter_subtitle: ["Choose storage above and issue the first order in the middle. Below, the steelworks and printing room join to autocraft a steel casing."]
+	chapter.5AECA806391DDB97.title: "Storage and Autocrafting · AE2"
+	chapter.5AECA806391DDB97.chapter_subtitle: ["Find scattered stock in one place and turn repeated crafting and processing into orders. Start with storage and connect the processes you need."]
 	quest.0045B5E9A69D66E0.title: "Charge the Crystal"
 	quest.0045B5E9A69D66E0.quest_desc: ["Charge certus quartz in a charger. Already found a charged crystal? Put it straight to work."]
 	quest.7836715B1C22DEA3.title: "Three Ingredients, One Pool"
@@ -1039,7 +1051,10 @@
 	quest.586B05C28A4F59C3.title: "Fold Up a Familiar Recipe"
 	quest.586B05C28A4F59C3.quest_desc: ["Encode a recurring recipe in a pattern terminal. Check the expected output first. Machines follow incorrect paperwork remarkably well."]
 	quest.44AD80FF83A45B52.title: "Remember the Order"
-	quest.44AD80FF83A45B52.quest_desc: ["Build a CPU containing crafting storage. A plain crafting unit has no job storage. Start small and expand when real orders require it."]
+	quest.44AD80FF83A45B52.quest_desc: [
+		"A single 1k crafting storage connected to ME is a working small CPU. A plain crafting unit cannot hold a job on its own."
+		"Each CPU handles one order at a time. If a job stalls, right-click the CPU to see which ingredients or outputs it is waiting for."
+	]
 	quest.18029955D3182362.title: "A Place to Craft"
 	quest.18029955D3182362.quest_desc: ["Place a molecular assembler beside a pattern provider. It runs crafting patterns; external machine processing is a different kind of order."]
 	task.63DAA5E73631D3D1.title: "Confirm: receive an automatically crafted chest from stored logs via planks"
@@ -1114,7 +1129,7 @@
 	task.6507168882542B37.title: "Confirm: refuel the rocket for a next leg at an off-world outpost"
 	image.6E89D8B2545FF3C0.title: "FOUR DESTINATIONS · NO FIXED ITINERARY"
 	image.65E1FD4B2D10FE0C.title: "AFTER ANY VISIT · HOME OR OUTPOST WORK"
-	chapter.234E90676F34978C.title: "7 · Chemistry with Two Outlets"
+	chapter.234E90676F34978C.title: "Polymer Production"
 	chapter.234E90676F34978C.chapter_subtitle: ["Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait."]
 	quest.30BB6285C5BAA9CF.title: "Biofuel"
 	quest.30BB6285C5BAA9CF.quest_desc: ["Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI."]
@@ -1143,8 +1158,8 @@
 	quest.205AFFB9F96CABF8.title: "The Field’s Loading Bay"
 	quest.205AFFB9F96CABF8.quest_desc: ["Regrow the crops you used and send them to the factory input. Improve the slower of harvesting and transport, keeping the food store separate."]
 	task.2B4BB649D5638A1D.title: "Confirm: replenish biofuel inputs from harvests"
-	chapter.6FEF6E7872CB84C4.title: "4 · When the Factory Gets Power"
-	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Choose an IE source, electrify the press and steelworks, and build a grid that recovers after their orders. This grid becomes the first power supply for the chemical plant."]
+	chapter.6FEF6E7872CB84C4.title: "Power Plant Expansion · IE"
+	chapter.6FEF6E7872CB84C4.chapter_subtitle: ["Return as more machines draw on your grid. Diagnose storage and demand, then turn crops into fuel for a working power plant."]
 	task.518AED5BE3448DA1.title: "Confirm: observe generated FE"
 	quest.15D5F251AA06D312.title: "Bank the Surplus"
 	quest.15D5F251AA06D312.quest_desc: ["Set an LV capacitor’s input and output faces and charge it. It buffers bursts of demand; adding capacitors does not increase daily generation."]
@@ -1275,9 +1290,15 @@
 	]
 	image.411A9A0A4D5D553D.title: "For recurring orders · alloy supply"
 	quest.7FE544363F6A8170.title: "Print the Base"
-	quest.7FE544363F6A8170.quest_desc: ["Print silicon with the silicon press. Leave the press in the machine and send only prints to the outlet."]
+	quest.7FE544363F6A8170.quest_desc: [
+		"Print silicon with the silicon press. Leave the press in the machine and send only prints to the outlet."
+		"The processors below need circuit printing followed by final assembly. For assembly, remove the printing press and put the circuit print in the top slot, redstone in the middle and printed silicon in the bottom, then run the inscriber again. This step consumes both prints and the redstone."
+	]
 	quest.4A7D89DC41D0DCE0.title: "Storage Logic"
-	quest.4A7D89DC41D0DCE0.quest_desc: ["Print a logic circuit on gold and assemble it with printed silicon and redstone. Your first terminal is waiting for it. Let the machine remember which chest held what."]
+	quest.4A7D89DC41D0DCE0.quest_desc: [
+		"Print a logic circuit on gold and assemble it with printed silicon and redstone. Your first terminal is waiting for it. Let the machine remember which chest held what."
+		"Logic processors let you bring scattered stock into one view. The storage-network link on the left leads to your first AE2 connection."
+	]
 	quest.47F00D8FC6A97A09.title: "Machine Calculation"
 	quest.47F00D8FC6A97A09.quest_desc: ["Print a calculation circuit on certus quartz and assemble it with printed silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines."]
 	quest.626F84F86D345A0A.title: "Engineering Control"
@@ -1379,7 +1400,6 @@
 	image.35196E38FDA88F7D.title: "Precision for repeated work"
 	image.6D6C510636721938.title: "Growing the Factory · Suggested Route"
 	image.2871F19A3FBDAF9F.title: "Choose Your Next Work in Space"
-	image.2FB70D6DB0E99647.title: "Independent Project · Take the Railway"
 	quest.02825EACA86E9160.title: "Clay and Kelp"
 	quest.02825EACA86E9160.quest_desc: ["Combine kelp and clay into algal blend. If you expected the first machine to begin with iron, a short trip to the sea is in order."]
 	quest.56DAA4504B892C8B.title: "Fire the Blend"
@@ -1412,7 +1432,10 @@
 	quest.4A0C2DF154EA3504.title: "Common Ground"
 	quest.4A0C2DF154EA3504.quest_desc: ["Smelt certus quartz dust into silicon. Enriching the dust or crushing sand are other supply routes. All three processors share this base."]
 	quest.5D847EFB88535B54.title: "The Grid Opens Infusion"
-	quest.5D847EFB88535B54.quest_desc: ["Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders."]
+	quest.5D847EFB88535B54.quest_desc: [
+		"Build the metallurgic infuser around an IE LV capacitor, heavy engineering and a brass casing. Connect it to the grid that commissioned the steelworks; copper alloy and osmium circuits become two independent orders."
+		"If power runs short while the press and infuser work together, use the two-machine trial link on the right to compare demand and stored energy."
+	]
 	quest.0CF29C5B27662791.title: "Diamond Infusion"
 	quest.0CF29C5B27662791.quest_desc: ["Infuse diamond into infused alloy to make reinforced alloy. It serves both advanced electronics and stronger transport fittings."]
 	quest.792B9ED15254E945.title: "Control for Oxygen"
@@ -1424,7 +1447,10 @@
 	quest.32B6B6B50876EC90.title: "Put Oxygen into Ore"
 	quest.32B6B6B50876EC90.quest_desc: ["Upgrade an enrichment chamber to a purification chamber to process ore into clumps using oxygen. Compare the output of an ore batch in EMI and plan the following crushing and enrichment before investing. A longer process also needs power and plumbing space."]
 	quest.11CF20F6AED20D42.title: "Three in Water"
-	quest.11CF20F6AED20D42.quest_desc: ["Combine charged certus, nether quartz and redstone in water to make fluix. Network wiring and crafting equipment share this crystal."]
+	quest.11CF20F6AED20D42.quest_desc: [
+		"Put certus quartz in a charger. Attach a crank to its top or bottom and right-click to charge it before you have a power network. You can also supply FE through those faces."
+		"Throw charged certus, nether quartz and redstone into water to make fluix. This crystal starts your ME cabling and power connection."
+	]
 	quest.48C226D94620444C.title: "Translate Power"
 	quest.48C226D94620444C.quest_desc: ["Connect compatible FE power to an energy acceptor. ME cable is neither a shaft nor an IE wire; a clear conversion point helps troubleshooting."]
 	quest.20EC2F56CDF3EAD2.title: "Store in Cells"
@@ -1432,15 +1458,28 @@
 	quest.23A7D072D95AA99E.title: "Teach the Recipe"
 	quest.23A7D072D95AA99E.quest_desc: ["Prepare a pattern encoding terminal and blank patterns. Crafting patterns send work to molecular assemblers; processing patterns send it to external machines."]
 	quest.23C409C9D914987B.title: "Send the Order"
-	quest.23C409C9D914987B.quest_desc: ["Build a pattern provider. It sends ingredients to an adjacent assembler or external machine. Decide where the finished work returns at the same time."]
+	quest.23C409C9D914987B.quest_desc: [
+		"Put patterns in the provider and place a receiving machine or chest directly beside it. The provider pushes ingredients; pipes cannot pull ingredients out of it."
+		"For a distant machine, route ingredients through that adjacent chest. The provider must fit a whole batch at once, so check the receiving inventory and slots if dispatch stalls."
+	]
 	quest.372651B5EC903F55.title: "Order a Chest"
-	quest.372651B5EC903F55.quest_desc: ["Put a molecular assembler beside the provider and encode plank and chest crafting patterns. Request a chest from stored logs through the terminal."]
+	quest.372651B5EC903F55.quest_desc: [
+		"Put a molecular assembler beside the provider and place plank and chest crafting patterns in the provider. Request a chest from stored logs through the terminal."
+		"Check that the crafting plan will also make the planks, then start. Retrieve the returned chest before ticking the confirmation. This first trial tests a new craft rather than a withdrawal of stocked chests."
+	]
 	quest.20C708E5D217416A.title: "Order a Plate"
 	quest.20C708E5D217416A.quest_desc: ["Put a steel-ingot-to-plate processing pattern in the press provider. The plate mold is a tool that stays in the machine, not a pattern ingredient."]
 	quest.77C260E267FBFDA9.title: "Return the Work"
-	quest.77C260E267FBFDA9.quest_desc: ["Connect the press output to ME through an import bus or the provider’s return path, then request a steel plate. Manually inserting matching plates can also satisfy the CPU; for this job, verify that the press output returns automatically."]
+	quest.77C260E267FBFDA9.quest_desc: [
+		"Collect plates from the press output in a chest and recover them with an import bus, or transport them into a pattern provider. Items inserted into a provider return to ME too; a nearby provider does not pull items from the output."
+		"Request a steel plate and confirm that the press output returns automatically and finishes the job. Manually inserting matching plates can also satisfy the CPU, so do not supply outputs by hand during this trial."
+	]
 	quest.1062B994F0F9F721.title: "Order a Processor"
-	quest.1062B994F0F9F721.quest_desc: ["Connect a CPU and pattern providers to ME. Encode calculation printing, silicon printing and processor assembly as separate processing patterns and put them in the providers. Leave the presses in the machines. Set up each stage’s input slots and automatic return path, then request a calculation processor from the terminal."]
+	quest.1062B994F0F9F721.quest_desc: [
+		"Encode three processing patterns: certus → printed calculation circuit; silicon → printed silicon; both prints + redstone → calculation processor. Leave printing presses in their machines and out of the patterns. Final assembly consumes both prints and uses no press."
+		"Two printers and one assembly inscriber make a useful first setup. Put each pattern in its machine’s adjacent provider. Turn Separate Sides off to let inputs from one face reach the correct slots. If you keep it on, route inputs to the top, bottom and side slots."
+		"Enable Auto Export to return results to the adjacent provider, or connect a separate return route. Order a calculation processor from raw stock and confirm that both printing steps, assembly and return finish without manual help."
+	]
 	task.2034B56C85DA3209.title: "Confirm: complete an automated calculation-processor order through printing and assembly"
 	quest.04220C09F7BDDDDA.title: "Order a Steel Casing"
 	quest.04220C09F7BDDDDA.quest_desc: ["Request a steel casing through subpatterns for steel components and calculation processors. The press and printers work together while their tools stay put. The warehouse now writes the factory’s work orders."]
@@ -1563,13 +1602,19 @@
 	quest.096899AA35E29A95.title: "Give Power a Route"
 	quest.096899AA35E29A95.quest_desc: ["Run copper wire from one chosen source to the press with LV connectors at the endpoints and relays only where the route turns or branches. Attach the press connector to the power terminal on top of its piston. Connectors exchange power; relays only carry the line onward."]
 	quest.041729D691B49CFF.title: "Power Between Orders"
-	quest.041729D691B49CFF.quest_desc: ["Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; the stored charge covers a short surge, not a permanently undersized source."]
+	quest.041729D691B49CFF.quest_desc: [
+		"Add an LV capacitor between generation and the factory. Set its input face blue and output face orange with the Engineer's Hammer; run a press order to check the output. This wiring and storage can also supply the upcoming metallurgic infuser. Stored charge covers a short surge, not a permanently undersized source."
+		"If storage only falls, open the multimeter link on the right for diagnosis. Once you have a second machine, Two Machines on One Grid in Power Plant Expansion offers a simultaneous-load trial."
+	]
 	quest.38D11241ABEF85D0.title: "The First Order on the Line"
-	quest.38D11241ABEF85D0.quest_desc: ["Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system."]
+	quest.38D11241ABEF85D0.quest_desc: [
+		"Send steel through the metal press on power delivered by the new wire route. A plate leaving the conveyor proves the source, line and customer finally belong to one system."
+		"If the press stalls, first check the mold, material and power connection. If power is the problem, the multimeter link in this chapter explains how to inspect storage and line loss."
+	]
 	quest.025D182448BAB477.title: "Measure Before Building More"
 	quest.025D182448BAB477.quest_desc: ["Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator."]
-	quest.001583FFFBCFBD45.title: "What the Grid Can Carry"
-	quest.001583FFFBCFBD45.quest_desc: ["Run an order through the metal press alongside one other electrical machine, then watch the LV capacitor recover after both orders end. Choose a second customer your factory needs, such as a preheater, squeezer or crusher. If storage does not recover, stagger the work or expand generation."]
+	quest.001583FFFBCFBD45.title: "Two Machines on One Grid"
+	quest.001583FFFBCFBD45.quest_desc: ["Once your factory has a second electrical machine, run it alongside the metal press, then watch the LV capacitor recover after both orders end. Choose a machine with a real order, such as the metallurgic infuser, preheater or squeezer. There is no need to build a machine just for this trial. If storage does not recover, stagger the work or expand generation."]
 	quest.5424E2CB7F1AA84F.title: "Give Only the Press a Break"
 	quest.5424E2CB7F1AA84F.quest_desc: ["Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line."]
 	quest.35DE6C36DF6756BA.title: "A Fuel Harvest"
@@ -1618,7 +1663,7 @@
 	quest.49C5BB5184E15FA4.title: "Flatten the Steel"
 	quest.49C5BB5184E15FA4.quest_desc: ["Make steel plates. The Engineer’s Hammer is enough to start; the press below is an investment in taking that recurring order off your hands."]
 	quest.73BC44EABA29047D.title: "A Press Waiting for Power"
-	quest.73BC44EABA29047D.quest_desc: ["Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in the next chapter."]
+	quest.73BC44EABA29047D.quest_desc: ["Form the IE metal press and fit its plate mold. Leave room for the input and output conveyors. It will take its first order when the electrical grid arrives in this chapter’s source and wiring branch."]
 	task.0C37A60C918F1FBC.title: "Confirm: fit the plate mold and press steel"
 	quest.23020D6B5DFA4982.title: "The Furnace Joins the Grid"
 	quest.23020D6B5DFA4982.quest_desc: ["Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work."]
@@ -1631,9 +1676,15 @@
 	quest.5AD1E265F1000D51.title: "Copper Meets Zinc"
 	quest.5AD1E265F1000D51.quest_desc: ["Feed a captured blaze burner and mix copper with zinc into brass. The first batch becomes deployers and filters; later batches become chemical machine casings. This employee takes its wages as fuel."]
 	quest.2B1B04C351D558F8.title: "Five Passes"
-	quest.2B1B04C351D558F8.quest_desc: ["Deploy a small cog, large cog and iron nugget onto a gold sheet, repeating the sequence five times. Return unfinished work; remove completed mechanisms and failed results."]
+	quest.2B1B04C351D558F8.quest_desc: [
+		"Deploy a small cogwheel, large cogwheel and iron nugget onto a gold sheet in that order, then repeat the sequence five times to make a precision mechanism. Power each deployer and keep it supplied with its assigned ingredient."
+		"Return only incomplete precision mechanisms from the third operation to the first deployer to reuse the same equipment for all five passes. Set an incomplete mechanism as the brass funnel filter on the return route. If you use a Filter item, select Ignore Data so different assembly progress still matches. Collect finished mechanisms and failed results outside the loop."
+	]
 	quest.447CA743B970DB65.title: "The Reject Lane"
-	quest.447CA743B970DB65.quest_desc: ["Filter completed precision mechanisms with brass funnels and collect other results separately. Plumbing an 80% success recipe as if it were 100% will eventually stop the line."]
+	quest.447CA743B970DB65.quest_desc: [
+		"Set a precision mechanism in a brass funnel’s filter slot to send finished products to storage, and collect failed results in a separate store. Send incomplete mechanisms back through your return route."
+		"For example, collect the results in a chest and use separate filtered exits for incomplete and finished mechanisms. A third exit with a Deny-List filter excluding both will take only failed results. Set that filter to Ignore Data. Failed results can include gold sheets, so separate them before they mix with fresh inputs."
+	]
 	task.1432E7816EF19A26.title: "Confirm: separate precision mechanisms and failed results into different stores"
 	quest.1EB7FC5B1BDD25B5.title: "Clock Out When Full"
 	quest.1EB7FC5B1BDD25B5.quest_desc: ["Use a stockpile switch with upper and lower thresholds to control a clutch on alloy or component supply. The line resumes after a shipment and rests when full."]
@@ -1683,4 +1734,5 @@
 	reward.680E008D5E5B8B56.title: "A meal after the first order"
 	image.32CC290A1D7623C4.title: "Ore → Iron"
 	image.24BD9F2D6F3E8FA2.title: "Kelp + Clay → Alloy"
+	chapter_group.2000000000000003.title: "Factory Operations"
 }

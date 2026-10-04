@@ -5,6 +5,7 @@ exit: Water meets the harvest, splits into solid and gas, and reunites as plasti
 external_quests:
   digital_chemistry.infusion: 4DF325A67478754A
   digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  digital_chemistry.ore_purifier: 32B6B6B50876EC90
 quests:
 - key: crusher
   goal: 'Build a Mekanism crusher. It does more than crush ore: turning crops into biofuel makes your fields a chemical supplier.'
@@ -79,7 +80,7 @@ quests:
   proof: 'Confirm: recover first-reactor substrate into the second reactor input'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: condensentrator
-  goal: Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Set it to condensing mode to turn gas into liquid.
+  goal: Set a rotary condensentrator to condensing mode to liquefy ethylene for the next reactor.
   purpose: Gas into Liquid
   prerequisites: []
   optional: false
@@ -105,7 +106,7 @@ quests:
   proof: item observation
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: polymer
-  goal: Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber.
+  goal: Enrich three pellets into an HDPE sheet for the rocket engine.
   purpose: Sheets for Engines
   prerequisites:
   - hdpe_pellet

@@ -16,12 +16,13 @@ external_quests:
   planetary_logistics.outpost_refuel: 6BB36609A3B47DE1
   planetary_logistics.venus: 27B5A34F2D1BB688
   polymer_chemistry.polymer: 14E7FAE4FF2323A9
-  power_grid.grid_load: 38D11241ABEF85D0
+  power_grid.power_budget: 001583FFFBCFBD45
   space_expedition.departure: 36D251DBD679CEC3
+  steel_and_power.grid_load: 38D11241ABEF85D0
   steel_and_power.metal_press: 73BC44EABA29047D
 quests:
 - key: departure_brief
-  goal: Grow a factory that can build rockets and supplies, opening routes to four bodies. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders.
+  goal: Grow a factory that can build rockets and supplies for expeditions to four worlds. Earlier workshops keep serving later orders. Solo, start the next job while a process runs; together, take different workshop orders.
   purpose: From First Iron to the Next Route
   prerequisites: []
   optional: false

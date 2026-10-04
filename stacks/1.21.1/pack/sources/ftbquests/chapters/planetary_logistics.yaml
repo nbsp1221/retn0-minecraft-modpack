@@ -7,12 +7,12 @@ chapter:
   key: planetary_logistics
   filename: 09_planetary_logistics
   group: '2000000000000001'
-  order_index: 10
+  order_index: 8
   icon:
     id: stellaris:rocket
   title:
-    ko_kr: 10 · 떠날 수도, 남을 수도
-    en_us: 10 · Leave, Stay, Go Further
+    ko_kr: 행성 탐사와 보급
+    en_us: Planetary Exploration and Supply
   description:
     ko_kr: 네 목적지는 방문 순서가 아닙니다. 현지 재료를 항속거리·저장·전력으로 바꾸고, 아래에서 귀환과 거점 투자를 고르세요. 공통 발사·착륙·회수 조작은 앞 장의 '다음은 여러분의 항로'에서 확인할 수 있습니다.
     en_us: The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below. For shared launch, landing and recovery controls, see 'The Route Is Yours' in the previous chapter.

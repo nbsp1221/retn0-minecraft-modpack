@@ -17,7 +17,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: heavy_metal
-  goal: Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal.
+  goal: Use Stellaris heating recipes to turn iron into heavy metal for engines and space equipment.
   purpose: Heavy Metal
   prerequisites: []
   optional: false
@@ -32,7 +32,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mission_nose
-  goal: Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at the rocket station.
+  goal: Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Prepare fins and engines while waste becomes pellets so the assembly bench spends less time waiting.
   purpose: Mission Power
   prerequisites:
   - nuclear_operations.plutonium
@@ -83,7 +83,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: oxygen_charge
-  goal: Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Each traveller must check their own oxygen. Team quest completion does not fill a teammate’s chestplate.
+  goal: Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Before departure, every traveller should check their own oxygen supply.
   purpose: Wear, Fill, Check
   prerequisites:
   - suit

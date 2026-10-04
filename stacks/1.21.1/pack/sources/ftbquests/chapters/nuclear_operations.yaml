@@ -7,12 +7,12 @@ chapter:
   key: nuclear_operations
   filename: 06_nuclear_operations
   group: '2000000000000001'
-  order_index: 8
+  order_index: 6
   icon:
     id: mekanismgenerators:fission_reactor_casing
   title:
-    ko_kr: 8 · 원자로를 발전소로
-    en_us: 8 · From Reactor to Power Plant
+    ko_kr: 핵연료와 원자로
+    en_us: Nuclear Fuel and Reactors
   description:
     ko_kr: 왼쪽 연료선과 오른쪽 냉각·폐기물·정지가 첫 가동에서 만납니다. 아래에서는 폐기물을 로켓 부품의 재료로, 증기를 전력으로 회수합니다.
     en_us: Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into rocket-component materials and steam into electricity.

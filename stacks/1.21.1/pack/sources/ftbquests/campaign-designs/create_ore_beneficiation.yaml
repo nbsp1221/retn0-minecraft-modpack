@@ -3,6 +3,8 @@ chapter: create_ore_beneficiation
 entry: Enter with the actual materials and capabilities; displayed order is guidance.
 exit: Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery.
 external_quests:
+  digital_chemistry.ore_purifier: 32B6B6B50876EC90
+  digital_chemistry.stock_control: 1EB7FC5B1BDD25B5
   manual_metallurgy.operate_first_foundry: 6F58464F9B0A4C6D
 quests:
 - key: algal_blend

@@ -511,6 +511,24 @@
 			}]
 		}
 	]
+	quest_links: [
+		{
+			id: "2998004D73287266"
+			linked_quest: "1EB7FC5B1BDD25B5"
+			x: 12.0d
+			y: 9.0d
+			shape: "circle"
+			size: 0.8d
+		}
+		{
+			id: "1CBA0F95DB871192"
+			linked_quest: "32B6B6B50876EC90"
+			x: -12.0d
+			y: 9.0d
+			shape: "circle"
+			size: 0.8d
+		}
+	]
 	images: [
 		{
 			x: -4.0d
