@@ -6,6 +6,8 @@ The 1.21.1 release candidate connects metallurgy, machinery, steel, electricity,
 
 The [2026-10-03 state audit](docs/project-audit-2026-10-03.md) separates current implementation, repeated user intent, fresh and historical evidence, unresolved findings and prioritized continuation work.
 
+For quest work, reuse the [human-reference authoring guide](docs/quest-authoring-guide.md) and the [UI/UX measurement design](docs/quest-ui-metrics-design.md). They retain concrete quest examples and define geometry metrics as investigation signals, not quality scores or replacements for gameplay review.
+
 Each supported Minecraft line is an independent stack under `stacks/<stack-name>/`. Its managed packwiz root lives under `pack/`, and an authored server deployment lives under `server/` when that line is operated. The `pack.toml` in each pack root is the source of truth for its version, mod loader, and pack metadata. Read the [stack layout](stacks/README.md) and [pack reproducibility policy](docs/pack-reproducibility.md) first for the repository structure and its limits.
 
 ## Installation
