@@ -1,58 +1,35 @@
 schema_version: 1
 chapter: manual_metallurgy
-entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying.
+entry: Furnace copper, tin and lead can supply construction; iron minerals need the foundry.
+exit: Operate a reusable foundry and cast iron for Create; bronze alloying remains optional.
 external_quests: {}
 quests:
-- key: recognize_furnace_boundary
-  goal: Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal.
-  purpose: Furnace or Foundry
-  prerequisites: []
-  optional: true
-  proof: 'Read: the first metalworking routes'
-  reward_role: The completed capability or chosen equipment is the reward.
 - key: fire_clay
-  goal: Mix clay and sand into fire clay. A house brick and a furnace brick have different temperatures to answer to.
-  purpose: Fireproof Clay
+  goal: Copper, tin and lead can be smelted in a furnace, but iron minerals need a foundry. Begin by mixing clay and sand into fire clay.
+  purpose: Fire Clay
   prerequisites: []
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: fire_refractory_bricks
   goal: Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings.
-  purpose: Walls for Heat
+  purpose: Refractory Bricks
   prerequisites:
   - fire_clay
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
-- key: hot_core
-  goal: 'Put the controller in the wall: this is where the structure reports its state. With no heat source yet, adding more iron will not help.'
-  purpose: The Control Wall
+- key: assemble_foundry
+  goal: Place the controller and fuel tank in the walls, with liquid heating coils across the inner floor. Fill the fuel tank with lava.
+  purpose: Build the Foundry
   prerequisites:
   - fire_refractory_bricks
   optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: heating_floor
-  goal: For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots. Cover the inner floor with liquid heating coils and leave the working space above it clear.
-  purpose: Heat from Below
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: fuel_tank
-  goal: Fit a black foundry tank and fill it with an accepted fuel. Fuel and molten metal have separate homes.
-  purpose: Feed the Fire
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  proof: item observation
+  proof: Observe controller, heating coil and tank; actual formation and melting are confirmed in The First Melt.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: casting_front
   goal: Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
-  purpose: The Pouring Side
+  purpose: Pouring Station
   prerequisites:
   - fire_refractory_bricks
   optional: false
@@ -62,30 +39,21 @@ quests:
   goal: Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
   purpose: The First Melt
   prerequisites:
-  - hot_core
-  - heating_floor
-  - fuel_tank
+  - assemble_foundry
   optional: false
   proof: 'Confirm: recognize the structure, supply fuel and melt feedstock'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: stamp_consumable_mold
-  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping item remains; the mold is consumed by one cast. Start with one mold.
-  purpose: One-Use Molds
+  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold. Stamp a replacement with the same tool for the next ingot.
+  purpose: Stamp a Mold
   prerequisites:
   - casting_front
   optional: false
-  proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: hammer_iron_to_dust
-  goal: Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB.
-  purpose: Save the Ore
-  prerequisites: []
-  optional: true
-  proof: item observation
+  proof: Confirm the stamped mold in the casting table; stamping does not put the mold in player inventory.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: cast_create_entry_iron
-  goal: Pour 90mB of molten iron into the mold and collect the ingot. Raw ore melts into 45mB; dust gives 90mB. Choose between hammering and mining more.
-  purpose: The First Iron
+  goal: Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more.
+  purpose: Cast Your First Iron
   prerequisites:
   - operate_first_foundry
   - stamp_consumable_mold
@@ -94,18 +62,10 @@ quests:
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: cast_first_bronze
   goal: Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
-  purpose: Three Plus One
+  purpose: 'First Alloy: Bronze'
   prerequisites:
   - operate_first_foundry
   - stamp_consumable_mold
   optional: true
   proof: item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: repeat_cast
-  goal: Casting consumes the mold. Stamp a replacement with the same tool and cast again. From the second ingot onward, the workshop is already waiting.
-  purpose: The Tool Stays
-  prerequisites:
-  - cast_create_entry_iron
-  optional: true
-  proof: 'Confirm: reuse the tool to stamp a new mold and cast the next ingot'
   reward_role: The completed capability or chosen equipment is the reward.

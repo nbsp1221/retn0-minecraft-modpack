@@ -285,33 +285,21 @@ dependencies:
   polymer_chemistry.module_stock:
     polymer: Module bases consume HDPE sheets.
   campaign_briefing.departure_brief: {}
-  manual_metallurgy.recognize_furnace_boundary: {}
   manual_metallurgy.fire_clay: {}
   manual_metallurgy.fire_refractory_bricks:
     fire_clay: Black fire bricks use fired fire clay.
-  manual_metallurgy.hot_core:
-    fire_refractory_bricks: The controller uses refractory material.
-  manual_metallurgy.heating_floor:
-    fire_refractory_bricks: Heating coils consume refractory brick.
-  manual_metallurgy.fuel_tank:
-    fire_refractory_bricks: The fuel tank uses refractory brick.
   manual_metallurgy.casting_front:
     fire_refractory_bricks: Drain and casting fittings consume refractory material.
   manual_metallurgy.operate_first_foundry:
-    hot_core: The controller recognizes the structure.
-    heating_floor: The melt requires heating coils.
-    fuel_tank: The coils need a fueled foundry tank.
+    assemble_foundry: The working foundry needs a controller, heating floor and fueled tank.
   manual_metallurgy.stamp_consumable_mold:
     casting_front: The approved mold is stamped on the casting table.
-  manual_metallurgy.hammer_iron_to_dust: {}
   manual_metallurgy.cast_create_entry_iron:
     operate_first_foundry: Iron casting needs a working melt.
     stamp_consumable_mold: Casting an ingot consumes the stamped mold.
   manual_metallurgy.cast_first_bronze:
     operate_first_foundry: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
     stamp_consumable_mold: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
-  manual_metallurgy.repeat_cast:
-    cast_create_entry_iron: This demonstrates reuse after the first cast.
   planetary_logistics.moon:
     space_expedition.rocket: The rocket provides travel; the Moon is not an itinerary gate.
   planetary_logistics.mars:
@@ -438,3 +426,5 @@ dependencies:
   digital_chemistry.ore_purifier:
     enrichment_machine: The purification chamber recipe consumes an enrichment chamber.
     advanced_circuit: The purification chamber recipe consumes two advanced circuits.
+  manual_metallurgy.assemble_foundry:
+    fire_refractory_bricks: Controller, coils and tank use the refractory materials prepared here.

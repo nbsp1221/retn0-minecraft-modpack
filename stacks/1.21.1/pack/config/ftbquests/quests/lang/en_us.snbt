@@ -429,9 +429,7 @@
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
 	chapter.7D3E53A770C86214.title: "01. The Foundry"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying."]
-	quest.059E401899D0BEC9.title: "Furnace or Foundry"
-	quest.059E401899D0BEC9.quest_desc: ["Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal."]
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Build a foundry and pouring station, then cast your first iron ingot. The same workshop can also make bronze."]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
 	quest.06FD270BFA730BFB.title: "Hammer and Dust"
@@ -446,7 +444,7 @@
 		"Place fire clay on a casting table, then press any ingot or a brick into it. Each fire-clay ingot mold is consumed after casting one ingot."
 		"Prepare four molds for the first bronze batch."
 	]
-	quest.515FFEF6EB2E04DE.title: "Three Plus One"
+	quest.515FFEF6EB2E04DE.title: "First Alloy: Bronze"
 	quest.515FFEF6EB2E04DE.quest_desc: [
 		"Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots."
 		""
@@ -508,14 +506,8 @@
 		""
 		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
 	]
-	quest.7BFC14E2147A0A25.title: "One-Use Molds"
-	quest.7BFC14E2147A0A25.quest_desc: ["Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping item remains; the mold is consumed by one cast. Start with one mold."]
-	quest.35F3929CF1ECE1D5.title: "Save the Ore"
-	quest.35F3929CF1ECE1D5.quest_desc: [
-		"Raw iron melts into only 45 mB, half an ingot. Combine it with an AllTheOres ore hammer to make iron dust; one dust melts into the full 90 mB."
-		""
-		"The hammer loses durability but is not consumed at once."
-	]
+	quest.7BFC14E2147A0A25.title: "Stamp a Mold"
+	quest.7BFC14E2147A0A25.quest_desc: ["Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold. Stamp a replacement with the same tool for the next ingot."]
 	quest.6FE1A520D485F5E3.title: "A New Use for Kelp"
 	quest.6FE1A520D485F5E3.quest_desc: [
 		"Combine kelp with a clay ball to make algal blend, the first ingredient for andesite alloy."
@@ -893,7 +885,6 @@
 	quest.3EE8F275943B523D.title: "A Return Load"
 	quest.3EE8F275943B523D.quest_desc: ["Use the return leg for needed fuel, by-products or maintenance supplies. Add a return load when it has a receiving store and a customer; an empty return is fine when there is no demand."]
 	task.28CED3E45154D4BF.title: "Confirm: a return load is received and used"
-	task.794A93E718942ADD.title: "Read: the first metalworking routes"
 	task.59C3FAA8F442F1D2.title: "Confirm: Build the First Foundry"
 	reward.670651A0125A1A60.title: "While the metal cools"
 	quest.415B3B6A2742F58D.title: "Choose the Acid Feed"
@@ -1326,11 +1317,11 @@
 	quest.7B917F17F5328241.title: "Materials on a Schedule"
 	quest.7B917F17F5328241.quest_desc: ["Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time."]
 	image.383703ADDA9DEDD7.title: "IR · heavy freight"
-	quest.67E8F18672FDB133.title: "Walls for Heat"
+	quest.67E8F18672FDB133.title: "Refractory Bricks"
 	quest.67E8F18672FDB133.quest_desc: ["Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings."]
 	quest.645014D2E77917C8.title: "The Hot Side"
 	quest.645014D2E77917C8.quest_desc: ["Prepare a controller, liquid heating coils and a black foundry tank. The controller sits in the wall; coils cover the inner floor. Leave access for liquid fuel—the tank is more than a window."]
-	quest.275D67ABBD334FBE.title: "The Pouring Side"
+	quest.275D67ABBD334FBE.title: "Pouring Station"
 	quest.275D67ABBD334FBE.quest_desc: ["Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out."]
 	quest.7FC739DACD7867A5.title: "Fire in the Foundry"
 	quest.7FC739DACD7867A5.quest_desc: [
@@ -1521,25 +1512,20 @@
 	task.657ACBB62E227B3E.title: "Confirm: cast a part for the chosen vehicle in the IR casting facility"
 	quest.102E1C049855B09E.title: "Roll the Rail Stock"
 	quest.102E1C049855B09E.quest_desc: ["Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project."]
-	quest.2AF455C0A75DE36F.title: "Fireproof Clay"
-	quest.2AF455C0A75DE36F.quest_desc: ["Mix clay and sand into fire clay. A house brick and a furnace brick have different temperatures to answer to."]
-	quest.15426B839DAB6457.title: "The Control Wall"
-	quest.15426B839DAB6457.quest_desc: ["Put the controller in the wall: this is where the structure reports its state. With no heat source yet, adding more iron will not help."]
-	quest.1C05086AF6F3898D.title: "Heat from Below"
-	quest.1C05086AF6F3898D.quest_desc: ["For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots. Cover the inner floor with liquid heating coils and leave the working space above it clear."]
-	quest.17AA757A93E937A8.title: "Feed the Fire"
-	quest.17AA757A93E937A8.quest_desc: ["Fit a black foundry tank and fill it with an accepted fuel. Fuel and molten metal have separate homes."]
+	quest.2AF455C0A75DE36F.title: "Fire Clay"
+	quest.2AF455C0A75DE36F.quest_desc: ["Copper, tin and lead can be smelted in a furnace, but iron minerals need a foundry. Begin by mixing clay and sand into fire clay."]
 	quest.6F58464F9B0A4C6D.title: "The First Melt"
 	quest.6F58464F9B0A4C6D.quest_desc: [
 		"Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional."
 		""
 		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
 	]
-	quest.2C927013590BC9B4.title: "The First Iron"
-	quest.2C927013590BC9B4.quest_desc: ["Pour 90mB of molten iron into the mold and collect the ingot. Raw ore melts into 45mB; dust gives 90mB. Choose between hammering and mining more."]
-	quest.1D89D05377268A55.title: "The Tool Stays"
-	quest.1D89D05377268A55.quest_desc: ["Casting consumes the mold. Stamp a replacement with the same tool and cast again. From the second ingot onward, the workshop is already waiting."]
-	task.696DF07755659588.title: "Confirm: reuse the tool to stamp a new mold and cast the next ingot"
+	quest.2C927013590BC9B4.title: "Cast Your First Iron"
+	quest.2C927013590BC9B4.quest_desc: [
+		"Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more."
+		""
+		"Pour 90 mB into the mold and retrieve the cooled ingot. This workshop can supply the iron for the next chapter’s machines."
+	]
 	quest.0D93BCC413802125.title: "Concentrate Uranium"
 	quest.0D93BCC413802125.quest_desc: ["Enrich uranium into yellow cake. It is not reactor fuel yet; the solid mineral is about to enter the chemical works."]
 	quest.5C6478715DD540C8.title: "Solid into Gas"
@@ -1762,4 +1748,11 @@
 	reward.680E008D5E5B8B56.title: "A meal after the first order"
 	chapter_group.2000000000000003.title: "Factory Operations"
 	task.120F06A8527AF36A.title: "Optional tool: Andesite Funnel"
+	quest.5C8D9A26BD83EBB3.title: "Build the Foundry"
+	quest.5C8D9A26BD83EBB3.quest_desc: [
+		"Place the controller and fuel tank in the walls, with liquid heating coils across the inner floor. Fill the fuel tank with lava."
+		""
+		"For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots."
+	]
+	task.3C8DF2B39B24CB40.title: "Confirm: prepare an ingot mold in the casting table"
 }

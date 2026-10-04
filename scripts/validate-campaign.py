@@ -53,10 +53,20 @@ def validate_player_routes(authored: dict) -> int:
         mode = quests[name].get("fields", {}).get("dependency_requirement", "all_completed")
         return any(result) if mode == "one_completed" else all(result)
 
+    iron_dust_requirements = {
+        name for name, quest in quests.items()
+        if any(
+            task.get("type") == "item"
+            and not task.get("fields", {}).get("optional", False)
+            and task.get("fields", {}).get("item", {}).get("id") == "alltheores:iron_dust"
+            for task in quest.get("tasks", [])
+        )
+    }
     cases = [
         ("steel_and_power.redstone_acid", {"steel_and_power.grid_load", "steel_and_power.wire", "steel_and_power.buffer"}, "prepare storage electrolyte before powered machinery"),
         ("digital_chemistry.infuser", {"power_grid.power_budget", "steel_and_power.preheater", "power_grid.squeezer", "power_grid.crusher"}, "single-load grid opens infusion without expansion machinery"),
-        ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze", "manual_metallurgy.hammer_iron_to_dust"}, "raw iron without bronze or hammer"),
+        ("manual_metallurgy.cast_create_entry_iron", {"manual_metallurgy.cast_first_bronze"} | iron_dust_requirements, "raw iron without bronze or mandatory iron dust"),
+        ("manual_metallurgy.cast_first_bronze", {"manual_metallurgy.cast_create_entry_iron"}, "bronze without an artificial first-iron gate"),
         ("steel_and_power.blast_furnace", {"steel_and_power.coke_oven"}, "charcoal steel"),
         ("digital_chemistry.processor_workshop", {"steel_and_power.preheater", "steel_and_power.improved_steel"}, "processor workshop without furnace upgrades"),
         ("digital_chemistry.processor_workshop", {"power_grid.power_budget"}, "first printing before the two-load recovery exercise"),
