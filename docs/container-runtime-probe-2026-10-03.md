@@ -6,7 +6,7 @@ The exact successful source is retained at `tests/runtime/container_crafting.js`
 
 ## Results and evidence
 
-The successful report is `.cache/stage5-probe/result-static/result.json`, SHA-256 `f331921607b61b95bef8e920e37ee6a80166ae8474b8af4952d9a37952e3ab75`. Adjacent `provenance.json` binds the source container, source and current pack/index fingerprints; `intervention.json` records the debugging intervention and generator/driver/source hashes. The pack is unchanged from Stage 4.
+The successful report is `.cache/stage5-probe/result-static/result.json`, SHA-256 `f331921607b61b95bef8e920e37ee6a80166ae8474b8af4952d9a37952e3ab75`. Adjacent `provenance.json` binds the source container, source and current pack/index fingerprints; `intervention.json` records the debugging intervention and generator/driver/source hashes. At the time of this probe the pack was unchanged from Stage 4; this is not a fingerprint claim about the current checkout.
 
 - LV/MV/HV capacitors accept one acid bucket and return one empty bucket.
 - Drill fortune consumes two acid-bucket slots and returns two empty buckets.

@@ -1,116 +1,97 @@
-# Industrial space campaign — 0.2.0-rc1
+# 우리 모드팩: 현재 게임 설계와 구현 지도
 
-Historical release record. The [rc3 sandbox questbook](questbook-sandbox.md) and [product contract](product-contract.md) supersede its prescribed railway, return and planet sequence. Its original validation numbers and hashes describe that earlier state.
+감사일: 2026-10-05. 소스 기준: `f7d33278ed0970aff66ef274ff3fde78a20508fb`의 1.21.1 팩. 이번 감사는 실제 스크립트·설정·14개 퀘스트 소스와 기존 실행 증거의 범위를 대조했으며, 새 생존 완주 시험은 하지 않았다. 아래 구현 사실을 전체 플레이 가능성 승인으로 읽지 않는다.
 
-This is the historical rc1 implementation and validation snapshot. The [rc2 questbook refinement](questbook-refinement.md) records the current quest content and evidence.
+## 먼저 읽는 세 문서
 
-At rc1, the 1.21.1 NeoForge pack contained a continuous campaign from the approved foundry through reusable off-world outposts and Earth return. Seven new chapters add 60 quests in Korean and English; the full book contains 11 chapters and 194 quests. The existing foundry, beneficiation, Twilight Forest and Bounty Hunter chapter files retain their persistent IDs and content. No downloadable mod, world-generation setting or early-metallurgy process was changed.
-
-This record describes the implementation and evidence. The [product contract](product-contract.md) remains the authority for product intent.
-
-## What the player builds
-
-| Chapter | Completed operating capability | Connection to the next work |
+| 문서 | 소유하는 정보 | 소유하지 않는 정보 |
 | --- | --- | --- |
-| Campaign briefing | Understand the expedition and the book's confirmation limits | Begin the existing casting and beneficiation chapters |
-| Steel and power | Brass production, coke-fired steel, structural components, distribution and a metal press | Supply railway works, processor fabrication and machine construction |
-| Freight network | A local Create transfer and an Immersive Railroading bulk route between producing and consuming sites | Deliver supplies to the industrial and launch sites |
-| Digital chemistry | AE2 production orders, Mekanism material treatment, gas handling, ethylene, HDPE and control circuits | Supply repeated machinery and the nuclear fuel plant |
-| Nuclear operations | Fuel chemistry, cooling reserve, external shutdown, waste management, useful power and plutonium processing | Supply the spacecraft's encapsulated power source |
-| First rocket and lunar base | A complete Stellaris rocket, suit, oxygen, fuel and a reusable lunar outpost with a return test | Obtain desh and install the larger fuel tank |
-| Planetary logistics | Mars, Venus and Mercury outposts, local material samples and Earth return | Keep the Earth supply factories and the outposts reusable |
+| [제품 계약](product-contract.md) | 만들 게임, 사용자 우선순위, 보호 대상, 승인된 경계 | 현재 구현·검증 완료 주장 |
+| 이 문서 | 실제 공정 연결, 커스텀 변경의 이유, 소스 위치, 설계와 구현의 차이 | 새 정책 승인, 재미의 실증 |
+| [검증과 미해결 기록](staged-remediation.md) | 현재 열린 문제, 후보별 증거 범위, 다음 확인 조건 | 반복 작업 일지, 전체 품질 점수 |
 
-Freight and digital chemistry can develop alongside each other after the steelworks. The rocket work order joins freight operation with nuclear readiness. Polonium processing is optional; the rocket uses plutonium and does not require the optional solar-neutron route. Food, building, magic and exploration remain parallel activities.
+퀘스트 작업에는 추가로 [인간 제작 사례 가이드](quest-authoring-guide.md)와 [수치 진단](quest-ui-metrics-design.md)을 사용한다. **우리 게임을 이해하는 것과 그 경험을 잘 전달하는 것은 둘 다 필요하며, 레퍼런스·수치·LLM 검토가 게임 이해를 대신하지 않는다.**
 
-Each authored quest has a goal, a reason, completion evidence and a next capability. Sources live in `stacks/1.21.1/pack/sources/ftbquests/chapters/`; the matching `campaign-designs/` records retain the semantic rationale. The compiler generates chapter SNBT and both localization files. Explicit cross-chapter semantic keys resolve to checked persistent IDs; `validate-campaign.py` rejects drift against the owning source.
+## 우리가 만드는 경험
 
-Item tasks detect possession and normally do not consume stock. Operating objectives include an explicit player confirmation because the book cannot inspect a connected factory, sustained throughput, railway delivery or cooling reserve. Dimension tasks detect arrival. Linear chapter progression prevents the Earth return task from completing at the start of the campaign, but shared team state cannot prove which traveler returned; the final confirmation explicitly belongs to the player.
+플레이어가 수동 야금 작업장을 만들고, 그 산출물로 기계화·제철·전력·전자·화학·원자력을 확장해 우주선을 생산하는 산업 샌드박스다. 앞 공장은 버리는 튜토리얼이 아니라 다음 공장의 공급자다. 주조 → Create → **Immersive Engineering(IE)** → Mekanism → 우주가 큰 흐름이며, AE2는 전자 부품과 반복 주문을 연결한다. Immersive Railroading(IR)은 필수 시대가 아니다.
 
-## Physical recipe changes
+실제 플레이 가능성과 재미있는 퀘스트 설계가 우선이다. 현실 고증은 원인·결과와 선택을 이해시키는 수단이며, 모든 수율을 평준화하거나 반복 노동을 늘리는 목적이 아니다. 솔로 완주와 2~4인 분담, CABIN보다 높은 공장 통합 난도, 약 한 달의 실제 팀 플레이 시간은 제품 목표다. 현재 소요시간·재미·협동 품질의 측정 결과가 아니다. 정확한 경계는 제품 계약을 따른다.
 
-The recipe changes are concentrated in `kubejs/server_scripts/progression/industrial_campaign.js`. They use installed items and machines. There are no new campaign tokens or custom intermediate items.
+## 설치와 소스의 정본
 
-| Output or removed route | Implemented change | Reason |
+현재 제품은 [1.21.1 pack.toml](../stacks/1.21.1/pack/pack.toml)의 NeoForge 21.1.248, 팩 표기 `0.2.0-rc8`이다. [mods](../stacks/1.21.1/pack/mods/)의 144개 packwiz 레코드가 정확한 아티팩트를 소유한다. 표기 버전이 같아도 콘텐츠 커밋과 pack/index 해시가 다르면 같은 후보가 아니다. 1.16.5 스택은 별도 호환성 라인이며 이 산업 캠페인의 구현 근거로 섞지 않는다.
+
+핵심 설치판은 Productive Metalworks 1.15.1, Create 6.0.10, IE 12.4.2-194, IR 1.11.0, AE2 19.2.17, Mekanism 10.7.19.85, Stellaris 1.4.25다. 다른 버전의 위키·다른 팩의 기계 설명보다 해당 레코드와 정확한 JAR/유효 런타임을 우선한다.
+
+| 변경 표면 | 정본 / 확인 방법 |
+| --- | --- |
+| 초기 야금의 승인된 공정·수량 | [metallurgy.yaml](../stacks/1.21.1/pack/sources/progression/metallurgy.yaml). 이 문서는 해설이며 수치의 새 정본이 아니다. |
+| 실제 커스텀 레시피와 조작 | [KubeJS progression](../stacks/1.21.1/pack/kubejs/server_scripts/progression/), [startup items](../stacks/1.21.1/pack/kubejs/startup_scripts/progression_items.js) |
+| 실제 퀘스트 내용·AND/OR·선택 상태 | [chapters](../stacks/1.21.1/pack/sources/ftbquests/chapters/). `campaign-designs`와 `dependency-evidence.yaml`은 작성 의도이며 실제 가능성의 증명이 아니다. |
+| 게임에 로드할 퀘스트 | [config/ftbquests](../stacks/1.21.1/pack/config/ftbquests/). 소스에서 생성하고 컴파일 동등성을 검사한다. |
+| 공정 분석용 동적 조작 | [process supplement](../stacks/1.21.1/pack/sources/processes/fire_clay_molds.supplement.json). 분석 표현이며 게임 구현은 JS에 있다. |
+| 월드·호환성·운영 설정 | [config](../stacks/1.21.1/pack/config/), [server](../stacks/1.21.1/server/). 추출 그래프는 설정·생성 데이터·기계 상태의 적용 범위를 별도로 확인한다. |
+
+## 산업 흐름: 입력 → 플레이어 행동 → 다음 고객
+
+| 구간 / 현재 퀘스트 | 실제 작업과 능력 변화 | 다음 고객·선택·주의 |
 | --- | --- | --- |
-| AE2 inscriber | Steel, copper plates, pistons and a Create electron tube | Connect processor fabrication to the steelworks and mechanical workshop |
-| Mekanism metallurgic infuser | IE heavy engineering and a Create brass casing, with steel, osmium, furnaces and redstone | Make chemical machinery a development of the established factory |
-| Mekanism steel casing | Four IE steel components and two calculation processors, with osmium and glass | Keep steel and processor production useful for recurring machine demand |
-| Rocket nose cone | An engineering processor and plutonium pellet, with steel and lead plates | Represent guidance and shielded onboard power following nuclear operations |
-| Rocket engine | Two ultimate control circuits, HDPE, two steel components, a heavy-metal block and steel plates | Bring chemical, digital and structural production together |
-| Rocket fin | Four steel plates in the IE metal press, plate mold retained, 2,400 energy | Use a real production machine for the four repeated fins |
-| Ender Storage chest, tank and pouch | Replace the one ender-pearl ingredient with one Mekanism teleportation core | Close the early automated cross-world bulk-transfer shortcut while retaining later convenience |
-| AllTheOres steel arc alloy | Remove the compatibility route producing five steel from four iron/nickel without carbon | Preserve IE's coke blast furnace and carbon-fed electric arc route |
+| 01 주조 작업장 | 구리·주석·납의 화로 생산으로 시작해 내화 재료, 제어기·코일·탱크, 출탕 설비·주형을 준비한다. 원료를 용융하고 철을 주조하며 청동 합금을 시도한다. | 철은 프레스·선풍기 등 기계화에 쓰인다. **첫 연료 확보부터 가동까지는 미확인 연결이 남는다.** 설치본 8개 목표의 충분성 승인은 철회했다. |
+| 02 선광과 합금 공방 | 회전력으로 광물을 분쇄·세척하고 가루를 기존 제련소로 돌려보낸다. 별도 켈프·점토 공급을 혼합·굽기·합금으로 연결한다. | Create가 주조를 대체하지 않는다. 합금은 샤프트 등 반복 설비의 재료다. 수동 부트스트랩·수동 마지막 조합과 선택형 운송을 허용한다. |
+| 03 제철과 전기 프레스 | 코크스/목탄과 철로 강철을 만들고 크레오소트·슬래그를 처리한다. IE 발전원 선택→배선→전기 프레스 첫 주문으로 실제 전력 사용을 배운다. | 강철·IE 부품·판재가 인쇄기·주입기·케이싱·로켓에 재사용된다. 여러 부하 동시 운전·예열기·바이오디젤은 확장 활동이다. |
+| 04 전자 부품과 기계 케이스 | Create 전자관·황동·정밀 조립과 AE2 인쇄/조립, Mekanism 주입·상위 회로를 연결한다. IE 부품과 계산 프로세서가 케이싱에 합류한다. | 실제 기계 주문이 전자·제철 공장의 반복 수요다. **첫 오스뮴 생산을 가르치는 연결이 빠져 있다.** |
+| 공장 운영: 저장과 자동 주문 · AE2 | 저장 연결→패턴·CPU·공급기→실제 기계 투입→반환→원료에서 프로세서/케이싱 주문. 비소모 금형과 세 인쇄 단계를 구분한다. | AE2 부품 생산과 전체 ME 자동 제작망은 같은 필수 조건이 아니다. 자동 주문의 편익을 보여 주되 상자·판재 연습을 모든 후속 공정의 관문으로 만들지 않는다. |
+| 공장 운영: 발전소 확장 · IE | 저장·부하·전력 회복을 관찰하고 발전·연료·진단을 확장한다. | 실제 수요에 따른 선택 투자다. 필수 첫 전력 학습은 03에 있다. |
+| 05 고분자 생산 | 작물 기반 바이오 연료·수소·물의 공급, 에틸렌과 기질의 출구, 액화·산소와의 재합류로 HDPE를 만든다. | 시트는 로켓 엔진에 쓰인다. 기체/유체/고체의 상태와 부산물 회수를 구분한다. 첫 출구 막힘 도움말의 시점은 재검토 대상이다. |
+| 06 핵연료와 원자로 | 우라늄 연료 화학, 원자로 구조·물 냉각·폐기물 수용·정지 제어를 준비하고 저율 가동 후 플루토늄 펠릿을 생산한다. | 펠릿은 기수 전원부의 추상화이며 추진제가 아니다. 터빈과 폴로늄은 선택 분기다. 물 냉각 첫 가동의 필수 조건을 터빈 보유로 바꾸지 않는다. |
+| 07 로켓 제작과 발사 | 강철 날개, 프로세서·플루토늄 기수, HDPE·최종 회로 엔진을 네이티브 로켓 제작에 합류시킨다. 원유 정제, 산소·우주복, 급유·발사·착륙·회수를 준비한다. | 첫 로켓에 달 자원은 필요하지 않다. 원유 최초 탐색·채집 안내는 아직 공백이다. 양쪽 유체 출구와 비행 조작은 아이템 소지만으로 확인되지 않는다. |
+| 08 행성 탐사와 보급 | Moon·Mars·Venus·Mercury 중 연료·장비로 도달 가능한 목적지를 선택하고 자원·보급·기지·귀환을 계획한다. | 행성 방문 순서·지구 귀환·모든 기지 건설을 필수 사다리로 강제하지 않는다. 기술·연료 조건은 그대로 존재한다. |
+| 선택 탐험 | 원본 황혼의 숲, 선로가 잇는 공장, 현상금 사냥꾼 | 철도는 Create 근거리와 IR 대량 운송 프로젝트다. 우주 진입 조건이 아니다. Twilight/Bounty는 보호된 UI/UX 교정 사례다. |
 
-The native rocket station and complete rocket assembly remain: one nose, eight steel ingots, four fins and one engine. The first rocket has no lunar-material input. The native refinery, separator, suit filling, flight mechanics and tank upgrades remain in use. A second rocket repeats demand for Earth industrial outputs; replacement machines and off-world equipment continue consuming the same component and processor lines.
+장 번호는 `01.`~`08.`의 표시 순서다. 파일명·semantic key는 과거 구조의 이름을 유지하므로 `05_digital_chemistry`가 화면 04인 것을 다른 게임 단계로 오해하지 않는다. 현재 14장·300퀘스트·429과제는 소스 수량이지 완성도 점수가 아니다.
 
-The nose recipe is an abstraction of encapsulated radioisotope power, not a claim that plutonium is chemical rocket propellant. Similarly, the installed game's distance and fuel model is a travel mechanic, not orbital mechanics. Coke steelmaking, pressing, electrolysis, polymer production, isotope separation, cooling and waste handling retain recognizable causes and outputs without introducing a simulated industrial certification procedure.
+## 초기 야금: 커스텀 구현을 이해할 핵심
 
-## Exact mechanics and costs checked
+**기초 화로는 구리·주석·납의 지질 원료 생산을 남기고, 철·금·은·아연은 수동 제련소에서 시작하도록 했다.** Productive Metalworks의 설비를 기반으로 KubeJS가 제작비·용융 경로·수율·소모 주형을 바꾼 것이다. 독자적인 새 제련소 모드를 구현한 것은 아니다. 전리품·거래·재활용까지 모두 막는 정책도 아니다.
 
-The selected metadata and exact installed artifacts include Create 6.0.10, Immersive Engineering 12.4.2-194, Immersive Railroading 1.11.0, Mekanism 10.7.19.85, AE2 19.2.17, Stellaris 1.4.25 and FTB Quests 2101.1.33 on NeoForge 21.1.248. Runtime exports, installed serializers and matching source were used for consequential details.
+- [basic_metallurgy.js](../stacks/1.21.1/pack/kubejs/server_scripts/progression/basic_metallurgy.js): 내화 벽돌+화로의 제어기, 구리+Create 관+내화 벽돌의 코일로 초기 설비를 만든다. 초기 7금속은 원석 45 / 분쇄 원석 60 / 가루 90 mB, 주괴 1개는 90 mB다. ATO 광물 망치의 원석→가루 1배를 남기고 중복 IE 망치 경로를 제거했다. 황동·강철·후기 합금의 조기 주조 우회를 제한한다.
+- [fire_clay_molds.js](../stacks/1.21.1/pack/kubejs/server_scripts/progression/fire_clay_molds.js): 주조대에 내화 점토를 놓고 벽돌/주괴로 주괴 모양을 찍는다. 도구는 남고 주형은 주괴마다 소모된다. 찍은 주형은 인벤토리가 아니라 주조대에 생긴다. 이를 소지 과제로 감지한다고 가정하면 안 된다.
+- [create_ore_preparation.js](../stacks/1.21.1/pack/kubejs/server_scripts/progression/create_ore_preparation.js): 맷돌/분쇄 휠→세척→가루→기존 주조. 세척은 가루 1개+1/3 확률 추가와 금속별 부산물을 제공한다. 가루·분쇄 원석의 화로 제련은 구리·주석·납도 제거한다. 원석 화로 허용과 모순이 아니다.
+- [andesite_alloy.js](../stacks/1.21.1/pack/kubejs/server_scripts/progression/andesite_alloy.js): 기본 철/아연 합금 제작을 제거하고 해조 벽돌+안산암으로 바꿨다. 같은 합금 2개에 수동은 각각 2개, 믹서는 각각 1개를 쓴다. **Create 아이템 전체가 첫 철 뒤에 잠긴 것은 아니다.** 관은 이미 주조 코일의 재료다. 큰 시대 순서와 모드별 아이템 전면 잠금을 혼동하지 않는다.
 
-Stellaris source was checked at [commit b5f723c](https://github.com/st0x0ef/stellaris/tree/b5f723ce1de6dadfa1f35599a31f89a2758aa609), whose project declares version 1.4.25. The benchmark corpus is [CABIN at 10bf2d8](https://github.com/ThePansmith/CABIN/tree/10bf2d88cc072851ebe45acaf5a56c879a601bb8). Installed JARs and the current runtime take precedence over those source references.
+청동은 구리 3+주석 1→청동 4, 주형 4개를 쓰는 초기 합금 경험이다. 이것은 실제 제련의 모든 열역학·환원 반응을 시뮬레이션한다는 주장이 아니다. 수동 경로를 유지하고 가공·자동화 투자로 이득을 얻는 것이 핵심이다. 비율 변경은 승인된 YAML과 실제 JS를 함께 대조해야 한다.
 
-- Mekanism's uranium ingot is enriched into yellowcake before oxidation. Hydrofluoric acid and uranium oxide produce uranium hexafluoride for centrifuging. Plutonium-pellet production consumes 1,000 units each of plutonium and water plus fluorite dust, and produces spent waste. The quests explicitly account for disposal and do not treat a spent-waste outlet as free storage.
-- Stellaris refines 10 oil into 5 fuel and 5 diesel; its water separator turns 5 water into 10 hydrogen and 5 oxygen. Both outputs must remain available. Stellaris fluid oxygen and Mekanism chemical oxygen are different resource domains; the suit guidance uses the native Stellaris separator.
-- The native rocket tank holds 3,000 mB; the desh upgrade holds 5,000 mB. With standard fuel's 19.22 distance factor, reserve at least 2,899 mB for Earth–Mars and 4,787 mB for Earth–Mercury. The game rounds consumption after checking range; these planning amounts round the range requirement upward. A Mars landing is not proof that the remaining tank can return home.
-- Immersive Railroading vehicles and parts depend on selected stock and gauge. Exact installed recipes, component definitions and manuals establish the route; fixed whole-locomotive material quantities are not claimed by the normalized graph. The quests require a working route and a real delivery rather than an arbitrary rail count.
+## 중후반의 커스텀 연결과 우회 정책
 
-## Benchmark and difficulty decisions
+정확한 레시피 정본은 [industrial_campaign.js](../stacks/1.21.1/pack/kubejs/server_scripts/progression/industrial_campaign.js)다. 아래 이유는 소스 주석과 제품 계약이 뒷받침하는 의도이며 체감 효과의 입증은 아니다.
 
-CABIN's actual quest and recipe corpus was inspected at commit `10bf2d88cc072851ebe45acaf5a56c879a601bb8`. Relevant examples include passive forestry (`2CB570195DA7E106`), a repeated induction-coil supply (`397232F676CB621B`), alternate light sources (`3025B5861FE17ADF`), optional silicon chemistry (`05446225038D260A`) and the concluding production/rocket work (`5D0454F977C4F080`, `47965C310D9847DC`). The useful patterns were practical project goals, recurring supply, meaningful alternatives and a visible campaign destination. Text, coordinates, quantities, alchemy and fictional mechanism gates were not copied.
-
-This campaign adds a controlled nuclear plant, working bulk transport and four reusable off-world sites to its integration burden. That supports the intended difficulty direction, but does not measure difficulty relative to CABIN. No new optional chapter was added. The existing protected optional chapters remain intact. First rocket at 100–140 team hours and completion at 140–200 remain playtest calibration targets; neither a recipe graph nor server startup establishes them.
-
-## Verification and evidence limits
-
-The final-state results and artifact fingerprints are recorded below. Large runtime exports, screenshots, server data, JARs and the local distribution remain outside Git under `.cache/campaign/` or the existing ignored server data directory.
-
-Quest visual review covers all seven new chapters in both locales at a 1,440 × 1,000 viewport, at overview and working scale, plus selected detail and the lower working area. The diagnostic renderer embeds Korean fonts, uses captured atlas icons where available and exact-JAR 2D textures as fallbacks. It simplifies client states and lacks some IR 3D item rendering and the dynamic compass icon. It does not establish native Minecraft font metrics, generated tooltip layout, lock styling or player comprehension. Those specific checks remain in the [playtest checklist](playtest-checklist.md).
-
-Visual repairs included splitting the overlong space chapter into first-flight/lunar work and planetary logistics, repositioning the fuel branch to remove a crossing, and shortening the English briefing title to fit its node. The resulting new graphs have no diagnosed node overlap, label overlap or edge crossing. This is a bounded presentation result, not evidence that every player will understand the campaign.
-
-The older workbench misclassified some chemical-only registry IDs as item outputs. `scripts/repair-chemical-graph.py` corrects only IDs present in the captured chemical registry and absent from its item registry, preserves quantities/time/energy and retains input/output hashes. It changes analysis evidence, never pack recipes. Parameterized IR operations remain structural evidence.
-
-Technical validation does not establish sustained factory throughput, radiation recovery, multiplayer passenger behavior, fatigue, fun or target playtime. The release candidate is ready for those concrete observations without requiring a completed human campaign as a prerequisite.
-
-## Final-state results — 2026-09-06
-
-| Check | Result |
+| 변경 | 연결하려는 경험 / 경계 |
 | --- | --- |
-| Pack and content | 144 artifact records; 353 indexed runtime files; 8 scripts; 11 source chapters; zero errors |
-| Quest integrity | 194 quests, 298 tasks, 142 rewards; 15 SNBT files passed typed round trip; both locales complete |
-| Campaign contract | 60 new quests, 7 external references and 127 runtime item references checked; 9 changed recipe handoffs passed |
-| Actual FTB serialization | 11 chapters remained semantically equivalent after the installed server called `markDirty()` and `saveNow()`; chapter ordering and item-count defaults normalized only as described in the compiler profile |
-| Runtime recipe capture | 2026-09-06 09:16:23 UTC; 19,171 recipes, 19,146 converted, 25 metadata/generated-list exclusions, zero failed conversions |
-| Corrected graph | 41,157 processes, 15,450 resources; integrity audit passed; 8 chemical namespace corrections, zero unresolved consumed fluid/chemical resources |
-| Bootstrap check | 22 selected machines/components reachable from explicit established-foundry, Earth, Nether and meteor roots; AE2 and Mekanism recipe-machine prerequisites included; nose unreachable with fission operations removed |
-| Visual review | 14 chapter/locale pairs; 56 standard overview, working, lower-working and detail captures, plus two final chemistry details; source and image fingerprints retained |
-| Clean dedicated server | Project `minecraft-server-check-1461551`: new volume, no published ports, healthy start, RCON, zero unclassified log findings, normal saved shutdown and healthy restart with the same data |
-| Existing development server | Final pack installed; normal saved shutdown and healthy restart passed; left running after the isolated server was stopped |
-| Tests and lint | 17 quest-design, 35 quest-tool, 6 visual-tool and 37 repository unit tests passed; strict Compose lint passed |
-| Distribution | Local `.mrpack`: all 144 artifacts and 209 overrides matched; client/server sides validated; zero errors |
+| AE2 인스크라이버에 강철·구리판·Create 전자관 | 기계화·제철이 전자 제작의 공급자다. AE2 자체 손잡이 충전과 전력망 전체는 구분한다. |
+| Mek 주입기에 IE LV 축전기·중공업 블록·황동 케이스·오스뮴 | 첫 화학 설비가 기존 산업에서 자란다. **재료를 갖췄다는 사실만으로 실제 전력 공급은 증명되지 않는다.** |
+| 레드스톤 에너지 변환 2종 제거, 일렉트럼 부적에 주입 합금 추가 | 확인된 IE 초기 전력 우회를 닫는다. 레드스톤 주입 반응은 유지하며 기존 월드의 부적을 삭제하지 않는다. |
+| Mek 열발전기·케이블, Create Addition 발전기·커넥터, Stellaris 발전기의 주입 합금/회로 요구 | IE 첫 전력 이후의 합법적 업그레이드로 남긴다. 모든 에너지 우회를 전수 폐쇄했다는 뜻은 아니다. |
+| Mek 강철 케이싱에 IE 강철 부품 4+계산 프로세서 2 | 반복 기계 주문이 기존 제철·인쇄 공장을 계속 사용한다. 전체 ME 자동 제작망을 강제하지 않는다. |
+| 기수에 엔지니어링 프로세서·플루토늄·강철/납판; 엔진에 최종 회로·HDPE·IE 부품; 날개는 IE 프레스 | 여러 시대가 실제 로켓 주문에 합류한다. 로켓 조립기·비행·정제·우주복·탱크 업그레이드는 설치 모드 시스템을 사용한다. |
+| Ender Storage 3종에 순간이동 코어 | 이른 차원 간 자동 대량 운송 우회를 늦춘다. 철도 의무화나 모든 순간이동 금지 정책은 아니다. |
+| ATO 무탄소 강철 아크 합금 제거 | IE 코크스 고로와 탄소를 쓰는 전기 아크 경로의 역할을 남긴다. |
+| [ATO 호환 스크립트](../stacks/1.21.1/pack/kubejs/server_scripts/alltheores_compatibility.js)의 보석 재농축 4종 제거 | 보석→여러 가루→여러 보석의 직접 증식 수정을 유지한다. 모든 양의 물질 순환을 금지하는 일반 정책은 아니다. |
 
-The bootstrap check establishes material topology and machine availability, not multiblock assembly, power capacity or elapsed production time. A direct scan of 7,089 installed JAR loot tables found only ordinary block self-drops for the selected critical machines, with no direct exploration-loot producer for the new rocket parts or plutonium pellet. It does not model arbitrary code-driven drops or every tag-based loot condition.
+## 월드·주변 시스템·퀘스트의 경계
 
-The cycle scan reported seven existing material-gain cycles involving decorative stone/glass, ice, nether wart, decorative unobtanium and tree bark. None included the nine changed recipe handoffs or produced their critical metal, processor, polymer or nuclear intermediates. They were left at installed defaults under the limited-change policy: this is not a claim of a globally cycle-free pack. Seven dynamic operations remain outside that numeric cycle scan. The Stellaris rocket/refinery/separator fields are checked directly against their exported serializers; generic AE2 condenser consumption and Twilight reverse crafting are not treated as complete numeric models.
+광물의 존재와 공정 접근은 별도 문제다. [정본 광석 생성](../stacks/1.21.1/pack/kubejs/data/retn0/neoforge/biome_modifier/add_canonical_overworld_ores.json)은 주세계에 알루미늄·납·은·니켈·아연·주석·오스뮴·우라늄·형석의 커스텀 feature를 추가하고 중복 생성 제거 파일과 함께 작동한다. [Almost Unified](../stacks/1.21.1/pack/config/almostunified/unification/materials.json)는 Minecraft/ATO 우선 재료 정체성과 레시피 뷰어 숨김·전리품 통합을 설정한다. 이는 이미 존재하는 월드·재료 선택이며 새 퀘스트 때문에 임의로 재설계할 대상이 아니다. [Mekanism world 설정](../stacks/1.21.1/pack/config/Mekanism/world.toml)은 tin/osmium/uranium/fluorite/lead의 Mek 광석 생성을 끄고 재생성을 끈다. 따라서 “그 모드 광석이 없으니 원료도 없다”거나 다른 모드 광석의 높이·분포를 추정하면 안 된다. 자원 탐색 안내에는 실제 제공 모드와 유효 월드 생성 근거가 필요하다.
 
-An earlier simultaneous run caused the development server's watchdog to stop a tick after 65 seconds while host load exceeded 300. That run was not counted as a pass. Subsequent server runs were serialized; host configuration and watchdog limits were not changed.
+[Moonlight 설정](../stacks/1.21.1/pack/config/moonlight-common.toml)의 다중 스레드 생성 비활성화는 관측된 종료 문제 대응이다. 과거 A/B에서 생성 레시피·전리품과 태그 원소는 같았지만 일부 태그 순서는 달랐다. 모든 클라이언트 동작·성능 동등성까지 입증한 변경은 아니다. 기타 설정의 값은 해당 파일이 소유하며, 채택 의도가 불명확한 기본값에 새로운 게임 정책을 부여하지 않는다.
 
-The local distribution is `.cache/campaign/retn0-1.21.1-0.2.0-rc1.mrpack` (approximately 437 MiB). It has not been published or pushed. Exact fingerprints and local evidence paths are in [the evidence manifest](evidence/campaign-0.2.0-rc1.json).
+[Stellaris 설정](../stacks/1.21.1/pack/config/stellaris-config.json)은 산소 시스템을 켜고 빠른 착륙 폭발을 끈다. 폭발 비활성화를 안전한 착륙 보장으로 해석하지 않는다. [FML 설정](../stacks/1.21.1/pack/config/fml.toml)은 Twilight 초기 등록 경쟁 대응으로 `maxThreads=1`을 사용한다. Every Compat의 특정 잎 제외와 129개 Railways 호환 전리품 override는 호환성 표면이며 새 산업 단계가 아니다. Mekanism Additions의 아기 몹 생성 비활성화도 현재 설정으로 보존한다.
 
-| Fingerprint | SHA-256 |
-| --- | --- |
-| `pack.toml` | `4266b9398b32f32dd5f5a00c33b6cd99ebb3d16ed38a5e78ff3ee0eb42d0f889` |
-| `index.toml` | `1deb21ffdcdf85e9ebbede8d1b426aad74024936c3fff5cfab75dbaefff11fc2` |
-| Corrected runtime graph | `cbc7ce0176409e56f3a5264763d3ad928042af629463ab50cb032080e4b792be` |
-| `.mrpack` | `443debaa33b95c3d41184aeba6c15cee64b3f0b3eb8aca33bcf187bb00b86b61` |
+음식·건축·마법·탐험은 선택 활동이다. 이번 감사는 144개 아티팩트의 모든 능력·전리품·생성 확률을 전수 실행하지 않았다. 구체적인 시대 우회 후보를 발견하면 정확한 경로부터 조사한다. IR radio card는 미설치 OpenComputers 연동용 지원되지 않는 선택 기능으로 과거 검토에서 보존했으며, 필수 철도 결함으로 재등록하지 않는다.
 
-To repeat static checks, use the commands in the root README. After a fresh runtime capture with `modpack-capture-recipes`, run the namespace correction and campaign check against that same snapshot:
+퀘스트의 아이템 과제는 일반적으로 소지, 체크마크는 자기 확인, 차원 과제는 도착 상태를 관찰한다. 연결된 설비·생산 지속·개별 팀원의 귀환을 자동 증명하지 않는다. OR 발전원 선택을 작성 의도 문서의 평평한 의존 목록만 보고 AND로 해석하지 않는다. 원본 Twilight/Bounty의 의도적 선형·정렬·위성 군집은 유지한다. 메인 완료 의미가 달라지면 ID 호환과 이전 월드의 완료 상태를 별도로 다룬다.
 
-```bash
-uv run python scripts/repair-chemical-graph.py "$GRAPH_ROOT/graph.json" "$RUNTIME_ROOT" "$GRAPH_ROOT/graph-chemical.json"
-uv run python scripts/validate-campaign.py --pack "$PACK_ROOT" --runtime "$RUNTIME_ROOT" --graph "$GRAPH_ROOT/graph-chemical.json"
-```
+## 현재 판정과 다음 작업
 
-The ignored `rc-clean-server.log`, `rc-runtime/`, `rc-graph/`, `rc-reachability.json`, `rc-recipe-risks.json`, `final-runtime-quest-diff.json` and `visual/review-manifest.json` retain the detailed evidence for this result.
+**공정의 실물 연결은 존재하지만, 처음부터 우주까지 안내대로 진행할 수 있다는 전면 승인은 없다.** 일부 공정은 실제 운전 증거가 있고, 첫 자원·도구·연료 확보와 특정 산업 전환은 여전히 조사 공백이다. 이것을 전부 허구라고 지우거나 전부 정상이라고 승인하지 않는다.
+
+다음 내용 설계 전에는 해당 구간의 시작 자원·공구·연료/전력·입출력·재공급·다음 고객을 실제 경로로 연결한다. [열린 문제](staged-remediation.md)의 주조 부트스트랩과 IE→오스뮴→Mek 전환부터 확인한다. 기존 설계 이해 부족을 새 사용자 정책 질문으로 넘기지 않는다. 실제 승인 경계를 바꿀 필요가 확인됐을 때만 질문하며, 앞선 펌프 권장안은 승인된 해법이 아니다.
