@@ -11,7 +11,7 @@ chapter:
   icon:
     id: stellaris:rocket
   title:
-    ko_kr: 9 · 공장들이 로켓에서 만난다
+    ko_kr: 9 · 로켓에 모인 공장들
     en_us: 9 · Factories Meet in a Rocket
   description:
     ko_kr: 가운데 기체 주문, 왼쪽 승무원, 오른쪽 연료를 준비합니다. 어느 공장이 먼저 끝나도 부품함에서 기다릴 수 있습니다.
@@ -60,9 +60,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - Stellaris 가열 공정으로 철을 중금속으로 바꾸세요. 엔진과 여러 우주 설비가 이 재료를 씁니다. 실제 금속명이 아닌 이 모드의 재료 이름입니다.
+      - Stellaris 가열 공정으로 철을 중금속으로 바꾸세요. 엔진과 여러 우주 설비가 이 재료를 씁니다.
       en_us:
-      - Use Stellaris heating recipes to turn iron into heavy metal. Engines and space equipment share it. This is the mod’s material name, not a specific real-world metal.
+      - Use Stellaris heating recipes to turn iron into heavy metal for engines and space equipment.
     title:
       ko_kr: 철의 다른 이름
       en_us: Heavy Metal
@@ -112,17 +112,13 @@ chapter:
     - 0
     - -1
     title:
-      ko_kr: 기수의 임무 전원
-      en_us: Mission Power
+      ko_kr: 차폐된 로켓 기수
+      en_us: A Shielded Rocket Nose
     description:
       ko_kr:
-      - 엔지니어링 프로세서와 플루토늄 펠릿을 강철판·납판으로 감싸 기수를 만드세요. 제철소에서 만든 날개와 이곳의 임무 전원이 로켓 작업대에서 만납니다.
-      - ''
-      - 납과 펠릿은 차폐된 임무 전원을 나타냅니다. 폐기물을 펠릿으로 바꾸는 동안 날개와 엔진을 따로 준비해 두면 조립할 때 기다릴 일이 줄어듭니다.
+      - 엔지니어링 프로세서와 플루토늄 펠릿을 강철판·납판으로 감싸 기수를 만드세요. 폐기물을 펠릿으로 바꾸는 동안 날개와 엔진을 따로 준비해 두면 조립할 때 기다릴 일이 줄어듭니다.
       en_us:
-      - Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Its mission power supply meets the steelworks’ wings at the rocket station.
-      - ''
-      - Lead and pellets represent a shielded mission power source. Prepare wings and engines while waste becomes pellets, so the assembly bench spends less time waiting.
+      - Enclose an engineering processor and plutonium pellet in steel and lead plates to build the nose. Prepare fins and engines while waste becomes pellets so the assembly bench spends less time waiting.
     icon:
       id: stellaris:rocket_nose_cone
     shape: square
@@ -325,15 +321,15 @@ chapter:
     - -5
     - 0
     title:
-      ko_kr: 입고 채우고 확인
-      en_us: Wear, Fill, Check
+      ko_kr: 채우고 입고 확인
+      en_us: Fill, Wear, Check
     icon:
       id: stellaris:space_suit_chestplate
     description:
       ko_kr:
-      - 물 분리기의 산소 출력 슬롯에서 흉갑을 충전하고 우주복 네 부위를 착용하세요. 각 탑승자가 실제 산소 잔량을 확인합니다. 팀 퀘스트 완료가 동료의 흉갑까지 채워 주지는 않습니다.
+      - 물 분리기의 산소 출력 슬롯에서 흉갑을 충전하고 우주복 네 부위를 착용하세요. 출발 전에 탑승자마다 자신의 산소 잔량을 확인합니다.
       en_us:
-      - Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Each traveller must check their own oxygen. Team quest completion does not fill a teammate’s chestplate.
+      - Charge the chestplate in the water separator’s oxygen output slot and wear all four suit pieces. Before departure, every traveller should check their own oxygen supply.
     tasks:
     - key: operate
       type: checkmark
@@ -473,8 +469,8 @@ chapter:
     - 7
     - -1
     title:
-      ko_kr: 옆 탱크도 비우기
-      en_us: The Other Tank
+      ko_kr: 디젤도 회수하기
+      en_us: Recover the Diesel
     icon:
       id: stellaris:diesel_bucket
     description:

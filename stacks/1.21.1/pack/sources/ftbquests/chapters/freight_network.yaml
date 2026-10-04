@@ -11,11 +11,11 @@ chapter:
   icon:
     id: create:track
   title:
-    ko_kr: 선택 사업 · 선로가 잇는 공장
-    en_us: Optional · Factories Joined by Rail
+    ko_kr: 선로가 잇는 공장
+    en_us: Factories Joined by Rail
   description:
-    ko_kr: 왼쪽은 Create의 정차·적재·시간표, 오른쪽은 IR의 주조·압연·차량과 본선입니다. 어느 사업도 로켓의 허가증은 아닙니다.
-    en_us: Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Neither railway grants permission to build a rocket.
+    ko_kr: 왼쪽은 Create의 정차·적재·시간표, 오른쪽은 IR의 주조·압연·차량과 본선입니다. 필요한 운송 규모에 맞춰 시작하세요.
+    en_us: Create stops, loading and schedules sit on the left. IR casting, rolling, trains and mainline sit on the right. Start with the service your factories need.
   default_quest_shape: square
   quests:
   - key: route_survey
@@ -318,13 +318,9 @@ chapter:
       id: immersiverailroading:item_hook
     description:
       ko_kr:
-      - 동일 궤간의 기관차와 화차를 조립하고 연결하세요. 선택한 기관차에 맞는 연료·물 또는 전력을 공급하고 제동과 연결 상태를 시험하세요.
-      - ''
-      - 차량 아이템 소유만으로 운행을 증명하지 않습니다. 직접 완성 상태, 실제 움직임과 정차를 확인한 뒤 체크하세요.
+      - 동일 궤간의 기관차와 화차를 조립하고 연결하세요. 선택한 기관차에 맞는 연료·물 또는 전력을 공급하고 주행·제동·연결 상태를 시험한 뒤 체크하세요.
       en_us:
-      - Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test brakes and couplings.
-      - ''
-      - Possessing a rolling-stock item does not prove operation. Confirm assembly, movement and stopping before checking this task.
+      - Assemble and couple a locomotive and freight car of the same gauge. Supply the fuel, water or power your locomotive requires, then test movement, brakes and couplings before checking this task.
     dependencies:
     - quest: rail_workshop
     tasks:
@@ -392,13 +388,9 @@ chapter:
       id: minecraft:chest
     description:
       ko_kr:
-      - IR 열차에 실제로 필요한 원료나 건설 자재를 싣고 출발지에서 고객 창고까지 운송하세요. 내린 화물이 다음 제작에 쓰이는지 확인합니다.
-      - ''
-      - Create 셔틀을 함께 지을 필요는 없습니다. 고객이 생길 때 노선을 늘리고, 물건보다 빈 객차가 자주 온다면 배차 간격이나 화물 구성을 바꿔 보세요.
+      - IR 열차에 필요한 원료나 건설 자재를 싣고 고객 창고까지 운송해 다음 제작에 쓰세요. 새 소비처가 생기면 노선을 늘리고, 빈 화차가 자주 온다면 운행 간격이나 화물 구성을 바꿔 보세요.
       en_us:
-      - Carry needed raw materials or building supplies by IR train from their source to the customer’s store. Use the delivered load in the next build.
-      - ''
-      - A Create shuttle is not required alongside this service. Expand when there is another customer. If empty wagons arrive more often than goods, adjust the timetable or the load.
+      - Carry needed raw materials or building supplies by IR train to the customer’s store and use them in the next build. Expand when another customer needs service; if wagons often arrive empty, adjust the service frequency or load.
     dependencies:
     - quest: mainline
     - quest: commission_train
@@ -437,13 +429,9 @@ chapter:
     size: 0.8
     description:
       ko_kr:
-      - 선택 운송 과제입니다. 첫 배송의 돌아오는 편에 실제로 필요한 연료·부산물·정비품 중 하나를 실어 보세요. 맞교환할 수요가 없다면 빈 차로 돌아와도 됩니다.
-      - ''
-      - 화물을 만들기 위해 화물을 만들지는 마세요. 하역할 창고와 소비처가 있는 귀환 화물만 노선에 추가합니다.
+      - 돌아오는 편에 필요한 연료·부산물·정비품을 실어 보세요. 하역할 창고와 소비처가 있을 때만 귀환 화물을 추가하고, 수요가 없다면 빈 차로 돌아와도 됩니다.
       en_us:
-      - 'Optional freight trial: use the return leg for needed fuel, by-products or maintenance supplies. If there is no genuine demand in the other direction, an empty return is fine.'
-      - ''
-      - Do not manufacture cargo just to fill the wagon. Add a return load only when it has a receiving store and a customer.
+      - Use the return leg for needed fuel, by-products or maintenance supplies. Add a return load when it has a receiving store and a customer; an empty return is fine when there is no demand.
     dependencies:
     - quest: commission_train
     tasks:

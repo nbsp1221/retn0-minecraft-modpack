@@ -218,9 +218,9 @@ chapter:
       id: ae2:pattern_encoding_terminal
     description:
       ko_kr:
-      - 패턴 인코딩 터미널과 빈 패턴을 준비하세요. 조합 패턴과 처리 패턴은 같은 버튼 아래 있지만 맡는 공장이 다릅니다.
+      - 패턴 인코딩 터미널과 빈 패턴을 준비하세요. 조합 패턴은 분자 조립기에, 처리 패턴은 외부 기계에 일을 맡깁니다.
       en_us:
-      - Prepare a pattern encoding terminal and blank patterns. Crafting and processing patterns share a screen but send work to different places.
+      - Prepare a pattern encoding terminal and blank patterns. Crafting patterns send work to molecular assemblers; processing patterns send it to external machines.
     tasks:
     - key: ae2_pattern_encoding_terminal
       type: item
@@ -314,9 +314,9 @@ chapter:
       id: ae2:molecular_assembler
     description:
       ko_kr:
-      - 공급기 옆에 분자 조립기를 두고 상자 조합 패턴을 넣으세요. 원목에서 판자, 판자에서 상자로 이어지는 주문을 터미널에서 요청합니다.
+      - 공급기 옆에 분자 조립기를 두고 판자와 상자의 조합 패턴을 넣으세요. 원목 재고로 상자를 만들도록 터미널에서 주문합니다.
       en_us:
-      - Put a molecular assembler beside the provider and teach chest crafting. Request a chest through a dependency chain from logs to planks to chest.
+      - Put a molecular assembler beside the provider and encode plank and chest crafting patterns. Request a chest from stored logs through the terminal.
     dependencies:
     - quest: encode
     - quest: cpu

@@ -60,7 +60,7 @@ chapter:
     optional: true
   - key: water_rotor
     position: [-4, -6]
-    title: {ko_kr: 강물은 교대가 없다, en_us: The River Takes No Shift}
+    title: {ko_kr: 강물은 교대가 없다, en_us: The River Never Clocks Out}
     icon: {id: immersiveengineering:watermill}
     description:
       ko_kr:
@@ -304,7 +304,7 @@ chapter:
     description:
       ko_kr:
       - >-
-        IE 압착기를 만들고 아이템 입구·아이템 출구·유체 출구를 전력망에 맞춰 연결하세요. 기름이 갈 곳이 있어야 씨앗도 연료가 됩니다.
+        IE 압착기를 만들고 전력을 공급하세요. 아이템 입구·아이템 출구·유체 출구를 각각 연결합니다. 기름이 갈 곳이 있어야 씨앗도 연료가 됩니다.
       en_us:
       - >-
         Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go.
@@ -421,7 +421,7 @@ chapter:
     optional: true
   - key: refinery
     position: [6, 2.5]
-    title: {ko_kr: 네 갈래가 만날 자리, en_us: Where Four Lines Meet}
+    title: {ko_kr: 정제기에 모이는 원료, en_us: Feeds Meet at the Refinery}
     icon: {id: immersiveengineering:refinery}
     description:
       ko_kr:

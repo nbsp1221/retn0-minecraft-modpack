@@ -1052,11 +1052,36 @@ def stage_from_base(result: BuildResult, base: Path, output: Path) -> None:
                 )
         write_tag(chapter_target, result.files[chapter_relative])
 
+        # An omitted authored field is a deletion, not permission to inherit
+        # stale copy from the base. Only synchronize this chapter's own objects;
+        # external quest references and other chapters remain untouched.
+        chapter = result.files[chapter_relative]
+        owned_keys = {
+            f"chapter.{result.chapter_id}.{field}"
+            for field in ("title", "chapter_subtitle")
+        }
+        for quest in chapter.get("quests", []):
+            owned_keys.update(
+                f"quest.{quest['id']}.{field}"
+                for field in ("title", "quest_subtitle", "quest_desc")
+            )
+            for kind, collection in (("task", "tasks"), ("reward", "rewards")):
+                owned_keys.update(
+                    f"{kind}.{item['id']}.title"
+                    for item in quest.get(collection, [])
+                )
+        owned_keys.update(
+            f"image.{image['id']}.title" for image in chapter.get("images", [])
+        )
+
         for relative, generated in result.files.items():
             if relative.parts[0] != "lang":
                 continue
             target = temporary / relative
             merged = load_snbt(target) if target.is_file() else snbt.Compound()
+            for key in owned_keys:
+                if key not in generated:
+                    merged.pop(key, None)
             for key, value in generated.items():
                 merged[key] = value
             write_tag(target, merged)

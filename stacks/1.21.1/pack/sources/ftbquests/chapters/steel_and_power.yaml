@@ -287,8 +287,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 고로를 자동 장입으로'
-        en_us: 'Confirm: Automate Furnace Charging'
+        ko_kr: '직접 확인: 고로에 철과 연료 자동 투입'
+        en_us: 'Confirm: automatically feed iron and fuel into the furnace'
     rewards: []
     shape: square
     size: 1

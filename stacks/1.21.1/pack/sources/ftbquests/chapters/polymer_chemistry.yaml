@@ -292,9 +292,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 회전식 응축기를 만드세요. 에틸렌을 기체에서 액체로 바꾸면 다음 반응기에 넣을 수 있습니다. 기체를 액체로 바꾸는 응축 모드로 설정하세요.
+      - 회전식 응축기를 응축 모드로 설정해 에틸렌을 액체로 바꾸세요. 다음 반응기에는 액체 상태로 공급합니다.
       en_us:
-      - Build a rotary condensentrator. Turning ethylene from gas into liquid prepares it for the next reaction. Set it to condensing mode to turn gas into liquid.
+      - Set a rotary condensentrator to condensing mode to liquefy ethylene for the next reactor.
     title:
       ko_kr: 기체에서 액체로
       en_us: Gas into Liquid
@@ -389,9 +389,9 @@ chapter:
       id: mekanism:hdpe_sheet
     description:
       ko_kr:
-      - 펠릿 세 개를 농축기에 넣어 HDPE 시트로 만드세요. 엔진의 배관·절연 재료를 나타내는 부품이지 플라스틱 연소실은 아닙니다.
+      - 펠릿 세 개를 농축기에 넣어 HDPE 시트로 만드세요. 완성한 시트는 로켓 엔진 제작에 쓰입니다.
       en_us:
-      - Enrich three pellets into an HDPE sheet. It represents engine plumbing and insulation, not a plastic combustion chamber.
+      - Enrich three pellets into an HDPE sheet for the rocket engine.
     dependencies:
     - quest: hdpe_pellet
     tasks:

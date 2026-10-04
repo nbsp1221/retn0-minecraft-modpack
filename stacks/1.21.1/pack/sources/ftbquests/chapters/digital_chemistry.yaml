@@ -88,9 +88,9 @@ chapter:
       id: ae2:printed_silicon
     description:
       ko_kr:
-      - 실리콘 프레스로 실리콘을 찍으세요. 운석에서 프레스를 찾고 철 블록에 복제할 수 있습니다. 도장은 기계 안에, 인쇄물은 출구에 남깁니다.
+      - 실리콘 프레스로 실리콘을 찍으세요. 도장은 기계 안에, 인쇄물은 출구에 남깁니다.
       en_us:
-      - Print silicon with the silicon press. Find presses in meteorites and duplicate them onto iron blocks. Leave the press in the machine and send only prints to the outlet.
+      - Print silicon with the silicon press. Leave the press in the machine and send only prints to the outlet.
     tasks:
     - key: ae2_printed_silicon
       type: item
@@ -144,9 +144,9 @@ chapter:
       id: ae2:calculation_processor
     description:
       ko_kr:
-      - 서투스 석영에 계산 회로를 찍고 실리콘·레드스톤과 조립하세요. 강철 케이스 한 개가 프로세서 두 개를 씁니다. 제철소의 부품과 만나면 새 기계의 바탕이 됩니다.
+      - 서투스 석영에 계산 회로를 찍고 인쇄 실리콘·레드스톤과 조립하세요. 강철 케이스 한 개가 프로세서 두 개를 씁니다. 제철소의 부품과 만나면 새 기계의 바탕이 됩니다.
       en_us:
-      - Print a calculation circuit on certus quartz and assemble it with silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines.
+      - Print a calculation circuit on certus quartz and assemble it with printed silicon and redstone. A steel casing takes two processors. Joined with steelworks parts, they become the foundation for new machines.
     tasks:
     - key: ae2_calculation_processor
       type: item
@@ -172,9 +172,9 @@ chapter:
       id: ae2:engineering_processor
     description:
       ko_kr:
-      - 다이아몬드 인쇄물에 실리콘·레드스톤을 더하세요. 패턴 공급기와 ME 컨트롤러의 재료입니다. 창고를 읽던 회로가 이제 공장에 주문을 보낼 준비를 합니다.
+      - 다이아몬드 인쇄물에 인쇄 실리콘·레드스톤을 더하세요. 패턴 공급기와 ME 컨트롤러의 재료입니다. 창고를 읽던 회로가 이제 공장에 주문을 보낼 준비를 합니다.
       en_us:
-      - Combine a diamond circuit print with silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory.
+      - Combine a diamond circuit print with printed silicon and redstone. Pattern providers and ME controllers use this processor. The warehouse is getting ready to send orders out to the factory.
     tasks:
     - key: ae2_engineering_processor
       type: item
@@ -375,9 +375,9 @@ chapter:
       id: mekanism:dust_refined_obsidian
     description:
       ko_kr:
-      - 흑요석 가루에 다이아몬드 성분을 주입하세요. 정제 흑요석은 마지막 합금과 회로에 다시 쓰입니다. 가루 상태 그대로 주입 재료로 쓸 수 있습니다.
+      - 흑요석 가루에 다이아몬드 성분을 주입하세요. 정제된 가루는 그대로 주입 재료로 쓸 수 있으며, 마지막 합금과 회로에 다시 쓰입니다.
       en_us:
-      - Infuse obsidian dust with diamond. Refined obsidian feeds the final alloy and circuits; its raw dust already works as infusion material.
+      - Infuse obsidian dust with diamond. The refined dust can go straight into an infuser to make the final alloys and circuits.
     tasks:
     - key: dust_refined_obsidian
       type: item
@@ -435,9 +435,9 @@ chapter:
       id: mekanism:alloy_atomic
     description:
       ko_kr:
-      - 강화 합금에 정제 흑요석 성분을 넣으세요. 합금의 끝 단계입니다. 회로만 필요한 주문이라면 오른쪽 직접 주입 경로로도 충분합니다.
+      - 강화 합금에 정제 흑요석 성분을 넣으세요. 회로만 필요한 주문이라면 오른쪽 직접 주입 경로로도 충분합니다.
       en_us:
-      - Infuse refined obsidian into reinforced alloy. This finishes the alloy branch. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient.
+      - Infuse refined obsidian into reinforced alloy. For an order that only needs circuits, the direct-infusion branch on the right remains sufficient.
     tasks:
     - key: mekanism_alloy_atomic
       type: item
@@ -499,9 +499,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 농축기를 만드세요. 주입 재료를 농축하면 같은 광물로 더 많은 주입 작업을 감당할 수 있습니다. 첫 회로를 기다리게 할 설비는 아닙니다.
+      - 농축기를 만드세요. 주입 재료를 농축하면 같은 광물로 더 많은 주입 작업을 감당할 수 있습니다.
       en_us:
-      - Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work. Your first circuit need not wait for this investment.
+      - Build an enrichment chamber. Enriching infusion feed lets the same mineral stock support more work.
     title:
       ko_kr: 같은 재료로 더 많이
       en_us: Enrich the Feed
@@ -528,9 +528,9 @@ chapter:
       id: mekanism:enriched_diamond
     description:
       ko_kr:
-      - 반복 쓰는 주입 재료를 농축해 보세요. 농축 다이아몬드처럼 더 많은 주입량을 내는 재료는 공급 비용을 줄입니다. 첫 회로의 필수 관문이 아니라 늘어난 주문에 대한 투자입니다.
+      - 반복해서 쓰는 주입 재료를 농축해 보세요. 농축 다이아몬드는 같은 양으로 더 많은 주입 작업을 할 수 있어 재료를 아낍니다.
       en_us:
-      - Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem. This is an investment in repeat orders, not permission to craft the first circuit.
+      - Enrich a recurring infusion material. Enriched diamond supplies more infusion per gem, saving material on repeat orders.
     tasks:
     - key: enriched_diamond
       type: item

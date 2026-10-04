@@ -29,11 +29,11 @@ chapter:
       id: stellaris:moon_stone
     description:
       ko_kr:
-      - 로켓으로 달에 도착하세요. 가까운 거리에서 산소 소모와 로켓 회수·재배치를 익힐 수 있어 첫 비행으로 권합니다. 화성이나 금성을 먼저 방문했어도 괜찮습니다.
+      - 로켓으로 달에 도착하세요. 가까운 거리에서 산소 소모와 로켓 회수·재배치를 익힐 수 있어 첫 비행으로 권합니다.
       - ''
       - 착륙지를 표시한 뒤 지금 할 일을 고르세요. 가져온 보급품으로 돌아가거나 다음 목적지로 떠날 수 있고, 오래 머무를 생각이면 기지를 지을 수 있습니다.
       en_us:
-      - Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment. Visiting Mars or Venus first is fine.
+      - Reach the Moon by rocket. Its short trip makes it a recommended place to learn oxygen use and rocket recovery and redeployment.
       - ''
       - Mark the landing site, then choose your work. Use carried supplies to return or continue to another destination; build a base if you plan to stay.
     dependencies:
@@ -61,11 +61,11 @@ chapter:
       ko_kr:
       - 화성에 착륙하세요. 기본 연료로 지구→화성 구간에는 최소 약 2,899mB를 계획해야 합니다. 기본 탱크로 도달하지만 남은 연료만으로 돌아올 수는 없습니다.
       - ''
-      - 달 귀환 없이 바로 와도 됩니다. 타사이트 저장 설비를 만들며 머무르거나, 가져온 연료로 다시 채우고 다른 목적지를 고르세요. 출발지에 따라 필요한 양이 달라집니다.
+      - 타사이트 저장 설비를 만들며 머무르거나, 가져온 연료로 다시 채우고 다른 목적지를 고르세요. 출발지에 따라 필요한 양이 달라집니다.
       en_us:
       - Land on Mars. Plan at least about 2,899 mB of standard fuel for Earth to Mars. The basic tank reaches it, but its remainder will not bring you home.
       - ''
-      - You can come directly without a lunar return. Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed changes with the departure world.
+      - Stay to build tharsite storage, or refill from carried fuel and choose another destination. The amount needed changes with the departure world.
     dependencies:
     - quest: space_expedition.rocket
     tasks:
@@ -87,11 +87,11 @@ chapter:
       id: stellaris:venus_stone
     description:
       ko_kr:
-      - 금성에 착륙하세요. 기본 연료로 지구→금성은 최소 약 2,134mB입니다. 화성의 자원이나 기지를 먼저 확보할 필요는 없습니다.
+      - 금성에 착륙하세요. 기본 연료로 지구→금성은 최소 약 2,134mB입니다.
       - ''
       - 산소가 없는 폭풍 환경이므로 로켓과 보급품을 보호하세요. 짧게 표본을 모으고 떠날지, 다음 원정을 위한 보급소를 만들지 정하세요.
       en_us:
-      - Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth. Martian materials or a Martian base need not come first.
+      - Land on Venus. Plan at least about 2,134 mB of standard fuel from Earth.
       - ''
       - Protect the rocket and supplies in this stormy, airless environment. Choose between a short sample expedition and a depot for later visits.
     dependencies:
@@ -143,9 +143,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 달의 데시를 채굴해 주괴로 가공하세요. 가까운 표본이 다음 비행의 항속거리로 바뀝니다. 지구에 돌아와야만 가공할 수 있는 재료는 아닙니다.
+      - 달의 데시를 채굴해 주괴로 가공하세요. 가까운 표본이 다음 비행의 항속거리로 바뀝니다.
       en_us:
-      - Mine lunar desh and process it into ingots. A nearby sample can become range for the next flight. Processing does not require a return to Earth.
+      - Mine lunar desh and process it into ingots. A nearby sample can become range for the next flight.
     title:
       ko_kr: 달에서 얻은 금속
       en_us: Lunar Metal
@@ -291,9 +291,9 @@ chapter:
       id: stellaris:corronium_ingot
     description:
       ko_kr:
-      - 코로늄을 주괴로 가공해 금성 표본을 남기세요. 이 팩의 필수 산업 경로에는 코로늄 고객이 없습니다. 기념품과 다음 출발분을 챙겼다면 짧은 방문으로 끝내도 됩니다.
+      - 코로늄을 주괴로 가공해 금성 표본을 남기세요. 기념품과 다음 출발분을 챙겼다면 짧은 방문으로 끝내도 됩니다.
       en_us:
-      - Process corronium into an ingot as a Venus sample. This pack’s required industrial route has no corronium customer. A sample and supplies for the next departure are enough for a short visit.
+      - Process corronium into an ingot as a Venus sample. With a souvenir and supplies for the next departure, you can keep the visit short.
     dependencies:
     - quest: venus
     tasks:
@@ -381,9 +381,9 @@ chapter:
       id: minecraft:compass
     description:
       ko_kr:
-      - 어느 외계 목적지에서든 지구로 돌아오세요. 다음 원정을 위해 공장을 보충할 수 있습니다. 귀환하지 않아도 다른 행성이나 거점 투자는 열려 있습니다.
+      - 어느 외계 목적지에서든 지구로 돌아오세요. 다음 원정을 위해 공장을 보충하고 새 항로를 준비할 수 있습니다.
       en_us:
-      - Return to Earth from any off-world destination. Replenish the works for another expedition. Other planets and outpost investments remain open without this return.
+      - Return to Earth from any off-world destination to replenish the works and prepare another route.
     dependencies:
     - quest: moon
     - quest: mars
@@ -484,8 +484,8 @@ chapter:
     - -2
     - 6
     title:
-      ko_kr: 계속 갈 출하함
-      en_us: Supplies to Go Further
+      ko_kr: 다음 항로의 급유
+      en_us: Refuel for the Next Leg
     icon:
       id: stellaris:fuel_bucket
     description:
@@ -530,9 +530,9 @@ chapter:
       id: stellaris:oxygen_distributor
     description:
       ko_kr:
-      - 닫힌 거주 공간과 산소 분배기를 준비하고 실제 산소 상태를 확인하세요. 장비를 소유하는 것과 방 안에서 숨쉴 수 있는 것은 다른 일입니다.
+      - 닫힌 거주 공간과 산소 분배기를 준비하세요. 방 안에 산소가 공급되는지 확인한 뒤 체크하세요.
       en_us:
-      - Prepare an enclosed habitat and oxygen distributor, then check its actual oxygen state. Owning the device is different from having a breathable room.
+      - Prepare an enclosed habitat and oxygen distributor. Check that the room has an oxygen supply before marking this task complete.
     tasks:
     - key: oxygen_distributor
       type: item

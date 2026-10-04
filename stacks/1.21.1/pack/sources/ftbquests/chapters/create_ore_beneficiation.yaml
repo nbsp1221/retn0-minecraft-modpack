@@ -352,14 +352,10 @@ chapter:
       ko_kr: 분쇄소 확장
       en_us: Crush More
     description:
-      en_us:
-      - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. The ore products stay the same; compare how well the wheels keep your washing line supplied at your chosen speed and batch size.
-      - ''
-      - This is a throughput upgrade, not another yield multiplier.
       ko_kr:
       - 맷돌에서 주문이 밀리면 분쇄 휠 한 쌍으로 교체하거나 병렬로 추가하세요. 광물 산출물은 같습니다. 회전 속도와 투입량을 정한 뒤 세척선에 재료가 끊기지 않는지 비교하세요.
-      - ''
-      - 이것은 또 다른 수율 배율이 아니라 처리량 업그레이드입니다.
+      en_us:
+      - If milling becomes the bottleneck, replace or supplement the millstone with a pair of crushing wheels. The ore products stay the same; compare how well the wheels keep your washing line supplied at your chosen speed and batch size.
     dependencies:
     - quest: mill_raw_ore
     tasks:
@@ -424,7 +420,7 @@ chapter:
     - -2
     title:
       ko_kr: 잠수는 한 번만
-      en_us: One Dive Enough
+      en_us: One Dive Is Enough
     icon:
       id: minecraft:kelp
     description:

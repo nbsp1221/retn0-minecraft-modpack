@@ -191,6 +191,33 @@ class QuestToolTest(unittest.TestCase):
             with self.assertRaises(ValueError):
                 quest_tool.stage_from_base(changed, base, parent_path / "output")
 
+    def test_stage_from_base_removes_omitted_copy_without_touching_other_quests(self):
+        result = quest_tool.compile_spec(self.model())
+        quest_id = next(iter(result.quest_ids.values()))
+        stale_key = f"quest.{quest_id}.quest_subtitle"
+        self.assertNotIn(stale_key, result.files[Path("lang/en_us.snbt")])
+        with tempfile.TemporaryDirectory() as parent:
+            base, output = Path(parent) / "base", Path(parent) / "output"
+            quest_tool.atomic_write_new_directory(result.files, base)
+            for locale in ("en_us", "ko_kr"):
+                path = base / "lang" / f"{locale}.snbt"
+                language = quest_tool.load_snbt(path)
+                language[stale_key] = quest_tool.snbt.String("Old optional label")
+                language["quest.70000000000000AA.quest_subtitle"] = quest_tool.snbt.String("Protected")
+                quest_tool.write_tag(path, language)
+            quest_tool.stage_from_base(result, base, output)
+            for locale in ("en_us", "ko_kr"):
+                language = quest_tool.load_snbt(output / "lang" / f"{locale}.snbt")
+                original = quest_tool.load_snbt(base / "lang" / f"{locale}.snbt")
+                self.assertNotIn(stale_key, language)
+                self.assertEqual(str(language["quest.70000000000000AA.quest_subtitle"]), "Protected")
+                self.assertEqual(list(language), [key for key in original if key != stale_key])
+            again = Path(parent) / "again"
+            quest_tool.stage_from_base(result, output, again)
+            for locale in ("en_us", "ko_kr"):
+                relative = Path("lang") / f"{locale}.snbt"
+                self.assertEqual((output / relative).read_bytes(), (again / relative).read_bytes())
+
     def test_migrate_nested_localization_to_flat_layout(self):
         result = quest_tool.compile_spec(self.model())
         with tempfile.TemporaryDirectory() as parent:
