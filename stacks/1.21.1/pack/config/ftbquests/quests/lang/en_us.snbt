@@ -751,8 +751,8 @@
 	quest.2D3FCF6457348EDB.quest_desc: ["Centrifuge uranium hexafluoride into fissile fuel. Observe the real supply rate while filling the first tank. Test feed isolation before consuming the fuel."]
 	task.265E07D08B37937D.title: "Confirm: produce fissile fuel and test supply isolation"
 	quest.6799C6D7FFA5EB91.title: "Water Takes the Heat"
-	quest.6799C6D7FFA5EB91.quest_desc: ["Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected."]
-	task.23C470BE2872C204.title: "Confirm: connect coolant supply and steam discharge"
+	quest.6799C6D7FFA5EB91.quest_desc: ["Set the water supply port to 'input only' and fill the coolant tank. A water-cooled first test does not need a turbine. Boiling consumes water, so connect a supply that keeps replenishing it during operation."]
+	task.23C470BE2872C204.title: "Confirm: connect the water supply and fill the coolant tank"
 	quest.0A620B0C683343FA.title: "An Outlet You Cannot Discard"
 	quest.0A620B0C683343FA.quest_desc: ["Connect the waste port to sealed piping and radioactive waste barrels. Do not dismantle radioactive contents. Recommended hazmat equipment does not replace containment and remote operation."]
 	task.37107A6E661AA826.title: "Confirm: connect a sealed waste route"
@@ -771,7 +771,7 @@
 	quest.18F8713E8965B00E.title: "The Sunlit Branch"
 	quest.18F8713E8965B00E.quest_desc: ["Use a solar neutron activator to turn waste into polonium, then react it into pellets. Account for daylight and sky access. This feeds an equipment workshop distinct from the rocket nose’s plutonium order."]
 	quest.1E54E6F81CC433AB.title: "When Loads Stop"
-	quest.1E54E6F81CC433AB.quest_desc: ["Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output."]
+	quest.1E54E6F81CC433AB.quest_desc: ["Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop if coolant drops or temperature keeps rising. A safe next shift comes before maximum output."]
 	task.51E68B206F16ACF1.title: "Confirm: check steam and coolant flow with and without factory load"
 	chapter.202CCC8FEBE46D84.title: "07. Rocket Construction and Launch"
 	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently."]
@@ -1567,7 +1567,8 @@
 	quest.0EF8057A4ED3B070.title: "Commission Steam"
 	quest.0EF8057A4ED3B070.quest_desc: [
 		"Use the JEMM turbine calculator in EMI to check dimensions, material costs and output. Rotor and blades go below; coils and condensers go above the complex and disperser plane. Valves accept steam and export power; vents in the upper outer walls return condensate."
-		"Form the structure, then connect reactor steam and test power output and condensate return. A blocked steam outlet can affect cooling. Check the water’s way home before increasing the reactor rate."
+		""
+		"Set the reactor steam port to 'output coolant', connect it to the turbine, and test power output and condensate return. Keep a separate water supply so reduced condensate return does not leave the reactor short of water."
 	]
 	task.76D84FE3C8ED5CD0.title: "Confirm: form the turbine, generate from steam and return water"
 	quest.2468073BAFCEC5CF.title: "The Equipment Shop"

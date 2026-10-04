@@ -256,9 +256,9 @@ chapter:
       id: mekanismgenerators:fission_reactor_port
     description:
       ko_kr:
-      - 물 공급 포트는 '투입 전용', 증기 배출 포트는 '냉각재 방출'로 설정하세요. 연료를 넣기 전에 냉각수가 채워지고 배출 경로가 연결되어 있는지 확인합니다.
+      - 물 공급 포트를 '투입 전용'으로 설정하고 냉각수를 채우세요. 물 냉각으로 첫 시험을 할 때는 터빈이 없어도 됩니다. 끓인 물은 계속 소모되므로, 가동 중에도 물을 보충할 공급선을 준비하세요.
       en_us:
-      - Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected.
+      - Set the water supply port to 'input only' and fill the coolant tank. A water-cooled first test does not need a turbine. Boiling consumes water, so connect a supply that keeps replenishing it during operation.
     dependencies:
     - quest: reactor_shell
     tasks:
@@ -272,8 +272,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: '직접 확인: 냉각 공급과 증기 배출 연결'
-        en_us: 'Confirm: connect coolant supply and steam discharge'
+        ko_kr: '직접 확인: 물 공급 연결과 냉각수 충전'
+        en_us: 'Confirm: connect the water supply and fill the coolant tank'
     rewards: []
     shape: square
     size: 1
@@ -625,10 +625,12 @@ chapter:
     description:
       ko_kr:
       - EMI의 JEMM 터빈 계산기에서 치수·재료량·출력을 확인하세요. 아래는 로터·날개, 복합체와 분산기 층 위는 코일·응축기입니다. 밸브로 증기를 넣고 전력을 꺼내며, 위쪽 외벽의 통풍구에서 응축수를 회수합니다.
-      - 구조를 인식시킨 뒤 원자로 증기를 연결해 전력 출력과 응축수 반환을 시험하세요. 증기 출구가 막히면 냉각에도 영향을 줍니다. 원자로를 올리기 전에 물이 돌아오는 길부터 확인합시다.
+      - ''
+      - 원자로의 증기 포트를 '냉각재 방출'로 설정해 터빈에 연결하고, 전력 출력과 응축수 반환을 시험하세요. 회수되는 물이 줄어도 원자로의 물이 부족해지지 않도록 별도 공급을 유지하세요.
       en_us:
       - Use the JEMM turbine calculator in EMI to check dimensions, material costs and output. Rotor and blades go below; coils and condensers go above the complex and disperser plane. Valves accept steam and export power; vents in the upper outer walls return condensate.
-      - Form the structure, then connect reactor steam and test power output and condensate return. A blocked steam outlet can affect cooling. Check the water’s way home before increasing the reactor rate.
+      - ''
+      - Set the reactor steam port to 'output coolant', connect it to the turbine, and test power output and condensate return. Keep a separate water supply so reduced condensate return does not leave the reactor short of water.
     dependencies:
     - quest: turbine_rotor
     - quest: turbine_coils
@@ -675,9 +677,9 @@ chapter:
       id: mekanismgenerators:turbine_casing
     description:
       ko_kr:
-      - 실제 공장 부하를 끄고 저장고가 차는 동안 증기·냉각수·원자로 상태를 보세요. 출력이 막히면 가동률을 내리거나 정지해야 합니다. 최대 출력보다 안전한 다음 교대가 먼저입니다.
+      - 실제 공장 부하를 끄고 저장고가 차는 동안 증기·냉각수·원자로 상태를 보세요. 냉각수가 줄거나 온도가 계속 오르면 연소율을 낮추거나 정지하세요. 최대 출력보다 안전한 다음 교대가 먼저입니다.
       en_us:
-      - Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output.
+      - Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop if coolant drops or temperature keeps rising. A safe next shift comes before maximum output.
     dependencies:
     - quest: turbine
     tasks:

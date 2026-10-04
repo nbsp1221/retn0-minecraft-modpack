@@ -67,12 +67,12 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: cooling
-  goal: Set the water supply port to 'input only' and the steam port to 'output coolant'. Before adding fuel, verify that coolant fills and the discharge route is connected.
+  goal: Set the water supply port to 'input only' and fill the coolant tank. A water-cooled first test does not need a turbine. Boiling consumes water, so connect a supply that keeps replenishing it during operation.
   purpose: Water Takes the Heat
   prerequisites:
   - reactor_shell
   optional: false
-  proof: 'item observation; Confirm: connect coolant supply and steam discharge'
+  proof: 'item observation; Confirm: connect the water supply and fill the coolant tank'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: waste_system
   goal: Set a reactor port to 'output waste' and connect it to radioactive waste barrels with pressurized tubes. Breaking filled equipment can release radiation. Protective clothing does not replace cooling or safe storage.
@@ -156,7 +156,7 @@ quests:
   proof: 'item observation; item observation; Confirm: form the turbine, generate from steam and return water'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: nuclear_online
-  goal: Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output.
+  goal: Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop if coolant drops or temperature keeps rising. A safe next shift comes before maximum output.
   purpose: When Loads Stop
   prerequisites:
   - turbine
