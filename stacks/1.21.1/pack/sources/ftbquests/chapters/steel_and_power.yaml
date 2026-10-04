@@ -11,8 +11,8 @@ chapter:
   icon:
     id: immersiveengineering:component_steel
   title:
-    ko_kr: 제철과 전기 프레스
-    en_us: Steelworks and the Electric Press
+    ko_kr: 03. 제철과 전기 프레스
+    en_us: 03. Steelworks and the Electric Press
   description:
     ko_kr: 강철을 부품으로 만들고, 발전원과 배선을 연결해 프레스의 첫 주문을 처리하세요. 이 공장은 다음 인쇄기와 주입기에도 재료와 전력을 공급합니다.
     en_us: Make steel components and connect a source and wiring to run the first press order. This workshop supplies materials and power to the printers and infusers that follow.

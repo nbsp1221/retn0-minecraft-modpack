@@ -11,8 +11,8 @@ chapter:
   icon:
     id: mekanism:hdpe_sheet
   title:
-    ko_kr: 고분자 생산
-    en_us: Polymer Production
+    ko_kr: 05. 고분자 생산
+    en_us: 05. Polymer Production
   description:
     ko_kr: 물과 수확물이 만나고, 고체와 기체로 갈라졌다가 플라스틱에서 다시 합류합니다. 출구 하나를 막으면 다른 쪽도 기다립니다.
     en_us: Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait.

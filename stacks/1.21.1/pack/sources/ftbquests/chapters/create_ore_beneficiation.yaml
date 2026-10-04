@@ -11,8 +11,8 @@ chapter:
   icon:
     id: create:crushed_raw_iron
   title:
-    ko_kr: 선광과 합금 공방
-    en_us: Ore Preparation and Alloys
+    ko_kr: 02. 선광과 합금 공방
+    en_us: 02. Ore Preparation and Alloys
   description:
     ko_kr: 가운데 회전축에서 분쇄·세척과 합금 보급이 갈라집니다. 왼쪽은 광석을 아끼고 오른쪽은 새 기계를 먹입니다.
     en_us: Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery.

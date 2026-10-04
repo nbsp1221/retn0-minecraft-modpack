@@ -11,8 +11,8 @@ chapter:
   icon:
     id: ae2:engineering_processor
   title:
-    ko_kr: 전자 부품과 기계 케이스
-    en_us: Electronic Parts and Machine Casings
+    ko_kr: 04. 전자 부품과 기계 케이스
+    en_us: 04. Electronic Parts and Machine Casings
   description:
     ko_kr: 인쇄기는 프로세서를, 주입기는 합금과 제어 회로를 만듭니다. 필요한 기계의 주문부터 시작하세요. 정밀 조립은 회전 속도를 제어하는 별도 작업입니다.
     en_us: The printers make processors; the infusers make alloys and control circuits. Start with the parts your next machine needs. Precision assembly is a separate project for controlling rotational speed.

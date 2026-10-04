@@ -428,7 +428,7 @@
 	quest.2BDEA995F696626B.quest_desc: ["Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant."]
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
-	chapter.7D3E53A770C86214.title: "The Foundry"
+	chapter.7D3E53A770C86214.title: "01. The Foundry"
 	chapter.7D3E53A770C86214.chapter_subtitle: ["Walls and heat meet a pouring station and molds. Iron leads to machinery; bronze opens alloying."]
 	quest.059E401899D0BEC9.title: "Furnace or Foundry"
 	quest.059E401899D0BEC9.quest_desc: ["Copper, tin and lead can start in a furnace. Iron, gold, silver and zinc minerals need the foundry. Looted and traded metal works too; there is no single required way to obtain metal."]
@@ -458,7 +458,7 @@
 		""
 		"The Create workshop is your next customer. Its first press and propeller use 13 iron, but you need not stockpile it all at once."
 	]
-	chapter.53DEFC335652EF26.title: "Ore Preparation and Alloys"
+	chapter.53DEFC335652EF26.title: "02. Ore Preparation and Alloys"
 	chapter.53DEFC335652EF26.chapter_subtitle: ["Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery."]
 	quest.7B70FAB5843A97BB.title: "An Andesite Machine Frame"
 	quest.7B70FAB5843A97BB.quest_desc: ["Make andesite alloy, a shaft, and an andesite casing. These shared parts form the language of the first Create machines."]
@@ -573,7 +573,7 @@
 		"Item tasks detect possession. The book cannot automatically verify plumbing, operation or yield. Press a Confirm task only after performing its stated practical job."
 	]
 	task.02747957FBCB74A5.title: "Read: campaign goals and how to complete tasks"
-	chapter.4DA4B9EFCB5B463B.title: "Steelworks and the Electric Press"
+	chapter.4DA4B9EFCB5B463B.title: "03. Steelworks and the Electric Press"
 	chapter.4DA4B9EFCB5B463B.chapter_subtitle: ["Make steel components and connect a source and wiring to run the first press order. This workshop supplies materials and power to the printers and infusers that follow."]
 	quest.09E52EB264F0D62E.title: "The Next Work Order"
 	quest.09E52EB264F0D62E.quest_desc: [
@@ -687,7 +687,7 @@
 	quest.02C15580A6D6080D.title: "The First Delivery"
 	quest.02C15580A6D6080D.quest_desc: ["Carry needed raw materials or building supplies by IR train to the customer’s store and use them in the next build. Expand when another customer needs service; if wagons often arrive empty, adjust the service frequency or load."]
 	task.54F82ECA6FA827C1.title: "Confirm: use materials delivered by IR train in the next build"
-	chapter.1CA66F27A24E67BB.title: "Electronic Parts and Machine Casings"
+	chapter.1CA66F27A24E67BB.title: "04. Electronic Parts and Machine Casings"
 	chapter.1CA66F27A24E67BB.chapter_subtitle: ["The printers make processors; the infusers make alloys and control circuits. Start with the parts your next machine needs. Precision assembly is a separate project for controlling rotational speed."]
 	quest.7C8D90EFC86C3C48.title: "Keep the Presses"
 	quest.7C8D90EFC86C3C48.quest_desc: ["Build an inscriber from steel and electron tubes. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
@@ -742,7 +742,7 @@
 		"If remote storage would help, Ender Storage becomes available after teleportation cores. An existing transport network can take the job too."
 	]
 	task.56EDAA9A24FB386C.title: "Confirm: resolve competing machine and rocket-material orders"
-	chapter.1E558E4FFABBCAB6.title: "Nuclear Fuel and Reactors"
+	chapter.1E558E4FFABBCAB6.title: "06. Nuclear Fuel and Reactors"
 	chapter.1E558E4FFABBCAB6.chapter_subtitle: ["Fuel on the left joins cooling, waste handling and shutdown on the right. Below, recover waste into rocket-component materials and steam into electricity."]
 	quest.7BB8A1B23FAD6F96.title: "Fuel Feedstock"
 	quest.7BB8A1B23FAD6F96.quest_desc: ["Oxidize yellowcake into uranium oxide. It will meet the hydrofluoric acid being prepared alongside it."]
@@ -773,7 +773,7 @@
 	quest.1E54E6F81CC433AB.title: "When Loads Stop"
 	quest.1E54E6F81CC433AB.quest_desc: ["Switch off a real factory load and watch steam, coolant and reactor state as storage fills. Reduce burn or stop when output is constrained. A safe next shift comes before maximum output."]
 	task.51E68B206F16ACF1.title: "Confirm: check steam and coolant flow with and without factory load"
-	chapter.202CCC8FEBE46D84.title: "Rocket Construction and Launch"
+	chapter.202CCC8FEBE46D84.title: "07. Rocket Construction and Launch"
 	chapter.202CCC8FEBE46D84.chapter_subtitle: ["Build the vehicle in the centre, equip the crew on the left and refine fuel on the right. Each workshop can finish its order independently."]
 	quest.56D92A4876D67A0A.title: "Workshop Orders"
 	quest.56D92A4876D67A0A.quest_desc: [
@@ -833,7 +833,7 @@
 		"This is an optional test flight. Staying to build a base or continuing directly to another planet remains open. Check the actual departure world, destination, fuel remaining and equipment for each leg."
 	]
 	task.04BBD3D966F15890.title: "Confirm: Rehearse the Return Nearby"
-	chapter.5117CC95E28C96C8.title: "Planetary Exploration and Supply"
+	chapter.5117CC95E28C96C8.title: "08. Planetary Exploration and Supply"
 	chapter.5117CC95E28C96C8.chapter_subtitle: ["The four destinations are choices, not an itinerary. Turn local materials into range, storage and power; choose return or outpost investment below. For shared launch, landing and recovery controls, see 'The Route Is Yours' in the previous chapter."]
 	quest.056FD772D4894196.title: "Mars: A Fuel Stop"
 	quest.056FD772D4894196.quest_desc: [
@@ -1129,7 +1129,7 @@
 	task.6507168882542B37.title: "Confirm: refuel the rocket for a next leg at an off-world outpost"
 	image.6E89D8B2545FF3C0.title: "FOUR DESTINATIONS · NO FIXED ITINERARY"
 	image.65E1FD4B2D10FE0C.title: "AFTER ANY VISIT · HOME OR OUTPOST WORK"
-	chapter.234E90676F34978C.title: "Polymer Production"
+	chapter.234E90676F34978C.title: "05. Polymer Production"
 	chapter.234E90676F34978C.chapter_subtitle: ["Water meets the harvest, splits into solid and gas, and reunites as plastic. Block one outlet and the other has to wait."]
 	quest.30BB6285C5BAA9CF.title: "Biofuel"
 	quest.30BB6285C5BAA9CF.quest_desc: ["Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI."]
