@@ -14,10 +14,36 @@ chapter:
     ko_kr: 01. 주조 작업장
     en_us: 01. The Foundry
   description:
-    ko_kr: 제련소와 주조대를 만들고 첫 철괴를 주조하세요. 같은 작업장에서 청동 합금도 만들 수 있습니다.
-    en_us: Build a foundry and pouring station, then cast your first iron ingot. The same workshop can also make bronze.
+    ko_kr: 구리 공구와 내화 재료로 제련소를 가동하고, 다음 기계에 쓸 철을 주조하세요. 같은 작업장에서 청동 합금도 만들 수 있습니다.
+    en_us: Start a foundry with copper tools and refractory materials, then cast iron for your next machine. The same workshop can also make bronze.
   default_quest_shape: square
   quests:
+  - key: copper_workshop
+    title:
+      ko_kr: 구리판과 관
+      en_us: Copper Plates and Pipes
+    description:
+      ko_kr:
+      - 구리는 화로에서 제련할 수 있습니다. 구리 광물 망치와 구리 주괴를 조합해 판을 만들고, 유체 파이프를 조합하세요. 이 관이 가열 코일과 펌프에 들어갑니다. 망치는 내구도를 소모하며 다시 쓸 수 있습니다.
+      en_us:
+      - Smelt copper in a furnace, then use a copper ore hammer to turn ingots into plates. Craft fluid pipes for the heating coil and pump. The hammer takes durability damage and can be reused.
+    icon:
+      id: create:fluid_pipe
+    position:
+    - -4.2
+    - -2.1
+    dependencies: []
+    tasks:
+    - key: pipe
+      type: item
+      fields:
+        item:
+          id: create:fluid_pipe
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
   - key: fire_clay
     tasks:
     - key: productivemetalworks_fire_clay
@@ -36,7 +62,7 @@ chapter:
       ko_kr: 내화 점토
       en_us: Fire Clay
     position:
-    - -5.6
+    - -4.2
     - 0.0
     id: 2AF455C0A75DE36F
     dependencies: []
@@ -47,13 +73,13 @@ chapter:
     rewards: []
   - key: fire_refractory_bricks
     position:
-    - -3.5
+    - -2.1
     - 0.0
     icon:
       id: productivemetalworks:black_fire_bricks
     title:
       ko_kr: 내화 벽돌
-      en_us: Refractory Bricks
+      en_us: Fire Bricks
     description:
       ko_kr:
       - 내화 점토를 구워 검은 내화 벽돌을 만드세요. 작업장 크기를 정한 뒤 벽과 부품에 들어갈 몫을 나눠 두세요.
@@ -73,6 +99,52 @@ chapter:
     shape: square
     size: 1
     id: 67E8F18672FDB133
+  - key: hand_pump
+    title:
+      ko_kr: 손으로 돌리는 펌프
+      en_us: A Hand-Powered Pump
+    description:
+      ko_kr:
+      - 철 양동이 없이 용암을 옮길 때 쓸 도구입니다. 점토와 켈프로 조류 혼합물을 만들고 구운 뒤, 조류 벽돌과 안산암을 조합하면 철 없이 안산암 합금을 얻습니다.
+      - ''
+      - 합금으로 톱니바퀴와 손잡이를 준비하세요. 펌프의 톱니바퀴 옆에 작은 톱니바퀴를 맞물리고, 그 축에 손잡이를 붙이면 손으로 펌프를 돌릴 수 있습니다.
+      en_us:
+      - These tools can move lava before you have an iron bucket. Mix clay with kelp, bake the algal blend, then combine algal bricks with andesite to make andesite alloy.
+      - ''
+      - Use the alloy for cogwheels and a hand crank. Mesh a small cogwheel beside the pump’s cogwheel and attach the crank to its axle to turn the pump by hand.
+    icon:
+      id: create:mechanical_pump
+    position:
+    - -4.2
+    - -4.2
+    dependencies:
+    - quest: copper_workshop
+    tasks:
+    - key: pump
+      type: item
+      fields:
+        item:
+          id: create:mechanical_pump
+          count: 1
+        count: 1
+    - key: crank
+      type: item
+      fields:
+        item:
+          id: create:hand_crank
+          count: 1
+        count: 1
+    - key: drive_cog
+      type: item
+      fields:
+        item:
+          id: create:cogwheel
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.8
+    optional: true
   - key: assemble_foundry
     tasks:
     - key: productivemetalworks_black_foundry_controller
@@ -91,33 +163,22 @@ chapter:
           count: 1
         count: 1
       id: 38573A3F7BC50FD3
-    - key: productivemetalworks_black_foundry_tank
-      type: item
-      fields:
-        item:
-          id: productivemetalworks:black_foundry_tank
-          count: 1
-        count: 1
-      id: 170FF622F4BDD3EE
     description:
       ko_kr:
-      - 제어기와 연료 탱크는 벽에, 액체 가열 코일은 내부 바닥에 놓습니다. 연료 탱크에는 용암을 채우세요.
-      - ''
-      - 첫 코일의 유체 파이프에 쓸 구리판은 AllTheOres 구리 광물 망치와 구리 주괴로 만들 수 있습니다.
+      - 제어기는 벽에, 액체 가열 코일은 내부 바닥에 들어갑니다. 내화 벽돌을 부품에 모두 쓰지 말고 벽에 쓸 몫도 남겨 두세요.
       en_us:
-      - Place the controller and fuel tank in the walls, with liquid heating coils across the inner floor. Fill the fuel tank with lava.
-      - ''
-      - For the first coil’s fluid pipe, make copper plates with an AllTheOres copper ore hammer and copper ingots.
+      - The controller goes in a wall; liquid heating coils form the inner floor. Keep some refractory bricks for the walls as well as the fittings.
     icon:
       id: productivemetalworks:black_foundry_controller
     position:
-    - -1.4
-    - -1.4
+    - 0.0
+    - -2.1
     title:
-      ko_kr: 제련소 조립
-      en_us: Build the Foundry
+      ko_kr: 제련소 부품
+      en_us: Foundry Fittings
     dependencies:
     - quest: fire_refractory_bricks
+    - quest: copper_workshop
     shape: square
     size: 1
     rewards: []
@@ -152,8 +213,8 @@ chapter:
     icon:
       id: productivemetalworks:black_foundry_drain
     position:
-    - -1.4
-    - 1.4
+    - 0.0
+    - 2.1
     title:
       ko_kr: 출탕 작업대
       en_us: Pouring Station
@@ -163,10 +224,46 @@ chapter:
     shape: square
     size: 1
     rewards: []
+  - key: first_fuel
+    title:
+      ko_kr: 용암을 작업장으로
+      en_us: Lava Supply
+    description:
+      ko_kr:
+      - 빈 탱크를 용암 근처로 가져가세요. 「손으로 돌리는 펌프」의 도구로 용암 원천에서 관·펌프를 거쳐 탱크로 연결합니다. 손잡이를 우클릭해 돌리고, 흐름이 반대면 웅크린 채 우클릭하세요.
+      - ''
+      - 채운 탱크를 곡괭이로 회수해 작업장으로 옮기면 용암도 함께 옮겨집니다. 이미 다른 운반 수단이 있다면 그것을 써도 됩니다.
+      en_us:
+      - Take an empty tank to lava. Use the tools from “A Hand-Powered Pump” to connect a source block through a pipe and pump to the tank. Right-click the crank to turn it; sneak and right-click to reverse the flow.
+      - ''
+      - Mine the filled tank with a pickaxe and bring it to the workshop; it keeps its lava. Another transport method is fine if you already have one.
+    icon:
+      id: productivemetalworks:black_foundry_tank
+    position:
+    - 0.0
+    - 0.0
+    dependencies:
+    - quest: fire_refractory_bricks
+    tasks:
+    - key: fuel_tank
+      type: item
+      fields:
+        item:
+          id: productivemetalworks:black_foundry_tank
+          count: 1
+        count: 1
+    - key: fuel_at_workshop
+      type: checkmark
+      title:
+        ko_kr: 작업장의 연료 탱크에 용암 준비
+        en_us: Have lava in the workshop’s fuel tank
+    rewards: []
+    shape: square
+    size: 1
   - key: operate_first_foundry
     position:
-    - 0.7
-    - -1.4
+    - 2.1
+    - -2.1
     shape: hexagon
     size: 1.25
     icon:
@@ -175,16 +272,17 @@ chapter:
       ko_kr: 첫 용융
       en_us: The First Melt
     description:
-      en_us:
-      - Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
-      - ''
-      - Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide.
       ko_kr:
-      - 내부가 빈 최소 3×3×2 구조를 만드세요. 내부 바닥 전체에는 가열 코일을 깔고 벽에는 제어기, 연료 탱크와 배출구를 포함하세요. 모서리는 비워도 됩니다.
+      - 내부가 빈 최소 3×3×2 구조를 만드세요. 내부 바닥은 가열 코일로, 벽은 내화 벽돌과 제어기·연료 탱크로 구성합니다. 모서리는 비워도 됩니다.
       - ''
-      - 탱크에 연료를 채우고 제어기가 구조를 인식하는지 확인한 뒤 원료 하나를 녹이세요. 구조가 완성되지 않으면 제어기에 마우스를 올리고 W를 길게 눌러 구조 안내를 확인하세요.
+      - 제어기 화면에서 구조와 연료가 인식되면 원료를 넣어 녹이세요. 최소 크기는 한 번에 원료 하나를 처리합니다. 구조가 잡히지 않으면 제어기 아이템에 마우스를 올리고 W를 길게 눌러 구조 안내를 여세요.
+      en_us:
+      - Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty.
+      - ''
+      - Once the controller recognizes the structure and fuel, insert feedstock to melt it. The smallest size processes one item at a time. If it does not form, hover over the controller item and hold W for its structure guide.
     dependencies:
     - quest: assemble_foundry
+    - quest: first_fuel
     tasks:
     - key: operate
       type: checkmark
@@ -195,8 +293,8 @@ chapter:
     id: 6F58464F9B0A4C6D
   - key: stamp_consumable_mold
     position:
-    - 0.7
-    - 1.4
+    - 2.1
+    - 2.1
     icon:
       id: kubejs:ingot_fire_clay_mold
     title:
@@ -204,9 +302,13 @@ chapter:
       en_us: Stamp a Mold
     description:
       ko_kr:
-      - 주조대에 내화 점토를 펴고 아무 주괴나 바닐라 벽돌로 주괴 모양을 찍으세요. 찍는 도구는 남고 주형은 한 번 주조하면 소모됩니다. 다음 주괴를 만들 때는 같은 도구로 새 주형을 찍으세요.
+      - 주조대에 내화 점토를 펴고 아무 주괴나 바닐라 벽돌로 모양을 찍으세요. 찍는 도구는 남지만 주형은 한 번 쓰면 소모됩니다.
+      - ''
+      - 쇳물이 준비되면 출탕구를 우클릭해 붓고, 식은 뒤 주조대를 우클릭해 꺼내세요. 다음 주괴에는 새 주형을 찍습니다.
       en_us:
-      - Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold. Stamp a replacement with the same tool for the next ingot.
+      - Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold.
+      - ''
+      - With molten metal ready, right-click the tap to pour. Once it cools, right-click the table to collect it. Stamp a fresh mold for the next ingot.
     dependencies:
     - quest: casting_front
     tasks:
@@ -221,23 +323,23 @@ chapter:
   - key: cast_create_entry_iron
     position:
     - 4.2
-    - 0
+    - 0.0
     shape: hexagon
-    size: 1.25
+    size: 1.15
     icon:
       id: minecraft:iron_ingot
     title:
       ko_kr: 첫 철괴 주조
-      en_us: Cast Your First Iron
+      en_us: Cast Iron
     description:
       ko_kr:
       - 철 원석은 45 mB, 철 가루는 90 mB로 녹습니다. 원석과 AllTheOres 광물 망치를 조합하면 철 가루를 얻습니다. 망치질로 광석을 아낄지, 원석을 더 캘지 선택하세요.
       - ''
-      - 녹은 철 90 mB를 주형에 부어 식은 철괴를 꺼내세요. 이 작업장에서 다음 장의 기계를 만들 철도 생산할 수 있습니다.
+      - 철괴 하나에는 녹은 철 90 mB가 필요합니다. 첫 철을 꺼내면 다음 기계를 만들 재료가 마련되기 시작합니다.
       en_us:
       - Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more.
       - ''
-      - Pour 90 mB into the mold and retrieve the cooled ingot. This workshop can supply the iron for the next chapter’s machines.
+      - An iron ingot needs 90 mB of molten iron. Your first cast starts the supply for your next machines.
     dependencies:
     - quest: operate_first_foundry
     - quest: stamp_consumable_mold
@@ -258,24 +360,47 @@ chapter:
           count: 1
         count: 4
     id: 2C927013590BC9B4
+  - key: iron_for_press
+    title:
+      ko_kr: 프레스에 쓸 철
+      en_us: Iron for a Press
+    description:
+      ko_kr:
+      - 손으로 판을 두드렸다면 다음에는 프레스에 맡길 차례입니다. 프레스의 철 블록을 만들 만큼 철을 모으세요. 주형을 새로 찍고 원료와 연료를 보충하며 작업장을 이어 돌립니다.
+      en_us:
+      - You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running.
+    icon:
+      id: minecraft:iron_block
+    position:
+    - 6.3
+    - 0.0
+    dependencies:
+    - quest: cast_create_entry_iron
+    tasks:
+    - key: press_iron
+      type: item
+      fields:
+        item:
+          id: minecraft:iron_ingot
+          count: 1
+        count: 9
+    rewards: []
+    shape: hexagon
+    size: 1.25
   - key: cast_first_bronze
     position:
     - 2.1
-    - 0
+    - 0.0
     icon:
       id: alltheores:bronze_ingot
     title:
       ko_kr: '첫 합금: 청동'
-      en_us: 'First Alloy: Bronze'
+      en_us: Bronze Alloy
     description:
-      en_us:
-      - Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
-      - ''
-      - Pour one ingot at a time and retrieve each cooled result from the table.
       ko_kr:
-      - 구리 주괴 3개와 주석 주괴 1개를 함께 녹이세요. 녹은 청동 360 mB가 만들어지며 주괴 4개를 주조할 수 있습니다.
-      - ''
-      - 한 번에 주괴 하나씩 붓고 식은 결과물을 주조대에서 꺼내세요.
+      - 구리 주괴 3개와 주석 주괴 1개를 같은 제련소에 넣어 녹이세요. 최소 크기에서는 하나씩 넣습니다. 녹은 청동 360 mB가 만들어지며, 주형을 바꿔 가며 주괴 4개를 주조할 수 있습니다.
+      en_us:
+      - 'Melt three copper ingots and one tin ingot in the same foundry. Feed them one at a time in the smallest size. This makes 360 mB of molten bronze: four ingots, with a fresh mold for each cast.'
     dependencies:
     - quest: operate_first_foundry
     - quest: stamp_consumable_mold

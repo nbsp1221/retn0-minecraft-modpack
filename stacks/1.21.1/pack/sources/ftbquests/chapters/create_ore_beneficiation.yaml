@@ -29,9 +29,9 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 켈프와 점토로 조류 혼합물을 만드세요. 첫 기계의 출발점이 철괴일 줄 알았다면, 잠깐 바다에 다녀올 시간입니다.
+      - 켈프와 점토로 조류 혼합물을 만드세요. 기계가 늘어날수록 이 두 재료도 더 많이 필요해집니다.
       en_us:
-      - Combine kelp and clay into algal blend. If you expected the first machine to begin with iron, a short trip to the sea is in order.
+      - Combine kelp and clay into algal blend. As your workshop grows, it will need more of both materials.
     title:
       ko_kr: 점토와 켈프
       en_us: Clay and Kelp
@@ -80,17 +80,17 @@ chapter:
     icon:
       id: create:andesite_alloy
     title:
-      ko_kr: 첫 안산암 합금
-      en_us: The First Andesite Alloy
+      ko_kr: 기계에 쓸 안산암 합금
+      en_us: Alloy for Your Machines
     description:
       ko_kr:
-      - 조류 벽돌과 안산암으로 첫 합금을 만드세요. 앞으로 만들 축과 케이스에도 계속 쓰입니다.
+      - 조류 벽돌과 안산암으로 합금을 만드세요. 축과 케이스를 만들 때마다 다시 필요한 재료입니다.
       - ''
       - 철이 부족하면 왼쪽 선광장에서 분쇄·세척한 가루를 기존 제련소로 보내세요. 새 기계를 자주 만든다면 오른쪽에서 켈프·점토 공급과 벽돌 굽기를 자동화하세요. 지금 필요한 쪽부터 시작하면 됩니다.
       - ''
       - 설치 예시는 인벤토리나 EMI에서 Create 부품에 마우스를 올리고, 툴팁의 Ponder 키를 길게 눌러 볼 수 있습니다.
       en_us:
-      - Make your first alloy from algal brick and andesite. Future shafts and casings will keep using it.
+      - Make alloy from algal bricks and andesite. Every new batch of shafts and casings will need it again.
       - ''
       - Short of iron? Send washed ore from the left branch to your foundry. Building machines often? Automate kelp, clay and bricks on the right. Start with the supply you need.
       - ''

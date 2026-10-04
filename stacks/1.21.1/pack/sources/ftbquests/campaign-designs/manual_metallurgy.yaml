@@ -1,9 +1,16 @@
 schema_version: 1
 chapter: manual_metallurgy
 entry: Furnace copper, tin and lead can supply construction; iron minerals need the foundry.
-exit: Operate a reusable foundry and cast iron for Create; bronze alloying remains optional.
+exit: Commission a resupplied manual foundry, cast iron for the next press and optionally bronze; inventory tasks do not prove provenance.
 external_quests: {}
 quests:
+- key: copper_workshop
+  reward_role: Capability gained; no progression skip.
+  goal: Smelt copper in a furnace, then use a copper ore hammer to turn ingots into plates. Craft fluid pipes for the heating coil and pump. The hammer takes durability damage and can be reused.
+  prerequisites: []
+  optional: false
+  purpose: Introduce iron-free copper working for shared fluid components.
+  proof: Pipe inventory proves a usable product; hammering remains the guided bootstrap route, not an enforced provenance.
 - key: fire_clay
   goal: Copper, tin and lead can be smelted in a furnace, but iron minerals need a foundry. Begin by mixing clay and sand into fire clay.
   purpose: Fire Clay
@@ -19,13 +26,22 @@ quests:
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
+- key: hand_pump
+  reward_role: Capability gained; no progression skip.
+  goal: These tools can move lava before you have an iron bucket. Mix clay with kelp, bake the algal blend, then combine algal bricks with andesite to make andesite alloy.
+  prerequisites:
+  - copper_workshop
+  optional: true
+  purpose: Offer a verified iron-free fluid transport tool without banning other transport.
+  proof: Observe pump, crank and drive cog; installation and flow are performed at the fuel task.
 - key: assemble_foundry
-  goal: Place the controller and fuel tank in the walls, with liquid heating coils across the inner floor. Fill the fuel tank with lava.
+  goal: The controller goes in a wall; liquid heating coils form the inner floor. Keep some refractory bricks for the walls as well as the fittings.
   purpose: Build the Foundry
   prerequisites:
   - fire_refractory_bricks
+  - copper_workshop
   optional: false
-  proof: Observe controller, heating coil and tank; actual formation and melting are confirmed in The First Melt.
+  proof: Observe controller and coil; fuel tank is tracked with fuel supply and formation is confirmed at first melt.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: casting_front
   goal: Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
@@ -35,16 +51,25 @@ quests:
   optional: false
   proof: item observation; item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
+- key: first_fuel
+  reward_role: Capability gained; no progression skip.
+  goal: Take an empty tank to lava. Use the tools from “A Hand-Powered Pump” to connect a source block through a pipe and pump to the tank. Right-click the crank to turn it; sneak and right-click to reverse the flow.
+  prerequisites:
+  - fire_refractory_bricks
+  optional: false
+  purpose: Expose first fuel acquisition and preserved-content transport as its own supply job.
+  proof: Observe tank item then player-confirm lava at the workshop; tank possession alone does not prove liquid contents.
 - key: operate_first_foundry
-  goal: Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional.
+  goal: Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty.
   purpose: The First Melt
   prerequisites:
   - assemble_foundry
+  - first_fuel
   optional: false
   proof: 'Confirm: recognize the structure, supply fuel and melt feedstock'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: stamp_consumable_mold
-  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold. Stamp a replacement with the same tool for the next ingot.
+  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold.
   purpose: Stamp a Mold
   prerequisites:
   - casting_front
@@ -60,8 +85,16 @@ quests:
   optional: false
   proof: item observation
   reward_role: Modest workshop furnishing or food; no progression skip.
+- key: iron_for_press
+  reward_role: Capability gained; no progression skip.
+  goal: You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running.
+  prerequisites:
+  - cast_create_entry_iron
+  optional: false
+  purpose: Apply repeat casting to a real next-machine order rather than arbitrary bulk delivery.
+  proof: Observe nine iron ingots for the exact press iron-block recipe; inventory does not prove production provenance or a completed press.
 - key: cast_first_bronze
-  goal: Melt three copper ingots and one tin ingot together. The foundry produces 360 mB of molten bronze, enough for four ingots.
+  goal: 'Melt three copper ingots and one tin ingot in the same foundry. Feed them one at a time in the smallest size. This makes 360 mB of molten bronze: four ingots, with a fresh mold for each cast.'
   purpose: 'First Alloy: Bronze'
   prerequisites:
   - operate_first_foundry

@@ -291,7 +291,8 @@ dependencies:
   manual_metallurgy.casting_front:
     fire_refractory_bricks: Drain and casting fittings consume refractory material.
   manual_metallurgy.operate_first_foundry:
-    assemble_foundry: The working foundry needs a controller, heating floor and fueled tank.
+    assemble_foundry: Recognized structure uses the controller and heating coil.
+    first_fuel: Melting requires fuel available in the foundry tank.
   manual_metallurgy.stamp_consumable_mold:
     casting_front: The approved mold is stamped on the casting table.
   manual_metallurgy.cast_create_entry_iron:
@@ -427,4 +428,12 @@ dependencies:
     enrichment_machine: The purification chamber recipe consumes an enrichment chamber.
     advanced_circuit: The purification chamber recipe consumes two advanced circuits.
   manual_metallurgy.assemble_foundry:
-    fire_refractory_bricks: Controller, coils and tank use the refractory materials prepared here.
+    fire_refractory_bricks: Refractory material supplies the controller and coil.
+    copper_workshop: The heating coil consumes a copper fluid pipe.
+  manual_metallurgy.copper_workshop: {}
+  manual_metallurgy.hand_pump:
+    copper_workshop: Pump construction consumes the copper fluid pipe; early alloy and drive parts are made in this tool-preparation task.
+  manual_metallurgy.first_fuel:
+    fire_refractory_bricks: The transportable foundry fuel tank consumes refractory bricks; controller and coil are not needed to fill it.
+  manual_metallurgy.iron_for_press:
+    cast_create_entry_iron: Apply the learned casting operation repeatedly to stock the next mechanical press iron-block order.

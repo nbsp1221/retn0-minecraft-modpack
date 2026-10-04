@@ -8,7 +8,7 @@ external_quests:
   manual_metallurgy.operate_first_foundry: 6F58464F9B0A4C6D
 quests:
 - key: algal_blend
-  goal: Combine kelp and clay into algal blend. If you expected the first machine to begin with iron, a short trip to the sea is in order.
+  goal: Combine kelp and clay into algal blend. As your workshop grows, it will need more of both materials.
   purpose: Clay and Kelp
   prerequisites: []
   optional: false
@@ -23,7 +23,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: make_andesite_alloy
-  goal: Make your first alloy from algal brick and andesite. Future shafts and casings will keep using it.
+  goal: Make alloy from algal bricks and andesite. Every new batch of shafts and casings will need it again.
   purpose: The First Andesite Alloy
   prerequisites:
   - algal_brick
