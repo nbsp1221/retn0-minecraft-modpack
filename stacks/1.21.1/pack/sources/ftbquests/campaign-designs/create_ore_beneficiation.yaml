@@ -23,7 +23,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: make_andesite_alloy
-  goal: Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it.
+  goal: Make your first alloy from algal brick and andesite. Future shafts and casings will keep using it.
   purpose: The First Andesite Alloy
   prerequisites:
   - algal_brick
@@ -31,7 +31,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: prove_rotational_power
-  goal: Prepare shafts and cogwheels to carry rotation. This task checks the parts; try your first processing operation at the millstone below.
+  goal: Prepare shafts and cogs. Shafts carry rotation straight; cogs relay it to adjacent shafts. If you need a source, see the nearby water wheel.
   purpose: Shafts and Cogwheels
   prerequisites:
   - make_andesite_alloy
@@ -47,7 +47,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mill_raw_ore
-  goal: 'Process raw iron in a millstone or crushing wheels. A single millstone is enough to start: mesh a cogwheel with its side to supply rotation, insert raw iron at the top, then right-click to retrieve the result.'
+  goal: Drive a millstone with a cog at its side, feed raw iron at the top, then right-click to retrieve the crushed ore. Existing crushing wheels work too.
   purpose: First Milling
   prerequisites:
   - prove_rotational_power
@@ -55,7 +55,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: build_encased_fan
-  goal: Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine.
+  goal: Prepare an encased fan for washing. An IE hammer can make the sheets for its propeller.
   purpose: A Fan for Washing
   prerequisites:
   - make_andesite_alloy
@@ -63,7 +63,7 @@ quests:
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: wash_crushed_ore
-  goal: Wash crushed iron in airflow through water. It gives one dust, with a one-in-three chance of another. Yield scattered on the floor is not a shipment.
+  goal: Put crushed iron on a depot in the airflow beyond the water, then collect the dust. Each gives one iron dust with a one-in-three chance of another. Leave room for possible redstone byproducts too.
   purpose: Wash Crushed Iron
   prerequisites:
   - mill_raw_ore
@@ -72,7 +72,7 @@ quests:
   proof: 'item observation; Confirm: wash crushed iron and recover its dust'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: funnel
-  goal: Connect transport so the products of crushing and washing reach storage. An andesite funnel is one option; hoppers or other transport devices can do the job too.
+  goal: Carry processed materials into storage automatically. Funnels are optional; other transport works too. Here is one belt arrangement.
   purpose: Feed and Collect
   prerequisites:
   - make_andesite_alloy
@@ -80,7 +80,7 @@ quests:
   proof: 'Optional item observation; Confirm: automatically carry the ore line products into storage'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: return_to_foundry
-  goal: Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job.
+  goal: Feed a batch through automatic crushing, washing and collection, then cast the dust in your foundry for the first shipment. Molds and casting are still your job.
   purpose: The Ore Works Delivers
   prerequisites:
   - wash_crushed_ore
@@ -105,7 +105,7 @@ quests:
   proof: 'item observation; item observation; Confirm: press an iron sheet with rotation'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: kelp_automation
-  goal: Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying.
+  goal: Automatically harvest kelp into a supply store, leaving the base to regrow.
   purpose: One Dive Is Enough
   prerequisites: []
   optional: true
@@ -120,7 +120,7 @@ quests:
   proof: 'item observation; Confirm: automatically wash stored sand and collect the clay'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mixer
-  goal: Prepare a mechanical mixer and basin. Their first job is mixing kelp and clay. This task checks the equipment; connect automatic feeding in “Mix the Harvest” below.
+  goal: Leave one empty block between the mixer and the basin below. Drive its cog and add kelp and clay. This recipe needs no blaze burner.
   purpose: Mixer and Basin
   prerequisites:
   - make_andesite_alloy
@@ -128,7 +128,7 @@ quests:
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: blend_automation
-  goal: Automatically transfer harvested kelp and washed clay from their supply stores into a mixer. The blend you first made by hand now joins two supply lines.
+  goal: Feed kelp and clay automatically from their supply stores. Test one batch before connecting both lines, then send finished blend from the basin spout to firing.
   purpose: Mix the Harvest
   prerequisites:
   - kelp_automation
@@ -138,7 +138,7 @@ quests:
   proof: 'item observation; Confirm: automatically feed kelp and clay into the mixer to make blend'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: brick_supply
-  goal: Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven.
+  goal: Fire the blend and collect bricks automatically. For a furnace, feed blend from above, fuel from the side and extract bricks below using hoppers.
   purpose: The Firing Shift
   prerequisites:
   - blend_automation
@@ -146,7 +146,7 @@ quests:
   proof: 'item observation; Confirm: automatically fire the blend and collect the bricks'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: alloy_supply
-  goal: Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
+  goal: Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. New equipment no longer starts with harvesting kelp by hand.
   purpose: The Alloy Workshop Delivers
   prerequisites:
   - brick_supply

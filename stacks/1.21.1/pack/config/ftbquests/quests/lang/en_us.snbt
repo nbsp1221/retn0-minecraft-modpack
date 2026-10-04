@@ -989,9 +989,9 @@
 	task.432B03D3D125A3DA.title: "Confirm: make blend from both supply lines"
 	quest.76B897449BDB4D3E.title: "The Firing Shift"
 	quest.76B897449BDB4D3E.quest_desc: [
-		"Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven."
+		"Fire the blend and collect bricks automatically. For a furnace, feed blend from above, fuel from the side and extract bricks below using hoppers."
 		""
-		"For a furnace, feed blend through a hopper above, fuel through one at the side, and collect bricks with one below. For fan processing, pass the airflow through lava before it reaches the blend. Water makes washing airflow instead."
+		"Airflow through lava works too. If firing falls behind, expand it before speeding up the mixer."
 	]
 	task.44F90E03661B399F.title: "Confirm: automatically fire the blend and collect the bricks"
 	quest.249B407000614968.title: "Alloy for More Machines"
@@ -1258,13 +1258,11 @@
 	image.0DBC4BBC413140BA.title: "What to leave along the way"
 	quest.0B924538B4A521C4.title: "The First Andesite Alloy"
 	quest.0B924538B4A521C4.quest_desc: [
-		"Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it."
+		"Make your first alloy from algal brick and andesite. Future shafts and casings will keep using it."
 		""
-		"Need iron? Send crushed and washed dust from the ore works on the left to your existing foundry. Building machines often? Automate kelp, clay and brick production in the alloy workshop on the right. You do not need to build both at once."
+		"Short of iron? Send washed ore from the left branch to your foundry. Building machines often? Automate kelp, clay and bricks on the right. Start with the supply you need."
 		""
-		"Item tasks detect possession. Tasks marked “Confirm” ask you to perform the described operation before checking them off."
-		""
-		"For a moving assembly example, hover over a Create component in your inventory or EMI and hold the Ponder key shown in its tooltip."
+		"For moving assembly examples, hover over Create components in your inventory or EMI and hold the Ponder key shown in the tooltip."
 	]
 	quest.4405CCBB8B0A670D.title: "A Shaft That Keeps Turning"
 	quest.4405CCBB8B0A670D.quest_desc: ["Transmit rotation through shafts and cogs. A water wheel is a good first source; other sources work too. If adding a machine stops the shaft, check stress capacity before blaming its direction. Ponder shows each part’s connections."]
@@ -1274,13 +1272,9 @@
 	task.41C24AA92F22A4C3.title: "Confirm: press an iron sheet with rotation"
 	quest.4D39FA7A15D6A96D.title: "A Fan for Washing"
 	quest.4D39FA7A15D6A96D.quest_desc: [
-		"Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine."
+		"Prepare an encased fan for washing. An IE hammer can make the sheets for its propeller."
 		""
-		"Power the fan and place water in front of it. Put material in the airflow after it passes through the water. The same setup washes crushed iron or turns sand into clay."
-		""
-		"Check the airflow direction. If only you are getting a shower, the process is a block out of place."
-		""
-		"This task checks that you have the fan. Test it in “Wash Crushed Iron” below; the fan’s Ponder shows its arrangement."
+		"Power it with water in front so washing airflow reaches beyond the water. Faster fan rotation extends its reach; it does not shorten washing time."
 	]
 	quest.42E11D9EE910899C.title: "Rotation Replaces the Hammer"
 	quest.42E11D9EE910899C.quest_desc: ["Feed raw iron to a millstone or crushing wheels and collect the crushed ore. A millstone is a small first installation; existing wheels are fine. It is not an ingot yet. Give the airflow on the right a turn."]
@@ -1290,11 +1284,9 @@
 	task.1B5105B2A56C394D.title: "Confirm: wash crushed iron and recover its dust"
 	quest.1AC2B83D2D3E484B.title: "The Ore Works Delivers"
 	quest.1AC2B83D2D3E484B.quest_desc: [
-		"Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job."
+		"Feed a batch through automatic crushing, washing and collection, then cast the dust in your foundry for the first shipment. Molds and casting are still your job."
 		""
-		"Your mined iron now goes further, and the first-era foundry has new work. Hang the reward lanterns at this line’s shipping point."
-		""
-		"Dust left on the floor points to collection; ore piling up before the mill points to crushing speed. The next chapter’s steelworks is a customer for this iron."
+		"Dust on the floor points to collection; ore piling up before the mill points to milling speed. The next chapter’s steelworks needs this iron."
 	]
 	image.411A9A0A4D5D553D.title: "For recurring orders · alloy supply"
 	quest.7FE544363F6A8170.title: "Print the Base"
@@ -1414,56 +1406,46 @@
 	quest.56DAA4504B892C8B.quest_desc: ["Fire the blend into algal bricks. Bake a handful by hand; the works below can take care of the recurring demand."]
 	quest.219E9190C978A3D0.title: "Shafts and Cogwheels"
 	quest.219E9190C978A3D0.quest_desc: [
-		"Prepare shafts and cogwheels to carry rotation. This task checks the parts; try your first processing operation at the millstone below."
+		"Prepare shafts and cogs. Shafts carry rotation straight; cogs relay it to adjacent shafts. If you need a source, see the nearby water wheel."
 		""
-		"Shafts carry rotation in a straight line; cogs pass it to adjacent shafts. If you need a source, see the nearby water wheel. An existing source is fine."
-		""
-		"Drive a small cog with a large one to double the speed; reverse the arrangement to halve it. Faster machines also demand more stress capacity. If connecting a machine stops the whole network, reduce its load or add generating capacity."
+		"A large cog driving a small one doubles speed and increases the machines’ stress demand. If connecting a machine stops the network, reduce its load or add generating capacity."
 	]
 	quest.0213334B3E84A3EB.title: "Water Wheel"
 	quest.0213334B3E84A3EB.quest_desc: ["Prepare a water wheel. Place it against flowing water and connect its shaft. Wetting additional sides does not increase its output. An existing rotation source works too."]
 	quest.4388F7DB9BD1609B.title: "First Milling"
 	quest.4388F7DB9BD1609B.quest_desc: [
-		"Process raw iron in a millstone or crushing wheels. A single millstone is enough to start: mesh a cogwheel with its side to supply rotation, insert raw iron at the top, then right-click to retrieve the result."
+		"Drive a millstone with a cog at its side, feed raw iron at the top, then right-click to retrieve the crushed ore. Existing crushing wheels work too."
 		""
-		"Once you have retrieved a batch by hand, a hopper above can feed raw iron and one below can collect crushed ore. If nothing comes out, check rotation, the input and room for the output."
-		""
-		"Crushed ore is not metal yet. You can cast it directly, but washing it below recovers more iron from the same ore."
+		"If nothing comes out, check rotation, the input and output space. You can cast crushed ore directly, but washing it recovers more iron."
 	]
 	quest.2EA855BA722DCA65.title: "Wash Crushed Iron"
-	quest.2EA855BA722DCA65.quest_desc: [
-		"Wash crushed iron in airflow through water. It gives one dust, with a one-in-three chance of another. Yield scattered on the floor is not a shipment."
-		""
-		"For the first batch, put crushed ore on a depot in the airflow after the water, then collect it once it becomes dust. Leave room for possible redstone byproducts too. Faster fan rotation extends its reach, but does not shorten washing time."
-	]
+	quest.2EA855BA722DCA65.quest_desc: ["Put crushed iron on a depot in the airflow beyond the water, then collect the dust. Each gives one iron dust with a one-in-three chance of another. Leave room for possible redstone byproducts too."]
 	quest.186004E0425F4299.title: "Feed and Collect"
 	quest.186004E0425F4299.quest_desc: [
-		"Connect transport so the products of crushing and washing reach storage. An andesite funnel is one option; hoppers or other transport devices can do the job too."
+		"Carry processed materials into storage automatically. Funnels are optional; other transport works too. Here is one belt arrangement."
 		""
-		"One belt arrangement: feed raw iron from a chest into the millstone through a hopper, then use a hopper below to collect crushed ore in a buffer chest. A funnel sends it onto a powered belt. Aim the fan’s washing airflow through water at the items on that belt, then collect them into storage with a funnel at the end. Connect two shafts with a belt item and supply rotation to move the belt."
+		"Connect an ore chest → hopper above → millstone → hopper below → buffer chest. Its funnel sends crushed ore onto a powered belt; another funnel at the end feeds storage."
 		""
-		"A normally placed funnel extracts from storage; place it while sneaking to insert instead. A wrench reverses it. For funnels on belts, check belt direction too. A funnel cannot directly join two closed inventories."
+		"Aim washing airflow at the items. If they pass before turning to dust, slow the belt or extend its path through the airflow. Storage must accept both iron dust and redstone."
 		""
-		"Watch the first crushed ore become dust before it reaches storage. If it passes too quickly, slow the belt or extend its path through the airflow. Leave space for both iron dust and redstone. The same feeding and collection methods can serve clay production on the right."
+		"Use a wrench to reverse a funnel. For funnels on belts, check belt direction too."
 	]
 	task.1A3DC6CA1FB6C078.title: "Confirm: automatically carry the ore line products into storage"
 	quest.30C7375E49AF7207.title: "One Dive Enough"
 	quest.30C7375E49AF7207.quest_desc: ["Grow and harvest kelp for the next blend. Cut the growing end and keep its base: the next order starts here too."]
 	quest.3DA1C094A943407B.title: "Mixer and Basin"
 	quest.3DA1C094A943407B.quest_desc: [
-		"Prepare a mechanical mixer and basin. Their first job is mixing kelp and clay. This task checks the equipment; connect automatic feeding in “Mix the Harvest” below."
+		"Leave one empty block between the mixer and the basin below. Drive its cog and add kelp and clay. This recipe needs no blaze burner."
 		""
-		"Leave one empty block between the mixer and the basin directly below it. Drive the mixer’s cog and put kelp and clay into the basin. This recipe needs no blaze burner. If the ingredients are ready but mixing does not start, check the spacing and speed; use a large cog driving a small one to increase speed if needed."
+		"If ingredients are ready but mixing does not start, check spacing and speed. A large cog driving a small one increases speed."
 		""
-		"Put an inventory such as a chest one block to the side and one block below the basin to form an output spout. Without a spout, products stay in the basin. The basin’s Ponder shows the arrangement."
+		"A chest one block sideways and one block below the basin forms an output spout. Without it, products remain inside. The basin’s Ponder shows the arrangement."
 	]
 	quest.047DB8DDB1B19FC3.title: "The Alloy Workshop Delivers"
 	quest.047DB8DDB1B19FC3.quest_desc: [
-		"Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory."
+		"Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. New equipment no longer starts with harvesting kelp by hand."
 		""
-		"Materials you once fetched from the sea now arrive at the workshop. Each new machine no longer starts with harvesting kelp and firing bricks by hand. Finish the first order, take a meal break, and choose your next build."
-		""
-		"When alloy demand grows: hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. The final craft can remain manual for now. Mixing it halves both material inputs."
+		"The final craft can stay manual. When demand grows, mixing uses one brick and one andesite for two alloy; hand crafting needs two of each."
 	]
 	quest.6AE8C4EDEB92E621.title: "Keep the Presses"
 	quest.6AE8C4EDEB92E621.quest_desc: ["Build an inscriber from steel and electron tubes, then connect FE power from the IE grid. Find the needed presses in meteors and copy them onto iron blocks. Printed parts leave; presses stay. A factory that ships its tools will not stay busy for long."]
@@ -1757,9 +1739,9 @@
 	task.774519A8E811C490.title: "The powered preheater accelerates the improved furnace"
 	quest.5B8C432C4BF008F0.title: "One Dive Is Enough"
 	quest.5B8C432C4BF008F0.quest_desc: [
-		"Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying."
+		"Automatically harvest kelp into a supply store, leaving the base to regrow."
 		""
-		"One starting option uses an observer and piston to cut the upper growth, then water channels and hoppers to collect floating kelp. Leave the base so the next harvest can grow. Other farm designs work too."
+		"One option uses an observer and piston to cut upper growth, then water channels and hoppers to collect floating kelp. Other farms work too. Check that the next harvest reaches storage without manual harvesting or carrying."
 	]
 	task.5A7014C260368220.title: "Confirm: automatically harvest and collect regrown kelp into the supply store"
 	quest.6A1A155EBFBDD05C.title: "Wash for Clay"
@@ -1767,13 +1749,12 @@
 	task.54C6DCEB44ED4EA5.title: "Confirm: automatically wash stored sand and collect the clay"
 	quest.78E865A9EDC9345D.title: "Mix the Harvest"
 	quest.78E865A9EDC9345D.quest_desc: [
-		"Automatically transfer harvested kelp and washed clay from their supply stores into a mixer. The blend you first made by hand now joins two supply lines."
+		"Feed kelp and clay automatically from their supply stores. Test one batch before connecting both lines, then send finished blend from the basin spout to firing."
 		""
-		"Test one batch with both ingredients before connecting their supply lines. If one ingredient fills the basin, the other has no room to enter. Take finished blend from the basin’s output spout to the firing setup."
+		"If one ingredient fills the basin, the other has no room. When production stops, check that both ingredients can arrive."
 	]
 	task.309740636D0C280D.title: "Confirm: automatically feed kelp and clay into the mixer to make blend"
 	quest.0B924538B4A521C4.quest_subtitle: "A hand-made alloy starts two production lines"
-	quest.4D39FA7A15D6A96D.quest_subtitle: "Send airflow through water to wash materials"
 	quest.1AC2B83D2D3E484B.quest_subtitle: "Crush, wash, collect → the existing foundry"
 	reward.48D194062D56EFB4.title: "Lanterns for the first shipping point"
 	quest.047DB8DDB1B19FC3.quest_subtitle: "Turn automatically prepared materials into the next machine"

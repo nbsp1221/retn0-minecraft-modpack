@@ -4,7 +4,7 @@ Use these as review lenses. They do not require every field, question, or revisi
 
 ## Review information before prose
 
-For every title, subtitle, description sentence, and custom visible label, write down:
+When adding or reorganizing player-facing information, check:
 
 1. the player question it answers;
 2. why that answer is needed at this location;
@@ -13,6 +13,8 @@ For every title, subtitle, description sentence, and custom visible label, write
 5. what happens if it is omitted.
 
 Delete a phrase when it has no defensible player question. Do not improve its grammar first.
+
+For a reported guidance gap, identify the action the player cannot take and where the answer already exists before adding text. Distinguish an absent answer from an answer that is hard to find, arrives too early, contradicts a task, or requires an in-game demonstration. Consider deleting redundant expectations, using standard UI or a verified in-game guide, relocating information, and changing the task itself. When relocating help, check that players taking other permitted branches can still find it before its first use. Add prose when it supplies the missing decision or action at that point; do not require an essay documenting every alternative.
 
 Facts commonly kept outside player copy include serializer behavior, internal team objects, fake-player classes, event attribution, graph independence, ID preservation, validation status, reward-economy rationale, and statements about systems the quest does not unlock. These can be necessary in exceptional cases, but verification alone does not make them necessary.
 
@@ -109,3 +111,17 @@ Prefer, in order:
 5. rewrite only what remains.
 
 After revision, report mechanical differences such as removed repetition or reduced fields only as differences. Do not claim improved comprehension, preference, or fun without observing players.
+
+## Review the cost of a repair
+
+Compare the whole changed chapter before and after, not only the nodes selected because they received fixes. Inspect ordinary objectives as well as the longest passages: individually defensible additions can collectively turn a production chapter into a manual. Use the actual reference's distribution of information, not one long reference help quest as permission to expand every objective. Keep necessary controls, hazards and independent process steps even when they increase length.
+
+The reviewer needs the previous artifact, final candidate, role-matched reference text and the relevant operating facts. Ask for a verdict on the resulting player journey and newly introduced burdens before asking whether the author's finding list is closed. In the verdict, distinguish factual completeness, ability to find the next action, reading/repetition burden and visual fit. “It fits in the panel” or “each paragraph is useful” does not settle the other questions. A valid result can retain a long, reusable help passage and shorten ordinary goals; adding help nodes or relocating all text into subtitles is not an automatic solution.
+
+When description volume changes substantially or length is questioned, inspect distributions and individual passages. The existing Workbench Metrics view includes per-locale description statistics; `scripts/copy_diagnostics.py` adds inspectable quest rows and explicit reference cohorts without a quality score:
+
+```bash
+python .agents/skills/develop-modpack-quests/scripts/copy_diagnostics.py <quest-data.json> --cohort retn0:02_create_ore_beneficiation.snbt --cohort cabin:stage_1.snbt --cohort statech:2__steam_age.snbt
+```
+
+Use the same locale and counting method across comparisons, retain the before result, and inspect a second locale independently. Missing translations are not empty descriptions; empty descriptions are not missing data. Report both separately. Compare chapter median/tail/total and the actual role of unusually long passages. An internal IQR outlier rule misses uniform chapter-wide growth, and a whole-pack average mixes different roles. Differences trigger judgment; neither a percentile nor a word limit automatically accepts, rejects or shortens a quest. Do not infer reading time or comprehension from character counts, or require new runtime launches merely to collect copy statistics.

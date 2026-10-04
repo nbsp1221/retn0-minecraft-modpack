@@ -68,6 +68,7 @@ Use these questions to review an outcome. They do not prescribe the design proce
 - Facts, interpretations, recommendations, and approved decisions remain distinguishable.
 - Fun, clarity, pacing, and comprehension remain playtest hypotheses unless player evidence exists.
 - Benchmark absence remains `unavailable`; it cannot be reported as benchmark-reviewed quality.
+- The revision is compared with its predecessor for newly introduced player burden, repetition, information displacement and lost solution freedom. Resolving the original findings does not by itself establish an improved result; apply the relevant copy-review guidance to substantial explanation changes.
 
 ## Platform-neutrality gate
 

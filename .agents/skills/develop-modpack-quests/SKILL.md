@@ -18,6 +18,8 @@ Create quest content that fulfills the product contract and accurately represent
 
 Obtain exact mechanics from current pack evidence. Resolve progression or recipe defects in the owning gameplay files rather than hiding them with quest text. Keep authored source separate from generated SNBT. Design the right campaign structure first; existing main chapters, keys and IDs must not constrain an authorized redesign. Afterward preserve identities where the completion meaning remains equivalent, and document intentional splits, replacements and progress implications.
 
+For substantive content revisions, read [copy-and-localization.md](references/copy-and-localization.md) before choosing how to repair a guidance gap. Missing knowledge does not automatically call for more prose: compare removal, existing UI/in-game help, placement and wording changes. Review the revised player journey against the previous version and role-matched references, including burdens introduced by the repair. Closing the initial findings is not sufficient for acceptance.
+
 ## Available knowledge and tools
 
 Use only the references relevant to the current problem:
@@ -34,6 +36,7 @@ The bundled tools validate semantic and generated content:
 uv run python .agents/skills/develop-modpack-quests/scripts/validate_design.py <design.yaml>
 uv run python .agents/skills/develop-modpack-quests/scripts/validate_design.py <design.yaml> --implementation <chapter.yaml>
 uv run python .agents/skills/develop-modpack-quests/scripts/quest_tool.py --help
+python .agents/skills/develop-modpack-quests/scripts/copy_diagnostics.py --help
 ```
 
 Compile to staging rather than overwriting source. Before installing changed quests, establish semantic alignment, schema and resource validity, localization completeness, typed round-trip integrity, and visual review in both locales. After installation, verify the exact server loads the intended data. Report renderer and client limitations instead of claiming unobserved parity.

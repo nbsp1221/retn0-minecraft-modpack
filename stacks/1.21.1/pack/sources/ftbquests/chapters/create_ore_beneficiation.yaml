@@ -84,21 +84,17 @@ chapter:
       en_us: The First Andesite Alloy
     description:
       ko_kr:
-      - 조류 벽돌과 안산암으로 첫 합금을 만드세요. 축·케이스·운송 부품의 재료이므로 앞으로도 계속 쓰입니다.
+      - 조류 벽돌과 안산암으로 첫 합금을 만드세요. 앞으로 만들 축과 케이스에도 계속 쓰입니다.
       - ''
-      - 철이 필요하면 왼쪽 선광장에서 분쇄·세척한 가루를 기존 제련소로 보내세요. 새 기계를 자주 만든다면 오른쪽 합금 공방에서 켈프·점토의 공급과 벽돌 굽기를 자동화하세요. 두 공장을 한꺼번에 지을 필요는 없습니다.
+      - 철이 부족하면 왼쪽 선광장에서 분쇄·세척한 가루를 기존 제련소로 보내세요. 새 기계를 자주 만든다면 오른쪽에서 켈프·점토 공급과 벽돌 굽기를 자동화하세요. 지금 필요한 쪽부터 시작하면 됩니다.
       - ''
-      - 아이템 과제는 소유를 확인합니다. 설비를 실제로 돌리는 과제에는 ‘직접 확인’이 붙어 있으니, 적힌 작업을 해 본 뒤 체크하세요.
-      - ''
-      - 설치가 헷갈리면 인벤토리나 EMI에서 Create 부품에 마우스를 올리고, 툴팁에 표시된 Ponder 키를 길게 누르세요. 움직이는 설치 예시를 볼 수 있습니다.
+      - 설치 예시는 인벤토리나 EMI에서 Create 부품에 마우스를 올리고, 툴팁의 Ponder 키를 길게 눌러 볼 수 있습니다.
       en_us:
-      - Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it.
+      - Make your first alloy from algal brick and andesite. Future shafts and casings will keep using it.
       - ''
-      - Need iron? Send crushed and washed dust from the ore works on the left to your existing foundry. Building machines often? Automate kelp, clay and brick production in the alloy workshop on the right. You do not need to build both at once.
+      - Short of iron? Send washed ore from the left branch to your foundry. Building machines often? Automate kelp, clay and bricks on the right. Start with the supply you need.
       - ''
-      - Item tasks detect possession. Tasks marked “Confirm” ask you to perform the described operation before checking them off.
-      - ''
-      - For a moving assembly example, hover over a Create component in your inventory or EMI and hold the Ponder key shown in its tooltip.
+      - For moving assembly examples, hover over Create components in your inventory or EMI and hold the Ponder key shown in the tooltip.
     dependencies:
     - quest: algal_brick
     tasks:
@@ -129,17 +125,13 @@ chapter:
       en_us: Shafts and Cogwheels
     description:
       ko_kr:
-      - 회전을 전달할 축과 톱니바퀴를 준비하세요. 이 과제는 부품 준비를 확인하고, 첫 가공은 아래 맷돌에서 해 봅니다.
+      - 축과 톱니바퀴를 준비하세요. 축은 회전을 곧게 전달하고 톱니바퀴는 옆 축으로 나눕니다. 동력원이 없다면 옆의 물레바퀴부터 살펴보세요.
       - ''
-      - 축은 회전을 곧게 전달하고 톱니바퀴는 옆 축으로 나눕니다. 회전원이 없다면 옆의 물레바퀴를 살펴보세요. 이미 쓰는 동력원도 괜찮습니다.
-      - ''
-      - 큰 톱니에서 작은 톱니로 연결하면 속도가 두 배, 반대는 절반이 됩니다. 빠르게 돌리는 만큼 기계의 응력 부담도 커집니다. 기계를 붙인 뒤 회전망 전체가 멈추면 부하를 줄이거나 동력원을 보강하세요.
+      - 큰 톱니에서 작은 톱니로 연결하면 속도가 두 배가 되지만 기계의 응력 부담도 커집니다. 기계를 붙이자 회전망이 멈췄다면 부하를 줄이거나 동력원을 보강하세요.
       en_us:
-      - Prepare shafts and cogwheels to carry rotation. This task checks the parts; try your first processing operation at the millstone below.
+      - Prepare shafts and cogs. Shafts carry rotation straight; cogs relay it to adjacent shafts. If you need a source, see the nearby water wheel.
       - ''
-      - Shafts carry rotation in a straight line; cogs pass it to adjacent shafts. If you need a source, see the nearby water wheel. An existing source is fine.
-      - ''
-      - Drive a small cog with a large one to double the speed; reverse the arrangement to halve it. Faster machines also demand more stress capacity. If connecting a machine stops the whole network, reduce its load or add generating capacity.
+      - A large cog driving a small one doubles speed and increases the machines’ stress demand. If connecting a machine stops the network, reduce its load or add generating capacity.
     dependencies:
     - quest: make_andesite_alloy
     tasks:
@@ -201,17 +193,13 @@ chapter:
       en_us: First Milling
     description:
       ko_kr:
-      - 맷돌이나 분쇄 휠로 철 원석을 처리하세요. 처음에는 작은 맷돌 하나면 됩니다. 옆에 톱니바퀴를 맞물려 회전을 전달하고, 위로 원석을 넣은 뒤 가공이 끝나면 우클릭으로 꺼내세요.
+      - 맷돌 옆에 톱니바퀴를 맞물려 회전을 전달하고, 위로 철 원석을 넣으세요. 가공이 끝나면 우클릭으로 분쇄물을 꺼냅니다. 이미 분쇄 휠이 있다면 써도 됩니다.
       - ''
-      - 손으로 한 번 꺼내 봤다면 위쪽 호퍼로 원석을 넣고 아래쪽 호퍼로 분쇄물을 받을 수 있습니다. 결과가 나오지 않으면 회전과 입력 재료, 출력 공간부터 확인하세요.
-      - ''
-      - 이 분쇄물은 아직 금속이 아닙니다. 바로 주조할 수도 있지만, 아래에서 세척하면 같은 원석으로 더 많은 철을 얻습니다.
+      - 결과가 나오지 않으면 회전·입력 재료·출력 공간을 확인하세요. 분쇄물은 바로 주조할 수도 있지만, 세척하면 같은 원석으로 더 많은 철을 얻습니다.
       en_us:
-      - 'Process raw iron in a millstone or crushing wheels. A single millstone is enough to start: mesh a cogwheel with its side to supply rotation, insert raw iron at the top, then right-click to retrieve the result.'
+      - Drive a millstone with a cog at its side, feed raw iron at the top, then right-click to retrieve the crushed ore. Existing crushing wheels work too.
       - ''
-      - Once you have retrieved a batch by hand, a hopper above can feed raw iron and one below can collect crushed ore. If nothing comes out, check rotation, the input and room for the output.
-      - ''
-      - Crushed ore is not metal yet. You can cast it directly, but washing it below recovers more iron from the same ore.
+      - If nothing comes out, check rotation, the input and output space. You can cast crushed ore directly, but washing it recovers more iron.
     dependencies:
     - quest: prove_rotational_power
     tasks:
@@ -237,21 +225,13 @@ chapter:
       en_us: A Fan for Washing
     description:
       ko_kr:
-      - 철판 네 장과 안산암 합금으로 프로펠러를 만들고 케이스·축과 조립하세요. 철판은 망치로 만들어도 됩니다.
+      - 세척용 선풍기를 준비하세요. 프로펠러용 철판은 IE 망치로 만들어도 됩니다.
       - ''
-      - 회전을 공급한 팬 앞에 물을 두고, 물을 통과한 바람에 분쇄물을 놓으세요. 철 분쇄물뿐 아니라 모래를 점토로 씻는 데도 같은 원리를 씁니다.
-      - ''
-      - 바람의 방향을 확인하세요. 플레이어만 씻고 있다면 공정이 한 칸 어긋난 셈입니다.
-      - ''
-      - 이 과제는 선풍기 준비를 확인합니다. 실제 세척은 아래 ‘분쇄 철 세척’에서 시험하세요. 설치 모양은 선풍기의 Ponder에서 확인할 수 있습니다.
+      - 팬 앞에 물을 두고 회전을 공급하면 물 너머로 세척 바람을 보낼 수 있습니다. 팬을 빨리 돌려도 세척 시간은 줄지 않고 바람의 도달 거리만 늘어납니다.
       en_us:
-      - Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine.
+      - Prepare an encased fan for washing. An IE hammer can make the sheets for its propeller.
       - ''
-      - Power the fan and place water in front of it. Put material in the airflow after it passes through the water. The same setup washes crushed iron or turns sand into clay.
-      - ''
-      - Check the airflow direction. If only you are getting a shower, the process is a block out of place.
-      - ''
-      - This task checks that you have the fan. Test it in “Wash Crushed Iron” below; the fan’s Ponder shows its arrangement.
+      - Power it with water in front so washing airflow reaches beyond the water. Faster fan rotation extends its reach; it does not shorten washing time.
     dependencies:
     - quest: make_andesite_alloy
     tasks:
@@ -266,9 +246,6 @@ chapter:
     shape: square
     size: 1
     id: 4D39FA7A15D6A96D
-    subtitle:
-      ko_kr: 물 너머로 바람을 보내는 세척 설비
-      en_us: Send airflow through water to wash materials
   - key: wash_crushed_ore
     position:
     - -1.5
@@ -282,13 +259,9 @@ chapter:
       en_us: Wash Crushed Iron
     description:
       ko_kr:
-      - 분쇄 철을 물을 통과한 바람에 씻으세요. 가루 하나와 1/3 확률의 추가 가루가 나옵니다. 바닥에 흩어진 수율은 아직 출하량이 아닙니다.
-      - ''
-      - 처음에는 디포에 분쇄물을 놓고 물을 통과한 바람을 쐬어 보세요. 가루가 된 뒤 회수합니다. 레드스톤도 부산물로 나올 수 있으니 함께 받을 공간을 남기세요. 팬의 회전 속도는 바람의 도달 거리를 늘리지만 세척 시간은 줄이지 않습니다.
+      - 디포에 분쇄 철을 놓고 물을 통과한 바람으로 씻은 뒤 가루를 회수하세요. 철 가루 하나와 1/3 확률의 추가 가루가 나옵니다. 레드스톤도 나올 수 있으니 함께 받을 공간을 남기세요.
       en_us:
-      - Wash crushed iron in airflow through water. It gives one dust, with a one-in-three chance of another. Yield scattered on the floor is not a shipment.
-      - ''
-      - For the first batch, put crushed ore on a depot in the airflow after the water, then collect it once it becomes dust. Leave room for possible redstone byproducts too. Faster fan rotation extends its reach, but does not shorten washing time.
+      - Put crushed iron on a depot in the airflow beyond the water, then collect the dust. Each gives one iron dust with a one-in-three chance of another. Leave room for possible redstone byproducts too.
     dependencies:
     - quest: mill_raw_ore
     - quest: build_encased_fan
@@ -327,21 +300,21 @@ chapter:
         en_us: 'Confirm: automatically carry the ore line products into storage'
     description:
       ko_kr:
-      - 분쇄·세척한 재료가 상자에 모이도록 운송을 연결하세요. 안산암 깔때기는 선택 도구입니다. 호퍼나 다른 운송 장치로 같은 일을 해도 됩니다.
+      - 가공물을 상자까지 자동 운송하세요. 깔때기는 선택 도구이며, 다른 운송 장치로 같은 일을 해도 됩니다. 다음은 벨트를 쓰는 한 가지 예입니다.
       - ''
-      - '벨트를 쓰는 예: 원석 상자에서 호퍼로 맷돌에 넣고, 아래 호퍼로 분쇄물을 중간 상자에 받습니다. 중간 상자의 깔때기로 벨트에 내보내고, 물을 통과한 팬 바람이 벨트 위 재료에 닿게 하세요. 끝에서는 깔때기로 보관 상자에 넣습니다. 벨트는 두 축을 벨트 아이템으로 연결하고 회전을 공급해 움직입니다.'
+      - 원석 상자 → 위쪽 호퍼 → 맷돌 → 아래쪽 호퍼 → 중간 상자로 연결합니다. 중간 상자의 깔때기는 회전하는 벨트에 분쇄물을 내보내고, 벨트 끝의 깔때기는 보관 상자에 넣습니다.
       - ''
-      - 깔때기는 보통 설치하면 상자에서 꺼내고, 웅크려 설치하면 상자에 넣습니다. 렌치로 방향을 뒤집을 수 있습니다. 벨트에 붙이면 벨트 이동 방향도 확인하세요. 닫힌 상자 둘을 깔때기 하나로 직접 연결할 수는 없습니다.
+      - 벨트 위 재료에 세척 바람이 닿게 하세요. 가루가 되기 전에 지나간다면 벨트를 늦추거나 바람 속 이동 구간을 늘립니다. 상자에는 철 가루와 레드스톤이 모두 들어가야 합니다.
       - ''
-      - 첫 분쇄물이 가루로 바뀐 뒤 상자에 도착하는지 보세요. 너무 빨리 지나가면 벨트를 늦추거나 바람 속 이동 구간을 늘립니다. 철 가루와 레드스톤을 모두 받을 공간을 두세요. 같은 투입·회수 방법을 오른쪽 점토 생산에도 쓸 수 있습니다.
+      - 깔때기가 반대로 움직이면 렌치로 방향을 바꾸세요. 벨트에 붙인 깔때기는 벨트 이동 방향도 확인합니다.
       en_us:
-      - Connect transport so the products of crushing and washing reach storage. An andesite funnel is one option; hoppers or other transport devices can do the job too.
+      - Carry processed materials into storage automatically. Funnels are optional; other transport works too. Here is one belt arrangement.
       - ''
-      - 'One belt arrangement: feed raw iron from a chest into the millstone through a hopper, then use a hopper below to collect crushed ore in a buffer chest. A funnel sends it onto a powered belt. Aim the fan’s washing airflow through water at the items on that belt, then collect them into storage with a funnel at the end. Connect two shafts with a belt item and supply rotation to move the belt.'
+      - Connect an ore chest → hopper above → millstone → hopper below → buffer chest. Its funnel sends crushed ore onto a powered belt; another funnel at the end feeds storage.
       - ''
-      - A normally placed funnel extracts from storage; place it while sneaking to insert instead. A wrench reverses it. For funnels on belts, check belt direction too. A funnel cannot directly join two closed inventories.
+      - Aim washing airflow at the items. If they pass before turning to dust, slow the belt or extend its path through the airflow. Storage must accept both iron dust and redstone.
       - ''
-      - Watch the first crushed ore become dust before it reaches storage. If it passes too quickly, slow the belt or extend its path through the airflow. Leave space for both iron dust and redstone. The same feeding and collection methods can serve clay production on the right.
+      - Use a wrench to reverse a funnel. For funnels on belts, check belt direction too.
     title:
       ko_kr: 투입과 회수
       en_us: Feed and Collect
@@ -370,17 +343,13 @@ chapter:
       id: minecraft:iron_ingot
     description:
       ko_kr:
-      - 원석 한 묶음을 투입해 분쇄·세척·회수가 손망치 없이 이어지게 하세요. 모인 가루를 기존 제련소에서 주조한 뒤 체크합니다. 주형 교체와 주조는 아직 여러분의 일입니다.
+      - 원석 한 묶음을 넣어 분쇄·세척·회수가 자동으로 이어지는지 확인하세요. 모인 가루를 기존 제련소에서 주조하면 첫 출하입니다. 주형 교체와 주조는 아직 여러분의 일입니다.
       - ''
-      - 이제 광산에서 캐 온 철을 더 알뜰하게 쓸 수 있습니다. 첫 시대의 제련소에도 새 일감이 생겼습니다. 보상으로 받은 등불은 이 생산선의 출하장에 달아 보세요.
-      - ''
-      - 가루가 바닥에 남으면 회수를, 맷돌 앞에 원석이 쌓이면 분쇄 속도를 살펴보세요. 다음 장의 제철소가 이 철의 고객입니다.
+      - 가루가 바닥에 남으면 회수를, 맷돌 앞에 원석이 쌓이면 분쇄 속도를 살펴보세요. 다음 장의 제철소가 이 철을 기다립니다.
       en_us:
-      - Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job.
+      - Feed a batch through automatic crushing, washing and collection, then cast the dust in your foundry for the first shipment. Molds and casting are still your job.
       - ''
-      - Your mined iron now goes further, and the first-era foundry has new work. Hang the reward lanterns at this line’s shipping point.
-      - ''
-      - Dust left on the floor points to collection; ore piling up before the mill points to crushing speed. The next chapter’s steelworks is a customer for this iron.
+      - Dust on the floor points to collection; ore piling up before the mill points to milling speed. The next chapter’s steelworks needs this iron.
     tasks:
     - key: minecraft_iron_ingot
       type: item
@@ -496,13 +465,13 @@ chapter:
       id: minecraft:kelp
     description:
       ko_kr:
-      - 켈프 밑동을 남기고 자란 부분을 자동으로 수확·회수하는 설비를 만드세요. 다시 자란 켈프가 손을 거치지 않고 혼합물 공급 창고에 모이는지 확인합니다.
+      - 켈프 밑동을 남기고 자란 부분을 자동 수확해 공급 창고로 모으세요.
       - ''
-      - 한 가지 출발점은 관측기와 피스톤으로 자란 윗부분을 자르고, 떠오르는 켈프를 물길과 호퍼로 모으는 방식입니다. 밑동을 남겨 다음 수확이 자라게 하세요. 다른 방식의 농장도 괜찮습니다.
+      - 관측기와 피스톤으로 윗부분을 자르고, 떠오르는 켈프를 물길과 호퍼로 모으는 방식부터 시작할 수 있습니다. 다른 농장도 괜찮습니다. 다시 자란 켈프까지 손을 거치지 않고 도착하는지 확인하세요.
       en_us:
-      - Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying.
+      - Automatically harvest kelp into a supply store, leaving the base to regrow.
       - ''
-      - One starting option uses an observer and piston to cut the upper growth, then water channels and hoppers to collect floating kelp. Leave the base so the next harvest can grow. Other farm designs work too.
+      - One option uses an observer and piston to cut upper growth, then water channels and hoppers to collect floating kelp. Other farms work too. Check that the next harvest reaches storage without manual harvesting or carrying.
     tasks:
     - key: minecraft_kelp
       type: item
@@ -572,17 +541,17 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 기계식 혼합기와 대야를 준비하세요. 첫 일은 켈프와 점토를 섞는 것입니다. 이 과제는 설비 준비를 확인하고, 아래 ‘수확과 세척의 합류’에서 자동 투입을 연결합니다.
+      - 혼합기 아래 한 칸을 비우고 그 아래에 대야를 놓으세요. 혼합기의 톱니에 회전을 전달한 뒤 켈프와 점토를 넣습니다. 이 조합에는 블레이즈 버너가 필요 없습니다.
       - ''
-      - 혼합기 아래 한 칸을 비우고 그 아래에 대야를 놓으세요. 혼합기의 톱니에 회전을 전달한 뒤 대야에 켈프와 점토를 넣습니다. 이 조합에는 블레이즈 버너가 필요 없습니다. 재료가 있는데 작동하지 않으면 설치 간격과 회전 속도를 확인하고, 필요하면 큰 톱니에서 작은 톱니로 증속하세요.
+      - 재료가 있는데 멈춰 있다면 설치 간격과 회전 속도를 확인하세요. 큰 톱니에서 작은 톱니로 연결하면 증속할 수 있습니다.
       - ''
-      - 대야 옆 한 칸 아래에 결과를 받을 상자 같은 보관함을 두면 옆으로 배출구가 생깁니다. 배출구가 없으면 완성품도 대야 안에 남습니다. 자세한 설치는 대야의 Ponder를 보세요.
+      - 대야 옆 한 칸 아래에 상자를 놓으면 배출구가 생깁니다. 배출구가 없으면 완성품도 대야 안에 남습니다. 설치 모양은 대야의 Ponder에서 볼 수 있습니다.
       en_us:
-      - Prepare a mechanical mixer and basin. Their first job is mixing kelp and clay. This task checks the equipment; connect automatic feeding in “Mix the Harvest” below.
+      - Leave one empty block between the mixer and the basin below. Drive its cog and add kelp and clay. This recipe needs no blaze burner.
       - ''
-      - Leave one empty block between the mixer and the basin directly below it. Drive the mixer’s cog and put kelp and clay into the basin. This recipe needs no blaze burner. If the ingredients are ready but mixing does not start, check the spacing and speed; use a large cog driving a small one to increase speed if needed.
+      - If ingredients are ready but mixing does not start, check spacing and speed. A large cog driving a small one increases speed.
       - ''
-      - Put an inventory such as a chest one block to the side and one block below the basin to form an output spout. Without a spout, products stay in the basin. The basin’s Ponder shows the arrangement.
+      - A chest one block sideways and one block below the basin forms an output spout. Without it, products remain inside. The basin’s Ponder shows the arrangement.
     title:
       ko_kr: 혼합기와 대야
       en_us: Mixer and Basin
@@ -611,13 +580,13 @@ chapter:
       id: architects_palette:algal_blend
     description:
       ko_kr:
-      - 수확한 켈프와 세척한 점토를 각 공급 창고에서 혼합기로 자동 운송하세요. 처음 손으로 만들던 혼합물이 이제 두 공급선의 합류점이 됩니다.
+      - 켈프와 점토를 각 공급 창고에서 혼합기로 자동 운송하세요. 먼저 한 번 섞어 본 뒤 두 공급선을 연결합니다. 완성된 혼합물은 대야 배출구로 받아 굽는 설비로 보냅니다.
       - ''
-      - 먼저 두 재료를 한 번씩 넣어 조합을 시험한 뒤 각 공급선을 연결하세요. 한 재료만 대야를 가득 채우면 다른 재료가 들어갈 자리가 없습니다. 완성된 혼합물은 대야 배출구로 받아 굽는 설비에 보냅니다.
+      - 한 재료만 대야를 가득 채우면 다른 재료가 들어갈 자리가 없습니다. 멈췄을 때는 두 재료가 모두 도착하는지 확인하세요.
       en_us:
-      - Automatically transfer harvested kelp and washed clay from their supply stores into a mixer. The blend you first made by hand now joins two supply lines.
+      - Feed kelp and clay automatically from their supply stores. Test one batch before connecting both lines, then send finished blend from the basin spout to firing.
       - ''
-      - Test one batch with both ingredients before connecting their supply lines. If one ingredient fills the basin, the other has no room to enter. Take finished blend from the basin’s output spout to the firing setup.
+      - If one ingredient fills the basin, the other has no room. When production stops, check that both ingredients can arrive.
     tasks:
     - key: algal_blend
       type: item
@@ -650,13 +619,13 @@ chapter:
       id: architects_palette:algal_brick
     description:
       ko_kr:
-      - 혼합물을 자동으로 구워 벽돌을 회수하세요. 화로나 가열 바람 중 설비에 맞는 것을 쓰세요. 굽는 속도가 느리면 혼합기를 더 빨리 돌려도 벽돌은 늘지 않습니다.
+      - 혼합물을 자동으로 구워 벽돌을 회수하세요. 화로 위의 호퍼는 혼합물, 옆은 연료, 아래는 완성된 벽돌을 맡기면 됩니다.
       - ''
-      - 화로로 시작한다면 위쪽 호퍼는 혼합물, 옆쪽 호퍼는 연료, 아래쪽 호퍼는 완성된 벽돌을 맡깁니다. 팬을 쓰려면 용암을 통과한 바람이 혼합물에 닿게 하세요. 물을 통과한 바람은 세척용입니다.
+      - 용암을 통과한 팬 바람으로 구워도 됩니다. 굽기가 밀린다면 혼합기를 더 빨리 돌리기보다 이쪽부터 늘려 보세요.
       en_us:
-      - Cook the blend and collect the bricks automatically. Use a furnace or bulk blasting. A faster mixer cannot fix a slow oven.
+      - Fire the blend and collect bricks automatically. For a furnace, feed blend from above, fuel from the side and extract bricks below using hoppers.
       - ''
-      - For a furnace, feed blend through a hopper above, fuel through one at the side, and collect bricks with one below. For fan processing, pass the airflow through lava before it reaches the blend. Water makes washing airflow instead.
+      - Airflow through lava works too. If firing falls behind, expand it before speeding up the mixer.
     tasks:
     - key: algal_brick
       type: item
@@ -687,17 +656,13 @@ chapter:
       id: create:andesite_alloy
     description:
       ko_kr:
-      - 자동으로 혼합·가열한 벽돌에 안산암을 더해 합금을 만들고 다음 설비에 쓰세요. 예를 들어 샤프트를 만들어 프레스 조립에 사용할 수 있습니다. 지금 필요한 다른 설비를 골라도 좋습니다.
+      - 자동으로 혼합·가열한 벽돌에 안산암을 더해 합금을 만들고 다음 기계에 쓰세요. 이제 새 설비를 만들 때마다 켈프 수확부터 다시 시작하지 않아도 됩니다.
       - ''
-      - 처음 바다에서 구해 오던 재료가 이제 작업장으로 모입니다. 다음 기계를 만들 때마다 켈프 수확과 벽돌 굽기부터 다시 시작하지 않아도 됩니다. 첫 주문을 마쳤다면 잠깐 식사하고 다음 설비를 골라 보세요.
-      - ''
-      - '합금 수요가 늘 때: 손조합은 벽돌 2개와 안산암 2개로 합금 2개를, 혼합기는 각각 1개로 합금 2개를 만듭니다. 마지막 조합은 당분간 손으로 해도 되며, 혼합기를 쓰면 두 재료를 절반씩 아낍니다.'
+      - 마지막 합금 조합은 손으로 해도 됩니다. 수요가 늘면 혼합기를 써 보세요. 손조합은 벽돌·안산암 각 2개로 합금 2개를, 혼합기는 각 1개로 같은 양을 만듭니다.
       en_us:
-      - Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. For example, make shafts for a mechanical press. Choose another machine if it better suits your factory.
+      - Add andesite to automatically mixed and fired bricks, then use the alloy in your next machine. New equipment no longer starts with harvesting kelp by hand.
       - ''
-      - Materials you once fetched from the sea now arrive at the workshop. Each new machine no longer starts with harvesting kelp and firing bricks by hand. Finish the first order, take a meal break, and choose your next build.
-      - ''
-      - 'When alloy demand grows: hand crafting uses 2 bricks and 2 andesite for 2 alloy; a mixer uses 1 of each for the same 2 alloy. The final craft can remain manual for now. Mixing it halves both material inputs.'
+      - The final craft can stay manual. When demand grows, mixing uses one brick and one andesite for two alloy; hand crafting needs two of each.
     tasks:
     - key: create_andesite_alloy
       type: item
