@@ -1,7 +1,7 @@
 schema_version: 1
 chapter: create_ore_beneficiation
 entry: Enter with the actual materials and capabilities; displayed order is guidance.
-exit: Rotation branches into ore treatment and alloy supply. The left saves ore; the right feeds new machinery.
+exit: Recover more iron from your ore, or supply alloy ingredients for new machines. Connect the production line your workshop needs first.
 external_quests:
   digital_chemistry.ore_purifier: 32B6B6B50876EC90
   digital_chemistry.stock_control: 1EB7FC5B1BDD25B5
@@ -24,31 +24,31 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: make_andesite_alloy
   goal: Make your first alloy from algal brick and andesite. Shafts, casings and transport fittings will keep using it.
-  purpose: The First Alloy
+  purpose: The First Andesite Alloy
   prerequisites:
   - algal_brick
   optional: false
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: prove_rotational_power
-  goal: Bring rotation to the workbench with shafts and cogs. Meshing small and large cogs changes speed; it does not create free stress capacity.
-  purpose: Share Rotation
+  goal: Prepare shafts and cogwheels to carry rotation. This task checks the parts; try your first processing operation at the millstone below.
+  purpose: Shafts and Cogwheels
   prerequisites:
   - make_andesite_alloy
   optional: false
   proof: item observation; item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: water_power
-  goal: Place a water wheel in flowing water and check its direction. The first factory needs no night shift. An existing rotation source works too.
-  purpose: Water Power
+  goal: Prepare a water wheel. Place it against flowing water and connect its shaft. Wetting additional sides does not increase its output. An existing rotation source works too.
+  purpose: Water Wheel
   prerequisites:
   - make_andesite_alloy
   optional: true
   proof: item observation
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mill_raw_ore
-  goal: Process raw iron in a millstone or crushing wheels. Crushed ore is not metal yet; airflow through water takes the next shift.
-  purpose: Rock into Grit
+  goal: 'Process raw iron in a millstone or crushing wheels. A single millstone is enough to start: mesh a cogwheel with its side to supply rotation, insert raw iron at the top, then right-click to retrieve the result.'
+  purpose: First Milling
   prerequisites:
   - prove_rotational_power
   optional: false
@@ -56,7 +56,7 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: build_encased_fan
   goal: Make a propeller from four iron sheets and andesite alloy, then assemble the fan with a casing and shaft. Hammered sheets are fine.
-  purpose: Air at Work
+  purpose: A Fan for Washing
   prerequisites:
   - make_andesite_alloy
   optional: false
@@ -64,7 +64,7 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: wash_crushed_ore
   goal: Wash crushed iron in airflow through water. It gives one dust, with a one-in-three chance of another. Yield scattered on the floor is not a shipment.
-  purpose: Wash the Grit
+  purpose: Wash Crushed Iron
   prerequisites:
   - mill_raw_ore
   - build_encased_fan
@@ -72,12 +72,12 @@ quests:
   proof: 'item observation; Confirm: wash crushed iron and recover its dust'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: funnel
-  goal: Use andesite funnels to move products into storage. Connect the crusher inlet and washing outlet so items reach their next job before despawning.
-  purpose: Into Storage
+  goal: Connect transport so the products of crushing and washing reach storage. An andesite funnel is one option; hoppers or other transport devices can do the job too.
+  purpose: Feed and Collect
   prerequisites:
   - make_andesite_alloy
   optional: true
-  proof: 'item observation; Confirm: automatically carry the ore line products into storage'
+  proof: 'Optional item observation; Confirm: automatically carry the ore line products into storage'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: return_to_foundry
   goal: Feed a batch through crushing, washing and collection without a hand hammer. Cast the collected dust in your existing foundry, then check this task. Replacing molds and casting are still your job.
@@ -106,7 +106,7 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: kelp_automation
   goal: Build a system that leaves the kelp base in place and automatically harvests and collects the growth above it. Check that regrown kelp reaches the blend supply store without hand harvesting or carrying.
-  purpose: One Dive Enough
+  purpose: One Dive Is Enough
   prerequisites: []
   optional: true
   proof: 'item observation; Confirm: automatically harvest and collect regrown kelp into the supply store'
@@ -120,8 +120,8 @@ quests:
   proof: 'item observation; Confirm: automatically wash stored sand and collect the clay'
   reward_role: The completed capability or chosen equipment is the reward.
 - key: mixer
-  goal: Prepare a mechanical mixer and basin. First, use them to mix automatically supplied kelp and clay. Once the bricks are fired, a mixer can also take over the final alloy recipe.
-  purpose: Put the Basin to Work
+  goal: Prepare a mechanical mixer and basin. Their first job is mixing kelp and clay. This task checks the equipment; connect automatic feeding in “Mix the Harvest” below.
+  purpose: Mixer and Basin
   prerequisites:
   - make_andesite_alloy
   optional: true

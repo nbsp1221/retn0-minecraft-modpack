@@ -219,6 +219,7 @@
 						count: 1
 					}
 					count: 1L
+					optional_task: true
 				}
 				{
 					id: "1A3DC6CA1FB6C078"
@@ -527,32 +528,6 @@
 			y: 9.0d
 			shape: "circle"
 			size: 0.8d
-		}
-	]
-	images: [
-		{
-			x: -4.0d
-			y: -0.4d
-			width: 6.0d
-			height: 0.5d
-			rotation: 0.0d
-			id: "32CC290A1D7623C4"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
-		}
-		{
-			x: 5.5d
-			y: -0.4d
-			width: 6.0d
-			height: 0.5d
-			rotation: 0.0d
-			id: "24BD9F2D6F3E8FA2"
-			image: "ftbquests:textures/gui/alert.png"
-			alpha: 0
-			text_on_image: true
-			text_shadow: true
 		}
 	]
 }
