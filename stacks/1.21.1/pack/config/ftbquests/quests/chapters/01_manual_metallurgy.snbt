@@ -10,11 +10,11 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -4.2d
-			y: -2.1d
+			x: -6.0d
+			y: -4.8d
 			id: "3092967BE621CDB3"
 			shape: "square"
-			size: 1.0d
+			size: 1.4d
 			icon: {
 				id: "create:fluid_pipe"
 			}
@@ -30,11 +30,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.2d
-			y: 0.0d
+			x: -6.0d
+			y: -2.4d
 			id: "2AF455C0A75DE36F"
 			shape: "square"
-			size: 1.0d
+			size: 1.4d
 			icon: {
 				id: "productivemetalworks:fire_clay"
 			}
@@ -50,8 +50,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -2.1d
-			y: 0.0d
+			x: -3.6d
+			y: -2.4d
 			id: "67E8F18672FDB133"
 			shape: "square"
 			size: 1.0d
@@ -71,11 +71,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -4.2d
-			y: -4.2d
+			x: -3.6d
+			y: -4.8d
 			id: "598C66D81B581B6A"
 			shape: "circle"
-			size: 0.8d
+			size: 0.7d
 			icon: {
 				id: "create:mechanical_pump"
 			}
@@ -113,8 +113,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: -2.1d
+			x: -1.2d
+			y: -2.4d
 			id: "5C8D9A26BD83EBB3"
 			shape: "square"
 			size: 1.0d
@@ -148,8 +148,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
-			y: 2.1d
+			x: -1.2d
+			y: 2.8d
 			id: "275D67ABBD334FBE"
 			shape: "square"
 			size: 1.0d
@@ -189,13 +189,13 @@
 			rewards: [ ]
 		}
 		{
-			x: 0.0d
+			x: -1.2d
 			y: 0.0d
 			id: "33704A674874454D"
 			shape: "square"
 			size: 1.0d
 			icon: {
-				id: "productivemetalworks:black_foundry_tank"
+				id: "ceramicbucket:ceramic_bucket"
 			}
 			dependencies: ["67E8F18672FDB133"]
 			tasks: [
@@ -225,11 +225,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.1d
-			y: -2.1d
+			x: 1.2d
+			y: 0.0d
 			id: "6F58464F9B0A4C6D"
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.9d
 			icon: {
 				id: "productivemetalworks:black_foundry_controller"
 			}
@@ -244,8 +244,8 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.1d
-			y: 2.1d
+			x: 1.2d
+			y: 2.8d
 			id: "7BFC14E2147A0A25"
 			shape: "square"
 			size: 1.0d
@@ -292,7 +292,7 @@
 			}]
 		}
 		{
-			x: 6.3d
+			x: 7.2d
 			y: 0.0d
 			id: "471E8EED1A662F11"
 			shape: "hexagon"
@@ -313,11 +313,11 @@
 			rewards: [ ]
 		}
 		{
-			x: 2.1d
-			y: 0.0d
+			x: -0.6d
+			y: 1.4d
 			id: "515FFEF6EB2E04DE"
 			shape: "circle"
-			size: 0.8d
+			size: 0.7d
 			icon: {
 				id: "alltheores:bronze_ingot"
 			}

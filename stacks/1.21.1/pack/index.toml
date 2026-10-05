@@ -46,7 +46,7 @@ hash = "59a7227d6cc5dd895061634c86da04359cb02c1e55bbe81ac634c9a591cc3605"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
-hash = "e98b8642dc7069830ef69849a03e38af973fa193a107acb6cbef79322657566b"
+hash = "d00e7f586bf7aadc8e7fb25be6026b839842fad1b48ef3a74e6660e23104c609"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"

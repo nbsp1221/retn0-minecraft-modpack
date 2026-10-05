@@ -30,8 +30,8 @@ chapter:
     icon:
       id: create:fluid_pipe
     position:
-    - -4.2
-    - -2.1
+    - -6.0
+    - -4.8
     dependencies: []
     tasks:
     - key: pipe
@@ -43,7 +43,7 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1
+    size: 1.4
   - key: fire_clay
     tasks:
     - key: productivemetalworks_fire_clay
@@ -62,19 +62,19 @@ chapter:
       ko_kr: 내화 점토
       en_us: Fire Clay
     position:
-    - -4.2
-    - 0.0
+    - -6.0
+    - -2.4
     id: 2AF455C0A75DE36F
     dependencies: []
     shape: square
-    size: 1
+    size: 1.4
     icon:
       id: productivemetalworks:fire_clay
     rewards: []
   - key: fire_refractory_bricks
     position:
-    - -2.1
-    - 0.0
+    - -3.6
+    - -2.4
     icon:
       id: productivemetalworks:black_fire_bricks
     title:
@@ -97,7 +97,7 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1
+    size: 1.0
     id: 67E8F18672FDB133
   - key: hand_pump
     title:
@@ -115,8 +115,8 @@ chapter:
     icon:
       id: create:mechanical_pump
     position:
-    - -4.2
-    - -4.2
+    - -3.6
+    - -4.8
     dependencies:
     - quest: copper_workshop
     tasks:
@@ -143,7 +143,7 @@ chapter:
         count: 1
     rewards: []
     shape: circle
-    size: 0.8
+    size: 0.7
     optional: true
   - key: assemble_foundry
     tasks:
@@ -171,8 +171,8 @@ chapter:
     icon:
       id: productivemetalworks:black_foundry_controller
     position:
-    - 0.0
-    - -2.1
+    - -1.2
+    - -2.4
     title:
       ko_kr: 제련소 부품
       en_us: Foundry Fittings
@@ -180,7 +180,7 @@ chapter:
     - quest: fire_refractory_bricks
     - quest: copper_workshop
     shape: square
-    size: 1
+    size: 1.0
     rewards: []
   - key: casting_front
     tasks:
@@ -213,8 +213,8 @@ chapter:
     icon:
       id: productivemetalworks:black_foundry_drain
     position:
-    - 0.0
-    - 2.1
+    - -1.2
+    - 2.8
     title:
       ko_kr: 출탕 작업대
       en_us: Pouring Station
@@ -222,7 +222,7 @@ chapter:
     dependencies:
     - quest: fire_refractory_bricks
     shape: square
-    size: 1
+    size: 1.0
     rewards: []
   - key: first_fuel
     title:
@@ -238,9 +238,9 @@ chapter:
       - ''
       - Place the fuel tank in your workshop and right-click it with the filled bucket. The empty bucket remains for another trip.
     icon:
-      id: productivemetalworks:black_foundry_tank
+      id: ceramicbucket:ceramic_bucket
     position:
-    - 0.0
+    - -1.2
     - 0.0
     dependencies:
     - quest: fire_refractory_bricks
@@ -266,13 +266,13 @@ chapter:
         en_us: Pour lava into the workshop’s fuel tank
     rewards: []
     shape: square
-    size: 1
+    size: 1.0
   - key: operate_first_foundry
     position:
-    - 2.1
-    - -2.1
+    - 1.2
+    - 0.0
     shape: hexagon
-    size: 1.25
+    size: 1.9
     icon:
       id: productivemetalworks:black_foundry_controller
     title:
@@ -300,8 +300,8 @@ chapter:
     id: 6F58464F9B0A4C6D
   - key: stamp_consumable_mold
     position:
-    - 2.1
-    - 2.1
+    - 1.2
+    - 2.8
     icon:
       id: kubejs:ingot_fire_clay_mold
     title:
@@ -326,7 +326,7 @@ chapter:
         en_us: 'Confirm: prepare an ingot mold in the casting table'
     rewards: []
     shape: square
-    size: 1
+    size: 1.0
   - key: cast_create_entry_iron
     position:
     - 4.2
@@ -379,7 +379,7 @@ chapter:
     icon:
       id: minecraft:iron_block
     position:
-    - 6.3
+    - 7.2
     - 0.0
     dependencies:
     - quest: cast_create_entry_iron
@@ -396,8 +396,8 @@ chapter:
     size: 1.25
   - key: cast_first_bronze
     position:
-    - 2.1
-    - 0.0
+    - -0.6
+    - 1.4
     icon:
       id: alltheores:bronze_ingot
     title:
@@ -421,7 +421,7 @@ chapter:
           count: 1
     rewards: []
     shape: circle
-    size: 0.8
+    size: 0.7
     optional: true
   images: []
   quest_links: []
