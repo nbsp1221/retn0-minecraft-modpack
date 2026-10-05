@@ -1,22 +1,22 @@
 schema_version: 1
 chapter: manual_metallurgy
 entry: Furnace copper, tin and lead can supply construction; iron minerals need the foundry.
-exit: Commission a resupplied manual foundry, cast iron for the next press and optionally bronze; inventory tasks do not prove provenance.
+exit: Commission a casting-ready manual workshop, cast first iron and supply fan iron sheets using any valid tool; optionally alloy bronze.
 external_quests: {}
 quests:
 - key: copper_workshop
-  reward_role: Capability gained; no progression skip.
-  goal: Smelt copper in a furnace, then use a copper ore hammer to turn ingots into plates. Craft fluid pipes for the heating coil and pump. The hammer takes durability damage and can be reused.
+  goal: Smelt copper in a furnace, then hammer it into plates with a copper ore hammer. Craft fluid pipes for the foundry’s heating coil. The hammer wears down but can be reused.
+  purpose: Introduce iron-free copper working for shared fluid components.
   prerequisites: []
   optional: false
-  purpose: Introduce iron-free copper working for shared fluid components.
-  proof: Pipe inventory proves a usable product; hammering remains the guided bootstrap route, not an enforced provenance.
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
 - key: fire_clay
-  goal: Copper, tin and lead can be smelted in a furnace, but iron minerals need a foundry. Begin by mixing clay and sand into fire clay.
+  goal: Copper, tin and lead can be smelted in a furnace; iron minerals need a foundry. Mix clay and sand into fire clay for both the walls and a lava-carrying bucket.
   purpose: Fire Clay
   prerequisites: []
   optional: false
-  proof: item observation
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: fire_refractory_bricks
   goal: Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings.
@@ -24,49 +24,40 @@ quests:
   prerequisites:
   - fire_clay
   optional: false
-  proof: item observation
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
-- key: hand_pump
-  reward_role: Capability gained; no progression skip.
-  goal: For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava.
+- key: refractory_vessel
+  goal: Shape fire clay into a bucket and fire it in a furnace. It remains reusable after carrying lava.
+  purpose: Fire a Bucket
   prerequisites:
-  - copper_workshop
-  optional: true
-  purpose: Offer optional repeat supply and preserved-content tank transport; not a first-fuel prerequisite.
-  proof: Observe pump, crank and drive cog; flow operation is guided rather than automatically detected.
-- key: assemble_foundry
-  goal: The controller goes in a wall; liquid heating coils form the inner floor. Keep some refractory bricks for the walls as well as the fittings.
-  purpose: Build the Foundry
+  - fire_clay
+  optional: false
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
+- key: foundry_equipment
+  goal: The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings.
+  purpose: Prepare controller, coil and tank for the casting workshop.
   prerequisites:
   - fire_refractory_bricks
   - copper_workshop
   optional: false
-  proof: Observe controller and coil; fuel tank is tracked with fuel supply and formation is confirmed at first melt.
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
+- key: first_lava
+  goal: Right-click an underground lava source with the bucket. Flowing lava cannot be scooped. Bring the filled bucket back to your workshop.
+  purpose: Collect Lava
+  prerequisites:
+  - refractory_vessel
+  optional: false
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
 - key: casting_front
   goal: Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
   purpose: Pouring Station
   prerequisites:
   - fire_refractory_bricks
   optional: false
-  proof: item observation; item observation; item observation
-  reward_role: The completed capability or chosen equipment is the reward.
-- key: first_fuel
-  reward_role: Capability gained; no progression skip.
-  goal: Shape fire clay into a bucket and fire it in a furnace. Right-click an underground lava source with the finished bucket to collect it. Flowing lava cannot be scooped.
-  prerequisites:
-  - fire_refractory_bricks
-  optional: false
-  purpose: Teach refractory vessel production and source-lava transport without rotation infrastructure.
-  proof: Observe vessel and tank inventory; player-confirm actual tank filling. Inventory is a proxy, not fluid-content or casting provenance proof.
-- key: operate_first_foundry
-  goal: Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty.
-  purpose: The First Melt
-  prerequisites:
-  - assemble_foundry
-  - first_fuel
-  optional: false
-  proof: 'Confirm: recognize the structure, supply fuel and melt feedstock'
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: stamp_consumable_mold
   goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold.
@@ -74,31 +65,39 @@ quests:
   prerequisites:
   - casting_front
   optional: false
-  proof: Confirm the stamped mold in the casting table; stamping does not put the mold in player inventory.
+  proof: Player confirmation of observed physical interaction; not automatic operation detection.
   reward_role: The completed capability or chosen equipment is the reward.
+- key: commission_workshop
+  goal: Build a hollow structure at least 3×3×2. Use coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be empty. Arrange the prepared casting table and mold for pouring.
+  purpose: Commission the Foundry
+  prerequisites:
+  - foundry_equipment
+  - first_lava
+  - stamp_consumable_mold
+  optional: false
+  proof: Player confirmation of observed physical interaction; not automatic operation detection.
+  reward_role: Capability gained; no progression skip.
 - key: cast_create_entry_iron
   goal: Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more.
   purpose: Cast Your First Iron
   prerequisites:
-  - operate_first_foundry
-  - stamp_consumable_mold
+  - commission_workshop
   optional: false
-  proof: item observation
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Modest workshop furnishing or food; no progression skip.
-- key: iron_for_press
-  reward_role: Capability gained; no progression skip.
-  goal: You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running.
+- key: fan_plate_order
+  goal: Make iron sheets for the next workshop’s washing fan. An IE hammer turns one ingot into one sheet; crafting the hammer needs two extra iron. Your ore hammer also works, but uses two ingots per sheet.
+  purpose: Sheets for Ore Washing
   prerequisites:
   - cast_create_entry_iron
   optional: false
-  purpose: Apply repeat casting to a real next-machine order rather than arbitrary bulk delivery.
-  proof: Observe nine iron ingots for the exact press iron-block recipe; inventory does not prove production provenance or a completed press.
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
 - key: cast_first_bronze
   goal: 'Melt three copper ingots and one tin ingot in the same foundry. Feed them one at a time in the smallest size. This makes 360 mB of molten bronze: four ingots, with a fresh mold for each cast.'
   purpose: 'First Alloy: Bronze'
   prerequisites:
-  - operate_first_foundry
-  - stamp_consumable_mold
+  - commission_workshop
   optional: true
-  proof: item observation
+  proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.

@@ -429,7 +429,7 @@
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
 	chapter.7D3E53A770C86214.title: "01. The Foundry"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Start a foundry with copper tools and refractory materials, then cast iron for your next machine. The same workshop can also make bronze."]
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Start with copper working and refractory materials, then commission a casting workshop. Cast your first iron and supply the next ore-washing line."]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
 	quest.06FD270BFA730BFB.title: "Hammer and Dust"
@@ -1512,8 +1512,8 @@
 	task.657ACBB62E227B3E.title: "Confirm: cast a part for the chosen vehicle in the IR casting facility"
 	quest.102E1C049855B09E.title: "Roll the Rail Stock"
 	quest.102E1C049855B09E.quest_desc: ["Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project."]
-	quest.2AF455C0A75DE36F.title: "Fire Clay"
-	quest.2AF455C0A75DE36F.quest_desc: ["Copper, tin and lead can be smelted in a furnace, but iron minerals need a foundry. Begin by mixing clay and sand into fire clay."]
+	quest.2AF455C0A75DE36F.title: "Refractory Materials"
+	quest.2AF455C0A75DE36F.quest_desc: ["Copper, tin and lead can be smelted in a furnace; iron minerals need a foundry. Mix clay and sand into fire clay for both the walls and a lava-carrying bucket."]
 	quest.6F58464F9B0A4C6D.title: "The First Melt"
 	quest.6F58464F9B0A4C6D.quest_desc: [
 		"Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty."
@@ -1748,16 +1748,16 @@
 	reward.680E008D5E5B8B56.title: "A meal after the first order"
 	chapter_group.2000000000000003.title: "Factory Operations"
 	task.120F06A8527AF36A.title: "Optional tool: Andesite Funnel"
-	quest.5C8D9A26BD83EBB3.title: "Foundry Fittings"
-	quest.5C8D9A26BD83EBB3.quest_desc: ["The controller goes in a wall; liquid heating coils form the inner floor. Keep some refractory bricks for the walls as well as the fittings."]
-	task.3C8DF2B39B24CB40.title: "Confirm: prepare an ingot mold in the casting table"
-	quest.3092967BE621CDB3.title: "Copper Plates and Pipes"
-	quest.3092967BE621CDB3.quest_desc: ["Smelt copper in a furnace, then use a copper ore hammer to turn ingots into plates. Craft fluid pipes for the heating coil and pump. The hammer takes durability damage and can be reused."]
+	quest.5C8D9A26BD83EBB3.title: "Foundry Equipment"
+	quest.5C8D9A26BD83EBB3.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
+	task.3C8DF2B39B24CB40.title: "Stamp an ingot mold in the casting table"
+	quest.3092967BE621CDB3.title: "Copper Working"
+	quest.3092967BE621CDB3.quest_desc: ["Smelt copper in a furnace, then hammer it into plates with a copper ore hammer. Craft fluid pipes for the foundry’s heating coil. The hammer wears down but can be reused."]
 	quest.598C66D81B581B6A.title: "Pump the Supply"
 	quest.598C66D81B581B6A.quest_desc: [
 		"For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava."
 		""
-		"Bake a clay-and-kelp algal blend and combine it with andesite for an iron-free alloy. Make cogwheels and a crank, mesh a small cogwheel beside the pump, then attach the crank to its axle."
+		"Use the alloy to make cogwheels and a crank. Mesh a small cogwheel beside the pump, then attach the crank to its axle."
 	]
 	quest.33704A674874454D.title: "Lava Supply"
 	quest.33704A674874454D.quest_desc: [
@@ -1768,4 +1768,22 @@
 	task.21EC82D520F6BB5D.title: "Pour lava into the workshop’s fuel tank"
 	quest.471E8EED1A662F11.title: "Iron for a Press"
 	quest.471E8EED1A662F11.quest_desc: ["You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running."]
+	quest.06F569FBECC830B1.title: "Fire a Bucket"
+	quest.06F569FBECC830B1.quest_desc: ["Shape fire clay into a bucket and fire it in a furnace. It remains reusable after carrying lava."]
+	quest.1D67A0CD670BA288.title: "Collect Lava"
+	quest.1D67A0CD670BA288.quest_desc: ["Right-click an underground lava source with the bucket. Flowing lava cannot be scooped. Bring the filled bucket back to your workshop."]
+	quest.0FE472A168E48161.title: "Commission the Foundry"
+	quest.0FE472A168E48161.quest_desc: [
+		"Build a hollow structure at least 3×3×2. Use coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be empty. Arrange the prepared casting table and mold for pouring."
+		""
+		"Right-click the fuel tank with the lava bucket to fill it. Once the controller recognizes the structure and fuel, insert feedstock for your first melt. The smallest size processes one item at a time. If it does not form, hover over the controller item and hold W for its structure guide."
+	]
+	task.4171D3014FD17177.title: "Prepare the mold and melt feedstock in the foundry"
+	quest.1051A3B8B5CB4CD2.title: "Iron for Ore Washing"
+	quest.1051A3B8B5CB4CD2.quest_desc: ["The next workshop uses a fan to wash crushed ore. Cast iron for four sheets and a new IE hammer, replacing the mold between pours. Hammering raw ore into dust saves ore."]
+	quest.2FC65B10EDCAE050.title: "Sheets for Ore Washing"
+	quest.2FC65B10EDCAE050.quest_desc: ["Make iron sheets for the next workshop’s washing fan. An IE hammer turns one ingot into one sheet; crafting the hammer needs two extra iron. Your ore hammer also works, but uses two ingots per sheet."]
+	task.012DBC78EC34265A.title: "Iron Sheets for the Fan"
+	quest.43A827EB1BBCF6EF.title: "Foundry Equipment"
+	quest.43A827EB1BBCF6EF.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
 }

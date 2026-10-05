@@ -172,8 +172,10 @@ entry_costs:
     cost: 철 블록 1 = 철 9
   - facility: 밀폐형 선풍기의 프로펠러
     cost: 철 판 4 = 철 4
-  - facility: 최소 Create 진입 철
-    cost: "13"
+  - facility: 첫 세척 선풍기용 철 (새 IE 망치 포함)
+    cost: 철 6 = 재사용 IE 망치 2 + 철판 4
+  - facility: 첫 세척 선풍기용 철 (기존 ATO 망치 사용)
+    cost: 철 8 = 철판 4 (판당 주괴 2)
 
 alloy_boundaries:
   - id: brass

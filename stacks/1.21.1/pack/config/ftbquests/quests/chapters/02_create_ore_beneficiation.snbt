@@ -239,7 +239,7 @@
 			}
 			dependencies: [
 				"2EA855BA722DCA65"
-				"6F58464F9B0A4C6D"
+				"0FE472A168E48161"
 			]
 			tasks: [
 				{
@@ -510,6 +510,51 @@
 				}
 				count: 6
 			}]
+		}
+		{
+			x: 2.5d
+			y: -5.0d
+			id: "598C66D81B581B6A"
+			shape: "circle"
+			size: 0.8d
+			icon: {
+				id: "create:mechanical_pump"
+			}
+			optional: true
+			dependencies: [
+				"0B924538B4A521C4"
+				"3092967BE621CDB3"
+			]
+			tasks: [
+				{
+					id: "4ED9863AC7739284"
+					type: "item"
+					item: {
+						id: "create:mechanical_pump"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4A2F635592301D84"
+					type: "item"
+					item: {
+						id: "create:hand_crank"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "09791CF51BD7E261"
+					type: "item"
+					item: {
+						id: "create:cogwheel"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
 		}
 	]
 	quest_links: [

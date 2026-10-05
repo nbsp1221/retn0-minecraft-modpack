@@ -10,11 +10,11 @@
 	default_hide_dependency_lines: false
 	quests: [
 		{
-			x: -6.0d
-			y: -4.8d
+			x: -2.4d
+			y: -4.0d
 			id: "3092967BE621CDB3"
 			shape: "square"
-			size: 1.4d
+			size: 1.5d
 			icon: {
 				id: "create:fluid_pipe"
 			}
@@ -30,11 +30,11 @@
 			rewards: [ ]
 		}
 		{
-			x: -6.0d
-			y: -2.4d
+			x: 0.0d
+			y: -4.0d
 			id: "2AF455C0A75DE36F"
 			shape: "square"
-			size: 1.4d
+			size: 1.5d
 			icon: {
 				id: "productivemetalworks:fire_clay"
 			}
@@ -50,8 +50,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.6d
-			y: -2.4d
+			x: 0.0d
+			y: -2.0d
 			id: "67E8F18672FDB133"
 			shape: "square"
 			size: 1.0d
@@ -71,51 +71,30 @@
 			rewards: [ ]
 		}
 		{
-			x: -3.6d
-			y: -4.8d
-			id: "598C66D81B581B6A"
-			shape: "circle"
-			size: 0.7d
+			x: 2.4d
+			y: -2.0d
+			id: "06F569FBECC830B1"
+			shape: "square"
+			size: 1.0d
 			icon: {
-				id: "create:mechanical_pump"
+				id: "ceramicbucket:ceramic_bucket"
 			}
-			optional: true
-			dependencies: ["3092967BE621CDB3"]
-			tasks: [
-				{
-					id: "4ED9863AC7739284"
-					type: "item"
-					item: {
-						id: "create:mechanical_pump"
-						count: 1
-					}
-					count: 1L
+			dependencies: ["2AF455C0A75DE36F"]
+			tasks: [{
+				id: "19F496788ECE46C0"
+				type: "item"
+				item: {
+					id: "ceramicbucket:ceramic_bucket"
+					count: 1
 				}
-				{
-					id: "4A2F635592301D84"
-					type: "item"
-					item: {
-						id: "create:hand_crank"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "09791CF51BD7E261"
-					type: "item"
-					item: {
-						id: "create:cogwheel"
-						count: 1
-					}
-					count: 1L
-				}
-			]
+				count: 1L
+			}]
 			rewards: [ ]
 		}
 		{
-			x: -1.2d
-			y: -2.4d
-			id: "5C8D9A26BD83EBB3"
+			x: -2.4d
+			y: 0.0d
+			id: "43A827EB1BBCF6EF"
 			shape: "square"
 			size: 1.0d
 			icon: {
@@ -144,12 +123,55 @@
 					}
 					count: 1L
 				}
+				{
+					id: "0D63CB63FAB50CAE"
+					type: "item"
+					item: {
+						id: "productivemetalworks:black_foundry_tank"
+						count: 1
+					}
+					count: 1L
+				}
 			]
 			rewards: [ ]
 		}
 		{
-			x: -1.2d
-			y: 2.8d
+			x: 2.4d
+			y: 0.0d
+			id: "1D67A0CD670BA288"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ceramicbucket:ceramic_bucket"
+				components: {
+					"bucketlib:fluid": {
+						amount: 1000
+						id: "minecraft:lava"
+					}
+				}
+			}
+			dependencies: ["06F569FBECC830B1"]
+			tasks: [{
+				id: "564DA1D687F10B7C"
+				type: "item"
+				item: {
+					id: "ceramicbucket:ceramic_bucket"
+					count: 1
+					components: {
+						"bucketlib:fluid": {
+							amount: 1000
+							id: "minecraft:lava"
+						}
+					}
+				}
+				count: 1L
+				match_components: "strict"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.0d
 			id: "275D67ABBD334FBE"
 			shape: "square"
 			size: 1.0d
@@ -189,63 +211,8 @@
 			rewards: [ ]
 		}
 		{
-			x: -1.2d
-			y: 0.0d
-			id: "33704A674874454D"
-			shape: "square"
-			size: 1.0d
-			icon: {
-				id: "ceramicbucket:ceramic_bucket"
-			}
-			dependencies: ["67E8F18672FDB133"]
-			tasks: [
-				{
-					id: "7D40E6555896CB59"
-					type: "item"
-					item: {
-						id: "ceramicbucket:ceramic_bucket"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "521785040F907275"
-					type: "item"
-					item: {
-						id: "productivemetalworks:black_foundry_tank"
-						count: 1
-					}
-					count: 1L
-				}
-				{
-					id: "21EC82D520F6BB5D"
-					type: "checkmark"
-				}
-			]
-			rewards: [ ]
-		}
-		{
-			x: 1.2d
-			y: 0.0d
-			id: "6F58464F9B0A4C6D"
-			shape: "hexagon"
-			size: 1.9d
-			icon: {
-				id: "productivemetalworks:black_foundry_controller"
-			}
-			dependencies: [
-				"5C8D9A26BD83EBB3"
-				"33704A674874454D"
-			]
-			tasks: [{
-				id: "1EF607B0FC3A3496"
-				type: "checkmark"
-			}]
-			rewards: [ ]
-		}
-		{
-			x: 1.2d
-			y: 2.8d
+			x: 0.0d
+			y: 2.0d
 			id: "7BFC14E2147A0A25"
 			shape: "square"
 			size: 1.0d
@@ -260,18 +227,35 @@
 			rewards: [ ]
 		}
 		{
-			x: 4.2d
-			y: 0.0d
+			x: 0.0d
+			y: 4.0d
+			id: "0FE472A168E48161"
+			shape: "hexagon"
+			size: 2.0d
+			icon: {
+				id: "productivemetalworks:black_foundry_controller"
+			}
+			dependencies: [
+				"43A827EB1BBCF6EF"
+				"1D67A0CD670BA288"
+				"7BFC14E2147A0A25"
+			]
+			tasks: [{
+				id: "4171D3014FD17177"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 6.0d
 			id: "2C927013590BC9B4"
 			shape: "hexagon"
-			size: 1.15d
+			size: 1.2d
 			icon: {
 				id: "minecraft:iron_ingot"
 			}
-			dependencies: [
-				"6F58464F9B0A4C6D"
-				"7BFC14E2147A0A25"
-			]
+			dependencies: ["0FE472A168E48161"]
 			tasks: [{
 				id: "3EC9E0126ED8BAA0"
 				type: "item"
@@ -292,40 +276,37 @@
 			}]
 		}
 		{
-			x: 7.2d
-			y: 0.0d
-			id: "471E8EED1A662F11"
+			x: 0.0d
+			y: 8.0d
+			id: "2FC65B10EDCAE050"
 			shape: "hexagon"
-			size: 1.25d
+			size: 1.6d
 			icon: {
-				id: "minecraft:iron_block"
+				id: "alltheores:iron_plate"
 			}
 			dependencies: ["2C927013590BC9B4"]
 			tasks: [{
-				id: "1C4C4A8538D5C990"
+				id: "012DBC78EC34265A"
 				type: "item"
 				item: {
-					id: "minecraft:iron_ingot"
+					id: "alltheores:iron_plate"
 					count: 1
 				}
-				count: 9L
+				count: 4L
 			}]
 			rewards: [ ]
 		}
 		{
-			x: -0.6d
-			y: 1.4d
+			x: 2.4d
+			y: 6.0d
 			id: "515FFEF6EB2E04DE"
 			shape: "circle"
-			size: 0.7d
+			size: 0.8d
 			icon: {
 				id: "alltheores:bronze_ingot"
 			}
 			optional: true
-			dependencies: [
-				"6F58464F9B0A4C6D"
-				"7BFC14E2147A0A25"
-			]
+			dependencies: ["0FE472A168E48161"]
 			tasks: [{
 				id: "6844E61209F029AF"
 				type: "item"

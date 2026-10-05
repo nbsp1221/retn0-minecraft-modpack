@@ -367,7 +367,7 @@ chapter:
     size: 2.0
     dependencies:
     - quest: wash_crushed_ore
-    - quest: manual_metallurgy.operate_first_foundry
+    - quest: manual_metallurgy.commission_workshop
     rewards:
     - key: workshop_reward
       type: item
@@ -696,6 +696,57 @@ chapter:
     subtitle:
       ko_kr: 자동으로 준비한 재료를 다음 기계로
       en_us: Turn automatically prepared materials into the next machine
+  - key: hand_pump
+    title:
+      ko_kr: 반복 공급을 펌프로
+      en_us: Pump the Supply
+    description:
+      ko_kr:
+      - 용암을 여러 번 운반한다면 관·펌프·탱크를 연결해 보세요. 손잡이를 우클릭해 돌리고, 흐름이 반대면 웅크린 채 우클릭하세요. 채운 탱크는 곡괭이로 회수해 옮겨도 용암이 남습니다.
+      - ''
+      - 합금으로 톱니바퀴와 손잡이를 만들고, 펌프 옆에 작은 톱니바퀴를 맞물려 그 축에 손잡이를 붙이세요.
+      en_us:
+      - For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava.
+      - ''
+      - Use the alloy to make cogwheels and a crank. Mesh a small cogwheel beside the pump, then attach the crank to its axle.
+    icon:
+      id: create:mechanical_pump
+    position:
+    - 2.5
+    - -5
+    dependencies:
+    - quest: make_andesite_alloy
+    - quest: manual_metallurgy.copper_workshop
+    tasks:
+    - key: pump
+      type: item
+      fields:
+        item:
+          id: create:mechanical_pump
+          count: 1
+        count: 1
+      id: 4ED9863AC7739284
+    - key: crank
+      type: item
+      fields:
+        item:
+          id: create:hand_crank
+          count: 1
+        count: 1
+      id: 4A2F635592301D84
+    - key: drive_cog
+      type: item
+      fields:
+        item:
+          id: create:cogwheel
+          count: 1
+        count: 1
+      id: 09791CF51BD7E261
+    rewards: []
+    shape: circle
+    size: 0.8
+    optional: true
+    id: 598C66D81B581B6A
   images: []
   quest_links:
   - key: stock_control_help
@@ -715,4 +766,5 @@ chapter:
 external_quests:
   digital_chemistry.ore_purifier: 32B6B6B50876EC90
   digital_chemistry.stock_control: 1EB7FC5B1BDD25B5
-  manual_metallurgy.operate_first_foundry: 6F58464F9B0A4C6D
+  manual_metallurgy.commission_workshop: 0FE472A168E48161
+  manual_metallurgy.copper_workshop: 3092967BE621CDB3

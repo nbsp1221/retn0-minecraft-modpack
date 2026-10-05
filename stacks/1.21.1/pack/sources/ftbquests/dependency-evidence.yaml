@@ -117,7 +117,7 @@ dependencies:
     make_andesite_alloy: Andesite funnels consume alloy.
   create_ore_beneficiation.return_to_foundry:
     wash_crushed_ore: Washed dust feeds the casting line.
-    manual_metallurgy.operate_first_foundry: The established foundry turns dust into ingots.
+    manual_metallurgy.commission_workshop: The established foundry turns dust into ingots.
   create_ore_beneficiation.improve_crushing_throughput:
     mill_raw_ore: Optional capacity investment in the crushing operation, not a permit for another process.
   create_ore_beneficiation.build_mechanical_press:
@@ -290,17 +290,12 @@ dependencies:
     fire_clay: Black fire bricks use fired fire clay.
   manual_metallurgy.casting_front:
     fire_refractory_bricks: Drain and casting fittings consume refractory material.
-  manual_metallurgy.operate_first_foundry:
-    assemble_foundry: Recognized structure uses the controller and heating coil.
-    first_fuel: Melting requires fuel available in the foundry tank.
   manual_metallurgy.stamp_consumable_mold:
     casting_front: The approved mold is stamped on the casting table.
   manual_metallurgy.cast_create_entry_iron:
-    operate_first_foundry: Iron casting needs a working melt.
-    stamp_consumable_mold: Casting an ingot consumes the stamped mold.
+    commission_workshop: Casting iron requires the commissioned melt and prepared disposable mold.
   manual_metallurgy.cast_first_bronze:
-    operate_first_foundry: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
-    stamp_consumable_mold: Bronze must be melted/alloyed in the working foundry and poured into the consumable mold.
+    commission_workshop: The same casting-ready capability allows alloying and casting before any iron goal.
   planetary_logistics.moon:
     space_expedition.rocket: The rocket provides travel; the Moon is not an itinerary gate.
   planetary_logistics.mars:
@@ -427,13 +422,20 @@ dependencies:
   digital_chemistry.ore_purifier:
     enrichment_machine: The purification chamber recipe consumes an enrichment chamber.
     advanced_circuit: The purification chamber recipe consumes two advanced circuits.
-  manual_metallurgy.assemble_foundry:
+  manual_metallurgy.copper_workshop: {}
+  manual_metallurgy.refractory_vessel:
+    fire_clay: Refractory vessel shaping consumes fire clay; firing needs no iron, tank or foundry.
+  manual_metallurgy.first_lava:
+    refractory_vessel: Collect source lava with the fired vessel; the task matches the filled stack.
+  manual_metallurgy.commission_workshop:
+    first_lava: Commissioning consumes collected lava as foundry fuel.
+    stamp_consumable_mold: This complete casting-ready workshop includes the independently prepared pouring station and mold.
+    foundry_equipment: The casting-ready project includes controller, heating coil and fuel tank.
+  manual_metallurgy.fan_plate_order:
+    cast_create_entry_iron: Apply cast-iron production and manual plate working to the real four-sheet fan input. Current AlmostUnified makes ATO iron plates the shared output; inventory is not provenance.
+  create_ore_beneficiation.hand_pump:
+    make_andesite_alloy: Pump/crank/drive parts consume andesite alloy.
+    manual_metallurgy.copper_workshop: Pump construction consumes the copper fluid pipe.
+  manual_metallurgy.foundry_equipment:
     fire_refractory_bricks: Refractory material supplies the controller and coil.
     copper_workshop: The heating coil consumes a copper fluid pipe.
-  manual_metallurgy.copper_workshop: {}
-  manual_metallurgy.hand_pump:
-    copper_workshop: Pump construction consumes the copper fluid pipe; early alloy and drive parts are made in this tool-preparation task.
-  manual_metallurgy.first_fuel:
-    fire_refractory_bricks: The transportable foundry fuel tank consumes refractory bricks; controller and coil are not needed to fill it.
-  manual_metallurgy.iron_for_press:
-    cast_create_entry_iron: Apply the learned casting operation repeatedly to stock the next mechanical press iron-block order.
