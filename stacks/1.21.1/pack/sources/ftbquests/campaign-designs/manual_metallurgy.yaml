@@ -28,12 +28,12 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: hand_pump
   reward_role: Capability gained; no progression skip.
-  goal: These tools can move lava before you have an iron bucket. Mix clay with kelp, bake the algal blend, then combine algal bricks with andesite to make andesite alloy.
+  goal: For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava.
   prerequisites:
   - copper_workshop
   optional: true
-  purpose: Offer a verified iron-free fluid transport tool without banning other transport.
-  proof: Observe pump, crank and drive cog; installation and flow are performed at the fuel task.
+  purpose: Offer optional repeat supply and preserved-content tank transport; not a first-fuel prerequisite.
+  proof: Observe pump, crank and drive cog; flow operation is guided rather than automatically detected.
 - key: assemble_foundry
   goal: The controller goes in a wall; liquid heating coils form the inner floor. Keep some refractory bricks for the walls as well as the fittings.
   purpose: Build the Foundry
@@ -53,12 +53,12 @@ quests:
   reward_role: The completed capability or chosen equipment is the reward.
 - key: first_fuel
   reward_role: Capability gained; no progression skip.
-  goal: Take an empty tank to lava. Use the tools from “A Hand-Powered Pump” to connect a source block through a pipe and pump to the tank. Right-click the crank to turn it; sneak and right-click to reverse the flow.
+  goal: Shape fire clay into a bucket and fire it in a furnace. Right-click an underground lava source with the finished bucket to collect it. Flowing lava cannot be scooped.
   prerequisites:
   - fire_refractory_bricks
   optional: false
-  purpose: Expose first fuel acquisition and preserved-content transport as its own supply job.
-  proof: Observe tank item then player-confirm lava at the workshop; tank possession alone does not prove liquid contents.
+  purpose: Teach refractory vessel production and source-lava transport without rotation infrastructure.
+  proof: Observe vessel and tank inventory; player-confirm actual tank filling. Inventory is a proxy, not fluid-content or casting provenance proof.
 - key: operate_first_foundry
   goal: Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty.
   purpose: The First Melt

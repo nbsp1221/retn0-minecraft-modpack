@@ -101,17 +101,17 @@ chapter:
     id: 67E8F18672FDB133
   - key: hand_pump
     title:
-      ko_kr: 손으로 돌리는 펌프
-      en_us: A Hand-Powered Pump
+      ko_kr: 반복 공급을 펌프로
+      en_us: Pump the Supply
     description:
       ko_kr:
-      - 철 양동이 없이 용암을 옮길 때 쓸 도구입니다. 점토와 켈프로 조류 혼합물을 만들고 구운 뒤, 조류 벽돌과 안산암을 조합하면 철 없이 안산암 합금을 얻습니다.
+      - 용암을 여러 번 운반한다면 관·펌프·탱크를 연결해 보세요. 손잡이를 우클릭해 돌리고, 흐름이 반대면 웅크린 채 우클릭하세요. 채운 탱크는 곡괭이로 회수해 옮겨도 용암이 남습니다.
       - ''
-      - 합금으로 톱니바퀴와 손잡이를 준비하세요. 펌프의 톱니바퀴 옆에 작은 톱니바퀴를 맞물리고, 그 축에 손잡이를 붙이면 손으로 펌프를 돌릴 수 있습니다.
+      - 점토와 켈프로 만든 조류 혼합물을 구워 안산암과 조합하면 철 없이 합금을 얻습니다. 합금으로 톱니바퀴와 손잡이를 만들고, 펌프 옆에 작은 톱니바퀴를 맞물려 그 축에 손잡이를 붙이세요.
       en_us:
-      - These tools can move lava before you have an iron bucket. Mix clay with kelp, bake the algal blend, then combine algal bricks with andesite to make andesite alloy.
+      - For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava.
       - ''
-      - Use the alloy for cogwheels and a hand crank. Mesh a small cogwheel beside the pump’s cogwheel and attach the crank to its axle to turn the pump by hand.
+      - Bake a clay-and-kelp algal blend and combine it with andesite for an iron-free alloy. Make cogwheels and a crank, mesh a small cogwheel beside the pump, then attach the crank to its axle.
     icon:
       id: create:mechanical_pump
     position:
@@ -230,13 +230,13 @@ chapter:
       en_us: Lava Supply
     description:
       ko_kr:
-      - 빈 탱크를 용암 근처로 가져가세요. 「손으로 돌리는 펌프」의 도구로 용암 원천에서 관·펌프를 거쳐 탱크로 연결합니다. 손잡이를 우클릭해 돌리고, 흐름이 반대면 웅크린 채 우클릭하세요.
+      - 내화 점토로 양동이 모양을 빚고 화로에 구우세요. 완성된 양동이로 지하의 용암 원천을 우클릭해 담습니다. 흐르는 용암은 담을 수 없습니다.
       - ''
-      - 채운 탱크를 곡괭이로 회수해 작업장으로 옮기면 용암도 함께 옮겨집니다. 이미 다른 운반 수단이 있다면 그것을 써도 됩니다.
+      - 작업장에 연료 탱크를 놓고, 용암을 담은 양동이로 우클릭해 부으세요. 빈 양동이는 남으므로 다시 쓸 수 있습니다.
       en_us:
-      - Take an empty tank to lava. Use the tools from “A Hand-Powered Pump” to connect a source block through a pipe and pump to the tank. Right-click the crank to turn it; sneak and right-click to reverse the flow.
+      - Shape fire clay into a bucket and fire it in a furnace. Right-click an underground lava source with the finished bucket to collect it. Flowing lava cannot be scooped.
       - ''
-      - Mine the filled tank with a pickaxe and bring it to the workshop; it keeps its lava. Another transport method is fine if you already have one.
+      - Place the fuel tank in your workshop and right-click it with the filled bucket. The empty bucket remains for another trip.
     icon:
       id: productivemetalworks:black_foundry_tank
     position:
@@ -245,6 +245,13 @@ chapter:
     dependencies:
     - quest: fire_refractory_bricks
     tasks:
+    - key: refractory_bucket
+      type: item
+      fields:
+        item:
+          id: ceramicbucket:ceramic_bucket
+          count: 1
+        count: 1
     - key: fuel_tank
       type: item
       fields:
@@ -255,8 +262,8 @@ chapter:
     - key: fuel_at_workshop
       type: checkmark
       title:
-        ko_kr: 작업장의 연료 탱크에 용암 준비
-        en_us: Have lava in the workshop’s fuel tank
+        ko_kr: 작업장의 연료 탱크에 용암 붓기
+        en_us: Pour lava into the workshop’s fuel tank
     rewards: []
     shape: square
     size: 1

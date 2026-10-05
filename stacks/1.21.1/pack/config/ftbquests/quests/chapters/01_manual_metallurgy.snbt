@@ -200,6 +200,15 @@
 			dependencies: ["67E8F18672FDB133"]
 			tasks: [
 				{
+					id: "7D40E6555896CB59"
+					type: "item"
+					item: {
+						id: "ceramicbucket:ceramic_bucket"
+						count: 1
+					}
+					count: 1L
+				}
+				{
 					id: "521785040F907275"
 					type: "item"
 					item: {

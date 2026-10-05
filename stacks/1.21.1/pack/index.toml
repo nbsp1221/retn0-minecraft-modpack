@@ -46,7 +46,7 @@ hash = "59a7227d6cc5dd895061634c86da04359cb02c1e55bbe81ac634c9a591cc3605"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
-hash = "4a3df7973788650c85fc2ed835087faab33bf4b46038eb7e917fb8427ed01dc3"
+hash = "e98b8642dc7069830ef69849a03e38af973fa193a107acb6cbef79322657566b"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "a13d1d8be0a6724324c063a4ce9e6ac414002706ebbdc7f38af36c3e08e9cdee"
+hash = "57b4dc9667fd7b5aa3c9b479ecdb784abcbaf88c4a408769937d827e125c9cdf"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "1b4ee2ebcc356f5015647a24733dd4caa7f4e20a18257d256da4a805f544e6c9"
+hash = "3dc8e0bf56006e7b1a2a922c558eddab4a6e7737e7be64c5f04de95e5ea59c46"
 
 [[files]]
 file = "config/moonlight-common.toml"
@@ -117,12 +117,32 @@ file = "config/stellaris-config.json"
 hash = "cc25ce3b6dbd006c72809391167a804f0ae95acf77a0fb99c6e0b49348fed285"
 
 [[files]]
+file = "defaultconfigs/bucketlib-server.toml"
+hash = "6fd662e0de8bbfdbb95ee55728238c8dba037ab76dad89a4a1459e48f5f5ab48"
+
+[[files]]
+file = "defaultconfigs/ceramicbucket-server.toml"
+hash = "b1591105aa3821b0124fab77d7035714f76e7437c9f6dd466857ee5caf96ea70"
+
+[[files]]
 file = "kubejs/assets/alltheores/lang/ko_kr.json"
 hash = "97c82afa91da84c436c00a4ba52f9465625f66798fa146940b4d983042e30658"
 
 [[files]]
 file = "kubejs/assets/architects_palette/lang/ko_kr.json"
 hash = "f5c6d284bbfc727655880741ddcb772061e5e25dfd99cb445bc4e6fe428eb30c"
+
+[[files]]
+file = "kubejs/assets/ceramicbucket/lang/en_us.json"
+hash = "0f9a66a9912d4404aa1f7f7c620c3e8c11bcb3697235178df96f834b71288f28"
+
+[[files]]
+file = "kubejs/assets/ceramicbucket/lang/ko_kr.json"
+hash = "de6b8b6faaedea98f8f0bb970094a32e0ade890d426c3c9eed579243ef4b33f2"
+
+[[files]]
+file = "kubejs/assets/ftbquests/lang/ko_kr.json"
+hash = "6fda7742000b88464ce028957ce9c21c990e91b4fa42bf16caa2da6d3b020f4f"
 
 [[files]]
 file = "kubejs/assets/immersiveengineering/lang/ko_kr.json"
@@ -154,7 +174,7 @@ hash = "28792643510f7cc8ccb282686a73c24327d255237a78c8d4454f24c6fd67a453"
 
 [[files]]
 file = "kubejs/assets/productivemetalworks/lang/ko_kr.json"
-hash = "17bc35536bc112a4f2f0eec10e8d2e4860a436b73814c86dc37f6259dc7f3bb6"
+hash = "5470f6947603d8befd802cf6302d3d9b3c7e2f42e0ebd8e03e67d18d2d35172b"
 
 [[files]]
 file = "kubejs/data/c/tags/item/ores/nickel.json"
@@ -841,6 +861,10 @@ file = "kubejs/server_scripts/progression/industrial_campaign.js"
 hash = "85139e2de4d8511f463f6ba4cba0b3e8c38a6777da62a4286df4487882f2db87"
 
 [[files]]
+file = "kubejs/server_scripts/progression/refractory_bucket.js"
+hash = "9faf03d7fba82f678e867679fb997e3f217b91da683dff629cbde8e4e19f5933"
+
+[[files]]
 file = "kubejs/startup_scripts/progression_items.js"
 hash = "e03fbc6ab1abee70b20cb3dd114603aa0443700059439344608e121237e306ad"
 
@@ -935,6 +959,11 @@ hash = "cf914684c4151076b726116a66f7bc81a6116655551bcce70a9e64e34e5aa308"
 metafile = true
 
 [[files]]
+file = "mods/bucketlib.pw.toml"
+hash = "0c937f0e2a6576344a2cda7dc341102002b4ba267eab092b90f9a1fda5b86c74"
+metafile = true
+
+[[files]]
 file = "mods/cb-multipart.pw.toml"
 hash = "87285fe8cbdea7f92729fbd52d3a665da1ef33897697c652f1707746a415c7cc"
 metafile = true
@@ -942,6 +971,11 @@ metafile = true
 [[files]]
 file = "mods/cc-tweaked.pw.toml"
 hash = "e42363c32c9b6323eea977283c928cec373bfc415534ec92e9c3367ee8c54256"
+metafile = true
+
+[[files]]
+file = "mods/ceramic-bucket.pw.toml"
+hash = "0bc5c92c13fe3d632e5fe5ce57c4cc5c94ba6718dbfafd3bae94c1ad38f95a59"
 metafile = true
 
 [[files]]

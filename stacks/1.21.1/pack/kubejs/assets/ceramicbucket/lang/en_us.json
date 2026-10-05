@@ -1,0 +1,6 @@
+{
+  "item.ceramicbucket.ceramic_bucket": "Refractory Clay Bucket",
+  "item.ceramicbucket.ceramic_bucket.entity": "Refractory Bucket of %s",
+  "item.ceramicbucket.ceramic_bucket.filled": "Refractory Bucket of %s",
+  "item.ceramicbucket.unfired_clay_bucket": "Unfired Refractory Bucket"
+}

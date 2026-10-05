@@ -1753,19 +1753,19 @@
 	task.3C8DF2B39B24CB40.title: "Confirm: prepare an ingot mold in the casting table"
 	quest.3092967BE621CDB3.title: "Copper Plates and Pipes"
 	quest.3092967BE621CDB3.quest_desc: ["Smelt copper in a furnace, then use a copper ore hammer to turn ingots into plates. Craft fluid pipes for the heating coil and pump. The hammer takes durability damage and can be reused."]
-	quest.598C66D81B581B6A.title: "A Hand-Powered Pump"
+	quest.598C66D81B581B6A.title: "Pump the Supply"
 	quest.598C66D81B581B6A.quest_desc: [
-		"These tools can move lava before you have an iron bucket. Mix clay with kelp, bake the algal blend, then combine algal bricks with andesite to make andesite alloy."
+		"For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava."
 		""
-		"Use the alloy for cogwheels and a hand crank. Mesh a small cogwheel beside the pump’s cogwheel and attach the crank to its axle to turn the pump by hand."
+		"Bake a clay-and-kelp algal blend and combine it with andesite for an iron-free alloy. Make cogwheels and a crank, mesh a small cogwheel beside the pump, then attach the crank to its axle."
 	]
 	quest.33704A674874454D.title: "Lava Supply"
 	quest.33704A674874454D.quest_desc: [
-		"Take an empty tank to lava. Use the tools from “A Hand-Powered Pump” to connect a source block through a pipe and pump to the tank. Right-click the crank to turn it; sneak and right-click to reverse the flow."
+		"Shape fire clay into a bucket and fire it in a furnace. Right-click an underground lava source with the finished bucket to collect it. Flowing lava cannot be scooped."
 		""
-		"Mine the filled tank with a pickaxe and bring it to the workshop; it keeps its lava. Another transport method is fine if you already have one."
+		"Place the fuel tank in your workshop and right-click it with the filled bucket. The empty bucket remains for another trip."
 	]
-	task.21EC82D520F6BB5D.title: "Have lava in the workshop’s fuel tank"
+	task.21EC82D520F6BB5D.title: "Pour lava into the workshop’s fuel tank"
 	quest.471E8EED1A662F11.title: "Iron for a Press"
 	quest.471E8EED1A662F11.quest_desc: ["You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running."]
 }
