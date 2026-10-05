@@ -39,13 +39,30 @@
 
 첫 용암 관련 과거 조사에서 철 없는 손펌프·탱크 운반의 실행 가능성을 확인했다. 2026-10-05 사용자 지적으로 이 경로의 경험 설계 판단을 재개방했다. 펌프는 퀘스트 그래프에서 선택이지만, 통상적인 채광·제작 출발에서 더 단순한 철 없는 운반 경로는 아직 확인하지 못했다. 전리품 철 같은 다른 출발 가능성이 모든 신규 플레이어에게 적절한 기본 경로가 있다는 증거는 아니다. PMW 1.15.1의 현재 용암 연료와 커스텀 철 제한을 함께 검토해 최소 수동 출발 경로를 판단한다. 독립 검토도 첫 야금 열원과 초기 수동 운반의 불일치가 근본 문제이며, 수동 연료 확보→반복 공급의 펌프라는 분리가 최소 수정 방향이라고 판단했다. 구체적인 운반 수단·연료 지원은 아직 설계·구현·검증되지 않았다. 현재 팩 레시피는 변경하지 않았다.
 
-사용자 제안인 **주석 주괴 3개 → 기존 `minecraft:bucket` 추가 조합**은 조사 후보이며 승인·구현된 정책이 아니다. [RSC](https://periodic-table.rsc.org/element/50/tin)는 순주석의 녹는점을 231.928°C로, [USGS](https://www.usgs.gov/observatories/hvo/news/volcano-watch-taking-kilaueas-temperature)는 하와이 분출 현무암질 용암을 통상 1150–1200°C로 제시한다. 상온 물을 담을 수 있다는 판단과 용암을 담을 수 있다는 판단은 별개다. [World Steel Association의 tinplate](https://worldsteel.org/wider-sustainability/life-cycle-thinking/lca-eco-profiles-2024-release/global-tinplate-construction/)도 얇은 주석층을 입힌 강판이다. 도금 강판을 순주석 용암 용기의 고증 근거로 사용할 수 없다. 이 후보의 용암 운반은 게임을 위한 재료 추상화로만 설명할 수 있다.
+사용자는 **주석 주괴 3개 → 기존 `minecraft:bucket` 추가 조합**을 좋은 후보 1로 선택했다. 비교 후보로 유지하는 결정이며 최종 구현 해법을 고른 것은 아니다. [RSC](https://periodic-table.rsc.org/element/50/tin)는 순주석의 녹는점을 231.928°C로, [USGS](https://www.usgs.gov/observatories/hvo/news/volcano-watch-taking-kilaueas-temperature)는 하와이 분출 현무암질 용암을 통상 1150–1200°C로 제시한다. 상온 물을 담을 수 있다는 판단과 용암을 담을 수 있다는 판단은 별개다. [World Steel Association의 tinplate](https://worldsteel.org/wider-sustainability/life-cycle-thinking/lca-eco-profiles-2024-release/global-tinplate-construction/)도 얇은 주석층을 입힌 강판이다. 도금 강판을 순주석 용암 용기의 고증 근거로 사용할 수 없다. 이 후보의 용암 운반은 게임을 위한 재료 추상화로만 설명할 수 있다.
 
 게임 설계 가설은 주석의 화로 생산 → 수동 용암 운반 → 첫 철 주조 → 반복 공급의 펌프로 학습을 나누는 것이다. 원석→철의 제련소 공정, 수율과 프레스용 철 수요는 유지되지만, 기존 양동이와 같은 아이템이면 물·우유·물고기 등 전체 사용과 양동이를 재료로 쓰는 조합도 함께 일찍 열린다. 별도 주석 아이템의 물 전용 제한은 첫 용암 문제를 해결하지 못하며, 채우기·비우기·빈 용기 반환과 기계 호환을 별도로 구현해야 한다. CABIN의 조사한 스크립트에 주석 양동이 선례는 없으므로 이를 레퍼런스가 승인한 해법으로 주장하지 않는다. 내화 용기나 수동 열원은 비교 후보이며 현재 설치판에서 지원·실행을 확인한 해법이 아니다.
 
 기존 대화 맥락을 상속하지 않은 `tin_bucket_design_review`는 제품 계약·정확한 공정·현재 퀘스트·CABIN/StaTech 자료·보호 기준선을 받고 이 후보를 검토했다. 판정은 진행 설계에 타당하지만 현실 고증을 강화하지는 않는다는 것이다. 기존 양동이의 생활 편의 조기 접근이나 프레스·선풍기 철 수요 보존은 계약에 어긋나지 않으며, 단순 게임 추상화로 채택하는 것을 추천했다. 이는 승인이나 재미 실증이 아니다. 추가 주석 탐색과 기존 펌프 재료 탐색 중 어느 쪽이 실제로 빠른지는 미관찰이며, 확인 가능한 차이는 첫 연료에 필요한 회전·유체 연결 학습을 줄이는 것이다.
 
 2026-10-05 읽기 전용 검사: PMW 1.15.1, IE 12.4.2-194, Mekanism 10.7.19.85 JAR의 SHA-1이 현재 packwiz 레코드와 일치했다. 설치 JAR의 레시피 JSON과 현재 KubeJS에서 명시적인 빈 양동이→철 제련·용융 경로를 찾지 못했고, PMW의 양동이 참조는 대체된 기본 코일 조합이었다. 이는 모든 동적 경로 부재의 증명이 아니다. IE의 정확한 `ArcRecyclingCalculator`는 조합 재료에서 재활용을 생성하고 같은 결과 아이템의 중복 계산 중 하나를 채택한다. 기존 철 조합과 주석 조합이 같은 양동이를 만들 때의 재활용 결과 및 양동이 소비 설비의 재활용은 후보 적용 후 유효 런타임으로 확인해야 한다. 과거 `current-qualified/graph.json`에 관련 경로가 없다는 사실은 새 조합의 우회 부재 증거가 아니다. 레시피 미적용이므로 새 실행·전체 우회 PASS는 없으며 P1은 열린 상태다. 조사 때문에 새 게임 설치·서버·백업은 만들지 않았다.
+
+### 첫 연료의 다른 후보 — 인간 제작 사례와 적용 한계
+
+2026-10-05 공개 저장소의 실제 설정·조합·퀘스트를 읽었다. [SevTech의 도자기 설정](https://github.com/DarkPacks/SevTech-Ages/blob/c4e1b8f1f044fedc43c6aff249561a32865016cc/src/config/ceramics.cfg)은 고온 유체를 비운 뒤 점토 양동이를 소모한다. 같은 스냅샷의 `stage0/melterbase.txt`, `stage1/bucket.txt`, `recipes/mods/tcomplement.zs`는 초기 고체 연료 히터와 이후 도자기 운반의 분리를 보여준다. 점토 양동이가 SevTech 최초 용광 설비의 선행이라는 증거로 읽지 않는다. [SkyFactory 4 초기 양동이 목표](https://github.com/DarkPacks/SkyFactory-4/blob/6bbfe9681e7443eeef2143723430614a5f8e20c1/src/config/triumph/script/sf4/age1/clay_bucket.txt)와 같은 스냅샷 `ceramics.cfg`에도 초기 점토 용기와 고온 사용 후 소모가 있다. [Enigmatica 2 Expert 모드 목록](https://github.com/EnigmaticaModpacks/Enigmatica2Expert/blob/6d7a8769c6c6a8f9bfb468513439711327019c19/MODLIST.md)의 ClayBucket과 `scripts/TinkersConstruct.zs`의 양동이 주형 통합은 채택·통합 증거이며 생존 실행 증거는 아니다. [TerraFirmaGreg 금속 장](https://github.com/TerraFirmaGreg-Team/Modpack-Modern/blob/cc0c8f941c8693d9c3b32d77d9cbab8a07074926/config/ftbquests/quests/chapters/questsmetallurgy.snbt)은 도가니·풀무·숯 단조로와 후기 금속 양동이를 구분한다. 이것은 조사한 dev 스냅샷이며 우리 팩에 전체 시스템을 이식하는 근거가 아니다.
+
+| 후보 | 플레이어 행동과 얻는 가치 | 현실성·변경 규모·남은 확인 |
+| --- | --- | --- |
+| 1 주석 3개 → 기존 양동이 | 조합 1단계로 수동 운반을 열고 첫 주조 후 펌프를 선택한다. | 새 모드 0, 조합 추가 1. 순주석 용암 운반은 추상화이며 같은 아이템의 재활용 결과를 확인한다. 사용자 선택 후보로 유지. |
+| 2 내화 점토로 성형·소성한 수동 용기 | 이미 배우는 내화 재료로 용암을 운반한다. 첫 철 이후 철 양동이·반복 공급의 펌프를 선택한다. | 도자기 용기의 실제 팩 선례가 있다. 성형+소성 2단계로 계획하며 추가 세척·건조·풀무·중간재는 요구하지 않는다. 소재의 내열 역할은 후보 1보다 일관되지만 보통 점토의 무조건적인 용암 내성을 뜻하지 않는다. 용기 소모는 게임 규칙이며 내화재의 보편적 물성이 아니다. PMW 주입·빈 용기 반환·반복 부담을 확인해야 한다. |
+| 3 기존 PMW 제련소에 숯·석탄 가열 모듈 | 초기 수동 연료 투입으로 주조를 시작하고 이후 연료 공급을 자동화한다. | 역사적 연소 열원과 초기 공정의 연결이 가장 분명하다. 정확한 PMW `CoilType`은 UNKNOWN/FLUID/ENERGY뿐이므로 아이템 연료는 레시피나 유체 연료 맵 수정만으로 지원되지 않는다. 별도 동작 구현이 필요하다. 온도·연료 소모·자동 투입과 최초 철 지원을 검증해야 한다. |
+| 4 기존 PMW 내화 탱크에 수동 채집 추가 | 이미 필요한 탱크로 용암을 담아 운반하고 설치한다. 용기용 새 모드 없이 시작한다. | 설치판은 4000 mB 보존·운반을 지원하지만 월드 용암 채집은 지원하지 않는다. 채집 상호작용·용암 원천 소비·용량·기존 유체 컴포넌트 보존을 추가해야 한다. 레퍼런스가 검증한 동일 기능이 아니라 기존 용기 재사용에서 도출한 후보이며 탱크를 양동이처럼 드는 조작의 발견성은 미확인이다. |
+
+후보 2의 구현 수단으로 [Ceramic Bucket](https://github.com/cech12/CeramicBucket)을 조사했다. Modrinth 버전 ID `gkeSClj3`의 `ceramicbucket-neoforge-1.21-6.1.1.0.jar` 24,211바이트와 `Jx9AEhUT`의 `bucketlib-neoforge-1.21-4.1.7.2.jar` 222,519바이트를 메모리에서만 읽고 배포 SHA-512 일치를 확인했다. 두 JAR의 선언된 Minecraft/NeoForge 범위는 현재 팩과 맞으며 필수 추가 모드는 이 두 개다. 번들 기본 조합은 점토 3개→미소성 용기→화로 200틱이다. 우리 내화 점토로 바꾸는 것은 제안이며 설치하지 않았다. BucketLib는 케이크·Create 반죽 등 유체 재료 조합과 mixin도 제공하므로 단순 아이템 추가보다 넓은 영향 면적을 검사해야 한다. 버전 선언의 일치는 PMW·전체 팩 호환 PASS가 아니다.
+
+고증의 근거는 [실제 내화재를 쓰는 고온 운반 용기](https://www.vesuvius.com/en/our-solutions/international/iron-and-steel/iron-making/iron-ladle.html)와 [역사적 숯 제철](https://historicengland.org.uk/images-books/publications/iha-preindustrial-ironworks/heag221-pre-industrial-ironworks/)의 원인·결과다. 숯으로 만든 초기 괴철은 곧바로 액체 철을 붓는 것과 다르므로 후보 3도 역사적 제철 전체를 재현한다고 주장하지 않는다. 현재 원석 수율·주형·초기 금속 계약은 모든 후보에서 유지한다. 청동 용기는 청동 생산이 주조 이후라 같은 첫 연료 의존을 풀지 못하고, 용암 획득만을 위해 새 광석·월드 생성이나 강제 초기 철 보상을 도입하는 것은 이번 문제의 최소 해법이 아니다.
+
+별도 신규 세션 `first_fuel_alternatives_review`는 실제 공정·후보·고정된 인간 사례·보호 기준선을 비교해 현실성과 게임성을 함께 보는 후보로 2를 추천했다. 1은 최소 수정 대안으로 유지하고, 4는 기존 용기 재사용의 유망한 별도 후보, 3은 큰 동작 통합 때문에 이번 작은 수선에서 뒤로 두었다. 소모성 주형이 이미 있는 팩에 일회용 용기까지 자동으로 더하지 말고, 소모형을 선택하려면 철 양동이 3철을 만들기까지의 연료·용기 교체 부담을 먼저 확인하라는 발견을 반영한다. 재사용형을 우선 검토하며 새 광물·별도 가마·건조 단계를 추가하지 않는다. 이것은 비교 추천이며 최종 선택·구현·실행 승인 판정은 아니다. 이번 조사에는 게임 실행, 팩 설치 변경, 대형 레퍼런스 복제나 디스크에 남는 JAR 다운로드가 없다.
 
 ## 01장 수치 경고를 조사로 연결한 기록
 
