@@ -46,7 +46,7 @@ hash = "59a7227d6cc5dd895061634c86da04359cb02c1e55bbe81ac634c9a591cc3605"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/01_manual_metallurgy.snbt"
-hash = "68439a703e9e1a9ef44144975486f4267f7fdde9840726caa3d126a454b13f61"
+hash = "a0b093f6b8d661939bdfac1bee7023caeb23b382ae6db89c6b7ed954f3e7976d"
 
 [[files]]
 file = "config/ftbquests/quests/chapters/02_create_ore_beneficiation.snbt"
@@ -102,11 +102,11 @@ hash = "8f251864a0bfdac51c6ed364aca3b5f89e3d4c1f85648b954cef35ee225edd81"
 
 [[files]]
 file = "config/ftbquests/quests/lang/en_us.snbt"
-hash = "d335f5e07bee33fd2b13517ae3a4501612f6b185787ca951d6ef17fb6c9d8567"
+hash = "db736523abcd6c6f35328eee0ef09defcabc94a5d442edfbfb004d63808ebfa9"
 
 [[files]]
 file = "config/ftbquests/quests/lang/ko_kr.snbt"
-hash = "f6ecd30af8cabadbfb52c0cebb74f554d81b815f908e13609c50460943ee19b1"
+hash = "ca98b61c35c0195c71f0be4b2bff8ff694a1a7f7d6cd320a4df39c0f1a573a12"
 
 [[files]]
 file = "config/moonlight-common.toml"

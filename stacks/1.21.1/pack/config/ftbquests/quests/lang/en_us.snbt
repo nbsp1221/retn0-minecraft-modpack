@@ -429,7 +429,7 @@
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
 	chapter.7D3E53A770C86214.title: "01. The Foundry"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Start with copper working and refractory materials, then commission a casting workshop. Cast your first iron and supply the next ore-washing line."]
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Smelt your first copper, prepare refractory materials and commission a casting workshop. Supply cast iron to the next ore-washing line."]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
 	quest.06FD270BFA730BFB.title: "Hammer and Dust"
@@ -1513,7 +1513,7 @@
 	quest.102E1C049855B09E.title: "Roll the Rail Stock"
 	quest.102E1C049855B09E.quest_desc: ["Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project."]
 	quest.2AF455C0A75DE36F.title: "Refractory Materials"
-	quest.2AF455C0A75DE36F.quest_desc: ["Copper, tin and lead can be smelted in a furnace; iron minerals need a foundry. Mix clay and sand into fire clay for both the walls and a lava-carrying bucket."]
+	quest.2AF455C0A75DE36F.quest_desc: ["Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket."]
 	quest.6F58464F9B0A4C6D.title: "The First Melt"
 	quest.6F58464F9B0A4C6D.quest_desc: [
 		"Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty."
@@ -1752,7 +1752,7 @@
 	quest.5C8D9A26BD83EBB3.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
 	task.3C8DF2B39B24CB40.title: "Stamp an ingot mold in the casting table"
 	quest.3092967BE621CDB3.title: "Copper Working"
-	quest.3092967BE621CDB3.quest_desc: ["Smelt copper in a furnace, then hammer it into plates with a copper ore hammer. Craft fluid pipes for the foundry’s heating coil. The hammer wears down but can be reused."]
+	quest.3092967BE621CDB3.quest_desc: ["Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused."]
 	quest.598C66D81B581B6A.title: "Pump the Supply"
 	quest.598C66D81B581B6A.quest_desc: [
 		"For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava."
@@ -1786,4 +1786,10 @@
 	task.012DBC78EC34265A.title: "Iron Sheets for the Fan"
 	quest.43A827EB1BBCF6EF.title: "Foundry Equipment"
 	quest.43A827EB1BBCF6EF.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
+	quest.77741D4F002E9ECA.title: "Build a Furnace"
+	quest.77741D4F002E9ECA.quest_desc: ["Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal."]
+	quest.1407B944BBB92BD9.title: "Smelt Copper"
+	quest.1407B944BBB92BD9.quest_desc: ["Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below."]
+	quest.20962177371DDC65.title: "Mine with Bronze"
+	quest.20962177371DDC65.quest_desc: ["Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks."]
 }

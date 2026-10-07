@@ -83,7 +83,7 @@ class QuestToolTest(unittest.TestCase):
         self.assertIsInstance(link["size"], quest_tool.snbt.Double)
         self.assertEqual(len(result.chapter["quests"]), 2)
         self.assertNotIn("tasks", link)
-        self.assertEqual(quest_tool.typed_value(result.chapter), quest_tool.typed_value(quest_tool.snbt.loads(quest_tool.snbt.dumps(result.chapter))))
+        self.assertEqual(quest_tool.typed_value(result.chapter), quest_tool.typed_value(quest_tool.parse_snbt(quest_tool.snbt.dumps(result.chapter))))
 
     def test_quest_link_requires_declared_target(self):
         document = valid_document()

@@ -11,13 +11,55 @@
 	quests: [
 		{
 			x: -2.4d
-			y: -4.0d
-			id: "3092967BE621CDB3"
+			y: -8.0d
+			id: "77741D4F002E9ECA"
 			shape: "square"
 			size: 1.5d
 			icon: {
+				id: "minecraft:furnace"
+			}
+			tasks: [{
+				id: "5291A0E0AE679160"
+				type: "item"
+				item: {
+					id: "minecraft:furnace"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.4d
+			y: -6.0d
+			id: "1407B944BBB92BD9"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "minecraft:copper_ingot"
+			}
+			dependencies: ["77741D4F002E9ECA"]
+			tasks: [{
+				id: "55FA9B160890104F"
+				type: "item"
+				item: {
+					id: "minecraft:copper_ingot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.4d
+			y: -4.0d
+			id: "3092967BE621CDB3"
+			shape: "square"
+			size: 1.0d
+			icon: {
 				id: "create:fluid_pipe"
 			}
+			dependencies: ["1407B944BBB92BD9"]
 			tasks: [{
 				id: "5E617B3970C26195"
 				type: "item"
@@ -31,7 +73,7 @@
 		}
 		{
 			x: 0.0d
-			y: -4.0d
+			y: -8.0d
 			id: "2AF455C0A75DE36F"
 			shape: "square"
 			size: 1.5d
@@ -299,22 +341,22 @@
 		{
 			x: 2.4d
 			y: 6.0d
-			id: "515FFEF6EB2E04DE"
+			id: "20962177371DDC65"
 			shape: "circle"
 			size: 0.8d
 			icon: {
-				id: "alltheores:bronze_ingot"
+				id: "mekanismtools:bronze_pickaxe"
 			}
 			optional: true
 			dependencies: ["0FE472A168E48161"]
 			tasks: [{
-				id: "6844E61209F029AF"
+				id: "4796836331CCAF63"
 				type: "item"
-				count: 4L
 				item: {
-					id: "alltheores:bronze_ingot"
+					id: "mekanismtools:bronze_pickaxe"
 					count: 1
 				}
+				count: 1L
 			}]
 			rewards: [ ]
 		}

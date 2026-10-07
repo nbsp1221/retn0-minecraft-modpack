@@ -1,19 +1,35 @@
 schema_version: 1
 chapter: manual_metallurgy
-entry: Furnace copper, tin and lead can supply construction; iron minerals need the foundry.
-exit: Commission a casting-ready manual workshop, cast first iron and supply fan iron sheets using any valid tool; optionally alloy bronze.
+entry: Craft a furnace and smelt first copper; independently prepare refractory clay. Furnace copper, tin and lead are the bootstrap boundary; iron minerals need the foundry.
+exit: Commission a casting-ready manual workshop, cast first iron and supply fan iron sheets using any valid tool. Optionally replace a stone pickaxe with bronze while reserving iron for machines.
 external_quests: {}
 quests:
-- key: copper_workshop
-  goal: Smelt copper in a furnace, then hammer it into plates with a copper ore hammer. Craft fluid pipes for the foundry’s heating coil. The hammer wears down but can be reused.
-  purpose: Introduce iron-free copper working for shared fluid components.
+- key: build_furnace
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
+  goal: Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal.
   prerequisites: []
+  optional: false
+  purpose: Expose the shared smelting and refractory-firing tool without a second furnace demand.
+- key: smelt_first_copper
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
+  goal: Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below.
+  prerequisites:
+  - build_furnace
+  optional: false
+  purpose: Learn the permitted furnace-metals boundary by performing one first smelt; do not require all three metals.
+- key: copper_workshop
+  goal: Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused.
+  purpose: Use the smelted copper to make shared fluid components without iron.
+  prerequisites:
+  - smelt_first_copper
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
 - key: fire_clay
-  goal: Copper, tin and lead can be smelted in a furnace; iron minerals need a foundry. Mix clay and sand into fire clay for both the walls and a lava-carrying bucket.
-  purpose: Fire Clay
+  goal: Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket.
+  purpose: Prepare the shared material for walls and a reusable lava vessel independently of the copper branch.
   prerequisites: []
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
@@ -93,11 +109,11 @@ quests:
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
-- key: cast_first_bronze
-  goal: 'Melt three copper ingots and one tin ingot in the same foundry. Feed them one at a time in the smallest size. This makes 360 mB of molten bronze: four ingots, with a fresh mold for each cast.'
-  purpose: 'First Alloy: Bronze'
+- key: make_bronze_pickaxe
+  proof: Nonconsuming item/filter observation; not crafting provenance.
+  reward_role: Capability gained; no progression skip.
+  goal: Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks.
   prerequisites:
   - commission_workshop
   optional: true
-  proof: Nonconsuming item/filter observation; not crafting provenance.
-  reward_role: The completed capability or chosen equipment is the reward.
+  purpose: Offer a faster, durable mining tool without consuming iron reserved for machines; alloying has an immediate optional customer.

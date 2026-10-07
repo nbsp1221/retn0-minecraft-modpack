@@ -294,8 +294,6 @@ dependencies:
     casting_front: The approved mold is stamped on the casting table.
   manual_metallurgy.cast_create_entry_iron:
     commission_workshop: Casting iron requires the commissioned melt and prepared disposable mold.
-  manual_metallurgy.cast_first_bronze:
-    commission_workshop: The same casting-ready capability allows alloying and casting before any iron goal.
   planetary_logistics.moon:
     space_expedition.rocket: The rocket provides travel; the Moon is not an itinerary gate.
   planetary_logistics.mars:
@@ -422,7 +420,8 @@ dependencies:
   digital_chemistry.ore_purifier:
     enrichment_machine: The purification chamber recipe consumes an enrichment chamber.
     advanced_circuit: The purification chamber recipe consumes two advanced circuits.
-  manual_metallurgy.copper_workshop: {}
+  manual_metallurgy.copper_workshop:
+    smelt_first_copper: Copper plates and pipes consume the first furnace copper supply.
   manual_metallurgy.refractory_vessel:
     fire_clay: Refractory vessel shaping consumes fire clay; firing needs no iron, tank or foundry.
   manual_metallurgy.first_lava:
@@ -439,3 +438,8 @@ dependencies:
   manual_metallurgy.foundry_equipment:
     fire_refractory_bricks: Refractory material supplies the controller and coil.
     copper_workshop: The heating coil consumes a copper fluid pipe.
+  manual_metallurgy.build_furnace: {}
+  manual_metallurgy.smelt_first_copper:
+    build_furnace: The first ore-smelting action uses the crafted furnace; possession remains a non-provenance proxy.
+  manual_metallurgy.make_bronze_pickaxe:
+    commission_workshop: The commissioned alloying and casting capability supplies bronze for the optional mining tool; iron is not a prerequisite.

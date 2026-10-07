@@ -14,25 +14,79 @@ chapter:
     ko_kr: 01. 주조 작업장
     en_us: 01. The Foundry
   description:
-    ko_kr: 구리 가공과 내화 재료 준비에서 시작해 주조 작업장을 가동하세요. 첫 철을 주조하고, 다음 선광장에 필요한 철을 공급합니다.
-    en_us: Start with copper working and refractory materials, then commission a casting workshop. Cast your first iron and supply the next ore-washing line.
+    ko_kr: 화로로 첫 구리를 제련하고 내화 재료를 준비해 주조 작업장을 가동하세요. 주조한 철을 다음 선광장에 공급합니다.
+    en_us: Smelt your first copper, prepare refractory materials and commission a casting workshop. Supply cast iron to the next ore-washing line.
   default_quest_shape: square
   quests:
+  - key: build_furnace
+    title:
+      ko_kr: 화로 만들기
+      en_us: Build a Furnace
+    description:
+      ko_kr:
+      - 조약돌로 화로를 만드세요. 광물 제련과 내화 재료 소성에 함께 쓰입니다. 연료는 석탄이나 목탄을 넣으세요.
+      en_us:
+      - Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal.
+    icon:
+      id: minecraft:furnace
+    dependencies: []
+    position:
+    - -2.4
+    - -8.0
+    shape: square
+    size: 1.5
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: minecraft:furnace
+          count: 1
+        count: 1
+    rewards: []
+  - key: smelt_first_copper
+    title:
+      ko_kr: 화로에서 첫 구리
+      en_us: Smelt Copper
+    description:
+      ko_kr:
+      - 채굴한 구리 원석을 연료와 함께 화로에 넣어 첫 주괴를 만드세요. 구리·주석·납 원석은 화로에서 제련할 수 있습니다. 철에는 아래의 주조 작업장이 필요합니다.
+      en_us:
+      - Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below.
+    icon:
+      id: minecraft:copper_ingot
+    dependencies:
+    - quest: build_furnace
+    position:
+    - -2.4
+    - -6.0
+    shape: square
+    size: 1
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: minecraft:copper_ingot
+          count: 1
+        count: 1
+    rewards: []
   - key: copper_workshop
     title:
       ko_kr: 구리 가공
       en_us: Copper Working
     description:
       ko_kr:
-      - 화로에서 구리를 제련하고, 구리 광물 망치로 판을 만드세요. 판으로 조합한 유체 파이프가 제련소의 가열 코일에 들어갑니다. 망치는 닳지만 다시 쓸 수 있습니다.
+      - 구리 광물 망치로 주괴를 판으로 두드리고 유체 파이프를 조합하세요. 이 관은 가열 코일에 들어갑니다. 망치는 닳지만 다시 쓸 수 있습니다.
       en_us:
-      - Smelt copper in a furnace, then hammer it into plates with a copper ore hammer. Craft fluid pipes for the foundry’s heating coil. The hammer wears down but can be reused.
+      - Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused.
     icon:
       id: create:fluid_pipe
     position:
     - -2.4
     - -4.0
-    dependencies: []
+    dependencies:
+    - quest: smelt_first_copper
     tasks:
     - key: pipe
       type: item
@@ -43,7 +97,7 @@ chapter:
         count: 1
     rewards: []
     shape: square
-    size: 1.5
+    size: 1
   - key: fire_clay
     tasks:
     - key: productivemetalworks_fire_clay
@@ -55,15 +109,15 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 구리·주석·납은 화로에서 제련할 수 있지만 철 광물에는 제련소가 필요합니다. 점토와 모래로 내화 점토를 만드세요. 벽돌과 용암을 담을 양동이에 함께 쓰입니다.
+      - 점토와 모래로 내화 점토를 만드세요. 제련소의 벽돌과 용암을 담을 양동이에 함께 쓰입니다.
       en_us:
-      - Copper, tin and lead can be smelted in a furnace; iron minerals need a foundry. Mix clay and sand into fire clay for both the walls and a lava-carrying bucket.
+      - Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket.
     title:
       ko_kr: 내화 재료 준비
       en_us: Refractory Materials
     position:
     - 0.0
-    - -4.0
+    - -8.0
     id: 2AF455C0A75DE36F
     dependencies: []
     shape: square
@@ -374,33 +428,33 @@ chapter:
     position:
     - 0.0
     - 8.0
-  - key: cast_first_bronze
+  - key: make_bronze_pickaxe
+    title:
+      ko_kr: 채굴 도구를 청동으로
+      en_us: Mine with Bronze
+    description:
+      ko_kr:
+      - 철을 기계에 남겨 두고 싶다면 청동 곡괭이를 만들어 보세요. 돌 곡괭이보다 빠르고 오래갑니다. 구리 세 개와 주석 하나를 녹이면 주괴 네 개 분량의 청동이 됩니다. 그중 세 개를 주조해 막대기와 조합하세요.
+      en_us:
+      - Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks.
+    icon:
+      id: mekanismtools:bronze_pickaxe
+    dependencies:
+    - quest: commission_workshop
     position:
     - 2.4
     - 6.0
-    icon:
-      id: alltheores:bronze_ingot
-    title:
-      ko_kr: '첫 합금: 청동'
-      en_us: Bronze Alloy
-    description:
-      ko_kr:
-      - 구리 주괴 3개와 주석 주괴 1개를 같은 제련소에 넣어 녹이세요. 최소 크기에서는 하나씩 넣습니다. 녹은 청동 360 mB가 만들어지며, 주형을 바꿔 가며 주괴 4개를 주조할 수 있습니다.
-      en_us:
-      - 'Melt three copper ingots and one tin ingot in the same foundry. Feed them one at a time in the smallest size. This makes 360 mB of molten bronze: four ingots, with a fresh mold for each cast.'
-    dependencies:
-    - quest: commission_workshop
-    tasks:
-    - key: bronze_ingots
-      type: item
-      fields:
-        count: 4
-        item:
-          id: alltheores:bronze_ingot
-          count: 1
-    rewards: []
     shape: circle
     size: 0.8
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: mekanismtools:bronze_pickaxe
+          count: 1
+        count: 1
+    rewards: []
     optional: true
   images: []
   quest_links: []
