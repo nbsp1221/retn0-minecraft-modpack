@@ -429,7 +429,7 @@
 	quest.4ADAA333A0BBC31D.quest_desc: ["Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus."]
 	quest.7A66FEB257015A5F.quest_desc: ["Search warm oceans for the Acropolis, where Scylla awaits."]
 	chapter.7D3E53A770C86214.title: "01. The Foundry"
-	chapter.7D3E53A770C86214.chapter_subtitle: ["Smelt your first copper, prepare refractory materials and commission a casting workshop. Supply cast iron to the next ore-washing line."]
+	chapter.7D3E53A770C86214.chapter_subtitle: ["Smelt copper in a furnace and use fire clay to build a foundry. Cast iron ingots, then make plates for the next ore-washing setup."]
 	quest.2DB1001C2571F052.title: "Material That Endures Fire"
 	quest.2DB1001C2571F052.quest_desc: ["Combine clay and sand into fire clay, then fire it into fire bricks. These materials form the foundry and its casting equipment."]
 	quest.06FD270BFA730BFB.title: "Hammer and Dust"
@@ -502,11 +502,11 @@
 		""
 		"Fill the tank, confirm that the controller recognizes the structure, and melt one material. If it does not form, hover over the controller and hold W to open the structure guide."
 	]
-	quest.7BFC14E2147A0A25.title: "Stamp a Mold"
+	quest.7BFC14E2147A0A25.title: "Stamp an Ingot Mold"
 	quest.7BFC14E2147A0A25.quest_desc: [
-		"Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold."
+		"Put fire clay on the casting table and stamp it with any ingot or a vanilla brick. You keep the ingot or brick used for stamping."
 		""
-		"With molten metal ready, right-click the tap to pour. Once it cools, right-click the table to collect it. Stamp a fresh mold for the next ingot."
+		"Once the metal has melted, right-click the tap to pour. After it cools, right-click the table to collect the ingot. Each cast uses up the mold, so stamp a new one for the next ingot."
 	]
 	quest.6FE1A520D485F5E3.title: "A New Use for Kelp"
 	quest.6FE1A520D485F5E3.quest_desc: [
@@ -1318,11 +1318,11 @@
 	quest.7B917F17F5328241.quest_desc: ["Set a schedule and cargo wait conditions, then run automatically. Feed the unloaded cargo to the customer machine and watch whether stock lasts until the next train. One delivery that finishes a job beats an empty train running perfectly on time."]
 	image.383703ADDA9DEDD7.title: "IR · heavy freight"
 	quest.67E8F18672FDB133.title: "Fire Bricks"
-	quest.67E8F18672FDB133.quest_desc: ["Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings."]
+	quest.67E8F18672FDB133.quest_desc: ["Bake fire clay in a furnace, then craft the bricks into black fire-brick blocks. You'll need bricks for both the walls and the foundry parts, so keep some for the walls."]
 	quest.645014D2E77917C8.title: "The Hot Side"
 	quest.645014D2E77917C8.quest_desc: ["Prepare a controller, liquid heating coils and a black foundry tank. The controller sits in the wall; coils cover the inner floor. Leave access for liquid fuel—the tank is more than a window."]
 	quest.275D67ABBD334FBE.title: "Pouring Station"
-	quest.275D67ABBD334FBE.quest_desc: ["Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out."]
+	quest.275D67ABBD334FBE.quest_desc: ["Attach a tap to the wall drain. Put the casting table directly below the tap to catch the molten metal and cast ingots."]
 	quest.7FC739DACD7867A5.title: "Fire in the Foundry"
 	quest.7FC739DACD7867A5.quest_desc: [
 		"Assemble at least a 3×3×2 hollow structure. Put heating coils across the inner floor and include the controller, fuel tank, and drain in its walls; corners are optional."
@@ -1512,19 +1512,19 @@
 	task.657ACBB62E227B3E.title: "Confirm: cast a part for the chosen vehicle in the IR casting facility"
 	quest.102E1C049855B09E.title: "Roll the Rail Stock"
 	quest.102E1C049855B09E.quest_desc: ["Use IR rolling equipment to make rail parts and needed plate. Cast parts and rolled stock leave different workshops for the same railway project."]
-	quest.2AF455C0A75DE36F.title: "Refractory Materials"
-	quest.2AF455C0A75DE36F.quest_desc: ["Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket."]
+	quest.2AF455C0A75DE36F.title: "Make Fire Clay"
+	quest.2AF455C0A75DE36F.quest_desc: ["Mix clay and sand to make fire clay. You'll use it for the foundry bricks and a bucket for carrying lava."]
 	quest.6F58464F9B0A4C6D.title: "The First Melt"
 	quest.6F58464F9B0A4C6D.quest_desc: [
 		"Build a hollow structure at least 3×3×2. Use heating coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be left empty."
 		""
 		"Once the controller recognizes the structure and fuel, insert feedstock to melt it. The smallest size processes one item at a time. If it does not form, hover over the controller item and hold W for its structure guide."
 	]
-	quest.2C927013590BC9B4.title: "Cast Iron"
+	quest.2C927013590BC9B4.title: "Cast Your First Iron Ingot"
 	quest.2C927013590BC9B4.quest_desc: [
-		"Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more."
+		"One iron ingot needs 90 mB of molten iron. Each raw iron gives 45 mB, while iron dust gives 90 mB."
 		""
-		"An iron ingot needs 90 mB of molten iron. Your first cast starts the supply for your next machines."
+		"You can melt two raw iron, or craft one into dust with an AllTheOres ore hammer and melt that instead. Using the hammer saves ore but wears down the tool."
 	]
 	quest.0D93BCC413802125.title: "Concentrate Uranium"
 	quest.0D93BCC413802125.quest_desc: ["Enrich uranium into yellow cake. It is not reactor fuel yet; the solid mineral is about to enter the chemical works."]
@@ -1750,9 +1750,9 @@
 	task.120F06A8527AF36A.title: "Optional tool: Andesite Funnel"
 	quest.5C8D9A26BD83EBB3.title: "Foundry Equipment"
 	quest.5C8D9A26BD83EBB3.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
-	task.3C8DF2B39B24CB40.title: "Stamp an ingot mold in the casting table"
-	quest.3092967BE621CDB3.title: "Copper Working"
-	quest.3092967BE621CDB3.quest_desc: ["Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused."]
+	task.3C8DF2B39B24CB40.title: "Stamp an ingot mold on the casting table"
+	quest.3092967BE621CDB3.title: "Copper Plates and Pipes"
+	quest.3092967BE621CDB3.quest_desc: ["Use a copper ore hammer to make copper plates, then craft fluid pipes from them. The pipes go into the heating coil that heats your foundry. The hammer wears down with use, but you can use it more than once."]
 	quest.598C66D81B581B6A.title: "Pump the Supply"
 	quest.598C66D81B581B6A.quest_desc: [
 		"For repeated lava trips, connect pipes, a pump and a tank. Right-click the crank to turn it; sneak and right-click to reverse the flow. Mine the filled tank with a pickaxe to move it with its lava."
@@ -1768,28 +1768,34 @@
 	task.21EC82D520F6BB5D.title: "Pour lava into the workshop’s fuel tank"
 	quest.471E8EED1A662F11.title: "Iron for a Press"
 	quest.471E8EED1A662F11.quest_desc: ["You have hammered plates by hand; a press can take over next. Stock enough iron for its iron block. Stamp replacement molds and replenish feedstock and fuel to keep the workshop running."]
-	quest.06F569FBECC830B1.title: "Fire a Bucket"
-	quest.06F569FBECC830B1.quest_desc: ["Shape fire clay into a bucket and fire it in a furnace. It remains reusable after carrying lava."]
+	quest.06F569FBECC830B1.title: "Bake a Clay Bucket"
+	quest.06F569FBECC830B1.quest_desc: ["Shape fire clay into a bucket and bake it in a furnace. The bucket won't break when you empty the lava, so you can use it again."]
 	quest.1D67A0CD670BA288.title: "Collect Lava"
-	quest.1D67A0CD670BA288.quest_desc: ["Right-click an underground lava source with the bucket. Flowing lava cannot be scooped. Bring the filled bucket back to your workshop."]
-	quest.0FE472A168E48161.title: "Commission the Foundry"
+	quest.1D67A0CD670BA288.quest_desc: ["Right-click a lava source with the bucket, then bring it back to your workshop. You can't collect flowing lava."]
+	quest.0FE472A168E48161.title: "Start the Foundry"
 	quest.0FE472A168E48161.quest_desc: [
-		"Build a hollow structure at least 3×3×2. Use coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be empty. Arrange the prepared casting table and mold for pouring."
+		"Build a foundry at least 3×3×2. Put heating coils on the inner floor and build the walls from fire bricks, the controller and the fuel tank. Leave the inside hollow; you can leave out the corners. Set up the tap, casting table and mold at the drain."
 		""
-		"Right-click the fuel tank with the lava bucket to fill it. Once the controller recognizes the structure and fuel, insert feedstock for your first melt. The smallest size processes one item at a time. If it does not form, hover over the controller item and hold W for its structure guide."
+		"Fill the fuel tank by right-clicking it with the lava bucket. Once the controller recognizes the structure and fuel, add metal to melt. The smallest foundry melts one item at a time."
+		""
+		"If it won't run, hover over the controller item and hold W to open the building guide."
 	]
-	task.4171D3014FD17177.title: "Prepare the mold and melt feedstock in the foundry"
+	task.4171D3014FD17177.title: "Prepare a mold and melt metal in the foundry"
 	quest.1051A3B8B5CB4CD2.title: "Iron for Ore Washing"
 	quest.1051A3B8B5CB4CD2.quest_desc: ["The next workshop uses a fan to wash crushed ore. Cast iron for four sheets and a new IE hammer, replacing the mold between pours. Hammering raw ore into dust saves ore."]
-	quest.2FC65B10EDCAE050.title: "Sheets for Ore Washing"
-	quest.2FC65B10EDCAE050.quest_desc: ["Make iron sheets for the next workshop’s washing fan. An IE hammer turns one ingot into one sheet; crafting the hammer needs two extra iron. Your ore hammer also works, but uses two ingots per sheet."]
-	task.012DBC78EC34265A.title: "Iron Sheets for the Fan"
-	quest.43A827EB1BBCF6EF.title: "Foundry Equipment"
-	quest.43A827EB1BBCF6EF.quest_desc: ["The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings."]
+	quest.2FC65B10EDCAE050.title: "Plates for Ore Washing"
+	quest.2FC65B10EDCAE050.quest_desc: ["You'll use a fan to wash ores in the next chapter. Make iron plates for it. An IE hammer makes one plate per ingot, but a new hammer costs two extra iron ingots. Your ore hammer also works, using two ingots per plate."]
+	task.012DBC78EC34265A.title: "Iron Plates for the Fan"
+	quest.43A827EB1BBCF6EF.title: "Foundry Parts"
+	quest.43A827EB1BBCF6EF.quest_desc: ["Make the controller and fuel tank for the walls, and heating coils for the inner floor. These parts also use bricks, so leave enough to build the walls."]
 	quest.77741D4F002E9ECA.title: "Build a Furnace"
-	quest.77741D4F002E9ECA.quest_desc: ["Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal."]
-	quest.1407B944BBB92BD9.title: "Smelt Copper"
-	quest.1407B944BBB92BD9.quest_desc: ["Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below."]
-	quest.20962177371DDC65.title: "Mine with Bronze"
-	quest.20962177371DDC65.quest_desc: ["Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks."]
+	quest.77741D4F002E9ECA.quest_desc: ["Build a furnace from cobblestone. You'll use it to smelt raw copper and bake fire clay. Fuel it with coal or charcoal."]
+	quest.1407B944BBB92BD9.title: "Your First Copper"
+	quest.1407B944BBB92BD9.quest_desc: ["Smelt raw copper in a furnace with coal or charcoal. In this pack, furnaces can smelt raw copper, tin and lead. For iron, you'll need the foundry below."]
+	quest.20962177371DDC65.title: "Bronze Pickaxe"
+	quest.20962177371DDC65.quest_desc: [
+		"If you'd rather save iron for machines, try a bronze pickaxe. It mines faster and lasts longer than a stone pickaxe."
+		""
+		"Melt three copper ingots and one tin ingot to get enough bronze for four ingots. Cast three of them and craft the pickaxe with two sticks."
+	]
 }

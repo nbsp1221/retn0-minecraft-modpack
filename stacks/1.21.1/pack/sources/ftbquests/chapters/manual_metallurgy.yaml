@@ -14,8 +14,8 @@ chapter:
     ko_kr: 01. 주조 작업장
     en_us: 01. The Foundry
   description:
-    ko_kr: 화로로 첫 구리를 제련하고 내화 재료를 준비해 주조 작업장을 가동하세요. 주조한 철을 다음 선광장에 공급합니다.
-    en_us: Smelt your first copper, prepare refractory materials and commission a casting workshop. Supply cast iron to the next ore-washing line.
+    ko_kr: 화로에서 구리를 얻고, 내화 점토로 제련소를 만들어 보세요. 철을 녹여 주괴로 만든 뒤 다음 선광장에 쓸 철판을 준비합니다.
+    en_us: Smelt copper in a furnace and use fire clay to build a foundry. Cast iron ingots, then make plates for the next ore-washing setup.
   default_quest_shape: square
   quests:
   - key: build_furnace
@@ -24,9 +24,9 @@ chapter:
       en_us: Build a Furnace
     description:
       ko_kr:
-      - 조약돌로 화로를 만드세요. 광물 제련과 내화 재료 소성에 함께 쓰입니다. 연료는 석탄이나 목탄을 넣으세요.
+      - 조약돌로 화로를 만드세요. 구리 원석을 제련하고 내화 점토를 굽는 데 씁니다. 연료로 석탄이나 목탄을 넣으세요.
       en_us:
-      - Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal.
+      - Build a furnace from cobblestone. You'll use it to smelt raw copper and bake fire clay. Fuel it with coal or charcoal.
     icon:
       id: minecraft:furnace
     dependencies: []
@@ -46,13 +46,13 @@ chapter:
     rewards: []
   - key: smelt_first_copper
     title:
-      ko_kr: 화로에서 첫 구리
-      en_us: Smelt Copper
+      ko_kr: 첫 구리 주괴
+      en_us: Your First Copper
     description:
       ko_kr:
-      - 채굴한 구리 원석을 연료와 함께 화로에 넣어 첫 주괴를 만드세요. 구리·주석·납 원석은 화로에서 제련할 수 있습니다. 철에는 아래의 주조 작업장이 필요합니다.
+      - 구리 원석을 화로에 넣고 석탄이나 목탄으로 제련하세요. 이 팩에서 화로로 제련할 수 있는 원석은 구리·주석·납입니다. 철은 아래에서 만들 제련소로 녹여야 합니다.
       en_us:
-      - Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below.
+      - Smelt raw copper in a furnace with coal or charcoal. In this pack, furnaces can smelt raw copper, tin and lead. For iron, you'll need the foundry below.
     icon:
       id: minecraft:copper_ingot
     dependencies:
@@ -73,13 +73,13 @@ chapter:
     rewards: []
   - key: copper_workshop
     title:
-      ko_kr: 구리 가공
-      en_us: Copper Working
+      ko_kr: 구리판과 파이프
+      en_us: Copper Plates and Pipes
     description:
       ko_kr:
-      - 구리 광물 망치로 주괴를 판으로 두드리고 유체 파이프를 조합하세요. 이 관은 가열 코일에 들어갑니다. 망치는 닳지만 다시 쓸 수 있습니다.
+      - 구리 광물 망치로 구리 주괴를 판으로 만들고, 그 판으로 유체 파이프를 조합하세요. 파이프는 제련소를 데울 가열 코일의 재료입니다. 망치는 쓸 때마다 닳지만 여러 번 쓸 수 있습니다.
       en_us:
-      - Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused.
+      - Use a copper ore hammer to make copper plates, then craft fluid pipes from them. The pipes go into the heating coil that heats your foundry. The hammer wears down with use, but you can use it more than once.
     icon:
       id: create:fluid_pipe
     position:
@@ -109,12 +109,12 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 점토와 모래로 내화 점토를 만드세요. 제련소의 벽돌과 용암을 담을 양동이에 함께 쓰입니다.
+      - 점토와 모래를 섞어 내화 점토를 만드세요. 이 재료로 제련소의 벽돌과 용암을 옮길 양동이를 만들 수 있습니다.
       en_us:
-      - Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket.
+      - Mix clay and sand to make fire clay. You'll use it for the foundry bricks and a bucket for carrying lava.
     title:
-      ko_kr: 내화 재료 준비
-      en_us: Refractory Materials
+      ko_kr: 내화 점토 만들기
+      en_us: Make Fire Clay
     position:
     - 0.0
     - -8.0
@@ -136,9 +136,9 @@ chapter:
       en_us: Fire Bricks
     description:
       ko_kr:
-      - 내화 점토를 구워 내화 벽돌을 얻고, 벽돌을 조합해 검은 내화 벽돌 블록을 만드세요. 작업장 크기를 정한 뒤 벽과 부품에 들어갈 몫을 나눠 두세요.
+      - 내화 점토를 화로에 굽고, 나온 벽돌로 검은 내화 벽돌 블록을 조합하세요. 벽돌은 제련소 벽뿐 아니라 부품을 만들 때도 쓰니, 벽에 쓸 몫도 남겨 두세요.
       en_us:
-      - Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings.
+      - Bake fire clay in a furnace, then craft the bricks into black fire-brick blocks. You'll need bricks for both the walls and the foundry parts, so keep some for the walls.
     dependencies:
     - quest: fire_clay
     tasks:
@@ -156,12 +156,12 @@ chapter:
   - key: refractory_vessel
     title:
       ko_kr: 내화 양동이 굽기
-      en_us: Fire a Bucket
+      en_us: Bake a Clay Bucket
     description:
       ko_kr:
-      - 내화 점토로 양동이 모양을 빚고 화로에 구우세요. 용암을 옮겨도 빈 양동이는 남아 다시 쓸 수 있습니다.
+      - 내화 점토로 양동이를 빚어 화로에 구우세요. 이 양동이는 용암을 비워도 깨지지 않아 다시 쓸 수 있습니다.
       en_us:
-      - Shape fire clay into a bucket and fire it in a furnace. It remains reusable after carrying lava.
+      - Shape fire clay into a bucket and bake it in a furnace. The bucket won't break when you empty the lava, so you can use it again.
     icon:
       id: ceramicbucket:ceramic_bucket
     dependencies:
@@ -207,17 +207,17 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 제어기는 벽에, 가열 코일은 내부 바닥에 들어갑니다. 연료 탱크도 벽에 붙이세요. 부품을 만든 뒤 벽을 쌓을 내화 벽돌이 남아 있는지 확인하세요.
+      - 벽에 들어갈 제어기와 연료 탱크, 안쪽 바닥에 놓을 가열 코일을 만드세요. 부품에도 벽돌이 들어가니, 벽을 쌓을 만큼은 남겨 두세요.
       en_us:
-      - The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings.
+      - Make the controller and fuel tank for the walls, and heating coils for the inner floor. These parts also use bricks, so leave enough to build the walls.
     icon:
       id: productivemetalworks:black_foundry_controller
     position:
     - -2.4
     - 0.0
     title:
-      ko_kr: 제련소 설비
-      en_us: Foundry Equipment
+      ko_kr: 제련소 부품
+      en_us: Foundry Parts
     dependencies:
     - quest: fire_refractory_bricks
     - quest: copper_workshop
@@ -226,13 +226,13 @@ chapter:
     rewards: []
   - key: first_lava
     title:
-      ko_kr: 첫 용암을 담다
+      ko_kr: 용암 담아 오기
       en_us: Collect Lava
     description:
       ko_kr:
-      - 양동이를 들고 지하의 용암 원천을 우클릭하세요. 흐르는 용암은 담을 수 없습니다. 채운 양동이를 작업장으로 가져오세요.
+      - 용암 원천을 양동이로 우클릭해 담고, 작업장으로 가져오세요. 흐르는 용암은 담을 수 없습니다.
       en_us:
-      - Right-click an underground lava source with the bucket. Flowing lava cannot be scooped. Bring the filled bucket back to your workshop.
+      - Right-click a lava source with the bucket, then bring it back to your workshop. You can't collect flowing lava.
     icon:
       id: ceramicbucket:ceramic_bucket
       components: &id001
@@ -282,16 +282,16 @@ chapter:
         count: 1
     description:
       ko_kr:
-      - 벽의 배출구에 출탕구를 붙이고 바로 아래에 주조대를 놓으세요. 금속이 흐를 짧은 길입니다.
+      - 벽의 배출구에 출탕구를 붙이세요. 출탕구 바로 아래에 주조대를 놓으면 녹인 금속을 받아 주괴로 만들 수 있습니다.
       en_us:
-      - Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
+      - Attach a tap to the wall drain. Put the casting table directly below the tap to catch the molten metal and cast ingots.
     icon:
       id: productivemetalworks:black_foundry_drain
     position:
     - 0.0
     - 0.0
     title:
-      ko_kr: 출탕 작업대
+      ko_kr: 출탕구와 주조대
       en_us: Pouring Station
     id: 275D67ABBD334FBE
     dependencies:
@@ -307,16 +307,16 @@ chapter:
       id: kubejs:ingot_fire_clay_mold
     title:
       ko_kr: 주괴 주형 찍기
-      en_us: Stamp a Mold
+      en_us: Stamp an Ingot Mold
     description:
       ko_kr:
-      - 주조대에 내화 점토를 펴고 아무 주괴나 바닐라 벽돌로 모양을 찍으세요. 찍는 도구는 남지만 주형은 한 번 쓰면 소모됩니다.
+      - 주조대에 내화 점토를 놓고, 아무 주괴나 바닐라 벽돌로 주괴 모양을 찍으세요. 찍는 데 쓴 주괴나 벽돌은 그대로 남습니다.
       - ''
-      - 쇳물이 준비되면 출탕구를 우클릭해 붓고, 식은 뒤 주조대를 우클릭해 꺼내세요. 다음 주괴에는 새 주형을 찍습니다.
+      - 금속이 녹으면 출탕구를 우클릭해 붓고, 식은 뒤 주조대를 우클릭해 꺼내세요. 주형은 한 번 쓰면 소모되니, 다음 주괴를 만들 때 다시 찍어야 합니다.
       en_us:
-      - Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold.
+      - Put fire clay on the casting table and stamp it with any ingot or a vanilla brick. You keep the ingot or brick used for stamping.
       - ''
-      - With molten metal ready, right-click the tap to pour. Once it cools, right-click the table to collect it. Stamp a fresh mold for the next ingot.
+      - Once the metal has melted, right-click the tap to pour. After it cools, right-click the table to collect the ingot. Each cast uses up the mold, so stamp a new one for the next ingot.
     dependencies:
     - quest: casting_front
     tasks:
@@ -324,7 +324,7 @@ chapter:
       type: checkmark
       title:
         ko_kr: 주조대에 주괴 주형 찍기
-        en_us: Stamp an ingot mold in the casting table
+        en_us: Stamp an ingot mold on the casting table
     rewards: []
     shape: square
     size: 1
@@ -337,17 +337,21 @@ chapter:
     icon:
       id: productivemetalworks:black_foundry_controller
     title:
-      ko_kr: 주조 작업장 가동
-      en_us: Commission the Foundry
+      ko_kr: 제련소 가동하기
+      en_us: Start the Foundry
     description:
       ko_kr:
-      - 내부가 빈 최소 3×3×2 구조를 만드세요. 내부 바닥은 코일로, 벽은 내화 벽돌·제어기·연료 탱크로 구성합니다. 모서리는 비워도 됩니다. 준비한 주조대와 주형으로 출탕할 수 있게 배치하세요.
+      - 제련소는 최소 3×3×2 크기로 만드세요. 안쪽 바닥에 가열 코일을 놓고, 벽은 내화 벽돌·제어기·연료 탱크로 쌓습니다. 안쪽은 비우고 모서리는 생략해도 됩니다. 배출구 쪽에는 준비한 출탕구와 주조대·주형을 놓으세요.
       - ''
-      - 용암 양동이로 연료 탱크를 우클릭해 채우세요. 제어기에서 구조와 연료가 인식되면 원료를 넣어 첫 용융을 시작합니다. 최소 크기는 원료 하나씩 처리합니다. 구조가 잡히지 않으면 제어기 아이템에 마우스를 올리고 W를 길게 눌러 구조 안내를 여세요.
+      - 용암 양동이로 연료 탱크를 우클릭해 채우세요. 제어기가 구조와 연료를 인식하면 금속을 넣어 녹이세요. 최소 크기의 제련소는 한 번에 하나씩 녹입니다.
+      - ''
+      - 제련소가 작동하지 않으면 제어기 아이템에 마우스를 올리고 W를 길게 눌러 구조 안내를 확인하세요.
       en_us:
-      - Build a hollow structure at least 3×3×2. Use coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be empty. Arrange the prepared casting table and mold for pouring.
+      - Build a foundry at least 3×3×2. Put heating coils on the inner floor and build the walls from fire bricks, the controller and the fuel tank. Leave the inside hollow; you can leave out the corners. Set up the tap, casting table and mold at the drain.
       - ''
-      - Right-click the fuel tank with the lava bucket to fill it. Once the controller recognizes the structure and fuel, insert feedstock for your first melt. The smallest size processes one item at a time. If it does not form, hover over the controller item and hold W for its structure guide.
+      - Fill the fuel tank by right-clicking it with the lava bucket. Once the controller recognizes the structure and fuel, add metal to melt. The smallest foundry melts one item at a time.
+      - ''
+      - If it won't run, hover over the controller item and hold W to open the building guide.
     dependencies:
     - quest: foundry_equipment
     - quest: first_lava
@@ -356,8 +360,8 @@ chapter:
     - key: commission
       type: checkmark
       title:
-        ko_kr: 주형을 준비하고 제련소에서 원료 녹이기
-        en_us: Prepare the mold and melt feedstock in the foundry
+        ko_kr: 주형을 준비하고 제련소에서 금속 녹이기
+        en_us: Prepare a mold and melt metal in the foundry
     rewards: []
   - key: cast_create_entry_iron
     position:
@@ -368,17 +372,17 @@ chapter:
     icon:
       id: minecraft:iron_ingot
     title:
-      ko_kr: 첫 철괴 주조
-      en_us: Cast Iron
+      ko_kr: 첫 철괴 만들기
+      en_us: Cast Your First Iron Ingot
     description:
       ko_kr:
-      - 철 원석은 45 mB, 철 가루는 90 mB로 녹습니다. 원석과 AllTheOres 광물 망치를 조합하면 철 가루를 얻습니다. 망치질로 광석을 아낄지, 원석을 더 캘지 선택하세요.
+      - 철괴 하나를 만들려면 녹은 철 90 mB가 필요합니다. 철 원석 하나는 45 mB, 철 가루 하나는 90 mB로 녹습니다.
       - ''
-      - 철괴 하나에는 녹은 철 90 mB가 필요합니다. 첫 철을 꺼내면 다음 기계를 만들 재료가 마련되기 시작합니다.
+      - 원석 두 개를 바로 녹여도 되고, 하나를 AllTheOres 광물 망치로 가루로 만든 뒤 녹여도 됩니다. 망치를 쓰면 원석을 아낄 수 있지만 망치는 닳습니다.
       en_us:
-      - Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more.
+      - One iron ingot needs 90 mB of molten iron. Each raw iron gives 45 mB, while iron dust gives 90 mB.
       - ''
-      - An iron ingot needs 90 mB of molten iron. Your first cast starts the supply for your next machines.
+      - You can melt two raw iron, or craft one into dust with an AllTheOres ore hammer and melt that instead. Using the hammer saves ore but wears down the tool.
     dependencies:
     - quest: commission_workshop
     tasks:
@@ -400,13 +404,13 @@ chapter:
     id: 2C927013590BC9B4
   - key: fan_plate_order
     title:
-      ko_kr: 선광장에 보낼 철판
-      en_us: Sheets for Ore Washing
+      ko_kr: 선풍기에 쓸 철판
+      en_us: Plates for Ore Washing
     description:
       ko_kr:
-      - 다음 선광장의 선풍기에 쓸 철판을 만드세요. IE 망치는 주괴 하나로 판 하나를 만들며, 새 망치에는 철 두 개가 더 필요합니다. 기존 광물 망치를 쓰면 판 하나에 주괴 두 개가 듭니다.
+      - 다음 장에서는 선풍기로 광물을 씻습니다. 선풍기에 쓸 철판을 준비하세요. IE 망치는 철괴 하나로 철판 하나를 만들지만, 망치를 새로 만들려면 철괴 두 개가 더 듭니다. 이미 가진 광물 망치로도 만들 수 있지만 철판 하나에 철괴 두 개를 씁니다.
       en_us:
-      - Make iron sheets for the next workshop’s washing fan. An IE hammer turns one ingot into one sheet; crafting the hammer needs two extra iron. Your ore hammer also works, but uses two ingots per sheet.
+      - You'll use a fan to wash ores in the next chapter. Make iron plates for it. An IE hammer makes one plate per ingot, but a new hammer costs two extra iron ingots. Your ore hammer also works, using two ingots per plate.
     icon:
       id: alltheores:iron_plate
     dependencies:
@@ -416,7 +420,7 @@ chapter:
       type: item
       title:
         ko_kr: 선풍기용 철판
-        en_us: Iron Sheets for the Fan
+        en_us: Iron Plates for the Fan
       fields:
         item:
           id: alltheores:iron_plate
@@ -430,13 +434,17 @@ chapter:
     - 8.0
   - key: make_bronze_pickaxe
     title:
-      ko_kr: 채굴 도구를 청동으로
-      en_us: Mine with Bronze
+      ko_kr: 청동 곡괭이
+      en_us: Bronze Pickaxe
     description:
       ko_kr:
-      - 철을 기계에 남겨 두고 싶다면 청동 곡괭이를 만들어 보세요. 돌 곡괭이보다 빠르고 오래갑니다. 구리 세 개와 주석 하나를 녹이면 주괴 네 개 분량의 청동이 됩니다. 그중 세 개를 주조해 막대기와 조합하세요.
+      - 철을 기계에 쓰고 싶다면 청동 곡괭이를 만들어 보세요. 돌 곡괭이보다 빠르고 오래 쓸 수 있습니다.
+      - ''
+      - 구리 주괴 세 개와 주석 주괴 하나를 녹이면 청동 주괴 네 개 분량이 나옵니다. 그중 세 개를 주조해 막대기 두 개와 조합하세요.
       en_us:
-      - Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks.
+      - If you'd rather save iron for machines, try a bronze pickaxe. It mines faster and lasts longer than a stone pickaxe.
+      - ''
+      - Melt three copper ingots and one tin ingot to get enough bronze for four ingots. Cast three of them and craft the pickaxe with two sticks.
     icon:
       id: mekanismtools:bronze_pickaxe
     dependencies:

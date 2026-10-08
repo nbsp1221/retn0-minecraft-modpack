@@ -1,26 +1,26 @@
 schema_version: 1
 chapter: manual_metallurgy
 entry: Craft a furnace and smelt first copper; independently prepare refractory clay. Furnace copper, tin and lead are the bootstrap boundary; iron minerals need the foundry.
-exit: Commission a casting-ready manual workshop, cast first iron and supply fan iron sheets using any valid tool. Optionally replace a stone pickaxe with bronze while reserving iron for machines.
+exit: Commission a casting-ready manual workshop, cast first iron and supply fan iron plates using any valid tool. Optionally replace a stone pickaxe with bronze while reserving iron for machines.
 external_quests: {}
 quests:
 - key: build_furnace
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
-  goal: Build a furnace from cobblestone. It smelts your first metal and fires refractory materials. Fuel it with coal or charcoal.
+  goal: Build a furnace from cobblestone. You'll use it to smelt raw copper and bake fire clay. Fuel it with coal or charcoal.
   prerequisites: []
   optional: false
   purpose: Expose the shared smelting and refractory-firing tool without a second furnace demand.
 - key: smelt_first_copper
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
-  goal: Smelt raw copper with fuel to make your first ingot. Raw copper, tin and lead can be smelted in a furnace. Iron needs the casting workshop below.
+  goal: Smelt raw copper in a furnace with coal or charcoal. In this pack, furnaces can smelt raw copper, tin and lead. For iron, you'll need the foundry below.
   prerequisites:
   - build_furnace
   optional: false
   purpose: Learn the permitted furnace-metals boundary by performing one first smelt; do not require all three metals.
 - key: copper_workshop
-  goal: Hammer copper ingots into plates with a copper ore hammer, then craft fluid pipes for the heating coil. The hammer wears down but can be reused.
+  goal: Use a copper ore hammer to make copper plates, then craft fluid pipes from them. The pipes go into the heating coil that heats your foundry. The hammer wears down with use, but you can use it more than once.
   purpose: Use the smelted copper to make shared fluid components without iron.
   prerequisites:
   - smelt_first_copper
@@ -28,14 +28,14 @@ quests:
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
 - key: fire_clay
-  goal: Mix clay and sand into fire clay for both the foundry walls and a lava-carrying bucket.
+  goal: Mix clay and sand to make fire clay. You'll use it for the foundry bricks and a bucket for carrying lava.
   purpose: Prepare the shared material for walls and a reusable lava vessel independently of the copper branch.
   prerequisites: []
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: fire_refractory_bricks
-  goal: Fire the clay into refractory bricks and assemble black fire bricks. Choose the workshop size, then set aside material for both walls and fittings.
+  goal: Bake fire clay in a furnace, then craft the bricks into black fire-brick blocks. You'll need bricks for both the walls and the foundry parts, so keep some for the walls.
   purpose: Refractory Bricks
   prerequisites:
   - fire_clay
@@ -43,15 +43,15 @@ quests:
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: refractory_vessel
-  goal: Shape fire clay into a bucket and fire it in a furnace. It remains reusable after carrying lava.
-  purpose: Fire a Bucket
+  goal: Shape fire clay into a bucket and bake it in a furnace. The bucket won't break when you empty the lava, so you can use it again.
+  purpose: Bake a Clay Bucket
   prerequisites:
   - fire_clay
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
 - key: foundry_equipment
-  goal: The controller and fuel tank go in the walls; heating coils form the inner floor. Keep enough refractory bricks to build the walls after crafting the fittings.
+  goal: Make the controller and fuel tank for the walls, and heating coils for the inner floor. These parts also use bricks, so leave enough to build the walls.
   purpose: Prepare controller, coil and tank for the casting workshop.
   prerequisites:
   - fire_refractory_bricks
@@ -60,7 +60,7 @@ quests:
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: first_lava
-  goal: Right-click an underground lava source with the bucket. Flowing lava cannot be scooped. Bring the filled bucket back to your workshop.
+  goal: Right-click a lava source with the bucket, then bring it back to your workshop. You can't collect flowing lava.
   purpose: Collect Lava
   prerequisites:
   - refractory_vessel
@@ -68,7 +68,7 @@ quests:
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
 - key: casting_front
-  goal: Attach a tap to the wall drain and put the casting table directly below it. Give the metal a short route out.
+  goal: Attach a tap to the wall drain. Put the casting table directly below the tap to catch the molten metal and cast ingots.
   purpose: Pouring Station
   prerequisites:
   - fire_refractory_bricks
@@ -76,16 +76,16 @@ quests:
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: stamp_consumable_mold
-  goal: Spread fire clay on the casting table and stamp it with any ingot or vanilla brick. The stamping tool remains, but each cast consumes the mold.
-  purpose: Stamp a Mold
+  goal: Put fire clay on the casting table and stamp it with any ingot or a vanilla brick. You keep the ingot or brick used for stamping.
+  purpose: Stamp an Ingot Mold
   prerequisites:
   - casting_front
   optional: false
   proof: Player confirmation of observed physical interaction; not automatic operation detection.
   reward_role: The completed capability or chosen equipment is the reward.
 - key: commission_workshop
-  goal: Build a hollow structure at least 3×3×2. Use coils for the inner floor and refractory bricks, a controller and fuel tank for the walls. Corners may be empty. Arrange the prepared casting table and mold for pouring.
-  purpose: Commission the Foundry
+  goal: Build a foundry at least 3×3×2. Put heating coils on the inner floor and build the walls from fire bricks, the controller and the fuel tank. Leave the inside hollow; you can leave out the corners. Set up the tap, casting table and mold at the drain.
+  purpose: Start the Foundry
   prerequisites:
   - foundry_equipment
   - first_lava
@@ -94,16 +94,16 @@ quests:
   proof: Player confirmation of observed physical interaction; not automatic operation detection.
   reward_role: Capability gained; no progression skip.
 - key: cast_create_entry_iron
-  goal: Raw iron melts into 45 mB; iron dust gives 90 mB. Craft raw iron with an AllTheOres ore hammer to obtain dust. Choose between hammering to save ore and mining more.
-  purpose: Cast Your First Iron
+  goal: One iron ingot needs 90 mB of molten iron. Each raw iron gives 45 mB, while iron dust gives 90 mB.
+  purpose: Cast Your First Iron Ingot
   prerequisites:
   - commission_workshop
   optional: false
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Modest workshop furnishing or food; no progression skip.
 - key: fan_plate_order
-  goal: Make iron sheets for the next workshop’s washing fan. An IE hammer turns one ingot into one sheet; crafting the hammer needs two extra iron. Your ore hammer also works, but uses two ingots per sheet.
-  purpose: Sheets for Ore Washing
+  goal: You'll use a fan to wash ores in the next chapter. Make iron plates for it. An IE hammer makes one plate per ingot, but a new hammer costs two extra iron ingots. Your ore hammer also works, using two ingots per plate.
+  purpose: Plates for Ore Washing
   prerequisites:
   - cast_create_entry_iron
   optional: false
@@ -112,7 +112,7 @@ quests:
 - key: make_bronze_pickaxe
   proof: Nonconsuming item/filter observation; not crafting provenance.
   reward_role: Capability gained; no progression skip.
-  goal: Keep iron for your machines by making a bronze pickaxe. It is faster and lasts longer than stone. Melt three copper ingots and one tin ingot for four ingots’ worth of bronze. Cast three ingots and craft them with sticks.
+  goal: If you'd rather save iron for machines, try a bronze pickaxe. It mines faster and lasts longer than a stone pickaxe.
   prerequisites:
   - commission_workshop
   optional: true
