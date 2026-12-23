@@ -1,0 +1,4 @@
+interface:
+  display_name: "Develop Modpack Quests"
+  short_description: "Design and deliver complete quest chapters"
+  default_prompt: "Use $develop-modpack-quests to create or improve quest content that fulfills the campaign goals and matches the playable pack."

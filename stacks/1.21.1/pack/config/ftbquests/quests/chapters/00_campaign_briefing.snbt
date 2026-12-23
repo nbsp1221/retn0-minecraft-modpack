@@ -1,0 +1,402 @@
+{
+	id: "5761727DE401EC58"
+	group: "2000000000000001"
+	order_index: 0
+	filename: "00_campaign_briefing"
+	icon: {
+		id: "minecraft:compass"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	autofocus_id: "53BF80F2A9472AD7"
+	quests: [
+		{
+			x: -8.75d
+			y: -2.0d
+			id: "53BF80F2A9472AD7"
+			shape: "hexagon"
+			size: 2.0d
+			icon: {
+				id: "minecraft:crafting_table"
+			}
+			tasks: [{
+				id: "79236CD0663B8D93"
+				type: "item"
+				item: {
+					id: "minecraft:crafting_table"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.5d
+			y: -2.0d
+			id: "015D08B98AA6FBFE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "productivemetalworks:black_foundry_controller"
+			}
+			dependencies: ["53BF80F2A9472AD7"]
+			tasks: [{
+				id: "52B2B7A38953F369"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.75d
+			y: -2.0d
+			id: "50067C218D23DF0E"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			dependencies: [
+				"015D08B98AA6FBFE"
+				"433DDC33D2847B02"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "61A8DC134F2BFD80"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "minecraft:iron_ingot"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.75d
+			y: -0.48d
+			id: "3CBE777D2189E55B"
+			shape: "square"
+			size: 0.9d
+			icon: {
+				id: "create:encased_fan"
+			}
+			optional: true
+			dependencies: ["50067C218D23DF0E"]
+			tasks: [{
+				id: "72CFD615A0E2AAE7"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.75d
+			y: 0.84d
+			id: "2B9CB79D2333B253"
+			shape: "hexagon"
+			size: 1.14d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			optional: true
+			dependencies: [
+				"3CBE777D2189E55B"
+				"1AC2B83D2D3E484B"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "13541D19B4D4B7DE"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "minecraft:iron_ingot"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -2.0d
+			id: "7D2D59F146BAD6B4"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:blastbrick"
+			}
+			dependencies: ["50067C218D23DF0E"]
+			tasks: [{
+				id: "4F4AD99320810559"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.25d
+			y: -2.0d
+			id: "22C10FB5679EBE92"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: [
+				"7D2D59F146BAD6B4"
+				"38D11241ABEF85D0"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "6AF0D263F392FE2A"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "alltheores:steel_plate"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.25d
+			y: 0.0d
+			id: "32CE67B4E14106CE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ae2:inscriber"
+			}
+			dependencies: ["22C10FB5679EBE92"]
+			tasks: [{
+				id: "17496902DFAEDB2D"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.25d
+			y: 2.0d
+			id: "57125E32E468D4FF"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "mekanism:steel_casing"
+			}
+			dependencies: [
+				"32CE67B4E14106CE"
+				"4C76D1AC46A23B03"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "1344ADA8E5FB2509"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "mekanism:steel_casing"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.5d
+			y: 2.0d
+			id: "67BA88ABF4DB753C"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:pressurized_reaction_chamber"
+			}
+			dependencies: ["57125E32E468D4FF"]
+			tasks: [{
+				id: "34A53F9072F91480"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: 2.0d
+			id: "0C9EE51585F34DAC"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "ad_astra:steel_engine"
+			}
+			dependencies: [
+				"67BA88ABF4DB753C"
+				"6C1A76473E0C541F"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "34211F5AAC296F5D"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "ad_astra:steel_engine"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.5d
+			y: 0.0d
+			id: "0DFB1489598A104B"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanismgenerators:fission_reactor_casing"
+			}
+			dependencies: ["57125E32E468D4FF"]
+			tasks: [{
+				id: "61A37265DF5DC3CB"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: 0.0d
+			id: "71AE565CF840AA9F"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "ad_astra:rocket_nose_cone"
+			}
+			dependencies: [
+				"0DFB1489598A104B"
+				"3574A03BBE7A1199"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "45F9ABB5FFB7C70B"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "ad_astra:rocket_nose_cone"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.25d
+			y: 0.0d
+			id: "0D35F27A5A905A4A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:nasa_workbench"
+			}
+			dependencies: [
+				"6D6C64DBCDCA55C7"
+				"71AE565CF840AA9F"
+				"0C9EE51585F34DAC"
+			]
+			tasks: [{
+				id: "7A7695F0CF37A98F"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.0d
+			y: 0.0d
+			id: "5683468B3F269EB4"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "ad_astra:tier_1_rocket"
+			}
+			dependencies: [
+				"0D35F27A5A905A4A"
+				"6947B8DF8105A2F5"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "1F76B1433F0BEBA2"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "ad_astra:tier_1_rocket"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.5d
+			y: -2.0d
+			id: "0EE0E31A355F73E8"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: ["22C10FB5679EBE92"]
+			tasks: [{
+				id: "08DA49FE86DC7706"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: -2.0d
+			id: "6D6C64DBCDCA55C7"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "ad_astra:rocket_fin"
+			}
+			dependencies: [
+				"0EE0E31A355F73E8"
+				"7FBA8E33D209DBC0"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "3BA66FC3FCC3C05B"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "ad_astra:rocket_fin"
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.25d
+			y: 0.0d
+			id: "0BDA59D508A9CFC5"
+			shape: "circle"
+			size: 2.0d
+			icon: {
+				id: "ad_astra:moon_stone"
+			}
+			dependencies: [
+				"5683468B3F269EB4"
+				"7DF765F0C98B1651"
+			]
+			progression_mode: "linear"
+			tasks: [{
+				id: "192AEDFA03E79083"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "ad_astra:moon_stone"
+				}
+			}]
+			rewards: [ ]
+		}
+	]
+}

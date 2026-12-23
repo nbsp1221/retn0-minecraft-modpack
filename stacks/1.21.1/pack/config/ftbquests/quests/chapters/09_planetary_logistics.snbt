@@ -1,0 +1,726 @@
+{
+	id: "5117CC95E28C96C8"
+	group: "2000000000000002"
+	order_index: 1
+	filename: "09_planetary_logistics"
+	icon: {
+		id: "ad_astra:tier_4_rocket"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -4.0d
+			y: -4.5d
+			id: "1403F65C42CC00BB"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "ad_astra:desh_plate"
+			}
+			tasks: [
+				{
+					id: "5D06208B9BF4BE88"
+					type: "item"
+					item: {
+						id: "ad_astra:desh_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "27DA340776155AA5"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_2_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -4.5d
+			id: "47E91850A704F611"
+			shape: "hexagon"
+			size: 1.45d
+			icon: {
+				id: "ad_astra:tier_2_rocket"
+			}
+			dependencies: [
+				"6B63B512D6BA09E1"
+				"68F6CA8809EB9502"
+				"231B0DB65D70AF67"
+			]
+			tasks: [{
+				id: "7FB25D7A8A3C0F47"
+				type: "item"
+				item: {
+					id: "ad_astra:tier_2_rocket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: -4.5d
+			id: "735F913A5F69107B"
+			shape: "hexagon"
+			size: 1.75d
+			icon: {
+				id: "ad_astra:mars_stone"
+			}
+			dependencies: ["47E91850A704F611"]
+			tasks: [{
+				id: "31077334F3D55F89"
+				type: "dimension"
+				dimension: "ad_astra:mars"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: 0.0d
+			id: "61F537F151257A71"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "ad_astra:ostrum_plate"
+			}
+			tasks: [
+				{
+					id: "36022AB882B548C6"
+					type: "item"
+					item: {
+						id: "ad_astra:ostrum_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1965617D3113FC13"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_3_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "1F55AAE0014F9A07"
+			shape: "hexagon"
+			size: 1.45d
+			icon: {
+				id: "ad_astra:tier_3_rocket"
+			}
+			dependencies: [
+				"45727692746E1E2F"
+				"0E2F016C9E2B633B"
+				"6BE8AADED85076FE"
+			]
+			tasks: [{
+				id: "4BBF4D0590D90F47"
+				type: "item"
+				item: {
+					id: "ad_astra:tier_3_rocket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.75d
+			y: 0.0d
+			id: "49E9D15057370FAE"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:netherite_space_suit"
+			}
+			optional: true
+			dependencies: ["61F537F151257A71"]
+			tasks: [
+				{
+					id: "71D38D0ED4583E27"
+					type: "item"
+					item: {
+						id: "ad_astra:netherite_space_helmet"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "0F419E7789387F83"
+					type: "item"
+					item: {
+						id: "ad_astra:netherite_space_suit"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "7094BBBBE197D7B7"
+					type: "item"
+					item: {
+						id: "ad_astra:netherite_space_pants"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "66828ECA5AF91B19"
+					type: "item"
+					item: {
+						id: "ad_astra:netherite_space_boots"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -1.85d
+			id: "5EC3F4DCB5B62CB0"
+			shape: "circle"
+			size: 1.1d
+			icon: {
+				id: "ad_astra:mercury_stone"
+			}
+			optional: true
+			dependencies: ["1F55AAE0014F9A07"]
+			tasks: [{
+				id: "19600F6BC41DD001"
+				type: "dimension"
+				dimension: "ad_astra:mercury"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 0.0d
+			id: "5CD4CBB12F1A2345"
+			shape: "hexagon"
+			size: 1.75d
+			icon: {
+				id: "ad_astra:venus_stone"
+			}
+			dependencies: ["1F55AAE0014F9A07"]
+			tasks: [{
+				id: "595C96D9D41297C1"
+				type: "dimension"
+				dimension: "ad_astra:venus"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.0d
+			y: 4.5d
+			id: "0D629F61026CE833"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "ad_astra:calorite_plate"
+			}
+			tasks: [
+				{
+					id: "511342998DBD1AD5"
+					type: "item"
+					item: {
+						id: "ad_astra:calorite_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "76C0A964710D3E74"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_4_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 4.5d
+			id: "2669397307B12CD7"
+			shape: "hexagon"
+			size: 1.45d
+			icon: {
+				id: "ad_astra:tier_4_rocket"
+			}
+			dependencies: [
+				"17021C97F2C5385A"
+				"039CC32A70C853BC"
+				"3E8507AC8BAD6EDF"
+			]
+			tasks: [{
+				id: "6B140B4F32ED5639"
+				type: "item"
+				item: {
+					id: "ad_astra:tier_4_rocket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.0d
+			y: 4.5d
+			id: "5BAC6E97627E4DE7"
+			shape: "hexagon"
+			size: 2.0d
+			icon: {
+				id: "ad_astra:glacio_stone"
+			}
+			dependencies: ["2669397307B12CD7"]
+			tasks: [{
+				id: "2E5AC0E858442214"
+				type: "dimension"
+				dimension: "ad_astra:glacio"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 0.0d
+			id: "0B9E13C72C30588B"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "minecraft:grass_block"
+			}
+			optional: true
+			dependencies: [
+				"7DF765F0C98B1651"
+				"735F913A5F69107B"
+				"5CD4CBB12F1A2345"
+				"5EC3F4DCB5B62CB0"
+				"5BAC6E97627E4DE7"
+			]
+			dependency_requirement: "one_completed"
+			progression_mode: "linear"
+			hide_dependency_lines: true
+			tasks: [{
+				id: "711E613773DA39D9"
+				type: "dimension"
+				dimension: "minecraft:overworld"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: -1.5d
+			id: "2CB71600833F333C"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:fuel_bucket"
+			}
+			optional: true
+			dependencies: [
+				"7DF765F0C98B1651"
+				"735F913A5F69107B"
+				"5CD4CBB12F1A2345"
+				"5EC3F4DCB5B62CB0"
+				"5BAC6E97627E4DE7"
+			]
+			dependency_requirement: "one_completed"
+			hide_dependency_lines: true
+			tasks: [{
+				id: "6507168882542B37"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 1.5d
+			id: "3882C28032366D0C"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:solar_panel"
+			}
+			optional: true
+			dependencies: [
+				"7DF765F0C98B1651"
+				"735F913A5F69107B"
+				"5CD4CBB12F1A2345"
+				"5EC3F4DCB5B62CB0"
+				"5BAC6E97627E4DE7"
+			]
+			dependency_requirement: "one_completed"
+			hide_dependency_lines: true
+			tasks: [{
+				id: "39D9640BD9B4DBA6"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 3.0d
+			id: "5D6F866692C8DD24"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:oxygen_distributor"
+			}
+			optional: true
+			dependencies: ["3882C28032366D0C"]
+			tasks: [
+				{
+					id: "6A0CCBF595ACCEF1"
+					type: "item"
+					item: {
+						id: "ad_astra:oxygen_distributor"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "3CD5190769CD85AF"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -5.9d
+			id: "6B63B512D6BA09E1"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:desh_engine"
+			}
+			dependencies: ["1403F65C42CC00BB"]
+			tasks: [
+				{
+					id: "79D038829341BF7F"
+					type: "item"
+					item: {
+						id: "ad_astra:desh_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4E1D9E0B1FA53F82"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_2_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -3.1d
+			id: "68F6CA8809EB9502"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:desh_tank"
+			}
+			dependencies: ["1403F65C42CC00BB"]
+			tasks: [
+				{
+					id: "1148FC7980D8191A"
+					type: "item"
+					item: {
+						id: "ad_astra:desh_tank"
+						count: 1
+					}
+					count: 2L
+					optional_task: true
+				}
+				{
+					id: "7BA8AECFDFDED3EE"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_2_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -1.4d
+			id: "45727692746E1E2F"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:ostrum_engine"
+			}
+			dependencies: ["61F537F151257A71"]
+			tasks: [
+				{
+					id: "44CC893919BD698D"
+					type: "item"
+					item: {
+						id: "ad_astra:ostrum_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "075A977EE0FCFEF3"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_3_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 1.4d
+			id: "0E2F016C9E2B633B"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:ostrum_tank"
+			}
+			dependencies: ["61F537F151257A71"]
+			tasks: [
+				{
+					id: "3FCC980106682523"
+					type: "item"
+					item: {
+						id: "ad_astra:ostrum_tank"
+						count: 1
+					}
+					count: 2L
+					optional_task: true
+				}
+				{
+					id: "6B0D66EE5035DA2E"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_3_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 3.1d
+			id: "17021C97F2C5385A"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:calorite_engine"
+			}
+			dependencies: ["0D629F61026CE833"]
+			tasks: [
+				{
+					id: "1AE2B23580B9AB0C"
+					type: "item"
+					item: {
+						id: "ad_astra:calorite_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "70533A3833DDF2B2"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_4_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 5.9d
+			id: "039CC32A70C853BC"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:calorite_tank"
+			}
+			dependencies: ["0D629F61026CE833"]
+			tasks: [
+				{
+					id: "3A4AB8D30F1F1E4A"
+					type: "item"
+					item: {
+						id: "ad_astra:calorite_tank"
+						count: 1
+					}
+					count: 2L
+					optional_task: true
+				}
+				{
+					id: "54E2EA0B5198BE07"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_4_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: -4.5d
+			id: "231B0DB65D70AF67"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:desh_block"
+			}
+			dependencies: ["1403F65C42CC00BB"]
+			tasks: [
+				{
+					id: "0503EB1BB087FE70"
+					type: "item"
+					item: {
+						id: "ad_astra:desh_block"
+						count: 1
+					}
+					count: 6L
+					optional_task: true
+				}
+				{
+					id: "29FF35466FB4B2F5"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_2_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 0.0d
+			id: "6BE8AADED85076FE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:ostrum_block"
+			}
+			dependencies: ["61F537F151257A71"]
+			tasks: [
+				{
+					id: "0DB35FD4B087AB6E"
+					type: "item"
+					item: {
+						id: "ad_astra:ostrum_block"
+						count: 1
+					}
+					count: 6L
+					optional_task: true
+				}
+				{
+					id: "01735879516BD591"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_3_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.0d
+			y: 4.5d
+			id: "3E8507AC8BAD6EDF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "ad_astra:calorite_block"
+			}
+			dependencies: ["0D629F61026CE833"]
+			tasks: [
+				{
+					id: "3846884EFF5C7014"
+					type: "item"
+					item: {
+						id: "ad_astra:calorite_block"
+						count: 1
+					}
+					count: 6L
+					optional_task: true
+				}
+				{
+					id: "79645D242914BEFD"
+					type: "item"
+					item: {
+						id: "ad_astra:tier_4_rocket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [{
+		id: "2A712FEA7C414A49"
+		linked_quest: "7DF765F0C98B1651"
+		x: -5.75d
+		y: -4.5d
+		shape: "hexagon"
+		size: 1.75d
+	}]
+}

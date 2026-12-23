@@ -1,0 +1,8 @@
+name = "NaraeChat"
+filename = "naraechat-1.16.3-0.7.1.jar"
+side = "client"
+
+[download]
+url = "https://github.com/MPThLee/NaraeChat/releases/download/1.16.3-0.7.1%2Bbuild2/naraechat-1.16.3-0.7.1.jar"
+hash-format = "sha512"
+hash = "35920f2fbde06c186f5e93f1ce3b94639749480cd743aa2747045b3a58a84a5a46edee01b9808da01d36558d6756dab300016eeffe1ebc19a5a983aac666f39a"

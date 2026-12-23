@@ -1,0 +1,50 @@
+The MIT license in LICENSE.txt covers the original work of nbsp1221.
+The following unmodified mods retain their own terms. This local client
+export does not grant permission to publish or redistribute their files.
+
+CC: Tweaked 1.122.0 — CCPL and the applicable component licenses
+https://github.com/cc-tweaked/CC-Tweaked/tree/v1.21.1-1.122.0
+https://github.com/cc-tweaked/CC-Tweaked/tree/v1.21.1-1.122.0/LICENSES
+
+Immersive Railroading 1.11.0 — GNU LGPL 2.1
+https://github.com/TeamOpenIndustry/ImmersiveRailroading/tree/release_1.11.0
+https://github.com/TeamOpenIndustry/ImmersiveRailroading/blob/release_1.11.0/LICENSE
+
+The Twilight Forest 4.8.3853 — separate terms for code, assets, sounds and structures
+https://github.com/TeamTwilight/twilightforest/tree/1.21.1#licensing
+https://maven.tamaized.com/releases/team-twilight/twilightforest/4.8.3853/twilightforest-4.8.3853-sources.jar
+
+Immersive Flight Simulator 2.1.2 21 Hotfix — All Rights Reserved
+https://www.curseforge.com/minecraft/mc-mods/immersive-flight-simulator-ifs-immersive-vehicles/files/8503861
+
+Other credits
+Korean Trains Immersive Railroading 0.1.0 — MIT (LICENSE and CREDITS.txt inside the vehicle ZIP)
+https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/tag/v0.1.0
+Galmuri Hangul — LGPL-3.0-or-later. Galmuri fonts — SIL OFL 1.1 (assets/galmurihangul/LICENSE-Galmuri-OFL.txt in the mod JAR)
+https://www.curseforge.com/minecraft/mc-mods/galmuri-hangul
+Korean localization — kubejs/THIRD_PARTY_NOTICES.txt
+
+Ceramic Bucket 1.21-6.1.1.0
+https://github.com/cech12/CeramicBucket/tree/1.21-6.1.1.0
+
+MIT License
+
+Copyright (c) 2020 cech12
+
+Permission is hereby granted, free of charge, to any person obtaining a copy
+of this software and associated documentation files (the "Software"), to deal
+in the Software without restriction, including without limitation the rights
+to use, copy, modify, merge, publish, distribute, sublicense, and/or sell
+copies of the Software, and to permit persons to whom the Software is
+furnished to do so, subject to the following conditions:
+
+The above copyright notice and this permission notice shall be included in all
+copies or substantial portions of the Software.
+
+THE SOFTWARE IS PROVIDED "AS IS", WITHOUT WARRANTY OF ANY KIND, EXPRESS OR
+IMPLIED, INCLUDING BUT NOT LIMITED TO THE WARRANTIES OF MERCHANTABILITY,
+FITNESS FOR A PARTICULAR PURPOSE AND NONINFRINGEMENT. IN NO EVENT SHALL THE
+AUTHORS OR COPYRIGHT HOLDERS BE LIABLE FOR ANY CLAIM, DAMAGES OR OTHER
+LIABILITY, WHETHER IN AN ACTION OF CONTRACT, TORT OR OTHERWISE, ARISING FROM,
+OUT OF OR IN CONNECTION WITH THE SOFTWARE OR THE USE OR OTHER DEALINGS IN THE
+SOFTWARE.

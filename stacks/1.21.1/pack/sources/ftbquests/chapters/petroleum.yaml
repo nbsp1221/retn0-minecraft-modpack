@@ -1,0 +1,820 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: petroleum
+  filename: 11_petroleum
+  group: '2000000000000003'
+  order_index: 2
+  icon:
+    id: immersivepetroleum:derrick
+  title:
+    ko_kr: IP · 유전과 정유소
+    en_us: IP · Oil and Refining
+  description:
+    ko_kr: 원유가 솟기 전에 저장할 곳부터 마련하세요. 증류탑에서 등유를 덜어 두고 나머지는 휘발유로 정제해 보세요.
+    en_us: Prepare storage before drilling. Reserve kerosene for turbines and refine the rest into gasoline.
+  default_quest_shape: square
+  quests:
+  - key: survey
+    position:
+    - -7.5
+    - -3
+    title:
+      ko_kr: 발밑에 유전이 있을까
+      en_us: Oil Underfoot?
+    icon:
+      id: immersivepetroleum:seismic_survey
+    description:
+      ko_kr:
+      - 탄성파 탐사기에 산탄 카트리지를 넣고 우클릭하세요. 지표에 원유가 보이지 않아도 지하에는 유전이 있을 수 있어요.
+      en_us:
+      - Load a buckshot cartridge into the seismic survey tool and right-click. A reservoir can lie beneath perfectly dry ground.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:seismic_survey
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: map
+    position:
+    - -6
+    - -3
+    title:
+      ko_kr: 지도 두 장을 겹쳐 보면
+      en_us: Compare the Readings
+    icon:
+      id: immersivepetroleum:survey_result
+    description:
+      ko_kr:
+      - 탐사 결과를 우클릭해 지도를 여세요. 한 장으로 위치가 모호하면 자리를 옮겨 다시 쏴 보세요. 원유가 매장된 곳에 시추탑 자리를 잡으세요.
+      en_us:
+      - Right-click the survey result to open the map. Take another reading from a different spot if needed. Look for oil before picking a drilling site.
+    dependencies:
+    - quest: survey
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:survey_result
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: storage
+    position:
+    - -4.5
+    - -1.5
+    title:
+      ko_kr: 첫 분출을 받을 곳
+      en_us: Before the Gusher
+    icon:
+      id: immersivepetroleum:oiltank
+    description:
+      ko_kr:
+      - 원유 저장 탱크를 먼저 세우세요. 시추탑의 주황색 배출구에서 여기까지 배관을 이을 자리를 남겨 두세요.
+      - ''
+      - 탱크가 가득 차도 유정은 멈추지 않아요. 남는 원유는 새어 나갑니다.
+      - ''
+      - 이미 세워 둔 설비가 있다면 바라보세요.
+      en_us:
+      - Build an oil tank and leave room for a pipe from the orange outlet on the derrick.
+      - ''
+      - A full tank won’t stop a pressurised well. Any overflow is lost.
+      - ''
+      - Looking at an existing installation also counts.
+    dependencies: []
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_oiltank
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:oiltank
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: false
+  - key: derrick
+    position:
+    - -4.5
+    - -3
+    title:
+      ko_kr: 기반암 너머로
+      en_us: Through Bedrock
+    icon:
+      id: immersivepetroleum:derrick
+    description:
+      ko_kr:
+      - 탐사한 유전 위에 시추탑을 조립하세요. 유체 파이프와 액체 콘크리트를 공급해 기반암까지 내립니다. 물을 넣기 전에 배관을 점검하세요.
+      - ''
+      - 이미 세워 둔 설비가 있다면 바라보세요.
+      en_us:
+      - Form the derrick over the surveyed deposit. Supply fluid pipes and liquid concrete down to bedrock. Check the outlet before adding water.
+      - ''
+      - Looking at an existing installation also counts.
+    dependencies:
+    - quest: map
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_derrick
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:derrick
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: false
+  - key: well
+    position:
+    - -3
+    - 1.5
+    title:
+      ko_kr: 분출이 멎은 뒤
+      en_us: After the Gusher
+    icon:
+      id: immersivepetroleum:pumpjack
+    description:
+      ko_kr:
+      - 자연 분출이 잦아든 뒤 시추탑을 걷고 같은 유정에 펌프잭의 관을 맞추세요. 전력을 연결하면 양쪽으로 원유를 보낼 수 있습니다. 기존 펌프잭을 바라봐도 됩니다.
+      en_us:
+      - When the flow subsides, remove the derrick and align the pumpjack with the wellhead. Connect power to pump oil out either side. Looking at an existing pumpjack also counts.
+    dependencies:
+    - quest: crude
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_pumpjack
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:pumpjack
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: false
+  - key: lube
+    position:
+    - -3
+    - 3
+    title:
+      ko_kr: 유정으로 돌아가는 기름
+      en_us: Back to the Well
+    icon:
+      id: immersivepetroleum:auto_lubricator
+    description:
+      ko_kr:
+      - 자동 윤활기를 들고 펌프잭 주위를 돌면 설치할 자리가 표시됩니다. 증류탑에서 나온 윤활유를 보내세요. 기름방울이 떨어지면 펌프잭이 더 빨리 돕니다.
+      en_us:
+      - Hold an automatic lubricator near the pumpjack to find the mounting point. Pipe lubricant back from the tower. Oil droplets tell you the jack is running faster.
+    dependencies:
+    - quest: well
+    - quest: lubricant
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:auto_lubricator
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: crude
+    position:
+    - -3
+    - 0
+    title:
+      ko_kr: 정유소로 첫 한 통
+      en_us: A Sample for the Refinery
+    icon:
+      id: immersivepetroleum:crudeoil_bucket
+    description:
+      ko_kr:
+      - 유정에서 원유(IP)를 한 통 받아 보세요. 바다에서 뜬 Ad Astra 원유는 이 증류탑에 들어가지 않습니다.
+      - ''
+      - 두 원유 모두 쓸 수 있는 곳은 로켓 연료를 만드는 Ad Astra 연료 정제소예요.
+      en_us:
+      - Collect a bucket of IP crude. The tower will not take Ad Astra oil from the ocean.
+      - ''
+      - The Ad Astra Fuel Refinery can turn either oil into rocket fuel.
+    dependencies:
+    - quest: outlet
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:crudeoil_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: false
+  - key: tower
+    position:
+    - -1.5
+    - 0
+    title:
+      ko_kr: 출구 하나에 유체 넷
+      en_us: One Outlet, Four Fluids
+    icon:
+      id: immersivepetroleum:distillation_tower
+    description:
+      ko_kr:
+      - 증류탑을 세우고 가열기 아래에 IP 원유를 넣으세요. 주황색 배출구 하나로 나프타, 등유, 황 함유 경유, 윤활유가 모두 나옵니다.
+      - ''
+      - 유체마다 받을 탱크를 정하고 앞쪽에는 역청을 담을 상자를 두세요. 한 종류만 차도 다음 증류가 멈춥니다.
+      - ''
+      - 이미 세워 둔 설비가 있다면 바라보세요.
+      en_us:
+      - Form the distillation tower and pipe IP crude into the bottom of the heater. One orange outlet carries naphtha, kerosene, sulfurized diesel and lubricant.
+      - ''
+      - Give each fluid its own tank and collect bitumen at the front. One backed-up output can stall the next batch.
+      - ''
+      - Looking at an existing installation also counts.
+    dependencies:
+    - quest: crude
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_distillationtower
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:distillation_tower
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: pipes
+    position:
+    - -1.73
+    - -1.18
+    title:
+      ko_kr: 섞이기 전에 갈림길
+      en_us: Sort Before Storage
+    icon:
+      id: immersiveengineering:fluid_sorter
+    description:
+      ko_kr:
+      - 유체 라우터의 면마다 보낼 유체를 지정하세요. 한 탱크만 비어 있다면 그 면의 필터와 배관을 먼저 살펴보세요.
+      en_us:
+      - Set a filter on each outgoing face of the fluid router. If only one tank stays empty, check that face and its pipe first.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:fluid_sorter
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+  - key: lubricant
+    position:
+    - -1.5
+    - 1.5
+    title:
+      ko_kr: 펌프잭의 몫
+      en_us: A Share for the Pumpjack
+    icon:
+      id: immersivepetroleum:lubricant_bucket
+    description:
+      ko_kr:
+      - 윤활유 한 통을 따로 받아 두세요. 윤활유 캔으로 직접 칠하거나 자동 윤활기로 보내면 됩니다. IE 굴착기와 분쇄기에도 쓸 수 있어요.
+      en_us:
+      - Set aside a bucket of lubricant. Apply it with a Lubricant Can or feed an automatic lubricator. IE excavators and crushers can use it too.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:lubricant_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: bitumen
+    position:
+    - 0
+    - -3
+    title:
+      ko_kr: 탑 앞에 쌓인 역청
+      en_us: Bitumen at the Door
+    icon:
+      id: immersivepetroleum:bitumen
+    description:
+      ko_kr:
+      - 역청을 모아 활주로에 깔 아스팔트 콘크리트를 만드세요. 연료가 더 필요하다면 코크스화 설비로 보내도 좋아요.
+      en_us:
+      - Collect bitumen for asphalt concrete on the runway, or send it to the coker for more fuel.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:bitumen
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+  - key: coke
+    position:
+    - 3
+    - -3
+    title:
+      ko_kr: 두 드럼을 번갈아
+      en_us: Alternating Drums
+    icon:
+      id: immersivepetroleum:petcoke
+    description:
+      ko_kr:
+      - 두 드럼 아래에서 석유 코크스 두 개를 받으세요. 함께 나오는 황 함유 경유 27 mB는 증류탑에서 쓰던 탱크로 보내도 됩니다.
+      - ''
+      - 코크스를 가루로 만들면 아크 화로에서 철을 강철로 바꾸거나 압착기에서 HOP 흑연 가루를 만들 수 있습니다.
+      en_us:
+      - Collect two pieces of petroleum coke below the drums. Send the 27 mB of sulfurized diesel to the same tank as the distillation tower output.
+      - ''
+      - Grind the coke for steelmaking in the arc furnace or squeeze the dust into HOP graphite dust.
+    dependencies:
+    - quest: coker
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:petcoke
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: naphtha
+    position:
+    - 1.5
+    - -1.5
+    title:
+      ko_kr: 첫 증류의 나프타
+      en_us: Naphtha from Crude
+    icon:
+      id: immersivepetroleum:naphtha_bucket
+    description:
+      ko_kr:
+      - 첫 증류에서 나프타를 받아 IE 정제기 한쪽에 넣으세요. 다른 쪽은 등유를 다시 증류해서 얻는 벤졸 자리입니다.
+      - ''
+      - 배관으로 바로 보냈다면 완성된 휘발유 한 통도 인정됩니다.
+      en_us:
+      - Collect naphtha from the first pass. Feed it to one side of an IE refinery. Save the other inlet for benzol from a second pass.
+      - ''
+      - Piped it straight through? A bucket of finished gasoline counts too.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:naphtha_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: finished_fuel
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gasoline_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: kerosene
+    position:
+    - 1.5
+    - 0
+    title:
+      ko_kr: 비행장에 보낼 등유
+      en_us: Keep Some for the Airfield
+    icon:
+      id: immersivepetroleum:kerosene_bucket
+    description:
+      ko_kr:
+      - 등유 한 통을 받아 두세요. H145와 보잉 757에는 이대로 넣습니다. 세스나도 띄울 생각이라면 일부만 다시 증류하세요.
+      - ''
+      - 배관으로 바로 보냈다면 완성된 휘발유 한 통도 인정됩니다.
+      en_us:
+      - Set aside a bucket of kerosene. The H145 and Boeing 757 burn it as is. Distil just a share of it again if you also fly a Cessna.
+      - ''
+      - Piped it straight through? A bucket of finished gasoline counts too.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:kerosene_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: finished_fuel
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gasoline_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.15
+    optional: false
+  - key: benzol
+    position:
+    - 3
+    - 0
+    title:
+      ko_kr: 두 번째 증류
+      en_us: A Second Pass
+    icon:
+      id: immersivepetroleum:benzol_bucket
+    description:
+      ko_kr:
+      - 등유를 증류탑에 넣고 벤졸을 받으세요. 여기서도 황 함유 경유가 나오니 배출구를 비워 두세요.
+      - ''
+      - 배관으로 바로 보냈다면 완성된 휘발유 한 통도 인정됩니다.
+      en_us:
+      - Feed kerosene to the tower and collect benzol. Leave room for another stream of sulfurized diesel.
+      - ''
+      - Piped it straight through? A bucket of finished gasoline counts too.
+    dependencies:
+    - quest: kerosene
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:benzol_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: finished_fuel
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gasoline_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: gasoline
+    position:
+    - 4.5
+    - 0
+    title:
+      ko_kr: 세스나의 한 끼
+      en_us: Feed the Cessna
+    icon:
+      id: immersivepetroleum:gasoline_bucket
+    description:
+      ko_kr:
+      - 나프타와 벤졸을 IE 정제기에 따로 공급하세요. 완성된 휘발유 한 통을 받아 세스나 152의 주유기로 가져가세요.
+      en_us:
+      - Pipe naphtha and benzol into separate IE refinery inputs. Take a bucket of gasoline to the fuel pump for a Cessna 152.
+    dependencies:
+    - quest: naphtha
+    - quest: benzol
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gasoline_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: diesels
+    position:
+    - 1.5
+    - 2.22
+    title:
+      ko_kr: 두 가지 경유
+      en_us: Two Grades of Diesel
+    icon:
+      id: immersivepetroleum:diesel_sulfur_bucket
+    description:
+      ko_kr:
+      - 황 함유 경유와 탈황한 경유 중 한 통만 받으세요. IE 디젤 발전기와 1단 로켓은 둘 다 받습니다.
+      - ''
+      - GE 40톤 기관차는 황 함유 경유를 받지 않아요. 그 몫만 고압 정제기로 보내세요.
+      en_us:
+      - Collect either sulfurized diesel or regular diesel. The IE diesel generator and tier 1 rocket accept both.
+      - ''
+      - The GE 40-ton locomotive rejects sulfurized diesel. Send its share through the High-Pressure Refinery Unit.
+    dependencies: []
+    tasks:
+    - key: sulfurized
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:diesel_sulfur_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: regular
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:diesel_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: true
+  - key: hydro
+    position:
+    - 3.0
+    - 2.22
+    title:
+      ko_kr: 기관차 몫만 탈황
+      en_us: Treat the Railway’s Share
+    icon:
+      id: immersivepetroleum:hydrotreater
+    description:
+      ko_kr:
+      - 고압 정제기를 조립하세요. 황 함유 경유는 앞면으로, 물은 제어판 옆 위쪽으로 넣습니다. 경유는 위로 나오고 황 가루는 물 주입구 아래로 나옵니다.
+      - ''
+      - 이미 세워 둔 설비가 있다면 바라보세요.
+      en_us:
+      - Form the High-Pressure Refinery Unit. Supply sulfurized diesel at the front and water beside the control panel at the top. Collect diesel above and sulfur dust below the water inlet.
+      - ''
+      - Looking at an existing installation also counts.
+    dependencies:
+    - quest: diesels
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_hydrotreater
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:hydrotreater
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.15
+    optional: true
+  - key: clean
+    position:
+    - 4.5
+    - 2.22
+    title:
+      ko_kr: 차고로 갈 경유
+      en_us: Fuel for the Depot
+    icon:
+      id: immersivepetroleum:diesel_bucket
+    description:
+      ko_kr:
+      - 탈황한 경유 한 통을 받으세요. GE 40톤에 넣고 예열하면 됩니다. 이미 바이오디젤로 운행 중이라면 그대로 쓰셔도 돼요.
+      en_us:
+      - Collect a bucket of diesel. Fill the GE 40-ton and let the engine warm up. Already running on biodiesel? Keep using it.
+    dependencies:
+    - quest: hydro
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:diesel_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: sulfur
+    position:
+    - 3.0
+    - 3.52
+    title:
+      ko_kr: 탱크 옆에 상자 하나
+      en_us: A Chest Beside the Tank
+    icon:
+      id: immersiveengineering:dust_sulfur
+    description:
+      ko_kr:
+      - 고압 정제기에서 황 가루를 받으세요. 경유 탱크에 여유가 있어도 가루가 쌓이면 탈황이 멎습니다.
+      en_us:
+      - Collect sulfur dust from the High-Pressure Refinery Unit. A full solids output can stop treatment even with room in the diesel tank.
+    dependencies:
+    - quest: hydro
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dust_sulfur
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+  - key: outlet
+    position:
+    - -3
+    - -1.5
+    title:
+      ko_kr: 분출 전 마지막 점검
+      en_us: Before the Oil Flows
+    icon:
+      id: immersiveengineering:fluid_pipe
+    description:
+      ko_kr:
+      - 물이 들어가면 곧 원유가 솟습니다. 주황색 배출구에서 저장 탱크까지 배관을 잇고, 탱크가 찼을 때도 기름을 빼낼 곳을 마련하세요. 분출이 계속되면 넘친 만큼 매장량을 잃어요.
+      - ''
+      - 준비가 끝나면 시추 경로를 정하고 콘크리트 대신 물을 넣으세요. 파이프는 계속 공급합니다.
+      en_us:
+      - Water starts the final stage of drilling. Pipe the orange outlet to storage and provide a way to drain a full tank. A flowing well keeps losing oil when it overflows.
+      - ''
+      - Once connected, select the drilling path and switch from concrete to water. Keep feeding pipes.
+    dependencies:
+    - quest: storage
+    - quest: derrick
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 저장 탱크와 배출 경로를 연결했다
+        en_us: Connected storage and a drain
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: coker
+    position:
+    - 1.5
+    - -3
+    title:
+      ko_kr: 역청을 굽는 두 드럼
+      en_us: The Coker Unit
+    icon:
+      id: immersivepetroleum:coker_unit
+    description:
+      ko_kr:
+      - 코크스화 설비를 조립하세요. 역청 두 개와 물 125 mB를 한 번에 처리합니다. 두 드럼 아래에 고체를 받을 공간을 두고 경유 배관도 이으세요.
+      - ''
+      - 이미 세워 둔 설비가 있다면 바라보세요.
+      en_us:
+      - Form a coker. Each batch takes two bitumen and 125 mB of water. Leave room to collect solids below both drums and connect a diesel outlet.
+      - ''
+      - Looking at an existing installation also counts.
+    dependencies:
+    - quest: bitumen
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersivepetroleum:main/mb_cokerunit
+        criterion: ''
+        optional_task: true
+    - key: inspect
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersivepetroleum:coker_unit
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: wax
+    position:
+    - 0
+    - 3
+    title:
+      ko_kr: 여분의 윤활유
+      en_us: Surplus Lubricant
+    icon:
+      id: immersivepetroleum:paraffin_wax
+    description:
+      ko_kr:
+      - 윤활유가 남는다면 고압 정제기에 윤활유 두 통과 물 반 통을 넣으세요. 파라핀 왁스 두 개와 황 함유 경유 두 통이 나옵니다. 펌프잭으로 보낼 몫은 남기세요.
+      en_us:
+      - Feed a hydrotreater two buckets of spare lubricant and half a bucket of water for two paraffin wax and two buckets of sulfurized diesel. Keep a reserve for your pumpjack.
+    dependencies:
+    - quest: lubricant
+    tasks:
+    - key: wax
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:paraffin_wax
+          count: 1
+        count: 2
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: can
+    position:
+    - 0
+    - 1.5
+    title:
+      ko_kr: 손으로 윤활하기
+      en_us: An Oil Can
+    icon:
+      id: immersivepetroleum:oil_can
+    description:
+      ko_kr:
+      - 자동 윤활기를 달기 전에 윤활유 캔으로 펌프잭에 먼저 기름을 쳐 보세요.
+      en_us:
+      - Try oiling a pumpjack by hand with a lubricant can before committing to an automatic lubricator.
+    dependencies:
+    - quest: lubricant
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:oil_can
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  images: []
+  quest_links: []
+external_quests: {}

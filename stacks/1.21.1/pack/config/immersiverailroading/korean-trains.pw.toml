@@ -1,0 +1,8 @@
+name = "Korean Trains Immersive Railroading"
+filename = "korean-trains-immersive-railroading-0.1.0.zip"
+side = "both"
+
+[download]
+url = "https://github.com/zetayuzu/korean-trains-immersive-railroading/releases/download/v0.1.0/korean-trains-immersive-railroading-0.1.0.zip"
+hash-format = "sha512"
+hash = "ec48b299516d9a08eb87bb840b6d99371281fada3773980b1c5f98f843a7cd5bf1f198991a9585328a770f788e871d150296f88423ee394c4c8aa06f052cf6e8"

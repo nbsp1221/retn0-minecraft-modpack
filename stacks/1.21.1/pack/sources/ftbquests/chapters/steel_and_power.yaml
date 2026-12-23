@@ -1,0 +1,1153 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: steel_and_power
+  filename: 03_steel_and_power
+  group: '2000000000000001'
+  order_index: 3
+  icon:
+    id: immersiveengineering:component_steel
+  title:
+    ko_kr: 03. 제철소에 전기가 들어오면
+    en_us: 03. Power to the Steelworks
+  description:
+    ko_kr: 고로에서 나온 강철을 손으로 펴서 금형을 만드세요. 다음 판은 전기로 찍습니다.
+    en_us: Hammer the first steel sheets into a mold. Power the press for the next batch.
+  default_quest_shape: square
+  quests:
+  - key: blastbrick
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:main/mb_blastfurnace
+        criterion: ''
+        optional_task: true
+    - key: inspect_structure
+      title:
+        ko_kr: 조립된 고로 바라보기
+        en_us: Look at the assembled blast furnace
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersiveengineering:blast_furnace
+        timer: 0
+        optional_task: true
+    description:
+      ko_kr:
+      - 첫 고로인 투박한 용광로를 조립해 보세요. 용광로 벽돌 27개를 3×3×3으로 빈틈없이 쌓고 옆면 가운데를 엔지니어의 망치로 우클릭하세요. 책과 레버로 만드는 엔지니어의 설명서에서 다른 설비의 조립도도 볼 수 있습니다.
+      - ''
+      - 직접 조립하거나 이미 세워 둔 설비를 바라보세요.
+      en_us:
+      - Build a solid 3×3×3 cube of 27 blast bricks. Right-click the centre of a side with the Engineer’s Hammer. Craft the Engineer’s Manual from a book and a lever for diagrams of the other machines.
+      - ''
+      - Form it yourself or look at the assembled machine.
+    title:
+      ko_kr: 숯으로도 되는 고로
+      en_us: Charcoal Blast Furnace
+    position:
+    - -3
+    - -4.5
+    id: 78125FDC9541509F
+    dependencies:
+    - quest: hammer
+    shape: hexagon
+    size: 1.5
+    icon:
+      id: immersiveengineering:blastbrick
+    rewards: []
+  - key: blast_furnace
+    position:
+    - -3.0
+    - -3.0
+    title:
+      ko_kr: 첫 강철 주괴
+      en_us: Your First Steel Ingot
+    icon:
+      id: alltheores:steel_ingot
+    description:
+      ko_kr:
+      - 주조장에서 가져온 철괴와 숯을 고로에 넣으세요. 코크스도 연료가 되지만 아크 화로의 전극을 만들 때도 씁니다.
+      - ''
+      - 슬래그가 쌓이면 강철도 나오지 않으니 함께 꺼내세요.
+      en_us:
+      - Feed iron from the foundry and charcoal into the blast furnace. Coke works too, but you’ll also need it for arc furnace electrodes.
+      - ''
+      - Collect the slag as well. A full slag slot stops steel production.
+    dependencies:
+    - quest: blastbrick
+    tasks:
+    - key: alltheores_steel_ingot
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_ingot
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_plate
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_plate
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_metallurgic_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:metallurgic_infuser
+          count: 1
+        count: 1
+        optional_task: true
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:cooked_porkchop
+          count: 1
+        count: 4
+    shape: square
+    size: 1.65
+    id: 6FE59791FF428B2B
+  - key: coke_oven
+    position:
+    - -6
+    - -4.5
+    title:
+      ko_kr: 코크스와 크레오소트유
+      en_us: Coke and Creosote
+    icon:
+      id: immersiveengineering:coal_coke
+    description:
+      ko_kr:
+      - 코크스 벽돌을 3×3×3으로 가득 쌓고 옆면 가운데를 엔지니어의 망치로 우클릭하세요. 석탄을 구우면 코크스와 크레오소트유가 함께 나옵니다.
+      - ''
+      - 기름을 처리 목재로 쓸 때 흑연 전극용으로 세 양동이를 남겨 두세요. 탱크가 차면 코크스 생산도 멈춥니다.
+      en_us:
+      - Build a solid 3×3×3 cube of coke bricks and right-click the centre of a side with the Engineer’s Hammer. Bake coal for coke and creosote oil.
+      - ''
+      - When treating wood, set aside three buckets of oil for the electrodes. A full tank stops coke production too.
+    dependencies:
+    - quest: hammer
+    tasks:
+    - key: immersiveengineering_coal_coke
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:coal_coke
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: true
+    id: 052A48487567F8ED
+  - key: creosote_workshop
+    position:
+    - -7.5
+    - -3
+    title:
+      ko_kr: 액체가 목재로
+      en_us: Treat the Timber
+    icon:
+      id: immersiveengineering:treated_wood_horizontal
+    shape: circle
+    size: 1
+    description:
+      ko_kr:
+      - 목재에 크레오소트유를 먹여 방부목을 만드세요. 처음에는 양동이로 조합하고, 주문이 늘면 Create 주입기로 넘겨도 됩니다. 엔지니어의 워크벤치와 저압 축전기를 만들 때 이 목재가 필요합니다.
+      en_us:
+      - Treat planks with creosote oil. Start with a bucket and use a Create spout for larger orders. The Engineer’s Workbench and LV capacitor both use treated wood.
+    dependencies:
+    - quest: coke_oven
+    tasks:
+    - key: treated_wood
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:treated_wood_horizontal
+          count: 1
+        count: 8
+    rewards: []
+    optional: true
+  - key: slag_exit
+    position:
+    - -4.52
+    - -3.64
+    title:
+      ko_kr: 슬래그도 꺼내세요
+      en_us: The Slag Outlet
+    icon:
+      id: immersiveengineering:slag
+    description:
+      ko_kr:
+      - 강철을 꼬박꼬박 꺼내는데도 고로가 멈췄나요? 슬래그 칸도 비워 주세요. 모아 둔 슬래그는 콘크리트에 쓸 수 있어요.
+      en_us:
+      - Collect slag separately. Emptying only the steel output misses another reason production stops. Slag also has a future in concrete.
+    tasks:
+    - key: immersiveengineering_slag
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:slag
+          count: 1
+        count: 1
+    shape: circle
+    size: 1
+    optional: true
+    dependencies:
+    - quest: blast_furnace
+    rewards: []
+    id: 3A55FE106D221046
+  - key: reusable_cast
+    position:
+    - -1.48
+    - -3.64
+    title:
+      ko_kr: 주형 하나로 몇 번이고
+      en_us: One Cast, Many Ingots
+    icon:
+      id: productivemetalworks:ingot_cast
+    description:
+      ko_kr:
+      - 첫 제련소로 돌아가 볼까요? 빈 주조대에 벽돌 한 개를 놓고 녹인 강철 360 mB(주괴 네 개)를 부으세요. 이제 주괴를 꺼내도 주형은 남습니다.
+      - ''
+      - 제련소 제어기 위에는 원료를 넣을 호퍼를, 주조대 아래에는 주괴를 받을 호퍼를 다세요. 출탕구에 레버로 신호를 계속 주면 다음 쇳물이 알아서 나옵니다.
+      - ''
+      - 주형은 그대로 두세요. 같은 주형으로 주괴를 두 번 받았다면 체크하세요.
+      en_us:
+      - Return to the first foundry. Put a brick on an empty casting table and pour 360 mB of molten steel (four ingots). The cast stays when you collect an ingot.
+      - ''
+      - Feed the controller with a hopper above it and collect ingots with another under the table. Leave a lever on at the tap to keep pouring.
+      - ''
+      - Leave the cast in place. Tick once you have collected two ingots from the same cast.
+    dependencies:
+    - quest: blast_furnace
+    tasks:
+    - key: repeat_pour
+      type: checkmark
+      title:
+        ko_kr: 주형을 교체하지 않고 주괴 두 개 받기
+        en_us: Collect two ingots without replacing the cast
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: steel_plate
+    tasks:
+    - key: alltheores_steel_plate
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_plate
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_component_steel
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:component_steel
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_rocket_fin
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_fin
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_casing
+      type: item
+      fields:
+        item:
+          id: mekanism:steel_casing
+          count: 1
+        count: 1
+        optional_task: true
+    description:
+      ko_kr:
+      - 첫 강철판은 엔지니어의 망치로 펴세요. 이 판으로 금형을 만들면 다음부터는 금속 압축기가 대신 찍어 줍니다.
+      en_us:
+      - Make steel plates. The Engineer’s Hammer is enough to start; the press below is an investment in taking that recurring order off your hands.
+    title:
+      ko_kr: 강철을 펴다
+      en_us: Flatten the Steel
+    position:
+    - -3.0
+    - -1.15
+    id: 49C5BB5184E15FA4
+    dependencies:
+    - quest: blast_furnace
+    shape: square
+    size: 1.35
+    icon:
+      id: alltheores:steel_plate
+    rewards: []
+  - key: steel_components
+    position:
+    - -3.0
+    - 0.48
+    title:
+      ko_kr: 케이싱에 쓸 부품
+      en_us: Parts for the Casing
+    icon:
+      id: immersiveengineering:component_steel
+    description:
+      ko_kr:
+      - 강철 기계 부품을 하나 만들어 보세요. 강철 케이싱에는 네 개가 들어갑니다.
+      - ''
+      - 네 개를 손으로 만들면 강철판 16장이 필요해요. 엔지니어의 워크벤치에서 ‘제작 부품’ 청사진을 쓰면 8장으로 줄어듭니다. 구리 주괴는 어느 쪽이든 네 개예요.
+      en_us:
+      - Make one steel mechanical component. You’ll need four for the next casing.
+      - ''
+      - Making four by hand takes 16 steel plates. The Crafting Components blueprint at the Engineer’s Workbench cuts that to eight. Both routes take four copper ingots.
+    dependencies:
+    - quest: steel_plate
+    tasks:
+    - key: immersiveengineering_component_steel
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:component_steel
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_casing
+      type: item
+      fields:
+        item:
+          id: mekanism:steel_casing
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+    id: 62C00716E2134C02
+  - key: metal_press
+    position:
+    - -1.2
+    - 2.32
+    title:
+      ko_kr: 금속 압축기 조립
+      en_us: Assembling the Metal Press
+    icon:
+      id: immersiveengineering:metal_press
+    description:
+      ko_kr:
+      - 엔지니어의 설명서대로 금속 압축기를 세우고 피스톤을 망치로 우클릭하세요. 컨베이어 양쪽에 투입과 배출 공간을 남깁니다.
+      - ''
+      - 직접 조립하거나 이미 세워 둔 설비를 바라보세요.
+      en_us:
+      - Build the metal press from the Engineer’s Manual and right-click the piston with the hammer. Leave room at both ends of the conveyor.
+      - ''
+      - Form it yourself or look at the assembled machine.
+    dependencies:
+    - quest: engineering_block
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_metalpress
+        criterion: ''
+        optional_task: true
+    - key: inspect_structure
+      title:
+        ko_kr: 조립된 금속 압축기 바라보기
+        en_us: Look at the assembled metal press
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersiveengineering:metal_press
+        timer: 0
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.7
+    id: 73BC44EABA29047D
+  - key: improved_steel
+    position:
+    - -1.32
+    - -2.03
+    title:
+      ko_kr: 고로에 자동 장입
+      en_us: Charge from Above
+    icon:
+      id: immersiveengineering:blastbrick_reinforced
+    description:
+      ko_kr:
+      - 강철 주문이 고로 앞에 줄을 서기 시작했나요? 강화 용광로에 철과 숯 또는 코크스를 자동으로 넣고 강철·슬래그를 회수하세요.
+      - ''
+      - 예열기는 전력을 더 써서 처리량을 높입니다. 고로를 병렬로 둘지 예열할지는 필요한 강철량과 전력 여유를 보고 정하세요.
+      en_us:
+      - Are steel orders queuing outside the furnace? Upgrade it, automate iron and charcoal or coke input, and collect both steel and slag.
+      - ''
+      - Preheaters trade electricity for throughput. Choose parallel furnaces or preheating to suit the steel demand and the power you can spare.
+    dependencies:
+    - quest: steel_plate
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_improvedblastfurnace
+        criterion: ''
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 고로에 철과 연료 자동 투입
+        en_us: automatically feed iron and fuel into the furnace
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+  - key: engineering_block
+    position:
+    - -3.0
+    - 2.32
+    title:
+      ko_kr: 중형 엔지니어링 블록
+      en_us: Heavy Engineering
+    icon:
+      id: immersiveengineering:heavy_engineering
+    description:
+      ko_kr:
+      - 강철 기계 부품과 강철 판금, 일렉트럼으로 중형 엔지니어링 블록을 만드세요. 일렉트럼은 합금 가마에서 금과 은을 섞어 얻습니다. 프레스와 아크 화로를 세운 뒤에는 금속공학 주입기에도 한 개가 들어갑니다.
+      en_us:
+      - Make heavy engineering blocks from steel mechanical components, steel sheetmetal and electrum. Alloy gold and silver in an alloy kiln for the electrum. The press and arc furnace both need these blocks. Save one for the metallurgic infuser.
+    tasks:
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_metallurgic_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:metallurgic_infuser
+          count: 1
+        count: 1
+        optional_task: true
+    shape: square
+    size: 1
+    dependencies:
+    - quest: steel_components
+    rewards: []
+  - key: generate
+    position:
+    - 4.6
+    - -5.6
+    title:
+      ko_kr: 바람과 물의 발전기
+      en_us: Wind or Water?
+    icon:
+      id: immersiveengineering:dynamo
+    description:
+      ko_kr:
+      - 운동 발전기를 먼저 놓고 풍차나 물레방아를 붙이세요. Create의 회전축은 받지 않습니다. 다음 선택에서 무엇을 붙이느냐에 따라 전기가 달라집니다.
+      en_us:
+      - Place the kinetic dynamo before attaching a windmill or water wheel. It accepts those IE rotors, not a Create shaft; the site you choose next decides how steadily it turns.
+    tasks:
+    - key: immersiveengineering_dynamo
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dynamo
+          count: 1
+        count: 1
+      id: 15C67C5220189F38
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: true
+    id: 7C0EA3857F67DABF
+    dependencies: []
+  - key: wind_source
+    position:
+    - 3.4
+    - -4.27
+    title:
+      ko_kr: 지붕 위의 바람
+      en_us: Wind Above the Roof
+    icon:
+      id: immersiveengineering:windmill
+    description:
+      ko_kr:
+      - IE 풍차를 운동 발전기에 붙이고 날개 앞을 비워 두세요. 값싸고 궂은 날에는 더 잘 돌지만, 빽빽한 지붕은 발전소 자리가 아닙니다.
+      en_us:
+      - Attach an IE windmill to the dynamo with open air in front of its blades. It is cheap and improves in bad weather, but a crowded roof makes a poor power station.
+    dependencies:
+    - quest: generate
+    tasks:
+    - key: windmill
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:windmill
+          count: 1
+        count: 1
+      id: 568D5DFFE063A716
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+    id: 37C5ED9D285C3327
+  - key: water_rotor
+    position:
+    - 4.6
+    - -4.27
+    title:
+      ko_kr: 강물은 교대가 없다
+      en_us: A River Runs All Night
+    icon:
+      id: immersiveengineering:watermill
+    description:
+      ko_kr:
+      - 운동 발전기를 먼저 놓고 IE 물레방아를 붙인 뒤 흐르는 물을 둘러 주세요. 강철이 들지만 첫 전원으로는 한결 꾸준합니다. 공장이 자라면 한 축에 세 개까지 붙일 수 있습니다.
+      en_us:
+      - Attach an IE water wheel after placing the dynamo and lead flowing water around it. It costs steel but gives a steadier first supply; up to three wheels can share the shaft when the workshop grows.
+    dependencies:
+    - quest: generate
+    tasks:
+    - key: immersiveengineering_watermill
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:watermill
+          count: 1
+        count: 1
+      id: 6303701AAD38E5E1
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+    id: 7B4A890FAE138EEC
+  - key: thermoelectric
+    position:
+    - 5.8
+    - -4.27
+    title:
+      ko_kr: 뜨거움과 차가움 사이
+      en_us: Between Hot and Cold
+    icon:
+      id: immersiveengineering:thermoelectric_generator
+    description:
+      ko_kr:
+      - 열전기 발전기의 한쪽에는 뜨거운 블록이나 유체를, 정확히 맞은편에는 더 차가운 것을 두세요. 날개 없는 작은 전원이지만 실제 온도 차가 필요합니다.
+      en_us:
+      - Put a hot block or fluid on one side of a thermoelectric generator and a colder one directly opposite it. The compact trickle has no rotor to obstruct, but depends on a real temperature difference.
+    tasks:
+    - key: generator
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:thermoelectric_generator
+          count: 1
+        count: 1
+      id: 6FEC1A61D0C98BE4
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+    id: 6BBAB7D74B12F2CF
+    dependencies: []
+  - key: wire
+    position:
+    - 4.6
+    - -1.8
+    title:
+      ko_kr: 전기에 길을 내다
+      en_us: Give Power a Route
+    icon:
+      id: immersiveengineering:connector_lv
+    description:
+      ko_kr:
+      - 발전기와 금속 압축기에 저압 전선 연결기를 하나씩 붙이세요. 압축기 쪽은 피스톤 위 전력 단자에 답니다.
+      - ''
+      - 저압 전선 코일을 들고 양쪽 연결기를 차례로 우클릭하세요. 경로를 꺾거나 나눌 때만 저압 전선 중계기를 쓰세요. 중계기에서 기계로 바로 전기를 보낼 수는 없어요.
+      en_us:
+      - Attach LV Wire Connectors to the generator and the power terminal above the press piston.
+      - ''
+      - Right-click both connectors in turn with an LV Wire Coil. Use LV Wire Relays for corners and branches. Relays cannot power machines directly.
+    dependencies:
+    - quest: wind_source
+    - quest: water_rotor
+    - quest: thermoelectric
+    fields:
+      dependency_requirement: one_completed
+    tasks:
+    - key: connectors
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_lv
+          count: 1
+        count: 2
+      id: 08B5D1D84B174AE3
+    - key: wirecoil
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_copper
+          count: 1
+        count: 1
+      id: 6CB6EF005B57D2C3
+    - key: relay
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_lv_relay
+          count: 1
+        count: 1
+        optional_task: true
+      id: 7A1D02DA72109CDF
+    rewards: []
+    shape: square
+    size: 1.42
+    id: 096899AA35E29A95
+  - key: grid_load
+    position:
+    - 3.0
+    - 2.32
+    title:
+      ko_kr: 날개 한 장분의 강철판
+      en_us: Plates for One Fin
+    icon:
+      id: alltheores:steel_plate
+    description:
+      ko_kr:
+      - 프레스에 강철 주괴를 하나씩 넣고 반대편 벨트에서 판 네 장을 받으세요. 금형은 그대로 두세요. 이번에는 판을 다시 넣을 차례입니다.
+      - ''
+      - 망치로 편 판도 재료로 쓸 수 있습니다. 자동으로 넘겼다면 완성된 날개 한 장을 받아도 돼요.
+      en_us:
+      - Feed steel ingots into the press one at a time and collect four plates from the far belt. Leave the mold in place. The plates go back in next.
+      - ''
+      - Hammered plates work too. If the plates go straight back into the machine, a finished fin also counts.
+    dependencies:
+    - quest: wire
+    - quest: metal_press
+    - quest: plate_mold
+    tasks:
+    - key: steel_plates
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_plate
+          count: 1
+        count: 4
+        optional_task: true
+      id: 6AE5B21E3AF7396E
+    - key: accept_rocket_fin
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_fin
+          count: 1
+        count: 1
+        optional_task: true
+    rewards:
+    - key: workshop_lights
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+      id: 15B664EE28580A10
+    shape: hexagon
+    size: 1.75
+    id: 38D11241ABEF85D0
+  - key: redstone_acid
+    position:
+    - 5.15
+    - 2.32
+    title:
+      ko_kr: 전기를 담을 산
+      en_us: Acid for Holding Power
+    icon:
+      id: immersiveengineering:redstone_acid_bucket
+    description:
+      ko_kr:
+      - 레드스톤 가루 네 개와 물 양동이로 레드스톤 산을 만드세요. 평범한 금속 부품을 전력 저장 장치로 바꾸는 전해액입니다.
+      - ''
+      - 배관으로 공급했다면 축전기나 그 축전기로 만든 금속공학 주입기를 받아도 됩니다.
+      en_us:
+      - Mix four redstone dust with a water bucket for redstone acid. The acid is the electrolyte that turns ordinary metal parts into an LV capacitor for the grid.
+      - ''
+      - If you piped in the acid, collect the capacitor or the metallurgic infuser built with it.
+    dependencies: []
+    tasks:
+    - key: acid
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:redstone_acid_bucket
+          count: 1
+        count: 1
+        optional_task: true
+      id: 1C80741DB1617B3C
+    - key: accept_capacitor_lv
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:capacitor_lv
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_metallurgic_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:metallurgic_infuser
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+    id: 2C70F85BF16018A6
+  - key: buffer
+    position:
+    - 5.15
+    - 4.5
+    title:
+      ko_kr: 주문 사이에 충전하기
+      en_us: Recharge Between Orders
+    icon:
+      id: immersiveengineering:capacitor_lv
+    description:
+      ko_kr:
+      - 발전기와 공장 사이에 저압 축전기를 두세요. 엔지니어의 망치로 입력 면을 파란색, 출력 면을 주황색으로 바꾸고 프레스를 돌려 보세요.
+      - ''
+      - 다음 주문이 들어오기 전에 다시 충전되나요? 계속 줄어들면 발전소 확장에서 전압계로 선로를 점검하세요.
+      en_us:
+      - Fit an LV capacitor between generator and factory. Use the Engineer’s Hammer to set blue input and orange output. Run the press.
+      - ''
+      - Does the charge recover before the next order? If it keeps falling, open Power Plant Expansion and check your lines with a multimeter.
+    dependencies:
+    - quest: redstone_acid
+    - quest: grid_load
+    tasks:
+    - key: capacitor
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:capacitor_lv
+          count: 1
+        count: 1
+        optional_task: true
+      id: 69C1A4EAF29ABBEE
+    - key: accept_metallurgic_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:metallurgic_infuser
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    id: 041729D691B49CFF
+  - key: preheater
+    position:
+    - 0.06
+    - -2.03
+    title:
+      ko_kr: 예열기로 고로 가속하기
+      en_us: Power the Furnace
+    icon:
+      id: immersiveengineering:blastfurnace_preheater
+    description:
+      ko_kr:
+      - 강화 용광로에 용광로 예열기를 붙여 전력망의 두 번째 소비처로 삼으세요. 이제 전기는 망치질만 대신하는 것이 아니라 강철 생산 속도를 사는 설비가 됩니다.
+      en_us:
+      - Fit a preheater to the improved blast furnace and make it the grid's second customer. Electricity now buys steel throughput instead of merely replacing hammer work.
+    dependencies:
+    - quest: wire
+    - quest: improved_steel
+    tasks:
+    - key: immersiveengineering_blastfurnace_preheater
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blastfurnace_preheater
+          count: 1
+        count: 1
+      id: 55219BD2E41FEA1A
+    - key: heating
+      type: checkmark
+      title:
+        ko_kr: 전력 공급 중인 예열기가 개량 고로를 가속한다
+        en_us: The powered preheater accelerates the improved furnace
+      id: 774519A8E811C490
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+    id: 23020D6B5DFA4982
+  - key: coke_dust
+    position:
+    - -6
+    - -3
+    icon:
+      id: immersiveengineering:dust_coke
+    optional: true
+    shape: circle
+    size: 1
+    rewards: []
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dust_coke
+          count: 1
+        count: 1
+    id: 4CFA2D0DEC025252
+    description:
+      ko_kr:
+      - 전력망이 들어오면 IE 분쇄기 위쪽 단자에 전기를 연결하세요. 위에서 코크스를 넣고 앞쪽 아래로 나오는 가루를 압착기로 보내세요. 발전소에서 쓰던 분쇄기가 있다면 그대로 쓰면 됩니다.
+      en_us:
+      - Connect power at the top of the IE crusher. Feed coke in from above and take the dust from the lower front outlet to the squeezer. You can reuse a crusher from your power plant.
+    title:
+      ko_kr: 전극용 코크스 분쇄
+      en_us: Crush Coke for Electrodes
+    dependencies:
+    - quest: coke_oven
+  - key: hop_graphite
+    position:
+    - -6
+    - -1.5
+    icon:
+      id: immersiveengineering:dust_hop_graphite
+    optional: true
+    shape: circle
+    size: 1
+    rewards: []
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dust_hop_graphite
+          count: 1
+        count: 1
+    id: 6B94678FFC032E78
+    description:
+      ko_kr:
+      - IE 압착기 뒤쪽 파란 투입구로 코크스 가루를 넣으세요. 여덟 개를 눌러 HOP 흑연 가루 하나를 만듭니다. 주황색 출구에 상자를 두면 전극을 만들 사람이 바로 가져갈 수 있습니다.
+      en_us:
+      - Feed coke dust through a blue hatch at the back of the IE squeezer. It takes eight units of coke dust to make one HOP graphite dust. Put a chest at the orange outlet for whoever makes the electrodes.
+    title:
+      ko_kr: 흑연 가루 압착
+      en_us: Press Graphite Dust
+    dependencies:
+    - quest: coke_dust
+  - key: electrodes
+    position:
+    - -6.0
+    - 0.77
+    icon:
+      id: immersiveengineering:graphite_electrode
+    optional: true
+    shape: circle
+    size: 1
+    rewards: []
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:graphite_electrode
+          count: 1
+        count: 1
+    id: 5610D3081C8198D8
+    description:
+      ko_kr:
+      - '금속 압축틀 청사진으로 ‘금속 압축틀: 막대’를 만드세요. IE 병조림기 탱크에 크레오소트유를 채우고 반대쪽 위에 전원을 연결합니다.'
+      - ''
+      - 컨베이어에 막대 금형과 HOP 흑연 가루 네 개를 함께 올리세요. 기름 한 양동이를 쓰고 전극 하나와 금형이 나옵니다. 같은 금형으로 전극 세 개를 준비하세요.
+      en_us:
+      - Make a rod mold with the metal press molds blueprint. Feed creosote into the bottling machine’s tank and connect power at the top of the opposite side.
+      - ''
+      - Put the mold and four HOP graphite dust together on the conveyor. One bucket of oil produces one electrode and returns the mold. Reuse it to make three electrodes in all.
+    title:
+      ko_kr: 흑연 전극 성형
+      en_us: Shape Graphite Electrodes
+    dependencies:
+    - quest: hop_graphite
+  - key: arc_furnace
+    position:
+    - -4.48
+    - 2.32
+    icon:
+      id: immersiveengineering:arc_furnace
+    optional: true
+    shape: circle
+    size: 1
+    rewards: []
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_arcfurnace
+        criterion: ''
+        optional_task: true
+    - key: inspect_structure
+      title:
+        ko_kr: 조립된 아크 화로 바라보기
+        en_us: Look at the assembled arc furnace
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersiveengineering:arc_furnace
+        timer: 0
+        optional_task: true
+    id: 2BD9BA6DE0FBBCC0
+    description:
+      ko_kr:
+      - 전극을 만드는 동안 엔지니어의 설명서에서 아크 화로 조립도를 펼치세요. 다 쌓으면 엔지니어의 망치로 가마솥을 우클릭합니다.
+      - ''
+      - 전력 단자 세 개는 뒤에 있습니다. 앞쪽은 주괴를 받을 자리로 비워 두세요. 앞 제어판에 레드스톤 신호가 들어오면 화로가 멈춥니다.
+      - ''
+      - 직접 조립하거나 이미 세워 둔 설비를 바라보세요.
+      en_us:
+      - While the electrodes are in production, follow the arc furnace diagram in the Engineer’s Manual. Right-click the cauldron with the Engineer’s Hammer to form the structure.
+      - ''
+      - The three power inputs are at the back. Leave the front clear to collect ingots. A redstone signal at the front panel stops the furnace.
+      - ''
+      - Form it yourself or look at the assembled machine.
+    title:
+      ko_kr: 아크 화로 세우기
+      en_us: Build an Arc Furnace
+    dependencies:
+    - quest: engineering_block
+  - key: first_osmium
+    position:
+    - -6.0
+    - 2.32
+    icon:
+      id: alltheores:osmium_ingot
+    optional: true
+    shape: hexagon
+    size: 1.4
+    rewards: []
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: alltheores:osmium_ingot
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 아크 화로에서 오스뮴 주괴를 꺼냈다
+        en_us: Collected an osmium ingot from the arc furnace
+    id: 0788AE7606C6473F
+    description:
+      ko_kr:
+      - 주세계에서 오스뮴을 찾을 때는 Y −32~56 구간부터 살펴보세요. 아크 화로 위쪽 세 칸에 흑연 전극을 하나씩 끼우고 왼쪽에 원석을 넣으세요. 첨가제 칸은 비워 둡니다.
+      - ''
+      - 처음에는 원석 하나만 넣고 전력이 따라오는지 보세요. 전극이 닳아 끊어지면 직접 교체합니다. 주입기에 주괴 두 개, 강철 케이싱과 기본 회로에는 하나씩 들어갑니다.
+      en_us:
+      - Try Y −32 to 56 in the Overworld for osmium. Fit an electrode in each of the three top slots of the arc furnace. Put raw osmium on the left and leave the additive slots empty.
+      - ''
+      - Start with one piece to see if the grid keeps up. Replace broken electrodes by hand. Reserve two ingots for the infuser and one each for the steel casing and basic circuit.
+    title:
+      ko_kr: 첫 오스뮴 주괴
+      en_us: Your First Osmium Ingot
+    dependencies:
+    - quest: electrodes
+    - quest: arc_furnace
+  - key: first_fin
+    title:
+      ko_kr: 지구에서 만든 첫 날개
+      en_us: Our First Rocket Fin
+    icon:
+      id: ad_astra:rocket_fin
+    description:
+      ko_kr:
+      - 판 금형은 그대로 두세요. 이번에는 주괴 대신 강철판 네 장을 한꺼번에 넣습니다.
+      - ''
+      - 첫 로켓에 날개 네 개가 필요합니다. 달에 다녀온 뒤에도 이 주문은 또 들어올 거예요.
+      en_us:
+      - Leave the plate mold in place. This time feed in four steel plates together instead of an ingot.
+      - ''
+      - Our first rocket needs four fins. Expect a repeat order when we get back from the Moon.
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_fin
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: grid_load
+    position:
+    - 3.0
+    - 4.5
+    shape: hexagon
+    size: 1.85
+  - key: hammer
+    position:
+    - -3.0
+    - -6.65
+    title:
+      ko_kr: 엔지니어의 망치
+      en_us: Engineer’s Hammer
+    icon:
+      id: immersiveengineering:hammer
+    description:
+      ko_kr:
+      - 벽돌을 쌓아도 아직은 벽돌입니다. 엔지니어의 망치로 앞면 중앙을 우클릭해 고로나 코크스로를 완성하세요.
+      en_us:
+      - A pile of bricks is still a pile of bricks. Right-click the front centre with the engineer’s hammer to form a blast furnace or coke oven.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:hammer
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.8
+    optional: false
+  - key: bench
+    position:
+    - 2.33
+    - 0.1
+    title:
+      ko_kr: 엔지니어의 워크벤치
+      en_us: Engineer’s Workbench
+    icon:
+      id: immersiveengineering:workbench
+    description:
+      ko_kr:
+      - 처리된 목재로 작업대를 만드세요. 왼쪽 칸에 청사진을 바꿔 끼우면 같은 작업대에서 다른 부품을 만들 수 있어요.
+      en_us:
+      - Build a workbench from treated wood. Swap blueprints in the left slot to change the parts you can make here.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:workbench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: blueprint
+    position:
+    - 0.98
+    - 0.1
+    title:
+      ko_kr: 금속 압축틀 청사진
+      en_us: Metal Press Mold Blueprint
+    icon:
+      id: immersiveengineering:blueprint
+      components: &id001
+        immersiveengineering:blueprint: molds
+    description:
+      ko_kr:
+      - 종이 세 장 위에 파란색 염료 세 개, 맨 위 가운데에는 철판 한 장을 놓으세요. 완성한 청사진을 워크벤치에 꽂으면 금형 목록이 나타납니다.
+      en_us:
+      - Lay three blue dyes over three sheets of paper and centre an iron plate on top. Insert the blueprint into the workbench to see the available molds.
+    dependencies:
+    - quest: bench
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blueprint
+          count: 1
+          components: *id001
+        count: 1
+        match_components: strict
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: plate_mold
+    position:
+    - -0.33
+    - 0.1
+    title:
+      ko_kr: 금속 압축틀 제작
+      en_us: Making a Plate Mold
+    icon:
+      id: immersiveengineering:mold_plate
+    description:
+      ko_kr:
+      - '금속 압축틀 청사진을 꽂은 워크벤치에 강철판 세 장과 전선 절단기를 넣으세요. ‘금속 압축틀: 판’을 꺼내 압축기에 장착합니다.'
+      - ''
+      - 이미 금형이 끼워져 있다면 날개 한 장으로도 확인할 수 있어요.
+      en_us:
+      - Load three steel plates and wirecutters into the workbench with the molds blueprint. Take the plate mold and fit it to the press.
+      - ''
+      - If the mold is already installed, a rocket fin also counts.
+    dependencies:
+    - quest: steel_plate
+    tasks:
+    - key: mold
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:mold_plate
+          count: 1
+        count: 1
+        optional_task: true
+    - key: fin
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_fin
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1.2
+    optional: false
+  images: []
+  quest_links:
+  - key: power_budget
+    quest: power_grid.power_budget
+    position:
+    - 6.7
+    - 4.5
+    size: 1
+    shape: circle
+external_quests:
+  power_grid.power_budget: 001583FFFBCFBD45

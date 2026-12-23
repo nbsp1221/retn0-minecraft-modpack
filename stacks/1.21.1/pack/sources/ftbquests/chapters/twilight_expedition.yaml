@@ -1,0 +1,1780 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: twilight_expedition
+  id: '3200000000000001'
+  filename: 08_twilight_expedition
+  group: '2000000000000002'
+  order_index: 0
+  icon:
+    id: twilightforest:filled_magic_map
+  title:
+    ko_kr: 황혼의 숲
+    en_us: The Twilight Forest
+  description:
+    ko_kr: 리치의 탑에서 세 길이 갈라집니다. 늪과 어둠의 숲, 설원을 지나 마지막 고원에서 만나요.
+    en_us: Three routes lead out of the Lich Tower. Explore the swamp, dark forest and snow before meeting on the Final Plateau.
+  default_quest_shape: square
+  fields:
+    progression_mode: flexible
+  quests:
+  - key: threshold
+    position:
+    - -9.1
+    - 0
+    title:
+      ko_kr: 꽃으로 둘러싼 연못
+      en_us: The Garden Pool
+    icon:
+      id: twilightforest:twilight_portal_miniature_structure
+    description:
+      ko_kr:
+      - 땅을 두 칸씩 가로세로로 파고 물을 채우세요. 모서리까지 꽃을 두른 뒤 다이아몬드를 던지면 번개가 칩니다. 숲에 도착하면 돌아갈 연못부터 표시해 두세요.
+      en_us:
+      - Dig a two-by-two pool, ring it with flowers including the corners, and toss in a diamond. Stand back from the lightning. Mark the pool on the far side for your return.
+    dependencies: []
+    tasks:
+    - type: dimension
+      key: arrive
+      fields:
+        dimension: twilightforest:twilight_forest
+    rewards: []
+    shape: hexagon
+    size: 1.72
+    optional: false
+  - key: courtyard
+    position:
+    - -6.6
+    - 0
+    title:
+      ko_kr: 담장 안의 나가
+      en_us: Behind the Courtyard Wall
+    icon:
+      id: twilightforest:naga_trophy
+    description:
+      ko_kr:
+      - 돌담 안에서 나가와 싸우세요. 몸이 짧아질수록 돌진이 매서워집니다. 비늘을 챙기면 다음 목적지는 숲 위로 솟은 탑입니다.
+      en_us:
+      - Fight the Naga inside the courtyard. Watch its charge as the body gets shorter. Take a scale and look for a tower rising above the trees.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_naga
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 50
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: tower
+    position:
+    - -4.1
+    - 0
+    title:
+      ko_kr: 리치의 방패
+      en_us: Turn the Bolts Around
+    icon:
+      id: twilightforest:lich_trophy
+    description:
+      ko_kr:
+      - 탑 꼭대기에서 리치가 쏜 진주를 쳐내 방패부터 깨세요. 지팡이를 챙겼다면 이제 늪과 어둠의 숲, 설원 중 어디로 가도 좋습니다. 안개가 걷히지 않는 친구는 자기 발전 과제를 확인하세요.
+      en_us:
+      - At the top of the tower, bat the Lich’s pearls back to strip its shields. Collect a scepter. The swamp, dark forest and snow are open in any order. If the mist persists for a friend, check their own advancements.
+    dependencies:
+    - quest: courtyard
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_lich
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 50
+    shape: hexagon
+    size: 1.5
+    optional: false
+  - key: stew
+    position:
+    - -1.1
+    - -2.6
+    title:
+      ko_kr: 미궁에서 한 그릇
+      en_us: Supper in the Labyrinth
+    icon:
+      id: twilightforest:meef_stroganoff
+    description:
+      ko_kr:
+      - 늪의 미궁에서 한 층 더 내려가 미노시룸을 찾으세요. 불의 늪에 들어갈 사람마다 미노타우르스 스트로가노프를 먹어야 합니다. 그릇째 보관하면 아무리 기다려도 뜨겁습니다.
+      en_us:
+      - Descend to the second floor of a swamp labyrinth and find the Minoshroom. Everyone heading into the Fire Swamp should eat Meef Stroganoff. Leaving it in the bowl won’t cool the swamp down.
+    dependencies:
+    - quest: tower
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_labyrinth
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: hydra
+    position:
+    - 3.4
+    - -2.6
+    title:
+      ko_kr: 불의 늪에 남은 머리
+      en_us: Maws of the Fire Swamp
+    icon:
+      id: twilightforest:hydra_trophy
+    description:
+      ko_kr:
+      - 언덕 한쪽이 크게 파인 곳이 히드라의 둥지입니다. 머리가 불을 뿜기 직전, 벌어진 입을 노리세요.
+      en_us:
+      - Look for a great bite taken out of a hill in the Fire Swamp. Aim for a Hydra head as it opens its mouth to breathe fire.
+    dependencies:
+    - quest: stew
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_hydra
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 50
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: pedestal
+    position:
+    - -1.6
+    - 0
+    title:
+      ko_kr: 받침대에 올릴 전리품
+      en_us: A Trophy for the Gate
+    icon:
+      id: twilightforest:trophy_pedestal
+    description:
+      ko_kr:
+      - 어둠의 숲 지하 요새 입구에는 받침대가 있습니다. 나가처럼 이미 잡은 보스의 전리품을 올려 봉인을 푸세요.
+      en_us:
+      - Find the pedestal at the entrance to a stronghold under the Dark Forest. Set a boss trophy on it to lift the seal. The Naga’s will do.
+    dependencies:
+    - quest: tower
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_trophy_pedestal
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: knights
+    position:
+    - 0.9
+    - 0
+    title:
+      ko_kr: 사라지지 않는 투구
+      en_us: The Last Helmet
+    icon:
+      id: twilightforest:knight_phantom_trophy
+    description:
+      ko_kr:
+      - 요새 안에서 석관이 늘어선 방을 찾으세요. 팬텀 기사 여섯을 모두 쓰러뜨리면 어둠의 탑으로 갈 수 있습니다.
+      en_us:
+      - Look for a chamber lined with sarcophagi. Defeat all six Knight Phantoms to open the route to the Dark Tower.
+    dependencies:
+    - quest: pedestal
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_knights
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: tempest
+    position:
+    - 3.4
+    - 0
+    title:
+      ko_kr: 폭풍의 눈
+      en_us: Above the Dark Tower
+    icon:
+      id: twilightforest:ur_ghast_trophy
+    description:
+      ko_kr:
+      - 탑 지붕에 올라 유어 가스트를 상대하세요. 작은 가스트들이 보이면 함정 쪽으로 유인하세요. 눈물과 전리품은 전투가 끝나고 챙기면 됩니다.
+      en_us:
+      - Climb onto the roof to face the Ur-Ghast. Lure its smaller kin towards a trap. Collect the tears and trophy once the storm clears.
+    dependencies:
+    - quest: knights
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_ur_ghast
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 50
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: den
+    position:
+    - -1.1
+    - 2.6
+    title:
+      ko_kr: 눈보라 아래의 굴
+      en_us: Under the Snow
+    icon:
+      id: twilightforest:alpha_yeti_trophy
+    description:
+      ko_kr:
+      - 빙하로 바로 가면 눈보라에 갇힙니다. 눈 덮인 숲에서 천장이 높은 굴을 찾아 우두머리 예티를 쓰러뜨리고 털을 챙기세요.
+      en_us:
+      - Blizzards guard the glacier. Search the Snowy Forest for a high cavern, defeat the Alpha Yeti and take some fur.
+    dependencies:
+    - quest: tower
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_yeti
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: winter
+    position:
+    - 3.4
+    - 2.6
+    title:
+      ko_kr: 오로라 궁전의 왕좌
+      en_us: An Icy Throne
+    icon:
+      id: twilightforest:snow_queen_trophy
+    description:
+      ko_kr:
+      - 빙하 위 오로라 궁전 꼭대기에서 눈의 여왕을 찾으세요. 얼음 방패가 올라가면 떨어질 자리를 피하세요.
+      en_us:
+      - Climb the Aurora Palace on the glacier to face the Snow Queen. Step clear of the ice shield as she rises for a drop.
+    dependencies:
+    - quest: den
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_glacier
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 50
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: crossroads
+    position:
+    - 5.9
+    - 0
+    title:
+      ko_kr: 세 길이 만나는 고원
+      en_us: Where Three Trails Meet
+    icon:
+      id: twilightforest:uberous_soil
+    description:
+      ko_kr:
+      - 고원에서 산성비가 내리면 각자 발전 과제에서 히드라, 유어 가스트, 눈의 여왕을 모두 마쳤는지 확인하세요.
+      - 비가 그치면 트롤 동굴에서 마법의 콩을 찾으세요. 거인의 곡괭이를 얻은 뒤 같은 굴로 돌아오게 됩니다.
+      en_us:
+      - If acid rain still falls in the Highlands, check your own advancements for the Hydra, Ur-Ghast and Snow Queen.
+      - Once the rain clears, look for Magic Beans in a Troll Cave. You’ll come back to the same cave with the Giant’s Pickaxe.
+    dependencies:
+    - quest: hydra
+    - quest: tempest
+    - quest: winter
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_merge
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: false
+  - key: embers
+    position:
+    - 7.9
+    - 0
+    title:
+      ko_kr: 거대한 흑요석 속으로
+      en_us: Inside Giant Obsidian
+    icon:
+      id: twilightforest:lamp_of_cinders
+    description:
+      ko_kr:
+      - 거인의 곡괭이로 동굴의 거대한 흑요석을 깨고 안쪽 상자에서 재의 램프를 찾으세요. 동료가 곡괭이를 가져왔다면 바로 굴로 내려가도 됩니다.
+      en_us:
+      - Break into a giant obsidian vault in the caves and look for the Lamp of Cinders in its chest. If a friend brought a giant pickaxe, head straight down.
+    dependencies:
+    - quest: crossroads
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progress_troll
+        criterion: ''
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+  - key: summit
+    position:
+    - 9.9
+    - 0
+    title:
+      ko_kr: 가시 너머의 성
+      en_us: Past the Thorns
+    icon:
+      id: twilightforest:castle_brick
+    description:
+      ko_kr:
+      - 재의 램프로 가시를 태우며 마지막 고원에 발을 디디세요. 이번 여정은 성이 보이는 여기까지입니다. 돌아가면 세 갈래 길에서 가져온 전리품을 나란히 걸어 볼까요?
+      en_us:
+      - Burn a path through the thorns with the lamp and step onto the Final Plateau. The expedition ends here, in sight of the castle. Back home, hang a souvenir from each route.
+    dependencies:
+    - quest: embers
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:progression_end
+        criterion: ''
+    rewards:
+    - key: landscape
+      type: item
+      fields:
+        item:
+          id: minecraft:painting
+          count: 1
+        count: 3
+    - key: gallery
+      type: item
+      fields:
+        item:
+          id: minecraft:glow_item_frame
+          count: 1
+        count: 3
+    shape: hexagon
+    size: 1.72
+    optional: false
+  - key: focus
+    position:
+    - -8.8
+    - -1.45
+    title:
+      ko_kr: 까마귀가 남긴 단서
+      en_us: A Feather for a Compass
+    icon:
+      id: twilightforest:magic_map_focus
+    description:
+      ko_kr:
+      - 까마귀 깃털에 동굴 천장의 토치베리와 발광석 가루를 더해 마법의 지도 깃털을 만드세요.
+      en_us:
+      - Combine a raven feather, torchberries from cave ceilings and glowstone dust into a Magic Map Focus.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:magic_map_focus
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: map
+    position:
+    - -8.8
+    - -2.45
+    title:
+      ko_kr: 돌담은 어디에
+      en_us: Reading the Canopy
+    icon:
+      id: twilightforest:filled_magic_map
+    description:
+      ko_kr:
+      - 마법의 지도 깃털을 종이 여덟 장으로 둘러싸고 숲에서 지도를 펼치세요. 나가의 안뜰과 리치의 탑을 지도에서 찾아보세요.
+      en_us:
+      - Surround the focus with eight sheets of paper and open the map in the forest. Look for a Naga Courtyard and a Lich Tower.
+    dependencies:
+    - quest: focus
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:magic_map
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: ram
+    position:
+    - -7.8
+    - -3.45
+    title:
+      ko_kr: 열여섯 가지 선물
+      en_us: A Coat of Many Colours
+    icon:
+      id: twilightforest:quest_ram_trophy
+    description:
+      ko_kr:
+      - 마법에 걸린 숲의 유적에서 퀘스트 양을 찾으세요. 서로 다른 색 양털을 하나씩 먹이면 몸통에 줄무늬가 늘어납니다.
+      en_us:
+      - Find the Questing Ram in the Enchanted Forest. Feed it wool in all sixteen colours. Its stripes tell you which ones you’ve brought.
+    dependencies:
+    - quest: map
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:quest_ram
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: shield
+    position:
+    - -6.6
+    - -1.45
+    title:
+      ko_kr: 허물로 만든 갑옷
+      en_us: A Second Skin
+    icon:
+      id: twilightforest:naga_chestplate
+    description:
+      ko_kr:
+      - 나가 비늘로 흉갑과 레깅스를 모두 만드세요. 한 마리로 부족하면 지도에서 다음 안뜰을 찾으세요.
+      en_us:
+      - Craft both the chestplate and leggings from Naga scales. If you run short, look for another courtyard on your map.
+    dependencies:
+    - quest: courtyard
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:naga_armors
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: scepters
+    position:
+    - -4.1
+    - 1.5
+    title:
+      ko_kr: 지팡이 진열대
+      en_us: A Scepter Rack
+    icon:
+      id: twilightforest:twilight_scepter
+    description:
+      ko_kr:
+      - 리치가 남기는 지팡이는 네 종류입니다. 다른 탑을 돌며 네 자루를 모아 한 번에 가방에 넣으세요.
+      en_us:
+      - Raid more towers and hold all four kinds of Lich scepter at once.
+    dependencies:
+    - quest: tower
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:lich_scepters
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: hedge
+    position:
+    - -7.7
+    - -1.45
+    title:
+      ko_kr: 잎이 떨리는 미로
+      en_us: In the Hedge Maze
+    icon:
+      id: twilightforest:hedge
+    description:
+      ko_kr:
+      - 산울타리 미로에서 울타리 거미나 무리 거미를 사냥하세요. 덤불 위로 올라서면 발부터 따끔해집니다.
+      en_us:
+      - Hunt a Hedge Spider or Swarm Spider in a hedge maze. Watch your footing if you try to take a shortcut over the hedge.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:hedge
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: roots
+    position:
+    - -8.8
+    - 1.45
+    title:
+      ko_kr: 얽힌 뿌리
+      en_us: Green Veins
+    icon:
+      id: twilightforest:liveroot
+    description:
+      ko_kr:
+      - 땅속의 뿌리를 따라가다 초록빛이 섞인 부분을 도끼로 캐 보세요. 생뿌리는 아이언우드의 재료입니다.
+      en_us:
+      - Follow underground roots and use an axe on the green patches. Keep the Liveroot for ironwood.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:liveroot
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: ironwood
+    position:
+    - -8.8
+    - 2.45
+    title:
+      ko_kr: 나무를 굽는 대장간
+      en_us: Wood for the Forge
+    icon:
+      id: twilightforest:ironwood_ingot
+    description:
+      ko_kr:
+      - 생뿌리에 철 원석과 금 조각을 섞고 구워서 아이언우드 주괴를 받으세요.
+      en_us:
+      - Combine Liveroot, raw iron and a gold nugget, then smelt the mixture for ironwood ingots.
+    dependencies:
+    - quest: roots
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:ironwood_ingot
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: tools
+    position:
+    - -7.8
+    - 3.45
+    title:
+      ko_kr: 숲에서 맞춘 곡괭이
+      en_us: A Woodland Pick
+    icon:
+      id: twilightforest:ironwood_pickaxe
+    description:
+      ko_kr:
+      - 아이언우드로 곡괭이를 만드세요. 막 만든 도구에 어떤 마법이 걸렸는지 살펴보세요.
+      en_us:
+      - Craft an ironwood pickaxe and inspect the enchantment it comes with.
+    dependencies:
+    - quest: ironwood
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:ironwood_pickaxe
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: hollow
+    position:
+    - -9.9
+    - 1.45
+    title:
+      ko_kr: 속이 빈 언덕
+      en_us: Beneath a Small Hill
+    icon:
+      id: twilightforest:ironwood_boots
+    description:
+      ko_kr:
+      - 작은 언덕 안의 광맥 사이에서 붉은모자를 처치하세요. 입구 쪽에 횃불을 놓으면 출구를 다시 찾기 쉽습니다.
+      en_us:
+      - Defeat a Redcap inside a small Hollow Hill. Mark the exit with torches before you descend.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:hill1
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: hollow_mid
+    position:
+    - -9.9
+    - 2.45
+    title:
+      ko_kr: 더 깊은 언덕
+      en_us: The Middle Hill
+    icon:
+      id: minecraft:gold_ore
+    description:
+      ko_kr:
+      - 이번에는 중간 크기의 언덕으로 가세요. 안에서 붉은모자 공병을 사냥하고 종유석 사이의 상자를 찾아보세요.
+      en_us:
+      - Hunt a Redcap Sapper inside a medium Hollow Hill and search the gaps between stalactites for chests.
+    dependencies:
+    - quest: hollow
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:hill2
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: hollow_big
+    position:
+    - -8.9
+    - 3.45
+    title:
+      ko_kr: 천장 가득 광석
+      en_us: A Roof of Ore
+    icon:
+      id: minecraft:diamond_ore
+    description:
+      ko_kr:
+      - 큰 언덕에서도 망령을 잡으면 세 크기의 언덕을 모두 탐험한 셈입니다. 바닥뿐 아니라 머리 위도 살펴보세요.
+      en_us:
+      - Defeat a Wraith in a large Hollow Hill to round out the three sizes. Remember to look up.
+    dependencies:
+    - quest: hollow_mid
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:hill3
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: cave_light
+    position:
+    - -7.7
+    - 1.45
+    title:
+      ko_kr: 멀리 쏘는 불빛
+      en_us: Light Across the Cavern
+    icon:
+      id: twilightforest:moonworm_queen
+    description:
+      ko_kr:
+      - 전리품 상자에서 월충 여왕을 찾아보세요. 멀리 있는 벽에 빛을 붙일 수 있어요. 토치베리는 충전용으로 남겨 두세요.
+      en_us:
+      - Look for a Moonworm Queen in loot chests. Light a wall across the cavern and keep torchberries to recharge her.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:moonworm_queen
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: safety
+    position:
+    - -9.9
+    - -1.45
+    title:
+      ko_kr: 주머니의 보험
+      en_us: Pocket Insurance
+    icon:
+      id: twilightforest:charm_of_keeping_1
+    description:
+      ko_kr:
+      - 보존의 부적 I을 찾으면 잃고 싶지 않은 물건을 손에 드세요. 더 높은 등급으로 합치면 지켜 주는 칸이 늘어납니다.
+      en_us:
+      - Find a Charm of Keeping I and carry a favourite item in hand. Combining charms into higher tiers protects more slots.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:charm_of_keeping_1
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: map_key
+    position:
+    - -4.85
+    - -1.45
+    title:
+      ko_kr: 미궁의 갈림길
+      en_us: One Focus, Two Uses
+    icon:
+      id: twilightforest:maze_map_focus
+    description:
+      ko_kr:
+      - 미궁 상자에서 미로 지도 깃털을 찾으면 쓸 곳을 먼저 고르세요. 길을 밝힐 지도와 조합을 되돌릴 작업대가 같은 재료를 씁니다.
+      en_us:
+      - Find a Maze Map Focus in a labyrinth chest. A map and an Uncrafting Table compete for the same find.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:maze_map_focus
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: map_maze
+    position:
+    - -4.35
+    - -2.5
+    title:
+      ko_kr: 한 층씩 그리기
+      en_us: One Floor at a Time
+    icon:
+      id: twilightforest:maze_map
+    description:
+      ko_kr:
+      - 깃털을 종이 여덟 장으로 감싸 미로 지도를 만드세요. 지도를 펼친 높이의 통로가 그려집니다.
+      en_us:
+      - Surround the focus with eight sheets of paper to craft a Maze Map. It charts passages at the height where you open it.
+    dependencies:
+    - quest: map_key
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:maze_map
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: map_ore
+    position:
+    - -4.35
+    - -3.55
+    title:
+      ko_kr: 벽 너머의 광맥
+      en_us: Veins Behind Walls
+    icon:
+      id: twilightforest:ore_map
+    description:
+      ko_kr:
+      - 아직 펴지 않은 미로 지도에 철, 금, 다이아몬드 블록을 하나씩 더하세요. 이미 펼쳤다면 빈 지도가 한 장 더 필요합니다.
+      en_us:
+      - Combine an unopened Maze Map with a block each of iron, gold and diamond. If you’ve already opened yours, make a fresh one.
+    dependencies:
+    - quest: map_maze
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:ore_map
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: bench
+    position:
+    - -5.35
+    - -2.5
+    title:
+      ko_kr: 작업대를 여덟 개나
+      en_us: Eight Crafting Tables
+    icon:
+      id: twilightforest:uncrafting_table
+    description:
+      ko_kr:
+      - 미로 지도 깃털을 제작대 여덟 개로 둘러싸 역제작대를 만드세요. 일부 산업 부품은 분해가 제한됩니다.
+      en_us:
+      - Ring the focus with eight crafting tables to make an Uncrafting Table. Some industrial components cannot be taken apart.
+    dependencies:
+    - quest: map_key
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:uncrafting_table
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: maze_pick
+    position:
+    - -1.6
+    - -3.8
+    title:
+      ko_kr: 벽을 뚫는 지름길
+      en_us: Through the Maze Walls
+    icon:
+      id: twilightforest:mazebreaker_pickaxe
+    description:
+      ko_kr:
+      - 미궁 속 비밀 금고에서 미로 파괴자를 찾으세요. 상자에 손을 대기 전에 발밑의 함정을 살피세요.
+      en_us:
+      - Find a Mazebreaker in a hidden labyrinth vault. Check the floor for traps before opening a chest.
+    dependencies:
+    - quest: stew
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:mazebreaker
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: minoshroom
+    position:
+    - -0.6
+    - -3.8
+    title:
+      ko_kr: 버섯이 자란 뿔
+      en_us: A Mushroom Crown
+    icon:
+      id: twilightforest:minoshroom_trophy
+    description:
+      ko_kr:
+      - 미노시룸의 트로피를 가져오세요. 미궁 식당에 걸면 오늘의 메뉴는 굳이 적지 않아도 되겠네요.
+      en_us:
+      - Bring home a Minoshroom Trophy. Hang it over the dining table and let everyone guess what’s for supper.
+    dependencies:
+    - quest: stew
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:minoshroom_trophy
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: forge
+    position:
+    - 2.4
+    - -3.8
+    title:
+      ko_kr: 불을 두른 대장장이
+      en_us: Fire in the Forge
+    icon:
+      id: twilightforest:fiery_sword
+    description:
+      ko_kr:
+      - 파이어리 검이나 곡괭이 중 하나와 파이어리 갑옷 한 부위를 챙기세요. 히드라의 피와 유어 가스트의 눈물은 둘 다 주괴에 쓰입니다.
+      en_us:
+      - Carry a fiery sword or pick alongside a piece of fiery armour. Both fiery blood and fiery tears can go into ingots.
+    dependencies:
+    - quest: hydra
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:fiery_set
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: chop
+    position:
+    - 3.4
+    - -3.8
+    title:
+      ko_kr: 가장 배고픈 순간
+      en_us: Save Room
+    icon:
+      id: twilightforest:hydra_chop
+    description:
+      ko_kr:
+      - 배고픔 막대가 거의 비었을 때 히드라 고깃덩이를 먹으세요. 달리기가 막히기 전에 안전한 자리를 찾는 게 좋겠죠.
+      en_us:
+      - Save a Hydra Chop until your hunger bar is nearly empty. Pick a safe spot before you lose the ability to sprint.
+    dependencies:
+    - quest: hydra
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:hydra_chop
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: blood
+    position:
+    - 4.4
+    - -3.8
+    title:
+      ko_kr: 병에 담긴 열기
+      en_us: Bottled Heat
+    icon:
+      id: twilightforest:fiery_blood
+    description:
+      ko_kr:
+      - 둥지에서 파이어리 피를 챙기세요. 철과 섞기 전에 남은 병을 얼마나 쓸지 정하세요.
+      en_us:
+      - Take Fiery Blood from the lair. Decide how much to spend before mixing it with iron.
+    dependencies:
+    - quest: hydra
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:fiery_blood
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: steel_leaf
+    position:
+    - -3.85
+    - -1.45
+    title:
+      ko_kr: 미궁 속 금속 잎
+      en_us: Leaf Metal
+    icon:
+      id: twilightforest:steeleaf_ingot
+    description:
+      ko_kr:
+      - 미궁의 상자에서 강철잎을 찾아보세요. 미궁을 더 돌 생각이라면 그 자리에서 도구를 만들어도 좋겠네요.
+      en_us:
+      - Search labyrinth chests for Steeleaf. Turn it into tools on the spot if you plan to stay underground.
+    dependencies:
+    - quest: tower
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:steeleaf_ingot
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: armour
+    position:
+    - 0.9
+    - 1.15
+    title:
+      ko_kr: 두 벌의 그림자
+      en_us: Armour of the Phantoms
+    icon:
+      id: twilightforest:phantom_helmet
+    description:
+      ko_kr:
+      - 기사들이 남긴 투구와 흉갑을 모으세요. 한 요새에서 둘 다 찾지 못했다면 다른 요새의 입구에 쓸 트로피도 챙기세요.
+      en_us:
+      - Collect a Phantom Helm and Plate. If you need another stronghold, bring a trophy for its entrance.
+    dependencies:
+    - quest: knights
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:phantom_helmet
+          count: 1
+        count: 1
+    - key: find_1
+      type: item
+      fields:
+        item:
+          id: twilightforest:phantom_chestplate
+          count: 1
+        count: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: metal
+    position:
+    - -1.6
+    - 1.15
+    title:
+      ko_kr: 기사들의 금속
+      en_us: Knightmetal
+    icon:
+      id: twilightforest:knightmetal_ingot
+    description:
+      ko_kr:
+      - 지하 요새의 보물과 적들에게서 기사금속 재료를 모아 주괴를 손에 넣으세요.
+      en_us:
+      - Gather scraps from the stronghold’s defenders and chests until you have a Knightmetal Ingot.
+    dependencies:
+    - quest: pedestal
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:knightmetal_ingot
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: trap
+    position:
+    - 0.4
+    - -1.15
+    title:
+      ko_kr: 지붕 위의 덫
+      en_us: The Roof Trap
+    icon:
+      id: twilightforest:ghast_trap
+    description:
+      ko_kr:
+      - 함정 근처에서 작은 가스트를 처치해 충전한 뒤 유어 가스트가 위로 오면 레드스톤 신호를 주세요.
+      en_us:
+      - Charge a trap by killing small ghasts nearby. Power it with redstone when the Ur-Ghast flies overhead.
+    dependencies:
+    - quest: knights
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:ghast_trap
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: sample
+    position:
+    - 1.4
+    - -1.15
+    title:
+      ko_kr: 탑의 시식 코너
+      en_us: Sample 115
+    icon:
+      id: twilightforest:experiment_115
+    description:
+      ko_kr:
+      - 어둠의 탑에서 실험체 115번을 발견하면 한 조각 드셔 보세요. 이름 때문에 망설여지긴 합니다.
+      en_us:
+      - Try a slice of Experiment 115 from the Dark Tower. The name might give you pause.
+    dependencies:
+    - quest: knights
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:experiment_115
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: tears
+    position:
+    - 3.4
+    - -1.2
+    title:
+      ko_kr: 비가 그친 뒤
+      en_us: After the Rain
+    icon:
+      id: twilightforest:fiery_tears
+    description:
+      ko_kr:
+      - 탑 꼭대기에서 파이어리 눈물을 가져오세요. 히드라를 찾아갈 필요 없이 파이어리 주괴를 만들 수 있습니다.
+      en_us:
+      - Bring Fiery Tears back from the roof. You can forge fiery ingots without another trip to a Hydra lair.
+    dependencies:
+    - quest: tempest
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:fiery_tears
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: jewel
+    position:
+    - 3.4
+    - 1.2
+    title:
+      ko_kr: 어둠의 탑에서 집으로
+      en_us: A Piece of the Tower
+    icon:
+      id: twilightforest:carminite
+    description:
+      ko_kr:
+      - 카미나이트를 챙기세요. 탑의 숨은 문이 마음에 들었다면 사라지는 블록의 조합을 살펴보세요.
+      en_us:
+      - Take some Carminite home. If you liked the hidden doors, look up the recipe for Vanishing Blocks.
+    dependencies:
+    - quest: tempest
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:carminite
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: fur
+    position:
+    - -2.6
+    - 3.8
+    title:
+      ko_kr: 예티의 털
+      en_us: A Winter Coat
+    icon:
+      id: twilightforest:alpha_yeti_fur
+    description:
+      ko_kr:
+      - 우두머리 예티의 털을 가져오세요. 하얀 가죽으로 만드는 극지 갑옷과는 재료가 달라요.
+      en_us:
+      - Take some Alpha Yeti Fur home. It makes a different set from the one sewn out of Arctic Fur.
+    dependencies:
+    - quest: den
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:alpha_yeti_fur
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: boots
+    position:
+    - -3.6
+    - 3.8
+    title:
+      ko_kr: 눈밭의 발자국
+      en_us: Yeti Boots
+    icon:
+      id: twilightforest:yeti_boots
+    description:
+      ko_kr:
+      - 우두머리 예티의 털로 장화를 만드세요. 남은 털은 투구나 다른 부위에 쓸 수 있습니다.
+      en_us:
+      - Make Yeti Boots from Alpha Yeti Fur. Save the rest for a helmet or another piece of the set.
+    dependencies:
+    - quest: fur
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:yeti_boots
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: dye
+    position:
+    - -1.6
+    - 3.8
+    title:
+      ko_kr: 설원 패션쇼
+      en_us: Colour in the Snow
+    icon:
+      id: twilightforest:arctic_chestplate
+    description:
+      ko_kr:
+      - 극지 갑옷 네 부위를 모두 염색해 보세요. 둘이 눈밭에서 헤어져도 찾기 좋은 색으로요.
+      en_us:
+      - Dye all four pieces of Arctic Armour. Pick a colour your partner can spot in a snowstorm.
+    dependencies:
+    - quest: den
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:arctic_armor_dyed
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: glass_blade
+    position:
+    - 4.4
+    - 3.8
+    title:
+      ko_kr: 궁전의 유리 검
+      en_us: A Fragile Find
+    icon:
+      id: twilightforest:glass_sword
+    description:
+      ko_kr:
+      - 오로라 궁전의 상자에서 유리 검을 찾아보세요. 한 번 쓸지, 액자에 넣을지 고민될 겁니다.
+      en_us:
+      - Search the Aurora Palace chests for a Glass Sword. It’s a choice between one good hit and a very nice display.
+    dependencies:
+    - quest: winter
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:glass_sword
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: glass
+    position:
+    - 5.4
+    - 3.8
+    title:
+      ko_kr: 한 번뿐인 기회
+      en_us: One Good Swing
+    icon:
+      id: minecraft:glass
+    description:
+      ko_kr:
+      - 유리 검으로 적을 공격해 검을 깨뜨리세요. 진열용으로 한 자루 남기고 싶다면 상자를 좀 더 뒤져야겠네요.
+      en_us:
+      - Shatter a Glass Sword on an enemy. If you want one for display as well, keep searching the palace.
+    dependencies:
+    - quest: glass_blade
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:break_glass_sword
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: bow
+    position:
+    - 2.4
+    - 3.8
+    title:
+      ko_kr: 여왕의 활
+      en_us: A Bow from the Palace
+    icon:
+      id: twilightforest:seeker_bow
+    description:
+      ko_kr:
+      - 눈의 여왕에게서 유도 활을 얻으세요. 다른 활을 받았다면 다음 궁전도 찾아볼 만합니다.
+      en_us:
+      - Collect a Seeker Bow from the Snow Queen. If you received a different bow, try another palace.
+    dependencies:
+    - quest: winter
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:seeker_bow
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: troll
+    position:
+    - 5.9
+    - -1.45
+    title:
+      ko_kr: 트롤이 지키는 굴
+      en_us: Troll Country
+    icon:
+      id: twilightforest:troll_spawn_egg
+    description:
+      ko_kr:
+      - 고원의 트롤 동굴 안에서 트롤을 처치하세요. 흑요석 덩어리가 보이면 위치부터 기억하세요.
+      en_us:
+      - Defeat a troll inside a Highlands troll cave. Mark any huge lumps of obsidian you find.
+    dependencies:
+    - quest: crossroads
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:troll
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: beans
+    position:
+    - 5.9
+    - -2.6
+    title:
+      ko_kr: 콩 한 알의 행방
+      en_us: A Handful of Beans
+    icon:
+      id: twilightforest:magic_beans
+    description:
+      ko_kr:
+      - 트롤 동굴에서 마법의 콩을 찾아 지상으로 가져오세요. 구름 아래에 심을 자리가 필요합니다.
+      en_us:
+      - Bring Magic Beans back to the surface from the troll caves. Pick a spot beneath a cloud.
+    dependencies:
+    - quest: troll
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:magic_beans
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: stalk
+    position:
+    - 6.9
+    - -2.6
+    title:
+      ko_kr: 구름으로 오르는 길
+      en_us: A Ladder to the Clouds
+    icon:
+      id: twilightforest:huge_stalk
+    description:
+      ko_kr:
+      - 구름 아래 양질의 흙에 마법의 콩을 심고 줄기를 따라 올라가세요. 내려올 때 쓸 물 양동이도 잊지 마세요.
+      en_us:
+      - Plant Magic Beans on Uberous Soil under a cloud and climb the stalk. Pack a water bucket for the descent.
+    dependencies:
+    - quest: beans
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:beanstalk
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: giant
+    position:
+    - 6.9
+    - -1.45
+    title:
+      ko_kr: 광부의 손에서
+      en_us: A Giant’s Tool
+    icon:
+      id: twilightforest:giant_pickaxe
+    description:
+      ko_kr:
+      - 구름 위 거인 광부에게서 거인의 곡괭이를 얻으세요. 이제 트롤 동굴에 남겨 둔 흑요석을 열 수 있습니다.
+      en_us:
+      - Take a Giant’s Pickaxe from a Giant Miner on the cloud. Return to the obsidian vault in the caves.
+    dependencies:
+    - quest: stalk
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:giant_pickaxe
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: blade
+    position:
+    - 7.9
+    - -2.6
+    title:
+      ko_kr: 거인과 같은 크기
+      en_us: Oversized Luggage
+    icon:
+      id: twilightforest:giant_sword
+    description:
+      ko_kr:
+      - 구름 위의 거인에게서 거인의 검을 가져오세요. 전리품 방의 천장이 충분히 높은가요?
+      en_us:
+      - Bring back a Giant’s Sword from the clouds. How high is the ceiling in your trophy room?
+    dependencies:
+    - quest: stalk
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:giant_sword
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: stone
+    position:
+    - 7.9
+    - -1.45
+    title:
+      ko_kr: 커다란 기념품
+      en_us: A Bigger Block
+    icon:
+      id: twilightforest:giant_cobblestone
+    description:
+      ko_kr:
+      - 거인의 곡괭이로 거대한 조약돌 한 덩이를 챙기세요. 집에 놓을 자리는 미리 정해 두세요.
+      en_us:
+      - Use the Giant’s Pickaxe to collect Giant Cobblestone. Decide where to put it before getting home.
+    dependencies:
+    - quest: giant
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:giant_cobblestone
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: feast
+    position:
+    - -6.6
+    - 1.45
+    title:
+      ko_kr: 황혼의 만찬
+      en_us: An Expedition Banquet
+    icon:
+      id: minecraft:bowl
+    description:
+      ko_kr:
+      - 황혼의 숲 음식을 두루 맛보세요. 육포와 이끼 수프, 열매 모둠도 한입씩 드셨나요?
+      en_us:
+      - Try the foods of the forest. Don’t forget jerky, Moss Soup and Berry Medley.
+    dependencies:
+    - quest: threshold
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: twilightforest:twilight_dinner
+        criterion: ''
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 30
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: trophies
+    position:
+    - 5.9
+    - 1.5
+    title:
+      ko_kr: 벽 한 칸은 비워 두세요
+      en_us: Three Places of Honour
+    icon:
+      id: minecraft:item_frame
+    description:
+      ko_kr:
+      - 히드라와 유어 가스트, 눈의 여왕 트로피를 모으세요. 액자 대신 벽에 직접 걸어도 잘 어울립니다.
+      en_us:
+      - Collect the Hydra, Ur-Ghast and Snow Queen trophies. Try mounting them directly on the wall.
+    dependencies:
+    - quest: crossroads
+    tasks:
+    - key: find_0
+      type: item
+      fields:
+        item:
+          id: twilightforest:hydra_trophy
+          count: 1
+        count: 1
+    - key: find_1
+      type: item
+      fields:
+        item:
+          id: twilightforest:ur_ghast_trophy
+          count: 1
+        count: 1
+    - key: find_2
+      type: item
+      fields:
+        item:
+          id: twilightforest:snow_queen_trophy
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.86
+    optional: true
+  - key: belt
+    position:
+    - -9.9
+    - -2.45
+    title:
+      ko_kr: 한 줄은 지킨다
+      en_us: Keep the Hotbar
+    icon:
+      id: twilightforest:charm_of_keeping_2
+    description:
+      ko_kr:
+      - 보존의 부적 I 네 개를 합쳐 보세요. 보존의 부적 II가 있으면 죽어도 단축바에 둔 도구를 지킬 수 있어요.
+      en_us:
+      - Combine four Charms of Keeping I. A Charm of Keeping II protects the tools on your hotbar when you die.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: twilightforest:charm_of_keeping_2
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.86
+    dependencies:
+    - quest: safety
+  - key: pack
+    position:
+    - -8.9
+    - -3.45
+    title:
+      ko_kr: 가방 가득 전리품
+      en_us: A Full Pack
+    icon:
+      id: twilightforest:charm_of_keeping_3
+    description:
+      ko_kr:
+      - 보존의 부적 II 네 개로 보존의 부적 III을 만드세요. 한 번은 인벤토리를 통째로 지킬 수 있습니다.
+      en_us:
+      - Combine four Charms of Keeping II. A Charm of Keeping III saves your entire inventory once.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: twilightforest:charm_of_keeping_3
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.86
+    dependencies:
+    - quest: belt
+  - key: triple
+    position:
+    - 3.4
+    - 3.8
+    title:
+      ko_kr: 화살 세 발
+      en_us: Three at Once
+    icon:
+      id: twilightforest:triple_bow
+    description:
+      ko_kr:
+      - 눈의 여왕이 남기는 또 다른 활은 삼연활입니다. 표적을 세 개 나란히 놓고 화살이 얼마나 벌어지는지 보세요.
+      en_us:
+      - The Snow Queen can also drop the Tri-bow. Line up three targets to see how far the arrows spread.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: twilightforest:triple_bow
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.86
+    dependencies:
+    - quest: winter
+  - key: frost
+    position:
+    - -0.6
+    - 3.8
+    title:
+      ko_kr: 얼음 화살
+      en_us: Cold Snap
+    icon:
+      id: twilightforest:ice_bow
+    description:
+      ko_kr:
+      - 오로라 궁전의 상자에서 얼음 활을 찾아보세요. 쫓아오는 적의 발을 묶고 거리를 벌릴 때 좋습니다.
+      en_us:
+      - Search the Aurora Palace chests for an Ice Bow. Slow a pursuer to put some distance between you.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: twilightforest:ice_bow
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.86
+    dependencies:
+    - quest: den
+  - key: ender
+    position:
+    - 0.4
+    - 3.8
+    title:
+      ko_kr: 자리 바꾸기
+      en_us: Trading Places
+    icon:
+      id: twilightforest:ender_bow
+    description:
+      ko_kr:
+      - 오로라 궁전의 상자에는 엔더 활도 있습니다. 맞힌 상대와 자리가 바뀌니 절벽 끝에 선 적은 조심하세요.
+      en_us:
+      - Aurora Palace chests can also hold an Ender Bow. A hit swaps your position with the target, so watch out near cliffs.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: twilightforest:ender_bow
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.86
+    dependencies:
+    - quest: den
+external_quests: {}

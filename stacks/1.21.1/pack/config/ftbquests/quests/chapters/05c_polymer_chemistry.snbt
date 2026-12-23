@@ -1,0 +1,609 @@
+{
+	id: "234E90676F34978C"
+	group: "2000000000000001"
+	order_index: 5
+	filename: "05c_polymer_chemistry"
+	icon: {
+		id: "mekanism:hdpe_sheet"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -3.5d
+			y: -3.6d
+			id: "506BA5F3F34BDDE6"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "mekanism:crusher"
+			}
+			dependencies: ["4C76D1AC46A23B03"]
+			tasks: [{
+				id: "6ADF3E9F8D015494"
+				type: "item"
+				item: {
+					id: "mekanism:crusher"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.5d
+			y: -2.0d
+			id: "30BB6285C5BAA9CF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:bio_fuel"
+			}
+			dependencies: ["506BA5F3F34BDDE6"]
+			tasks: [
+				{
+					id: "2B7FB9E3EFAAD1D0"
+					type: "item"
+					item: {
+						id: "mekanism:bio_fuel"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1056CCDF722A9625"
+					type: "item"
+					item: {
+						id: "mekanism:substrate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7258D02B3657D276"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_pellet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "60CABA377A8F025A"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3BF6A9BE87495AF2"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: -2.18d
+			id: "2EACD5B2B0E49D90"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mekanism:electrolytic_separator"
+			}
+			dependencies: ["4DF325A67478754A"]
+			tasks: [{
+				id: "342BE1538A77D4D9"
+				type: "item"
+				item: {
+					id: "mekanism:electrolytic_separator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.35d
+			y: -2.18d
+			id: "4A5B569489A9DDB5"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanism:basic_pressurized_tube"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "681CAF0CBD65EB7C"
+					type: "item"
+					item: {
+						id: "mekanism:basic_pressurized_tube"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "27FD839F469B76DC"
+					type: "item"
+					item: {
+						id: "mekanism:configurator"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: -3.65d
+			id: "4891F16F43644996"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanism:electric_pump"
+			}
+			optional: true
+			tasks: [{
+				id: "76EE6F4486BC0634"
+				type: "item"
+				item: {
+					id: "mekanism:electric_pump"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.0d
+			y: 0.0d
+			id: "600B2BCA7FA731B7"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:basic_chemical_tank"
+			}
+			dependencies: ["2EACD5B2B0E49D90"]
+			tasks: [
+				{
+					id: "757B4067599B13EF"
+					type: "item"
+					item: {
+						id: "mekanism:basic_chemical_tank"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "22554EF0D4CB2620"
+					type: "item"
+					item: {
+						id: "mekanism:pressurized_reaction_chamber"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5CC84E151BAD0063"
+					type: "item"
+					item: {
+						id: "mekanism:rotary_condensentrator"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -2.1d
+			id: "576C853ACF2FB3BF"
+			shape: "square"
+			size: 1.54d
+			icon: {
+				id: "mekanism:pressurized_reaction_chamber"
+			}
+			dependencies: ["4C76D1AC46A23B03"]
+			tasks: [{
+				id: "78E57346B8F798D4"
+				type: "item"
+				item: {
+					id: "mekanism:pressurized_reaction_chamber"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "4B077430CB76FBD5"
+			shape: "hexagon"
+			size: 1.95d
+			icon: {
+				id: "mekanism:substrate"
+			}
+			dependencies: [
+				"30BB6285C5BAA9CF"
+				"600B2BCA7FA731B7"
+				"576C853ACF2FB3BF"
+			]
+			tasks: [
+				{
+					id: "337CD0FFF90F28D2"
+					type: "item"
+					item: {
+						id: "mekanism:substrate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "631C71C9E832544A"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_pellet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1AD7C35B5EE1262C"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7F8FCB86B6EA1151"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.48d
+			y: 1.67d
+			id: "2E5CE7D25ECB4BDB"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:substrate"
+			}
+			dependencies: ["4B077430CB76FBD5"]
+			tasks: [
+				{
+					id: "2A5799966B5942ED"
+					type: "checkmark"
+					optional_task: true
+				}
+				{
+					id: "1B9D86BD35425498"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_pellet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5AE9D27B21436235"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "0FA8A4E377793863"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.22d
+			y: 1.67d
+			id: "6EDFBE4B787F55FA"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:rotary_condensentrator"
+			}
+			tasks: [{
+				id: "6016D8FCDDC228B7"
+				type: "item"
+				item: {
+					id: "mekanism:rotary_condensentrator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.48d
+			y: 1.67d
+			id: "0FD43E635DFD00F6"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mekanism:ethene_bucket"
+			}
+			dependencies: [
+				"4B077430CB76FBD5"
+				"6EDFBE4B787F55FA"
+			]
+			tasks: [
+				{
+					id: "1073AD00662B8B23"
+					type: "checkmark"
+					optional_task: true
+				}
+				{
+					id: "1A8104895355B8FF"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_pellet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1DDCF8FF97DC948D"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4E7BCD77234E9BD4"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 3.7d
+			id: "6A37E265A12F8497"
+			shape: "hexagon"
+			size: 1.92d
+			icon: {
+				id: "mekanism:hdpe_pellet"
+			}
+			dependencies: [
+				"2E5CE7D25ECB4BDB"
+				"0FD43E635DFD00F6"
+				"600B2BCA7FA731B7"
+			]
+			tasks: [
+				{
+					id: "738FB63A5D3E6B8C"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_pellet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "0A1F801D2E9D2A5A"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6E713DA41E68E4B6"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [{
+				id: "1FF721E2E495D1E4"
+				type: "item"
+				item: {
+					id: "minecraft:item_frame"
+					count: 1
+				}
+				count: 6
+			}]
+		}
+		{
+			x: 0.0d
+			y: 5.9d
+			id: "14E7FAE4FF2323A9"
+			shape: "hexagon"
+			size: 2.04d
+			icon: {
+				id: "mekanism:hdpe_sheet"
+			}
+			dependencies: ["6A37E265A12F8497"]
+			tasks: [
+				{
+					id: "21628946B332F880"
+					type: "item"
+					item: {
+						id: "mekanism:hdpe_sheet"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "746D94F1E04ED67C"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 7.8d
+			id: "37C94649FAB6C306"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanism:hdpe_sheet"
+			}
+			optional: true
+			dependencies: ["14E7FAE4FF2323A9"]
+			tasks: [{
+				id: "24B4C91CA0314DF8"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.48d
+			y: 7.38d
+			id: "2FB69DFE25A5A65C"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanismadditions:white_plastic"
+			}
+			optional: true
+			dependencies: ["14E7FAE4FF2323A9"]
+			tasks: [{
+				id: "0A40265CB87D4822"
+				type: "item"
+				item: {
+					id: "mekanismadditions:white_plastic"
+					count: 1
+				}
+				count: 4L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.48d
+			y: 7.38d
+			id: "44D599C4FE8B54A2"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "mekanism:module_base"
+			}
+			optional: true
+			dependencies: ["14E7FAE4FF2323A9"]
+			tasks: [{
+				id: "7D887355EC2BA0BB"
+				type: "item"
+				item: {
+					id: "mekanism:module_base"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+	]
+	quest_links: [
+		{
+			id: "17FF92CD13462B6F"
+			linked_quest: "4C76D1AC46A23B03"
+			x: 0.0d
+			y: -3.6d
+			shape: "square"
+			size: 1.1d
+		}
+		{
+			id: "1DE3C0BD62953A36"
+			linked_quest: "32B6B6B50876EC90"
+			x: 2.75d
+			y: -4.45d
+			shape: "circle"
+			size: 0.94d
+		}
+		{
+			id: "62A29A8AF525557D"
+			linked_quest: "6C1A76473E0C541F"
+			x: 2.06d
+			y: 5.9d
+			shape: "square"
+			size: 1.1d
+		}
+		{
+			id: "755CA48FFC2B38B7"
+			linked_quest: "7D2C1DC354230E23"
+			x: 1.55d
+			y: -3.6d
+			shape: "circle"
+			size: 1.0d
+		}
+		{
+			id: "4520AF9934119A26"
+			linked_quest: "40AD7082CCD5A37A"
+			x: 1.35d
+			y: -2.1d
+			shape: "square"
+			size: 1.0d
+		}
+	]
+}

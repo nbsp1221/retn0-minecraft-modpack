@@ -1,0 +1,50 @@
+name: retn0-minecraft-server
+
+services:
+  packwiz-server:
+    image: nginx:1.29.8-alpine
+    init: true
+    volumes:
+      - ../pack:/usr/share/nginx/html:ro
+    healthcheck:
+      test: ["CMD", "wget", "-q", "-O", "/dev/null", "http://127.0.0.1/pack.toml"]
+      interval: 5s
+      timeout: 3s
+      retries: 10
+
+  minecraft-server:
+    build: ./fixes
+    depends_on:
+      packwiz-server:
+        condition: service_healthy
+    init: true
+    tty: true
+    stdin_open: true
+    # Allow the runner's full save window before Docker can force an exit.
+    stop_grace_period: 120s
+    environment:
+      EULA: "TRUE"
+      TYPE: NEOFORGE
+      VERSION: "1.21.1"
+      NEOFORGE_VERSION: "21.1.268"
+      PACKWIZ_URL: http://packwiz-server/pack.toml
+      MEMORY: 12G
+      STOP_DURATION: "110"
+      MOTD: retn0 Minecraft Server
+      DIFFICULTY: hard
+      TZ: Asia/Seoul
+      ONLINE_MODE: "true"
+      ENFORCE_SECURE_PROFILE: "true"
+      ENABLE_WHITELIST: "true"
+      ENFORCE_WHITELIST: "true"
+      ENABLE_QUERY: "false"
+    ports:
+      - "25565:25565"
+    volumes:
+      - ./data:/data
+    healthcheck:
+      test: ["CMD", "mc-health"]
+      start_period: 10m
+      interval: 10s
+      timeout: 5s
+      retries: 30

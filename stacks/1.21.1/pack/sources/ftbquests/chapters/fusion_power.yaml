@@ -1,0 +1,884 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: fusion_power
+  filename: 16_fusion_power
+  group: '2000000000000003'
+  order_index: 7
+  icon:
+    id: mekanismgenerators:fusion_reactor_controller
+  title:
+    ko_kr: Mekanism · 핵융합 발전
+    en_us: Mekanism · Fusion Power
+  description:
+    ko_kr: 핵분열로에서 나온 폴로늄으로 새 발전소를 지어 보세요. 두 연료와 점화용 레이저가 한곳에서 만납니다.
+    en_us: Use polonium from fission to build another power station. Bring two fuel lines and the ignition laser together at the reactor.
+  default_quest_shape: square
+  quests:
+  - key: pellet
+    position:
+    - 2.6
+    - -4.75
+    title:
+      ko_kr: 폐기물에서 건진 금속
+      en_us: From Spent Fuel
+    icon:
+      id: mekanism:pellet_polonium
+    description:
+      ko_kr:
+      - 06장의 핵폐기물을 태양열 중성자 활성기에 보내세요. 폴로늄을 물, 형석 가루와 함께 가압 반응 장치에 넣으면 알갱이가 나옵니다.
+      - 사용후핵폐기물 배관도 먼저 연결하세요.
+      en_us:
+      - Run nuclear waste from Chapter 06 through a solar neutron activator. React polonium with water and fluorite dust in a pressurized reaction chamber.
+      - Connect the spent waste outlet first.
+    tasks:
+    - key: mekanism_pellet_polonium
+      type: item
+      fields:
+        item:
+          id: mekanism:pellet_polonium
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: diamond
+    size: 1.4
+  - key: frame
+    position:
+    - 1.05
+    - -4.75
+    title:
+      ko_kr: 핵융합로의 뼈대
+      en_us: Fusion Frames
+    icon:
+      id: mekanismgenerators:fusion_reactor_frame
+    description:
+      ko_kr:
+      - 폴로늄 알갱이와 원자 합금, 강철 케이싱으로 프레임을 만드세요. 모서리를 깎은 5×5×5 구조의 뼈대입니다.
+      en_us:
+      - Turn polonium pellets, atomic alloy and steel casings into frames for the edges of a bevelled 5×5×5 reactor.
+    tasks:
+    - key: mekanismgenerators_fusion_reactor_frame
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fusion_reactor_frame
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: pellet
+    optional: false
+    shape: square
+    size: 1.12
+  - key: port
+    position:
+    - -0.35
+    - -4.75
+    title:
+      ko_kr: 연료가 들어올 자리
+      en_us: Fuel Inlets
+    icon:
+      id: mekanismgenerators:fusion_reactor_port
+    description:
+      ko_kr:
+      - 프레임 일부를 포트로 바꾸세요. 중수소와 삼중수소를 따로 공급할 입구와 전력을 꺼낼 출구를 확보합니다.
+      en_us:
+      - Use frames to make ports. Allow separate inlets for deuterium and tritium and a way to draw power.
+    tasks:
+    - key: mekanismgenerators_fusion_reactor_port
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fusion_reactor_port
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: frame
+    optional: false
+    shape: square
+    size: 1.15
+  - key: core
+    position:
+    - -0.35
+    - -2.85
+    title:
+      ko_kr: 꼭대기 한가운데
+      en_us: Top Centre
+    icon:
+      id: mekanismgenerators:fusion_reactor_controller
+    description:
+      ko_kr:
+      - 윗면 한가운데에 제어기를 놓으세요. 한쪽 면에는 레이저를 받을 초점 매트릭스가 들어갑니다. 조립 후 제어기에서 연료 탱크를 확인하세요.
+      en_us:
+      - Place the controller at the top centre and reserve a face for the focus matrix. Inspect the fuel tanks once assembled.
+    tasks:
+    - key: mekanismgenerators_fusion_reactor_controller
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fusion_reactor_controller
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: port
+    optional: false
+    shape: hexagon
+    size: 1.7
+  - key: glass
+    position:
+    - 1.04
+    - -3.54
+    title:
+      ko_kr: 플라스마가 보이는 창
+      en_us: A View of the Plasma
+    icon:
+      id: mekanismgenerators:reactor_glass
+    description:
+      ko_kr:
+      - 프레임 사이에 원자로 유리를 끼우세요. 레이저가 통과할 자리는 비워 두세요.
+      en_us:
+      - Fill the faces between frames with reactor glass. Reserve a spot for the laser.
+    tasks:
+    - key: mekanismgenerators_reactor_glass
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:reactor_glass
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: core
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: logic
+    position:
+    - 1.04
+    - -2.16
+    title:
+      ko_kr: 제어실의 표시등
+      en_us: Control Room Lamp
+    icon:
+      id: mekanismgenerators:fusion_reactor_logic_adapter
+    description:
+      ko_kr:
+      - 논리 어댑터를 끼우고 제어실까지 신호를 가져오세요. 운전 상태를 밖에서도 살필 수 있습니다.
+      en_us:
+      - Fit a logic adapter to bring a reactor signal out to the control room.
+    tasks:
+    - key: mekanismgenerators_fusion_reactor_logic_adapter
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:fusion_reactor_logic_adapter
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: core
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: pump
+    position:
+    - -6.45
+    - -1.75
+    title:
+      ko_kr: 물에서 중수로
+      en_us: Heavy Water
+    icon:
+      id: mekanism:electric_pump
+    description:
+      ko_kr:
+      - 물 위에 전동 펌프를 놓으세요. 중수소를 만들 첫 단계는 물에서 중수를 모으는 일입니다.
+      en_us:
+      - Mount an electric pump above water. Begin the deuterium line by collecting heavy water.
+    tasks:
+    - key: mekanism_electric_pump
+      type: item
+      fields:
+        item:
+          id: mekanism:electric_pump
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: hexagon
+    size: 1.44
+  - key: filter
+    position:
+    - -4.95
+    - -1.75
+    title:
+      ko_kr: 펌프에 끼우는 필터
+      en_us: A Filter for the Pump
+    icon:
+      id: mekanism:upgrade_filter
+    description:
+      ko_kr:
+      - 필터 업그레이드를 끼우세요. 물을 퍼 올리던 펌프라면 안에 남은 물부터 빼세요.
+      en_us:
+      - Install a filter upgrade in the pump. Drain any ordinary water left from previous use.
+    tasks:
+    - key: mekanism_upgrade_filter
+      type: item
+      fields:
+        item:
+          id: mekanism:upgrade_filter
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: pump
+    optional: false
+    shape: square
+    size: 1.0
+  - key: split
+    position:
+    - -3.45
+    - -1.75
+    title:
+      ko_kr: 중수소와 산소
+      en_us: Deuterium and Oxygen
+    icon:
+      id: mekanism:electrolytic_separator
+    description:
+      ko_kr:
+      - 중수를 전해 분리기에 넣고 중수소를 핵융합로 포트로 보내세요. 산소는 정화기에 써도 좋습니다.
+      en_us:
+      - Separate heavy water and pipe deuterium to a reactor port. The ore purifier can take the oxygen.
+    tasks:
+    - key: mekanism_electrolytic_separator
+      type: item
+      fields:
+        item:
+          id: mekanism:electrolytic_separator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: filter
+    optional: false
+    shape: hexagon
+    size: 1.5
+  - key: pipe
+    position:
+    - -2.1
+    - -2.3
+    title:
+      ko_kr: 중수가 흐르는 관
+      en_us: Liquid Feed
+    icon:
+      id: mekanism:basic_mechanical_pipe
+    description:
+      ko_kr:
+      - 펌프에서 분리기까지는 기계 파이프, 분리기 다음부터는 고압 튜브를 씁니다.
+      en_us:
+      - Use mechanical pipes between pump and separator, then pressurized tubes for the gas.
+    tasks:
+    - key: mekanism_basic_mechanical_pipe
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_mechanical_pipe
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: split
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: brine
+    position:
+    - -6.45
+    - 1.95
+    title:
+      ko_kr: 두 탑의 시작
+      en_us: Two Towers
+    icon:
+      id: mekanism:thermal_evaporation_controller
+    description:
+      ko_kr:
+      - 열적 증발 설비에서 물을 증발시켜 소금물을 만드세요. 광물 공장의 소금물을 나눠 받아도 됩니다.
+      en_us:
+      - Evaporate water into brine or branch off the brine line at the ore works.
+    tasks:
+    - key: mekanism_thermal_evaporation_controller
+      type: item
+      fields:
+        item:
+          id: mekanism:thermal_evaporation_controller
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: hexagon
+    size: 1.44
+  - key: heat
+    position:
+    - -7.7
+    - 1.1
+    title:
+      ko_kr: 해가 진 뒤에도
+      en_us: After Sunset
+    icon:
+      id: mekanism:resistive_heater
+    description:
+      ko_kr:
+      - 전기 저항 가열기에서 증발 설비의 밸브로 열을 보내면 밤에도 가열할 수 있습니다.
+      en_us:
+      - Feed heat from a resistive heater into a valve to keep the tower warm at night.
+    tasks:
+    - key: mekanism_resistive_heater
+      type: item
+      fields:
+        item:
+          id: mekanism:resistive_heater
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brine
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: valves
+    position:
+    - -7.7
+    - 2.8
+    title:
+      ko_kr: 두 번째 증발 설비
+      en_us: The Second Tower
+    icon:
+      id: mekanism:thermal_evaporation_valve
+    description:
+      ko_kr:
+      - 다음 탑의 입구에 소금물을 넣고 출구에서 액체 리튬을 받으세요. 앞 탑보다 공급량이 적으니 탱크부터 살펴보세요.
+      en_us:
+      - Feed brine to the next tower to collect liquid lithium. Check the tanks as the flow dwindles between stages.
+    tasks:
+    - key: mekanism_thermal_evaporation_valve
+      type: item
+      fields:
+        item:
+          id: mekanism:thermal_evaporation_valve
+          count: 1
+        count: 1
+    - key: mekanism_thermal_evaporation_block
+      type: item
+      fields:
+        item:
+          id: mekanism:thermal_evaporation_block
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brine
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: rotary
+    position:
+    - -4.95
+    - 1.95
+    title:
+      ko_kr: 액체 리튬에서 기체로
+      en_us: Lithium to Gas
+    icon:
+      id: mekanism:rotary_condensentrator
+    description:
+      ko_kr:
+      - 소금물을 한 번 더 증발시킨 뒤 회전 콘덴서로 액체 리튬을 기체로 바꾸세요. 화살표가 액체에서 기체로 향해야 합니다.
+      en_us:
+      - Evaporate brine a second time and set the rotary condensentrator to convert liquid lithium into gas.
+    tasks:
+    - key: mekanism_rotary_condensentrator
+      type: item
+      fields:
+        item:
+          id: mekanism:rotary_condensentrator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brine
+    optional: false
+    shape: square
+    size: 1.0
+  - key: solar
+    position:
+    - -3.45
+    - 1.95
+    title:
+      ko_kr: 햇빛 아래의 삼중수소
+      en_us: Tritium by Daylight
+    icon:
+      id: mekanism:solar_neutron_activator
+    description:
+      ko_kr:
+      - 하늘이 트인 곳에 태양열 중성자 활성기를 놓고 리튬을 넣으세요. 밤을 넘길 만큼 삼중수소를 비축하세요.
+      en_us:
+      - Expose a solar neutron activator to the sky and feed it lithium. Stock enough tritium to last the night.
+    tasks:
+    - key: mekanism_solar_neutron_activator
+      type: item
+      fields:
+        item:
+          id: mekanism:solar_neutron_activator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: rotary
+    optional: false
+    shape: hexagon
+    size: 1.5
+  - key: night
+    position:
+    - -2.1
+    - 2.5
+    title:
+      ko_kr: 밤을 견디는 탱크
+      en_us: Overnight Reserve
+    icon:
+      id: mekanism:basic_chemical_tank
+    description:
+      ko_kr:
+      - 해 질 때와 아침에 삼중수소 잔량을 비교하세요. 다음 날 채워지는 양이 더 적다면 활성기를 늘릴 때예요.
+      en_us:
+      - Compare tritium levels at dusk and dawn. Expand the solar array if it cannot replenish the overnight draw.
+    tasks:
+    - key: mekanism_basic_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_chemical_tank
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_advanced_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:advanced_chemical_tank
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_elite_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:elite_chemical_tank
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_ultimate_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:ultimate_chemical_tank
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: solar
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: mix
+    position:
+    - -0.35
+    - 0.1
+    title:
+      ko_kr: 점화용 D-T 연료
+      en_us: A Charge of D-T Fuel
+    icon:
+      id: mekanism:chemical_infuser
+    description:
+      ko_kr:
+      - 두 연료를 조금씩 덜어 화학적 반응 장치에서 섞으세요. 점화용으로 쓸 만큼만 먼저 만들고 나머지는 따로 공급합니다.
+      en_us:
+      - Divert a little of each fuel into a chemical infuser. Make a priming charge first and supply the rest separately.
+    tasks:
+    - key: mekanism_chemical_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_infuser
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: split
+    - quest: solar
+    - quest: core
+    optional: false
+    shape: hexagon
+    size: 2.04
+  - key: seed
+    position:
+    - 1.75
+    - 0.1
+    title:
+      ko_kr: 점화 캡슐
+      en_us: The Hohlraum
+    icon:
+      id: mekanismgenerators:hohlraum
+    description:
+      ko_kr:
+      - 화학적 반응 장치의 출력 칸에 홀로륨을 넣으세요. D-T 연료 10 mB가 차면 제어기로 옮기세요. 빈 홀로륨도 기록되지만 점화에는 가득 찬 것이 필요합니다.
+      en_us:
+      - Put the hohlraum in the chemical infuser’s output slot. Move it to the controller once it holds 10 mB of D-T fuel. An empty one earns credit but ignition requires a full one.
+    tasks:
+    - key: mekanismgenerators_hohlraum
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:hohlraum
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: mix
+    optional: false
+    shape: diamond
+    size: 1.32
+  - key: laser
+    position:
+    - 7.95
+    - -1.4
+    title:
+      ko_kr: 빛으로 보내는 전력
+      en_us: Power by Light
+    icon:
+      id: mekanism:laser
+    description:
+      ko_kr:
+      - 레이저의 발사 방향을 먼저 잡으세요. 전원을 연결하기 전에 광선이 지나갈 길을 비워 둡니다.
+      en_us:
+      - Aim the laser before connecting power. Clear the beam path first.
+    tasks:
+    - key: mekanism_laser
+      type: item
+      fields:
+        item:
+          id: mekanism:laser
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: square
+    size: 1.18
+  - key: amp
+    position:
+    - 7.95
+    - 0.1
+    title:
+      ko_kr: 한 번에 방출하기
+      en_us: A Single Pulse
+    icon:
+      id: mekanism:laser_amplifier
+    description:
+      ko_kr:
+      - 레이저를 증폭기로 쏘고 신호가 올 때만 방출하게 설정하세요. 첫 점화에는 여유를 두고 500 MFE(1.25 GJ)를 한 번에 쏠 만큼 모아 보세요.
+      en_us:
+      - Aim the laser into an amplifier and gate its output with redstone. For a first start, try storing 500 MFE (1.25 GJ) for a single pulse with some margin.
+    tasks:
+    - key: mekanism_laser_amplifier
+      type: item
+      fields:
+        item:
+          id: mekanism:laser_amplifier
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: laser
+    optional: false
+    shape: square
+    size: 1.22
+  - key: focus
+    position:
+    - 6.55
+    - 0.1
+    title:
+      ko_kr: 광선의 종착점
+      en_us: Where the Beam Ends
+    icon:
+      id: mekanismgenerators:laser_focus_matrix
+    description:
+      ko_kr:
+      - 증폭기 출구를 핵융합로의 레이저 초점 매트릭스에 맞추세요. 일반 원자로 유리와 구별하세요.
+      en_us:
+      - Align the amplifier with the laser focus matrix in the reactor wall. Ordinary reactor glass will not do.
+    tasks:
+    - key: mekanismgenerators_laser_focus_matrix
+      type: item
+      fields:
+        item:
+          id: mekanismgenerators:laser_focus_matrix
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: amp
+    optional: false
+    shape: square
+    size: 1.2
+  - key: burn
+    position:
+    - 4.35
+    - 0.1
+    title:
+      ko_kr: 두 번째 해가 뜨다
+      en_us: A Second Sunrise
+    icon:
+      id: mekanismgenerators:fusion_reactor_controller
+    description:
+      ko_kr:
+      - 제어기에서 두 연료의 잔량과 주입률을 확인한 뒤 증폭기의 에너지를 한 번에 쏘세요. 광선이 끊긴 뒤에도 플라스마가 뜨겁고 전력이 나오는지 보세요.
+      - 혼합한 D-T 연료를 직접 넣으면 주입률로 소비량을 조절할 수 없어 순식간에 바닥날 수 있습니다.
+      en_us:
+      - Check both fuel levels and the injection rate, then release the stored pulse. Look for sustained plasma heat and power after the beam stops.
+      - Premixed D-T injected directly can disappear rapidly because the injection rate does not limit it.
+    tasks:
+    - type: checkmark
+      key: operation
+      title:
+        ko_kr: 레이저를 끈 뒤에도 발전이 계속됐다
+        en_us: Generation continued after the beam stopped
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:sea_lantern
+          count: 1
+        count: 4
+    dependencies:
+    - quest: seed
+    - quest: focus
+    optional: false
+    shape: circle
+    size: 2.38
+  - key: cell
+    position:
+    - -4.95
+    - 4.75
+    title:
+      ko_kr: 리튬의 또 다른 쓰임
+      en_us: Another Use for Lithium
+    icon:
+      id: mekanism:basic_induction_cell
+    description:
+      ko_kr:
+      - 리튬 일부를 결정화해 가루로 만드세요. 기본 유도 셀은 발전소에도, 메카 장비에도 들어갑니다.
+      en_us:
+      - Crystallize some lithium into dust. Basic induction cells serve both grid storage and powered gear.
+    tasks:
+    - key: mekanism_basic_induction_cell
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_induction_cell
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: rotary
+    optional: true
+    shape: hexagon
+    size: 1.65
+  - key: provider
+    position:
+    - -6.55
+    - 4.75
+    title:
+      ko_kr: 용량과 입출력
+      en_us: Capacity and Transfer
+    icon:
+      id: mekanism:basic_induction_provider
+    description:
+      ko_kr:
+      - 셀은 저장량을, 유도 공급기는 한 번에 드나드는 전력량을 늘립니다. 둘 다 유도 매트릭스 안에 둡니다.
+      en_us:
+      - Cells add capacity. Induction providers add transfer rate. Install both inside the induction matrix.
+    tasks:
+    - key: mekanism_basic_induction_provider
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_induction_provider
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: cell
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: store
+    position:
+    - -7.95
+    - 4.75
+    title:
+      ko_kr: 발전소와 공장 사이
+      en_us: Between Plant and Factory
+    icon:
+      id: mekanism:induction_port
+    description:
+      ko_kr:
+      - 유도 케이싱으로 외벽을 닫고 포트 하나는 입력, 하나는 출력으로 두세요. 공장이 쉬는 동안 충전량이 오르는지 살펴보세요.
+      en_us:
+      - Close the shell with induction casing and set ports for input and output. Watch storage rise while the factory is idle.
+    tasks:
+    - key: mekanism_induction_casing
+      type: item
+      fields:
+        item:
+          id: mekanism:induction_casing
+          count: 1
+        count: 1
+    - key: mekanism_induction_port
+      type: item
+      fields:
+        item:
+          id: mekanism:induction_port
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: provider
+    optional: true
+    shape: diamond
+    size: 1.3
+  - key: gear
+    position:
+    - -1.45
+    - 4.75
+    title:
+      ko_kr: 발전소 밖에서
+      en_us: Off the Grid
+    icon:
+      id: mekanism:module_base
+    description:
+      ko_kr:
+      - 05장의 HDPE 시트로 모듈 베이스를 만드세요. 유도 셀을 넣어 만든 장비에 기능을 더할 차례입니다.
+      en_us:
+      - Make module bases from Chapter 05’s HDPE sheets to customize gear built around induction cells.
+    tasks:
+    - key: mekanism_module_base
+      type: item
+      fields:
+        item:
+          id: mekanism:module_base
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: cell
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: station
+    position:
+    - -0.22
+    - 4.75
+    title:
+      ko_kr: 장비 작업대
+      en_us: Fit a Module
+    icon:
+      id: mekanism:modification_station
+    description:
+      ko_kr:
+      - 모듈 제어기에 전력을 연결하고 장비와 호환되는 모듈을 넣으세요. 베이스는 모듈을 만들 때 씁니다.
+      en_us:
+      - Power a modification station and load equipment with a compatible module. The base is a crafting part.
+    tasks:
+    - key: mekanism_modification_station
+      type: item
+      fields:
+        item:
+          id: mekanism:modification_station
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: gear
+    optional: true
+    shape: square
+    size: 1.25
+  - key: tool
+    position:
+    - 1.2
+    - 4.75
+    title:
+      ko_kr: 작업복 주머니에
+      en_us: A Tool for the Job
+    icon:
+      id: mekanism:meka_tool
+    description:
+      ko_kr:
+      - 원자 분해기와 설정 장치에 폴로늄 알갱이와 유도 셀을 더해 메카툴을 만드세요. 충전한 뒤 작업에 맞는 모듈을 골라 보세요.
+      en_us:
+      - Build a Meka-Tool from an atomic disassembler, configurator, polonium pellets and an induction cell. Charge it and pick modules for your work.
+    tasks:
+    - key: mekanism_meka_tool
+      type: item
+      fields:
+        item:
+          id: mekanism:meka_tool
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: station
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: suit
+    position:
+    - 2.75
+    - 4.75
+    title:
+      ko_kr: 한 벌을 갖추다
+      en_us: A Full Set
+    icon:
+      id: mekanism:mekasuit_helmet
+    description:
+      ko_kr:
+      - 메카슈트 네 부위와 메카툴을 함께 챙기세요. 방어구까지 갖추려면 네더라이트 장비가 필요합니다.
+      en_us:
+      - Carry all four MekaSuit pieces and the Meka-Tool together. Set aside netherite armor for the suit.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: mekanism:mekasuit
+        criterion: ''
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:armor_stand
+          count: 1
+        count: 1
+    dependencies:
+    - quest: tool
+    optional: true
+    shape: diamond
+    size: 1.52

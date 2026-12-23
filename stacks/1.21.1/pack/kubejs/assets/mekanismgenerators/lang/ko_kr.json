@@ -1,0 +1,19 @@
+{
+  "advancements.mekanismgenerators.burn_the_gas.description": "기체 연소 발전기를 제작해 에텐을 태우세요",
+  "alias.mekanismgenerators.gbg.ethene": "에텐 발전기",
+  "block.mekanismgenerators.control_rod_assembly": "제어봉 집합체",
+  "block.mekanismgenerators.fission_fuel_assembly": "핵분열 연료 집합체",
+  "chemical.mekanismgenerators.deuterium": "중수소",
+  "chemical.mekanismgenerators.fusion_fuel": "D-T 연료",
+  "chemical.mekanismgenerators.tritium": "삼중수소",
+  "turbine.mekanismgenerators.tooltip.steamdump": "증기 폐기",
+  "turbine.mekanismgenerators.tooltip.steamdump_excess": "증기 잉여분 폐기",
+  "description.mekanismgenerators.control_rod_assembly": "핵분열 연료 집합체 맨 위에 설치해 연쇄 반응을 제어합니다.",
+  "description.mekanismgenerators.fission_fuel_assembly": "원자로 안에서 핵분열성 연료를 담습니다. 여러 개를 수직으로 쌓을 수 있습니다.",
+  "fission.mekanismgenerators.invalid_bad_control_rod": "%1$s에 있는 제어봉 집합체의 위치가 잘못되었습니다.",
+  "fission.mekanismgenerators.invalid_bad_fuel_assembly": "%1$s에 있는 제어봉 아래에 연료 집합체가 없습니다.",
+  "fission.mekanismgenerators.invalid_extra_control_rod": "%1$s에 제어봉 집합체가 하나 더 있습니다.",
+  "fission.mekanismgenerators.invalid_malformed_fuel_assembly": "%1$s에 있는 핵분열 연료 집합체의 배치가 잘못되었습니다.",
+  "fission.mekanismgenerators.invalid_missing_fuel_assembly": "핵분열 연료 집합체가 없습니다.",
+  "fission.mekanismgenerators.missing_control_rod": "%1$s에 있는 연료 집합체 위에 제어봉 집합체가 없습니다."
+}

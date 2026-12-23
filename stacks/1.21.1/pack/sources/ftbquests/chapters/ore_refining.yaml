@@ -1,0 +1,1167 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: ore_refining
+  filename: 15_ore_refining
+  group: '2000000000000003'
+  order_index: 6
+  icon:
+    id: mekanism:chemical_crystallizer
+  title:
+    ko_kr: Mekanism · 철 원석 세 개
+    en_us: Mekanism · Three Raw Iron
+  description:
+    ko_kr: 세 개씩 같은 철 원석을 넣고 얼마나 더 건질 수 있는지 비교해 보세요. 새 장치를 붙일 때마다 앞서 만든 처리선이 한 칸씩 길어집니다.
+    en_us: Compare batches of three raw iron. Each new process feeds the line you already built.
+  default_quest_shape: square
+  quests:
+  - key: start
+    position:
+    - -7.875
+    - 2.65
+    title:
+      ko_kr: 세 개씩 한 번에
+      en_us: Three at a Time
+    icon:
+      id: mekanism:enrichment_chamber
+    description:
+      ko_kr:
+      - 농축기에 철 원석 세 개를 넣으면 철 가루 네 개가 나옵니다. 다음 실험에도 이 농축기를 그대로 쓰세요.
+      en_us:
+      - Three raw iron in an enrichment chamber give four iron dust. Keep the chamber for the next trial.
+    tasks:
+    - key: mekanism_enrichment_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:enrichment_chamber
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_basic_enriching_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_enriching_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_advanced_enriching_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:advanced_enriching_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_elite_enriching_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:elite_enriching_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_ultimate_enriching_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:ultimate_enriching_factory
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: hexagon
+    size: 1.92
+  - key: dust
+    position:
+    - -7.875
+    - 4.4
+    title:
+      ko_kr: 기준 시료 네 개
+      en_us: Four Dust
+    icon:
+      id: alltheores:iron_dust
+    description:
+      ko_kr:
+      - 가루 네 개를 덜어 두세요. 철 가루는 일반 화로에서 구울 수 없으니 제철소로 돌려보냅니다.
+      en_us:
+      - Set four dust aside as a reference. Ordinary furnaces cannot smelt iron dust here. Return it to the metalworks.
+    tasks:
+    - key: alltheores_iron_dust
+      type: item
+      fields:
+        item:
+          id: alltheores:iron_dust
+          count: 1
+        count: 4
+    rewards: []
+    dependencies:
+    - quest: start
+    optional: true
+    shape: diamond
+    size: 1.08
+  - key: factory
+    position:
+    - -7.875
+    - 0.75
+    title:
+      ko_kr: 기계는 그 자리에
+      en_us: Upgrade in Place
+    icon:
+      id: mekanism:basic_tier_installer
+    description:
+      ko_kr:
+      - 기본 티어 설치기로 농축기를 여러 칸짜리 설비로 바꿀 수 있어요. 원석이 계속 밀려들 때 유용합니다.
+      en_us:
+      - Use a basic tier installer on the enrichment chamber to process several stacks side by side.
+    tasks:
+    - key: mekanism_basic_tier_installer
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_tier_installer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: start
+    optional: true
+    shape: square
+    size: 1.25
+  - key: energy
+    position:
+    - -8.675
+    - -0.3
+    title:
+      ko_kr: 한 번 돌릴 전력
+      en_us: Cost per Batch
+    icon:
+      id: mekanism:upgrade_energy
+    description:
+      ko_kr:
+      - 에너지 업그레이드를 끼우고 같은 작업의 소비 전력을 비교하세요.
+      en_us:
+      - Fit energy upgrades and compare the energy cost of the same job.
+    tasks:
+    - key: mekanism_upgrade_energy
+      type: item
+      fields:
+        item:
+          id: mekanism:upgrade_energy
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: factory
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: speed
+    position:
+    - -7.075
+    - -0.3
+    title:
+      ko_kr: 한 번 돌릴 시간
+      en_us: Time per Batch
+    icon:
+      id: mekanism:upgrade_speed
+    description:
+      ko_kr:
+      - 속도 업그레이드로 느린 기계를 따라잡게 하세요. 먼저 전원에 여유가 있는지 확인하고요.
+      en_us:
+      - Give the slowest machine speed upgrades after checking the power supply.
+    tasks:
+    - key: mekanism_upgrade_speed
+      type: item
+      fields:
+        item:
+          id: mekanism:upgrade_speed
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: factory
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: crusher
+    position:
+    - -6.075
+    - 2.65
+    title:
+      ko_kr: 농축기 바로 앞
+      en_us: One Step Upstream
+    icon:
+      id: mekanism:crusher
+    description:
+      ko_kr:
+      - 분쇄기 출구를 농축기에 이으세요. 다음에 나올 철 덩어리를 갈면 불순물이 섞인 가루가 됩니다.
+      en_us:
+      - Feed the crusher into the enrichment chamber. The iron clumps from the next step grind into dirty dust.
+    tasks:
+    - key: mekanism_crusher
+      type: item
+      fields:
+        item:
+          id: mekanism:crusher
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_basic_crushing_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_crushing_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_advanced_crushing_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:advanced_crushing_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_elite_crushing_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:elite_crushing_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_ultimate_crushing_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:ultimate_crushing_factory
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: start
+    optional: false
+    shape: square
+    size: 1.05
+  - key: dirty
+    position:
+    - -6.075
+    - 4.4
+    title:
+      ko_kr: 불순물을 한 번 더
+      en_us: A Second Pass
+    icon:
+      id: mekanism:dirty_dust_iron
+    description:
+      ko_kr:
+      - 분쇄한 가루를 농축기에 통과시키면 철 가루가 됩니다. 여기서는 개수가 그대로예요.
+      en_us:
+      - The enrichment chamber cleans dirty dust one for one. The gain happens upstream.
+    tasks:
+    - key: mekanism_dirty_dust_iron
+      type: item
+      fields:
+        item:
+          id: mekanism:dirty_dust_iron
+          count: 1
+        count: 1
+        optional_task: true
+    - key: alltheores_dirty_iron_dust
+      type: item
+      fields:
+        item:
+          id: alltheores:dirty_iron_dust
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: crusher
+    optional: true
+    shape: diamond
+    size: 1.02
+  - key: oxygen
+    position:
+    - -3.875
+    - 0.15
+    title:
+      ko_kr: 산소를 쓰면 여섯
+      en_us: Six with Oxygen
+    icon:
+      id: mekanism:purification_chamber
+    description:
+      ko_kr:
+      - 전해 분리기의 산소를 정화기에 넣으세요. 철 원석 하나가 철 덩어리 둘이 됩니다. 앞서 준비한 분쇄기로 보내세요.
+      en_us:
+      - Supply the purification chamber with oxygen from an electrolytic separator. Each raw iron gives two clumps. Route them to the crusher.
+    tasks:
+    - key: mekanism_purification_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:purification_chamber
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_basic_purifying_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_purifying_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_advanced_purifying_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:advanced_purifying_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_elite_purifying_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:elite_purifying_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_ultimate_purifying_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:ultimate_purifying_factory
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: crusher
+    optional: false
+    shape: hexagon
+    size: 1.88
+  - key: water
+    position:
+    - -4.825
+    - -2.7
+    title:
+      ko_kr: 물 공급
+      en_us: Water Intake
+    icon:
+      id: mekanism:electric_pump
+    description:
+      ko_kr:
+      - 전동 펌프로 물을 올리세요. 여기서는 필터를 빼야 보통 물을 얻습니다.
+      en_us:
+      - Pump water to the separator. Leave the filter upgrade out for ordinary water.
+    tasks:
+    - key: mekanism_electric_pump
+      type: item
+      fields:
+        item:
+          id: mekanism:electric_pump
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: separator
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: separator
+    position:
+    - -3.875
+    - -1.7
+    title:
+      ko_kr: 산소 옆의 수소
+      en_us: The Other Outlet
+    icon:
+      id: mekanism:electrolytic_separator
+    description:
+      ko_kr:
+      - 물 전기 분해로 산소와 수소가 함께 나옵니다. 수소는 염화 수소를 만들 때 다시 필요해요. 탱크가 가득 차면 분리기도 멈춥니다.
+      en_us:
+      - Splitting water makes both oxygen and hydrogen. Save hydrogen for hydrogen chloride. A full output stops the separator.
+    tasks:
+    - key: mekanism_electrolytic_separator
+      type: item
+      fields:
+        item:
+          id: mekanism:electrolytic_separator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: oxygen
+    optional: true
+    shape: square
+    size: 1.25
+  - key: clump
+    position:
+    - -3.875
+    - 1.95
+    title:
+      ko_kr: 정화기 출구
+      en_us: After Purification
+    icon:
+      id: mekanism:clump_iron
+    description:
+      ko_kr:
+      - 철 덩어리를 하나 꺼내 보세요. 나중에 철 파편을 넣어도 같은 덩어리가 나옵니다.
+      en_us:
+      - Take a clump from the output. Later the same chamber will accept shards and make identical clumps.
+    tasks:
+    - key: mekanism_clump_iron
+      type: item
+      fields:
+        item:
+          id: mekanism:clump_iron
+          count: 1
+        count: 1
+        optional_task: true
+    - key: alltheores_iron_clump
+      type: item
+      fields:
+        item:
+          id: alltheores:iron_clump
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: oxygen
+    optional: true
+    shape: diamond
+    size: 1.08
+  - key: tube
+    position:
+    - -2.925
+    - -2.7
+    title:
+      ko_kr: 기체를 나르는 관
+      en_us: A Line for Gas
+    icon:
+      id: mekanism:basic_pressurized_tube
+    description:
+      ko_kr:
+      - 고압 튜브로 산소 출구와 정화기를 이으세요. 물을 옮길 때 쓰는 기계 파이프와 구분하세요.
+      en_us:
+      - Connect the oxygen outlet to the purifier with pressurized tubes. Mechanical pipes carry fluids such as water.
+    tasks:
+    - key: mekanism_basic_pressurized_tube
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_pressurized_tube
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: separator
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: config
+    position:
+    - -1.855
+    - -2.7
+    title:
+      ko_kr: 어느 쪽으로 흐를까?
+      en_us: Which Way?
+    icon:
+      id: mekanism:configurator
+    description:
+      ko_kr:
+      - 기계의 화학 물질 입출력 면을 맞추세요. 자동 배출을 쓰지 않으면 설정 장치로 튜브 끝을 추출로 바꿀 수 있어요.
+      en_us:
+      - Match chemical input and output faces. If auto-eject is off, use a configurator to pull at the tube end.
+    tasks:
+    - key: mekanism_configurator
+      type: item
+      fields:
+        item:
+          id: mekanism:configurator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: tube
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: inject
+    position:
+    - -0.095
+    - 0.15
+    title:
+      ko_kr: 염화 수소로 여덟
+      en_us: Eight with Hydrogen Chloride
+    icon:
+      id: mekanism:chemical_injection_chamber
+    description:
+      ko_kr:
+      - 화학적 투입 장치에 염화 수소와 철 원석 세 개를 넣으면 철 파편 여덟 개가 나옵니다. 파편은 정화기로 보냅니다.
+      en_us:
+      - Feed three raw iron and hydrogen chloride into the chemical injection chamber for eight shards. Return the shards to purification.
+    tasks:
+    - key: mekanism_chemical_injection_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_injection_chamber
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_basic_injecting_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_injecting_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_advanced_injecting_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:advanced_injecting_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_elite_injecting_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:elite_injecting_factory
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_ultimate_injecting_factory
+      type: item
+      fields:
+        item:
+          id: mekanism:ultimate_injecting_factory
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: oxygen
+    optional: false
+    shape: hexagon
+    size: 1.8
+  - key: shard
+    position:
+    - -0.095
+    - 1.95
+    title:
+      ko_kr: 파편 하나에 덩어리 하나
+      en_us: One Shard, One Clump
+    icon:
+      id: alltheores:iron_shard
+    description:
+      ko_kr:
+      - 파편이 정화기로 들어가면 이번에는 하나당 덩어리 하나가 나옵니다. 원석을 넣을 때와 달라요.
+      en_us:
+      - Each shard gives one clump in the purifier. The two-for-one recipe only applies to raw iron.
+    tasks:
+    - key: alltheores_iron_shard
+      type: item
+      fields:
+        item:
+          id: alltheores:iron_shard
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_shard_iron
+      type: item
+      fields:
+        item:
+          id: mekanism:shard_iron
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: inject
+    optional: true
+    shape: diamond
+    size: 1.08
+  - key: brine
+    position:
+    - -0.095
+    - -1.65
+    title:
+      ko_kr: 소금물 만드는 탑
+      en_us: Brine Tower
+    icon:
+      id: mekanism:thermal_evaporation_controller
+    description:
+      ko_kr:
+      - 열적 증발 설비에 물을 넣어 소금물을 만드세요. 소금물을 전해 분리기에 보내면 염소와 나트륨으로 갈라집니다.
+      en_us:
+      - Evaporate water into brine. Electrolyse the brine for chlorine and sodium.
+    tasks:
+    - key: mekanism_thermal_evaporation_controller
+      type: item
+      fields:
+        item:
+          id: mekanism:thermal_evaporation_controller
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: inject
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: chlorine
+    position:
+    - -0.095
+    - -2.7
+    title:
+      ko_kr: 수소와 염소
+      en_us: Hydrogen and Chlorine
+    icon:
+      id: mekanism:chemical_infuser
+    description:
+      ko_kr:
+      - 화학적 반응 장치로 물에서 얻은 수소와 소금물에서 얻은 염소를 합치면 염화 수소가 됩니다.
+      en_us:
+      - Combine hydrogen from water and chlorine from brine in a chemical infuser to make hydrogen chloride.
+    tasks:
+    - key: mekanism_chemical_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_infuser
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brine
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: dissolve
+    position:
+    - 2.775
+    - -2.7
+    title:
+      ko_kr: 산으로 녹이기
+      en_us: Into the Acid Bath
+    icon:
+      id: mekanism:chemical_dissolution_chamber
+    description:
+      ko_kr:
+      - 화학적 용해 장치에 철 원석 세 개와 황산을 공급하세요. 불순물이 섞인 철 슬러리 2,000 mB가 나옵니다.
+      - 결정으로 만든 뒤에는 원석 대신 결정이 투입 장치로 들어갑니다.
+      en_us:
+      - Feed three raw iron and sulfuric acid to the dissolution chamber for 2,000 mB of dirty iron slurry.
+      - Crystallize it and feed the crystals to the injection chamber in place of raw iron.
+    tasks:
+    - key: mekanism_chemical_dissolution_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_dissolution_chamber
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: inject
+    optional: false
+    shape: hexagon
+    size: 1.88
+  - key: sulfur
+    position:
+    - 2.775
+    - -4.5
+    title:
+      ko_kr: 황산의 출발점
+      en_us: Start with Sulfur
+    icon:
+      id: mekanism:chemical_oxidizer
+    description:
+      ko_kr:
+      - 화학적 산화 장치에 황 가루를 넣어 이산화 황을 얻으세요. 원자로의 황산 설비가 있다면 그쪽에서 나눠 받아도 됩니다.
+      en_us:
+      - Oxidize sulfur dust to sulfur dioxide. If the reactor already has an acid line you can branch off it instead.
+    tasks:
+    - key: mekanism_chemical_oxidizer
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_oxidizer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: dissolve
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: gas
+    position:
+    - 3.925
+    - -4.5
+    title:
+      ko_kr: 산소를 한 번 더
+      en_us: More Oxygen
+    icon:
+      id: mekanism:chemical_infuser
+    description:
+      ko_kr:
+      - 이산화 황에 산소를 더해 삼산화 황을 만드세요. 다음 화학적 반응 장치에는 수증기도 필요합니다.
+      en_us:
+      - Combine sulfur dioxide with oxygen for sulfur trioxide. The next chemical infuser also needs water vapor.
+    tasks:
+    - key: mekanism_chemical_infuser
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_infuser
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: sulfur
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: steam
+    position:
+    - 5.075
+    - -4.5
+    title:
+      ko_kr: 황산 배관
+      en_us: The Acid Feed
+    icon:
+      id: mekanism:rotary_condensentrator
+    description:
+      ko_kr:
+      - 회전 콘덴서로 물을 수증기로 바꾸세요. 삼산화 황과 수증기를 반응시켜 황산을 용해 장치로 보냅니다.
+      en_us:
+      - Turn water into vapor in a rotary condensentrator. Infuse it with sulfur trioxide and send the acid to dissolution.
+    tasks:
+    - key: mekanism_rotary_condensentrator
+      type: item
+      fields:
+        item:
+          id: mekanism:rotary_condensentrator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: gas
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: wash
+    position:
+    - 5.425
+    - -2.7
+    title:
+      ko_kr: 깨끗한 슬러리
+      en_us: Clean Slurry
+    icon:
+      id: mekanism:chemical_washer
+    description:
+      ko_kr:
+      - 화학적 세척 장치에 슬러리는 고압 튜브로, 물은 기계 파이프로 넣으세요. 깨끗해진 슬러리도 튜브로 나갑니다.
+      en_us:
+      - Feed slurry through pressurized tubes and water through mechanical pipes. Clean slurry leaves by tube too.
+    tasks:
+    - key: mekanism_chemical_washer
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_washer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: dissolve
+    optional: false
+    shape: square
+    size: 1.52
+  - key: waterline
+    position:
+    - 6.825
+    - -2.7
+    title:
+      ko_kr: 두 번째 물길
+      en_us: A Second Water Line
+    icon:
+      id: mekanism:basic_mechanical_pipe
+    description:
+      ko_kr:
+      - 세척 장치의 액체 입력 면에 기계 파이프를 대세요. 물 공급이 늦으면 슬러리가 앞 기계에 고입니다.
+      en_us:
+      - Route a mechanical pipe into the washer’s fluid input. Slow water delivery backs up the dissolution chamber.
+    tasks:
+    - key: mekanism_basic_mechanical_pipe
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_mechanical_pipe
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: wash
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: crystallizer
+    position:
+    - 2.775
+    - 1.5
+    title:
+      ko_kr: 결정 열 개로 돌아오다
+      en_us: Ten Crystals
+    icon:
+      id: mekanism:chemical_crystallizer
+    description:
+      ko_kr:
+      - 깨끗한 철 슬러리 200 mB마다 철 결정 하나가 나옵니다. 한 묶음에서 나온 결정 열 개를 투입 장치로 보내세요.
+      - 다섯 배는 섬세한 손길로 캔 철 광석 블록 기준입니다. 철 원석 세 개에서는 열 개예요.
+      en_us:
+      - Each 200 mB of clean slurry makes one iron crystal. Send all ten from the batch back through injection.
+      - Fivefold yield is for an iron ore block mined with Silk Touch. Three raw iron give ten crystals.
+    tasks:
+    - key: mekanism_chemical_crystallizer
+      type: item
+      fields:
+        item:
+          id: mekanism:chemical_crystallizer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: wash
+    optional: false
+    shape: hexagon
+    size: 1.82
+  - key: sample
+    position:
+    - 4.275
+    - 1.5
+    title:
+      ko_kr: 결정 한 알
+      en_us: One Crystal
+    icon:
+      id: alltheores:iron_crystal
+    description:
+      ko_kr:
+      - 결정 한 알을 꺼내 보세요. 곧장 투입 장치로 보내는 공장이라면 이 표본은 건너뛰어도 됩니다.
+      en_us:
+      - Take a crystal as a sample or skip it if the line feeds straight into injection.
+    tasks:
+    - key: alltheores_iron_crystal
+      type: item
+      fields:
+        item:
+          id: alltheores:iron_crystal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: mekanism_crystal_iron
+      type: item
+      fields:
+        item:
+          id: mekanism:crystal_iron
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: crystallizer
+    optional: true
+    shape: diamond
+    size: 1.12
+  - key: trial
+    position:
+    - 2.775
+    - 4.5
+    title:
+      ko_kr: 같은 원석, 다른 수확
+      en_us: Same Batch, Different Yield
+    icon:
+      id: alltheores:iron_dust
+    description:
+      ko_kr:
+      - 빈 처리선에 철 원석 세 개를 넣으세요. 결정부터 파편, 덩어리, 가루까지 앞 공정을 모두 지나면 마지막 농축기에서 철 가루 열 개가 나옵니다.
+      en_us:
+      - Run three raw iron through an empty line. Follow the crystals through shards, clumps and dust until ten clean dust reach the end.
+    tasks:
+    - type: checkmark
+      key: operation
+      title:
+        ko_kr: 원석 세 개로 철 가루 열 개를 받았다
+        en_us: Three raw iron yielded ten dust
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:glow_item_frame
+          count: 1
+        count: 3
+    dependencies:
+    - quest: crystallizer
+    optional: false
+    shape: circle
+    size: 2.18
+  - key: ore
+    position:
+    - 4.725
+    - 4.5
+    title:
+      ko_kr: 광석 그대로라면
+      en_us: Silk Touch
+    icon:
+      id: minecraft:iron_ore
+    description:
+      ko_kr:
+      - 철 광석 한 블록을 용해하면 슬러리 1,000 mB가 나옵니다. 행운으로 캔 원석과 어느 쪽을 실어 올지 골라 보세요.
+      en_us:
+      - Dissolving one iron ore block yields 1,000 mB of slurry. Compare that with hauling raw iron mined with Fortune.
+    tasks:
+    - key: minecraft_iron_ore
+      type: item
+      fields:
+        item:
+          id: minecraft:iron_ore
+          count: 1
+        count: 1
+        optional_task: true
+    - key: minecraft_deepslate_iron_ore
+      type: item
+      fields:
+        item:
+          id: minecraft:deepslate_iron_ore
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: trial
+    optional: true
+    shape: diamond
+    size: 1.12
+  - key: tank
+    position:
+    - 5.425
+    - -1.0
+    title:
+      ko_kr: 세척기 뒤의 여유분
+      en_us: A Buffer after Washing
+    icon:
+      id: mekanism:basic_chemical_tank
+    description:
+      ko_kr:
+      - 화학 탱크에 깨끗한 철 슬러리를 모아 보세요. 결정화 장치가 멀리 있다면 ME로 나를 수도 있습니다.
+      en_us:
+      - Buffer clean iron slurry in a chemical tank. If the crystallizer is far away, ME can carry the slurry.
+    tasks:
+    - key: mekanism_basic_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_chemical_tank
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: wash
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: cell
+    position:
+    - 7.875
+    - -1.0
+    title:
+      ko_kr: 화학 물질 전용 칸
+      en_us: Space for Chemicals
+    icon:
+      id: appmek:chemical_storage_cell_1k
+    description:
+      ko_kr:
+      - Applied Mekanistics의 화학 저장 셀을 ME 드라이브에 넣으세요. 슬러리는 액체 셀에 들어가지 않아요.
+      en_us:
+      - Fit an Applied Mekanistics chemical cell in an ME drive. A fluid cell cannot hold slurry.
+    tasks:
+    - key: appmek_chemical_storage_cell_1k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_1k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_4k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_4k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_16k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_16k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_64k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_64k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_256k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_256k
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: tank
+    optional: true
+    shape: square
+    size: 1.22
+  - key: input
+    position:
+    - 8.675
+    - 0.53
+    title:
+      ko_kr: 슬러리를 ME로
+      en_us: Slurry into ME
+    icon:
+      id: ae2:import_bus
+    description:
+      ko_kr:
+      - 탱크의 화학 물질 출력 면에 ME 반입 버스를 달고 깨끗한 철 슬러리가 저장망에 쌓이는지 보세요.
+      en_us:
+      - Fit an ME import bus to the chemical output of the tank. Watch the stock of clean iron slurry rise.
+    tasks:
+    - key: ae2_import_bus
+      type: item
+      fields:
+        item:
+          id: ae2:import_bus
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: cell
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: output
+    position:
+    - 8.675
+    - 1.68
+    title:
+      ko_kr: 결정화 장치까지
+      en_us: Delivery to the Crystallizer
+    icon:
+      id: ae2:export_bus
+    description:
+      ko_kr:
+      - 화학적 결정화 장치에 ME 반출 버스를 달고 저장망에 들어온 깨끗한 철 슬러리를 지정하세요. 철 결정이 나오면 배달 성공입니다.
+      en_us:
+      - Set an ME export bus on the crystallizer to the clean iron slurry stored in your network. Look for an iron crystal in the output.
+    tasks:
+    - key: ae2_export_bus
+      type: item
+      fields:
+        item:
+          id: ae2:export_bus
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: input
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: portable
+    position:
+    - 7.075
+    - 0.53
+    title:
+      ko_kr: 주머니 속 화학 창고
+      en_us: A Portable Reserve
+    icon:
+      id: appmek:portable_chemical_cell_1k
+    description:
+      ko_kr:
+      - 시험용 화학 물질을 따로 들고 다니려면 휴대용 화학 셀을 충전하세요.
+      en_us:
+      - Charge a portable chemical cell for a separate stock of test chemicals.
+    tasks:
+    - key: appmek_portable_chemical_cell_1k
+      type: item
+      fields:
+        item:
+          id: appmek:portable_chemical_cell_1k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_portable_chemical_cell_4k
+      type: item
+      fields:
+        item:
+          id: appmek:portable_chemical_cell_4k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_portable_chemical_cell_16k
+      type: item
+      fields:
+        item:
+          id: appmek:portable_chemical_cell_16k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_portable_chemical_cell_64k
+      type: item
+      fields:
+        item:
+          id: appmek:portable_chemical_cell_64k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_portable_chemical_cell_256k
+      type: item
+      fields:
+        item:
+          id: appmek:portable_chemical_cell_256k
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies:
+    - quest: cell
+    optional: true
+    shape: circle
+    size: 0.92

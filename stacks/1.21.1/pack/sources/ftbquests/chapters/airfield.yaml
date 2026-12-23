@@ -1,0 +1,835 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: airfield
+  filename: 12_airfield
+  group: '2000000000000004'
+  order_index: 1
+  icon:
+    id: mts:ifs.cessna_152
+  title:
+    ko_kr: 우리 동네 비행장
+    en_us: The Local Airfield
+  description:
+    ko_kr: 세 기종 중 한 대를 확보하면 비행장이 문을 엽니다. 도색은 자유입니다. 부품 준비와 각 기종의 첫 비행도 따로 기록할 수 있어요.
+    en_us: Open the airfield with any one of the three aircraft in any livery. Parts and flight logs are optional.
+  default_quest_shape: square
+  quests:
+  - key: hangar
+    position:
+    - 0
+    - -5.25
+    title:
+      ko_kr: 조립할 기체부터
+      en_us: Choose an Airframe
+    icon:
+      id: mts:mts.vehiclebench
+    description:
+      ko_kr:
+      - 차량 제작대에서 Immersive Flight Simulator를 고르고 기체와 도색을 넘겨 보세요. 엔진과 바퀴도 여기서 조립 재료로 들어갑니다.
+      - ''
+      - 기체는 날개와 로터가 건물에 닿지 않는 곳에 꺼내세요.
+      en_us:
+      - On the vehicle bench, select Immersive Flight Simulator and browse the aircraft and liveries. Check which engines and wheels go into the build.
+      - ''
+      - Place the aircraft well clear of buildings. Leave room for wings and rotors.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.vehiclebench
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: true
+  - key: engines
+    position:
+    - -1.5
+    - -3.5
+    title:
+      ko_kr: 엔진 작업대
+      en_us: Engine Shop
+    icon:
+      id: mts:mts.enginebench
+    description:
+      ko_kr:
+      - 엔진 제작대에서 기체가 요구한 모델을 찾으세요. 같은 보잉 757용이라도 조립할 때는 RB211-535C가 들어갑니다.
+      en_us:
+      - Find the model listed on the vehicle bench. Several engines fit the 757, but assembly calls for the RB211-535C.
+    dependencies:
+    - quest: hangar
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.enginebench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: props
+    position:
+    - 1.5
+    - -3.5
+    title:
+      ko_kr: 프로펠러와 로터
+      en_us: Props and Rotors
+    icon:
+      id: mts:mts.propellerbench
+    description:
+      ko_kr:
+      - 세스나의 프로펠러와 헬기의 메인 로터는 모두 프로펠러 제작대에서 만듭니다. 제트기를 고르면 이 작업대는 건너뛰세요.
+      en_us:
+      - The propeller bench builds both the Cessna propeller and the helicopter’s main rotor. Skip it for the jet.
+    dependencies:
+    - quest: hangar
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.propellerbench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: gear
+    position:
+    - -3
+    - -3.5
+    title:
+      ko_kr: 활주로에 닿는 부품
+      en_us: On the Tarmac
+    icon:
+      id: mts:mts.wheelbench
+    description:
+      ko_kr:
+      - 바퀴 제작대에서 주륜과 작은 바퀴를 따로 찾으세요. 이름이 비슷하면 차량 제작대의 재료 그림과 대조하세요.
+      en_us:
+      - Use the wheel bench for the main wheels and the smaller ones. Match the icons to the parts list on the vehicle bench.
+    dependencies:
+    - quest: hangar
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.wheelbench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: parts
+    position:
+    - 3
+    - -3.5
+    title:
+      ko_kr: 판재부터 나사까지
+      en_us: Sheet Metal and Screws
+    icon:
+      id: mts:mts.itembench
+    description:
+      ko_kr:
+      - 부품 제작대에서 Metal Sheet와 Screws를 찾으세요. 세스나 최종 조립에만 판재 34장과 나사 16개가 들어갑니다.
+      en_us:
+      - Find Metal Sheet and Screws on the Component Bench. Final assembly of the Cessna alone takes 34 sheets and 16 screws.
+    dependencies:
+    - quest: hangar
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.itembench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+    optional: true
+  - key: pump
+    position:
+    - -1.5
+    - 1.5
+    title:
+      ko_kr: 날개 끝보다 동체 가까이
+      en_us: Close to the Fuselage
+    icon:
+      id: mts:mts.fuelpump
+    description:
+      ko_kr:
+      - 연료를 양동이로 주유기에 채우고 기체에 연결하세요. 연결됐다는 메시지만 뜨고 연료계가 그대로라면 주유기를 기체 중앙에 더 가까이 옮기세요.
+      - ''
+      - 세스나는 휘발유, H145와 757은 등유를 씁니다.
+      en_us:
+      - Fill the pump by bucket and connect it to the aircraft. If the gauge stays put despite a connection message, move the pump closer to the centre of the fuselage.
+      - ''
+      - The Cessna takes gasoline. The H145 and 757 take kerosene.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: mts:mts.fuelpump
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: true
+  - key: lycoming
+    position:
+    - -5.52
+    - 0.38
+    title:
+      ko_kr: 수평대향 4기통
+      en_us: Flat Four
+    icon:
+      id: mts:ifs.lycoming_o235
+    description:
+      ko_kr:
+      - 엔진 제작대에서 라이커밍 O-235를 만드세요. 한 대에 하나면 충분합니다.
+      en_us:
+      - Build one Lycoming O-235 on the engine bench. One engine carries the whole aircraft.
+    dependencies: []
+    tasks:
+    - key: part
+      type: item
+      fields:
+        item:
+          id: mts:ifs.lycoming_o235
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: propeller
+    position:
+    - -3.48
+    - 0.38
+    title:
+      ko_kr: 두 장의 날개
+      en_us: Two Blades
+    icon:
+      id: mts:ifs.hs_2bladea
+    description:
+      ko_kr:
+      - 프로펠러 제작대에서 2엽 A형을 고르세요. 가변 피치 B형은 이 조립에 들어가지 않습니다.
+      en_us:
+      - Choose the two-blade A on the propeller bench. The variable-pitch B is not the part for this build.
+    dependencies: []
+    tasks:
+    - key: part
+      type: item
+      fields:
+        item:
+          id: mts:ifs.hs_2bladea
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: arriel
+    position:
+    - -1.02
+    - 0.38
+    title:
+      ko_kr: 터빈 두 기
+      en_us: Twin Turbines
+    icon:
+      id: mts:ifs.turbomeca_arriel_1e2
+    description:
+      ko_kr:
+      - 원심식 압축기를 쓰는 아리엘 1E2 두 기를 준비하세요. 비행할 때 두 엔진을 따로 시동합니다.
+      en_us:
+      - Build two Arriel 1E2 engines with centrifugal compressors. Each has its own start sequence.
+    dependencies: []
+    tasks:
+    - key: part
+      type: item
+      fields:
+        item:
+          id: mts:ifs.turbomeca_arriel_1e2
+          count: 1
+        count: 2
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: rotor
+    position:
+    - 1.02
+    - 0.38
+    title:
+      ko_kr: H145 메인 로터
+      en_us: H145 Main Rotor
+    icon:
+      id: create:propeller
+    description:
+      ko_kr:
+      - 엔진은 두 기지만 메인 로터는 하나입니다. 프로펠러 제작대에서 H145용을 찾으세요.
+      en_us:
+      - Two engines drive a single main rotor. Find the H145 rotor on the propeller bench.
+    dependencies: []
+    tasks:
+    - key: part
+      type: item
+      fields:
+        item:
+          id: mts:ifs.h145_rotor
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: turbofans
+    position:
+    - 3.48
+    - 0.38
+    title:
+      ko_kr: 날개 아래 한 기씩
+      en_us: One Under Each Wing
+    icon:
+      id: mts:ifs.rr_rb211_535c
+    description:
+      ko_kr:
+      - RB211-535C 두 기를 만드세요. 터빈 날개가 엔진 한 기에 14개씩 들어갑니다.
+      en_us:
+      - Build two RB211-535C turbofans. Budget fourteen turbine blades per engine.
+    dependencies: []
+    tasks:
+    - key: part
+      type: item
+      fields:
+        item:
+          id: mts:ifs.rr_rb211_535c
+          count: 1
+        count: 2
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: wheels
+    position:
+    - 5.52
+    - 0.38
+    title:
+      ko_kr: 열 바퀴로 착륙
+      en_us: Ten Wheels Down
+    icon:
+      id: mts:ifs.wheel_main_modern
+    description:
+      ko_kr:
+      - 바퀴 제작대에서 현대식 주륜 여덟 개와 전륜 두 개를 만드세요. 주륜은 냉각팬이 없는 모델입니다.
+      en_us:
+      - Make eight modern main wheels and two modern nose wheels on the wheel bench. Use the main wheels without fans.
+    dependencies: []
+    tasks:
+    - key: main
+      type: item
+      fields:
+        item:
+          id: mts:ifs.wheel_main_modern
+          count: 1
+        count: 8
+    - key: nose
+      type: item
+      fields:
+        item:
+          id: mts:ifs.wheel_nose_modern
+          count: 1
+        count: 2
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: cessna
+    position:
+    - -4.5
+    - 3
+    title:
+      ko_kr: 우리 집 지붕 찾기
+      en_us: Spot Your Roof
+    icon:
+      id: minecraft:spyglass
+    description:
+      ko_kr:
+      - 조작 설정에서 패널과 브레이크 키를 확인하세요. 패널에서 시동을 걸고 주차 브레이크를 푸세요.
+      - ''
+      - 활주로를 달려 이륙한 뒤 집을 한 바퀴 돌고 착륙하세요.
+      en_us:
+      - Check the panel and brake bindings. Start the engine on the panel and release the parking brake.
+      - ''
+      - Take off down the runway, circle home and land.
+    dependencies:
+    - quest: cessna_build
+    - quest: avgas
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 세스나로 집 위를 한 바퀴 돌고 착륙했다
+        en_us: Circled home and landed the Cessna
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+    shape: hexagon
+    size: 1.35
+    optional: true
+  - key: helicopter
+    position:
+    - 0.0
+    - 3
+    title:
+      ko_kr: 활주로가 없는 곳
+      en_us: No Runway Needed
+    icon:
+      id: minecraft:target
+    description:
+      ko_kr:
+      - 패널에서 두 엔진을 차례로 시동하고 회전수가 오를 때까지 기다리세요.
+      - ''
+      - 조금씩 출력을 올리세요. 지면에서 살짝 떠서 옆으로 밀리는지 먼저 보고, 착륙장 안에 다시 내려앉으세요.
+      en_us:
+      - Start the engines in sequence on the panel and let them spool up.
+      - ''
+      - Increase power gently. Hover just above the ground, check for drift and settle back inside the landing area.
+    dependencies:
+    - quest: helicopter_build
+    - quest: jet
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: H145로 제자리비행을 하고 착륙했다
+        en_us: Hovered and landed the H145
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+    shape: hexagon
+    size: 1.35
+    optional: true
+  - key: airliner
+    position:
+    - 4.5
+    - 3
+    title:
+      ko_kr: 757 착륙 허가
+      en_us: Cleared to Land
+    icon:
+      id: minecraft:compass
+    description:
+      ko_kr:
+      - 첫 비행은 익숙한 지형 위에서 하세요. 앞쪽 지형이 아직 보이지 않으면 진입하기 전에 감속해 선회하세요. 착륙 뒤 활주로 안에서 완전히 멈추세요.
+      en_us:
+      - Fly over familiar ground. Slow down and turn away before entering terrain that hasn’t loaded. Land and come to a full stop on the runway.
+    dependencies:
+    - quest: airliner_build
+    - quest: jet
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 757로 이륙하고 착륙 후 활주로에서 멈췄다
+        en_us: Took off and landed the 757, stopping on the runway
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+    shape: hexagon
+    size: 1.35
+    optional: true
+  - key: cessna_build
+    position:
+    - -4.5
+    - 0.0
+    title:
+      ko_kr: Cessna 152
+      en_us: Cessna 152
+    icon:
+      id: mts:ifs.cessna_152
+    description:
+      ko_kr:
+      - 구형 주륜 두 개와 소형 구형 바퀴 한 개도 준비하세요. 차량 제작대에서 원하는 도색으로 조립한 뒤 휘발유를 넣으세요.
+      en_us:
+      - Add two vintage main wheels and one small vintage wheel. Build the Cessna in any livery on the vehicle bench and fill it with gasoline.
+    dependencies: []
+    tasks:
+    - key: paint
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_black
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_black
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_blue
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_blue
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_green
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_green
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_olive
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_olive
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_purple
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_purple
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_red
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_red
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_yellow
+      type: item
+      fields:
+        item:
+          id: mts:ifs.cessna_152_yellow
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: true
+  - key: helicopter_build
+    position:
+    - 0.0
+    - 0.0
+    title:
+      ko_kr: H145
+      en_us: H145
+    icon:
+      id: mts:ifs.airbus_h145
+    description:
+      ko_kr:
+      - 차량 제작대에서 H145를 조립하세요. 어떤 도색이든 좋습니다. 로터가 나무에 닿지 않는 곳에 놓고 등유를 채우세요.
+      en_us:
+      - Build the H145 in any livery on the vehicle bench. Keep the rotor clear of trees and fill up with kerosene.
+    dependencies: []
+    tasks:
+    - key: paint
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_black
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_black
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_blue
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_blue
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_bluewhite
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_bluewhite
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_dgray
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_dgray
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_gray
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_gray
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_red
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_red
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_yellow
+      type: item
+      fields:
+        item:
+          id: mts:ifs.airbus_h145_yellow
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: true
+  - key: airliner_build
+    position:
+    - 4.5
+    - 0.0
+    title:
+      ko_kr: Boeing 757-200
+      en_us: Boeing 757-200
+    icon:
+      id: mts:ifs.boeing_757_200
+    description:
+      ko_kr:
+      - 차량 제작대에서 원하는 도색으로 조립하고 등유를 넣으세요. 두 엔진을 시동하기 전에 활주로 양끝과 돌아올 경로를 확인하세요.
+      en_us:
+      - Build the 757 in any livery on the vehicle bench and fill up with kerosene. Check both ends of the runway and plan the approach before starting the engines.
+    dependencies: []
+    tasks:
+    - key: paint
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_airchina
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_airchina
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_american
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_american
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_boeing
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_boeing
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_british
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_british
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_cebupacific
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_cebupacific
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_delta
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_delta
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_eastern
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_eastern
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_kna
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_kna
+          count: 1
+        count: 1
+        optional_task: true
+    - key: paint_phuket
+      type: item
+      fields:
+        item:
+          id: mts:ifs.boeing_757_200_phuket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    optional: true
+  - key: avgas
+    position:
+    - -3
+    - 1.5
+    title:
+      ko_kr: 세스나용 휘발유
+      en_us: Gasoline for the Cessna
+    icon:
+      id: immersivepetroleum:gasoline_bucket
+    description:
+      ko_kr:
+      - 세스나는 휘발유를 씁니다. IE 정제기에 나프타와 벤졸을 넣어 만든 뒤 한 통을 받아 주유기로 가져가세요.
+      en_us:
+      - Blend naphtha and benzol in an IE refinery. Take a bucket of gasoline to the pump for the Cessna.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gasoline_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.95
+    optional: true
+  - key: jet
+    position:
+    - 2.25
+    - 1.5
+    title:
+      ko_kr: 터빈용 등유
+      en_us: Turbine Fuel
+    icon:
+      id: immersivepetroleum:kerosene_bucket
+    description:
+      ko_kr:
+      - IP 원유를 한 번 증류하면 H145와 757에 쓸 등유가 나옵니다. 주유기를 동체 가까이에 두고 연료계가 오르는지 보세요.
+      en_us:
+      - One pass through the tower with IP crude gives kerosene for the H145 and 757. Place the pump close to the fuselage and watch the gauge.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:kerosene_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.95
+    optional: true
+  - key: apron
+    position:
+    - 0
+    - -1.75
+    title:
+      ko_kr: 계류장의 첫 손님
+      en_us: First on the Apron
+    icon:
+      id: minecraft:spyglass
+    description:
+      ko_kr:
+      - 세스나 152, H145, 보잉 757 중 한 대가 생겼습니다. 세스나에는 휘발유, 헬기와 여객기에는 등유를 준비하세요. 기체를 놓기 전에 날개와 로터가 닿을 곳을 살펴보세요.
+      en_us:
+      - You have your first aircraft. Bring gasoline for a Cessna or kerosene for the helicopter or airliner. Check wing and rotor clearance before placing it.
+    dependencies:
+    - quest: cessna_build
+    - quest: helicopter_build
+    - quest: airliner_build
+    tasks:
+    - key: credit
+      type: stat
+      title:
+        ko_kr: 첫 기체 확보
+        en_us: First aircraft acquired
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon:
+          id: mts:mts.vehiclebench
+    rewards: []
+    shape: hexagon
+    size: 1.4
+    optional: false
+    fields:
+      dependency_requirement: one_completed
+      progression_mode: linear
+  images: []
+  quest_links: []
+external_quests: {}

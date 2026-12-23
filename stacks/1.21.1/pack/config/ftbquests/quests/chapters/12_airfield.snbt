@@ -1,0 +1,736 @@
+{
+	id: "2A99FFE696C3647A"
+	group: "2000000000000004"
+	order_index: 1
+	filename: "12_airfield"
+	icon: {
+		id: "mts:ifs.cessna_152"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 0.0d
+			y: -5.25d
+			id: "3DCCCD6A4C226877"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "mts:mts.vehiclebench"
+			}
+			optional: true
+			tasks: [{
+				id: "244275728A7C9764"
+				type: "item"
+				item: {
+					id: "mts:mts.vehiclebench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.5d
+			y: -3.5d
+			id: "50E7223357945BDA"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mts:mts.enginebench"
+			}
+			optional: true
+			dependencies: ["3DCCCD6A4C226877"]
+			tasks: [{
+				id: "0F6E2E3997C98938"
+				type: "item"
+				item: {
+					id: "mts:mts.enginebench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: -3.5d
+			id: "0128EE57ADEAD7A8"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mts:mts.propellerbench"
+			}
+			optional: true
+			dependencies: ["3DCCCD6A4C226877"]
+			tasks: [{
+				id: "7B1C52C0C7CE8B12"
+				type: "item"
+				item: {
+					id: "mts:mts.propellerbench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -3.5d
+			id: "46870DE9373E8FBF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mts:mts.wheelbench"
+			}
+			optional: true
+			dependencies: ["3DCCCD6A4C226877"]
+			tasks: [{
+				id: "7B9B06C3EC38E499"
+				type: "item"
+				item: {
+					id: "mts:mts.wheelbench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -3.5d
+			id: "4BF862AEB5FD6942"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "mts:mts.itembench"
+			}
+			optional: true
+			dependencies: ["3DCCCD6A4C226877"]
+			tasks: [{
+				id: "0B77C1217020CBA2"
+				type: "item"
+				item: {
+					id: "mts:mts.itembench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.5d
+			y: 1.5d
+			id: "0B734C5BA98F49FB"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "mts:mts.fuelpump"
+			}
+			optional: true
+			tasks: [{
+				id: "02502B9E2515C8ED"
+				type: "item"
+				item: {
+					id: "mts:mts.fuelpump"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.52d
+			y: 0.38d
+			id: "453D02C8309B9879"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mts:ifs.lycoming_o235"
+			}
+			optional: true
+			tasks: [{
+				id: "569F579F93E8780F"
+				type: "item"
+				item: {
+					id: "mts:ifs.lycoming_o235"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.48d
+			y: 0.38d
+			id: "2078131CE7937E5D"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mts:ifs.hs_2bladea"
+			}
+			optional: true
+			tasks: [{
+				id: "1E5598EBE5203170"
+				type: "item"
+				item: {
+					id: "mts:ifs.hs_2bladea"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.02d
+			y: 0.38d
+			id: "543223F0020A60FF"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mts:ifs.turbomeca_arriel_1e2"
+			}
+			optional: true
+			tasks: [{
+				id: "43D98E18E542C6BA"
+				type: "item"
+				item: {
+					id: "mts:ifs.turbomeca_arriel_1e2"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.02d
+			y: 0.38d
+			id: "0E6028A02D8AB069"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "create:propeller"
+			}
+			optional: true
+			tasks: [{
+				id: "362B37346DAD6D3C"
+				type: "item"
+				item: {
+					id: "mts:ifs.h145_rotor"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.48d
+			y: 0.38d
+			id: "4BAD35CA05F3609A"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mts:ifs.rr_rb211_535c"
+			}
+			optional: true
+			tasks: [{
+				id: "5578F210B903DE9B"
+				type: "item"
+				item: {
+					id: "mts:ifs.rr_rb211_535c"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.52d
+			y: 0.38d
+			id: "07B28B3C8D43A0CB"
+			shape: "circle"
+			size: 0.85d
+			icon: {
+				id: "mts:ifs.wheel_main_modern"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "523C67CA531785F0"
+					type: "item"
+					item: {
+						id: "mts:ifs.wheel_main_modern"
+						count: 1
+					}
+					count: 8L
+				}
+				{
+					id: "2C0D74B0688105A3"
+					type: "item"
+					item: {
+						id: "mts:ifs.wheel_nose_modern"
+						count: 1
+					}
+					count: 2L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -4.5d
+			y: 3.0d
+			id: "642D1FF5317E8CAC"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			optional: true
+			dependencies: [
+				"657B3FB871DFEC12"
+				"60B3E4D2318567D3"
+			]
+			tasks: [{
+				id: "64F9900F380939DB"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "504088F962A4D9EC"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: 0.0d
+			y: 3.0d
+			id: "5C38C9E007063D43"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "minecraft:target"
+			}
+			optional: true
+			dependencies: [
+				"7588D4E6A6C9C876"
+				"6273A66BD307384E"
+			]
+			tasks: [{
+				id: "65DEDC206306A445"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "02E64FA12EAA570A"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: 4.5d
+			y: 3.0d
+			id: "7240EE8667FD3FF1"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "minecraft:compass"
+			}
+			optional: true
+			dependencies: [
+				"0C9825E8E676F73C"
+				"6273A66BD307384E"
+			]
+			tasks: [{
+				id: "57AB65F6A5133D12"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "6FE8990844649185"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: -4.5d
+			y: 0.0d
+			id: "657B3FB871DFEC12"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mts:ifs.cessna_152"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "28C9397F6813A600"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "775A4B897DB31AC8"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_black"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "65D7B52B2542763D"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_blue"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "190C8CCCE7053A1E"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_green"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3CF9D2EC133665F4"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_olive"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4F168CF1D850DDDB"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_purple"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6E838B6F12F6D40A"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_red"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1823EDDADB9CDC1D"
+					type: "item"
+					item: {
+						id: "mts:ifs.cessna_152_yellow"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.0d
+			id: "7588D4E6A6C9C876"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mts:ifs.airbus_h145"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "173D075505F07BF4"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "00506C1E34FC223D"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_black"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "709CAFF5DFF957BC"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_blue"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7E9E6013630667B8"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_bluewhite"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "37A6A6B558DCA14C"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_dgray"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4BF383F99D8B728B"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_gray"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6F52C3CDE0C0710C"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_red"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6C68ADFE9D724DE9"
+					type: "item"
+					item: {
+						id: "mts:ifs.airbus_h145_yellow"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 0.0d
+			id: "0C9825E8E676F73C"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "mts:ifs.boeing_757_200"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "15BFF45BF3CEDB27"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "300EB4E69E53E534"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_airchina"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4534EF8C779B789D"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_american"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "2C041A846F6CB1F0"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_boeing"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "37B3CF6E2383E622"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_british"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "482F28ABCD650869"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_cebupacific"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3383CE950BBB3538"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_delta"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "21CDF93A977560C5"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_eastern"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5F73B971E7BA2530"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_kna"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "59FEEF690F22AF7F"
+					type: "item"
+					item: {
+						id: "mts:ifs.boeing_757_200_phuket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 1.5d
+			id: "60B3E4D2318567D3"
+			shape: "circle"
+			size: 0.95d
+			icon: {
+				id: "immersivepetroleum:gasoline_bucket"
+			}
+			optional: true
+			tasks: [{
+				id: "20C16F7895C85EB4"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:gasoline_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: 1.5d
+			id: "6273A66BD307384E"
+			shape: "circle"
+			size: 0.95d
+			icon: {
+				id: "immersivepetroleum:kerosene_bucket"
+			}
+			optional: true
+			tasks: [{
+				id: "63EE8B9C825FDADF"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:kerosene_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -1.75d
+			id: "6CD4FEB698B066D5"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "minecraft:spyglass"
+			}
+			dependencies: [
+				"657B3FB871DFEC12"
+				"7588D4E6A6C9C876"
+				"0C9825E8E676F73C"
+			]
+			dependency_requirement: "one_completed"
+			progression_mode: "linear"
+			tasks: [{
+				id: "3759D43D783A83E7"
+				type: "stat"
+				stat: "minecraft:play_time"
+				value: 1
+				disable_toast: true
+				icon: {
+					id: "mts:mts.vehiclebench"
+				}
+			}]
+			rewards: [ ]
+		}
+	]
+}

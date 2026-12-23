@@ -1,0 +1,877 @@
+{
+	id: "6D9B6F520BD47427"
+	group: "2000000000000003"
+	order_index: 4
+	filename: "13_fieldworks"
+	icon: {
+		id: "create:mechanical_harvester"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -7.975d
+			y: 0.15d
+			id: "7458C93D47DBAF02"
+			shape: "hexagon"
+			size: 1.9d
+			icon: {
+				id: "create:mechanical_bearing"
+			}
+			tasks: [{
+				id: "5C38EF82B2B30E34"
+				type: "item"
+				item: {
+					id: "create:mechanical_bearing"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -9.375d
+			y: -0.85d
+			id: "3899C146DEF691CE"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:water_wheel"
+			}
+			optional: true
+			dependencies: ["7458C93D47DBAF02"]
+			tasks: [{
+				id: "37BB161CEEC79395"
+				type: "item"
+				item: {
+					id: "create:water_wheel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.975d
+			y: -1.6d
+			id: "10588EE0367CE766"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:windmill_bearing"
+			}
+			optional: true
+			dependencies: ["7458C93D47DBAF02"]
+			tasks: [{
+				id: "57FE134C597FC3A7"
+				type: "item"
+				item: {
+					id: "create:windmill_bearing"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.975d
+			y: -2.78d
+			id: "446A4BDCC9A8FAB9"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:white_sail"
+			}
+			optional: true
+			dependencies: ["10588EE0367CE766"]
+			tasks: [{
+				id: "64B034DBD85E6EE5"
+				type: "item"
+				item: {
+					id: "create:white_sail"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.975d
+			y: 1.95d
+			id: "6BF9B3EECE69AF0E"
+			shape: "square"
+			size: 1.15d
+			icon: {
+				id: "create:clutch"
+			}
+			optional: true
+			dependencies: ["7458C93D47DBAF02"]
+			tasks: [{
+				id: "0B63156BCB72B648"
+				type: "item"
+				item: {
+					id: "create:clutch"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -8.775d
+			y: 2.87d
+			id: "1E7A8549170904A2"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:redstone_link"
+			}
+			optional: true
+			dependencies: ["6BF9B3EECE69AF0E"]
+			tasks: [{
+				id: "6E2A1DF1114FFA3E"
+				type: "item"
+				item: {
+					id: "create:redstone_link"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.175d
+			y: 2.87d
+			id: "7A41298E49BC8CF2"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:gearshift"
+			}
+			optional: true
+			dependencies: ["6BF9B3EECE69AF0E"]
+			tasks: [{
+				id: "763A7D3B9988028D"
+				type: "item"
+				item: {
+					id: "create:gearshift"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.725d
+			y: 0.15d
+			id: "531B9A1B9DA244D9"
+			shape: "hexagon"
+			size: 1.9d
+			icon: {
+				id: "create:super_glue"
+			}
+			dependencies: ["7458C93D47DBAF02"]
+			tasks: [{
+				id: "613D8C323D6D647B"
+				type: "item"
+				item: {
+					id: "create:super_glue"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -5.325d
+			y: -0.8d
+			id: "3B944CD0CE3E7725"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:radial_chassis"
+			}
+			optional: true
+			dependencies: ["531B9A1B9DA244D9"]
+			tasks: [{
+				id: "658FCA2812C7F38C"
+				type: "item"
+				item: {
+					id: "create:radial_chassis"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.125d
+			y: -0.8d
+			id: "0EB1130440031D62"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:contraption_controls"
+			}
+			optional: true
+			dependencies: ["531B9A1B9DA244D9"]
+			tasks: [{
+				id: "221C14CBCA7AF4FC"
+				type: "item"
+				item: {
+					id: "create:contraption_controls"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.345d
+			y: -1.63d
+			id: "67EA65BE9F6B79DD"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_harvester"
+			}
+			optional: true
+			dependencies: ["531B9A1B9DA244D9"]
+			tasks: [{
+				id: "6173028F4AE8531D"
+				type: "item"
+				item: {
+					id: "create:mechanical_harvester"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.345d
+			y: -2.78d
+			id: "4C965DB237763B01"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_plough"
+			}
+			optional: true
+			dependencies: ["67EA65BE9F6B79DD"]
+			tasks: [{
+				id: "1699980D3BA794DD"
+				type: "item"
+				item: {
+					id: "create:mechanical_plough"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.105d
+			y: -1.63d
+			id: "3F28696546C09042"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_saw"
+			}
+			optional: true
+			dependencies: ["531B9A1B9DA244D9"]
+			tasks: [{
+				id: "0335BC6E54F18B43"
+				type: "item"
+				item: {
+					id: "create:mechanical_saw"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.105d
+			y: -2.78d
+			id: "11994A840B5AD4CB"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:deployer"
+			}
+			optional: true
+			dependencies: ["3F28696546C09042"]
+			tasks: [{
+				id: "3606C6E581E55F9B"
+				type: "item"
+				item: {
+					id: "create:deployer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.725d
+			y: 2.6d
+			id: "2138BAA8485604F2"
+			shape: "diamond"
+			size: 1.55d
+			icon: {
+				id: "create:linear_chassis"
+			}
+			dependencies: ["531B9A1B9DA244D9"]
+			tasks: [{
+				id: "673567FEF1F18956"
+				type: "advancement"
+				advancement: "create:contraption_actors"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.075d
+			y: 2.6d
+			id: "360572817BB2078D"
+			shape: "hexagon"
+			size: 1.75d
+			icon: {
+				id: "create:portable_storage_interface"
+			}
+			dependencies: ["2138BAA8485604F2"]
+			tasks: [{
+				id: "1F44F0ED5E080318"
+				type: "item"
+				item: {
+					id: "create:portable_storage_interface"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.875d
+			y: 4.0d
+			id: "00C085D228D5BEF4"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:chute"
+			}
+			optional: true
+			dependencies: ["360572817BB2078D"]
+			tasks: [{
+				id: "20B5896A5D881811"
+				type: "item"
+				item: {
+					id: "create:chute"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.975d
+			y: 4.0d
+			id: "290D1C3BF3B04804"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:smart_chute"
+			}
+			optional: true
+			dependencies: ["00C085D228D5BEF4"]
+			tasks: [{
+				id: "1A1F9946B3C46321"
+				type: "item"
+				item: {
+					id: "create:smart_chute"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.725d
+			y: 4.0d
+			id: "3ACBC1A75A26DDC4"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:belt_connector"
+			}
+			optional: true
+			dependencies: ["360572817BB2078D"]
+			tasks: [{
+				id: "2B97B8B34E03BC6E"
+				type: "item"
+				item: {
+					id: "create:belt_connector"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.825d
+			y: 4.0d
+			id: "63555B8A380CA0C7"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:andesite_funnel"
+			}
+			optional: true
+			dependencies: ["3ACBC1A75A26DDC4"]
+			tasks: [{
+				id: "025E86F982B3CFA7"
+				type: "item"
+				item: {
+					id: "create:andesite_funnel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.075d
+			y: 0.15d
+			id: "4DC9196ED9345D10"
+			shape: "circle"
+			size: 2.0d
+			icon: {
+				id: "minecraft:hay_block"
+			}
+			dependencies: ["360572817BB2078D"]
+			tasks: [{
+				id: "43943856718342EE"
+				type: "advancement"
+				advancement: "create:portable_storage_interface"
+				criterion: ""
+			}]
+			rewards: [{
+				id: "156F83043BB00F47"
+				type: "item"
+				item: {
+					id: "minecraft:hay_block"
+					count: 1
+				}
+				count: 2
+			}]
+		}
+		{
+			x: 3.225d
+			y: 0.15d
+			id: "7DCF0085E511BB3D"
+			shape: "square"
+			size: 1.68d
+			icon: {
+				id: "create:item_vault"
+			}
+			optional: true
+			dependencies: ["4DC9196ED9345D10"]
+			tasks: [{
+				id: "63BD601887C21A7E"
+				type: "item"
+				item: {
+					id: "create:item_vault"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.225d
+			y: -1.68d
+			id: "4DE7917F9B43F165"
+			shape: "square"
+			size: 1.16d
+			icon: {
+				id: "create:brass_funnel"
+			}
+			optional: true
+			dependencies: ["7DCF0085E511BB3D"]
+			tasks: [{
+				id: "493734F3C266BE89"
+				type: "item"
+				item: {
+					id: "create:brass_funnel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.425d
+			y: -2.78d
+			id: "75A8EBD14E85583C"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:filter"
+			}
+			optional: true
+			dependencies: ["4DE7917F9B43F165"]
+			tasks: [{
+				id: "404F5B5C24569D7E"
+				type: "item"
+				item: {
+					id: "create:filter"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.025d
+			y: -2.78d
+			id: "3E513640BEB3B004"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:brass_tunnel"
+			}
+			optional: true
+			dependencies: ["4DE7917F9B43F165"]
+			tasks: [{
+				id: "397771E350C1774F"
+				type: "item"
+				item: {
+					id: "create:brass_tunnel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.075d
+			y: -1.6d
+			id: "147A21226BDF3E82"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_arm"
+			}
+			optional: true
+			dependencies: ["4DC9196ED9345D10"]
+			tasks: [{
+				id: "687262A1A43D0E6E"
+				type: "item"
+				item: {
+					id: "create:mechanical_arm"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.075d
+			y: -2.78d
+			id: "50BDB7E6C8FB5BDD"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:depot"
+			}
+			optional: true
+			dependencies: ["147A21226BDF3E82"]
+			tasks: [{
+				id: "21097CA37E216A55"
+				type: "item"
+				item: {
+					id: "create:depot"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.225d
+			y: 1.7d
+			id: "5ACDEFAFE57B0066"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:cardboard"
+			}
+			optional: true
+			dependencies: ["7DCF0085E511BB3D"]
+			tasks: [{
+				id: "709BA17DDA4A617C"
+				type: "item"
+				item: {
+					id: "create:cardboard"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.925d
+			y: 0.15d
+			id: "3356F99909654C8E"
+			shape: "square"
+			size: 1.08d
+			icon: {
+				id: "create:packager"
+			}
+			optional: true
+			dependencies: ["7DCF0085E511BB3D"]
+			tasks: [{
+				id: "6574BEF147500EED"
+				type: "item"
+				item: {
+					id: "create:packager"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: 0.15d
+			id: "5D50F32676F0C9C6"
+			shape: "diamond"
+			size: 1.77d
+			icon: {
+				id: "create:cardboard_block"
+			}
+			optional: true
+			dependencies: ["3356F99909654C8E"]
+			tasks: [{
+				id: "5F7287AFA87C909F"
+				type: "advancement"
+				advancement: "create:packager"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: -1.45d
+			id: "4BF56F5B06ED7928"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:chain_conveyor"
+			}
+			optional: true
+			dependencies: ["5D50F32676F0C9C6"]
+			tasks: [
+				{
+					id: "5CDDB9DFFD4728D7"
+					type: "item"
+					item: {
+						id: "create:chain_conveyor"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "1CD378BFD3C00C9A"
+					type: "item"
+					item: {
+						id: "minecraft:chain"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: -2.78d
+			id: "71BF6C1A00800D27"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "create:package_frogport"
+			}
+			optional: true
+			dependencies: ["4BF56F5B06ED7928"]
+			tasks: [{
+				id: "6E2210F7FE9D0990"
+				type: "item"
+				item: {
+					id: "create:package_frogport"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.025d
+			y: -2.78d
+			id: "63313A74550A7DF2"
+			shape: "diamond"
+			size: 1.28d
+			icon: {
+				id: "create:package_frogport"
+			}
+			optional: true
+			dependencies: ["71BF6C1A00800D27"]
+			tasks: [{
+				id: "194A4DFE1E6DA14F"
+				type: "advancement"
+				advancement: "create:frogport"
+				criterion: ""
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 9.375d
+			y: -2.78d
+			id: "7B6C893C1219BE4B"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:packager"
+			}
+			optional: true
+			dependencies: ["63313A74550A7DF2"]
+			tasks: [{
+				id: "06BC1FB44FF31CA7"
+				type: "item"
+				item: {
+					id: "create:packager"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: -4.0d
+			id: "691FB074C80FFBBD"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:repackager"
+			}
+			optional: true
+			dependencies: ["71BF6C1A00800D27"]
+			tasks: [{
+				id: "268D0CA859610B29"
+				type: "item"
+				item: {
+					id: "create:repackager"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: 1.75d
+			id: "48D86F10DB62C712"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:stock_link"
+			}
+			optional: true
+			dependencies: ["5D50F32676F0C9C6"]
+			tasks: [{
+				id: "7521B84E6B4BFAF2"
+				type: "item"
+				item: {
+					id: "create:stock_link"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.625d
+			y: 3.08d
+			id: "5D37007D9F3FF2C3"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "create:stock_ticker"
+			}
+			optional: true
+			dependencies: ["48D86F10DB62C712"]
+			tasks: [{
+				id: "1496FE893129A393"
+				type: "item"
+				item: {
+					id: "create:stock_ticker"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.025d
+			y: 3.08d
+			id: "414C78204698F9E3"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:factory_gauge"
+			}
+			optional: true
+			dependencies: ["5D37007D9F3FF2C3"]
+			tasks: [{
+				id: "4F24C542FDD02B60"
+				type: "item"
+				item: {
+					id: "create:factory_gauge"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 9.375d
+			y: 3.08d
+			id: "2C97B4C75C31AD7D"
+			shape: "diamond"
+			size: 1.28d
+			icon: {
+				id: "create:factory_gauge"
+			}
+			optional: true
+			dependencies: ["414C78204698F9E3"]
+			tasks: [{
+				id: "4C6475FC3A3B51CB"
+				type: "advancement"
+				advancement: "create:factory_gauge"
+				criterion: ""
+			}]
+			rewards: [{
+				id: "7FC1FBF8763D07E7"
+				type: "item"
+				item: {
+					id: "minecraft:flower_pot"
+					count: 1
+				}
+				count: 2
+			}]
+		}
+	]
+}

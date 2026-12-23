@@ -1,0 +1,67 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales: [en_us, ko_kr]
+
+chapter:
+  key: twilight_expedition
+  filename: twilight_expedition
+  group: "2000000000000002"
+  order_index: 0
+  icon:
+    id: twilightforest:magic_map
+  default_quest_shape: circle
+  title:
+    en_us: Twilight Expedition
+    ko_kr: 황혼의 숲 원정
+  quests:
+    - key: enter_twilight
+      position: [0.0, 0.0]
+      shape: octagon
+      size: 1.5
+      icon:
+        id: twilightforest:magic_map
+      title:
+        en_us: Through the Portal
+        ko_kr: 차원문 너머로
+      description:
+        en_us:
+          - Enter the Twilight Forest and establish a field camp.
+        ko_kr:
+          - 황혼의 숲에 진입하고 원정 거점을 마련하세요.
+      tasks:
+        - key: enter
+          type: advancement
+          fields:
+            advancement: twilightforest:root
+      rewards: []
+
+    - key: defeat_naga
+      position: [3.0, 0.0]
+      shape: circle
+      icon:
+        id: twilightforest:naga_trophy
+      title:
+        en_us: The Naga's Boundary
+        ko_kr: 나가의 결계
+      description:
+        en_us:
+          - Defeat the Naga and bring back its trophy.
+        ko_kr:
+          - 나가를 쓰러뜨리고 트로피를 가져오세요.
+      dependencies:
+        - quest: enter_twilight
+          control_points:
+            - [1.0, 0.0]
+            - [2.0, 0.0]
+      tasks:
+        - key: trophy
+          type: item
+          fields:
+            item:
+              id: twilightforest:naga_trophy
+              count: 1
+      rewards:
+        - key: experience
+          type: xp
+          fields:
+            xp: 100

@@ -1,0 +1,5 @@
+{
+  "item.create.electron_tube": "전자관",
+  "create.item_attributes.color": "염색 색상: %1$s",
+  "create.item_attributes.color.inverted": "제외할 염색 색상: %1$s"
+}

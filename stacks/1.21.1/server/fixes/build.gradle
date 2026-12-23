@@ -1,0 +1,22 @@
+plugins {
+    id 'net.neoforged.moddev' version '2.0.144'
+}
+
+group = 'io.github.nbsp1221'
+version = '1.0.0'
+
+java.toolchain.languageVersion = JavaLanguageVersion.of(21)
+
+neoForge {
+    enable {
+        version = '21.1.268'
+        disableRecompilation = true
+    }
+}
+
+processResources {
+    inputs.property 'version', project.version
+    filesMatching('META-INF/neoforge.mods.toml') {
+        expand version: project.version
+    }
+}

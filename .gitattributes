@@ -1,0 +1,4 @@
+# packwiz verifies file bytes. Keep checkouts identical on every platform.
+* text=auto eol=lf
+*.zip binary
+*.dat binary

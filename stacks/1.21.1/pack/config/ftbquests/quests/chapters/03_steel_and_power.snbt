@@ -1,0 +1,913 @@
+{
+	id: "4DA4B9EFCB5B463B"
+	group: "2000000000000001"
+	order_index: 3
+	filename: "03_steel_and_power"
+	icon: {
+		id: "immersiveengineering:component_steel"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -3.0d
+			y: -4.5d
+			id: "78125FDC9541509F"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "immersiveengineering:blastbrick"
+			}
+			dependencies: ["223AD54B5DCD7A88"]
+			tasks: [
+				{
+					id: "1E77D2D6F3EC19CE"
+					type: "advancement"
+					advancement: "immersiveengineering:main/mb_blastfurnace"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "7E5D6A5F13CDE01B"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersiveengineering:blast_furnace"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -3.0d
+			id: "6FE59791FF428B2B"
+			shape: "square"
+			size: 1.65d
+			icon: {
+				id: "alltheores:steel_ingot"
+			}
+			dependencies: ["78125FDC9541509F"]
+			tasks: [
+				{
+					id: "519D428CFE966D71"
+					type: "item"
+					item: {
+						id: "alltheores:steel_ingot"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "0F94430EAE3EF0D4"
+					type: "item"
+					item: {
+						id: "alltheores:steel_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "116D0AA59305BAB1"
+					type: "item"
+					item: {
+						id: "mekanism:metallurgic_infuser"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [{
+				id: "4D672C012D537448"
+				type: "item"
+				item: {
+					id: "minecraft:cooked_porkchop"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: -6.0d
+			y: -4.5d
+			id: "052A48487567F8ED"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "immersiveengineering:coal_coke"
+			}
+			optional: true
+			dependencies: ["223AD54B5DCD7A88"]
+			tasks: [{
+				id: "5A216887125DD27C"
+				type: "item"
+				item: {
+					id: "immersiveengineering:coal_coke"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.5d
+			y: -3.0d
+			id: "09FF38F2AA7A5641"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:treated_wood_horizontal"
+			}
+			optional: true
+			dependencies: ["052A48487567F8ED"]
+			tasks: [{
+				id: "7BB67964F11C5521"
+				type: "item"
+				item: {
+					id: "immersiveengineering:treated_wood_horizontal"
+					count: 1
+				}
+				count: 8L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.52d
+			y: -3.64d
+			id: "3A55FE106D221046"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:slag"
+			}
+			optional: true
+			dependencies: ["6FE59791FF428B2B"]
+			tasks: [{
+				id: "09592257F3DCB91C"
+				type: "item"
+				item: {
+					id: "immersiveengineering:slag"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.48d
+			y: -3.64d
+			id: "650B73CDB4B7F03F"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "productivemetalworks:ingot_cast"
+			}
+			optional: true
+			dependencies: ["6FE59791FF428B2B"]
+			tasks: [{
+				id: "294376A9B31875CA"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -1.15d
+			id: "49C5BB5184E15FA4"
+			shape: "square"
+			size: 1.35d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: ["6FE59791FF428B2B"]
+			tasks: [
+				{
+					id: "2688AE9B654AD13F"
+					type: "item"
+					item: {
+						id: "alltheores:steel_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "69762F591EE00171"
+					type: "item"
+					item: {
+						id: "immersiveengineering:component_steel"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "735109550084E1BE"
+					type: "item"
+					item: {
+						id: "ad_astra:rocket_fin"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6588CC4F803C432B"
+					type: "item"
+					item: {
+						id: "mekanism:steel_casing"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 0.48d
+			id: "62C00716E2134C02"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:component_steel"
+			}
+			dependencies: ["49C5BB5184E15FA4"]
+			tasks: [
+				{
+					id: "26B00BF95ED6027C"
+					type: "item"
+					item: {
+						id: "immersiveengineering:component_steel"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "53BBC4E03333FE1B"
+					type: "item"
+					item: {
+						id: "mekanism:steel_casing"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5B5FCAE17F18CA61"
+					type: "item"
+					item: {
+						id: "ad_astra:steel_engine"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.2d
+			y: 2.32d
+			id: "73BC44EABA29047D"
+			shape: "hexagon"
+			size: 1.7d
+			icon: {
+				id: "immersiveengineering:metal_press"
+			}
+			dependencies: ["48A76D4680857A60"]
+			tasks: [
+				{
+					id: "0C2D48E31CC48F49"
+					type: "advancement"
+					advancement: "immersiveengineering:multiblocks/mb_metalpress"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "0F656DE135E7E5F3"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersiveengineering:metal_press"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.32d
+			y: -2.03d
+			id: "50DE9E20547200E4"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:blastbrick_reinforced"
+			}
+			optional: true
+			dependencies: ["49C5BB5184E15FA4"]
+			tasks: [
+				{
+					id: "7AD5B7A13EBEF1B4"
+					type: "advancement"
+					advancement: "immersiveengineering:multiblocks/mb_improvedblastfurnace"
+					criterion: ""
+				}
+				{
+					id: "7B839A9E1D95E013"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 2.32d
+			id: "48A76D4680857A60"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:heavy_engineering"
+			}
+			dependencies: ["62C00716E2134C02"]
+			tasks: [
+				{
+					id: "33759569148794AB"
+					type: "item"
+					item: {
+						id: "immersiveengineering:heavy_engineering"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "630654EB928D875B"
+					type: "item"
+					item: {
+						id: "mekanism:metallurgic_infuser"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 4.6d
+			y: -5.6d
+			id: "7C0EA3857F67DABF"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "immersiveengineering:dynamo"
+			}
+			optional: true
+			tasks: [{
+				id: "15C67C5220189F38"
+				type: "item"
+				item: {
+					id: "immersiveengineering:dynamo"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.4d
+			y: -4.27d
+			id: "37C5ED9D285C3327"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:windmill"
+			}
+			optional: true
+			dependencies: ["7C0EA3857F67DABF"]
+			tasks: [{
+				id: "568D5DFFE063A716"
+				type: "item"
+				item: {
+					id: "immersiveengineering:windmill"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.6d
+			y: -4.27d
+			id: "7B4A890FAE138EEC"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:watermill"
+			}
+			optional: true
+			dependencies: ["7C0EA3857F67DABF"]
+			tasks: [{
+				id: "6303701AAD38E5E1"
+				type: "item"
+				item: {
+					id: "immersiveengineering:watermill"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.8d
+			y: -4.27d
+			id: "6BBAB7D74B12F2CF"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:thermoelectric_generator"
+			}
+			optional: true
+			tasks: [{
+				id: "6FEC1A61D0C98BE4"
+				type: "item"
+				item: {
+					id: "immersiveengineering:thermoelectric_generator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.6d
+			y: -1.8d
+			id: "096899AA35E29A95"
+			shape: "square"
+			size: 1.42d
+			icon: {
+				id: "immersiveengineering:connector_lv"
+			}
+			dependencies: [
+				"37C5ED9D285C3327"
+				"7B4A890FAE138EEC"
+				"6BBAB7D74B12F2CF"
+			]
+			dependency_requirement: "one_completed"
+			tasks: [
+				{
+					id: "08B5D1D84B174AE3"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_lv"
+						count: 1
+					}
+					count: 2L
+				}
+				{
+					id: "6CB6EF005B57D2C3"
+					type: "item"
+					item: {
+						id: "immersiveengineering:wirecoil_copper"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "7A1D02DA72109CDF"
+					type: "item"
+					item: {
+						id: "immersiveengineering:connector_lv_relay"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 2.32d
+			id: "38D11241ABEF85D0"
+			shape: "hexagon"
+			size: 1.75d
+			icon: {
+				id: "alltheores:steel_plate"
+			}
+			dependencies: [
+				"096899AA35E29A95"
+				"73BC44EABA29047D"
+				"1C28F3CC4D65517E"
+			]
+			tasks: [
+				{
+					id: "6AE5B21E3AF7396E"
+					type: "item"
+					item: {
+						id: "alltheores:steel_plate"
+						count: 1
+					}
+					count: 4L
+					optional_task: true
+				}
+				{
+					id: "07FFCF72522873E8"
+					type: "item"
+					item: {
+						id: "ad_astra:rocket_fin"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [{
+				id: "15B664EE28580A10"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: 5.15d
+			y: 2.32d
+			id: "2C70F85BF16018A6"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:redstone_acid_bucket"
+			}
+			tasks: [
+				{
+					id: "1C80741DB1617B3C"
+					type: "item"
+					item: {
+						id: "immersiveengineering:redstone_acid_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "68A6545D919E2BAC"
+					type: "item"
+					item: {
+						id: "immersiveengineering:capacitor_lv"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "27924D01259DFB56"
+					type: "item"
+					item: {
+						id: "mekanism:metallurgic_infuser"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.15d
+			y: 4.5d
+			id: "041729D691B49CFF"
+			shape: "hexagon"
+			size: 1.5d
+			icon: {
+				id: "immersiveengineering:capacitor_lv"
+			}
+			dependencies: [
+				"2C70F85BF16018A6"
+				"38D11241ABEF85D0"
+			]
+			tasks: [
+				{
+					id: "69C1A4EAF29ABBEE"
+					type: "item"
+					item: {
+						id: "immersiveengineering:capacitor_lv"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6A6F46612955288A"
+					type: "item"
+					item: {
+						id: "mekanism:metallurgic_infuser"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.06d
+			y: -2.03d
+			id: "23020D6B5DFA4982"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:blastfurnace_preheater"
+			}
+			optional: true
+			dependencies: [
+				"096899AA35E29A95"
+				"50DE9E20547200E4"
+			]
+			tasks: [
+				{
+					id: "55219BD2E41FEA1A"
+					type: "item"
+					item: {
+						id: "immersiveengineering:blastfurnace_preheater"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "774519A8E811C490"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: -3.0d
+			id: "4CFA2D0DEC025252"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:dust_coke"
+			}
+			optional: true
+			dependencies: ["052A48487567F8ED"]
+			tasks: [{
+				id: "2D0CCA1FE7030E84"
+				type: "item"
+				item: {
+					id: "immersiveengineering:dust_coke"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: -1.5d
+			id: "6B94678FFC032E78"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:dust_hop_graphite"
+			}
+			optional: true
+			dependencies: ["4CFA2D0DEC025252"]
+			tasks: [{
+				id: "70021281C3A252C3"
+				type: "item"
+				item: {
+					id: "immersiveengineering:dust_hop_graphite"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: 0.77d
+			id: "5610D3081C8198D8"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:graphite_electrode"
+			}
+			optional: true
+			dependencies: ["6B94678FFC032E78"]
+			tasks: [{
+				id: "0472DC5591D0DF8A"
+				type: "item"
+				item: {
+					id: "immersiveengineering:graphite_electrode"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.48d
+			y: 2.32d
+			id: "2BD9BA6DE0FBBCC0"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:arc_furnace"
+			}
+			optional: true
+			dependencies: ["48A76D4680857A60"]
+			tasks: [
+				{
+					id: "031049B3DC2AD11D"
+					type: "advancement"
+					advancement: "immersiveengineering:multiblocks/mb_arcfurnace"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "340DC0F4185C7BBA"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersiveengineering:arc_furnace"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: 2.32d
+			id: "0788AE7606C6473F"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "alltheores:osmium_ingot"
+			}
+			optional: true
+			dependencies: [
+				"5610D3081C8198D8"
+				"2BD9BA6DE0FBBCC0"
+			]
+			tasks: [
+				{
+					id: "4D71ABAE77BED6FB"
+					type: "item"
+					item: {
+						id: "alltheores:osmium_ingot"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "72B131E5ABBA640F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 4.5d
+			id: "0F90B7BBE7593696"
+			shape: "hexagon"
+			size: 1.85d
+			icon: {
+				id: "ad_astra:rocket_fin"
+			}
+			dependencies: ["38D11241ABEF85D0"]
+			tasks: [{
+				id: "39B0414196C47F06"
+				type: "item"
+				item: {
+					id: "ad_astra:rocket_fin"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -6.65d
+			id: "223AD54B5DCD7A88"
+			shape: "hexagon"
+			size: 1.8d
+			icon: {
+				id: "immersiveengineering:hammer"
+			}
+			tasks: [{
+				id: "51A309E9AE7F88B2"
+				type: "item"
+				item: {
+					id: "immersiveengineering:hammer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.33d
+			y: 0.1d
+			id: "3297710CAE407D11"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:workbench"
+			}
+			optional: true
+			tasks: [{
+				id: "5FE0267A42D71986"
+				type: "item"
+				item: {
+					id: "immersiveengineering:workbench"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.98d
+			y: 0.1d
+			id: "2B66BBB874C12EAF"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:blueprint"
+				components: {
+					"immersiveengineering:blueprint": "molds"
+				}
+			}
+			optional: true
+			dependencies: ["3297710CAE407D11"]
+			tasks: [{
+				id: "383A108847BF7324"
+				type: "item"
+				item: {
+					id: "immersiveengineering:blueprint"
+					count: 1
+					components: {
+						"immersiveengineering:blueprint": "molds"
+					}
+				}
+				count: 1L
+				match_components: "strict"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.33d
+			y: 0.1d
+			id: "1C28F3CC4D65517E"
+			shape: "square"
+			size: 1.2d
+			icon: {
+				id: "immersiveengineering:mold_plate"
+			}
+			dependencies: ["49C5BB5184E15FA4"]
+			tasks: [
+				{
+					id: "165D00385CCBC0CC"
+					type: "item"
+					item: {
+						id: "immersiveengineering:mold_plate"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7238DDD9DEEFAB94"
+					type: "item"
+					item: {
+						id: "ad_astra:rocket_fin"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [{
+		id: "6484A3B57F27C818"
+		linked_quest: "001583FFFBCFBD45"
+		x: 6.7d
+		y: 4.5d
+		shape: "circle"
+		size: 1.0d
+	}]
+}

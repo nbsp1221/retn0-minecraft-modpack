@@ -1,0 +1,4 @@
+interface:
+  display_name: "Query Modpack Facts"
+  short_description: "Query installed pack facts without guessing"
+  default_prompt: "Use $query-modpack-facts to establish the exact installed-pack evidence needed for this decision."

@@ -1,0 +1,38 @@
+{
+  "general": {
+    "doLegacyLightCompats": {
+      "value": false
+    }
+  },
+  "fuel": {
+    "fuels": {
+      "diesel": {
+        "creosote": 0.7,
+        "diesel": 1.0,
+        "lava": 1.0,
+        "oil": 0.5,
+        "biodiesel": 0.8
+      },
+      "furnace": {
+        "lava": 1.0
+      },
+      "jet": {
+        "kerosene": 1.0
+      },
+      "brewing_stand": {
+        "lava": 1.0
+      },
+      "avgas": {
+        "gasoline": 1.0
+      },
+      "electricity": {
+        "lava": 1.0
+      },
+      "gasoline": {
+        "lava": 1.0,
+        "gasoline": 1.0,
+        "ethanol": 0.85
+      }
+    }
+  }
+}

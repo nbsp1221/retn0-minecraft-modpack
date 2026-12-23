@@ -1,0 +1,13 @@
+name = "Iceberg [Neo/Forge]"
+filename = "Iceberg-1.21.1-neoforge-1.3.3.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "684ec83e3b13191d0b759d62135ade3e4deea99b"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10170717
+project-id = 520110

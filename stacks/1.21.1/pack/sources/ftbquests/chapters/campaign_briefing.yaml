@@ -1,0 +1,588 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: campaign_briefing
+  filename: 00_campaign_briefing
+  group: '2000000000000001'
+  order_index: 0
+  icon:
+    id: minecraft:compass
+  title:
+    ko_kr: 지구에서 달까지
+    en_us: Earth to the Moon
+  description:
+    ko_kr: 주조장에서 시작해 조립동으로 모이는 세 주문을 따라가세요. 제철소에서 날개를, 인쇄실과 원자로에서 기수를, 화학 공장에서 엔진을 맡습니다.
+    en_us: Start at the foundry and follow three orders to final assembly. The steelworks supplies fins, the print shop and reactor supply the nose cone, and the chemical plant supplies the engine.
+  default_quest_shape: square
+  quests:
+  - key: workbench
+    title:
+      ko_kr: 지구의 첫 작업대
+      en_us: Our First Workbench
+    description:
+      ko_kr:
+      - 달에 발자국을 남기려면 지구에 공장부터 지어야죠. 첫 주문은 선풍기 프로펠러에 쓸 철판 네 장입니다. 안타깝게도 이곳 화로는 철을 녹이지 못합니다.
+      - ''
+      - 주조장에서는 구리와 내화 점토를 준비합니다. 다른 한 사람은 그동안 켈프와 안산암을 모아 합금을 만들 수 있어요.
+      - ''
+      - 과제에 마우스를 올려 보세요. 모두 ‘선택 과제’라면 하나면 됩니다. 중간재가 바로 쓰였다면 목록에 있는 다음 제품을 가방에 넣어 보세요. 확인란은 직접 보고 체크하세요.
+      - ''
+      - 지도에서 주문을 맡으면 해당 공장에서 낸 실적이 이곳에도 표시됩니다. 공장부터 지었다면 나중에 주문을 받아도 돼요.
+      en_us:
+      - To leave footprints on the Moon, we’ll need a factory on Earth. Our first order is four iron sheets for a fan propeller. One small hitch. Our furnace won’t smelt iron.
+      - ''
+      - Gather copper and fire clay for the foundry. A friend can start on kelp and andesite for alloy in the meantime.
+      - ''
+      - Hover over the tasks. If all are optional, any one counts. If the line used up a part, keep a listed product in your inventory until it registers. Tick boxes after checking the line yourself.
+      - ''
+      - Accept an order here to see its delivery on the map. Already built the factory? Pick up the order when you get back.
+    icon:
+      id: minecraft:crafting_table
+    position:
+    - -8.75
+    - -2
+    shape: hexagon
+    size: 2
+    dependencies: []
+    tasks:
+    - key: product
+      type: item
+      fields:
+        item:
+          id: minecraft:crafting_table
+          count: 1
+        count: 1
+    rewards: []
+  - key: foundry_order
+    position:
+    - -6.5
+    - -2
+    title:
+      ko_kr: 첫 주문은 철
+      en_us: A First Pour
+    icon:
+      id: productivemetalworks:black_foundry_controller
+    description:
+      ko_kr:
+      - 화로에서 구리를 굽고 내화 점토로 제련소를 세우세요. 첫 철괴가 굳으면 주조장 주문이 끝납니다.
+      en_us:
+      - Smelt copper in a furnace and build a foundry from fire clay. Deliver the first solid ingot from the casting table.
+    dependencies:
+    - quest: workbench
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: foundry_delivery
+    position:
+    - -4.75
+    - -2
+    title:
+      ko_kr: 주조장의 첫 철괴
+      en_us: The First Iron Ingot
+    icon:
+      id: minecraft:iron_ingot
+    description:
+      ko_kr:
+      - 첫 철괴가 굳었습니다. 이제 두 군데서 철을 찾네요. 선광장에 판 네 장을 먼저 보낼까요, 고로에 주괴부터 넣을까요?
+      en_us:
+      - The first ingot has set and two orders are already waiting. Send four sheets to the wash line or feed ingots to the blast furnace?
+    dependencies:
+    - quest: foundry_order
+    - quest: manual_metallurgy.cast_create_entry_iron
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: minecraft:iron_ingot
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: wash_order
+    position:
+    - -4.75
+    - -0.48
+    title:
+      ko_kr: 두 번째 철은 맷돌로
+      en_us: Iron by the Mill
+    icon:
+      id: create:encased_fan
+    description:
+      ko_kr:
+      - 철판 네 장으로 선풍기를 만드세요. 이제 주조장에 보낼 철을 원석 상자에서부터 자동으로 씻어 봅시다.
+      en_us:
+      - Turn four sheets into a fan. Wash another batch for the foundry straight from a crate of ore.
+    dependencies:
+    - quest: foundry_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 0.9
+    optional: true
+  - key: wash_delivery
+    position:
+    - -4.75
+    - 0.84
+    title:
+      ko_kr: 주조장으로 돌아온 철
+      en_us: Back to the Foundry
+    icon:
+      id: minecraft:iron_ingot
+    description:
+      ko_kr:
+      - 주조장의 원료가 하나 늘었습니다. 원석이 쌓이면 맷돌에, 모래가 쌓이면 같은 세척장에 보내세요. 점토는 합금 공방에서 씁니다.
+      en_us:
+      - The foundry has another feedstock. Mill your ore, then try sand in the same washer. The alloy workshop needs the clay.
+    dependencies:
+    - quest: wash_order
+    - quest: create_ore_beneficiation.return_to_foundry
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: minecraft:iron_ingot
+    rewards: []
+    shape: hexagon
+    size: 1.14
+    optional: true
+    fields:
+      progression_mode: linear
+  - key: steel_order
+    position:
+    - -3
+    - -2
+    title:
+      ko_kr: 망치 대신 전기
+      en_us: Power for the Press
+    icon:
+      id: immersiveengineering:blastbrick
+    description:
+      ko_kr:
+      - 고로에 철과 숯을 넣으세요. 첫 강철판은 손으로 펴고, 다음 네 장은 금속 압축기에 맡깁시다.
+      en_us:
+      - Charge the blast furnace with iron and charcoal. Hammer the first plates and leave the next four to the press.
+    dependencies:
+    - quest: foundry_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: steel_delivery
+    position:
+    - -1.25
+    - -2
+    title:
+      ko_kr: 날개를 만들 준비
+      en_us: Ready to Press Fins
+    icon:
+      id: alltheores:steel_plate
+    description:
+      ko_kr:
+      - 금속 압축기에 판 금형을 그대로 두세요. 주괴를 넣으면 판이, 강철판 네 장을 한꺼번에 넣으면 로켓 날개가 나옵니다.
+      en_us:
+      - Leave the plate mold in the press. Ingots go in for plates. Feed four steel plates together for a rocket fin.
+    dependencies:
+    - quest: steel_order
+    - quest: steel_and_power.grid_load
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: alltheores:steel_plate
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: print_order
+    position:
+    - -1.25
+    - 0
+    title:
+      ko_kr: 인쇄실 가동
+      en_us: Start the Inscriber
+    icon:
+      id: ae2:inscriber
+    description:
+      ko_kr:
+      - 전자관으로 회로 인쇄기를 만들고 운석에서 프레스를 구하세요. 계산 프로세서 두 개가 케이싱 하나에 들어갑니다.
+      en_us:
+      - Build an inscriber with electron tubes and recover presses from a meteorite. One casing takes two calculation processors.
+    dependencies:
+    - quest: steel_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: print_delivery
+    position:
+    - -1.25
+    - 2
+    title:
+      ko_kr: 기계의 공통 부품
+      en_us: A Machine Casing
+    icon:
+      id: mekanism:steel_casing
+    description:
+      ko_kr:
+      - 첫 케이싱을 어디에 쓸까요? 한쪽은 농축기로 우라늄을 처리하고, 다른 쪽은 분쇄기로 바이오 연료를 만듭니다.
+      en_us:
+      - Where will the first casing go? The enrichment chamber processes uranium, while the crusher starts a supply of bio fuel.
+    dependencies:
+    - quest: print_order
+    - quest: digital_chemistry.machine_platform
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: mekanism:steel_casing
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: sheet_order
+    position:
+    - 0.5
+    - 2
+    title:
+      ko_kr: 엔진용 플라스틱
+      en_us: Plastic for the Engine
+    icon:
+      id: mekanism:pressurized_reaction_chamber
+    description:
+      ko_kr:
+      - 기질과 액화한 에텐을 다시 합쳐 HDPE를 만드세요. 시트 한 장과 궁극 제어 회로 두 개가 강철 엔진에 들어갑니다.
+      en_us:
+      - Reunite substrate and liquid ethene to make HDPE. One sheet and two ultimate control circuits go into the steel engine.
+    dependencies:
+    - quest: print_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: sheet_delivery
+    position:
+    - 2.25
+    - 2
+    title:
+      ko_kr: 강철 엔진 완성
+      en_us: One Steel Engine
+    icon:
+      id: ad_astra:steel_engine
+    description:
+      ko_kr:
+      - 시트와 궁극 제어 회로를 쓰던 주문이 끝났습니다. 조립동에는 엔진을, 발사대에는 연료를 보내세요.
+      en_us:
+      - The order for HDPE and ultimate control circuits is filled. Send the engine to assembly and the fuel to the launch pad.
+    dependencies:
+    - quest: sheet_order
+    - quest: space_expedition.engine
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: ad_astra:steel_engine
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: atom_order
+    position:
+    - 0.5
+    - 0
+    title:
+      ko_kr: 기수의 전원
+      en_us: Power for the Nose Cone
+    icon:
+      id: mekanismgenerators:fission_reactor_casing
+    description:
+      ko_kr:
+      - 원자로에서 나온 핵폐기물로 플루토늄 알갱이를 만드세요. 인쇄실에서 만든 공학 프로세서와 함께 납판과 강철판으로 감싸면 기수가 됩니다.
+      en_us:
+      - Process reactor waste into a plutonium pellet. Enclose it and an engineering processor from the print shop in lead and steel plates to make the nose cone.
+    dependencies:
+    - quest: print_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: atom_delivery
+    position:
+    - 2.25
+    - 0
+    title:
+      ko_kr: 전원을 품은 기수
+      en_us: Power in the Nose Cone
+    icon:
+      id: ad_astra:rocket_nose_cone
+    description:
+      ko_kr:
+      - 공학 프로세서와 플루토늄 알갱이가 기수 안에 들어갔습니다. 이제 원자로를 쉬게 해도 이 로켓에 쓸 전원은 확보됐어요.
+      en_us:
+      - The engineering processor and plutonium pellet are sealed in the nose cone. This rocket has its onboard power supply, even if you shut the reactor down.
+    dependencies:
+    - quest: atom_order
+    - quest: space_expedition.mission_nose
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: ad_astra:rocket_nose_cone
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: ship_order
+    position:
+    - 4.25
+    - 0
+    title:
+      ko_kr: 발사장 최종 조립
+      en_us: Final Assembly
+    icon:
+      id: ad_astra:nasa_workbench
+    description:
+      ko_kr:
+      - 기수와 엔진, 강철 동체와 탱크 두 개, 날개 네 장을 NASA 제작대에 모으세요.
+      en_us:
+      - Bring the nose cone, engine, hull, two tanks and four fins to the NASA workbench.
+    dependencies:
+    - quest: fin_delivery
+    - quest: atom_delivery
+    - quest: sheet_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: ship_delivery
+    position:
+    - 6
+    - 0
+    title:
+      ko_kr: 첫 로켓 완성
+      en_us: The First Rocket
+    icon:
+      id: ad_astra:tier_1_rocket
+    description:
+      ko_kr:
+      - 발사대 위에 로켓을 올리세요. 달에서 돌아올 연료와 여분의 발사대도 챙겼나요?
+      en_us:
+      - Set the rocket on its pad. Did you pack enough fuel to come back, and a second pad for the Moon?
+    dependencies:
+    - quest: ship_order
+    - quest: space_expedition.rocket
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: ad_astra:tier_1_rocket
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: fin_order
+    position:
+    - 0.5
+    - -2
+    title:
+      ko_kr: 압축기의 두 번째 주문
+      en_us: Another Press Order
+    icon:
+      id: alltheores:steel_plate
+    description:
+      ko_kr:
+      - 압축기에 강철판 네 장을 한꺼번에 넣으면 날개 한 장이 나옵니다. 조립동에 보낼 네 장까지 같은 금형으로 찍으세요.
+      en_us:
+      - A stack of four steel plates makes one fin in the press. Run four such batches with the same mold for final assembly.
+    dependencies:
+    - quest: steel_delivery
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 이 주문을 맡는다
+        en_us: Take this order
+    rewards: []
+    shape: square
+    size: 1
+    optional: false
+  - key: fin_delivery
+    position:
+    - 2.25
+    - -2
+    title:
+      ko_kr: 한 대분의 날개
+      en_us: A Set of Fins
+    icon:
+      id: ad_astra:rocket_fin
+    description:
+      ko_kr:
+      - 네 장이면 한 대분입니다. 다음 날개 주문이 올 때까지 압축기에는 판 금형을 그대로 두세요.
+      en_us:
+      - Four fins make a set. Leave the plate mold in place for the next order.
+    dependencies:
+    - quest: fin_order
+    - quest: space_expedition.airframe
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 공장 실적 반영
+        en_us: Workshop delivery recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: ad_astra:rocket_fin
+    rewards: []
+    shape: hexagon
+    size: 1.35
+    optional: false
+    fields:
+      progression_mode: linear
+  - key: lunar_arrival
+    position:
+    - 8.25
+    - 0
+    title:
+      ko_kr: 달에 닿은 공장
+      en_us: Foundry to Moon
+    icon:
+      id: ad_astra:moon_stone
+    description:
+      ko_kr:
+      - 첫 철판으로 선풍기를 만들던 공장에서 달까지 왔습니다. 오늘은 공장 불을 끄고 지구를 올려다볼까요?
+      en_us:
+      - The workshop that once made sheets for a fan has taken us to the Moon. Time to switch off the factory lights and look up at Earth.
+    dependencies:
+    - quest: ship_delivery
+    - quest: space_expedition.moon
+    tasks:
+    - type: stat
+      key: record
+      title:
+        ko_kr: 달 진입 기록
+        en_us: Lunar arrival recorded
+      fields:
+        stat: minecraft:play_time
+        value: 1
+        disable_toast: true
+        icon: ad_astra:moon_stone
+    rewards: []
+    shape: circle
+    size: 2
+    optional: false
+    fields:
+      progression_mode: linear
+  quest_links: []
+  images: []
+  fields:
+    autofocus_id: 53BF80F2A9472AD7
+external_quests:
+  manual_metallurgy.cast_create_entry_iron: 433DDC33D2847B02
+  create_ore_beneficiation.return_to_foundry: 1AC2B83D2D3E484B
+  steel_and_power.grid_load: 38D11241ABEF85D0
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  space_expedition.rocket: 6947B8DF8105A2F5
+  space_expedition.moon: 7DF765F0C98B1651
+  space_expedition.airframe: 7FBA8E33D209DBC0
+  space_expedition.mission_nose: 3574A03BBE7A1199
+  space_expedition.engine: 6C1A76473E0C541F

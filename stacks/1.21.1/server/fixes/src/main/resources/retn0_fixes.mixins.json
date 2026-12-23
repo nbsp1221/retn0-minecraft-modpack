@@ -1,0 +1,7 @@
+{
+  "required": true,
+  "minVersion": "0.8",
+  "package": "io.github.nbsp1221.retn0fixes",
+  "compatibilityLevel": "JAVA_21",
+  "mixins": ["ReservoirBiomeMixin"]
+}

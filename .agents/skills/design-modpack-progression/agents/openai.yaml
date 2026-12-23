@@ -1,0 +1,4 @@
+interface:
+  display_name: "Design Modpack Progression"
+  short_description: "Design evidence-backed industrial progression"
+  default_prompt: "Use $design-modpack-progression to design or audit progression that fulfills the campaign goals for the installed stack."

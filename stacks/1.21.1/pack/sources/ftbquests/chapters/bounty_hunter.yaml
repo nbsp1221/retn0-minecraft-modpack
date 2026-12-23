@@ -1,0 +1,1499 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- en_us
+- ko_kr
+chapter:
+  key: bounty_hunter
+  id: 469F9E96108E04E0
+  filename: 10_bounty_hunter
+  group: '2000000000000002'
+  order_index: 2
+  icon:
+    id: minecraft:zombie_head
+  title:
+    en_us: Bounty Hunter
+    ko_kr: 현상금 사냥꾼
+  default_quest_shape: circle
+  default_hide_dependency_lines: false
+  fields:
+    progression_mode: flexible
+  quests:
+  - key: briefing
+    id: 0D2B517A19E5A20E
+    position:
+    - 0.0
+    - 0.0
+    title:
+      en_us: Bounty Hunter
+      ko_kr: 현상금 사냥꾼
+    subtitle:
+      en_us: Killing Things
+      ko_kr: 무언가를 죽이는 것
+    description:
+      en_us:
+      - Hunt common enemies through the ladders above, or choose a boss below.
+      ko_kr:
+      - 위쪽에서는 일반 몬스터를 단계별로 사냥하고, 아래쪽에서는 원하는 보스에 도전하세요.
+    shape: octagon
+    size: 2.0
+    icon:
+      id: minecraft:zombie_head
+    tasks:
+    - key: first_kill
+      id: 5B9F00E056CA5A15
+      type: advancement
+      fields:
+        advancement: minecraft:adventure/kill_a_mob
+        criterion: ''
+  - key: zombie_10
+    id: 6355682A8F0A707D
+    position:
+    - -7.0
+    - -2.0
+    title:
+      en_us: Zombies
+      ko_kr: 좀비
+    tasks:
+    - key: kills
+      id: 463D3167FB9606D8
+      type: kill
+      fields:
+        entity: minecraft:zombie
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:rotten_flesh
+          count: 1
+        count: 4
+      id: 4E81298C4BA583F6
+    - key: experience
+      id: 4D26866545ACDB17
+      type: xp
+      fields:
+        xp: 10
+  - key: zombie_50
+    id: 5544999706D44C2D
+    position:
+    - -7.0
+    - -3.5
+    title:
+      en_us: Zombies
+      ko_kr: 좀비
+    tasks:
+    - key: kills
+      id: 583EE38B73F9DF63
+      type: kill
+      fields:
+        entity: minecraft:zombie
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:rotten_flesh
+          count: 1
+        count: 8
+      id: 33796653D8D7493E
+    - key: experience
+      id: 4CDCAEB6C0188679
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: zombie_10
+  - key: zombie_100
+    id: 76F2724EDC726FE3
+    position:
+    - -7.0
+    - -5.0
+    title:
+      en_us: Zombies
+      ko_kr: 좀비
+    tasks:
+    - key: kills
+      id: 17F198AC90DB2432
+      type: kill
+      fields:
+        entity: minecraft:zombie
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:rotten_flesh
+          count: 1
+        count: 16
+      id: 77E035A38F0EB8F1
+    - key: experience
+      id: 6A3BAD5DE3B59BEE
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: zombie_50
+  - key: zombie_500
+    id: 2CD516F4E70F3780
+    position:
+    - -7.0
+    - -6.75
+    title:
+      en_us: Zombies
+      ko_kr: 좀비
+    tasks:
+    - key: kills
+      id: 5E35097D6D4A8420
+      type: kill
+      fields:
+        entity: minecraft:zombie
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:rotten_flesh
+          count: 1
+        count: 32
+      id: 4850A4896142B868
+    - key: experience
+      id: 77120068F361D51A
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: zombie_100
+  - key: skeleton_10
+    id: 239A3006E0D36D12
+    position:
+    - -5.0
+    - -2.0
+    title:
+      en_us: Skeletons
+      ko_kr: 스켈레톤
+    tasks:
+    - key: kills
+      id: 37049475FD8222B1
+      type: kill
+      fields:
+        entity: minecraft:skeleton
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:bone
+          count: 1
+        count: 4
+      id: 5D1F56B6F22FB5A9
+    - key: experience
+      id: 1EAB7D5BB3D1F4F3
+      type: xp
+      fields:
+        xp: 10
+  - key: skeleton_50
+    id: 26188E7D5A506040
+    position:
+    - -5.0
+    - -3.5
+    title:
+      en_us: Skeletons
+      ko_kr: 스켈레톤
+    tasks:
+    - key: kills
+      id: 26FCC612915F0D57
+      type: kill
+      fields:
+        entity: minecraft:skeleton
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:bone
+          count: 1
+        count: 8
+      id: 546ED2F97162FCAB
+    - key: experience
+      id: 781065F10179EBFA
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: skeleton_10
+  - key: skeleton_100
+    id: 21A2610D156DC31D
+    position:
+    - -5.0
+    - -5.0
+    title:
+      en_us: Skeletons
+      ko_kr: 스켈레톤
+    tasks:
+    - key: kills
+      id: 570235B502A652E5
+      type: kill
+      fields:
+        entity: minecraft:skeleton
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:bone
+          count: 1
+        count: 16
+      id: 506FE83D75D2CB18
+    - key: experience
+      id: 4BD73681B43FE4DF
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: skeleton_50
+  - key: skeleton_500
+    id: 475881619AF8BC7D
+    position:
+    - -5.0
+    - -6.75
+    title:
+      en_us: Skeletons
+      ko_kr: 스켈레톤
+    tasks:
+    - key: kills
+      id: 6CAB4C03E68C0545
+      type: kill
+      fields:
+        entity: minecraft:skeleton
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:bone
+          count: 1
+        count: 32
+      id: 1DC4EA4DF67007D6
+    - key: experience
+      id: 7D32512C2A4052E1
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: skeleton_100
+  - key: creeper_10
+    id: 1CEFC0434B1C836D
+    position:
+    - -3.0
+    - -2.0
+    title:
+      en_us: Creepers
+      ko_kr: 크리퍼
+    tasks:
+    - key: kills
+      id: 18C0B4C79ADFEC63
+      type: kill
+      fields:
+        entity: minecraft:creeper
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:gunpowder
+          count: 1
+        count: 2
+      id: 650FDB28F2724189
+    - key: experience
+      id: 4830D107FFC2DD88
+      type: xp
+      fields:
+        xp: 10
+  - key: creeper_50
+    id: 2FC1F6AA45FA46DA
+    position:
+    - -3.0
+    - -3.5
+    title:
+      en_us: Creepers
+      ko_kr: 크리퍼
+    tasks:
+    - key: kills
+      id: 66CE272F35D17640
+      type: kill
+      fields:
+        entity: minecraft:creeper
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:gunpowder
+          count: 1
+        count: 4
+      id: 0E9954615DB6302C
+    - key: experience
+      id: 541837258060C1F1
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: creeper_10
+  - key: creeper_100
+    id: 1444D16B689394F9
+    position:
+    - -3.0
+    - -5.0
+    title:
+      en_us: Creepers
+      ko_kr: 크리퍼
+    tasks:
+    - key: kills
+      id: 27EE437532E5A566
+      type: kill
+      fields:
+        entity: minecraft:creeper
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:gunpowder
+          count: 1
+        count: 8
+      id: 587B1F841903CBD1
+    - key: experience
+      id: 6A1D1E35C8C8298B
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: creeper_50
+  - key: creeper_500
+    id: 2D713A2534A3ECDB
+    position:
+    - -3.0
+    - -6.75
+    title:
+      en_us: Creepers
+      ko_kr: 크리퍼
+    tasks:
+    - key: kills
+      id: 474C8A979625F6DC
+      type: kill
+      fields:
+        entity: minecraft:creeper
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:gunpowder
+          count: 1
+        count: 16
+      id: 48C935436CAE0AE2
+    - key: experience
+      id: 1093EDDD70A9B94E
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: creeper_100
+  - key: spider_10
+    id: 06A74093F0ADE066
+    position:
+    - -1.0
+    - -2.0
+    title:
+      en_us: Spiders
+      ko_kr: 거미
+    tasks:
+    - key: kills
+      id: 341B02489383E6FC
+      type: kill
+      fields:
+        entity: minecraft:spider
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:spider_eye
+          count: 1
+      id: 023E3683C8D849FC
+    - key: experience
+      id: 5F6EFD61A5FB17BF
+      type: xp
+      fields:
+        xp: 10
+  - key: spider_50
+    id: 27B3EF6FA21AE679
+    position:
+    - -1.0
+    - -3.5
+    title:
+      en_us: Spiders
+      ko_kr: 거미
+    tasks:
+    - key: kills
+      id: 244C7E3D55152C98
+      type: kill
+      fields:
+        entity: minecraft:spider
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:spider_eye
+          count: 1
+        count: 2
+      id: 7BF207E284127AE6
+    - key: experience
+      id: 58CDA742E5CB4B85
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: spider_10
+  - key: spider_100
+    id: 71DA61D8E10F8898
+    position:
+    - -1.0
+    - -5.0
+    title:
+      en_us: Spiders
+      ko_kr: 거미
+    tasks:
+    - key: kills
+      id: 5E63B8D932169B8E
+      type: kill
+      fields:
+        entity: minecraft:spider
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:spider_eye
+          count: 1
+        count: 4
+      id: 30CB00EF669C9E31
+    - key: experience
+      id: 54AF5BBA3408AB42
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: spider_50
+  - key: spider_500
+    id: 137A21015CF2905F
+    position:
+    - -1.0
+    - -6.75
+    title:
+      en_us: Spiders
+      ko_kr: 거미
+    tasks:
+    - key: kills
+      id: 2E6999A41616C951
+      type: kill
+      fields:
+        entity: minecraft:spider
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:spider_eye
+          count: 1
+        count: 8
+      id: 033513046560AD4F
+    - key: experience
+      id: 79C3ABD44E199B7F
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: spider_100
+  - key: witch_10
+    id: 4C6B8F1347BC4FA9
+    position:
+    - 1.0
+    - -2.0
+    title:
+      en_us: Witches
+      ko_kr: 마녀
+    tasks:
+    - key: kills
+      id: 29B7EC8418C11FF0
+      type: kill
+      fields:
+        entity: minecraft:witch
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:glass_bottle
+          count: 1
+        count: 2
+      id: 614549839AE7D934
+    - key: experience
+      id: 140743ABBA5E25E2
+      type: xp
+      fields:
+        xp: 10
+  - key: witch_50
+    id: 397458A79EE5CDA5
+    position:
+    - 1.0
+    - -3.5
+    title:
+      en_us: Witches
+      ko_kr: 마녀
+    tasks:
+    - key: kills
+      id: 7570F605FB11DD87
+      type: kill
+      fields:
+        entity: minecraft:witch
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:glass_bottle
+          count: 1
+        count: 4
+      id: 38FA976BB25EB70B
+    - key: experience
+      id: 66BDE9899090D381
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: witch_10
+  - key: witch_100
+    id: 66A5A4F5B1578061
+    position:
+    - 1.0
+    - -5.0
+    title:
+      en_us: Witches
+      ko_kr: 마녀
+    tasks:
+    - key: kills
+      id: 5D6B1D0FF5169979
+      type: kill
+      fields:
+        entity: minecraft:witch
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:glass_bottle
+          count: 1
+        count: 8
+    - key: experience
+      id: 530F47678F5F32E0
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: witch_50
+  - key: witch_500
+    id: 7D50B72FEB72668D
+    position:
+    - 1.0
+    - -6.75
+    title:
+      en_us: Witches
+      ko_kr: 마녀
+    tasks:
+    - key: kills
+      id: 3A5334B9EFD9B537
+      type: kill
+      fields:
+        entity: minecraft:witch
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:glass_bottle
+          count: 1
+        count: 16
+    - key: experience
+      id: 2B0C9480296DFB4E
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: witch_100
+  - key: blaze_10
+    id: 36634C3EBB49BFA5
+    position:
+    - 3.0
+    - -2.0
+    title:
+      en_us: Blazes
+      ko_kr: 블레이즈
+    tasks:
+    - key: kills
+      id: 7BAAB9B058DFB909
+      type: kill
+      fields:
+        entity: minecraft:blaze
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blaze_powder
+          count: 1
+      id: 2A8CF4BFD8A9658B
+    - key: experience
+      id: 2D6104B771BB7099
+      type: xp
+      fields:
+        xp: 10
+  - key: blaze_50
+    id: 764617DC9F431E95
+    position:
+    - 3.0
+    - -3.5
+    title:
+      en_us: Blazes
+      ko_kr: 블레이즈
+    tasks:
+    - key: kills
+      id: 298478D39B86730A
+      type: kill
+      fields:
+        entity: minecraft:blaze
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blaze_powder
+          count: 1
+        count: 2
+      id: 67070F8274D19FB5
+    - key: experience
+      id: 6D089682CD3832E4
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: blaze_10
+  - key: blaze_100
+    id: 18EA489AB0ADE3BA
+    position:
+    - 3.0
+    - -5.0
+    title:
+      en_us: Blazes
+      ko_kr: 블레이즈
+    tasks:
+    - key: kills
+      id: 4416515C8E75DAA4
+      type: kill
+      fields:
+        entity: minecraft:blaze
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blaze_powder
+          count: 1
+        count: 4
+      id: 756810931837E5DA
+    - key: experience
+      id: 19226131C71ACD14
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: blaze_50
+  - key: blaze_500
+    id: 7610D0DCF2D92800
+    position:
+    - 3.0
+    - -6.75
+    title:
+      en_us: Blazes
+      ko_kr: 블레이즈
+    tasks:
+    - key: kills
+      id: 52DD31CF306A53A0
+      type: kill
+      fields:
+        entity: minecraft:blaze
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:blaze_powder
+          count: 1
+        count: 8
+      id: 4CFE0B96290F3F29
+    - key: experience
+      id: 23E16652A4B5056A
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: blaze_100
+  - key: wither_skeleton_10
+    id: 5045A249B059ADF0
+    position:
+    - 5.0
+    - -2.0
+    title:
+      en_us: Wither Skeletons
+      ko_kr: 위더 스켈레톤
+    tasks:
+    - key: kills
+      id: 73D8F67F4FD58307
+      type: kill
+      fields:
+        entity: minecraft:wither_skeleton
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:coal
+          count: 1
+        count: 4
+      id: 6F51C2185F03011C
+    - key: experience
+      id: 3014D6BA0CAA81CF
+      type: xp
+      fields:
+        xp: 10
+  - key: wither_skeleton_50
+    id: 5ECF9FEEF8DDF425
+    position:
+    - 5.0
+    - -3.5
+    title:
+      en_us: Wither Skeletons
+      ko_kr: 위더 스켈레톤
+    tasks:
+    - key: kills
+      id: 59C92D73403A2BB2
+      type: kill
+      fields:
+        entity: minecraft:wither_skeleton
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:coal
+          count: 1
+        count: 8
+      id: 7B799259FC0CB905
+    - key: experience
+      id: 44DDE1B4BF104389
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: wither_skeleton_10
+  - key: wither_skeleton_100
+    id: 494ABC13D5D48974
+    position:
+    - 5.0
+    - -5.0
+    title:
+      en_us: Wither Skeletons
+      ko_kr: 위더 스켈레톤
+    tasks:
+    - key: kills
+      id: 734D056076EBA314
+      type: kill
+      fields:
+        entity: minecraft:wither_skeleton
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:coal
+          count: 1
+        count: 16
+      id: 7CA6174FC25EE21E
+    - key: experience
+      id: 20E399CA53C5D53D
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: wither_skeleton_50
+  - key: wither_skeleton_500
+    id: 2C5177D977AB90C2
+    position:
+    - 5.0
+    - -6.75
+    title:
+      en_us: Wither Skeletons
+      ko_kr: 위더 스켈레톤
+    tasks:
+    - key: kills
+      id: 2D12825D24AEA433
+      type: kill
+      fields:
+        entity: minecraft:wither_skeleton
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:coal
+          count: 1
+        count: 32
+      id: 0457B7E4B08544B5
+    - key: experience
+      id: 1D255360C2F3B978
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: wither_skeleton_100
+  - key: enderman_10
+    id: 254F77D8A835A3F5
+    position:
+    - 7.0
+    - -2.0
+    title:
+      en_us: Endermen
+      ko_kr: 엔더맨
+    tasks:
+    - key: kills
+      id: 2CA1BC23644190B6
+      type: kill
+      fields:
+        entity: minecraft:enderman
+        value:
+          $long: 10
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:ender_pearl
+          count: 1
+      id: 6B2C0B96D5E3B02A
+    - key: experience
+      id: 5F4D0B5B89357DA1
+      type: xp
+      fields:
+        xp: 10
+  - key: enderman_50
+    id: 642D205475339AEF
+    position:
+    - 7.0
+    - -3.5
+    title:
+      en_us: Endermen
+      ko_kr: 엔더맨
+    tasks:
+    - key: kills
+      id: 0EDFF0D3F1BA51B3
+      type: kill
+      fields:
+        entity: minecraft:enderman
+        value:
+          $long: 50
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:ender_pearl
+          count: 1
+        count: 2
+      id: 74BCC59C9323060A
+    - key: experience
+      id: 3C71C349A1655DD4
+      type: xp
+      fields:
+        xp: 25
+    dependencies:
+    - quest: enderman_10
+  - key: enderman_100
+    id: 4F7C4C6074AF82EC
+    position:
+    - 7.0
+    - -5.0
+    title:
+      en_us: Endermen
+      ko_kr: 엔더맨
+    tasks:
+    - key: kills
+      id: 6F9D85EC344C408F
+      type: kill
+      fields:
+        entity: minecraft:enderman
+        value:
+          $long: 100
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:ender_pearl
+          count: 1
+        count: 4
+      id: 2B81A704BA168C68
+    - key: experience
+      id: 22FE77B1A901B26B
+      type: xp
+      fields:
+        xp: 50
+    dependencies:
+    - quest: enderman_50
+  - key: enderman_500
+    id: 0D645AA224F183FF
+    position:
+    - 7.0
+    - -6.75
+    title:
+      en_us: Endermen
+      ko_kr: 엔더맨
+    tasks:
+    - key: kills
+      id: 3505A76605B7DFC4
+      type: kill
+      fields:
+        entity: minecraft:enderman
+        value:
+          $long: 500
+    rewards:
+    - key: field_supplies
+      type: item
+      fields:
+        item:
+          id: minecraft:ender_pearl
+          count: 1
+        count: 8
+      id: 6954D28112592BC1
+    - key: experience
+      id: 77FF4BF9B881B131
+      type: xp
+      fields:
+        xp: 100
+    shape: pentagon
+    size: 1.5
+    dependencies:
+    - quest: enderman_100
+  - key: boss_ender_dragon
+    position:
+    - -4.0
+    - 2.5
+    title:
+      en_us: Defeat the Ender Dragon
+      ko_kr: 엔더 드래곤을 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: minecraft:ender_dragon
+        value:
+          $long: 1
+      id: 6D3FFA2FE6468BFB
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 100
+      id: 2FD5C60320001F66
+    id: 2820D8343E4AC706
+    description:
+      en_us:
+      - Find a stronghold, activate its End portal, and enter the End to face the dragon.
+      ko_kr:
+      - 요새를 찾아 엔드 차원문을 활성화하고, 엔드로 들어가 드래곤과 맞서세요.
+  - key: boss_wither
+    position:
+    - -2.0
+    - 2.5
+    title:
+      en_us: Defeat the Wither
+      ko_kr: 위더를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: minecraft:wither
+        value:
+          $long: 1
+      id: 4DDDDA28CC6FB441
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 100
+      id: 090C289B5B3B6D42
+    id: 28F6B2FA8ADA916A
+    description:
+      en_us:
+      - Place three wither skeleton skulls on four blocks of soul sand or soul soil to summon the Wither.
+      ko_kr:
+      - 영혼 모래나 영혼 흙 4개 위에 위더 스켈레톤 해골 3개를 놓아 위더를 소환하세요.
+  - key: boss_warden
+    position:
+    - 0.0
+    - 2.5
+    title:
+      en_us: Defeat a Warden
+      ko_kr: 워든을 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: minecraft:warden
+        value:
+          $long: 1
+      id: 6D9DB66A326B0D40
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 100
+      id: 4BC17794C9EB4D59
+    id: 324633C21A5A15F0
+    description:
+      en_us:
+      - Repeatedly trigger naturally generated sculk shriekers in the deep dark to summon a Warden.
+      ko_kr:
+      - 깊은 어둠에서 자연 생성된 스컬크 비명체를 반복해서 작동시켜 워든을 불러내세요.
+  - key: boss_ravager
+    position:
+    - 2.0
+    - 2.5
+    title:
+      en_us: Defeat a Ravager
+      ko_kr: 파괴수를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: minecraft:ravager
+        value:
+          $long: 1
+      id: 1FBDE2F743532D31
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 100
+      id: 5F48329C7D273CCE
+    id: 737811566531AC81
+    description:
+      en_us:
+      - Ravagers appear in the later waves of village raids.
+      ko_kr:
+      - 파괴수는 마을 습격의 후반 공세에 등장합니다.
+  - key: boss_elder_guardian
+    position:
+    - 4.0
+    - 2.5
+    title:
+      en_us: Defeat an Elder Guardian
+      ko_kr: 엘더 가디언을 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: minecraft:elder_guardian
+        value:
+          $long: 1
+      id: 03F63960F193774A
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 100
+      id: 66743E5DCD86FEB4
+    id: 70814AD12E37AB8E
+    description:
+      en_us:
+      - Search an ocean monument; Elder Guardians defend its interior.
+      ko_kr:
+      - 바다 유적을 찾으세요. 엘더 가디언은 유적 내부를 지키고 있습니다.
+  - key: boss_ferrous_wroughtnaut
+    position:
+    - -2.0
+    - 4.5
+    title:
+      en_us: Defeat the Ferrous Wroughtnaut
+      ko_kr: 강철의 기사를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: mowziesmobs:ferrous_wroughtnaut
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 150
+    description:
+      en_us:
+      - Find a Wrought Chamber underground. Its armor only leaves a brief opening after certain attacks.
+      ko_kr:
+      - 지하의 강철 방을 찾으세요. 특정 공격이 끝난 직후에만 갑옷의 빈틈이 드러납니다.
+  - key: boss_frostmaw
+    position:
+    - 0.0
+    - 4.5
+    title:
+      en_us: Defeat the Frostmaw
+      ko_kr: 프로스트모를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: mowziesmobs:frostmaw
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 150
+    description:
+      en_us:
+      - Search cold biomes for a sleeping Frostmaw. It wakes when you approach or disturb its ice crystal.
+      ko_kr:
+      - 추운 생물 군계에서 잠든 프로스트모를 찾으세요. 가까이 다가가거나 얼음 수정을 건드리면 깨어납니다.
+  - key: boss_umvuthi
+    position:
+    - 2.0
+    - 4.5
+    title:
+      en_us: Defeat Umvuthi, the Sunbird
+      ko_kr: 태양조 움부티를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: mowziesmobs:umvuthi
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 150
+    description:
+      en_us:
+      - Find Umvuthi seated in an Umvuthana Grove in a savanna. The surrounding tribe will defend the grove.
+      ko_kr:
+      - 사바나의 움부타나 숲에서 왕좌에 앉은 움부티를 찾으세요. 주변 부족이 숲을 지키고 있습니다.
+  - key: boss_ender_guardian
+    position:
+    - -3.0
+    - 6.5
+    title:
+      en_us: Defeat the Ender Guardian
+      ko_kr: 엔더 수호자를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:ender_guardian
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Explore a Ruined Citadel in the End. Approaching the Altar of Void on its third floor awakens the guardian.
+      ko_kr:
+      - 엔드의 폐허가 된 성채를 탐험하세요. 3층의 공허의 제단에 다가가면 수호자가 깨어납니다.
+  - key: boss_netherite_monstrosity
+    position:
+    - -1.0
+    - 6.5
+    title:
+      en_us: Defeat the Netherite Monstrosity
+      ko_kr: 네더라이트 괴물을 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:netherite_monstrosity
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Find a Soul Forge in the Nether. The Monstrosity awakens when you approach it in the main hall.
+      ko_kr:
+      - 네더에서 영혼 대장간을 찾으세요. 본당의 괴물에게 다가가면 깨어납니다.
+  - key: boss_ignis
+    position:
+    - 1.0
+    - 6.5
+    title:
+      en_us: Defeat Ignis
+      ko_kr: 이그니스를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:ignis
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Find a Burning Arena in the Nether and place Burning Ashes on the Altar of Fire at its center.
+      ko_kr:
+      - 네더에서 불타는 투기장을 찾고, 중앙의 불의 제단에 불타는 재를 올리세요.
+  - key: boss_harbinger
+    position:
+    - 3.0
+    - 6.5
+    title:
+      en_us: Defeat the Harbinger
+      ko_kr: 하빈저를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:the_harbinger
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Search underground for an Ancient Factory, where the Harbinger lies dormant.
+      ko_kr:
+      - 지하의 고대 공장을 찾으세요. 하빈저는 공장 안에서 잠들어 있습니다.
+  - key: boss_leviathan
+    position:
+    - -3.0
+    - 8.5
+    title:
+      en_us: Defeat the Leviathan
+      ko_kr: 레비아탄을 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:the_leviathan
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Find a Sunken City in a deep ocean and place an Abyssal Sacrifice on its Altar of Abyss. Fight it in water, where
+        it can be harmed.
+      ko_kr:
+      - 깊은 바다의 가라앉은 도시를 찾아 심연의 제단에 심연의 제물을 올리세요. 피해를 줄 수 있는 물속에서 싸워야 합니다.
+  - key: boss_ancient_remnant
+    position:
+    - -1.0
+    - 8.5
+    title:
+      en_us: Defeat the Ancient Remnant
+      ko_kr: 고대의 잔재를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:ancient_remnant
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Explore a Cursed Pyramid in a desert and excavate its suspicious sand to awaken the Ancient Remnant.
+      ko_kr:
+      - 사막의 저주받은 피라미드를 탐험하고 수상한 모래를 발굴해 고대의 잔재를 깨우세요.
+  - key: boss_maledictus
+    position:
+    - 1.0
+    - 8.5
+    title:
+      en_us: Defeat Maledictus
+      ko_kr: 말레딕투스를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:maledictus
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Find the Cursed Tombstone in a Frosted Prison. When its power has recovered, activate it to summon Maledictus.
+      ko_kr:
+      - 설원 감옥에서 저주받은 묘비를 찾으세요. 힘이 회복된 묘비를 작동시키면 말레딕투스가 소환됩니다.
+  - key: boss_scylla
+    position:
+    - 3.0
+    - 8.5
+    title:
+      en_us: Defeat Scylla
+      ko_kr: 스킬라를 처치하세요
+    shape: hexagon
+    size: 1.5
+    tasks:
+    - key: kill
+      type: kill
+      fields:
+        entity: cataclysm:scylla
+        value:
+          $long: 1
+    rewards:
+    - key: experience
+      type: xp
+      fields:
+        xp: 200
+    description:
+      en_us:
+      - Search warm oceans for the Acropolis, where Scylla awaits.
+      ko_kr:
+      - 따뜻한 바다에서 아크로폴리스를 찾으세요. 그곳에서 스킬라가 기다리고 있습니다.

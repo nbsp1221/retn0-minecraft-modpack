@@ -1,0 +1,14 @@
+name = "Ecologics"
+filename = "ecologics-1.21.1-2.3.8.jar"
+side = "both"
+pin = true
+
+[download]
+hash-format = "sha1"
+hash = "da1cf8a442385b98246120485192cea595c39695"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9284878
+project-id = 570463

@@ -1,0 +1,13 @@
+name = "Sound Physics Remastered"
+filename = "sound-physics-remastered-neoforge-1.21.1-1.5.5.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "e6e44dad18ace04a0fe7579a54af65a983a9b7bb"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10138891
+project-id = 535489

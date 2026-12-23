@@ -1,0 +1,1406 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: freight_network
+  filename: 04_freight_network
+  group: '2000000000000004'
+  order_index: 0
+  icon:
+    id: create:track
+  title:
+    ko_kr: IR · 풍경을 잇는 철도
+    en_us: IR · Scenic Railways
+  description:
+    ko_kr: 공작소에서 기관차를 조립하고 마음에 든 두 바이옴을 직접 달려 보세요. 열차에 무엇을 더 달지는 기관사가 정합니다.
+    en_us: Build an engine and drive it between two favourite biomes. The rest of the consist is up to the driver.
+  default_quest_shape: square
+  quests:
+  - key: route_survey
+    position:
+    - 6.719
+    - 0.0
+    title:
+      ko_kr: 여기에 역을 짓자
+      en_us: A Station Right Here
+    icon:
+      id: minecraft:map
+    description:
+      ko_kr:
+      - 여행하다 다시 오고 싶은 바이옴을 발견하면 지도에 역 자리를 표시하세요. 출발지와 도착지의 이름을 정하면 첫 노선이 생깁니다.
+      en_us:
+      - When you find a biome worth revisiting, mark a station site on the map. Give the stops at both ends names and you have your first line.
+    dependencies: []
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 지도에 출발역과 도착역 표시
+        en_us: Both stops marked on the map
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+    id: 3623681CED738254
+  - key: tracks
+    tasks:
+    - key: create_track
+      type: item
+      fields:
+        item:
+          id: create:track
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - Create 선로를 놓고 회차할 방법을 정하세요. 빈 열차가 다닐 길부터 준비하면 적재 설비를 고칠 때 문제가 덜 섞입니다.
+      en_us:
+      - Lay Create track and plan how the train will turn or reverse. Preparing an empty-train route first keeps loading problems separate.
+    title:
+      ko_kr: 두 역 사이의 길
+      en_us: Between Two Stops
+    position:
+    - -8.906
+    - 3.781
+    id: 5655456B161B167D
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 0.97
+    icon:
+      id: create:track
+    rewards: []
+  - key: local_train
+    position:
+    - -7.031
+    - 3.781
+    title:
+      ko_kr: 먼저 빈 열차로
+      en_us: An Empty Train First
+    icon:
+      id: create:track_station
+    description:
+      ko_kr:
+      - Create 기차 정거장을 두 곳에 세우고 빈 열차로 왕복하세요. 양쪽 역에 정차하고 돌아올 수 있다면 다음은 화물 차례입니다.
+      en_us:
+      - Build two Create Train Stations and make a round trip with an empty train. Once it stops at both stations and can return, try a load of cargo.
+    dependencies:
+    - quest: tracks
+    tasks:
+    - key: create_track_station
+      type: item
+      fields:
+        item:
+          id: create:track_station
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 열차로 두 정차 지점 왕복
+        en_us: run a train between two stops and back
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: true
+    id: 3D4434940ABF72AA
+  - key: loading_depot
+    position:
+    - -5.469
+    - 2.406
+    title:
+      ko_kr: 역에서 상자로
+      en_us: Unload to Storage
+    icon:
+      id: create:portable_storage_interface
+    shape: circle
+    size: 0.97
+    description:
+      ko_kr:
+      - 화물을 실을 역과 내릴 역에 아이템 인터페이스를 하나씩 두세요. 기차가 멈췄을 때 차량 쪽 인터페이스와 마주 보도록 맞춥니다.
+      - 화물이 다 옮겨지기 전에 기차가 출발한다면 기차 계획표의 대기 조건을 확인하세요.
+      en_us:
+      - Place a Portable Storage Interface at each station, facing the one on the train when it stops. Load at one station and unload at the other.
+      - If the train leaves before the cargo has moved, check the wait conditions on the Train Schedule.
+    dependencies:
+    - quest: local_train
+    tasks:
+    - key: interface
+      type: item
+      fields:
+        item:
+          id: create:portable_storage_interface
+          count: 1
+        count: 1
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 지선의 적재·대기·하역
+        en_us: loading, waiting and unloading on the branch line
+    rewards: []
+    optional: true
+  - key: schedule
+    tasks:
+    - key: create_schedule
+      type: item
+      fields:
+        item:
+          id: create:schedule
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 기차 계획표를 들고 우클릭해 두 역과 화물을 기다릴 조건을 정하세요. 기차 조종기 앞에 앉힌 몹이나 블레이즈 버너에게 계획표를 건네면 다음 운행부터 맡길 수 있어요.
+      en_us:
+      - Right-click with the Train Schedule to set both stops and the wait conditions for loading. Give the schedule to a seated mob or a Blaze Burner in front of the Train Controls.
+    title:
+      ko_kr: 기관사에게 건넬 계획표
+      en_us: A Schedule for the Driver
+    position:
+    - -5.469
+    - 5.156
+    id: 0B0A63EBC41273AD
+    dependencies:
+    - quest: local_train
+    optional: true
+    shape: circle
+    size: 0.97
+    icon:
+      id: create:schedule
+    rewards: []
+  - key: cargo_customer
+    position:
+    - -3.906
+    - 3.781
+    title:
+      ko_kr: 화물이 제품으로
+      en_us: Cargo into Products
+    icon:
+      id: create:precision_mechanism
+    description:
+      ko_kr:
+      - 적재역에서 원료를 싣고 받는 공장의 상자에 자동 하역하세요. 원료가 실제 기계에 들어가 다음 제품이 나오는 것까지 확인합니다. 도착 자체가 납품은 아닙니다.
+      en_us:
+      - Load feedstock at the depot and unload automatically into the receiving works. Follow it into an actual machine and recover the next product. Arrival alone is not delivery.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 정기 열차가 가져온 원료로 제품 생산
+        en_us: Process a delivery from the scheduled train
+    shape: hexagon
+    size: 1.25
+    optional: true
+    dependencies:
+    - quest: loading_depot
+    - quest: schedule
+    id: 1A36EDF1D845E6E8
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 6
+  - key: foundry_kit
+    position:
+    - -8.281
+    - -3.781
+    title:
+      ko_kr: 주조 설비 자재
+      en_us: Casting Basin Supplies
+    icon:
+      id: immersiveengineering:blastbrick
+    description:
+      ko_kr:
+      - 용탕부에 넣을 강철과 설비에 들어갈 강철 블록은 별개예요.
+      - ''
+      - 설비 하나에 필요한 자재입니다. 설치 전에 재료별로 한 번씩 챙기면 기록돼요. 이미 지었다면 건너뛰세요.
+      en_us:
+      - Keep the steel you intend to melt apart from the block in the structure.
+      - ''
+      - The list covers one structure from the manual. Hold each stack in the quantity shown before building. Skip this list if the machine is already standing.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 15
+    - key: blastbrick
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blastbrick
+          count: 1
+        count: 86
+    - key: steel_scaffolding_standard
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:steel_scaffolding_standard
+          count: 1
+        count: 63
+    - key: steel_block
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_block
+          count: 1
+        count: 1
+    - key: stone_bricks
+      type: item
+      fields:
+        item:
+          id: minecraft:stone_bricks
+          count: 1
+        count: 114
+    - key: sand
+      type: item
+      fields:
+        item:
+          id: minecraft:sand
+          count: 1
+        count: 126
+    rewards: []
+    shape: circle
+    size: 0.96
+    optional: true
+  - key: rail_kit
+    position:
+    - -7.031
+    - -3.781
+    title:
+      ko_kr: 레일 압연기 자재
+      en_us: Rail Roller Supplies
+    icon:
+      id: immersiveengineering:steel_scaffolding_standard
+    description:
+      ko_kr:
+      - 레일 주물이 길게 뻗어 나갈 자리를 주조 설비 옆에 남기세요.
+      - ''
+      - 설비 하나에 필요한 자재입니다. 설치 전에 재료별로 한 번씩 챙기면 기록돼요. 이미 지었다면 건너뛰세요.
+      en_us:
+      - Leave a long bay beside the casting basin for the rails.
+      - ''
+      - The list covers one structure from the manual. Hold each stack in the quantity shown before building. Skip this list if the machine is already standing.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 16
+    - key: steel_scaffolding_standard
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:steel_scaffolding_standard
+          count: 1
+        count: 44
+    - key: light_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:light_engineering
+          count: 1
+        count: 32
+    rewards: []
+    shape: circle
+    size: 0.96
+    optional: true
+  - key: plate_kit
+    position:
+    - -5.781
+    - -3.781
+    title:
+      ko_kr: 강판 압연기 자재
+      en_us: Plate Roller Supplies
+    icon:
+      id: immersiveengineering:heavy_engineering
+    description:
+      ko_kr:
+      - 차체에 쓸 강판은 별도 라인에서 뽑아요. 레일 압연기보다 경형 엔지니어링 블록이 훨씬 더 들어갑니다.
+      - ''
+      - 설비 하나에 필요한 자재입니다. 설치 전에 재료별로 한 번씩 챙기면 기록돼요. 이미 지었다면 건너뛰세요.
+      en_us:
+      - Roll body plates on their own line. This one takes many more light engineering blocks than the rail roller.
+      - ''
+      - The list covers one structure from the manual. Hold each stack in the quantity shown before building. Skip this list if the machine is already standing.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 41
+    - key: steel_scaffolding_standard
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:steel_scaffolding_standard
+          count: 1
+        count: 90
+    - key: light_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:light_engineering
+          count: 1
+        count: 88
+    rewards: []
+    shape: circle
+    size: 0.96
+    optional: true
+  - key: hammer_kit
+    position:
+    - -4.531
+    - -3.781
+    title:
+      ko_kr: 증기 해머 자재
+      en_us: Steam Hammer Supplies
+    icon:
+      id: minecraft:piston
+    description:
+      ko_kr:
+      - 가공이 필요한 주물을 두드릴 때 씁니다. GE 40톤은 해머 없이 조립할 수 있어요.
+      - ''
+      - 설비 하나에 필요한 자재입니다. 설치 전에 재료별로 한 번씩 챙기면 기록돼요. 이미 지었다면 건너뛰세요.
+      en_us:
+      - Use the hammer for castings that need machining. The GE 40-tonner needs no hammer.
+      - ''
+      - The list covers one structure from the manual. Hold each stack in the quantity shown before building. Skip this list if the machine is already standing.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 3
+    - key: light_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:light_engineering
+          count: 1
+        count: 10
+    - key: steel_block
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_block
+          count: 1
+        count: 1
+    - key: piston
+      type: item
+      fields:
+        item:
+          id: minecraft:piston
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.96
+    optional: true
+  - key: boiler_kit
+    position:
+    - -3.281
+    - -3.781
+    title:
+      ko_kr: 보일러 조립기 자재
+      en_us: Boiler Roller Supplies
+    icon:
+      id: immersiveengineering:light_engineering
+    description:
+      ko_kr:
+      - 증기 기관차라면 기종에 맞게 뽑은 보일러 강판을 여기서 구부리세요.
+      - ''
+      - 설비 하나에 필요한 자재입니다. 설치 전에 재료별로 한 번씩 챙기면 기록돼요. 이미 지었다면 건너뛰세요.
+      en_us:
+      - Building a steam locomotive? Bend its model-specific boiler plates here.
+      - ''
+      - The list covers one structure from the manual. Hold each stack in the quantity shown before building. Skip this list if the machine is already standing.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: stone_slab
+      type: item
+      fields:
+        item:
+          id: minecraft:stone_slab
+          count: 1
+        count: 24
+    - key: heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 4
+    - key: light_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:light_engineering
+          count: 1
+        count: 8
+    rewards: []
+    shape: circle
+    size: 0.96
+    optional: true
+  - key: wrench
+    position:
+    - -8.281
+    - -1.031
+    title:
+      ko_kr: 첫 기관차를 고르며
+      en_us: Pick Your First Engine
+    icon:
+      id: immersiverailroading:item_large_wrench
+    description:
+      ko_kr:
+      - 대형 렌치부터 챙기세요. 조립 중에 어느 부품이 더 필요한지 알려 줍니다. 처음이라면 표준궤 GE 40톤 디젤 기관차로 시작해 보세요.
+      - ''
+      - 물건은 인벤토리에 들어오면 기록돼요. 운전처럼 직접 해 본 일은 체크 표시를 눌러 남기세요.
+      en_us:
+      - Take a large wrench to see what a partly built engine still needs. Try a standard gauge GE 40-ton diesel for a first build.
+      - ''
+      - Inventory tasks register when you carry the items. Use the tick to record things you do yourself, like driving.
+    dependencies: []
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_large_wrench
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: false
+  - key: rail_workshop
+    position:
+    - -5.781
+    - -1.031
+    title:
+      ko_kr: 공작소 배치도
+      en_us: Workshop Plans
+    icon:
+      id: immersiverailroading:item_manual
+    description:
+      ko_kr:
+      - 안내서를 들고 웅크린 채 허공을 우클릭해 설비를 바꾸세요. 위쪽 자재 목록을 보고 주조 설비와 레일 압연기부터 준비하세요.
+      - ''
+      - 자재를 챙겨 바닥을 우클릭한 뒤, 놓인 구조물을 대형 렌치로 우클릭해 완성하세요. 두 설비에 모두 FE 전력을 공급합니다.
+      en_us:
+      - Sneak and right-click the air with the manual to cycle structures. Use the lists above to gather materials for the casting basin and rail roller.
+      - ''
+      - Right-click the ground with the manual to place the blocks. Right-click the structure with the large wrench to form it. Supply FE to both machines.
+    dependencies:
+    - quest: wrench
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_manual
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: false
+  - key: rail_cast
+    position:
+    - -3.281
+    - -1.031
+    title:
+      ko_kr: 레일이 될 강철
+      en_us: Casting Rails
+    icon:
+      id: immersiverailroading:item_cast_rail
+    description:
+      ko_kr:
+      - 주조 설비의 용탕부에 강철 블록을 떨어뜨리세요. 금속량이 20 이상이면 레일 주물을 고르고 ‘한 번만 주조’를 누르세요.
+      - ''
+      - 주물이 굳으면 우클릭해 꺼내세요. 이미 압연했다면 레일 부품도 인정됩니다.
+      en_us:
+      - Drop steel blocks into the casting basin. With at least 20 units of metal, select a cast rail and run a single cast.
+      - ''
+      - Right-click to retrieve the casting once it sets. A finished rail part also counts if you have already rolled it.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: cast
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_cast_rail
+          count: 1
+        count: 1
+        optional_task: true
+    - key: rolled
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_rail_part
+          count: 1
+        count: 1
+        optional_task: true
+      title:
+        ko_kr: 레일 부품 (궤간 무관)
+        en_us: Rail Part (any gauge)
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: rolled
+    position:
+    - -1.406
+    - -1.031
+    title:
+      ko_kr: 압연기 반대편에서
+      en_us: Out the Other End
+    icon:
+      id: immersiverailroading:item_rail_part
+    description:
+      ko_kr:
+      - 레일 주물을 들고 레일 압연기를 우클릭하세요. 압연이 끝나면 반대쪽에서 우클릭해 레일 부품을 받으세요. 표준궤라면 주물 하나에 20개가 나옵니다.
+      en_us:
+      - Right-click the rail roller with a cast rail. Once it finishes, right-click the far end to collect the rail parts. One standard gauge casting yields 20 parts.
+    dependencies:
+    - quest: rail_cast
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_rail_part
+          count: 1
+        count: 1
+      title:
+        ko_kr: 레일 부품 (궤간 무관)
+        en_us: Rail Part (any gauge)
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: blueprint
+    position:
+    - 0.469
+    - -1.031
+    title:
+      ko_kr: 어느 궤간으로 달릴까
+      en_us: Choose a Gauge
+    icon:
+      id: immersiverailroading:item_rail
+    description:
+      ko_kr:
+      - 선로 설계도를 들고 허공을 우클릭해 궤간과 길이를 정하세요. 레일 부품과 침목을 챙겨 바닥을 우클릭하면 선로가 깔립니다. 기관차와 객차도 같은 궤간으로 맞추세요.
+      en_us:
+      - Right-click the air with the track blueprint to set the gauge and length. Carry rail parts and ties, then right-click the ground to lay the track. Match your locomotive and coaches to that gauge.
+    dependencies:
+    - quest: rolled
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_rail
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: false
+  - key: mainline
+    position:
+    - 4.219
+    - -1.031
+    title:
+      ko_kr: 두 역을 잇는 본선
+      en_us: Between the Stations
+    icon:
+      id: minecraft:rail
+    description:
+      ko_kr:
+      - 서로 다른 바이옴의 두 역을 같은 궤간으로 이으세요. 긴 객차를 붙일 생각이라면 곡선을 넉넉히 잡으세요. 공작소 시험선에서 먼저 운전을 익혀도 좋아요.
+      en_us:
+      - Join stations in two different biomes with a single gauge. Allow wide curves for long coaches. You can learn to drive on the workshop siding first.
+    dependencies:
+    - quest: blueprint
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 같은 궤간으로 두 역을 연결했다
+        en_us: Joined both stations with one gauge
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: siding
+    position:
+    - 1.719
+    - 1.375
+    title:
+      ko_kr: 공작소 앞 시험선
+      en_us: A Workshop Siding
+    icon:
+      id: minecraft:oak_slab
+    description:
+      ko_kr:
+      - 공작소 앞에 직선 선로를 놓고 출발선과 정차 표지를 세우세요. 본선이 이미 있다면 곧은 구간 한 곳을 골라도 됩니다.
+      en_us:
+      - Lay a straight outside the workshop and mark a start and a stopping point. A straight on an existing line works too.
+    dependencies:
+    - quest: blueprint
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 시험할 직선 구간을 마련했다
+        en_us: Marked a straight for trials
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: frame
+    position:
+    - -0.156
+    - 1.375
+    title:
+      ko_kr: 선로 위의 프레임
+      en_us: Frame on the Rails
+    icon:
+      id: minecraft:minecart
+    description:
+      ko_kr:
+      - 주조 설비에서 시험선 궤간과 기종을 맞춰 프레임과 차체 부품을 주조하세요. 표준궤 GE 40톤은 주조 부품이 아홉 개예요. 가공이 필요한 주물만 증기 해머로 마무리합니다.
+      - ''
+      - 선로를 따라 바라보며 프레임을 놓으세요. 대형 렌치로 남은 부품을 확인하고 대차를 달아 보세요.
+      en_us:
+      - Match the model and test gauge at the casting basin. Cast the frame and running gear. A standard gauge GE 40-tonner takes nine castings. Hammer only parts that require machining.
+      - ''
+      - Face along the track and set down the frame. Check the missing parts with the large wrench and fit the running gear.
+    dependencies:
+    - quest: siding
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 프레임을 놓고 주행 장치를 달았다
+        en_us: Fitted the running gear on the rails
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: rolling_and_casting
+    position:
+    - -5.781
+    - 1.375
+    title:
+      ko_kr: 차체를 감쌀 강판
+      en_us: Body Plates
+    icon:
+      id: immersiveengineering:storage_steel
+    description:
+      ko_kr:
+      - 강판 압연기에 강철 블록을 넣고 차체에 맞는 크기로 뽑으세요. 표준궤 GE 40톤은 대형 14장과 중형 4장이 필요합니다. 첫 한 장을 받으면 기록돼요.
+      en_us:
+      - Roll steel blocks into the plate sizes your body needs. A standard gauge GE 40-tonner takes 14 large and 4 medium plates. The first plate records this step.
+    dependencies:
+    - quest: rail_workshop
+    tasks:
+    - key: immersiverailroading_item_plate
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_plate
+          count: 1
+        count: 1
+      title:
+        ko_kr: IR 강판 (크기 무관)
+        en_us: IR Plate (any size)
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+    id: 102E1C049855B09E
+  - key: assembled
+    position:
+    - -2.031
+    - 1.375
+    title:
+      ko_kr: 마지막 외판 한 장
+      en_us: The Last Panel
+    icon:
+      id: minecraft:iron_block
+    description:
+      ko_kr:
+      - 차대에 부품과 강판을 달고 제작 완료 메시지를 확인하세요. 렌치에 남은 부품이 보이면 크기와 기종을 다시 맞춰 보세요.
+      en_us:
+      - Fit the parts and plates to the chassis. Watch for the completion message. If the wrench still lists a part, check its size and model.
+    dependencies:
+    - quest: frame
+    - quest: rolling_and_casting
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 기관차 한 대를 조립했다
+        en_us: Assembled a locomotive
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: false
+  - key: fuel
+    position:
+    - -2.031
+    - 3.781
+    title:
+      ko_kr: 첫 급유
+      en_us: First Fill
+    icon:
+      id: immersivepetroleum:diesel_bucket
+    description:
+      ko_kr:
+      - GE 40톤은 경유나 IE 바이오디젤을 받습니다. 황 함유 경유라면 먼저 탈황하세요. 증기 기관차를 골랐다면 물과 화실에 넣을 연료를 준비하세요.
+      en_us:
+      - The GE 40-tonner takes diesel or IE biodiesel. Desulfurize sulfurous diesel first. For a steam engine, supply water and fuel for the firebox.
+    dependencies:
+    - quest: assembled
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 기관차에 맞는 연료를 채웠다
+        en_us: Fuelled the locomotive
+    rewards: []
+    shape: square
+    size: 1.08
+    optional: false
+  - key: commission_train
+    position:
+    - 1.719
+    - 3.781
+    title:
+      ko_kr: 시운전과 첫 제동
+      en_us: Start, Drive and Brake
+    icon:
+      id: minecraft:redstone_torch
+    description:
+      ko_kr:
+      - 운전석에서 연료계를 확인하고 ‘엔진 시동/정지’로 시동을 거세요. GE 40톤은 온도계가 오를 때까지 예열합니다. 증기 기관차라면 수위와 보일러 압력을 살피세요.
+      - ''
+      - 조작 설정에서 ‘역전기 전진’과 ‘공기제동 해제’를 찾아보세요. 독립 제동도 풀고 스로틀을 한 단계씩 올리면 속도계가 움직이기 시작합니다.
+      - ''
+      - 정차 표지에 닿기 전에 스로틀을 내리고 공기제동을 조금씩 거세요. 표지를 지나쳤다면 다음번에는 한두 칸 일찍 제동을 시작해 보세요.
+      en_us:
+      - Check the fuel gauge and use the engine start/stop control. Watch the temperature rise on the GE 40-tonner. On steam, check the water level and wait for boiler pressure.
+      - ''
+      - Check the bindings for forward reverser and air brake release. Release the independent brake too, then ease up the throttle and watch the speedometer.
+      - ''
+      - Close the throttle before the marker and apply the air brake gradually. Overshot? Try braking a block or two earlier on the next run.
+    dependencies:
+    - quest: fuel
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 기관차로 직접 출발하고 목표 지점에 정차
+        en_us: Drove and stopped the locomotive on target
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: false
+    id: 443B29B10F0584CC
+  - key: horn
+    position:
+    - 1.719
+    - 5.5
+    title:
+      ko_kr: 출발 신호
+      en_us: Sound the Horn
+    icon:
+      id: minecraft:goat_horn
+    description:
+      ko_kr:
+      - 다음 출발은 소리로 알려 볼까요? 조작 설정의 Immersive Railroading에서 경적 울리기를 찾아보세요. 증기 기관차라면 기적 소리가 들릴 거예요.
+      en_us:
+      - Announce your next departure. Look for the horn binding under Immersive Railroading. On a steam locomotive, listen for the whistle.
+    dependencies:
+    - quest: commission_train
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 운전석에서 경적이나 기적을 울렸다
+        en_us: Sounded the horn or whistle from the cab
+    rewards: []
+    shape: square
+    size: 0.95
+    optional: true
+  - key: scenic_run
+    id: 5BCD03E3003F6757
+    position:
+    - 4.219
+    - 3.781
+    title:
+      ko_kr: 오늘은 운전만
+      en_us: Just a Day on the Rails
+    icon:
+      id: minecraft:spyglass
+    description:
+      ko_kr:
+      - 서로 다른 바이옴의 두 역을 기관차로 직접 달려 보세요. 돌아올 때는 친구와 운전석을 바꿔 봐도 좋겠네요. 오늘은 화차가 없어도 됩니다.
+      en_us:
+      - Drive your locomotive between stations in two different biomes. Swap drivers with a friend on the way back if you like. Leave the wagons in the yard today.
+    dependencies:
+    - quest: mainline
+    - quest: commission_train
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 두 바이옴을 잇는 노선에서 직접 운전하고 정차
+        en_us: Drove between biomes and stopped at the destination
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: false
+  - key: coupling
+    position:
+    - 6.719
+    - 1.719
+    title:
+      ko_kr: 연결 갈고리
+      en_us: Coupling Hook
+    icon:
+      id: minecraft:chain
+    description:
+      ko_kr:
+      - 갈고리로 기관차 뒤쪽과 객차나 화차 앞쪽을 각각 우클릭하세요. 양쪽이 일반 모드라면 준비 끝입니다. 입환 모드인 쪽만 웅크리고 우클릭하세요.
+      en_us:
+      - Right-click each facing coupler with the hook. Leave engaged couplers alone. Sneak and right-click only a disengaged coupler to switch it back.
+    dependencies: []
+    tasks:
+    - key: hook
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_hook
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: consist
+    position:
+    - 6.719
+    - 3.781
+    title:
+      ko_kr: 한 량 더
+      en_us: One More Car
+    icon:
+      id: minecraft:chest_minecart
+    description:
+      ko_kr:
+      - 같은 궤간의 차량을 한 량 더 준비하세요. 천천히 후진해 붙인 뒤 조금 앞으로 움직여 보세요. 뒤 차량이 따라오면 한 편성입니다. 붙지 않으면 갈고리로 연결기를 확인하세요.
+      en_us:
+      - Choose a coach or wagon of the same gauge. Back up slowly to meet it. Pull forward a little and watch the second vehicle follow. If it stays put, check the couplers with the hook.
+    dependencies:
+    - quest: scenic_run
+    - quest: coupling
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 연결한 차량이 함께 움직였다
+        en_us: Pulled a coupled vehicle
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: true
+  - key: passenger
+    position:
+    - 8.594
+    - 2.406
+    title:
+      ko_kr: 마지막 객차까지 승강장에
+      en_us: Room for the Last Coach
+    icon:
+      id: minecraft:bell
+    description:
+      ko_kr:
+      - 객차를 연결하고 두 역을 오가세요. 맨 뒤 출입문이 승강장을 벗어난다면 정차 표지를 옮겨 보세요.
+      en_us:
+      - Couple a coach and run between the two stations. If the last door stops beyond the platform, move the stop marker.
+    dependencies:
+    - quest: consist
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 두 역 모두 객차 출입문을 승강장에 맞춰 세웠다
+        en_us: Stopped with the coach doors on the platform at both stations
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:flower_pot
+          count: 1
+        count: 2
+    shape: square
+    size: 0.98
+    optional: true
+  - key: freight_service
+    position:
+    - 8.594
+    - 3.781
+    title:
+      ko_kr: 공장으로 첫 배송
+      en_us: The First Delivery
+    icon:
+      id: minecraft:chest
+    description:
+      ko_kr:
+      - 같은 궤간의 화차를 연결하고 원료나 건축 자재를 실어 나르세요. 도착한 자재를 다음 제작에 쓰면 첫 납품이 끝납니다.
+      en_us:
+      - Couple a wagon of the same gauge and load supplies. Put the delivery to use in a build at the other end.
+    dependencies:
+    - quest: consist
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: IR 열차로 배송한 자재를 다음 제작에 사용
+        en_us: use materials delivered by IR train in the next build
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:painting
+          count: 1
+        count: 2
+    shape: square
+    size: 0.98
+    optional: true
+  - key: return_load
+    position:
+    - 10.156
+    - 3.781
+    title:
+      ko_kr: 빈 화차 대신
+      en_us: A Return Load
+    icon:
+      id: minecraft:barrel
+    shape: square
+    size: 0.98
+    description:
+      ko_kr:
+      - 돌아오는 화차에 연료나 부산물을 실으세요. 출발역에서 내려 다음 작업에 쓰면 한 바퀴가 끝납니다. 실을 게 없는 날은 비워 두고 다음 편을 기다려도 돼요.
+      en_us:
+      - Bring fuel or byproducts back in the wagon. Unload them at the starting station and put them to work. If there’s nothing to carry today, log a later trip.
+    dependencies:
+    - quest: freight_service
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 귀환 화물의 인수와 실제 사용
+        en_us: a return load is received and used
+    rewards: []
+    optional: true
+  - key: tanker
+    position:
+    - 8.594
+    - 5.156
+    title:
+      ko_kr: 철길 끝의 주유소
+      en_us: A Filling Station by Rail
+    icon:
+      id: immersivepetroleum:kerosene_bucket
+    description:
+      ko_kr:
+      - 유조차에 연료를 싣고 다른 역에서 꺼내 쓰세요. 미국형 유조차(Tank US 2)라면 한 번에 85양동이를 실을 수 있어요.
+      - ''
+      - 공항에 등유를 보냈다면 양동이로 내려 주유기에 옮기세요. 기관차나 발전소에 경유를 납품해도 좋습니다.
+      en_us:
+      - Load fuel into a tank car and use it at another stop. Tank US 2 holds 85 buckets.
+      - ''
+      - At an airfield, unload kerosene by bucket into the fuel pump. A diesel delivery to a depot or power plant works too.
+    dependencies:
+    - quest: consist
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 유조차로 보낸 연료를 도착지에서 사용했다
+        en_us: Used a tank car delivery at its destination
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+    shape: square
+    size: 0.98
+    optional: true
+  - key: detector
+    position:
+    - 6.719
+    - -5.844
+    title:
+      ko_kr: 열차가 들어옵니다
+      en_us: Train Approaching
+    icon:
+      id: minecraft:redstone_lamp
+    description:
+      ko_kr:
+      - 역 구내 선로에 IR 감지기를 달고 레드스톤 신호를 램프로 보내세요. 감지기 위에 화차가 들어왔을 때와 비었을 때를 비교해 보세요.
+      en_us:
+      - Fit an IR detector to the station track and wire its redstone output to a lamp. Compare the signal under a wagon with the empty track.
+    dependencies:
+    - quest: station
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 차량이 들어올 때 램프가 켜졌다
+        en_us: Lit the lamp with an arriving vehicle
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: control
+    position:
+    - 8.594
+    - -5.844
+    title:
+      ko_kr: 역에서 울리는 경적
+      en_us: A Trackside Horn
+    icon:
+      id: minecraft:repeater
+    description:
+      ko_kr:
+      - 기관차 제어기를 경적 모드로 맞추세요. 기관차가 제어기 위에 있을 때 레버로 신호를 넣어 보고, 감지기 신호로 바꿔 보세요.
+      en_us:
+      - Set a locomotive control augment to horn mode. With an engine over it, test a lever first, then feed it the detector signal.
+    dependencies:
+    - quest: detector
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 감지기 신호로 기관차의 경적을 울렸다
+        en_us: Triggered the horn with the detector
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: retarder
+    position:
+    - 6.719
+    - -4.469
+    title:
+      ko_kr: 조차장의 내리막
+      en_us: On the Hump
+    icon:
+      id: minecraft:heavy_weighted_pressure_plate
+    description:
+      ko_kr:
+      - 감속 장치를 달기 전후에 같은 자리에서 빈 화차를 굴려 보세요. 장치에 레드스톤 신호를 주고 어느 쪽이 더 짧게 굴러가는지 살펴보세요.
+      en_us:
+      - Roll an empty wagon from the same spot with and without a powered speed retarder. Compare where it comes to rest.
+    dependencies:
+    - quest: station
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 감속 장치로 화차가 굴러가는 거리를 줄였다
+        en_us: Shortened the roll with a speed retarder
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: loader
+    position:
+    - 6.719
+    - -3.094
+    title:
+      ko_kr: 화물역 한 쌍
+      en_us: A Pair of Freight Stops
+    icon:
+      id: minecraft:hopper
+    description:
+      ko_kr:
+      - 화차가 멈추는 선로에 아이템 적재기를 다세요. 위에서 적재기로 향하는 깔때기에 철 주괴를 넣고 화차 안에 들어갔는지 확인하세요.
+      - ''
+      - 도착역에는 아이템 하역기를 달고 바로 아래에 깔때기를 두세요. 실어 온 철 주괴가 창고에 들어오면 화차에 남은 수량도 확인하세요.
+      en_us:
+      - Fit an item loader in the track beneath the wagon. Point a hopper down into it and feed in a few iron ingots. Check the wagon inventory.
+      - ''
+      - Fit an item unloader at the destination with a hopper directly below. When the ingots reach storage, check how many remain aboard.
+    dependencies:
+    - quest: station
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 적재한 화물이 도착역 창고에 들어왔다
+        en_us: Transferred cargo between stations
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: fluid_loader
+    position:
+    - 6.719
+    - -1.719
+    title:
+      ko_kr: 탱크에서 탱크로
+      en_us: Tank to Tank
+    icon:
+      id: immersiveengineering:fluid_pipe
+    description:
+      ko_kr:
+      - 빈 유조차를 유체 적재기 위에 세우고 배관으로 연료를 보내세요. 역 탱크의 눈금이 내려가는 만큼 유조차가 차는지 확인하세요.
+      - ''
+      - 유조차를 유체 하역기 위에 세우세요. 하역기에서 도착역의 빈 탱크로 연료를 뽑고, 다음 열차를 받기 전에 잔량을 살펴보세요.
+      en_us:
+      - Spot an empty tank car over a fluid loader and pump fuel into it. Compare the station tank and the car as the fuel moves.
+      - ''
+      - Stop over a fluid unloader. Pump the fuel into an empty station tank and check the remaining load before the next train.
+    dependencies:
+    - quest: station
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 유조차를 거쳐 다른 역 탱크에 연료가 들어왔다
+        en_us: Transferred fuel between station tanks
+    rewards: []
+    shape: circle
+    size: 1.04
+    optional: true
+  - key: station
+    position:
+    - 4.219
+    - -3.781
+    title:
+      ko_kr: 선로에 다는 장치
+      en_us: Track Augments
+    icon:
+      id: minecraft:comparator
+    description:
+      ko_kr:
+      - 선로와 같은 궤간의 장치를 챙겨 빈 직선 선로를 우클릭하세요. 장치 한 가지를 얻으면 여기에 기록됩니다.
+      - 도착을 알릴 감지기와 화차에 짐을 싣는 적재기 중 어느 쪽부터 달아 볼까요?
+      en_us:
+      - Right-click an unused straight with an augment of the same gauge. Any track augment in your inventory counts here.
+      - Would you like a detector to announce arrivals or a loader to fill a waiting wagon?
+    dependencies:
+    - quest: blueprint
+    tasks:
+    - key: sample
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_augment
+          count: 1
+        count: 1
+      title:
+        ko_kr: IR 선로 장치 한 가지
+        en_us: Any IR Track Augment
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    optional: true
+  - key: spike
+    position:
+    - -1.094
+    - -3.094
+    title:
+      ko_kr: 다리 건너까지
+      en_us: Across the Gap
+    icon:
+      id: immersiverailroading:item_golden_spike
+    description:
+      ko_kr:
+      - 반대편 교각까지 선로 길이를 맞춰 볼까요? 황금 선로못으로 설계도 미리보기의 시작점을 우클릭하고, 선로가 끝날 자리도 우클릭하세요.
+      en_us:
+      - Try spanning two bridge piers. Right-click the start of a track preview with the Golden Spike, then right-click the intended endpoint.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_golden_spike
+          count: 1
+        count: 1
+    optional: true
+    shape: square
+    size: 0.95
+    dependencies:
+    - quest: blueprint
+  - key: switch
+    position:
+    - 0.469
+    - -3.094
+    title:
+      ko_kr: 분기기 잠그기
+      en_us: Hold the Points
+    icon:
+      id: immersiverailroading:item_switch_key
+    description:
+      ko_kr:
+      - 스위치 키로 분기기를 우클릭할 때마다 직진 고정, 분기 고정, 잠금 해제로 바뀝니다. 레드스톤으로 다시 움직이려면 잠금을 푸세요.
+      en_us:
+      - Right-click a switch with the Switch Key to cycle through locked straight, locked turn and unlocked. Unlock it to restore redstone control.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_switch_key
+          count: 1
+        count: 1
+    optional: true
+    shape: square
+    size: 0.95
+    dependencies:
+    - quest: blueprint
+  - key: exchange
+    position:
+    - 2.031
+    - -3.094
+    title:
+      ko_kr: 선로를 바꿔 깔다
+      en_us: A Change of Track
+    icon:
+      id: immersiverailroading:item_track_exchanger
+    description:
+      ko_kr:
+      - 선로 교환기를 들고 허공을 우클릭해 새 선로 종류를 고르세요. 바꿀 선로를 우클릭하면 됩니다. 시험선 한 구간부터 바꿔 보세요.
+      en_us:
+      - Right-click the air with the Track Exchanger to choose a track type. Right-click an existing section to replace it. Try a short length in the yard first.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_track_exchanger
+          count: 1
+        count: 1
+    optional: true
+    shape: square
+    size: 0.95
+    dependencies:
+    - quest: blueprint
+  - key: livery
+    position:
+    - -0.906
+    - 2.612
+    title:
+      ko_kr: 우리 노선의 색
+      en_us: Line Colours
+    icon:
+      id: immersiverailroading:item_paint_brush
+    description:
+      ko_kr:
+      - 도색이 여러 가지인 차량에 페인트 붓을 써 보세요. 기관차 한 대만 바꾸거나 편성 전체에 어울리는 색을 골라도 좋아요.
+      en_us:
+      - Try the Paint Brush on rolling stock with several liveries. Repaint a single locomotive or choose a scheme for the whole train.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: immersiverailroading:item_paint_brush
+          count: 1
+        count: 1
+    optional: true
+    shape: square
+    size: 0.95
+    dependencies:
+    - quest: assembled
+  - key: signals
+    position:
+    - -10.156
+    - 2.406
+    title:
+      ko_kr: 한 구간에 한 대씩
+      en_us: One Train per Block
+    icon:
+      id: create:track_signal
+    description:
+      ko_kr:
+      - Create 열차 두 대가 선로를 함께 쓴다면 기차 신호기로 구간을 나누세요. 앞 열차가 빠져나갈 때까지 뒤 열차가 기다릴 곳을 정합니다.
+      en_us:
+      - Divide shared Create track into blocks with Train Signals. Leave room for a second train to wait until the first has cleared the block.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: create:track_signal
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.97
+    dependencies:
+    - quest: tracks
+  - key: observer
+    position:
+    - -10.156
+    - 5.156
+    title:
+      ko_kr: 열차가 지나가면
+      en_us: As the Train Passes
+    icon:
+      id: create:track_observer
+    description:
+      ko_kr:
+      - Create 선로에 기차 감지기를 연결하고 레드스톤 램프를 달아 보세요. 기차가 지나갈 때 역에서 신호를 받을 수 있어요.
+      en_us:
+      - Link a Train Observer to Create track and wire up a redstone lamp. The station can now tell when a train passes.
+    tasks:
+    - key: find
+      type: item
+      fields:
+        item:
+          id: create:track_observer
+          count: 1
+        count: 1
+    optional: true
+    shape: circle
+    size: 0.97
+    dependencies:
+    - quest: tracks
+  images: []
+  quest_links: []
+external_quests: {}

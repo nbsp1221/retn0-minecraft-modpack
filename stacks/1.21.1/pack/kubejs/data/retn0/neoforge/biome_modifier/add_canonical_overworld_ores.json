@@ -1,0 +1,22 @@
+{
+  "type": "neoforge:add_features",
+  "biomes": "#minecraft:is_overworld",
+  "features": [
+    "retn0:ore_aluminum",
+    "retn0:ore_lead",
+    "retn0:ore_silver",
+    "retn0:ore_nickel",
+    "retn0:ore_deep_nickel",
+    "retn0:ore_zinc",
+    "retn0:ore_tin_small",
+    "retn0:ore_tin_large",
+    "retn0:ore_osmium_upper",
+    "retn0:ore_osmium_middle",
+    "retn0:ore_osmium_small",
+    "retn0:ore_uranium_small",
+    "retn0:ore_uranium_buried",
+    "retn0:ore_fluorite_normal",
+    "retn0:ore_fluorite_buried"
+  ],
+  "step": "underground_ores"
+}

@@ -1,0 +1,281 @@
+{
+	id: "7576F6A99A5768B2"
+	group: "2000000000000003"
+	order_index: 0
+	filename: "02b_alloy_workshop"
+	icon: {
+		id: "create:mechanical_mixer"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 4.5d
+			y: -3.0d
+			id: "6162D6919D24C814"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "create:whisk"
+			}
+			optional: true
+			dependencies: ["0B924538B4A521C4"]
+			tasks: [{
+				id: "732F4ADF596AF86A"
+				type: "item"
+				item: {
+					id: "create:whisk"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: -1.5d
+			id: "3DA1C094A943407B"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "create:mechanical_mixer"
+			}
+			dependencies: ["6162D6919D24C814"]
+			tasks: [
+				{
+					id: "7288C4A5A7F1AFFA"
+					type: "item"
+					item: {
+						id: "create:mechanical_mixer"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "0EDEB431D0A40455"
+					type: "item"
+					item: {
+						id: "create:basin"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -3.0d
+			id: "5B8C432C4BF008F0"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "minecraft:kelp"
+			}
+			tasks: [
+				{
+					id: "46633047B0ED06E9"
+					type: "item"
+					item: {
+						id: "minecraft:kelp"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "5A7014C260368220"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: -1.5d
+			id: "6A1A155EBFBDD05C"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "minecraft:clay_ball"
+			}
+			dependencies: [
+				"4D39FA7A15D6A96D"
+				"378251E11078F0CE"
+			]
+			tasks: [
+				{
+					id: "3C106EA54ACC9B0E"
+					type: "item"
+					item: {
+						id: "minecraft:clay_ball"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "54C6DCEB44ED4EA5"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "78E865A9EDC9345D"
+			shape: "hexagon"
+			size: 1.65d
+			icon: {
+				id: "architects_palette:algal_blend"
+			}
+			dependencies: [
+				"5B8C432C4BF008F0"
+				"6A1A155EBFBDD05C"
+				"3DA1C094A943407B"
+			]
+			tasks: [
+				{
+					id: "11A18F0AA8EC5EA6"
+					type: "item"
+					item: {
+						id: "architects_palette:algal_blend"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "309740636D0C280D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: 1.5d
+			id: "76B897449BDB4D3E"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "architects_palette:algal_brick"
+			}
+			dependencies: ["78E865A9EDC9345D"]
+			tasks: [
+				{
+					id: "73EA8F3A52F4F7A8"
+					type: "item"
+					item: {
+						id: "architects_palette:algal_brick"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "44F90E03661B399F"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 2.25d
+			id: "047DB8DDB1B19FC3"
+			shape: "hexagon"
+			size: 1.75d
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			dependencies: [
+				"76B897449BDB4D3E"
+				"1EDD6F176ADDF273"
+			]
+			tasks: [
+				{
+					id: "6DC6A8EFA9CCD631"
+					type: "item"
+					item: {
+						id: "create:andesite_alloy"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "30A19DD46288A5E7"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: -3.0d
+			id: "378251E11078F0CE"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "minecraft:sand"
+			}
+			tasks: [
+				{
+					id: "338C2F3CB0270D7C"
+					type: "item"
+					item: {
+						id: "minecraft:sand"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4EB4F35DB0055107"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.5d
+			y: 0.0d
+			id: "1EDD6F176ADDF273"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "minecraft:andesite"
+			}
+			tasks: [
+				{
+					id: "6AB432AE42C5037D"
+					type: "item"
+					item: {
+						id: "minecraft:andesite"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "2091DD5B0793DD53"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+	]
+	quest_links: [
+		{
+			id: "0C30C6DEDF68A8B8"
+			linked_quest: "4D39FA7A15D6A96D"
+			x: 0.0d
+			y: -3.0d
+			shape: "square"
+			size: 1.0d
+		}
+		{
+			id: "329CEF56DE4939B2"
+			linked_quest: "1AC2B83D2D3E484B"
+			x: 6.35d
+			y: -4.35d
+			shape: "square"
+			size: 1.0d
+		}
+	]
+}

@@ -1,0 +1,215 @@
+schema: 4
+contract: basic-metallurgy
+title: 기초 야금 진행 기준
+scope: 기초 화로 → 수동 제련소 → 청동 합금 → Create 습식 선광
+
+stages:
+  - id: furnace
+    name: 기초 화로
+    input: 구리·주석·납 원석
+    process: 화로 또는 용광로
+    output: 기초 주괴
+    capability: 제련소 건설 재료 확보
+  - id: foundry
+    name: 수동 제련소
+    input: 초기 7종 원석·분쇄된 원석·가루
+    process: 용융 → 주조
+    output: 입력 상태에 따른 0.5~1배 주괴
+    capability: 모든 초기 금속의 저처리량 생산
+  - id: bronze
+    name: 청동 합금
+    input: 구리·주석 주괴
+    process: 제련소 용융·합금·주조
+    output: 청동 주괴
+    capability: 첫 합금과 청동 장비 생산
+  - id: create
+    name: Create 습식 선광
+    input: 초기 7종 원석
+    process: 분쇄 → 선풍기 세척 → 제련소
+    output: 평균 1.33배 주괴
+    capability: 연속 처리와 자동화
+
+primary_metals:
+  - id: copper
+    name: 구리
+    furnace: implemented
+    foundry: implemented
+    create: implemented
+    first_stage: 기초 화로
+  - id: tin
+    name: 주석
+    furnace: implemented
+    foundry: implemented
+    create: implemented
+    first_stage: 기초 화로
+  - id: lead
+    name: 납
+    furnace: implemented
+    foundry: implemented
+    create: implemented
+    first_stage: 기초 화로
+  - id: iron
+    name: 철
+    furnace: removed
+    foundry: implemented
+    create: implemented
+    first_stage: 수동 제련소
+  - id: gold
+    name: 금
+    furnace: removed
+    foundry: implemented
+    create: implemented
+    first_stage: 수동 제련소
+  - id: silver
+    name: 은
+    furnace: removed
+    foundry: implemented
+    create: implemented
+    first_stage: 수동 제련소
+  - id: zinc
+    name: 아연
+    furnace: removed
+    foundry: implemented
+    create: implemented
+    first_stage: 수동 제련소
+
+foundry:
+  minimum_temperature: 1000
+  millibuckets_per_ingot: 90
+  raw_material_mb: 45
+  crushed_raw_mb: 60
+  dust_mb: 90
+  ore_blocks: removed
+  raw_storage_blocks: removed
+
+existing_routes:
+  ore_hammer:
+    source: AllTheOres 광물 망치
+    metals:
+      - aluminum
+      - copper
+      - gold
+      - iridium
+      - iron
+      - lead
+      - nickel
+      - osmium
+      - platinum
+      - silver
+      - tin
+      - uranium
+      - zinc
+    ie_duplicates_removed:
+      - copper
+      - tin
+      - lead
+      - iron
+      - gold
+      - silver
+      - zinc
+    input: 원석 또는 광석 1 + 광물 망치
+    output: 가루 1
+    foundry_equivalent: 초기 7종은 주괴 1 (1x)
+    status: ATO 지원 금속에 동일 적용; 시대별 우회는 해당 금속 설계에서 판정
+
+future_metals:
+  - id: nickel
+    name: 니켈
+    first_stage: 광물 망치로 만든 가루를 수동 제련소에서 용융, IE 분쇄기로 증산
+  - id: aluminum
+    name: 알루미늄
+    first_stage: IE 아크로
+  - id: osmium
+    name: 오스뮴
+    first_stage: IE 아크로
+  - id: uranium
+    name: 우라늄
+    first_stage: Mekanism 농축기에서 가루를 옐로 케이크로 가공
+  - id: platinum
+    name: 백금
+    first_stage: 후기 특수 공정
+  - id: iridium
+    name: 이리듐
+    first_stage: 후기 특수 공정
+
+bronze:
+  status: implemented
+  copper_ingots: 3
+  tin_ingots: 1
+  millibuckets_per_ingot: 90
+  molten_bronze: 360
+  bronze_ingots: 4
+  consumed_molds: 4
+
+create:
+  wash_bonus: 0.3333333333333333
+  millstone_ticks:
+    raw: 400
+    raw_block: 1200
+    ore: 500
+  crushing_wheels_ticks:
+    raw: 200
+    raw_block: 600
+    ore: 250
+  copper_ore:
+    guaranteed_crushed_raw: 3
+    bonus_crushed_raw_chance: 0.5
+  byproducts:
+    copper: 점토 덩이 50%
+    iron: 레드스톤 가루 75%
+    gold: 네더 석영 50%
+    zinc: 화약 25%
+
+entry_costs:
+  - facility: 내화 점토 양동이
+    cost: 내화 점토 3개로 성형 후 화로에서 200틱 소성; 용암 운반 후 재사용
+  - facility: 제련소 제어기
+    cost: 내화 벽돌 8 + 화로 1
+  - facility: 액체 가열 코일
+    cost: 구리 주괴 5 + 유체 파이프 1 + 내화 벽돌 3
+  - facility: 기계식 압착기
+    cost: 철 블록 1 = 철 9
+  - facility: 밀폐형 선풍기의 프로펠러
+    cost: 철 판 4 = 철 4
+  - facility: 첫 세척 선풍기용 철 (새 IE 망치 포함)
+    cost: 철 6 = 재사용 IE 망치 2 + 철판 4
+  - facility: 첫 세척 선풍기용 철 (기존 ATO 망치 사용)
+    cost: 철 8 = 철판 4 (판당 주괴 2)
+
+alloy_boundaries:
+  - id: brass
+    name: 황동
+    first_stage: Create 가열 혼합
+  - id: steel
+    name: 강철
+    first_stage: IE 고로
+  - id: electrum
+    name: 일렉트럼
+    first_stage: IE 합금 가마
+  - id: constantan
+    name: 콘스탄탄
+    first_stage: Create 혼합기 또는 IE 합금 가마
+
+acceptance:
+  - 내화 점토 용기로 철 없이 용암 원천을 채집하고 제련소 연료 탱크에 주입한다. 초기 수동 운반에 펌프를 요구하지 않는다.
+  - 구리·주석·납만 화로와 용광로에서 지질 원료를 주괴로 생산한다.
+  - Productive Metalworks 제련소는 초기 일곱 금속의 원석을 45 mB, 분쇄된 원석을 60 mB, 가루를 90 mB로 용융한다.
+  - 초기 일곱 금속의 광석 블록과 원석 저장 블록은 제련소의 별도 수율 경로가 아니며 기존 아이템 분해·채굴 경로를 사용한다.
+  - AllTheOres 광물 망치는 지원하는 모든 금속의 원석 또는 광석 1개를 가루 1개로 만든다.
+  - 초기 일곱 금속은 IE 엔지니어의 망치로 분쇄되지 않으며 수동 광물 분쇄는 AllTheOres 광물 망치 하나로 통일한다.
+  - 후기 금속의 수동 분쇄를 시대 추론만으로 차단하지 않으며 실제 우회 여부는 해당 금속의 공정을 설계할 때 판정한다.
+  - 구리 주괴 3개와 주석 주괴 1개는 제련소에서 청동 주괴 4개 상당으로 합금된다.
+  - 초기 일곱 금속은 맷돌과 분쇄 휠에서 분쇄된 원석으로 도달한다.
+  - 초기 일곱 금속의 분쇄된 원석은 선풍기 세척에서 가루 1개와 33.33% 확률의 추가 가루로 도달한다.
+  - 분쇄된 원석과 가루는 화로 또는 용광로에서 주괴로 도달하지 않는다.
+  - 초기 일곱 금속의 가루는 Productive Metalworks 제련소에서 주괴 1개 상당인 용융 금속 90 mB로 도달한다.
+  - 재활용, 구조물 전리품, 몹 드롭, 거래와 보상은 이 계약에서 변경하지 않는다.
+  - 변경된 공정에 외부 원료 없는 양의 수율 순환이 없다.
+
+playtest:
+  - 원석 0.5배와 분쇄된 원석 0.67배가 막힘 없는 비효율적 대안으로 기능하는가.
+  - 가루 1배 경로가 Create 진입 전 필요한 금속을 충분히 공급하는가.
+  - 맷돌 라인이 2~4인 플레이에서 지나치게 느리거나 빠르지 않은가.
+  - 평균 1.33x의 확률 출력이 플레이어에게 불공정하게 느껴지지 않는가.
+  - 소모성 내화 점토 주형이 청동 생산을 과도하게 반복적으로 만들지 않는가.
+  - 부산물이 초반 저장 공간을 과도하게 압박하지 않는가.

@@ -1,0 +1,629 @@
+{
+	id: "74859FB12D583F36"
+	group: "2000000000000003"
+	order_index: 2
+	filename: "11_petroleum"
+	icon: {
+		id: "immersivepetroleum:derrick"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -7.5d
+			y: -3.0d
+			id: "1CEF0C456DB0AC17"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:seismic_survey"
+			}
+			tasks: [{
+				id: "629A3515F6B44521"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:seismic_survey"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.0d
+			y: -3.0d
+			id: "290A0AAC0750AAAB"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:survey_result"
+			}
+			dependencies: ["1CEF0C456DB0AC17"]
+			tasks: [{
+				id: "6066341FA0B46C4F"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:survey_result"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -4.5d
+			y: -1.5d
+			id: "36E57AADF386D757"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersivepetroleum:oiltank"
+			}
+			tasks: [
+				{
+					id: "0EA53D9D1F33EE94"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_oiltank"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "3C8B3AD8F4C5799E"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:oiltank"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -4.5d
+			y: -3.0d
+			id: "3CFFC7795A7354D9"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersivepetroleum:derrick"
+			}
+			dependencies: ["290A0AAC0750AAAB"]
+			tasks: [
+				{
+					id: "1276ED1D589C28D2"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_derrick"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "5CC0F42663A0AFD9"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:derrick"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 1.5d
+			id: "5DB6DD96AA9F2928"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersivepetroleum:pumpjack"
+			}
+			dependencies: ["45D3C568573487CF"]
+			tasks: [
+				{
+					id: "73A3C41377FE838D"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_pumpjack"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "56ABB25E52ADE5FE"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:pumpjack"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 3.0d
+			id: "6CB46BB0A5B0AE63"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:auto_lubricator"
+			}
+			optional: true
+			dependencies: [
+				"5DB6DD96AA9F2928"
+				"66AD8CE707648560"
+			]
+			tasks: [{
+				id: "5F54405E34894024"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:auto_lubricator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: 0.0d
+			id: "45D3C568573487CF"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersivepetroleum:crudeoil_bucket"
+			}
+			dependencies: ["6BF42A31BDC1E3E2"]
+			tasks: [{
+				id: "7D30D5F3B361E1A2"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:crudeoil_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.5d
+			y: 0.0d
+			id: "7D7A0F7993DDF904"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "immersivepetroleum:distillation_tower"
+			}
+			dependencies: ["45D3C568573487CF"]
+			tasks: [
+				{
+					id: "7B0CD2E3EF74459F"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_distillationtower"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "2D941BB427AB41CC"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:distillation_tower"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.73d
+			y: -1.18d
+			id: "63ED498869E2D27B"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:fluid_sorter"
+			}
+			optional: true
+			tasks: [{
+				id: "0B465F2C05AEE3F2"
+				type: "item"
+				item: {
+					id: "immersiveengineering:fluid_sorter"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.5d
+			y: 1.5d
+			id: "66AD8CE707648560"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:lubricant_bucket"
+			}
+			optional: true
+			dependencies: ["7D7A0F7993DDF904"]
+			tasks: [{
+				id: "3FCC2E2083FC6E60"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:lubricant_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -3.0d
+			id: "21AAF1E7876EFA19"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersivepetroleum:bitumen"
+			}
+			optional: true
+			dependencies: ["7D7A0F7993DDF904"]
+			tasks: [{
+				id: "038C4B966530AAAF"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:bitumen"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: -3.0d
+			id: "5D1D6CF0B3B7980F"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:petcoke"
+			}
+			optional: true
+			dependencies: ["5D07A2A46EADA31F"]
+			tasks: [{
+				id: "276778646B80D208"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:petcoke"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: -1.5d
+			id: "010D663E3B7BA029"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:naphtha_bucket"
+			}
+			dependencies: ["7D7A0F7993DDF904"]
+			tasks: [
+				{
+					id: "5E99AF3E5E37B5B9"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:naphtha_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "31FCA11A230A54F0"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:gasoline_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: 0.0d
+			id: "448EB3096F3A2D04"
+			shape: "hexagon"
+			size: 1.15d
+			icon: {
+				id: "immersivepetroleum:kerosene_bucket"
+			}
+			dependencies: ["7D7A0F7993DDF904"]
+			tasks: [
+				{
+					id: "7172547A837D8243"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:kerosene_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "30658E50F860743D"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:gasoline_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 0.0d
+			id: "330303A36345BC02"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:benzol_bucket"
+			}
+			dependencies: ["448EB3096F3A2D04"]
+			tasks: [
+				{
+					id: "577A00E123A971D8"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:benzol_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3E98FDF08C0E1DF0"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:gasoline_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 0.0d
+			id: "5F50466BF52F0006"
+			shape: "hexagon"
+			size: 1.35d
+			icon: {
+				id: "immersivepetroleum:gasoline_bucket"
+			}
+			dependencies: [
+				"010D663E3B7BA029"
+				"330303A36345BC02"
+			]
+			tasks: [{
+				id: "2DF31B94A9375225"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:gasoline_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: 2.22d
+			id: "3B8705424CC42F34"
+			shape: "hexagon"
+			size: 1.25d
+			icon: {
+				id: "immersivepetroleum:diesel_sulfur_bucket"
+			}
+			optional: true
+			tasks: [
+				{
+					id: "78B83FA3A5ECCBCA"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:diesel_sulfur_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "59EA4CB355D22034"
+					type: "item"
+					item: {
+						id: "immersivepetroleum:diesel_bucket"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 2.22d
+			id: "29C3EAD20EC2E5B4"
+			shape: "hexagon"
+			size: 1.15d
+			icon: {
+				id: "immersivepetroleum:hydrotreater"
+			}
+			optional: true
+			dependencies: ["3B8705424CC42F34"]
+			tasks: [
+				{
+					id: "098D65F67EAF7444"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_hydrotreater"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "136E00A1436FEED8"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:hydrotreater"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 4.5d
+			y: 2.22d
+			id: "4DFC643EC20DCC67"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:diesel_bucket"
+			}
+			optional: true
+			dependencies: ["29C3EAD20EC2E5B4"]
+			tasks: [{
+				id: "7E33523CA7997DFC"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:diesel_bucket"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.0d
+			y: 3.52d
+			id: "6350F9F5BDC08F06"
+			shape: "circle"
+			size: 0.9d
+			icon: {
+				id: "immersiveengineering:dust_sulfur"
+			}
+			optional: true
+			dependencies: ["29C3EAD20EC2E5B4"]
+			tasks: [{
+				id: "1338EE460349AADF"
+				type: "item"
+				item: {
+					id: "immersiveengineering:dust_sulfur"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.0d
+			y: -1.5d
+			id: "6BF42A31BDC1E3E2"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersiveengineering:fluid_pipe"
+			}
+			dependencies: [
+				"36E57AADF386D757"
+				"3CFFC7795A7354D9"
+			]
+			tasks: [{
+				id: "1E9B510AE2CD3ABC"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.5d
+			y: -3.0d
+			id: "5D07A2A46EADA31F"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:coker_unit"
+			}
+			optional: true
+			dependencies: ["21AAF1E7876EFA19"]
+			tasks: [
+				{
+					id: "56D97C9D2F15AF82"
+					type: "advancement"
+					advancement: "immersivepetroleum:main/mb_cokerunit"
+					criterion: ""
+					optional_task: true
+				}
+				{
+					id: "4E9D4115BC4FBC8D"
+					type: "observation"
+					observation_type: "block"
+					to_observe: "immersivepetroleum:coker_unit"
+					timer: 0L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 3.0d
+			id: "1A06F9FEE4F6DE55"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:paraffin_wax"
+			}
+			optional: true
+			dependencies: ["66AD8CE707648560"]
+			tasks: [{
+				id: "638EDEF400BB5D6F"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:paraffin_wax"
+					count: 1
+				}
+				count: 2L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 1.5d
+			id: "5235D10B384B4375"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "immersivepetroleum:oil_can"
+			}
+			optional: true
+			dependencies: ["66AD8CE707648560"]
+			tasks: [{
+				id: "56C3B41C894F22C7"
+				type: "item"
+				item: {
+					id: "immersivepetroleum:oil_can"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+	]
+}

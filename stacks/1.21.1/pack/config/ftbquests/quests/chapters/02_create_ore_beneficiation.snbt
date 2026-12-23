@@ -1,0 +1,485 @@
+{
+	id: "53DEFC335652EF26"
+	group: "2000000000000001"
+	order_index: 2
+	filename: "02_create_ore_beneficiation"
+	icon: {
+		id: "create:encased_fan"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: 1.0d
+			y: -4.72d
+			id: "02825EACA86E9160"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "architects_palette:algal_blend"
+			}
+			tasks: [{
+				id: "526289ADCCDB1FF8"
+				type: "item"
+				item: {
+					id: "architects_palette:algal_blend"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.0d
+			y: -3.42d
+			id: "56DAA4504B892C8B"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "architects_palette:algal_brick"
+			}
+			dependencies: ["02825EACA86E9160"]
+			tasks: [{
+				id: "065B7D576E56D4D3"
+				type: "item"
+				item: {
+					id: "architects_palette:algal_brick"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: -1.45d
+			id: "0B924538B4A521C4"
+			shape: "hexagon"
+			size: 1.88d
+			icon: {
+				id: "create:andesite_alloy"
+			}
+			dependencies: [
+				"56DAA4504B892C8B"
+				"3EABE18DBB6D451A"
+			]
+			tasks: [{
+				id: "2834EFF6ADDC8F50"
+				type: "item"
+				item: {
+					id: "create:andesite_alloy"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.25d
+			y: 0.55d
+			id: "219E9190C978A3D0"
+			shape: "square"
+			size: 1.42d
+			icon: {
+				id: "create:shaft"
+			}
+			dependencies: ["0B924538B4A521C4"]
+			tasks: [
+				{
+					id: "7BBA4C94CB2F1E99"
+					type: "item"
+					item: {
+						id: "create:shaft"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "5BEFC23CB29F7408"
+					type: "item"
+					item: {
+						id: "create:cogwheel"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.82d
+			y: 0.03d
+			id: "0213334B3E84A3EB"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "create:water_wheel"
+			}
+			optional: true
+			dependencies: ["0B924538B4A521C4"]
+			tasks: [{
+				id: "2249E3EA5C966A3F"
+				type: "item"
+				item: {
+					id: "create:water_wheel"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: 0.55d
+			id: "5C7CB1AD1026075B"
+			shape: "square"
+			size: 1.42d
+			icon: {
+				id: "create:propeller"
+			}
+			dependencies: [
+				"0B924538B4A521C4"
+				"2FC65B10EDCAE050"
+			]
+			tasks: [{
+				id: "32499599B7805AEB"
+				type: "item"
+				item: {
+					id: "create:propeller"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -2.25d
+			y: 2.0d
+			id: "4388F7DB9BD1609B"
+			shape: "square"
+			size: 1.42d
+			icon: {
+				id: "create:crushed_raw_iron"
+			}
+			dependencies: ["219E9190C978A3D0"]
+			tasks: [{
+				id: "2C28360C78047049"
+				type: "item"
+				item: {
+					id: "create:crushed_raw_iron"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.25d
+			y: 2.0d
+			id: "4D39FA7A15D6A96D"
+			shape: "square"
+			size: 1.42d
+			icon: {
+				id: "create:encased_fan"
+			}
+			dependencies: [
+				"5C7CB1AD1026075B"
+				"5E3D88E26279DD12"
+			]
+			tasks: [{
+				id: "68B893E4B407764A"
+				type: "item"
+				item: {
+					id: "create:encased_fan"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 3.6d
+			id: "2EA855BA722DCA65"
+			shape: "hexagon"
+			size: 1.7d
+			icon: {
+				id: "alltheores:iron_dust"
+			}
+			dependencies: [
+				"4388F7DB9BD1609B"
+				"4D39FA7A15D6A96D"
+			]
+			tasks: [
+				{
+					id: "6CBE060B415CEE49"
+					type: "item"
+					item: {
+						id: "alltheores:iron_dust"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1B5105B2A56C394D"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.25d
+			y: 5.0d
+			id: "0F4A8FA679CE9A52"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "minecraft:hopper"
+			}
+			dependencies: ["4388F7DB9BD1609B"]
+			tasks: [{
+				id: "744C79DE1EFF795F"
+				type: "checkmark"
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 1.56d
+			y: 5.0d
+			id: "186004E0425F4299"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:belt_connector"
+			}
+			dependencies: ["2EA855BA722DCA65"]
+			tasks: [
+				{
+					id: "120F06A8527AF36A"
+					type: "item"
+					item: {
+						id: "create:andesite_funnel"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1A3DC6CA1FB6C078"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 6.4d
+			id: "1AC2B83D2D3E484B"
+			shape: "hexagon"
+			size: 1.95d
+			icon: {
+				id: "minecraft:iron_ingot"
+			}
+			dependencies: [
+				"0F4A8FA679CE9A52"
+				"186004E0425F4299"
+				"433DDC33D2847B02"
+			]
+			tasks: [
+				{
+					id: "5B0909FE346083B3"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ingot"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "1BD50AA83CF7C4DA"
+					type: "checkmark"
+				}
+			]
+			rewards: [{
+				id: "48D194062D56EFB4"
+				type: "item"
+				item: {
+					id: "minecraft:lantern"
+					count: 1
+				}
+				count: 4
+			}]
+		}
+		{
+			x: -3.59d
+			y: 2.95d
+			id: "2DE20396CE4B36C4"
+			shape: "circle"
+			size: 1.0d
+			icon: {
+				id: "create:crushing_wheel"
+			}
+			optional: true
+			dependencies: ["4388F7DB9BD1609B"]
+			tasks: [{
+				id: "18304F9DE51E3772"
+				type: "item"
+				count: 2L
+				item: {
+					id: "create:crushing_wheel"
+					count: 1
+				}
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.7d
+			y: -1.45d
+			id: "2049A23E8C5ED2D4"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_press"
+			}
+			optional: true
+			dependencies: ["0B924538B4A521C4"]
+			tasks: [
+				{
+					id: "7DBF78A5DCB559EF"
+					type: "item"
+					item: {
+						id: "create:mechanical_press"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "68BB5FD1BE878183"
+					type: "item"
+					item: {
+						id: "alltheores:iron_plate"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "41C24AA92F22A4C3"
+					type: "checkmark"
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.85d
+			y: -2.35d
+			id: "598C66D81B581B6A"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "create:mechanical_pump"
+			}
+			optional: true
+			dependencies: [
+				"0B924538B4A521C4"
+				"3092967BE621CDB3"
+			]
+			tasks: [
+				{
+					id: "4ED9863AC7739284"
+					type: "item"
+					item: {
+						id: "create:mechanical_pump"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "4A2F635592301D84"
+					type: "item"
+					item: {
+						id: "create:hand_crank"
+						count: 1
+					}
+					count: 1L
+				}
+				{
+					id: "09791CF51BD7E261"
+					type: "item"
+					item: {
+						id: "create:cogwheel"
+						count: 1
+					}
+					count: 1L
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -1.0d
+			y: -3.42d
+			id: "3EABE18DBB6D451A"
+			shape: "hexagon"
+			size: 1.4d
+			icon: {
+				id: "minecraft:andesite"
+			}
+			tasks: [{
+				id: "187A0BCDC86E2240"
+				type: "item"
+				item: {
+					id: "minecraft:andesite"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 0.0d
+			y: 0.9d
+			id: "5E3D88E26279DD12"
+			shape: "square"
+			size: 1.0d
+			icon: {
+				id: "create:andesite_casing"
+			}
+			dependencies: ["0B924538B4A521C4"]
+			tasks: [{
+				id: "36FA980A23670725"
+				type: "item"
+				item: {
+					id: "create:andesite_casing"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+	]
+	quest_links: [
+		{
+			id: "4F5E75C4EBB83E4E"
+			linked_quest: "2FC65B10EDCAE050"
+			x: 3.53d
+			y: 0.12d
+			shape: "square"
+			size: 1.1d
+		}
+		{
+			id: "0710ED7FCA9B1047"
+			linked_quest: "6162D6919D24C814"
+			x: 3.7d
+			y: -3.0d
+			shape: "circle"
+			size: 1.0d
+		}
+		{
+			id: "0DC7314E2373BA53"
+			linked_quest: "78125FDC9541509F"
+			x: 0.0d
+			y: 8.05d
+			shape: "hexagon"
+			size: 1.35d
+		}
+	]
+}

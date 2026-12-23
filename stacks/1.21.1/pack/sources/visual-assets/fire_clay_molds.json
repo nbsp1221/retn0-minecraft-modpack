@@ -1,0 +1,20 @@
+{
+  "schema": 1,
+  "item": "kubejs:ingot_fire_clay_mold",
+  "texture": "kubejs:item/ingot_fire_clay_mold",
+  "generator": "kubejs/client_scripts/integration/fire_clay_mold.js",
+  "rgb": "productivemetalworks:block/fire_clay",
+  "alpha": "productivemetalworks:item/ingot_cast",
+  "surfaces": [
+    "inventory",
+    "casting-table-slot"
+  ],
+  "transition": {
+    "from": "kubejs:blank_fire_clay_mold",
+    "preserve": [
+      "every visible fire-clay pixel",
+      "generated-item representation",
+      "renderer scale and orientation"
+    ]
+  }
+}

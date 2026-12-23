@@ -1,0 +1,707 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: space_expedition
+  filename: 07_space_expedition
+  group: '2000000000000001'
+  order_index: 7
+  icon:
+    id: ad_astra:tier_1_rocket
+  title:
+    ko_kr: 07. 첫 달 탐사
+    en_us: 07. First Lunar Mission
+  description:
+    ko_kr: 가운데 조립동은 기체를, 양쪽 작업장은 산소와 연료를 맡습니다. 달에 두고 올 발사대도 한 개 더 챙기세요.
+    en_us: Assemble the rocket in the middle. Prepare oxygen and fuel on either side, and pack another launch pad for the Moon.
+  default_quest_shape: square
+  quests:
+  - key: mission_order
+    id: 7BFED800826626C4
+    position:
+    - -0.75
+    - -5
+    title:
+      ko_kr: NASA 조립동
+      en_us: The Assembly Hall
+    icon:
+      id: ad_astra:nasa_workbench
+    description:
+      ko_kr:
+      - NASA 제작대 옆에 부품을 모을 상자를 두고 EMI에서 ‘1 티어 로켓’을 찾아보세요. 날개와 동체, 연료 탱크, 엔진과 노즈콘을 모을 차례예요.
+      - ''
+      - 엔진과 노즈콘은 가방에 넣고 앞 장에 완료 표시가 뜰 때까지 기다렸다가 조립하세요. 기계로 넘긴 중간재도 함께 기록돼요.
+      en_us:
+      - Set a parts chest beside the NASA Workbench. Look up the Tier 1 Rocket in EMI and gather the fins, hull blocks, tanks, engine and nose cone.
+      - ''
+      - Keep the engine and nose cone in your inventory until the earlier chapters mark them complete. This also records intermediates sent straight to assembly.
+    dependencies: []
+    tasks:
+    - key: nasa_workbench
+      type: item
+      fields:
+        item:
+          id: ad_astra:nasa_workbench
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1.2
+  - key: airframe
+    id: 7FBA8E33D209DBC0
+    position:
+    - -2.25
+    - -5
+    title:
+      ko_kr: 날개 네 장
+      en_us: Four Fins
+    icon:
+      id: ad_astra:rocket_fin
+    description:
+      ko_kr:
+      - 제철소에 강철판 16장을 주문하세요. 판 금형을 끼운 IE 금속 압축기에 강철판 네 장을 한 번에 넣으면 로켓 날개 한 장이 나와요. 네 번 반복하세요. 다음 로켓에도 같은 묶음이 들어가요.
+      en_us:
+      - Order 16 steel plates. Run batches of four through the IE Metal Press with the plate mold to get four fins. Every new rocket needs another set.
+    dependencies:
+    - quest: steel_and_power.metal_press
+    tasks:
+    - key: rocket_fin
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_fin
+          count: 1
+        count: 4
+        optional_task: true
+    - key: accept_tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+  - key: mission_nose
+    id: 3574A03BBE7A1199
+    position:
+    - -3.75
+    - -5
+    title:
+      ko_kr: 기수에 실을 전원
+      en_us: Power in the Nose
+    icon:
+      id: ad_astra:rocket_nose_cone
+    description:
+      ko_kr:
+      - 공학 프로세서와 플루토늄 알갱이를 납판과 강철판으로 감싸세요. 알갱이는 기내 전원용이에요. 연료는 오른쪽에서 고르세요.
+      en_us:
+      - Enclose the engineering processor and plutonium pellet in lead and steel plates. The pellet represents onboard power. Choose a propellant on the right.
+    dependencies:
+    - quest: digital_chemistry.engineering_processor
+    - quest: nuclear_operations.plutonium
+    tasks:
+    - key: rocket_nose_cone
+      type: item
+      fields:
+        item:
+          id: ad_astra:rocket_nose_cone
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+  - key: engine
+    id: 6C1A76473E0C541F
+    position:
+    - 3.75
+    - -5
+    title:
+      ko_kr: 첫 로켓 엔진
+      en_us: The First Engine
+    icon:
+      id: ad_astra:steel_engine
+    description:
+      ko_kr:
+      - 엔진 프레임과 팬에 HDPE 시트, 궁극 제어 회로 두 개와 강철 부품을 조립하세요. 두 번째 엔진도 만들어 두면 달에서 가져올 금속으로 개량할 수 있습니다.
+      en_us:
+      - Fit a frame and fan with an HDPE sheet, two ultimate control circuits and steel parts. A spare engine can take an upgrade with metal from the Moon.
+    dependencies:
+    - quest: polymer_chemistry.polymer
+    - quest: digital_chemistry.advanced_controls
+    tasks:
+    - key: steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+  - key: tanks
+    id: 75E8B4B19F2A890F
+    position:
+    - 2.25
+    - -5
+    title:
+      ko_kr: 강철 탱크 두 개
+      en_us: Two Steel Tanks
+    icon:
+      id: ad_astra:steel_tank
+    description:
+      ko_kr:
+      - 가스 탱크 두 개를 강철판과 강철봉으로 감싸세요. 같은 탱크가 다음 기체에도 들어갑니다. 달에서 가져올 데시로 한 쌍을 더 개량할 수 있게 부품을 남겨 두세요.
+      en_us:
+      - Reinforce two gas tanks with steel plates and rods. Save the parts for a second pair. Lunar Desh will let you upgrade them for the next ship.
+    dependencies: []
+    tasks:
+    - key: steel_tank
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_tank
+          count: 1
+        count: 2
+        optional_task: true
+    - key: accept_tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: square
+    size: 1
+  - key: rocket
+    id: 6947B8DF8105A2F5
+    position:
+    - 0.0
+    - -2.0
+    title:
+      ko_kr: 달로 가는 첫 로켓
+      en_us: Your First Moon Rocket
+    icon:
+      id: ad_astra:tier_1_rocket
+    description:
+      ko_kr:
+      - NASA 제작대에서 강철 블록 여섯 개에 로켓 노즈콘, 날개 네 장, 탱크 두 개와 엔진을 조립하세요. 다음 제작을 위해 지상 공장의 주문 상자를 다시 비워 두세요.
+      en_us:
+      - Assemble six steel blocks, a nose, four fins, two tanks and an engine in the NASA Workbench. Clear the order chest for the next build.
+    dependencies:
+    - quest: mission_order
+    - quest: airframe
+    - quest: mission_nose
+    - quest: engine
+    - quest: tanks
+    - quest: hull
+    tasks:
+    - key: tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 2.35
+  - key: suit
+    id: 71169915F71AC215
+    position:
+    - -5.75
+    - -2.45
+    title:
+      ko_kr: 우주복 한 벌
+      en_us: A Suit for Vacuum
+    icon:
+      id: ad_astra:space_suit
+    description:
+      ko_kr:
+      - 한 사람당 우주복 한 벌이 필요해요. 헬멧부터 부츠까지 네 부위를 가방에 넣고 책에 표시되면 상의부터 산소 생성기에 보내세요.
+      en_us:
+      - Make one suit per traveller. Keep all four pieces in your inventory until the book registers them, then take the chest piece to the oxygen loader.
+    dependencies: []
+    tasks:
+    - key: space_helmet
+      type: item
+      fields:
+        item:
+          id: ad_astra:space_helmet
+          count: 1
+        count: 1
+    - key: space_suit
+      type: item
+      fields:
+        item:
+          id: ad_astra:space_suit
+          count: 1
+        count: 1
+    - key: space_pants
+      type: item
+      fields:
+        item:
+          id: ad_astra:space_pants
+          count: 1
+        count: 1
+    - key: space_boots
+      type: item
+      fields:
+        item:
+          id: ad_astra:space_boots
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+  - key: air_supply
+    id: 35C1BC1E200A6329
+    position:
+    - -4.3
+    - -2.45
+    title:
+      ko_kr: 물에서 산소로
+      en_us: Air from Water
+    icon:
+      id: ad_astra:oxygen_loader
+    description:
+      ko_kr:
+      - 산소 생성기에 전력과 물을 공급하세요. 일반 우주복 상의를 가득 채우려면 물이 25양동이 필요해요.
+      - ''
+      - 양동이로 넣다가 멈췄나요? 빈 양동이는 16개까지만 쌓여요. 한 번 비워 주거나 물을 배관으로 보내세요.
+      en_us:
+      - Supply the oxygen loader with power and water. A full standard space suit chestpiece takes 25 buckets of water.
+      - ''
+      - Stopped feeding water by hand? Empty buckets stack to 16. Clear the output once or pipe the water in.
+    dependencies: []
+    tasks:
+    - key: oxygen_loader
+      type: item
+      fields:
+        item:
+          id: ad_astra:oxygen_loader
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1
+  - key: oxygen_charge
+    id: 031A76303A8ACCBA
+    position:
+    - -5.02
+    - -1.0
+    title:
+      ko_kr: 우주복에 산소 채우기
+      en_us: Fill the Suit
+    icon:
+      id: ad_astra:gas_tank
+    description:
+      ko_kr:
+      - 산소 생성기에서 우주복 상의와 여분의 가스 탱크를 채우세요. 탐사 중 산소가 떨어지면 탱크를 들고 우클릭을 유지해 입고 있는 우주복에 보충하세요.
+      en_us:
+      - Fill the chest piece and a spare gas tank in the Oxygen Loader. When oxygen runs low, hold the tank and keep using it to refill the suit you are wearing.
+    dependencies:
+    - quest: suit
+    - quest: air_supply
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 탑승자마다 산소를 채운 우주복 착용
+        en_us: Each traveller is wearing a charged suit
+    rewards: []
+    shape: hexagon
+    size: 1.55
+  - key: oil_feed
+    id: 375AB2186C003806
+    position:
+    - 6.56
+    - -1.0
+    title:
+      ko_kr: 바다와 유전의 원유
+      en_us: Oil from Sea or Well
+    icon:
+      id: ad_astra:oil_bucket
+    description:
+      ko_kr:
+      - 바다 위 검은 기둥에서 Ad Astra 원유를 뜨거나 유전에서 IP 원유를 가져오세요. 정제소로 바로 보냈다면 완성된 로켓 연료 한 통도 인정됩니다.
+      en_us:
+      - Collect Ad Astra oil from a black plume at sea or IP crude from a well. If you piped it straight to the refinery, a bucket of finished rocket fuel also counts.
+    dependencies: []
+    tasks:
+    - key: oil_bucket
+      type: item
+      fields:
+        item:
+          id: ad_astra:oil_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_refined_fuel
+      type: item
+      fields:
+        item:
+          id: ad_astra:fuel_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    - key: crude
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:crudeoil_bucket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+  - key: refinery
+    id: 1C7CEB29E192B353
+    position:
+    - 6.56
+    - 0.3
+    title:
+      ko_kr: 연료 정제소
+      en_us: Fuel Refinery
+    icon:
+      id: ad_astra:fuel_refinery
+    description:
+      ko_kr:
+      - Ad Astra 연료 정제소에 전력을 연결하세요. 원유를 받는 쪽과 완성된 연료를 꺼낼 쪽에 각각 용기를 두세요.
+      en_us:
+      - Connect power to the Ad Astra Fuel Refinery. Leave containers for incoming oil and a separate set for finished fuel.
+    dependencies: []
+    tasks:
+    - key: fuel_refinery
+      type: item
+      fields:
+        item:
+          id: ad_astra:fuel_refinery
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 1
+    optional: true
+  - key: fuel_reserve
+    id: 2354EA8C5272CB70
+    position:
+    - 3.0
+    - -0.35
+    title:
+      ko_kr: 왕복할 연료
+      en_us: Fuel for Both Legs
+    icon:
+      id: ad_astra:fuel_bucket
+    description:
+      ko_kr:
+      - 바이오디젤, 로켓 연료, 경유, 황 함유 경유는 편도 세 양동이, 극저온 연료는 한 양동이입니다. 한 종류를 골라 왕복할 만큼 준비하세요.
+      - ''
+      - 웅크린 채 로켓을 우클릭해 왼쪽 위 칸에 한 통씩 넣고 빈 양동이를 꺼내세요. 귀환 연료와 여분의 발사대는 짐칸에 실으세요.
+      en_us:
+      - Choose one fuel. Each launch takes three buckets of biodiesel, rocket fuel, diesel or sulfurized diesel, or one bucket of cryo fuel. Bring twice that for a round trip.
+      - ''
+      - Sneak and right-click the rocket. Feed the top left slot one bucket at a time and take out the empties. Pack the return fuel and spare pad in the cargo hold.
+    dependencies:
+    - quest: power_grid.biodiesel
+    - quest: refined
+    - quest: cryo
+    - quest: petroleum.diesels
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 출발 연료를 넣고 귀환 연료와 발사대를 실었다
+        en_us: Fuelled the rocket and packed return fuel and a spare pad
+    rewards: []
+    shape: hexagon
+    size: 1.55
+    fields:
+      dependency_requirement: one_completed
+  - key: launch_pad
+    id: 714CA1A442B0CD9C
+    position:
+    - -1.85
+    - -0.05
+    title:
+      ko_kr: 지구에 하나, 짐칸에 하나
+      en_us: Pack a Spare Pad
+    icon:
+      id: ad_astra:launch_pad
+    description:
+      ko_kr:
+      - 하늘이 트인 3×3 자리를 비우고 중앙 받침 위에 로켓 발사대 하나를 놓으세요. 로켓은 중앙에 놓고 귀환용 발사대도 챙기세요.
+      - ''
+      - 급유 전에 레드스톤 신호를 끊으세요. 신호가 있으면 무인 상태에서도 발사 카운트다운이 시작될 수 있어요.
+      en_us:
+      - Clear a 3×3 space under open sky. Put one launch pad on a solid central support, place the rocket in the middle and pack a spare pad.
+      - ''
+      - Disconnect redstone before fuelling. A powered pad can start the countdown without a pilot.
+    dependencies: []
+    tasks:
+    - key: launch_pad
+      type: item
+      fields:
+        item:
+          id: ad_astra:launch_pad
+          count: 1
+        count: 1
+    rewards: []
+    shape: square
+    size: 1.24
+  - key: departure
+    id: 3BCF10D30D4EF143
+    position:
+    - -1.85
+    - 1.46
+    title:
+      ko_kr: 착륙선에서 짐 찾기
+      en_us: Unloading the Lander
+    icon:
+      id: minecraft:chest
+    description:
+      ko_kr:
+      - 우주복 산소와 귀환용 연료·발사대를 확인하세요. 탑승 후 점프 키로 발사하고 달을 고르세요.
+      - ''
+      - 착륙선으로 바뀌면 땅에 닿을 때까지 점프 키를 길게 눌러 감속하세요. 너무 빠르게 착지하면 폭발합니다. 내린 뒤 웅크리고 착륙선을 우클릭해 로켓과 짐을 회수하세요.
+      en_us:
+      - Check suit oxygen, return fuel and the spare pad. Board, press jump to launch and select the Moon.
+      - ''
+      - Once in the lander, hold jump to slow down until touchdown. A hard landing can cause an explosion. Dismount, then sneak and right-click the lander to recover the rocket and cargo.
+    dependencies:
+    - quest: rocket
+    - quest: launch_pad
+    - quest: oxygen_charge
+    - quest: fuel_reserve
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 착륙선을 감속해 착지하고 로켓과 짐 회수
+        en_us: Slowed the lander, touched down and recovered rocket and cargo
+    rewards: []
+    shape: circle
+    size: 1.02
+    optional: true
+    fields:
+      hide_dependency_lines: true
+  - key: refined
+    id: 48B2C2280B72187E
+    position:
+    - 5.15
+    - -0.35
+    title:
+      ko_kr: 로켓 연료 한 통
+      en_us: A Bucket of Rocket Fuel
+    icon:
+      id: ad_astra:fuel_bucket
+    description:
+      ko_kr:
+      - Ad Astra 연료 정제소에 어느 쪽 원유든 넣고 로켓 연료를 받으세요. 같은 부피의 연료가 나옵니다. 왕복하려면 여섯 양동이가 필요해요.
+      en_us:
+      - Feed either oil to the Ad Astra Fuel Refinery and collect an equal volume of rocket fuel. Allow six buckets for a round trip.
+    dependencies:
+    - quest: oil_feed
+    - quest: refinery
+    tasks:
+    - key: fuel_bucket
+      type: item
+      fields:
+        item:
+          id: ad_astra:fuel_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 1.25
+    optional: true
+  - key: cryo
+    id: 2435230B99549AFE
+    position:
+    - 3.3
+    - -2.62
+    title:
+      ko_kr: 얼음 연료
+      en_us: Ice Fuel
+    icon:
+      id: ad_astra:cryo_fuel_bucket
+    description:
+      ko_kr:
+      - 화성의 오스트럼으로 극저온 냉동고를 만드세요. 달이나 화성에서 모은 얼음 조각 40개로 한 번 발사할 분량이 나옵니다.
+      en_us:
+      - Build a Cryo Freezer with Ostrum from Mars. Forty ice shards gathered on the Moon or Mars yield enough fuel for one launch.
+    dependencies: []
+    tasks:
+    - key: cryo_fuel_bucket
+      type: item
+      fields:
+        item:
+          id: ad_astra:cryo_fuel_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.88
+    optional: true
+  - key: hull
+    title:
+      ko_kr: 강철로 감싼 동체
+      en_us: Steel Hull
+    icon:
+      id: alltheores:steel_block
+    description:
+      ko_kr:
+      - 기수와 엔진 사이를 채울 강철 블록 여섯 개를 조립동으로 보내세요. 날개용 강철판과는 별도 주문입니다.
+      - ''
+      - 강철 블록을 한 번에 받거나, 조립을 마친 뒤 로켓을 꺼내세요.
+      en_us:
+      - Send six steel blocks to the assembly hall to fill the space between nose and engine. The fin order takes plates from a separate batch.
+      - ''
+      - Collect the six blocks together or pick up the assembled rocket.
+    tasks:
+    - key: accept_steel_block
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_block
+          count: 1
+        count: 6
+        optional_task: true
+    - key: accept_tier_1_rocket
+      type: item
+      fields:
+        item:
+          id: ad_astra:tier_1_rocket
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    dependencies: []
+    position:
+    - 0.75
+    - -5
+    shape: square
+    size: 1
+  - key: moon
+    id: 7DF765F0C98B1651
+    position:
+    - 0.0
+    - 1.75
+    title:
+      ko_kr: 달에 닿은 공장
+      en_us: Lunar Arrival
+    icon:
+      id: ad_astra:moon_stone
+    description:
+      ko_kr:
+      - 달 상공에 진입했습니다. 착륙선이 땅에 닿을 때까지 점프 키를 길게 눌러 감속하세요.
+      - ''
+      - 첫 철판 네 장으로 선풍기를 만들던 공장에서 달까지 왔네요. 여기서 본편은 끝입니다. 짐을 챙겨 집으로 돌아가도 좋고, 더 멀리 가고 싶다면 탐험과 도전에서 ‘달 너머의 원정’을 펼쳐 보세요.
+      en_us:
+      - You’ve entered lunar skies. Hold jump to slow the lander until touchdown.
+      - ''
+      - Your factory started with four iron sheets for a fan. Now it’s taken you to the Moon. That’s the end of the campaign. Bring your cargo home or open Beyond the Moon under Exploration and Challenges for another voyage.
+    dependencies:
+    - quest: rocket
+    tasks:
+    - key: arrival
+      id: 7A534C6778FFECD6
+      type: dimension
+      fields:
+        dimension: ad_astra:moon
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:painting
+          count: 1
+        count: 1
+    shape: hexagon
+    size: 2.24
+  images: []
+  quest_links:
+  - key: metal_press
+    quest: steel_and_power.metal_press
+    position:
+    - -1.5
+    - -6.5
+    size: 1
+    shape: square
+  - key: plutonium
+    quest: nuclear_operations.plutonium
+    position:
+    - -3
+    - -6.5
+    size: 1
+    shape: square
+  - key: engineering_processor
+    quest: digital_chemistry.engineering_processor
+    position:
+    - -4.5
+    - -6.5
+    size: 1
+    shape: square
+  - key: advanced_controls
+    quest: digital_chemistry.advanced_controls
+    position:
+    - 4.5
+    - -6.5
+    size: 1
+    shape: square
+  - key: polymer
+    quest: polymer_chemistry.polymer
+    position:
+    - 3
+    - -6.5
+    size: 1
+    shape: square
+  - key: biodiesel
+    quest: power_grid.biodiesel
+    position:
+    - 2.55
+    - 1.55
+    size: 1
+    shape: circle
+  - key: diesels
+    quest: petroleum.diesels
+    position:
+    - 4.05
+    - 1.28
+    size: 1
+    shape: circle
+external_quests:
+  digital_chemistry.advanced_controls: 6818BC8C94D85319
+  digital_chemistry.engineering_processor: 626F84F86D345A0A
+  nuclear_operations.plutonium: 4E082107AFC9817F
+  polymer_chemistry.polymer: 14E7FAE4FF2323A9
+  power_grid.biodiesel: 51CEEDEC0AAE5B7D
+  steel_and_power.metal_press: 73BC44EABA29047D
+  petroleum.diesels: 3B8705424CC42F34

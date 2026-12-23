@@ -1,0 +1,12 @@
+증류탑
+원유 한 줄기에서 여러 제품을
+<&distillationtower0>
+가열기와 증류 기둥을 그림처럼 쌓은 뒤 레드스톤 엔지니어링 블록에 엔지니어의 망치를 사용하세요.<np>
+가열기 위쪽에 전력을 연결하고 아래쪽에 원유를 넣으세요. 옆면의 주황색 배출구 한 곳에서 여러 유체가 나옵니다. 유체 라우터로 유체마다 다른 탱크를 지정하세요. 고체인 역청은 앞쪽으로 나옵니다.
+
+제어판에 레드스톤 신호를 보내면 작동을 멈춥니다. 엔지니어의 드라이버로 신호에 따른 동작을 반대로 바꿀 수 있습니다.<np>
+§l원유 증류§r
+<link;immersivepetroleum:fluids;나프타;naphtha>, <link;immersivepetroleum:fluids;등유;kerosene>, <link;immersivepetroleum:fluids;황 함유 경유;diesel>, <link;immersivepetroleum:fluids;윤활유;lubricant>가 나옵니다. 황 함유 경유에서 황을 분리할 때는 <link;immersivepetroleum:hydrotreater;고압 정제기>를 씁니다.
+
+§l등유 재증류§r
+등유 일부를 다시 증류하면 벤졸과 황 함유 경유가 나옵니다. 벤졸과 나프타를 IE 정제기에 넣으면 <link;immersivepetroleum:fluids;휘발유;gasoline>가 됩니다. 항공기에 쓸 등유는 따로 남겨 두세요.

@@ -1,0 +1,147 @@
+{
+  "aliases": [
+    {
+      "stacks": [
+        "item:alltheores:iron_plate",
+        "item:create:iron_sheet",
+        "item:ad_astra:iron_plate"
+      ],
+      "text": "alias.retn0.plate_iron"
+    },
+    {
+      "stacks": [
+        "item:alltheores:steel_plate",
+        "item:ad_astra:steel_plate"
+      ],
+      "text": "alias.retn0.plate_steel"
+    },
+    {
+      "stacks": [
+        "item:alltheores:copper_plate",
+        "item:create:copper_sheet"
+      ],
+      "text": "alias.retn0.plate_copper"
+    },
+    {
+      "stacks": [
+        "item:alltheores:gold_plate",
+        "item:create:golden_sheet"
+      ],
+      "text": "alias.retn0.plate_gold"
+    },
+    {
+      "stacks": [
+        "item:alltheores:lead_plate"
+      ],
+      "text": "alias.retn0.plate_lead"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:mold_plate"
+      ],
+      "text": "alias.retn0.mold_plate"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:mold_rod"
+      ],
+      "text": "alias.retn0.mold_rod"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:blast_furnace"
+      ],
+      "text": "alias.retn0.furnace"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:advanced_blast_furnace",
+        "item:immersiveengineering:blastbrick_reinforced"
+      ],
+      "text": "alias.retn0.improved_furnace"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:metal_press"
+      ],
+      "text": "alias.retn0.metal_press"
+    },
+    {
+      "stacks": [
+        "item:immersivepetroleum:seismic_survey"
+      ],
+      "text": "alias.retn0.oil_survey"
+    },
+    {
+      "stacks": [
+        "item:immersivepetroleum:hydrotreater"
+      ],
+      "text": "alias.retn0.desulfurization"
+    },
+    {
+      "stacks": [
+        "item:immersivepetroleum:distillation_tower"
+      ],
+      "text": "alias.retn0.oil_refining"
+    },
+    {
+      "stacks": [
+        "item:immersivepetroleum:kerosene_bucket"
+      ],
+      "text": "alias.retn0.jet_fuel"
+    },
+    {
+      "stacks": [
+        "item:immersivepetroleum:gasoline_bucket"
+      ],
+      "text": "alias.retn0.avgas"
+    },
+    {
+      "stacks": [
+        "item:immersiveengineering:fluid_sorter"
+      ],
+      "text": "alias.retn0.fluid_router"
+    },
+    {
+      "stacks": [
+        "item:mts:ifs.cessna_152",
+        "item:mts:ifs.cessna_152_black",
+        "item:mts:ifs.cessna_152_blue",
+        "item:mts:ifs.cessna_152_green",
+        "item:mts:ifs.cessna_152_olive",
+        "item:mts:ifs.cessna_152_purple",
+        "item:mts:ifs.cessna_152_red",
+        "item:mts:ifs.cessna_152_yellow"
+      ],
+      "text": "alias.retn0.cessna_152"
+    },
+    {
+      "stacks": [
+        "item:mts:ifs.airbus_h145",
+        "item:mts:ifs.airbus_h145_black",
+        "item:mts:ifs.airbus_h145_blue",
+        "item:mts:ifs.airbus_h145_bluewhite",
+        "item:mts:ifs.airbus_h145_dgray",
+        "item:mts:ifs.airbus_h145_gray",
+        "item:mts:ifs.airbus_h145_red",
+        "item:mts:ifs.airbus_h145_yellow"
+      ],
+      "text": "alias.retn0.airbus_h145"
+    },
+    {
+      "stacks": [
+        "item:mts:ifs.boeing_757_200",
+        "item:mts:ifs.boeing_757_200_airchina",
+        "item:mts:ifs.boeing_757_200_american",
+        "item:mts:ifs.boeing_757_200_boeing",
+        "item:mts:ifs.boeing_757_200_british",
+        "item:mts:ifs.boeing_757_200_cebupacific",
+        "item:mts:ifs.boeing_757_200_delta",
+        "item:mts:ifs.boeing_757_200_eastern",
+        "item:mts:ifs.boeing_757_200_kna",
+        "item:mts:ifs.boeing_757_200_phuket"
+      ],
+      "text": "alias.retn0.boeing_757_200"
+    }
+  ]
+}

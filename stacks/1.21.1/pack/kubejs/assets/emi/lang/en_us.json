@@ -1,0 +1,21 @@
+{
+  "alias.retn0.plate_iron": "Iron Sheet",
+  "alias.retn0.plate_steel": "Steel Sheet",
+  "alias.retn0.plate_copper": "Copper Sheet",
+  "alias.retn0.plate_gold": "Gold Sheet",
+  "alias.retn0.plate_lead": "Lead Sheet",
+  "alias.retn0.mold_plate": "Plate Mold",
+  "alias.retn0.mold_rod": "Rod Mold",
+  "alias.retn0.furnace": "Blast Furnace",
+  "alias.retn0.improved_furnace": "Improved Blast Furnace",
+  "alias.retn0.metal_press": "Metal Press",
+  "alias.retn0.oil_survey": "Oil Prospecting",
+  "alias.retn0.desulfurization": "Desulfurization",
+  "alias.retn0.oil_refining": "Crude Oil Distillation",
+  "alias.retn0.jet_fuel": "Jet Fuel",
+  "alias.retn0.avgas": "Avgas",
+  "alias.retn0.fluid_router": "Fluid Router",
+  "alias.retn0.cessna_152": "Cessna 152",
+  "alias.retn0.airbus_h145": "Airbus H145 Helicopter",
+  "alias.retn0.boeing_757_200": "Boeing 757-200 Airliner"
+}

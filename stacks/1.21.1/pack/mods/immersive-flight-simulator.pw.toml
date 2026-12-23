@@ -1,0 +1,8 @@
+name = "Immersive Flight Simulator"
+filename = "Immersive-Flight-Simulator 2.1.2 21.jar"
+side = "both"
+
+[download]
+url = "https://mediafilez.forgecdn.net/files/8503/861/Immersive-Flight-Simulator%202.1.2%2021.jar"
+hash-format = "sha512"
+hash = "72c28d7722bf7e6e78dd6ddd27960fa525ac59ccec49b1f67f40ce460258a025063d0a6b59821cb8156daee2552f4d451b52e09ed5e3ec90b7dccadaa93129e9"

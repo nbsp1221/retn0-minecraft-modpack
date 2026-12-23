@@ -1,0 +1,1759 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: factory_network
+  filename: 05b_factory_network
+  group: '2000000000000003'
+  order_index: 3
+  icon:
+    id: ae2:pattern_provider
+  title:
+    ko_kr: AE2 · 저장과 자동 주문
+    en_us: AE2 · Storage and Autocrafting
+  description:
+    ko_kr: 상자 하나로 시작해 보세요. 마지막에는 강철 케이싱 한 개를 주문하면 제철소와 인쇄실이 함께 돌아갑니다.
+    en_us: Start with a single chest. By the end, one order for a steel casing will start both the steelworks and the print room.
+  default_quest_shape: square
+  quests:
+  - key: charge
+    position:
+    - -10.5
+    - -1.42
+    title:
+      ko_kr: 두 번째 충전부터는
+      en_us: The Next Charge
+    icon:
+      id: ae2:charger
+    description:
+      ko_kr:
+      - 충전기 위나 아래에 나무 손잡이를 달고 돌려 보세요. 같은 자리에 전력을 공급해도 됩니다.
+      en_us:
+      - Fit a wooden crank above or below the charger and turn it, or supply power through either face.
+    tasks:
+    - key: ae2_charger
+      type: item
+      fields:
+        item:
+          id: ae2:charger
+          count: 1
+        count: 1
+    dependencies:
+    - quest: charged
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: quartz
+    position:
+    - -10.5
+    - 1.42
+    title:
+      ko_kr: 수정을 기르는 벽
+      en_us: A Wall of Quartz
+    icon:
+      id: ae2:growth_accelerator
+    description:
+      ko_kr:
+      - 운석에서 찾은 싹트는 서투스 석영 블록 곁에 수정 성장 가속기를 붙이고 전력을 연결하세요. 수정이 자랄 면은 비워 두세요.
+      en_us:
+      - Power a growth accelerator next to budding certus quartz from a meteorite. Leave room for clusters to grow.
+    tasks:
+    - key: ae2_growth_accelerator
+      type: item
+      fields:
+        item:
+          id: ae2:growth_accelerator
+          count: 1
+        count: 1
+    dependencies:
+    - quest: charged
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: charged
+    position:
+    - -10.5
+    - 0.0
+    title:
+      ko_kr: 번개를 머금은 석영
+      en_us: Charged Certus Quartz
+    icon:
+      id: ae2:charged_certus_quartz_crystal
+    description:
+      ko_kr:
+      - 운석 근처에서 서투스 석영 수정을 구해 충전기에 넣으세요. 충전된 수정이 있다면 바로 물가로 가도 좋습니다.
+      en_us:
+      - Charge certus quartz from a meteorite. If you already have a charged crystal, head straight to the water.
+    tasks:
+    - key: ae2_charged_certus_quartz_crystal
+      type: item
+      fields:
+        item:
+          id: ae2:charged_certus_quartz_crystal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_fluix_crystal
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_crystal
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies: []
+    rewards: []
+    optional: false
+    shape: hexagon
+    size: 1.55
+  - key: fluix_crystal
+    position:
+    - -9.05
+    - 0.0
+    title:
+      ko_kr: 물속에서 만나는 셋
+      en_us: Three in Water
+    icon:
+      id: ae2:fluix_crystal
+    description:
+      ko_kr:
+      - 충전된 서투스 석영 수정과 네더 석영, 레드스톤 가루를 같은 물에 던지세요. 액정 수정이 떠오릅니다.
+      en_us:
+      - Drop charged certus quartz, nether quartz and redstone dust into the same pool to form fluix crystals.
+    tasks:
+    - key: ae2_fluix_crystal
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_crystal
+          count: 1
+        count: 1
+    dependencies:
+    - quest: charged
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+    id: 11CF20F6AED20D42
+  - key: fluix
+    position:
+    - -7.65
+    - 0.0
+    title:
+      ko_kr: 창고까지 한 가닥
+      en_us: A Line to the Warehouse
+    icon:
+      id: ae2:fluix_glass_cable
+    description:
+      ko_kr:
+      - 액정 ME 유리 케이블로 전력과 채널을 함께 보냅니다. 첫 선은 상자 앞까지 짧게 깔아 보세요.
+      en_us:
+      - Fluix glass cable carries power and channels together. Run a short length to your first chest.
+    tasks:
+    - key: ae2_fluix_glass_cable
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_glass_cable
+          count: 1
+        count: 1
+    dependencies:
+    - quest: fluix_crystal
+    rewards: []
+    optional: false
+    shape: square
+    size: 1.25
+    id: 5F1323C1A7EA02CC
+  - key: network_power
+    position:
+    - -6.08
+    - 1.45
+    title:
+      ko_kr: 공장의 전기를 ME로
+      en_us: Factory Power for ME
+    icon:
+      id: ae2:energy_acceptor
+    description:
+      ko_kr:
+      - 전력망과 ME 케이블 사이에 에너지 수용기를 놓으세요. 케이블에 바로 다는 형태도 있습니다.
+      en_us:
+      - Put an energy acceptor between your FE supply and the ME cable. A cable-mounted version works too.
+    tasks:
+    - key: ae2_energy_acceptor
+      type: item
+      fields:
+        item:
+          id: ae2:energy_acceptor
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_cable_energy_acceptor
+      type: item
+      fields:
+        item:
+          id: ae2:cable_energy_acceptor
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies: []
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+    id: 48C226D94620444C
+  - key: buffer
+    position:
+    - -7.12
+    - 2.4
+    title:
+      ko_kr: 정전에 대비한 여유분
+      en_us: A Little Reserve
+    icon:
+      id: ae2:energy_cell
+    description:
+      ko_kr:
+      - 에너지 셀을 케이블에 연결하세요. 잠깐 전력이 끊겨도 저장망이 버텨 줍니다.
+      en_us:
+      - Connect an energy cell to the cable to ride out brief interruptions.
+    tasks:
+    - key: ae2_energy_cell
+      type: item
+      fields:
+        item:
+          id: ae2:energy_cell
+          count: 1
+        count: 1
+    dependencies:
+    - quest: network_power
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: terminal
+    position:
+    - -6.08
+    - 0.0
+    title:
+      ko_kr: ME 터미널
+      en_us: Your First Terminal
+    icon:
+      id: ae2:terminal
+    description:
+      ko_kr:
+      - 04장에서 만든 논리 프로세서로 형성 코어와 소멸 코어를 만드세요. 두 코어에 논리 프로세서와 조명판을 더하면 ME 터미널이 됩니다.
+      en_us:
+      - Use logic processors from Chapter 04 to make formation and annihilation cores. Combine both cores with another logic processor and an illuminated panel for an ME terminal.
+    tasks:
+    - key: ae2_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:terminal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_crafting_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_pattern_encoding_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_encoding_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: digital_chemistry.logic_processor
+    - quest: fluix
+    rewards: []
+    optional: true
+    shape: square
+    size: 1
+  - key: first_network
+    position:
+    - -4.55
+    - 0.0
+    title:
+      ko_kr: 그 상자 어디였더라
+      en_us: Which Chest?
+    icon:
+      id: minecraft:barrel
+    description:
+      ko_kr:
+      - 상자에 저장 버스를 붙이거나 드라이브에 셀을 끼우세요. 터미널에 물건을 넣고 다시 꺼내 보세요.
+      - 화면은 켜지는데 물건이 안 들어간다면 먼저 저장 공간을 확인하세요. 터미널은 창고의 창구입니다.
+      en_us:
+      - Fit a storage bus to a chest or load a cell into a drive. Insert an item through the terminal and take it back out.
+      - If the screen lights up but refuses items, check the storage. The terminal is just the counter.
+    tasks:
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 터미널에서 물건을 넣고 다시 꺼냄
+        en_us: Insert and retrieve stock through a terminal
+      id: 1A4B0CB2DC76BBD6
+    dependencies:
+    - quest: terminal
+    - quest: network_power
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:bookshelf
+          count: 1
+        count: 3
+    optional: false
+    shape: hexagon
+    size: 1.55
+    id: 470F8C4ACC40F6C9
+  - key: storage_bus
+    position:
+    - -6.08
+    - -1.45
+    title:
+      ko_kr: 상자는 그대로
+      en_us: Keep the Chests
+    icon:
+      id: ae2:storage_bus
+    description:
+      ko_kr:
+      - 상자에 저장 버스를 붙이면 내용물을 옮기지 않고도 ME에서 꺼내 쓸 수 있어요. 서랍을 한곳에서 관리한다면 서랍 제어기에 붙여도 좋아요.
+      en_us:
+      - Mount a storage bus on a chest to access its contents in place. For a bank of drawers, try the drawer controller.
+    tasks:
+    - key: storage_bus
+      type: item
+      fields:
+        item:
+          id: ae2:storage_bus
+          count: 1
+        count: 1
+    dependencies:
+    - quest: digital_chemistry.logic_processor
+    - quest: terminal
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: drive
+    position:
+    - -4.55
+    - -1.5
+    title:
+      ko_kr: 열 칸짜리 드라이브
+      en_us: Ten Bays
+    icon:
+      id: ae2:drive
+    description:
+      ko_kr:
+      - 한 대에 저장 셀 열 개가 들어갑니다. 셀마다 들어오는 물건을 정해 두면 광석과 잡동사니가 한데 섞이지 않아요.
+      en_us:
+      - One drive holds ten cells. Partition them to keep bulk ore apart from miscellaneous drops.
+    tasks:
+    - key: ae2_drive
+      type: item
+      fields:
+        item:
+          id: ae2:drive
+          count: 1
+        count: 1
+    dependencies:
+    - quest: terminal
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1.2
+  - key: cell_store
+    position:
+    - -4.55
+    - -3.17
+    title:
+      ko_kr: 첫 아이템 셀
+      en_us: The First Item Cell
+    icon:
+      id: ae2:item_storage_cell_1k
+    description:
+      ko_kr:
+      - 셀을 드라이브에 끼우세요. 용량과 종류 수는 따로 셉니다. 자리가 남아도 63종이 차면 새 종류의 물건은 받지 못해요.
+      en_us:
+      - Insert a cell into the drive. Bytes and types are separate limits. Even with bytes to spare, a full set of 63 types leaves no slot for a new kind of item.
+    tasks:
+    - key: ae2_item_storage_cell_1k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_1k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_item_storage_cell_4k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_4k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_item_storage_cell_16k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_16k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_item_storage_cell_64k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_64k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_item_storage_cell_256k
+      type: item
+      fields:
+        item:
+          id: ae2:item_storage_cell_256k
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: drive
+    rewards: []
+    optional: true
+    shape: hexagon
+    size: 1.55
+    id: 20EC2F56CDF3EAD2
+  - key: partition
+    position:
+    - -5.4
+    - -4.45
+    title:
+      ko_kr: 철 전용 칸
+      en_us: Iron Only
+    icon:
+      id: ae2:cell_workbench
+    description:
+      ko_kr:
+      - 셀 작업대에 빈 셀을 넣고 철괴를 필터로 지정하세요. 철괴만 받도록 설정한 셀을 드라이브에 돌려놓으세요.
+      en_us:
+      - Put an empty cell in the cell workbench, set an iron ingot as its filter and return the partitioned cell to the drive.
+    tasks:
+    - key: ae2_cell_workbench
+      type: item
+      fields:
+        item:
+          id: ae2:cell_workbench
+          count: 1
+        count: 1
+    dependencies:
+    - quest: cell_store
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: migrate
+    position:
+    - -3.7
+    - -4.45
+    title:
+      ko_kr: 셀을 갈아 끼울 때
+      en_us: Moving Day
+    icon:
+      id: ae2:io_port
+    description:
+      ko_kr:
+      - 더 큰 셀을 드라이브에 먼저 끼우세요. ME 입출력 포트를 셀에서 네트워크로 옮기는 방향으로 설정하고 작은 셀을 비우세요.
+      en_us:
+      - Fit the larger cell first. Set the ME IO port to transfer from cells to the network, then empty the smaller one.
+    tasks:
+    - key: ae2_io_port
+      type: item
+      fields:
+        item:
+          id: ae2:io_port
+          count: 1
+        count: 1
+    dependencies:
+    - quest: cell_store
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: fluids
+    position:
+    - -3.2
+    - -2.85
+    title:
+      ko_kr: 액체도 한 칸
+      en_us: A Bay for Fluids
+    icon:
+      id: ae2:fluid_storage_cell_1k
+    description:
+      ko_kr:
+      - 액체 저장 셀을 드라이브에 넣고 물탱크에서 반입해 보세요. 아이템 셀과 같은 드라이브를 씁니다.
+      en_us:
+      - Fit a fluid cell in the same drive as your item cells. Try importing water from a tank.
+    tasks:
+    - key: ae2_fluid_storage_cell_1k
+      type: item
+      fields:
+        item:
+          id: ae2:fluid_storage_cell_1k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_fluid_storage_cell_4k
+      type: item
+      fields:
+        item:
+          id: ae2:fluid_storage_cell_4k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_fluid_storage_cell_16k
+      type: item
+      fields:
+        item:
+          id: ae2:fluid_storage_cell_16k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_fluid_storage_cell_64k
+      type: item
+      fields:
+        item:
+          id: ae2:fluid_storage_cell_64k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_fluid_storage_cell_256k
+      type: item
+      fields:
+        item:
+          id: ae2:fluid_storage_cell_256k
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: drive
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.9
+  - key: chemicals
+    position:
+    - -3.2
+    - -1.55
+    title:
+      ko_kr: 산소를 담는 셀
+      en_us: Oxygen on File
+    icon:
+      id: appmek:chemical_storage_cell_1k
+    description:
+      ko_kr:
+      - Applied Mekanistics의 화학 저장 셀을 쓰면 전기 분해기에서 나오는 산소도 저장할 수 있어요. 반입 버스는 산소를 내보내는 면에 붙이세요.
+      en_us:
+      - An Applied Mekanistics chemical cell can store oxygen from the electrolytic separator. Fit an import bus on its oxygen output face.
+    tasks:
+    - key: appmek_chemical_storage_cell_1k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_1k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_4k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_4k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_16k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_16k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_64k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_64k
+          count: 1
+        count: 1
+        optional_task: true
+    - key: appmek_chemical_storage_cell_256k
+      type: item
+      fields:
+        item:
+          id: appmek:chemical_storage_cell_256k
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: drive
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.9
+  - key: smart
+    position:
+    - -7.65
+    - 1.45
+    title:
+      ko_kr: 케이블에 켜진 불
+      en_us: Count the Lights
+    icon:
+      id: ae2:fluix_smart_cable
+    description:
+      ko_kr:
+      - 스마트 케이블의 표시를 보고 어느 구간에 채널이 몰리는지 찾으세요. 제어기가 없으면 망 전체가 여덟 채널을 나눠 써요.
+      en_us:
+      - Read the lights on smart cable to find a bottleneck. Without a controller, the entire network shares eight channels.
+    tasks:
+    - key: ae2_fluix_smart_cable
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_smart_cable
+          count: 1
+        count: 1
+    dependencies:
+    - quest: fluix
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: channels
+    position:
+    - -8.85
+    - 2.95
+    title:
+      ko_kr: 여덟 자리 너머
+      en_us: Beyond Eight Channels
+    icon:
+      id: ae2:controller
+    description:
+      ko_kr:
+      - ME 제어기를 연결하세요. 제어기 한 면에서 최대 32채널을 꺼낼 수 있지만 일반 케이블로 이어진 구간은 여전히 여덟 채널입니다.
+      en_us:
+      - Connect an ME controller. Each face supplies up to 32 channels, but ordinary cable still carries eight.
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: ae2:controller
+          count: 1
+        count: 1
+      id: 4FC1A0DD54E0E10F
+    - key: commission
+      type: checkmark
+      title:
+        ko_kr: 제어기를 연결하고 채널 사용량 확인
+        en_us: Connect the controller and read channel use
+      id: 508CD82B96773021
+    dependencies:
+    - quest: smart
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1.25
+    id: 359B3DEEA8AC5D26
+  - key: dense_cable
+    position:
+    - -8.85
+    - 4.28
+    title:
+      ko_kr: 간선과 지선
+      en_us: Trunk and Branch
+    icon:
+      id: ae2:fluix_smart_dense_cable
+    description:
+      ko_kr:
+      - 제어기에서 조밀 스마트 케이블을 뽑고 작업장마다 일반 케이블로 갈라 주세요. 간선 하나로 여덟 채널짜리 지선 네 개를 감당합니다.
+      en_us:
+      - Run smart dense cable from a controller face. Split into ordinary cable at each workshop to serve four eight-channel branches.
+    tasks:
+    - key: ae2_fluix_smart_dense_cable
+      type: item
+      fields:
+        item:
+          id: ae2:fluix_smart_dense_cable
+          count: 1
+        count: 1
+    dependencies:
+    - quest: channels
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+    id: 6EBE5A0AB44ED5EE
+  - key: p2p
+    position:
+    - -10.05
+    - 4.28
+    title:
+      ko_kr: 벽 건너편의 채널
+      en_us: Channels Through the Wall
+    icon:
+      id: ae2:me_p2p_tunnel
+    description:
+      ko_kr:
+      - ME P2P 터널 한 쌍을 운반용 네트워크에 붙이세요. 메모리 카드로 입력 쪽 설정을 저장하고 출력 쪽에 적용하면 멀리 떨어진 작업장까지 채널을 보낼 수 있어요.
+      en_us:
+      - Fit a pair of ME P2P tunnels to a carrier network. Save the input with a memory card and apply it to the output to carry channels to a distant workshop.
+    tasks:
+    - key: ae2_me_p2p_tunnel
+      type: item
+      fields:
+        item:
+          id: ae2:me_p2p_tunnel
+          count: 1
+        count: 1
+    - key: ae2_memory_card
+      type: item
+      fields:
+        item:
+          id: ae2:memory_card
+          count: 1
+        count: 1
+    dependencies:
+    - quest: dense_cable
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: network_tool
+    position:
+    - -10.05
+    - 2.95
+    title:
+      ko_kr: 대기 전력
+      en_us: Idle Draw
+    icon:
+      id: ae2:network_tool
+    description:
+      ko_kr:
+      - 네트워크 도구를 들고 케이블을 살펴보세요. 저장망에 붙은 장치와 대기 전력부터 확인할 수 있습니다.
+      en_us:
+      - Use a network tool on a cable to inspect the devices on the grid and their idle draw.
+    tasks:
+    - key: ae2_network_tool
+      type: item
+      fields:
+        item:
+          id: ae2:network_tool
+          count: 1
+        count: 1
+    dependencies:
+    - quest: channels
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: access
+    position:
+    - -7.65
+    - -1.45
+    title:
+      ko_kr: 케이블이 끝나는 곳
+      en_us: Beyond the Cable
+    icon:
+      id: ae2:wireless_access_point
+    description:
+      ko_kr:
+      - ME 무선 액세스 포인트를 저장망에 연결하세요. 무선 부스터를 넣을수록 멀리 닿지만 전력 소모도 커집니다.
+      en_us:
+      - Connect a wireless access point to the network. Boosters extend its range and raise its power draw.
+    tasks:
+    - key: ae2_wireless_access_point
+      type: item
+      fields:
+        item:
+          id: ae2:wireless_access_point
+          count: 1
+        count: 1
+    dependencies:
+    - quest: fluix
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: wireless
+    position:
+    - -8.85
+    - -2.95
+    title:
+      ko_kr: 주머니 속 창고
+      en_us: Warehouse to Go
+    icon:
+      id: ae2:wireless_terminal
+    description:
+      ko_kr:
+      - 무선 터미널을 충전한 다음 액세스 포인트에 연결하세요. 조립 현장에서 빠뜨린 부품이 있을 때 유용합니다.
+      en_us:
+      - Charge the wireless terminal and link it at the access point. Fetch forgotten parts from the construction site.
+    tasks:
+    - key: ae2_wireless_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:wireless_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_wireless_crafting_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:wireless_crafting_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: access
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1.25
+  - key: wireless_craft
+    position:
+    - -10.1
+    - -2.95
+    title:
+      ko_kr: 현장 작업대
+      en_us: Field Workbench
+    icon:
+      id: ae2:wireless_crafting_terminal
+    description:
+      ko_kr:
+      - 무선 조합 터미널로 바꾸면 공장 지붕에서도 케이블을 더 만들 수 있어요.
+      en_us:
+      - Upgrade to a wireless crafting terminal to craft more cable without climbing down from the roof.
+    tasks:
+    - key: ae2_wireless_crafting_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:wireless_crafting_terminal
+          count: 1
+        count: 1
+    dependencies:
+    - quest: wireless
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: io
+    position:
+    - -3.2
+    - 1.5
+    title:
+      ko_kr: 기계 옆 작은 창고
+      en_us: A Local Buffer
+    icon:
+      id: ae2:interface
+    description:
+      ko_kr:
+      - ME 인터페이스에 유지할 품목과 수량을 지정하세요. 기계가 꺼내 쓸 때마다 저장망에서 빈자리를 채웁니다.
+      en_us:
+      - Set the stock and amounts to keep in an ME interface. As a machine takes items, the network refills the buffer.
+    tasks:
+    - key: ae2_interface
+      type: item
+      fields:
+        item:
+          id: ae2:interface
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_cable_interface
+      type: item
+      fields:
+        item:
+          id: ae2:cable_interface
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: first_network
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: import
+    position:
+    - -5.93
+    - 3.05
+    title:
+      ko_kr: 공장에서 창고로
+      en_us: From Factory to Storage
+    icon:
+      id: ae2:import_bus
+    description:
+      ko_kr:
+      - 완성품이 쌓이는 상자에 ME 반입 버스를 붙이세요. 저장 버스와 달리 물건을 실제로 꺼내 저장망에 넣습니다.
+      en_us:
+      - Fit an import bus to an output chest. Unlike a storage bus, it physically moves the contents into ME.
+    tasks:
+    - key: ae2_import_bus
+      type: item
+      fields:
+        item:
+          id: ae2:import_bus
+          count: 1
+        count: 1
+    dependencies:
+    - quest: first_network
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1.2
+  - key: export
+    position:
+    - -4.39
+    - 1.6
+    title:
+      ko_kr: 창고에서 공장으로
+      en_us: From Storage to Factory
+    icon:
+      id: ae2:export_bus
+    description:
+      ko_kr:
+      - ME 반출 버스를 기계 입력면에 붙이고 내보낼 품목을 지정하세요. 빈칸으로 두면 아무것도 보내지 않습니다.
+      en_us:
+      - Fit an export bus to a machine input and set the item filter. An empty filter sends nothing.
+    tasks:
+    - key: ae2_export_bus
+      type: item
+      fields:
+        item:
+          id: ae2:export_bus
+          count: 1
+        count: 1
+    dependencies:
+    - quest: first_network
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: filters
+    position:
+    - -6.68
+    - 4.25
+    title:
+      ko_kr: 한 번에 여러 품목
+      en_us: More Filter Slots
+    icon:
+      id: ae2:capacity_card
+    description:
+      ko_kr:
+      - 반입 버스에 용량 카드를 넣고 같은 상자에서 여러 품목만 골라 가져오세요. 부산물을 남겨 둘 때 편합니다.
+      en_us:
+      - Add a capacity card to an import bus. Select several products from a shared chest and leave the byproducts behind.
+    tasks:
+    - key: ae2_capacity_card
+      type: item
+      fields:
+        item:
+          id: ae2:capacity_card
+          count: 1
+        count: 1
+    dependencies:
+    - quest: import
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.95
+  - key: speed
+    position:
+    - -5.18
+    - 4.25
+    title:
+      ko_kr: 벨트가 밀리기 전에
+      en_us: Keep Up with the Belt
+    icon:
+      id: ae2:speed_card
+    description:
+      ko_kr:
+      - 완성품이 쌓이면 반입 버스에 가속 카드를 넣어 보세요. 먼저 셀이 꽉 차지 않았는지 확인하세요.
+      en_us:
+      - If the output chest backs up, check for full cells before adding acceleration cards to the import bus.
+    tasks:
+    - key: ae2_speed_card
+      type: item
+      fields:
+        item:
+          id: ae2:speed_card
+          count: 1
+        count: 1
+    dependencies:
+    - quest: import
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.95
+  - key: limit
+    position:
+    - -3.15
+    - 3.05
+    title:
+      ko_kr: 재고가 줄면 켜지는 불
+      en_us: Low Stock Signal
+    icon:
+      id: ae2:level_emitter
+    description:
+      ko_kr:
+      - ME 레벨 측정기에 인쇄된 실리콘을 지정하고 재고가 기준보다 적을 때 신호를 내도록 설정하세요.
+      en_us:
+      - Set the ME level emitter to signal when printed silicon falls below your chosen reserve.
+    tasks:
+    - key: ae2_level_emitter
+      type: item
+      fields:
+        item:
+          id: ae2:level_emitter
+          count: 1
+        count: 1
+    dependencies:
+    - quest: export
+    - quest: digital_chemistry.printed_silicon
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: stock_export
+    position:
+    - -3.15
+    - 4.55
+    title:
+      ko_kr: 인쇄실의 비축
+      en_us: Keep Silicon in Stock
+    icon:
+      id: ae2:redstone_card
+    description:
+      ko_kr:
+      - 실리콘을 보내는 반출 버스에 레드스톤 카드를 꽂고 신호가 있을 때만 작동하게 하세요. 인쇄물은 다시 ME로 보냅니다.
+      - 재고를 꺼내면 인쇄가 시작되고 충분히 차면 공급이 멈추는지 보세요.
+      en_us:
+      - Fit a redstone card to the silicon export bus and enable it on a high signal. Return printed silicon to ME.
+      - Withdraw some stock and watch the printer start. Feed should stop once the reserve is replenished.
+    tasks:
+    - key: ae2_redstone_card
+      type: item
+      fields:
+        item:
+          id: ae2:redstone_card
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 재고에 따라 실리콘 공급이 켜지고 꺼짐
+        en_us: Silicon feed starts and stops with stock levels
+    dependencies:
+    - quest: limit
+    rewards: []
+    optional: true
+    shape: hexagon
+    size: 1.25
+    id: 53BEE7BFA0E2848B
+  - key: craft_terminal
+    position:
+    - -3.0
+    - 0.0
+    title:
+      ko_kr: 창고에 붙인 작업대
+      en_us: A Workbench in the Warehouse
+    icon:
+      id: minecraft:crafting_table
+    description:
+      ko_kr:
+      - ME 터미널에 작업대와 계산 프로세서를 더하세요. 조합에 필요한 재료를 저장망에서 바로 꺼낼 수 있습니다.
+      en_us:
+      - Combine an ME terminal with a crafting table and a calculation processor. Pull ingredients straight from storage into the grid.
+    tasks:
+    - key: ae2_crafting_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_pattern_encoding_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_encoding_terminal
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: first_network
+    - quest: digital_chemistry.calculation_processor
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: encode
+    position:
+    - -1.55
+    - 0.0
+    title:
+      ko_kr: 조합법을 기록하다
+      en_us: Record a Recipe
+    icon:
+      id: ae2:pattern_encoding_terminal
+    description:
+      ko_kr:
+      - 조합 터미널 하나에 공학 프로세서를 더하면 패턴 인코딩 터미널이 됩니다. 자주 쓰는 조합 터미널은 한 대 남겨 두세요.
+      - 빈 패턴에 조합대의 조합법을 적거나, 처리 패턴으로 기계에 넣을 것과 돌려받을 것을 정합니다.
+      en_us:
+      - Combine a crafting terminal with an engineering processor for a pattern encoding terminal. Keep a spare crafting terminal for everyday use.
+      - Encode a crafting recipe on a blank pattern, or switch to processing mode to specify machine inputs and outputs.
+    tasks:
+    - key: ae2_pattern_encoding_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_encoding_terminal
+          count: 1
+        count: 1
+    - key: ae2_blank_pattern
+      type: item
+      fields:
+        item:
+          id: ae2:blank_pattern
+          count: 1
+        count: 1
+    dependencies:
+    - quest: craft_terminal
+    - quest: digital_chemistry.engineering_processor
+    rewards: []
+    optional: false
+    shape: hexagon
+    size: 1.26
+    id: 23A7D072D95AA99E
+  - key: cpu
+    position:
+    - -1.07
+    - -1.77
+    title:
+      ko_kr: 주문을 기억할 자리
+      en_us: Room for an Order
+    icon:
+      id: ae2:1k_crafting_storage
+    description:
+      ko_kr:
+      - 조합법 저장고 하나로 작은 조합 CPU가 됩니다. 조합 유닛만 놓으면 주문을 담지 못해요. 이미 더 큰 저장고가 있다면 그대로 쓰세요.
+      en_us:
+      - A crafting storage block can serve as a small crafting CPU by itself. A plain crafting unit cannot hold a job. Larger storage works too.
+    tasks:
+    - key: 1k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:1k_crafting_storage
+          count: 1
+        count: 1
+        optional_task: true
+    - key: 4k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:4k_crafting_storage
+          count: 1
+        count: 1
+        optional_task: true
+    - key: 16k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:16k_crafting_storage
+          count: 1
+        count: 1
+        optional_task: true
+    - key: 64k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:64k_crafting_storage
+          count: 1
+        count: 1
+        optional_task: true
+    - key: 256k_crafting_storage
+      type: item
+      fields:
+        item:
+          id: ae2:256k_crafting_storage
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: digital_chemistry.calculation_processor
+    - quest: digital_chemistry.logic_processor
+    rewards: []
+    optional: false
+    shape: square
+    size: 1.32
+  - key: provider
+    position:
+    - -1.07
+    - 1.77
+    title:
+      ko_kr: 재료를 건네는 공급기
+      en_us: The Pattern Provider
+    icon:
+      id: ae2:pattern_provider
+    description:
+      ko_kr:
+      - 패턴 공급기에 기록한 패턴을 넣으세요. 공급기가 옆 기계로 재료를 밀어 넣습니다. 멀리 보내려면 공급기 옆에 중간 상자를 두세요.
+      en_us:
+      - Install patterns in the provider. It pushes ingredients into adjacent machines. For a distant machine, start with a buffer chest beside the provider.
+    tasks:
+    - key: ae2_pattern_provider
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_provider
+          count: 1
+        count: 1
+        optional_task: true
+    - key: cable_form
+      type: item
+      fields:
+        item:
+          id: ae2:cable_pattern_provider
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: digital_chemistry.logic_processor
+    rewards: []
+    optional: false
+    shape: square
+    size: 1.32
+    id: 23C409C9D914987B
+  - key: plan
+    position:
+    - 0.45
+    - 0.0
+    title:
+      ko_kr: 첫 제작 계획
+      en_us: The First Crafting Plan
+    icon:
+      id: ae2:crafting_pattern
+    description:
+      ko_kr:
+      - 조합 패턴이나 처리 패턴을 하나 기록하세요. 공급기에 꽂으면 터미널에서 완성품을 주문할 수 있어요.
+      - 이미 재고가 있다면 ‘블록 선택’ 키(기본 휠 클릭)로 주문하세요. 제작 계획에서 꺼낼 재료와 새로 만들 부품을 구분할 수 있습니다.
+      en_us:
+      - Encode a crafting or processing pattern. Put it in the provider to make the result requestable.
+      - Use Pick Block (middle click by default) to request more of an item in stock. The plan separates stored ingredients from parts to craft.
+    tasks:
+    - key: ae2_crafting_pattern
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_pattern
+          count: 1
+        count: 1
+        optional_task: true
+    - key: ae2_processing_pattern
+      type: item
+      fields:
+        item:
+          id: ae2:processing_pattern
+          count: 1
+        count: 1
+        optional_task: true
+    dependencies:
+    - quest: encode
+    - quest: provider
+    - quest: cpu
+    rewards: []
+    optional: false
+    shape: hexagon
+    size: 1.66
+  - key: accelerator
+    position:
+    - -0.36
+    - -3.05
+    title:
+      ko_kr: 한 주문에 여러 기계
+      en_us: Several Machines, One Job
+    icon:
+      id: ae2:crafting_accelerator
+    description:
+      ko_kr:
+      - 조합법 저장고에 조합 보조처리 유닛을 붙이세요. 한 CPU가 서로 다른 기계에 일을 나눠 보내기 쉬워집니다.
+      en_us:
+      - Attach a crafting co-processor to crafting storage so one CPU can dispatch more steps in parallel.
+    tasks:
+    - key: ae2_crafting_accelerator
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_accelerator
+          count: 1
+        count: 1
+    dependencies:
+    - quest: cpu
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: monitor
+    position:
+    - -1.78
+    - -3.05
+    title:
+      ko_kr: 지금 만드는 물건
+      en_us: Now Crafting
+    icon:
+      id: ae2:crafting_monitor
+    description:
+      ko_kr:
+      - CPU 겉면에 조합 모니터를 달아 보세요. 작업장에서도 주문한 물건과 남은 수량이 보입니다.
+      en_us:
+      - Fit a crafting monitor to the face of a CPU. See the product and remaining quantity from the workshop.
+    tasks:
+    - key: ae2_crafting_monitor
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_monitor
+          count: 1
+        count: 1
+    dependencies:
+    - quest: cpu
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: access_patterns
+    position:
+    - -0.36
+    - 3.05
+    title:
+      ko_kr: 패턴은 어디에 꽂았지?
+      en_us: Where Did That Pattern Go?
+    icon:
+      id: ae2:pattern_access_terminal
+    description:
+      ko_kr:
+      - ME 패턴 접근 터미널에서 여러 공급기의 패턴을 한꺼번에 관리하세요. 모루로 공급기에 이름을 붙이면 인쇄실과 제철소를 찾기 쉬워요.
+      en_us:
+      - Manage providers from a pattern access terminal. Name providers at an anvil to tell the print room from the steelworks.
+    tasks:
+    - key: ae2_pattern_access_terminal
+      type: item
+      fields:
+        item:
+          id: ae2:pattern_access_terminal
+          count: 1
+        count: 1
+    dependencies:
+    - quest: provider
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: interface_order
+    position:
+    - -1.78
+    - 3.05
+    title:
+      ko_kr: 다 쓰면 다시 주문
+      en_us: Reorder on Demand
+    icon:
+      id: ae2:crafting_card
+    description:
+      ko_kr:
+      - 인터페이스에 조합 카드를 꽂아 두세요. 비축할 품목이 저장망에도 없으면 등록된 패턴으로 제작을 요청합니다.
+      en_us:
+      - Give an interface a crafting card. If an item it stocks runs out in storage, it can request a craft using a registered pattern.
+    tasks:
+    - key: ae2_crafting_card
+      type: item
+      fields:
+        item:
+          id: ae2:crafting_card
+          count: 1
+        count: 1
+    dependencies:
+    - quest: io
+    - quest: provider
+    rewards: []
+    optional: true
+    shape: circle
+    size: 0.94
+  - key: assembler
+    position:
+    - 2.05
+    - 0.0
+    title:
+      ko_kr: 조합대가 돌아간다
+      en_us: The Automatic Workbench
+    icon:
+      id: ae2:molecular_assembler
+    description:
+      ko_kr:
+      - 분자 조합기를 패턴 공급기에 붙이세요. 조합 패턴은 공급기에 꽂고 조합기 안은 비워 두면 여러 조합법을 맡길 수 있습니다.
+      en_us:
+      - Place a molecular assembler beside the provider. Leave its own slot empty and keep crafting patterns in the provider so it can run different recipes.
+    tasks:
+    - key: ae2_molecular_assembler
+      type: item
+      fields:
+        item:
+          id: ae2:molecular_assembler
+          count: 1
+        count: 1
+    dependencies:
+    - quest: plan
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: autocrafting
+    position:
+    - 3.0
+    - -1.5
+    title:
+      ko_kr: 원목으로 상자를 주문하다
+      en_us: A Chest from Logs
+    icon:
+      id: minecraft:chest
+    description:
+      ko_kr:
+      - 원목에서 판자로, 판자에서 상자로 이어지는 조합 패턴 두 장을 꽂으세요. 판자가 없는 창고에서 상자 하나를 주문하면 어떤 일이 일어날까요?
+      en_us:
+      - Install two crafting patterns, logs to planks and planks to a chest. What happens if you order a chest with no planks in stock?
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 원목만으로 주문한 상자가 ME에 도착함
+        en_us: A chest crafted from logs arrived in ME
+    dependencies:
+    - quest: assembler
+    rewards: []
+    optional: true
+    shape: hexagon
+    size: 1.35
+    id: 372651B5EC903F55
+  - key: processing_pattern
+    position:
+    - 3.0
+    - -3.0
+    title:
+      ko_kr: 프레스로 간 주문
+      en_us: An Order for the Press
+    icon:
+      id: immersiveengineering:mold_plate
+    description:
+      ko_kr:
+      - 03장에서 쓰던 판 금형은 그대로 두세요. 강철 주괴 한 개를 보내고 강철판 한 장을 받는 처리 패턴을 만들어 투입 벨트 쪽 공급기에 꽂으세요.
+      en_us:
+      - Leave the plate mold from Chapter 03 in the press. Encode one steel ingot into one steel plate. Install the processing pattern in the provider at the input conveyor.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 강철 주괴 → 강철판 처리 패턴 등록
+        en_us: Register the plate pattern without the mold
+    dependencies:
+    - quest: plan
+    - quest: steel_and_power.metal_press
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+    id: 20C708E5D217416A
+  - key: return_path
+    position:
+    - 4.5
+    - -3.0
+    title:
+      ko_kr: 판이 돌아오는 길
+      en_us: The Way Back
+    icon:
+      id: alltheores:steel_plate
+    description:
+      ko_kr:
+      - 출구 벨트 끝에 다른 패턴 공급기를 붙이면 강철판이 바로 ME로 돌아갑니다. 상자에 받아 반입 버스로 꺼내도 돼요.
+      - 판 한 장을 주문하세요. 상자에 저장 버스만 달면 재고는 보여도 CPU가 기다리는 판은 돌아오지 않아요.
+      en_us:
+      - Place another provider at the end of the output belt to return plates directly to ME. A chest with an import bus also works.
+      - Order one plate. A storage bus alone exposes the chest contents but does not deliver the plate to the CPU.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 프레스에서 나온 강철판 자동 회수
+        en_us: Return a pressed plate automatically
+    dependencies:
+    - quest: processing_pattern
+    rewards: []
+    optional: false
+    shape: hexagon
+    size: 1.35
+    id: 77C260E267FBFDA9
+  - key: component
+    position:
+    - 6.0
+    - -3.0
+    title:
+      ko_kr: 강철판에서 기계 부품으로
+      en_us: From Plates to Components
+    icon:
+      id: immersiveengineering:component_steel
+    description:
+      ko_kr:
+      - 강철판 네 장과 구리 주괴 하나로 강철 기계 부품을 만드는 조합 패턴을 등록하세요. 부품 네 개를 주문하면 프레스가 열여섯 번 일합니다.
+      - 판재를 아끼려면 일반 조합 대신 자동 조립대에 청사진을 맡겨도 됩니다.
+      en_us:
+      - Register a crafting pattern for a steel mechanical component using four steel plates and one copper ingot. Four components give the press sixteen jobs.
+      - To save plates, use an automated workbench with a blueprint instead.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 일반 조합이나 청사진으로 부품 주문 연결
+        en_us: Connect a component order using crafting or a blueprint
+    dependencies:
+    - quest: return_path
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: blueprint
+    position:
+    - 6.0
+    - -4.5
+    title:
+      ko_kr: 강철판을 절반만 쓰는 방법
+      en_us: Half the Steel
+    icon:
+      id: immersiveengineering:blueprint
+      components:
+        immersiveengineering:blueprint: components
+    description:
+      ko_kr:
+      - 자동 조립대에 제작 부품 청사진을 넣고 강철 기계 부품을 선택하세요. 처리 패턴에는 강철판 두 장과 구리 주괴 하나만 적습니다. 청사진은 조립대에 남습니다.
+      en_us:
+      - Select the steel component on a crafting components blueprint in the automated workbench. Encode two steel plates and a copper ingot. Leave the blueprint in the machine.
+    tasks:
+    - key: components
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:blueprint
+          count: 1
+          components:
+            immersiveengineering:blueprint: components
+        count: 1
+        match_components: strict
+    dependencies:
+    - quest: component
+    rewards: []
+    optional: true
+    shape: circle
+    size: 1
+  - key: printer
+    position:
+    - 3.0
+    - 3.0
+    title:
+      ko_kr: 인쇄기와 공급기
+      en_us: Power for the Print Room
+    icon:
+      id: ae2:inscriber
+    description:
+      ko_kr:
+      - 인쇄기 앞면은 재료만 받고 ME 전력은 못 받아요. 옆이나 뒤로 전력을 연결하세요.
+      - ‘자동화 접근 방식’을 어느 면에서나 모든 칸에 넣을 수 있게 바꾸고 ‘자동 배출’을 켜세요. 결과물이 옆 공급기로 돌아갑니다.
+      - 공급기를 더 달자 장치가 꺼졌다면 채널 수를 확인하세요. 제어기를 달고 배선을 여러 면으로 나누면 됩니다.
+      en_us:
+      - Ingredients can enter the front of the inscriber, but ME power cannot. Connect power on a side or the back.
+      - Set Automation Access Mode to allow any slot from any side. Enable Auto-Export to return results to the adjacent provider.
+      - If adding a provider takes devices offline, check the channels. Split the lines across controller faces.
+    tasks:
+    - key: ae2_inscriber
+      type: item
+      fields:
+        item:
+          id: ae2:inscriber
+          count: 1
+        count: 1
+    dependencies:
+    - quest: plan
+    - quest: digital_chemistry.calculation_processor
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: print_chip
+    position:
+    - 4.5
+    - 1.5
+    title:
+      ko_kr: 서투스 한 장
+      en_us: The Quartz Print
+    icon:
+      id: ae2:printed_calculation_processor
+    description:
+      ko_kr:
+      - 계산 회로 프레스는 인쇄기에 남깁니다. 서투스 석영 수정 하나로 인쇄된 계산 회로 한 장을 만드는 처리 패턴을 넣으세요.
+      en_us:
+      - Leave the calculation press in the inscriber. Set up a processing pattern for one certus quartz crystal into one printed calculation circuit.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 인쇄된 계산 회로의 자동 반환
+        en_us: Return the printed calculation circuit to ME
+    dependencies:
+    - quest: printer
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: print_base
+    position:
+    - 4.5
+    - 4.5
+    title:
+      ko_kr: 실리콘 한 장
+      en_us: The Silicon Print
+    icon:
+      id: ae2:printed_silicon
+    description:
+      ko_kr:
+      - 다른 인쇄기에 실리콘 프레스를 남겨 두세요. 실리콘 한 개를 인쇄된 실리콘 한 장으로 바꿔 돌려주면 다른 프로세서 주문에도 같은 설비를 쓸 수 있어요.
+      en_us:
+      - Leave the silicon press in another inscriber. Return one printed silicon for each silicon sent. The same printer can supply all three processor types.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 인쇄된 실리콘의 자동 반환
+        en_us: Return printed silicon to ME
+    dependencies:
+    - quest: printer
+    rewards: []
+    optional: false
+    shape: square
+    size: 1
+  - key: processor_patterns
+    position:
+    - 6.0
+    - 3.0
+    title:
+      ko_kr: 프레스 없는 인쇄기
+      en_us: The Pressless Inscriber
+    icon:
+      id: ae2:calculation_processor
+    description:
+      ko_kr:
+      - 마지막 인쇄기는 프레스 자리를 비워 두세요. 두 인쇄물과 레드스톤 가루 하나를 계산 프로세서로 조립하는 처리 패턴을 넣습니다.
+      - 계산 프로세서 하나를 주문해 돌아온 두 인쇄물이 한데 모이고 완성품이 창고에 들어오는지 지켜보세요.
+      en_us:
+      - Leave the last inscriber free of presses. Encode both prints and one redstone dust into a calculation processor.
+      - Request one processor. Watch the prints come together and the finished processor return to storage.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 두 인쇄물의 조립과 계산 프로세서 자동 회수
+        en_us: Assemble both prints and return the processor automatically
+    dependencies:
+    - quest: print_chip
+    - quest: print_base
+    rewards: []
+    optional: false
+    shape: hexagon
+    size: 1.35
+    id: 1062B994F0F9F721
+  - key: order_trial
+    position:
+    - 9.0
+    - 0.0
+    title:
+      ko_kr: 강철 케이싱을 주문하다
+      en_us: Order a Steel Casing
+    icon:
+      id: mekanism:steel_casing
+    description:
+      ko_kr:
+      - 강철 기계 부품 네 개와 계산 프로세서 두 개, 알루미늄 주괴 두 개와 오스뮴 주괴 하나로 케이싱 조합 패턴을 만드세요.
+      - 판재와 부품, 인쇄물과 프로세서가 남아 있지 않을 때 주문해 보세요. 두 작업장이 멎고 케이싱이 도착했다면 한 개 더 주문해 볼까요?
+      en_us:
+      - Encode four steel mechanical components, two calculation processors, two aluminum ingots and one osmium ingot into a casing.
+      - Start with no plates, components, prints or processors in stock. When the two workshops fall quiet and the casing arrives, try ordering another.
+    tasks:
+    - key: mekanism_steel_casing
+      type: item
+      fields:
+        item:
+          id: mekanism:steel_casing
+          count: 1
+        count: 1
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 원료만으로 강철 케이싱 자동 제작
+        en_us: Autocraft a steel casing from raw stock
+    dependencies:
+    - quest: component
+    - quest: processor_patterns
+    - quest: assembler
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:glow_item_frame
+          count: 1
+        count: 4
+    optional: false
+    shape: hexagon
+    size: 1.85
+    id: 04220C09F7BDDDDA
+  images: []
+  quest_links:
+  - key: parts_customer
+    quest: digital_chemistry.machine_platform
+    position:
+    - 9.0
+    - -3.0
+    shape: circle
+    size: 1
+external_quests:
+  digital_chemistry.calculation_processor: 47F00D8FC6A97A09
+  digital_chemistry.engineering_processor: 626F84F86D345A0A
+  digital_chemistry.logic_processor: 4A7D89DC41D0DCE0
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  digital_chemistry.printed_silicon: 7FE544363F6A8170
+  steel_and_power.metal_press: 73BC44EABA29047D

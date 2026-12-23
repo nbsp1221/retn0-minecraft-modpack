@@ -1,0 +1,710 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: polymer_chemistry
+  filename: 05c_polymer_chemistry
+  group: '2000000000000001'
+  order_index: 5
+  icon:
+    id: mekanism:hdpe_sheet
+  title:
+    ko_kr: 05. 한 반응기에서 나온 두 원료
+    en_us: 05. Two Products, One Reactor
+  description:
+    ko_kr: 기질은 상자로, 에텐(에틸렌)은 회전 콘덴서로 보냅니다. 두 원료가 다시 만나면 엔진에 쓸 시트를 만들 수 있습니다.
+    en_us: Collect substrate and condense ethene. Reunite them to make sheets for the engine.
+  default_quest_shape: square
+  quests:
+  - key: crusher
+    tasks:
+    - key: mekanism_crusher
+      type: item
+      fields:
+        item:
+          id: mekanism:crusher
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - Mekanism 분쇄기를 만드세요. 광석만 넣는 기계가 아닙니다. 작물을 바이오 연료로 바꾸면 밭이 화학 공장의 공급처가 됩니다.
+      en_us:
+      - 'Build a Mekanism crusher. It does more than crush ore: turning crops into biofuel makes your fields a chemical supplier.'
+    title:
+      ko_kr: 작물 분쇄
+      en_us: Crush the Harvest
+    position:
+    - -3.5
+    - -3.6
+    id: 506BA5F3F34BDDE6
+    dependencies:
+    - quest: digital_chemistry.machine_platform
+    shape: hexagon
+    size: 1.35
+    icon:
+      id: mekanism:crusher
+    rewards: []
+  - key: biofuel
+    position:
+    - -3.5
+    - -2.0
+    title:
+      ko_kr: 바이오 연료
+      en_us: Biofuel
+    icon:
+      id: mekanism:bio_fuel
+    description:
+      ko_kr:
+      - 먹을 몫과 분리한 작물을 분쇄해 바이오 연료를 만드세요. 작물마다 수율이 다르니 지금 재배하는 것부터 EMI에서 비교하세요.
+      - ''
+      - 연료가 배관으로 빠져나가도 괜찮아요. 기질부터 완성된 엔진까지, 목록에서 하나만 받아 보세요.
+      en_us:
+      - Crush crops into biofuel, keeping food supplies separate. Yields vary; compare the crops you already grow in EMI.
+      - ''
+      - Already feeding the reactor? Collect any one of the listed products, from substrate to a finished engine.
+    tasks:
+    - key: bio_fuel
+      type: item
+      fields:
+        item:
+          id: mekanism:bio_fuel
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_substrate
+      type: item
+      fields:
+        item:
+          id: mekanism:substrate
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_sheet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    shape: square
+    size: 1
+    rewards: []
+    dependencies:
+    - quest: crusher
+  - key: water_and_gases
+    position:
+    - 5.0
+    - -2.18
+    title:
+      ko_kr: 물의 전기 분해
+      en_us: Split Water
+    icon:
+      id: mekanism:electrolytic_separator
+    description:
+      ko_kr:
+      - 전해 분리기를 만드세요. 수소와 산소는 서로 다른 출구로 나옵니다. 첫 반응은 수소를 쓰지만 산소도 뒤에서 다시 찾게 됩니다.
+      en_us:
+      - Build an electrolytic separator. Hydrogen and oxygen leave through different outlets. The first reaction uses hydrogen, but oxygen has another customer below.
+    dependencies:
+    - quest: digital_chemistry.infusion
+    tasks:
+    - key: mekanism_electrolytic_separator
+      type: item
+      fields:
+        item:
+          id: mekanism:electrolytic_separator
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.5
+    id: 2EACD5B2B0E49D90
+  - key: chemical_transport
+    tasks:
+    - key: mekanism_basic_pressurized_tube
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_pressurized_tube
+          count: 1
+        count: 1
+    - key: mekanism_configurator
+      type: item
+      fields:
+        item:
+          id: mekanism:configurator
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 고압 튜브와 설정 장치를 준비하세요. 기체에는 고압 튜브, 액체에는 기계 파이프를 씁니다. 같은 방향으로 놓였다고 같은 배관은 아닙니다.
+      en_us:
+      - Prepare pressurized tubes and a configurator. Gas uses pressurized tubes; liquids use mechanical pipes. Pointing the same way does not make them interchangeable.
+    title:
+      ko_kr: 기체가 다닐 길
+      en_us: Gas Routes
+    position:
+    - 6.35
+    - -2.18
+    id: 4A5B569489A9DDB5
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 1
+    icon:
+      id: mekanism:basic_pressurized_tube
+    rewards: []
+  - key: water_pump
+    tasks:
+    - key: mekanism_electric_pump
+      type: item
+      fields:
+        item:
+          id: mekanism:electric_pump
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 전동 펌프로 물을 공급하세요. 물이 계속 드는 반응기 옆에서 양동이를 들고 기다리는 일을 설비로 바꿉니다. 다른 지속 공급법도 됩니다.
+      en_us:
+      - Supply water with an electric pump. Replace the bucket shift beside a thirsty reactor with equipment. Other continuous water supplies are valid too.
+    title:
+      ko_kr: 양동이의 퇴근
+      en_us: Retire the Bucket
+    position:
+    - 5.0
+    - -3.65
+    id: 4891F16F43644996
+    dependencies: []
+    optional: true
+    shape: circle
+    size: 1
+    icon:
+      id: mekanism:electric_pump
+    rewards: []
+  - key: gas_outlets
+    tasks:
+    - key: mekanism_basic_chemical_tank
+      type: item
+      fields:
+        item:
+          id: mekanism:basic_chemical_tank
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_pressurized_reaction_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:pressurized_reaction_chamber
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_rotary_condensentrator
+      type: item
+      fields:
+        item:
+          id: mekanism:rotary_condensentrator
+          count: 1
+        count: 1
+        optional_task: true
+    description:
+      ko_kr:
+      - 물을 전해 분리해 수소를 첫 반응기로 보내고 산소는 두 번째 반응기로 보내거나 탱크에 모으세요. 산소가 가득 차면 저장을 늘리거나 필요한 동안 과잉 배출을 설정합니다.
+      en_us:
+      - Split water, send hydrogen to the first reactor and pipe oxygen to the second reactor or store it in a tank. When oxygen fills up, expand storage or configure excess dumping while needed.
+    title:
+      ko_kr: 수소는 지금, 산소는 나중에
+      en_us: Hydrogen and Oxygen
+    position:
+    - 5.0
+    - 0.0
+    id: 600B2BCA7FA731B7
+    dependencies:
+    - quest: water_and_gases
+    shape: square
+    size: 1
+    icon:
+      id: mekanism:basic_chemical_tank
+    rewards: []
+  - key: reaction_chamber
+    tasks:
+    - key: mekanism_pressurized_reaction_chamber
+      type: item
+      fields:
+        item:
+          id: mekanism:pressurized_reaction_chamber
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 가압 반응 장치 한 대에 농축기 한 대와 기본 제어 회로 두 개가 들어갑니다. 반응기를 조립한 뒤에도 시트를 뽑을 농축기 한 대는 남겨 두세요.
+      - ''
+      - 바이오 연료는 아이템 입력, 물은 유체 입력, 수소는 화학물질 입력으로 받습니다.
+      en_us:
+      - Each pressurized reaction chamber takes an enrichment chamber and two basic control circuits. Keep another enrichment chamber for the finished sheet.
+      - ''
+      - Route biofuel to the item input, water to the fluid input and hydrogen to the chemical input.
+    title:
+      ko_kr: 가압 반응 장치
+      en_us: First PRC
+    position:
+    - 0.0
+    - -2.1
+    id: 576C853ACF2FB3BF
+    dependencies:
+    - quest: digital_chemistry.machine_platform
+    shape: square
+    size: 1.54
+    icon:
+      id: mekanism:pressurized_reaction_chamber
+    rewards: []
+  - key: ethylene
+    position:
+    - 0.0
+    - 0.0
+    title:
+      ko_kr: 기질과 에텐
+      en_us: Substrate and Ethene
+    icon:
+      id: mekanism:substrate
+    description:
+      ko_kr:
+      - 첫 반응 한 번에 기질 한 개와 에텐 100 mB가 나옵니다. 시트 한 장에 기질 세 개가 필요해요.
+      - ''
+      - 기질 하나를 알갱이로 바꿀 때 에텐은 50 mB만 씁니다. 남는 절반이 출구를 막기 전에 저장할 곳을 마련하세요.
+      en_us:
+      - One run gives one substrate and 100 mB of ethene. The first sheet takes three substrate.
+      - ''
+      - Only 50 mB of ethene goes into a pellet. Store the spare half before it backs up the gas outlet.
+    dependencies:
+    - quest: biofuel
+    - quest: gas_outlets
+    - quest: reaction_chamber
+    tasks:
+    - key: mekanism_substrate
+      type: item
+      fields:
+        item:
+          id: mekanism:substrate
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_sheet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 1.95
+    id: 4B077430CB76FBD5
+  - key: substrate_buffer
+    position:
+    - -1.48
+    - 1.67
+    title:
+      ko_kr: 기질 회수
+      en_us: Keep the Substrate
+    icon:
+      id: mekanism:substrate
+    description:
+      ko_kr:
+      - 첫 반응기의 고체 출구에 상자를 붙여 기질을 받으세요. 다음 반응의 고체 입력은 여기서 나옵니다.
+      - ''
+      - 한 대만 쓴다면 기질을 모은 뒤 물과 수소 공급을 끊으세요. 남은 물과 수소를 비우고 액체 에텐과 산소로 바꾸면 됩니다.
+      - ''
+      - 직접 투입을 확인해도 좋고, 다음 반응의 알갱이나 그 뒤의 제품을 받아도 됩니다.
+      en_us:
+      - Collect substrate in a chest on the solid outlet. That’s the solid input for the next reaction.
+      - ''
+      - Running one chamber? Set the substrate aside. Disconnect water and hydrogen and empty both inputs before switching to liquid ethene and oxygen.
+      - ''
+      - Tick once you see the transfer, or collect a pellet or a later product.
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 회수한 기질을 다음 반응에 투입
+        en_us: Feed the recovered substrate into the next reaction
+      fields:
+        optional_task: true
+    - key: accept_hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_sheet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    shape: square
+    size: 1
+    dependencies:
+    - quest: ethylene
+    rewards: []
+    id: 2E5CE7D25ECB4BDB
+  - key: condensentrator
+    tasks:
+    - key: mekanism_rotary_condensentrator
+      type: item
+      fields:
+        item:
+          id: mekanism:rotary_condensentrator
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - 회전 콘덴서를 응축 모드로 설정하세요. 기체 에텐을 받아 다음 반응기에 쓸 액체 에텐을 만듭니다.
+      en_us:
+      - Set a rotary condensentrator to condensing mode to liquefy ethene for the next reactor.
+    title:
+      ko_kr: 회전 콘덴서
+      en_us: Rotary Condensentrator
+    position:
+    - 0.22
+    - 1.67
+    id: 6EDFBE4B787F55FA
+    dependencies: []
+    shape: square
+    size: 1
+    icon:
+      id: mekanism:rotary_condensentrator
+    rewards: []
+  - key: liquid_ethene
+    position:
+    - 1.48
+    - 1.67
+    title:
+      ko_kr: 액체 에텐
+      en_us: Liquid Ethene
+    icon:
+      id: mekanism:ethene_bucket
+    description:
+      ko_kr:
+      - 회전 콘덴서에서 나온 액체 에텐을 유체 배관으로 보내세요. 반응기의 물이 들어가던 칸에 에텐이 들어가야 합니다.
+      - ''
+      - 유체 칸을 직접 확인하거나, 배관을 그대로 두고 알갱이나 그 뒤의 제품을 받으세요.
+      en_us:
+      - Pipe liquid ethene out of the condensentrator. On the pellet run it goes in the same fluid slot that took water for substrate.
+      - ''
+      - Check the fluid input yourself, or leave the pipes connected and collect pellets or a later product.
+    tasks:
+    - key: fluid_input
+      type: checkmark
+      title:
+        ko_kr: 반응기 유체 칸에 액체 에텐 도착
+        en_us: Liquid ethene reached the chamber’s fluid input
+      fields:
+        optional_task: true
+    - key: accept_hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_sheet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    shape: square
+    size: 1
+    dependencies:
+    - quest: ethylene
+    - quest: condensentrator
+    rewards: []
+    id: 0FD43E635DFD00F6
+  - key: hdpe_pellet
+    position:
+    - 0.0
+    - 3.7
+    title:
+      ko_kr: HDPE 알갱이
+      en_us: HDPE Pellets
+    icon:
+      id: mekanism:hdpe_pellet
+    description:
+      ko_kr:
+      - 모아 둔 기질에 액체 에텐과 산소를 더합니다. 첫 반응에서 수소를 보낼 때 남겨 둔 바로 그 산소예요.
+      - ''
+      - 에텐이 있는데도 반응하지 않는다면 액체로 보냈는지 확인하세요.
+      en_us:
+      - Combine the saved substrate with liquid ethene and oxygen. That’s the oxygen we set aside while feeding hydrogen into the first reaction.
+      - ''
+      - Got ethene but no pellets? Check that it arrived as a liquid.
+    tasks:
+    - key: hdpe_pellet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_pellet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_hdpe_sheet
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    shape: hexagon
+    size: 1.92
+    dependencies:
+    - quest: substrate_buffer
+    - quest: liquid_ethene
+    - quest: gas_outlets
+    rewards:
+    - key: workshop_reward
+      type: item
+      fields:
+        item:
+          id: minecraft:item_frame
+          count: 1
+        count: 6
+  - key: polymer
+    position:
+    - 0.0
+    - 5.9
+    title:
+      ko_kr: 엔진에 쓸 HDPE 시트
+      en_us: Sheets for Engines
+    icon:
+      id: mekanism:hdpe_sheet
+    description:
+      ko_kr:
+      - HDPE 알갱이 세 개를 농축기에 넣어 HDPE 시트 한 장을 만드세요. 발사장에서 강철 엔진을 만들 때 씁니다.
+      en_us:
+      - Enrich three pellets into an HDPE sheet for the rocket engine.
+    dependencies:
+    - quest: hdpe_pellet
+    tasks:
+    - key: part_1
+      type: item
+      fields:
+        item:
+          id: mekanism:hdpe_sheet
+          count: 1
+        count: 1
+        optional_task: true
+      id: 21628946B332F880
+    - key: accept_steel_engine
+      type: item
+      fields:
+        item:
+          id: ad_astra:steel_engine
+          count: 1
+        count: 1
+        optional_task: true
+    rewards: []
+    shape: hexagon
+    size: 2.04
+    id: 14E7FAE4FF2323A9
+  - key: polymer_supply
+    tasks:
+    - key: operate
+      type: checkmark
+      title:
+        ko_kr: 시트 출하 후 공급·배출을 점검하고 같은 저장고를 다시 채움
+        en_us: collect sheets, check feeds and outlets, and refill the same store
+    description:
+      ko_kr:
+      - 엔진에 쓸 한 장을 꺼내고, 같은 설비에서 다음 한 장이 나오는지 보세요.
+      - ''
+      - 시트 한 장을 만들 때마다 에텐이 150 mB씩 남아요. 기질이 더 나오지 않는다면 첫 반응기의 출구부터 확인하세요. 남는 에텐을 탱크로 빼 두거나 다른 공정으로 보내세요.
+      en_us:
+      - Take one sheet for the engine and watch the same line deliver the next.
+      - ''
+      - Each sheet leaves 150 mB of ethene. If substrate stops coming out, check the first chamber’s outlet. Route the excess to a tank or another consumer.
+    icon:
+      id: mekanism:hdpe_sheet
+    position:
+    - 0.0
+    - 7.8
+    title:
+      ko_kr: 두 번째 시트
+      en_us: Ship and Refill
+    id: 37C94649FAB6C306
+    dependencies:
+    - quest: polymer
+    optional: true
+    shape: circle
+    size: 1
+    rewards: []
+  - key: plastic_workshop
+    tasks:
+    - key: mekanismadditions_white_plastic
+      type: item
+      fields:
+        item:
+          id: mekanismadditions:white_plastic
+          count: 1
+        count: 4
+    description:
+      ko_kr:
+      - HDPE 시트로 흰 플라스틱 블록을 만들고 작업장 표식에 쓰세요. 연료·냉각수·산소가 가까워질수록 색으로 구분한 바닥이 유용해집니다.
+      en_us:
+      - Make white plastic blocks from HDPE sheets for workshop markings. As fuel, coolant and oxygen routes converge, colour-coded floors become useful.
+    title:
+      ko_kr: 배관마다 다른 색
+      en_us: Mark the Lines
+    position:
+    - -1.48
+    - 7.38
+    id: 2FB69DFE25A5A65C
+    dependencies:
+    - quest: polymer
+    optional: true
+    shape: circle
+    size: 1
+    icon:
+      id: mekanismadditions:white_plastic
+    rewards: []
+  - key: module_stock
+    tasks:
+    - key: mekanism_module_base
+      type: item
+      fields:
+        item:
+          id: mekanism:module_base
+          count: 1
+        count: 1
+    description:
+      ko_kr:
+      - HDPE 시트·주석 주괴·청동 조각으로 모듈 베이스를 만드세요. 로켓 외에도 첨단 장비가 같은 플라스틱을 주문합니다. 실제 장착할 모듈을 고른 뒤 생산량을 늘리세요.
+      en_us:
+      - Make module bases from an HDPE sheet, tin ingots and bronze nuggets. Advanced equipment is another customer for the same plastic. Choose a module you will actually fit before scaling production.
+    title:
+      ko_kr: 장비 공방의 주문
+      en_us: Module Stock
+    position:
+    - 1.48
+    - 7.38
+    id: 44D599C4FE8B54A2
+    dependencies:
+    - quest: polymer
+    optional: true
+    shape: circle
+    size: 1
+    icon:
+      id: mekanism:module_base
+    rewards: []
+  quest_links:
+  - key: machine_platform
+    quest: digital_chemistry.machine_platform
+    position:
+    - 0.0
+    - -3.6
+    size: 1.1
+    shape: square
+  - key: ore_purifier
+    quest: digital_chemistry.ore_purifier
+    position:
+    - 2.75
+    - -4.45
+    size: 0.94
+    shape: circle
+  - key: engine
+    quest: space_expedition.engine
+    position:
+    - 2.06
+    - 5.9
+    size: 1.1
+    shape: square
+  - key: enrichment_machine
+    quest: digital_chemistry.enrichment_machine
+    position:
+    - 1.55
+    - -3.6
+    size: 1
+    shape: circle
+  - key: basic_circuit
+    quest: digital_chemistry.basic_circuit
+    position:
+    - 1.35
+    - -2.1
+    size: 1
+    shape: square
+external_quests:
+  digital_chemistry.basic_circuit: 40AD7082CCD5A37A
+  digital_chemistry.enrichment_machine: 7D2C1DC354230E23
+  digital_chemistry.infusion: 4DF325A67478754A
+  digital_chemistry.machine_platform: 4C76D1AC46A23B03
+  digital_chemistry.ore_purifier: 32B6B6B50876EC90
+  space_expedition.engine: 6C1A76473E0C541F

@@ -1,0 +1,1116 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: mineral_works
+  filename: 14_mineral_works
+  group: '2000000000000003'
+  order_index: 5
+  icon:
+    id: immersiveengineering:excavator
+  title:
+    ko_kr: IE · 광맥과 굴착기
+    en_us: IE · Mineral Veins and the Excavator
+  description:
+    ko_kr: 광물 조사 도구로 후보지를 좁히고 시추해 보세요. 광맥 위에 세운 굴착기 뒤로 첫 광석이 나옵니다.
+    en_us: Survey for traces and drill a sample. The first ore leaves the rear of the excavator.
+  default_quest_shape: square
+  quests:
+  - key: drill
+    position:
+    - -6.615
+    - -3.15
+    title:
+      ko_kr: 이곳에 공장을 세울까?
+      en_us: A Site for the Works
+    icon:
+      id: immersiveengineering:sample_drill
+    description:
+      ko_kr:
+      - 코어 샘플링 드릴을 땅에 놓고 전력을 연결하세요. 빈손으로 작동시키고 시추가 끝나면 표본을 꺼냅니다.
+      en_us:
+      - Put a core sample drill on solid ground and supply power. Start it by hand and retrieve the finished sample.
+    tasks:
+    - key: immersiveengineering_sample_drill
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:sample_drill
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: hexagon
+    size: 1.9
+  - key: survey
+    position:
+    - -7.915
+    - -4.25
+    title:
+      ko_kr: 발밑의 흔적
+      en_us: Traces underfoot
+    icon:
+      id: immersiveengineering:survey_tools
+    description:
+      ko_kr:
+      - 먼저 광물 조사 도구로 자연석과 흙을 조사하면 시추할 곳을 좁힐 수 있어요. 한 자리에서 몇 걸음씩 떨어져 조사하세요.
+      en_us:
+      - Prospect natural rock and soil before drilling. Space your survey points out to narrow down a vein.
+    tasks:
+    - key: immersiveengineering_survey_tools
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:survey_tools
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drill
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: manual
+    position:
+    - -9.035
+    - -4.25
+    title:
+      ko_kr: 광맥 도감
+      en_us: Field Guide
+    icon:
+      id: immersiveengineering:manual
+    description:
+      ko_kr:
+      - 엔지니어의 설명서에서 광맥별 광물 구성을 찾아보세요. 같은 자리에서 광맥이 겹칠 수도 있습니다.
+      en_us:
+      - Look up the mineral mixes in the engineer’s manual. Deposits can overlap.
+    tasks:
+    - key: immersiveengineering_manual
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:manual
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: survey
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: power
+    position:
+    - -7.915
+    - -2.05
+    title:
+      ko_kr: 들고 다니는 전원
+      en_us: Field Battery
+    icon:
+      id: immersiveengineering:capacitor_lv
+    description:
+      ko_kr:
+      - 충전한 저압 축전기를 들고 가세요. 드릴 쪽 면을 출력으로 돌려 놓으면 전선을 멀리 끌어올 필요가 없습니다.
+      en_us:
+      - Carry a charged LV capacitor. Set its face toward the drill to output to avoid running a long cable.
+    tasks:
+    - key: immersiveengineering_capacitor_lv
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:capacitor_lv
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drill
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: gas
+    position:
+    - -7.915
+    - -0.05
+    title:
+      ko_kr: 주유소 옆 탐사대
+      en_us: Petrol on Site
+    icon:
+      id: immersivepetroleum:gas_generator
+    description:
+      ko_kr:
+      - 시추를 계속할 때는 정유소의 휘발유나 나프타를 휴대용 발전기에 넣어 보세요. 저압이나 중압 전선을 연결할 수 있습니다.
+      en_us:
+      - For longer surveys, fuel a portable generator with gasoline or naphtha from the refinery. It accepts LV and MV wire.
+    tasks:
+    - key: immersivepetroleum_gas_generator
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:gas_generator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: power
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: can
+    position:
+    - -9.035
+    - -0.05
+    title:
+      ko_kr: 여분의 연료
+      en_us: A Spare Can
+    icon:
+      id: immersiveengineering:jerrycan
+    description:
+      ko_kr:
+      - 제리캔에 연료를 담아 현장에서 발전기를 채우세요.
+      en_us:
+      - Fill a jerrycan at the refinery and top up the generator on site.
+    tasks:
+    - key: immersiveengineering_jerrycan
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:jerrycan
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: gas
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: sample
+    position:
+    - -2.765
+    - -3.15
+    title:
+      ko_kr: 광맥의 단면
+      en_us: Read the Core
+    icon:
+      id: immersiveengineering:coresample
+    description:
+      ko_kr:
+      - 코어 샘플에서 광맥과 분포도를 읽으세요. 같은 광맥이라도 분포도가 높을수록 광석을 퍼 올릴 확률이 높아요.
+      - 빈 표본도 기록됩니다. 강철을 나르기 전에 다른 자리와 비교해 보세요.
+      en_us:
+      - Inspect the vein and saturation on the core. Higher saturation gives the wheel better odds of lifting ore.
+      - A barren sample counts too. Compare sites before hauling in the steel.
+    tasks:
+    - key: immersiveengineering_coresample
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:coresample
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drill
+    optional: false
+    shape: hexagon
+    size: 1.85
+  - key: site
+    position:
+    - -2.765
+    - -4.65
+    title:
+      ko_kr: 지도 위의 삼각형
+      en_us: A Triangle on the Map
+    icon:
+      id: minecraft:filled_map
+    description:
+      ko_kr:
+      - 웅크리고 코어 샘플을 세운 뒤 이 지역이 담긴 지도로 표본을 우클릭하세요. 지도에 광맥이 빨간 삼각형으로 표시됩니다.
+      en_us:
+      - Sneak to place the core. Right-click it with a map of this area to mark the vein with a red triangle.
+    tasks:
+    - key: minecraft_filled_map
+      type: item
+      fields:
+        item:
+          id: minecraft:filled_map
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: sample
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: road
+    position:
+    - -3.915
+    - -4.65
+    title:
+      ko_kr: 광산 진입로
+      en_us: Access Road
+    icon:
+      id: immersivepetroleum:asphalt
+    description:
+      ko_kr:
+      - 역청 두 개에 모래 넷, 자갈 둘, 물 한 양동이를 더하면 아스팔트 여덟 개가 나옵니다.
+      en_us:
+      - Combine two bitumen, four sand, two gravel and a bucket of water for eight asphalt blocks.
+    tasks:
+    - key: immersivepetroleum_asphalt
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:asphalt
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: site
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: body
+    position:
+    - -3.515
+    - -1.65
+    title:
+      ko_kr: 구동부 한 동
+      en_us: Engine House
+    icon:
+      id: immersiveengineering:heavy_engineering
+    description:
+      ko_kr:
+      - 경형 엔지니어링 블록 아홉 개와 중형 네 개, 레드스톤 한 개, 방열 블록 세 개가 들어갑니다. 외장은 따로 준비하세요.
+      en_us:
+      - Set aside nine light, four heavy and one redstone engineering block, plus three radiators. Budget for cladding separately.
+    tasks:
+    - key: immersiveengineering_light_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:light_engineering
+          count: 1
+        count: 9
+    - key: immersiveengineering_heavy_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:heavy_engineering
+          count: 1
+        count: 4
+    - key: immersiveengineering_rs_engineering
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:rs_engineering
+          count: 1
+        count: 1
+    - key: immersiveengineering_radiator
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:radiator
+          count: 1
+        count: 3
+    rewards: []
+    dependencies:
+    - quest: sample
+    optional: true
+    shape: square
+    size: 1.0
+  - key: shell
+    position:
+    - -3.515
+    - -0.5
+    title:
+      ko_kr: 구동부 외장
+      en_us: Cladding and Supports
+    icon:
+      id: immersiveengineering:sheetmetal_steel
+    description:
+      ko_kr:
+      - 강철 판금 열여섯 개와 일반형 강철 비계 여섯 개가 구동부 몫입니다. 바퀴용 비계는 남겨 두세요.
+      en_us:
+      - The engine uses sixteen steel sheetmetal blocks and six standard steel scaffolds. Keep a separate stack for the wheel.
+    tasks:
+    - key: immersiveengineering_sheetmetal_steel
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:sheetmetal_steel
+          count: 1
+        count: 16
+    - key: immersiveengineering_steel_scaffolding_standard
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:steel_scaffolding_standard
+          count: 1
+        count: 6
+    rewards: []
+    dependencies:
+    - quest: body
+    optional: true
+    shape: square
+    size: 1.0
+  - key: rim
+    position:
+    - -2.015
+    - -1.65
+    title:
+      ko_kr: 바퀴 한 짝
+      en_us: The Bucket Wheel
+    icon:
+      id: immersiveengineering:bucket_wheel
+    description:
+      ko_kr:
+      - 강철 블록 아홉 개와 일반형 강철 비계 스무 개로 바퀴를 세우세요. 바퀴 맨 아래가 광맥을 긁을 자리입니다.
+      en_us:
+      - Stand the wheel on the deposit using nine steel blocks and twenty standard steel scaffolds. Its lowest point determines where it digs.
+    tasks:
+    - key: immersiveengineering_steel_scaffolding_standard
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:steel_scaffolding_standard
+          count: 1
+        count: 20
+    - key: alltheores_steel_block
+      type: item
+      fields:
+        item:
+          id: alltheores:steel_block
+          count: 1
+        count: 9
+    rewards: []
+    dependencies:
+    - quest: sample
+    optional: true
+    shape: square
+    size: 1.0
+  - key: form
+    position:
+    - 1.085
+    - -3.15
+    title:
+      ko_kr: 두 구조물을 한 번에
+      en_us: Two Structures, One Hammer
+    icon:
+      id: immersiveengineering:excavator
+    description:
+      ko_kr:
+      - 설명서의 전체 도면대로 바퀴를 구동부 사이에 끼워 맞추고 뒤쪽 중앙의 중형 엔지니어링 블록을 엔지니어의 망치로 두드리세요.
+      - 구동부만 세워도 발전 과제는 기록됩니다. 바퀴가 함께 조립됐는지 살펴보세요.
+      en_us:
+      - Fit the wheel between the braces as shown in the full manual diagram. Use the engineer’s hammer on the central heavy engineering block at the rear.
+      - The engine alone can earn the advancement. Check that the wheel formed too.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_excavator
+        criterion: ''
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:lantern
+          count: 1
+        count: 4
+    dependencies:
+    - quest: sample
+    optional: false
+    shape: hexagon
+    size: 1.95
+  - key: hv
+    position:
+    - -2.015
+    - -0.5
+    title:
+      ko_kr: 바퀴가 멈춘다면
+      en_us: When the Wheel Stalls
+    icon:
+      id: immersiveengineering:connector_hv
+    description:
+      ko_kr:
+      - 구동부 옆 전력 단자에 고압선을 연결해 보세요. 축전기에 쌓인 전력과 매 틱 들어오는 전력은 따로 확인하세요.
+      en_us:
+      - Try an HV feed on the side of the engine. Compare stored energy with the rate coming in each tick.
+    tasks:
+    - key: immersiveengineering_connector_hv
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_hv
+          count: 1
+        count: 1
+    - key: immersiveengineering_wirecoil_steel
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_steel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: rim
+    optional: true
+    shape: square
+    size: 1.0
+  - key: lube
+    position:
+    - 2.735
+    - -4.0
+    title:
+      ko_kr: 증류탑에서 온 윤활유
+      en_us: A Barrel from the Refinery
+    icon:
+      id: immersivepetroleum:lubricant_bucket
+    description:
+      ko_kr:
+      - 정유소의 윤활유를 굴착기에 쓰면 바퀴가 더 빨리 돕니다. 분쇄기와 펌프잭에도 쓸 수 있어요.
+      en_us:
+      - Lubricant from the refinery speeds up the excavator. It also works on crushers and pumpjacks.
+    tasks:
+    - key: immersivepetroleum_lubricant_bucket
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:lubricant_bucket
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: form
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: oiler
+    position:
+    - 3.885
+    - -4.0
+    title:
+      ko_kr: 기름칠을 맡기세요
+      en_us: Automatic Oiling
+    icon:
+      id: immersivepetroleum:auto_lubricator
+    description:
+      ko_kr:
+      - 자동 윤활기를 손에 들면 부착 위치가 보입니다. 기계에 배관이 생기는지 보고 윤활유를 공급하세요.
+      en_us:
+      - Hold the automatic lubricator to see the attachment point. Look for pipes on the machine, then supply lubricant.
+    tasks:
+    - key: immersivepetroleum_auto_lubricator
+      type: item
+      fields:
+        item:
+          id: immersivepetroleum:auto_lubricator
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: lube
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: load
+    position:
+    - 1.085
+    - -0.15
+    title:
+      ko_kr: 첫 광석이 나오는 곳
+      en_us: First Ore off the Wheel
+    icon:
+      id: minecraft:iron_ore
+    description:
+      ko_kr:
+      - 구동부 뒤에 상자를 대고 전원을 넣으세요. 바퀴 밑의 흙을 걷어 낸 뒤 표본에 있던 광물이 실리는지 보세요.
+      en_us:
+      - Place a chest behind the engine and switch it on. Once the wheel clears the soil, look for a mineral from your sample.
+    tasks:
+    - type: checkmark
+      key: operation
+      title:
+        ko_kr: 광맥에서 나온 광물을 받았다
+        en_us: I collected a mineral from the vein
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:minecart
+          count: 1
+        count: 1
+    dependencies:
+    - quest: form
+    optional: false
+    shape: circle
+    size: 2.0
+  - key: crate
+    position:
+    - 2.735
+    - -1.0
+    title:
+      ko_kr: 첫 화물
+      en_us: First Consignment
+    icon:
+      id: immersiveengineering:crate
+    description:
+      ko_kr:
+      - 출구에 나무 저장 상자를 놓으세요. 내용물을 담은 채 상자째 옮길 수 있습니다.
+      en_us:
+      - Catch output in a wooden storage crate. Move the whole crate with its contents.
+    tasks:
+    - key: immersiveengineering_crate
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:crate
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: load
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: strong
+    position:
+    - 3.885
+    - -1.0
+    title:
+      ko_kr: 보강한 짐짝
+      en_us: Reinforced Cargo
+    icon:
+      id: immersiveengineering:reinforced_crate
+    description:
+      ko_kr:
+      - 나무 저장 상자를 보강해 광산에서 쓸 튼튼한 운반 상자를 만드세요.
+      en_us:
+      - Reinforce a wooden storage crate for the trip out of the mine.
+    tasks:
+    - key: immersiveengineering_reinforced_crate
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:reinforced_crate
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: crate
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: belt
+    position:
+    - 1.085
+    - 3.15
+    title:
+      ko_kr: 출구에서 선별장까지
+      en_us: The Sorting Line
+    icon:
+      id: immersiveengineering:conveyor_basic
+    description:
+      ko_kr:
+      - 굴착기 뒤에서 시작해 컨베이어 벨트를 놓으세요. 엔지니어의 망치로 진행 방향을 바꿀 수 있습니다.
+      en_us:
+      - Lay conveyor belts from the rear of the excavator. Turn them with the engineer’s hammer.
+    tasks:
+    - key: immersiveengineering_conveyor_basic
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_basic
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: load
+    optional: true
+    shape: hexagon
+    size: 1.9
+  - key: lift
+    position:
+    - -0.565
+    - 2.0
+    title:
+      ko_kr: 층을 올리는 벨트
+      en_us: Up a Floor
+    icon:
+      id: immersiveengineering:conveyor_vertical
+    description:
+      ko_kr:
+      - 수직 컨베이어로 광석을 위층으로 올리세요. 위에서 받아 줄 벨트도 잊지 마세요.
+      en_us:
+      - Lift ore to the next floor on a vertical conveyor and provide a belt at the top.
+    tasks:
+    - key: immersiveengineering_conveyor_vertical
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_vertical
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: belt
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: drop
+    position:
+    - -1.615
+    - 1.65
+    title:
+      ko_kr: 아래로 떨구기
+      en_us: Down the Hatch
+    icon:
+      id: immersiveengineering:conveyor_dropper
+    description:
+      ko_kr:
+      - 하강 컨베이어 아래에 상자를 놓아 광석을 받으세요.
+      en_us:
+      - Pass ore into a chest beneath a dropping conveyor.
+    tasks:
+    - key: immersiveengineering_conveyor_dropper
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_dropper
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: lift
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: extract
+    position:
+    - -0.565
+    - 4.3
+    title:
+      ko_kr: 상자를 비우는 벨트
+      en_us: Out of the Crate
+    icon:
+      id: immersiveengineering:conveyor_extract
+    description:
+      ko_kr:
+      - 추출 컨베이어의 흡입구를 상자에 붙이면 안에 쌓인 짐도 벨트로 내보낼 수 있습니다.
+      en_us:
+      - Face the extracting conveyor’s intake toward a crate to clear the backlog onto the line.
+    tasks:
+    - key: immersiveengineering_conveyor_extract
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_extract
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: belt
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: control
+    position:
+    - -1.615
+    - 4.65
+    title:
+      ko_kr: 하역 중지
+      en_us: Hold the Line
+    icon:
+      id: immersiveengineering:conveyor_redstone
+    description:
+      ko_kr:
+      - 레드스톤 조작 컨베이어로 선별장 앞의 통행을 제어하세요.
+      en_us:
+      - Use a redstone conveyor to control traffic into the sorting floor.
+    tasks:
+    - key: immersiveengineering_conveyor_redstone
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_redstone
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: extract
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: split
+    position:
+    - -2.865
+    - 3.15
+    title:
+      ko_kr: 두 줄로 나누기
+      en_us: Two Lanes
+    icon:
+      id: immersiveengineering:conveyor_splitter
+    description:
+      ko_kr:
+      - 분배 컨베이어 양옆에 벨트를 놓으세요. 같은 광물을 처리하는 두 기계에 번갈아 보낼 때 알맞아요.
+      en_us:
+      - Lay belts on both sides of a splitter to alternate deliveries between two identical machines.
+    tasks:
+    - key: immersiveengineering_conveyor_splitter
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:conveyor_splitter
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: belt
+    optional: true
+    shape: square
+    size: 1.15
+  - key: sort
+    position:
+    - 5.285
+    - 3.15
+    title:
+      ko_kr: 광물마다 다른 길
+      en_us: A Route for Each Ore
+    icon:
+      id: immersiveengineering:sorter
+    description:
+      ko_kr:
+      - 아이템 라우터의 각 면에 광물을 지정하세요. 남는 광물도 갈 곳이 있도록 빈 출구를 하나 둡니다.
+      en_us:
+      - Assign ores to faces on the item router. Leave an unfiltered outlet for the rest.
+    tasks:
+    - key: immersiveengineering_sorter
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:sorter
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: belt
+    optional: true
+    shape: hexagon
+    size: 1.65
+  - key: silo
+    position:
+    - -5.015
+    - 3.15
+    title:
+      ko_kr: 한 종류로 가득
+      en_us: One Material in Bulk
+    icon:
+      id: immersiveengineering:silo
+    description:
+      ko_kr:
+      - 판금 쉰 개와 방부목 울타리 네 개로 아이템 사일로를 세우세요. 위로 넣고 아래에서 꺼내면 됩니다.
+      en_us:
+      - Build a silo from fifty sheetmetal blocks and four treated fences. Load from above and draw from below.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_silo
+        criterion: ''
+    rewards: []
+    dependencies:
+    - quest: split
+    optional: true
+    shape: diamond
+    size: 1.45
+  - key: barrel
+    position:
+    - 5.285
+    - 1.4
+    title:
+      ko_kr: 잡광석을 담을 통
+      en_us: Mixed Loads
+    icon:
+      id: sophisticatedstorage:barrel
+    description:
+      ko_kr:
+      - 여러 종류가 조금씩 나오면 남는 출구에 Sophisticated Storage의 통을 놓으세요.
+      en_us:
+      - Put a Sophisticated Storage barrel on the overflow side for small lots of mixed ores.
+    tasks:
+    - key: sophisticatedstorage_barrel
+      type: item
+      fields:
+        item:
+          id: sophisticatedstorage:barrel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: sort
+    optional: true
+    shape: square
+    size: 1.25
+  - key: stack
+    position:
+    - 4.385
+    - 0.4
+    title:
+      ko_kr: 한 칸에 더 많이
+      en_us: Larger Stacks
+    icon:
+      id: sophisticatedstorage:stack_upgrade_tier_1
+    description:
+      ko_kr:
+      - 쌓기 기능을 통에 끼워 자주 들어오는 광석이 차지하는 칸을 줄이세요.
+      en_us:
+      - Fit a stack upgrade so common ores take up fewer slots in the barrel.
+    tasks:
+    - key: sophisticatedstorage_stack_upgrade_tier_1
+      type: item
+      fields:
+        item:
+          id: sophisticatedstorage:stack_upgrade_tier_1
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: barrel
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: hopper
+    position:
+    - 6.185
+    - 0.4
+    title:
+      ko_kr: 통에서 바로 투입
+      en_us: Feed from the Barrel
+    icon:
+      id: sophisticatedstorage:hopper_upgrade
+    description:
+      ko_kr:
+      - 호퍼 기능에서 기계 쪽 면을 내보내기로 정하세요. 기계가 받을 광석만 필터에 넣습니다.
+      en_us:
+      - Configure the hopper upgrade to push toward the machine. Filter it to ores that machine accepts.
+    tasks:
+    - key: sophisticatedstorage_hopper_upgrade
+      type: item
+      fields:
+        item:
+          id: sophisticatedstorage:hopper_upgrade
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: barrel
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: drawer
+    position:
+    - 7.685
+    - 3.15
+    title:
+      ko_kr: 표본처럼 한 칸씩
+      en_us: One Drawer per Mineral
+    icon:
+      id: functionalstorage:oak_1
+    description:
+      ko_kr:
+      - 물량이 많은 광물은 서랍으로 보내세요. 참나무 서랍 한 칸으로 시작해 봅시다.
+      en_us:
+      - Route common minerals to drawers. Start with a single oak drawer.
+    tasks:
+    - key: functionalstorage_oak_1
+      type: item
+      fields:
+        item:
+          id: functionalstorage:oak_1
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: sort
+    optional: true
+    shape: square
+    size: 1.42
+  - key: compact
+    position:
+    - 9.035
+    - 3.8
+    title:
+      ko_kr: 조각과 주괴와 블록
+      en_us: Nuggets, Ingots and Blocks
+    icon:
+      id: functionalstorage:compacting_drawer
+    description:
+      ko_kr:
+      - 압축 서랍에 철괴를 넣어 보세요. 같은 재고를 조각이나 블록 단위로도 꺼낼 수 있어요.
+      en_us:
+      - Put iron ingots into a compacting drawer. Draw from the same stock as nuggets or blocks.
+    tasks:
+    - key: functionalstorage_compacting_drawer
+      type: item
+      fields:
+        item:
+          id: functionalstorage:compacting_drawer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drawer
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: lock
+    position:
+    - 9.035
+    - 2.5
+    title:
+      ko_kr: 비어도 지정석
+      en_us: Reserved Even When Empty
+    icon:
+      id: functionalstorage:configuration_tool
+    description:
+      ko_kr:
+      - 구성 도구로 서랍을 잠그면 마지막 광물을 꺼내도 다른 광물이 자리를 차지하지 않아요.
+      en_us:
+      - Lock a drawer with the configuration tool to reserve its slot even after the last item leaves.
+    tasks:
+    - key: functionalstorage_configuration_tool
+      type: item
+      fields:
+        item:
+          id: functionalstorage:configuration_tool
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drawer
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: bank
+    position:
+    - 7.685
+    - 0.4
+    title:
+      ko_kr: 서랍 벽의 창구
+      en_us: One Face for the Wall
+    icon:
+      id: functionalstorage:storage_controller
+    description:
+      ko_kr:
+      - 연결 도구로 저장소 컨트롤러와 서랍을 연결하세요. 이제 컨트롤러 한 곳으로 짐을 보낼 수 있습니다.
+      en_us:
+      - Use the linking tool to connect drawers to a storage controller. Feed the wall through that single face.
+    tasks:
+    - key: functionalstorage_storage_controller
+      type: item
+      fields:
+        item:
+          id: functionalstorage:storage_controller
+          count: 1
+        count: 1
+    - key: functionalstorage_linking_tool
+      type: item
+      fields:
+        item:
+          id: functionalstorage:linking_tool
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: drawer
+    optional: true
+    shape: square
+    size: 1.4
+  - key: bus
+    position:
+    - 6.835
+    - -1.0
+    title:
+      ko_kr: 본사에서 재고 확인
+      en_us: Stock at a Glance
+    icon:
+      id: ae2:storage_bus
+    description:
+      ko_kr:
+      - 컨트롤러에 ME 저장 버스를 붙이세요. 터미널에서 광물 하나를 꺼내 서랍의 수량이 줄어드는지 보세요.
+      en_us:
+      - Attach an ME storage bus to the controller. Withdraw an ore at a terminal and watch the drawer count drop.
+    tasks:
+    - key: ae2_storage_bus
+      type: item
+      fields:
+        item:
+          id: ae2:storage_bus
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: bank
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: remote
+    position:
+    - 8.535
+    - -1.0
+    title:
+      ko_kr: 산 너머의 창고
+      en_us: Across the Ridge
+    icon:
+      id: enderstorage:ender_chest
+    description:
+      ko_kr:
+      - EnderStorage 상자 두 개의 색을 맞추세요. 광산에서 넣은 짐을 기지에서 꺼내 컨트롤러로 보냅니다.
+      en_us:
+      - Match the colours on two EnderStorage chests. Extract at the base and feed the drawer controller.
+    tasks:
+    - key: enderstorage_ender_chest
+      type: item
+      fields:
+        item:
+          id: enderstorage:ender_chest
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: bank
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: tank
+    position:
+    - 8.535
+    - -2.1
+    title:
+      ko_kr: 연료는 다른 통로로
+      en_us: Fuel by a Different Route
+    icon:
+      id: enderstorage:ender_tank
+    description:
+      ko_kr:
+      - 액체는 엔더 탱크끼리 보냅니다. 연료와 윤활유는 서로 다른 색 조합을 쓰세요.
+      en_us:
+      - Use Ender Tanks for liquids. Choose separate colour codes for fuel and lubricant.
+    tasks:
+    - key: enderstorage_ender_tank
+      type: item
+      fields:
+        item:
+          id: enderstorage:ender_tank
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: remote
+    optional: true
+    shape: circle
+    size: 0.92

@@ -1,0 +1,17 @@
+modLoader="lowcodefml"
+loaderVersion="[1,)"
+license="MIT"
+
+[[mods]]
+modId="retn0_fixes"
+version="${version}"
+displayName="retn0 Fixes"
+authors="nbsp1221"
+
+[[mixins]]
+config="retn0_fixes.mixins.json"
+
+[[dependencies.retn0_fixes]]
+modId="immersivepetroleum"
+type="required"
+versionRange="[4.5.0-39]"

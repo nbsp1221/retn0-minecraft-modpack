@@ -1,0 +1,8 @@
+name = "The Twilight Forest"
+filename = "twilightforest-4.8.3853-universal.jar"
+side = "both"
+
+[download]
+url = "https://maven.tamaized.com/releases/team-twilight/twilightforest/4.8.3853/twilightforest-4.8.3853-universal.jar"
+hash-format = "sha256"
+hash = "9c168165a03b6e19bf2868d0247cce5fde292ba58b3bbb31c6f1a88d6d351069"

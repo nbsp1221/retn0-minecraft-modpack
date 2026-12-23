@@ -1,0 +1,526 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: power_grid
+  filename: 04_power_grid
+  group: '2000000000000003'
+  order_index: 1
+  icon:
+    id: immersiveengineering:capacitor_lv
+  title:
+    ko_kr: IE · 발전소 확장
+    en_us: IE · Power Grid
+  description:
+    ko_kr: 농장이나 정유소에서 디젤 발전기에 연료를 대세요. 전력망을 늘릴 때는 송전과 재가동도 시험해 보세요.
+    en_us: Supply the diesel generator from a farm or refinery. Test transmission and recovery as the grid grows.
+  default_quest_shape: square
+  quests:
+  - key: voltmeter
+    position:
+    - 4.65
+    - -1.5
+    title:
+      ko_kr: 더 짓기 전에 재기
+      en_us: Measure the Load
+    icon:
+      id: immersiveengineering:voltmeter
+    description:
+      ko_kr:
+      - 전압계로 축전기를 우클릭해 프레스 작동 전후의 저장량을 비교하세요. 웅크린 채 전선으로 이어진 커넥터 두 곳을 차례로 우클릭하면 경로 손실률을 확인합니다. 발전기를 더 짓기 전에 저장량 변화와 선로 손실부터 살펴보세요.
+      en_us:
+      - Right-click the capacitor with the multimeter and compare stored energy before and after a press order. Sneak-right-click two connected wire endpoints in turn to check path loss. Inspect the storage trend and line loss before adding another generator.
+    dependencies:
+    - quest: steel_and_power.buffer
+    tasks:
+    - key: voltmeter
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:voltmeter
+          count: 1
+        count: 1
+    - key: readings
+      type: checkmark
+      title:
+        ko_kr: 축전량 변화와 두 연결점 사이의 손실률을 확인했다
+        en_us: Stored energy changes and loss between two connected endpoints have been checked
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+    id: 025D182448BAB477
+  - key: load_shedding
+    position:
+    - 6.25
+    - -3.4
+    title:
+      ko_kr: 프레스만 쉬는 날
+      en_us: Isolate the Press
+    icon:
+      id: immersiveengineering:breaker_switch
+    description:
+      ko_kr:
+      - 프레스 지선에 차단 스위치를 달고 다른 부하는 켠 채 이 선만 여세요. 손으로 다루는 이 스위치는 LV·MV용입니다. HV 선로에 손댈 장치는 아닙니다.
+      en_us:
+      - Put a breaker switch in the press branch and open it while another connected load remains powered. This manual switch is for LV or MV wire, not bare-handed work on an HV line.
+    dependencies:
+    - quest: steel_and_power.buffer
+    tasks:
+    - key: breaker
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:breaker_switch
+          count: 1
+        count: 1
+    - key: isolated
+      type: checkmark
+      title:
+        ko_kr: 프레스 지선만 끊고 다른 부하는 살려 두었다
+        en_us: Only the press branch is off; another load remains live
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+    id: 5424E2CB7F1AA84F
+  - key: power_budget
+    position:
+    - 7.85
+    - -1.5
+    title:
+      ko_kr: 두 설비를 함께 돌리면
+      en_us: Two Machines on One Grid
+    icon:
+      id: immersiveengineering:capacitor_lv
+    description:
+      ko_kr:
+      - 공장에 두 번째 전기 설비가 생기면 금속 압축기와 함께 주문을 넣고, 두 작업이 끝난 뒤 LV 축전량이 회복되는지 보세요. 금속공학 주입기·예열기·압착기처럼 실제 주문이 있는 설비를 고르세요. 이 시험만을 위해 새 기계를 만들 필요는 없습니다. 회복되지 않으면 작업 시간을 나누거나 발전 설비를 늘려야 합니다.
+      en_us:
+      - Once your factory has a second electrical machine, run it alongside the metal press, then watch the LV capacitor recover after both orders end. Choose a machine with a real order, such as the metallurgic infuser, preheater or squeezer. There is no need to build a machine just for this trial. If storage does not recover, stagger the work or expand generation.
+    dependencies:
+    - quest: steel_and_power.buffer
+    tasks:
+    - key: shared_shift
+      type: checkmark
+      title:
+        ko_kr: '직접 확인: 프레스와 선택한 다른 설비의 작업 뒤 축전량 회복'
+        en_us: Confirm stored power recovers after the press and another chosen machine work
+    rewards:
+    - key: second_shift_meal
+      type: item
+      fields:
+        item:
+          id: minecraft:baked_potato
+          count: 1
+        count: 8
+    optional: true
+    shape: circle
+    size: 0.9
+    id: 001583FFFBCFBD45
+  - key: squeezer
+    position:
+    - -1.6
+    - -3.0
+    title:
+      ko_kr: 씨앗에는 출구가 둘
+      en_us: Two Exits for a Seed
+    icon:
+      id: immersiveengineering:squeezer
+    description:
+      ko_kr:
+      - IE 압착기를 만들고 전력을 공급하세요. 아이템 입구·아이템 출구·유체 출구를 각각 연결합니다. 기름이 갈 곳이 있어야 씨앗도 연료가 됩니다.
+      en_us:
+      - Form an IE squeezer and connect its item input, item output and fluid outlet to the powered workshop. Seeds are useful fuel stock only when the oil has somewhere to go.
+    dependencies:
+    - quest: steel_and_power.grid_load
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_squeezer
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+    id: 3BB12E3204CDC5DC
+  - key: plant_oil
+    position:
+    - -1.6
+    - -1.85
+    title:
+      ko_kr: 다음 파종은 남겨 두고
+      en_us: Leave the Next Planting
+    icon:
+      id: immersiveengineering:plantoil_bucket
+    description:
+      ko_kr:
+      - 다시 기를 수 있는 작물을 짜서 식물유를 받으세요. 씨앗마다 수율은 다릅니다. 가장 좋은 원료는 발전소가 다음 파종까지 먹어 치우지 않는 원료입니다.
+      en_us:
+      - Squeeze a crop you can replenish and collect plant oil without consuming the next planting. Different seeds yield different amounts, so the best feed is the one your farm can keep supplying.
+    dependencies:
+    - quest: squeezer
+    tasks:
+    - key: oil
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:plantoil_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: fermenter
+    position:
+    - 0.0
+    - -3.0
+    title:
+      ko_kr: 곡물의 다른 진로
+      en_us: Another Career for Crops
+    icon:
+      id: immersiveengineering:fermenter
+    description:
+      ko_kr:
+      - IE 발효조를 만들고 아이템과 유체 출구를 따로 연결하세요. 사탕수수·감자 등에서 팀이 꾸준히 다시 거둘 수 있는 작물을 고릅니다.
+      en_us:
+      - Form an IE fermenter and connect its separate item and fluid exits. Sugar cane, potatoes and other crops can supply ethanol; choose a harvest the team already replenishes.
+    dependencies:
+    - quest: steel_and_power.grid_load
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_fermenter
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+    id: 581EDA26290CFAF9
+  - key: ethanol
+    position:
+    - 0.0
+    - -1.85
+    title:
+      ko_kr: 발효조에서 한 양동이
+      en_us: A Bucket of Ethanol
+    icon:
+      id: immersiveengineering:ethanol_bucket
+    description:
+      ko_kr:
+      - 재배 가능한 작물을 발효해 에탄올을 받으세요. 꿀을 넣었다면 유체 탱크뿐 아니라 되돌아오는 유리병의 아이템 출구도 열어 둡니다.
+      en_us:
+      - Ferment a renewable crop and collect ethanol. If honey is the feed, give the returned bottles an item exit as well as providing a tank for the fluid.
+    dependencies:
+    - quest: fermenter
+    tasks:
+    - key: ethanol
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:ethanol_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: crusher
+    position:
+    - 1.6
+    - -3.0
+    title:
+      ko_kr: 사암을 깨는 새 일
+      en_us: A New Job for the Crusher
+    icon:
+      id: immersiveengineering:crusher
+    description:
+      ko_kr:
+      - IE 분쇄기를 세우고 투입 컨베이어와 배출구를 비워 두세요. 이 발전소에서 분쇄기의 첫 고객은 광석이 아니라 정제기에 들어갈 사암입니다.
+      en_us:
+      - Form an IE crusher with a clear feed conveyor and output. Its first customer in this power project is not ore, but the sandstone needed by the refinery line.
+    dependencies:
+    - quest: steel_and_power.grid_load
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_crusher
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: crusher_catalyst
+    position:
+    - 1.6
+    - -1.85
+    title:
+      ko_kr: 모래에서 찾은 촉매
+      en_us: A Catalyst from Sandstone
+    icon:
+      id: immersiveengineering:dust_saltpeter
+    description:
+      ko_kr:
+      - 사암을 분쇄해 질산염 가루를 얻으세요. 정제기에서 닳지는 않지만, 촉매 칸이 비면 바이오디젤도 나오지 않습니다.
+      en_us:
+      - Crush sandstone for saltpeter dust. The dust is not consumed in the refinery, but biodiesel cannot be made while the catalyst slot is empty.
+    dependencies:
+    - quest: crusher
+    tasks:
+    - key: saltpeter
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:dust_saltpeter
+          count: 1
+        count: 1
+    rewards: []
+    shape: circle
+    size: 0.85
+    optional: true
+  - key: refinery
+    position:
+    - 0.0
+    - -0.25
+    title:
+      ko_kr: 정제기에 모이는 원료
+      en_us: Feeds Meet at the Refinery
+    icon:
+      id: immersiveengineering:refinery
+    description:
+      ko_kr:
+      - 이제 세 공급선을 한곳에 모으세요. 유체 입구 둘과 앞쪽 유체 출구, 손이 닿는 촉매 칸을 둔 IE 정제기를 만들면 어느 원료가 말랐는지 한눈에 보입니다.
+      en_us:
+      - Bring the three supply lines together. Form an IE refinery with two fluid inputs, a front fluid output and an accessible catalyst slot so a dry feed is obvious at a glance.
+    dependencies:
+    - quest: plant_oil
+    - quest: ethanol
+    - quest: crusher_catalyst
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_refinery
+        criterion: ''
+    rewards: []
+    shape: circle
+    size: 1.25
+    optional: true
+  - key: biodiesel
+    position:
+    - 0.0
+    - 1.25
+    title:
+      ko_kr: 농장의 바이오디젤
+      en_us: Farm Biodiesel
+    icon:
+      id: immersiveengineering:biodiesel_bucket
+    description:
+      ko_kr:
+      - 식물유와 에탄올을 같은 양으로 보내고 촉매 칸에는 질산염 가루를 남겨 두세요. 촉매는 그대로지만 두 탱크 중 하나라도 마르면 바이오디젤 주문이 멈춥니다.
+      en_us:
+      - Bring plant oil and ethanol to the refinery in equal amounts and leave saltpeter in the catalyst slot. The catalyst remains; the two fluids become biodiesel together, so either empty tank stops the order.
+    dependencies:
+    - quest: refinery
+    tasks:
+    - key: biodiesel
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:biodiesel_bucket
+          count: 1
+        count: 1
+    rewards: []
+    shape: hexagon
+    size: 1.25
+    optional: true
+  - key: diesel_option
+    position:
+    - 2.9
+    - 1.25
+    title:
+      ko_kr: 밭에서든 유전에서든
+      en_us: From Field or Well
+    icon:
+      id: immersiveengineering:diesel_generator
+    description:
+      ko_kr:
+      - 발전기를 조립하고 바이오디젤, 경유, 황 함유 경유 중 하나를 공급하세요. 정유소에서 곧장 보낼 때는 탈황을 건너뛰어도 돼요.
+      - ''
+      - 전력을 받을 곳이 있을 때만 돌며 4,096 IF/t를 연결된 출력 단자끼리 나눕니다.
+      - ''
+      - 직접 조립하거나 이미 조립된 디젤 발전기를 바라보세요.
+      en_us:
+      - Form the generator and supply biodiesel, diesel or sulfurized diesel. Fuel from the tower needs no extra treatment here.
+      - ''
+      - The generator runs under load and splits 4,096 IF/t across the connected outputs.
+      - ''
+      - Form the generator or look at one already built.
+    dependencies:
+    - quest: biodiesel
+    - quest: petroleum.diesels
+    tasks:
+    - key: formed
+      type: advancement
+      fields:
+        advancement: immersiveengineering:multiblocks/mb_dieselgen
+        criterion: ''
+        optional_task: true
+    - key: inspect_structure
+      title:
+        ko_kr: 조립된 디젤 발전기 바라보기
+        en_us: Look at an assembled diesel generator
+      type: observation
+      fields:
+        observation_type: block
+        to_observe: immersiveengineering:diesel_generator
+        timer: 0
+        optional_task: true
+    rewards:
+    - key: station_cake
+      type: item
+      fields:
+        item:
+          id: minecraft:cake
+          count: 1
+        count: 1
+    shape: hexagon
+    size: 1.62
+    optional: false
+    id: 7321431ACA799C21
+    fields:
+      dependency_requirement: one_completed
+  - key: high_voltage
+    position:
+    - 4.65
+    - 1.25
+    title:
+      ko_kr: 큰 전기는 문 앞에서 낮춘다
+      en_us: Step It Down at the Door
+    icon:
+      id: immersiveengineering:transformer_hv
+    description:
+      ko_kr:
+      - 발전기에 고압 전선 연결기를 달고 고압 전선 코일로 고압 변압기까지 이으세요. 작업장으로 가는 쪽에는 기존 저압 전선을 연결합니다.
+      en_us:
+      - Fit an HV connector to the generator and run an HV Wire Coil to the HV transformer. Connect the LV line to the workshop on the other side.
+    dependencies:
+    - quest: diesel_option
+    tasks:
+    - key: hv_connectors
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:connector_hv
+          count: 1
+        count: 2
+    - key: hv_wire
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:wirecoil_steel
+          count: 1
+        count: 1
+    - key: transformer
+      type: item
+      fields:
+        item:
+          id: immersiveengineering:transformer_hv
+          count: 1
+        count: 1
+    - key: stepped_down
+      type: checkmark
+      title:
+        ko_kr: 변압기를 지난 전력이 LV 작업장을 움직인다
+        en_us: Power beyond the transformer runs an LV customer
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+  - key: net_power
+    position:
+    - 6.25
+    - 1.25
+    title:
+      ko_kr: 발전소가 먹고 남긴 몫
+      en_us: Net Power
+    icon:
+      id: immersiveengineering:diesel_generator
+    description:
+      ko_kr:
+      - 연료를 만들면서 프레스 주문도 받으세요. 농장이라면 압착기와 발효조를, 유전이라면 펌프와 증류탑을 함께 돌려 보세요. 작업 뒤 연료와 축전량이 회복되는지 살펴보세요.
+      en_us:
+      - Run a press order while making fuel. Keep the squeezer and fermenter running on the farm route, or the pump and tower on the oil route. Check that fuel and stored power recover after the order.
+    dependencies:
+    - quest: high_voltage
+    - quest: steel_and_power.buffer
+    tasks:
+    - key: recovered
+      type: checkmark
+      title:
+        ko_kr: 연료 공장과 프레스가 일한 뒤 전력 비축이 회복됐다
+        en_us: Stored power recovered after the fuel works and press ran
+    shape: circle
+    size: 1.26
+    optional: true
+    id: 175BA3CC69EF71E0
+    rewards: []
+  - key: black_start
+    position:
+    - 7.65
+    - 1.25
+    title:
+      ko_kr: 빈 연료통 다음 날
+      en_us: Black Start
+    icon:
+      id: immersiveengineering:capacitor_lv
+    description:
+      ko_kr:
+      - 디젤 발전기를 멈춘 뒤 비축 전력이나 처음 골랐던 전원으로 연료 공장을 다시 켜세요. 빈 연료통이 연료 생산까지 막는 발전소라면 휴일만큼은 확실합니다.
+      en_us:
+      - Let the diesel generator stop, then restart the fuel works from stored energy or one of the starter sources. A plant that needs its empty fuel tank to make more fuel has designed itself a holiday.
+    dependencies:
+    - quest: net_power
+    tasks:
+    - key: restarted
+      type: checkmark
+      title:
+        ko_kr: 예비 전원이 연료 생산을 먼저 되살렸다
+        en_us: Reserve power restarted fuel production first
+    rewards: []
+    shape: circle
+    size: 0.9
+    optional: true
+  images: []
+  quest_links:
+  - key: press_supply
+    quest: steel_and_power.grid_load
+    position:
+    - 0.0
+    - -4.5
+    shape: circle
+    size: 1.14
+  - key: grid_foundation
+    quest: steel_and_power.buffer
+    position:
+    - 6.25
+    - -1.85
+    shape: circle
+    size: 1.38
+  - key: diesels
+    quest: petroleum.diesels
+    position:
+    - 2.9
+    - -0.35
+    size: 1.1
+    shape: circle
+external_quests:
+  steel_and_power.buffer: 041729D691B49CFF
+  steel_and_power.grid_load: 38D11241ABEF85D0
+  petroleum.diesels: 3B8705424CC42F34

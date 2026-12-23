@@ -1,0 +1,1124 @@
+schema_version: 1
+namespace: retn0-minecraft-modpack
+locales:
+- ko_kr
+- en_us
+chapter:
+  key: fieldworks
+  filename: 13_fieldworks
+  group: '2000000000000003'
+  order_index: 4
+  icon:
+    id: create:mechanical_harvester
+  title:
+    ko_kr: Create · 밭에서 창고까지
+    en_us: Create · From Field to Warehouse
+  description:
+    ko_kr: 밭을 한 바퀴 돌 때마다 창고에 수확물이 들어옵니다. 멀리 있는 공방에는 택배로 보내 볼까요?
+    en_us: Bring in a harvest on every lap. For workshops farther away, try sending parcels.
+  default_quest_shape: square
+  quests:
+  - key: arm
+    position:
+    - -7.975
+    - 0.15
+    title:
+      ko_kr: 밭 한가운데
+      en_us: At the Centre of the Field
+    icon:
+      id: create:mechanical_bearing
+    description:
+      ko_kr:
+      - 베어링을 위로 세우고 그 위에 밭 끝까지 닿는 가로대를 놓으세요. 한 바퀴 돌 자리는 비워 두고요.
+      en_us:
+      - Face a mechanical bearing up and lay a beam from the centre to the edge of the field. Leave room for a full turn.
+    tasks:
+    - key: create_mechanical_bearing
+      type: item
+      fields:
+        item:
+          id: create:mechanical_bearing
+          count: 1
+        count: 1
+    rewards: []
+    dependencies: []
+    optional: false
+    shape: hexagon
+    size: 1.9
+  - key: wheel
+    position:
+    - -9.375
+    - -0.85
+    title:
+      ko_kr: 개울가의 밭
+      en_us: Down by the Stream
+    icon:
+      id: create:water_wheel
+    description:
+      ko_kr:
+      - 물레바퀴에 흐르는 물을 대고 축을 베어링 아래까지 이으세요. 느려도 작물이 자랄 시간은 충분합니다.
+      en_us:
+      - Run flowing water past a water wheel and carry the shaft beneath the bearing. Crops take their time too.
+    tasks:
+    - key: create_water_wheel
+      type: item
+      fields:
+        item:
+          id: create:water_wheel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: arm
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: wind
+    position:
+    - -7.975
+    - -1.6
+    title:
+      ko_kr: 바람 부는 언덕
+      en_us: On the Ridge
+    icon:
+      id: create:windmill_bearing
+    description:
+      ko_kr:
+      - 물길을 내기 어렵다면 돛을 여덟 장 이상 단 풍차 베어링으로 동력을 얻으세요. 동력을 받는 쪽은 여전히 밭의 베어링입니다.
+      en_us:
+      - If a canal is impractical, use a windmill bearing with at least eight sails to drive the field bearing.
+    tasks:
+    - key: create_windmill_bearing
+      type: item
+      fields:
+        item:
+          id: create:windmill_bearing
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: arm
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: sails
+    position:
+    - -7.975
+    - -2.78
+    title:
+      ko_kr: 돛 한 장 더
+      en_us: More Canvas
+    icon:
+      id: create:white_sail
+    description:
+      ko_kr:
+      - 풍차에 돛을 더 달면 다른 밭까지 돌릴 여유가 생깁니다.
+      en_us:
+      - Add sails to give the mill enough capacity for another field.
+    tasks:
+    - key: create_white_sail
+      type: item
+      fields:
+        item:
+          id: create:white_sail
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: wind
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: clutch
+    position:
+    - -7.975
+    - 1.95
+    title:
+      ko_kr: 수리 중
+      en_us: Down for Repairs
+    icon:
+      id: create:clutch
+    description:
+      ko_kr:
+      - 베어링 앞에 클러치를 달고 신호를 주면 밭만 멈춥니다. 물레바퀴는 옆 공장에 계속 동력을 보냅니다.
+      en_us:
+      - Power a clutch on the bearing branch to stop the field while the wheel keeps the mill running.
+    tasks:
+    - key: create_clutch
+      type: item
+      fields:
+        item:
+          id: create:clutch
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: arm
+    optional: true
+    shape: square
+    size: 1.15
+  - key: switch
+    position:
+    - -8.775
+    - 2.87
+    title:
+      ko_kr: 밭둑에서 정지
+      en_us: Stop from the Path
+    icon:
+      id: create:redstone_link
+    description:
+      ko_kr:
+      - 레드스톤 링크 두 개에 같은 주파수를 지정하세요. 클러치 쪽을 수신으로 두면 밭 밖에서도 멈출 수 있어요.
+      en_us:
+      - Tune two links alike and set the one at the clutch to receive. Stop the arm from outside its sweep.
+    tasks:
+    - key: create_redstone_link
+      type: item
+      fields:
+        item:
+          id: create:redstone_link
+          count: 1
+        count: 2
+    rewards: []
+    dependencies:
+    - quest: clutch
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: reverse
+    position:
+    - -7.175
+    - 2.87
+    title:
+      ko_kr: 반대 방향으로
+      en_us: Reverse Gear
+    icon:
+      id: create:gearshift
+    description:
+      ko_kr:
+      - 회전을 끊는 대신 방향을 바꾸려면 기어쉬프트에 신호를 주세요. 수확기 날이 먼저 지나가는지 보세요.
+      en_us:
+      - Power a gearshift to reverse the sweep. Check that the blades lead the way.
+    tasks:
+    - key: create_gearshift
+      type: item
+      fields:
+        item:
+          id: create:gearshift
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: clutch
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: glue
+    position:
+    - -3.725
+    - 0.15
+    title:
+      ko_kr: 가로대와 상자를 함께
+      en_us: Take the Chest Along
+    icon:
+      id: create:super_glue
+    description:
+      ko_kr:
+      - 가로대와 상자를 강력 접착제로 묶으세요. 움직이는 상자에 수확물이 쌓여야 밭에 흩어지지 않습니다.
+      en_us:
+      - Glue a chest to the beam. The moving inventory catches the harvest before it scatters.
+    tasks:
+    - key: create_super_glue
+      type: item
+      fields:
+        item:
+          id: create:super_glue
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: arm
+    optional: false
+    shape: hexagon
+    size: 1.9
+  - key: chassis
+    position:
+    - -5.325
+    - -0.8
+    title:
+      ko_kr: 네 방향으로 뻗는 팔
+      en_us: Spokes
+    icon:
+      id: create:radial_chassis
+    description:
+      ko_kr:
+      - 원형 섀시의 옆면에 접착제를 바르고 렌치로 붙잡을 거리를 맞추세요.
+      en_us:
+      - Apply glue to the sides of a radial chassis and adjust its reach with a wrench.
+    tasks:
+    - key: create_radial_chassis
+      type: item
+      fields:
+        item:
+          id: create:radial_chassis
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: glue
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: controls
+    position:
+    - -2.125
+    - -0.8
+    title:
+      ko_kr: 한쪽만 쉬는 날
+      en_us: Park One Tool
+    icon:
+      id: create:contraption_controls
+    description:
+      ko_kr:
+      - 구조물 조정기의 필터에 도구를 지정해 보세요. 조정기를 누르면 그 도구만 껐다 켤 수 있습니다.
+      en_us:
+      - Set a tool on contraption controls. Use the controls to toggle just those actors.
+    tasks:
+    - key: create_contraption_controls
+      type: item
+      fields:
+        item:
+          id: create:contraption_controls
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: glue
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: harvest
+    position:
+    - -4.345
+    - -1.63
+    title:
+      ko_kr: 다 익은 것만
+      en_us: Only the Ripe Ones
+    icon:
+      id: create:mechanical_harvester
+    description:
+      ko_kr:
+      - 수확기를 밀 높이에 달아 날이 진행 방향을 보게 하세요. 익은 밀을 거두고 그 자리에 다시 심습니다.
+      en_us:
+      - Mount harvesters at wheat height with the blades leading. They cut ripe wheat and replant it.
+    tasks:
+    - key: create_mechanical_harvester
+      type: item
+      fields:
+        item:
+          id: create:mechanical_harvester
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: glue
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: plough
+    position:
+    - -4.345
+    - -2.78
+    title:
+      ko_kr: 첫 밭 일구기
+      en_us: Breaking Ground
+    icon:
+      id: create:mechanical_plough
+    description:
+      ko_kr:
+      - 첫 파종 전에 쟁기로 흙을 갈아 두세요. 다 자란 밀은 수확기에 맡기고요.
+      en_us:
+      - Till the soil with a plough before the first sowing. Leave mature wheat to the harvesters.
+    tasks:
+    - key: create_mechanical_plough
+      type: item
+      fields:
+        item:
+          id: create:mechanical_plough
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: harvest
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: saw
+    position:
+    - -3.105
+    - -1.63
+    title:
+      ko_kr: 나무 한 그루씩
+      en_us: One Tree at a Time
+    icon:
+      id: create:mechanical_saw
+    description:
+      ko_kr:
+      - 톱날이 줄기 맨 아래에 닿도록 가로대에 톱을 다세요. 나무가 잘리는 동안 팔이 잠깐 멈춥니다.
+      en_us:
+      - Mount a saw so its teeth meet the base of the trunk. The arm pauses while it cuts the tree.
+    tasks:
+    - key: create_mechanical_saw
+      type: item
+      fields:
+        item:
+          id: create:mechanical_saw
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: glue
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: plant
+    position:
+    - -3.105
+    - -2.78
+    title:
+      ko_kr: 다음 바퀴의 묘목
+      en_us: Plant Behind the Saw
+    icon:
+      id: create:deployer
+    description:
+      ko_kr:
+      - 톱 뒤에 아래를 향한 기계 손을 놓고 묘목을 필터로 지정하세요. 상자에도 심을 묘목을 넣어 두세요.
+      en_us:
+      - Point a deployer down behind the saw, filter it to saplings and put a starter supply in the chest.
+    tasks:
+    - key: create_deployer
+      type: item
+      fields:
+        item:
+          id: create:deployer
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: saw
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: actors
+    position:
+    - -3.725
+    - 2.6
+    title:
+      ko_kr: 일하는 가로대
+      en_us: A Working Arm
+    icon:
+      id: create:linear_chassis
+    description:
+      ko_kr:
+      - 수확기나 톱을 붙이고 베어링을 작동시키세요. 드릴이 달린 구조물로도 같은 발전 과제를 달성할 수 있어요.
+      en_us:
+      - Start the bearing with harvesters or saws attached. A contraption carrying drills also earns this advancement.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: create:contraption_actors
+        criterion: ''
+    rewards: []
+    dependencies:
+    - quest: glue
+    optional: false
+    shape: diamond
+    size: 1.55
+  - key: port
+    position:
+    - -0.075
+    - 2.6
+    title:
+      ko_kr: 한쪽은 밭에, 한쪽은 둑에
+      en_us: One on Each Side
+    icon:
+      id: create:portable_storage_interface
+    description:
+      ko_kr:
+      - 아이템 인터페이스 하나는 팔 끝에, 다른 하나는 길가에 고정하세요. 서로 마주 볼 때 사이에 한두 칸을 비웁니다.
+      en_us:
+      - Mount one portable storage interface at the tip and fix the other by the path. Leave one or two empty blocks between their faces when aligned.
+    tasks:
+    - key: create_portable_storage_interface
+      type: item
+      fields:
+        item:
+          id: create:portable_storage_interface
+          count: 1
+        count: 2
+    rewards: []
+    dependencies:
+    - quest: actors
+    optional: false
+    shape: hexagon
+    size: 1.75
+  - key: chute
+    position:
+    - -0.875
+    - 4.0
+    title:
+      ko_kr: 아래층으로
+      en_us: Downstairs
+    icon:
+      id: create:chute
+    description:
+      ko_kr:
+      - 고정된 인터페이스 아래에 슈트를 달면 맞물린 동안 물건을 꺼낼 수 있습니다.
+      en_us:
+      - Put a chute below the stationary interface to draw items while docked.
+    tasks:
+    - key: create_chute
+      type: item
+      fields:
+        item:
+          id: create:chute
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: port
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: smart
+    position:
+    - -1.975
+    - 4.0
+    title:
+      ko_kr: 묘목은 남겨 두세요
+      en_us: Leave the Saplings
+    icon:
+      id: create:smart_chute
+    description:
+      ko_kr:
+      - 스마트 슈트로 원목만 꺼내 보세요. 묘목까지 다 내리면 다음 바퀴에 심을 게 없습니다.
+      en_us:
+      - Pull just logs through a smart chute. Empty the sapling reserve and the next lap will be a short one.
+    tasks:
+    - key: create_smart_chute
+      type: item
+      fields:
+        item:
+          id: create:smart_chute
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: chute
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: belt
+    position:
+    - 0.725
+    - 4.0
+    title:
+      ko_kr: 창고까지 한 줄로
+      en_us: Across the Yard
+    icon:
+      id: create:belt_connector
+    description:
+      ko_kr:
+      - 나란한 축 두 개를 벨트로 이으세요. 위에서 수확물을 떨어뜨려 창고 쪽으로 보냅니다.
+      en_us:
+      - Join two parallel shafts with a belt. Drop the harvest onto it for the trip to the warehouse.
+    tasks:
+    - key: create_belt_connector
+      type: item
+      fields:
+        item:
+          id: create:belt_connector
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: port
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: funnel
+    position:
+    - 1.825
+    - 4.0
+    title:
+      ko_kr: 벨트에서 상자로
+      en_us: Into the Chest
+    icon:
+      id: create:andesite_funnel
+    description:
+      ko_kr:
+      - 벨트 옆 상자에 안산암 퍼널을 붙이세요. 화살표는 상자 안으로 향하게 합니다.
+      en_us:
+      - Fit an andesite funnel to a chest beside the belt. Point the arrow into the chest.
+    tasks:
+    - key: create_andesite_funnel
+      type: item
+      fields:
+        item:
+          id: create:andesite_funnel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: belt
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: delivery
+    position:
+    - -0.075
+    - 0.15
+    title:
+      ko_kr: 팔은 다시 밭으로
+      en_us: Back to the Field
+    icon:
+      id: minecraft:hay_block
+    description:
+      ko_kr:
+      - 두 인터페이스가 맞물릴 때 고정된 쪽에서 짐을 빼 보세요. 이송이 끝나면 가로대가 다시 출발합니다.
+      - 이 발전 과제는 반대로 짐을 실어도 달성됩니다.
+      en_us:
+      - Extract cargo from the fixed side while the interfaces are engaged. The arm resumes its round when transfer ends.
+      - Loading in the other direction also earns this advancement.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: create:portable_storage_interface
+        criterion: ''
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:hay_block
+          count: 1
+        count: 2
+    dependencies:
+    - quest: port
+    optional: false
+    shape: circle
+    size: 2.0
+  - key: vault
+    position:
+    - 3.225
+    - 0.15
+    title:
+      ko_kr: 수확철의 여유
+      en_us: Room for Harvest
+    icon:
+      id: create:item_vault
+    description:
+      ko_kr:
+      - 아이템 금고를 늘려 수확물을 모으세요. 뚜껑이 없으니 입구와 출구에는 퍼널을 달아 둡니다.
+      en_us:
+      - Extend an item vault for the harvest. It has no lid, so give it an inlet and an outlet with funnels.
+    tasks:
+    - key: create_item_vault
+      type: item
+      fields:
+        item:
+          id: create:item_vault
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: delivery
+    optional: true
+    shape: square
+    size: 1.68
+  - key: brass
+    position:
+    - 3.225
+    - -1.68
+    title:
+      ko_kr: 한 번에 한 묶음
+      en_us: By the Batch
+    icon:
+      id: create:brass_funnel
+    description:
+      ko_kr:
+      - 황동 퍼널에 작물과 수량을 지정해 금고에서 일정량씩 꺼내세요.
+      en_us:
+      - Set an item and quantity on a brass funnel to draw batches from the vault.
+    tasks:
+    - key: create_brass_funnel
+      type: item
+      fields:
+        item:
+          id: create:brass_funnel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: vault
+    optional: true
+    shape: square
+    size: 1.16
+  - key: filter
+    position:
+    - 2.425
+    - -2.78
+    title:
+      ko_kr: 곡물만 통과
+      en_us: Grain Only
+    icon:
+      id: create:filter
+    description:
+      ko_kr:
+      - 목록 필터 틀에 창고로 보낼 작물을 담고 황동 퍼널에 끼우세요.
+      en_us:
+      - List the crops destined for storage in a filter and fit it to the brass funnel.
+    tasks:
+    - key: create_filter
+      type: item
+      fields:
+        item:
+          id: create:filter
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brass
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: tunnel
+    position:
+    - 4.025
+    - -2.78
+    title:
+      ko_kr: 두 공방의 몫
+      en_us: Two Workshops
+    icon:
+      id: create:brass_tunnel
+    description:
+      ko_kr:
+      - 나란한 벨트에 황동 터널을 이어 놓고 분배 방식을 바꿔 보세요. 같은 밀을 두 곳에 보낼 수 있어요.
+      en_us:
+      - Join brass tunnels across adjacent belts and change the distribution mode to split wheat between two workshops.
+    tasks:
+    - key: create_brass_tunnel
+      type: item
+      fields:
+        item:
+          id: create:brass_tunnel
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: brass
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: hand
+    position:
+    - -0.075
+    - -1.6
+    title:
+      ko_kr: 집고 놓는 자리
+      en_us: Pick and Place
+    icon:
+      id: create:mechanical_arm
+    description:
+      ko_kr:
+      - 기계 팔을 놓기 전에 받침대와 퍼널을 선택하세요. 선택한 지점을 다시 눌러 입력과 출력을 구분합니다.
+      en_us:
+      - Select depots and funnels before placing the arm. Click a selected point again to change its role.
+    tasks:
+    - key: create_mechanical_arm
+      type: item
+      fields:
+        item:
+          id: create:mechanical_arm
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: delivery
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: depot
+    position:
+    - -0.075
+    - -2.78
+    title:
+      ko_kr: 다음 작업대 앞에
+      en_us: At the Next Bench
+    icon:
+      id: create:depot
+    description:
+      ko_kr:
+      - 기계 팔이 내려놓을 받침대를 공방에 두세요. 한 묶음씩 작업을 기다릴 수 있습니다.
+      en_us:
+      - Use a depot at the next bench to hold a stack delivered by the arm.
+    tasks:
+    - key: create_depot
+      type: item
+      fields:
+        item:
+          id: create:depot
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: hand
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: paper
+    position:
+    - 3.225
+    - 1.7
+    title:
+      ko_kr: 골판지 한 장
+      en_us: A Sheet of Cardboard
+    icon:
+      id: create:cardboard
+    description:
+      ko_kr:
+      - 심고 남은 묘목 넷과 물을 혼합해 펄프를 얻고 프레스로 눌러 보세요. 대나무나 사탕수수도 좋아요.
+      en_us:
+      - Mix four spare saplings with water and press the pulp into cardboard. Bamboo or sugar cane works too.
+    tasks:
+    - key: create_cardboard
+      type: item
+      fields:
+        item:
+          id: create:cardboard
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: vault
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: parcel
+    position:
+    - 4.925
+    - 0.15
+    title:
+      ko_kr: 출하 창구
+      en_us: The Packing Desk
+    icon:
+      id: create:packager
+    description:
+      ko_kr:
+      - 금고에 포장기의 뒷면을 붙이세요. 앞쪽으로 택배 상자가 나올 자리를 남겨 둡니다.
+      en_us:
+      - Put the back of a packager against the vault and leave room for parcels at the front.
+    tasks:
+    - key: create_packager
+      type: item
+      fields:
+        item:
+          id: create:packager
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: vault
+    optional: true
+    shape: square
+    size: 1.08
+  - key: packed
+    position:
+    - 6.625
+    - 0.15
+    title:
+      ko_kr: 첫 소포
+      en_us: First Parcel
+    icon:
+      id: create:cardboard_block
+    description:
+      ko_kr:
+      - 포장기에 레드스톤 신호를 주고 금고의 물건이 한 상자로 묶이는지 보세요.
+      en_us:
+      - Pulse the packager to wrap items from the vault in a parcel.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: create:packager
+        criterion: ''
+    rewards: []
+    dependencies:
+    - quest: parcel
+    optional: true
+    shape: diamond
+    size: 1.77
+  - key: chain
+    position:
+    - 6.625
+    - -1.45
+    title:
+      ko_kr: 머리 위의 배송로
+      en_us: Overhead Delivery
+    icon:
+      id: create:chain_conveyor
+    description:
+      ko_kr:
+      - 사슬 컨베이어 두 곳을 사슬로 잇고 회전력을 넣으세요. 소포가 갈 길입니다.
+      en_us:
+      - Link two chain conveyors with chains and drive the loop to carry parcels.
+    tasks:
+    - key: create_chain_conveyor
+      type: item
+      fields:
+        item:
+          id: create:chain_conveyor
+          count: 1
+        count: 2
+    - key: minecraft_chain
+      type: item
+      fields:
+        item:
+          id: minecraft:chain
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: packed
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: frog
+    position:
+    - 6.625
+    - -2.78
+    title:
+      ko_kr: 받는 곳의 이름
+      en_us: Delivery Address
+    icon:
+      id: create:package_frogport
+    description:
+      ko_kr:
+      - 사슬 컨베이어에 발송용과 수신용 개구리포트를 연결하세요. 수신 쪽에 정한 이름이 소포의 주소입니다.
+      en_us:
+      - Connect a sending frogport and a receiving frogport to the chain. Give the receiver a name to use as the address.
+    tasks:
+    - key: create_package_frogport
+      type: item
+      fields:
+        item:
+          id: create:package_frogport
+          count: 1
+        count: 2
+    rewards: []
+    dependencies:
+    - quest: chain
+    optional: true
+    shape: hexagon
+    size: 1.25
+  - key: catch
+    position:
+    - 8.025
+    - -2.78
+    title:
+      ko_kr: 도착했습니다
+      en_us: Special Delivery
+    icon:
+      id: create:package_frogport
+    description:
+      ko_kr:
+      - 보내는 포장기에 도착지 이름을 적은 표지판을 붙이고 다시 포장하세요. 소포를 발송용 개구리포트에 넣으면 건너편에서 낚아챕니다.
+      en_us:
+      - Attach a sign with the destination name to the sending packager and pack again. Feed the parcel into the sending frogport and let the receiver catch it.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: create:frogport
+        criterion: ''
+    rewards: []
+    dependencies:
+    - quest: frog
+    optional: true
+    shape: diamond
+    size: 1.28
+  - key: unpack
+    position:
+    - 9.375
+    - -2.78
+    title:
+      ko_kr: 포장기의 다른 일
+      en_us: The Other Side of Packing
+    icon:
+      id: create:packager
+    description:
+      ko_kr:
+      - 도착지 상자에도 포장기를 붙이고 소포를 넣으세요. 내용물이 상자로 풀려 나옵니다.
+      en_us:
+      - Fit a packager to the destination chest and feed it the parcel to unpack the contents.
+    tasks:
+    - key: create_packager
+      type: item
+      fields:
+        item:
+          id: create:packager
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: catch
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: repack
+    position:
+    - 6.625
+    - -4.0
+    title:
+      ko_kr: 여러 상자에 나뉜 주문
+      en_us: Split Shipments
+    icon:
+      id: create:repackager
+    description:
+      ko_kr:
+      - 한 주문이 여러 곳에서 오면 재포장기로 같은 주문의 상자를 모아 다시 꾸리세요.
+      en_us:
+      - Use a repackager to combine fragments of one order from several suppliers.
+    tasks:
+    - key: create_repackager
+      type: item
+      fields:
+        item:
+          id: create:repackager
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: frog
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: link
+    position:
+    - 6.625
+    - 1.75
+    title:
+      ko_kr: 창고를 목록에 올리기
+      en_us: List the Warehouse
+    icon:
+      id: create:stock_link
+    description:
+      ko_kr:
+      - 포장기에 재고 링크를 붙이세요. 같은 망에 연결한 창고의 재고를 함께 조회할 수 있어요.
+      en_us:
+      - Attach a stock link to the packager. Linked warehouses can advertise stock on one network.
+    tasks:
+    - key: create_stock_link
+      type: item
+      fields:
+        item:
+          id: create:stock_link
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: packed
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: ticker
+    position:
+    - 6.625
+    - 3.08
+    title:
+      ko_kr: 공방에서 주문하기
+      en_us: Order from the Shop
+    icon:
+      id: create:stock_ticker
+    description:
+      ko_kr:
+      - 재고 확인기를 같은 망에 연결하세요. 주문 화면의 주소 칸에 받는 쪽 개구리포트 이름을 적습니다.
+      en_us:
+      - Bind the stock ticker to the same network. Enter the receiving frogport name in the order address field.
+    tasks:
+    - key: create_stock_ticker
+      type: item
+      fields:
+        item:
+          id: create:stock_ticker
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: link
+    optional: true
+    shape: square
+    size: 1.25
+  - key: gauge
+    position:
+    - 8.025
+    - 3.08
+    title:
+      ko_kr: 바닥나기 전에
+      en_us: Before It Runs Out
+    icon:
+      id: create:factory_gauge
+    description:
+      ko_kr:
+      - 공장 게이지로 재고 링크를 우클릭한 뒤 포장기에서 떨어진 벽에 게이지를 다세요. 재료와 완제품을 각각 등록하고 완제품 쪽에서 배합과 수량, 공방 주소를 지정합니다.
+      en_us:
+      - Use a factory gauge on the stock link, then place gauges on a wall away from packagers. Register ingredients and product separately. Set the recipe, quantity and workshop address on the product gauge.
+    tasks:
+    - key: create_factory_gauge
+      type: item
+      fields:
+        item:
+          id: create:factory_gauge
+          count: 1
+        count: 1
+    rewards: []
+    dependencies:
+    - quest: ticker
+    optional: true
+    shape: circle
+    size: 0.92
+  - key: refill
+    position:
+    - 9.375
+    - 3.08
+    title:
+      ko_kr: 다음 주문은 알아서
+      en_us: The Next Order Places Itself
+    icon:
+      id: create:factory_gauge
+    description:
+      ko_kr:
+      - 완제품을 목표 수량 아래까지 꺼내 보세요. 게이지가 재료를 주문하면 공방에서 가공한 제품을 같은 재고망으로 돌려보냅니다.
+      en_us:
+      - Take finished goods below the target. Let the gauge order ingredients, then return the workshop output to the same network.
+    tasks:
+    - type: advancement
+      key: record
+      fields:
+        advancement: create:factory_gauge
+        criterion: ''
+    rewards:
+    - key: souvenir
+      type: item
+      fields:
+        item:
+          id: minecraft:flower_pot
+          count: 1
+        count: 2
+    dependencies:
+    - quest: gauge
+    optional: true
+    shape: diamond
+    size: 1.28

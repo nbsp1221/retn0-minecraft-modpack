@@ -1,0 +1,1034 @@
+{
+	id: "38B0DAE0327E75BB"
+	group: "2000000000000003"
+	order_index: 6
+	filename: "15_ore_refining"
+	icon: {
+		id: "mekanism:chemical_crystallizer"
+	}
+	default_quest_shape: "square"
+	default_hide_dependency_lines: false
+	quests: [
+		{
+			x: -7.875d
+			y: 2.65d
+			id: "095271D40B22BD07"
+			shape: "hexagon"
+			size: 1.92d
+			icon: {
+				id: "mekanism:enrichment_chamber"
+			}
+			tasks: [
+				{
+					id: "0FBF32208013A72A"
+					type: "item"
+					item: {
+						id: "mekanism:enrichment_chamber"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5159273ED97CE3BB"
+					type: "item"
+					item: {
+						id: "mekanism:basic_enriching_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7D36383B6E39A2DA"
+					type: "item"
+					item: {
+						id: "mekanism:advanced_enriching_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5F998164A4E85158"
+					type: "item"
+					item: {
+						id: "mekanism:elite_enriching_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "65D331BD41E47D96"
+					type: "item"
+					item: {
+						id: "mekanism:ultimate_enriching_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -7.875d
+			y: 4.4d
+			id: "6D7D221763428860"
+			shape: "diamond"
+			size: 1.08d
+			icon: {
+				id: "alltheores:iron_dust"
+			}
+			optional: true
+			dependencies: ["095271D40B22BD07"]
+			tasks: [{
+				id: "332474B7AF778436"
+				type: "item"
+				item: {
+					id: "alltheores:iron_dust"
+					count: 1
+				}
+				count: 4L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.875d
+			y: 0.75d
+			id: "03E68468517DFEC4"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "mekanism:basic_tier_installer"
+			}
+			optional: true
+			dependencies: ["095271D40B22BD07"]
+			tasks: [{
+				id: "49073DA5E484232F"
+				type: "item"
+				item: {
+					id: "mekanism:basic_tier_installer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -8.675d
+			y: -0.3d
+			id: "0EC0C3AB255A7F7E"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:upgrade_energy"
+			}
+			optional: true
+			dependencies: ["03E68468517DFEC4"]
+			tasks: [{
+				id: "787754A82B34866B"
+				type: "item"
+				item: {
+					id: "mekanism:upgrade_energy"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -7.075d
+			y: -0.3d
+			id: "77874174A108EFB8"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:upgrade_speed"
+			}
+			optional: true
+			dependencies: ["03E68468517DFEC4"]
+			tasks: [{
+				id: "568232D8509F7B74"
+				type: "item"
+				item: {
+					id: "mekanism:upgrade_speed"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -6.075d
+			y: 2.65d
+			id: "75E2176F5A34D135"
+			shape: "square"
+			size: 1.05d
+			icon: {
+				id: "mekanism:crusher"
+			}
+			dependencies: ["095271D40B22BD07"]
+			tasks: [
+				{
+					id: "585205536976E3AC"
+					type: "item"
+					item: {
+						id: "mekanism:crusher"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "13AE299178CA70AC"
+					type: "item"
+					item: {
+						id: "mekanism:basic_crushing_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6E95E96CFC974EE5"
+					type: "item"
+					item: {
+						id: "mekanism:advanced_crushing_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3ACEAC98E9751C21"
+					type: "item"
+					item: {
+						id: "mekanism:elite_crushing_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "07FB6FF7EC744A27"
+					type: "item"
+					item: {
+						id: "mekanism:ultimate_crushing_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -6.075d
+			y: 4.4d
+			id: "5011431F93333B21"
+			shape: "diamond"
+			size: 1.02d
+			icon: {
+				id: "mekanism:dirty_dust_iron"
+			}
+			optional: true
+			dependencies: ["75E2176F5A34D135"]
+			tasks: [
+				{
+					id: "25AB76654A9ACC0B"
+					type: "item"
+					item: {
+						id: "mekanism:dirty_dust_iron"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "08D72398EAA12CA8"
+					type: "item"
+					item: {
+						id: "alltheores:dirty_iron_dust"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -3.875d
+			y: 0.15d
+			id: "70BB4B8A87CC3E81"
+			shape: "hexagon"
+			size: 1.88d
+			icon: {
+				id: "mekanism:purification_chamber"
+			}
+			dependencies: ["75E2176F5A34D135"]
+			tasks: [
+				{
+					id: "23D27285E0F4274B"
+					type: "item"
+					item: {
+						id: "mekanism:purification_chamber"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "22AA452D1908E74C"
+					type: "item"
+					item: {
+						id: "mekanism:basic_purifying_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "57641A2417B0E930"
+					type: "item"
+					item: {
+						id: "mekanism:advanced_purifying_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "4787D7DB2FC710BE"
+					type: "item"
+					item: {
+						id: "mekanism:elite_purifying_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "29BD63705C151BB6"
+					type: "item"
+					item: {
+						id: "mekanism:ultimate_purifying_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -4.825d
+			y: -2.7d
+			id: "5ACBF50800EC2338"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:electric_pump"
+			}
+			optional: true
+			dependencies: ["37AB07B5A204CF6D"]
+			tasks: [{
+				id: "14165E17412E3DA5"
+				type: "item"
+				item: {
+					id: "mekanism:electric_pump"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.875d
+			y: -1.7d
+			id: "37AB07B5A204CF6D"
+			shape: "square"
+			size: 1.25d
+			icon: {
+				id: "mekanism:electrolytic_separator"
+			}
+			optional: true
+			dependencies: ["70BB4B8A87CC3E81"]
+			tasks: [{
+				id: "3A10D1C8A30FBC79"
+				type: "item"
+				item: {
+					id: "mekanism:electrolytic_separator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -3.875d
+			y: 1.95d
+			id: "4ED177F35DA33D2C"
+			shape: "diamond"
+			size: 1.08d
+			icon: {
+				id: "mekanism:clump_iron"
+			}
+			optional: true
+			dependencies: ["70BB4B8A87CC3E81"]
+			tasks: [
+				{
+					id: "6469083469C274ED"
+					type: "item"
+					item: {
+						id: "mekanism:clump_iron"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "1B0FB677059F7268"
+					type: "item"
+					item: {
+						id: "alltheores:iron_clump"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -2.925d
+			y: -2.7d
+			id: "406CE2047746C2EC"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:basic_pressurized_tube"
+			}
+			optional: true
+			dependencies: ["37AB07B5A204CF6D"]
+			tasks: [{
+				id: "60FE992EF697305B"
+				type: "item"
+				item: {
+					id: "mekanism:basic_pressurized_tube"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -1.855d
+			y: -2.7d
+			id: "70E5ECBC20FDC938"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:configurator"
+			}
+			optional: true
+			dependencies: ["406CE2047746C2EC"]
+			tasks: [{
+				id: "4EB1224BC1E661E8"
+				type: "item"
+				item: {
+					id: "mekanism:configurator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.095d
+			y: 0.15d
+			id: "3DEE49D80C9E6656"
+			shape: "hexagon"
+			size: 1.8d
+			icon: {
+				id: "mekanism:chemical_injection_chamber"
+			}
+			dependencies: ["70BB4B8A87CC3E81"]
+			tasks: [
+				{
+					id: "3A19B35D12954CD7"
+					type: "item"
+					item: {
+						id: "mekanism:chemical_injection_chamber"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "76C6C78E900781D4"
+					type: "item"
+					item: {
+						id: "mekanism:basic_injecting_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "63501DCFA59AC949"
+					type: "item"
+					item: {
+						id: "mekanism:advanced_injecting_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "6758FAF71A466436"
+					type: "item"
+					item: {
+						id: "mekanism:elite_injecting_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "7878BE25B7BD46F6"
+					type: "item"
+					item: {
+						id: "mekanism:ultimate_injecting_factory"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -0.095d
+			y: 1.95d
+			id: "4A188E4857D19E9F"
+			shape: "diamond"
+			size: 1.08d
+			icon: {
+				id: "alltheores:iron_shard"
+			}
+			optional: true
+			dependencies: ["3DEE49D80C9E6656"]
+			tasks: [
+				{
+					id: "421BFDFCFA83EC44"
+					type: "item"
+					item: {
+						id: "alltheores:iron_shard"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "0160E216724528C2"
+					type: "item"
+					item: {
+						id: "mekanism:shard_iron"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: -0.095d
+			y: -1.65d
+			id: "68D2DD78A09AC5F5"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:thermal_evaporation_controller"
+			}
+			optional: true
+			dependencies: ["3DEE49D80C9E6656"]
+			tasks: [{
+				id: "6A58D5F002716E61"
+				type: "item"
+				item: {
+					id: "mekanism:thermal_evaporation_controller"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: -0.095d
+			y: -2.7d
+			id: "457B822EB82A73E9"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			optional: true
+			dependencies: ["68D2DD78A09AC5F5"]
+			tasks: [{
+				id: "113FF6E317CBF4E6"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_infuser"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.775d
+			y: -2.7d
+			id: "4B782307B486E3DA"
+			shape: "hexagon"
+			size: 1.88d
+			icon: {
+				id: "mekanism:chemical_dissolution_chamber"
+			}
+			dependencies: ["3DEE49D80C9E6656"]
+			tasks: [{
+				id: "10A3958E92044885"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_dissolution_chamber"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.775d
+			y: -4.5d
+			id: "01613BC7A57D1E04"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:chemical_oxidizer"
+			}
+			optional: true
+			dependencies: ["4B782307B486E3DA"]
+			tasks: [{
+				id: "0B6E29B2D5890766"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_oxidizer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 3.925d
+			y: -4.5d
+			id: "6F2282024CC87BD8"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:chemical_infuser"
+			}
+			optional: true
+			dependencies: ["01613BC7A57D1E04"]
+			tasks: [{
+				id: "36431BD601C37813"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_infuser"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.075d
+			y: -4.5d
+			id: "2CB66B4BAD2794AC"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:rotary_condensentrator"
+			}
+			optional: true
+			dependencies: ["6F2282024CC87BD8"]
+			tasks: [{
+				id: "37530EBE053F7490"
+				type: "item"
+				item: {
+					id: "mekanism:rotary_condensentrator"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 5.425d
+			y: -2.7d
+			id: "7A39CB009AC75869"
+			shape: "square"
+			size: 1.52d
+			icon: {
+				id: "mekanism:chemical_washer"
+			}
+			dependencies: ["4B782307B486E3DA"]
+			tasks: [{
+				id: "67C91B730D8EADC3"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_washer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 6.825d
+			y: -2.7d
+			id: "06E286A63193FAEE"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:basic_mechanical_pipe"
+			}
+			optional: true
+			dependencies: ["7A39CB009AC75869"]
+			tasks: [{
+				id: "075C8FE9077928E7"
+				type: "item"
+				item: {
+					id: "mekanism:basic_mechanical_pipe"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 2.775d
+			y: 1.5d
+			id: "4963D5933C83206D"
+			shape: "hexagon"
+			size: 1.82d
+			icon: {
+				id: "mekanism:chemical_crystallizer"
+			}
+			dependencies: ["7A39CB009AC75869"]
+			tasks: [{
+				id: "5645367E33547EF3"
+				type: "item"
+				item: {
+					id: "mekanism:chemical_crystallizer"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 4.275d
+			y: 1.5d
+			id: "7621A304FFB3F2E0"
+			shape: "diamond"
+			size: 1.12d
+			icon: {
+				id: "alltheores:iron_crystal"
+			}
+			optional: true
+			dependencies: ["4963D5933C83206D"]
+			tasks: [
+				{
+					id: "6CC2CB2FECE303BD"
+					type: "item"
+					item: {
+						id: "alltheores:iron_crystal"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3B41B97F00D6E713"
+					type: "item"
+					item: {
+						id: "mekanism:crystal_iron"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 2.775d
+			y: 4.5d
+			id: "3636CD1C2FD11547"
+			shape: "circle"
+			size: 2.18d
+			icon: {
+				id: "alltheores:iron_dust"
+			}
+			dependencies: ["4963D5933C83206D"]
+			tasks: [{
+				id: "4E135A0F06B033A6"
+				type: "checkmark"
+			}]
+			rewards: [{
+				id: "3338FD984544775E"
+				type: "item"
+				item: {
+					id: "minecraft:glow_item_frame"
+					count: 1
+				}
+				count: 3
+			}]
+		}
+		{
+			x: 4.725d
+			y: 4.5d
+			id: "717C1600623211CA"
+			shape: "diamond"
+			size: 1.12d
+			icon: {
+				id: "minecraft:iron_ore"
+			}
+			optional: true
+			dependencies: ["3636CD1C2FD11547"]
+			tasks: [
+				{
+					id: "5F7F2669E8FA1668"
+					type: "item"
+					item: {
+						id: "minecraft:iron_ore"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "398E8E3B93797C6D"
+					type: "item"
+					item: {
+						id: "minecraft:deepslate_iron_ore"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 5.425d
+			y: -1.0d
+			id: "58D3767C43ECBAC6"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "mekanism:basic_chemical_tank"
+			}
+			optional: true
+			dependencies: ["7A39CB009AC75869"]
+			tasks: [{
+				id: "562E20B9CE472876"
+				type: "item"
+				item: {
+					id: "mekanism:basic_chemical_tank"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 7.875d
+			y: -1.0d
+			id: "358AA382258AB024"
+			shape: "square"
+			size: 1.22d
+			icon: {
+				id: "appmek:chemical_storage_cell_1k"
+			}
+			optional: true
+			dependencies: ["58D3767C43ECBAC6"]
+			tasks: [
+				{
+					id: "2556980C1D4EC989"
+					type: "item"
+					item: {
+						id: "appmek:chemical_storage_cell_1k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "2835ED5D64B78CD7"
+					type: "item"
+					item: {
+						id: "appmek:chemical_storage_cell_4k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5B988B5A3009181B"
+					type: "item"
+					item: {
+						id: "appmek:chemical_storage_cell_16k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "0F7155E5AE7E8B6F"
+					type: "item"
+					item: {
+						id: "appmek:chemical_storage_cell_64k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "176156817CEABA30"
+					type: "item"
+					item: {
+						id: "appmek:chemical_storage_cell_256k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+		{
+			x: 8.675d
+			y: 0.53d
+			id: "3B8D5C3F8E8D92B0"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "ae2:import_bus"
+			}
+			optional: true
+			dependencies: ["358AA382258AB024"]
+			tasks: [{
+				id: "5ACAA95FD4C362A5"
+				type: "item"
+				item: {
+					id: "ae2:import_bus"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 8.675d
+			y: 1.68d
+			id: "6E2B9AA698540730"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "ae2:export_bus"
+			}
+			optional: true
+			dependencies: ["3B8D5C3F8E8D92B0"]
+			tasks: [{
+				id: "2B4FF0F5FA478474"
+				type: "item"
+				item: {
+					id: "ae2:export_bus"
+					count: 1
+				}
+				count: 1L
+			}]
+			rewards: [ ]
+		}
+		{
+			x: 7.075d
+			y: 0.53d
+			id: "12272E1F3080D390"
+			shape: "circle"
+			size: 0.92d
+			icon: {
+				id: "appmek:portable_chemical_cell_1k"
+			}
+			optional: true
+			dependencies: ["358AA382258AB024"]
+			tasks: [
+				{
+					id: "403FB049E753220C"
+					type: "item"
+					item: {
+						id: "appmek:portable_chemical_cell_1k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "2B75B170698C916B"
+					type: "item"
+					item: {
+						id: "appmek:portable_chemical_cell_4k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "5E2A02ADB433B948"
+					type: "item"
+					item: {
+						id: "appmek:portable_chemical_cell_16k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "3E3BFD2DA5190D5A"
+					type: "item"
+					item: {
+						id: "appmek:portable_chemical_cell_64k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+				{
+					id: "399C6CEC84FDD79E"
+					type: "item"
+					item: {
+						id: "appmek:portable_chemical_cell_256k"
+						count: 1
+					}
+					count: 1L
+					optional_task: true
+				}
+			]
+			rewards: [ ]
+		}
+	]
+}

@@ -1,0 +1,12 @@
+{
+  "chat.ae2.ChannelModeCurrent": "현재 채널 모드: %s",
+  "chat.ae2.ChannelModeSet": "채널 모드를 %s(으)로 변경했습니다. 네트워크 %s개를 갱신했습니다.",
+  "gui.ae2.ProcessingPattern": "처리 패턴",
+  "item.ae2.processing_pattern": "처리 패턴",
+  "gui.tooltips.ae2.AutoExport": "자동 배출",
+  "gui.tooltips.ae2.AutoExportOff": "완성품을 자동으로 내보내지 않습니다.",
+  "gui.tooltips.ae2.AutoExportOn": "꺼낼 수 있는 면으로 완성품을 자동으로 내보냅니다.",
+  "gui.tooltips.ae2.InscriberSideness": "자동화 접근 방식",
+  "gui.tooltips.ae2.InscriberSidenessCombined": "어느 면에서나 모든 칸에 넣을 수 있습니다. 투입 칸에서는 꺼낼 수 없습니다.",
+  "gui.tooltips.ae2.InscriberSidenessSeparate": "면마다 접근할 수 있는 칸이 다릅니다. 위아래 칸에서는 꺼낼 수도 있습니다."
+}

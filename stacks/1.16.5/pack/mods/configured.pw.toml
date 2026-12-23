@@ -1,0 +1,13 @@
+name = "Configured"
+filename = "configured-1.5.3-1.16.5.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "4c7894a347b7629c71d77ad1f04735a2823365d5"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 3946491
+project-id = 457570

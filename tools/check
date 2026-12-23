@@ -1,0 +1,19 @@
+#!/usr/bin/env bash
+# The same source checks run locally and on pull requests. No game or server is started.
+set -euo pipefail
+cd "$(dirname "$0")/.."
+
+for stack in stacks/1.16.5 stacks/1.21.1; do
+    uv run --locked python scripts/validate-pack.py "$stack/pack"
+    docker compose -f "$stack/server/compose.yaml" config --quiet
+done
+pack=stacks/1.21.1/pack
+uv run --locked python scripts/validate-content.py "$pack"
+uv run --locked python scripts/validate-campaign.py --pack "$pack"
+
+# unittest discovery does not recurse into directories with hyphens.
+for suite in tests tests/ftb-quests tests/modpack-visual-assets; do
+    uv run --locked python -m unittest discover -b -s "$suite" -p 'test_*.py'
+done
+node --test tests/runtime/*.test.js
+pnpm lint

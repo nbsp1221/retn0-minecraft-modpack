@@ -1,0 +1,50 @@
+석유 제품
+원유에서 항공 연료까지
+<&crude>
+§l원유§r
+<link;immersivepetroleum:reservoir;유전>에서 뽑은 원유(IP)는 <link;immersivepetroleum:distillationtower;증류탑>에서 여러 유체로 분리합니다.
+
+Ad Astra 연료 정제소는 두 종류의 원유를 모두 받지만 증류탑에는 IP 원유만 들어갑니다.
+<&lubricant>
+§l윤활유§r
+원유를 증류해 얻습니다. <link;immersivepetroleum:lubricant;자동 윤활기>로 기계에 공급하면 작업 속도가 빨라집니다.
+
+남은 윤활유는 고압 정제기에서 더 가공할 수 있습니다.
+<&diesel>
+§l황 함유 경유와 경유§r
+증류탑에서 나온 황 함유 경유는 디젤 발전기에 바로 넣을 수 있습니다.
+
+<link;immersivepetroleum:hydrotreater;고압 정제기>로 황을 분리하면 경유와 황 가루가 나옵니다. GE 40톤 디젤 기관차에는 이렇게 얻은 경유나 IE 바이오디젤을 넣으세요.
+<&kerosene>
+§l등유§r
+H145와 보잉 757의 제트 연료입니다. 주유기로 급유하세요.
+
+등유의 일부를 다시 증류하면 <link;immersivepetroleum:fluids;벤졸;benzol>과 황 함유 경유가 됩니다. 휘발유를 만들려면 이 벤졸이 필요합니다.
+<&naphtha>
+§l나프타§r
+원유를 증류하면 나오는 가벼운 유체입니다. IE 정제기에서 벤졸과 섞으면 <link;immersivepetroleum:fluids;휘발유;gasoline>가 됩니다.
+
+<link;immersivepetroleum:hydrotreater;고압 정제기>에서 분해하면 석유 가스를 얻을 수 있습니다.
+<&bitumen>
+§l역청§r
+원유를 증류할 때 조금씩 나오는 끈적한 고체입니다. 아스팔트 콘크리트의 결합재로 쓰거나 <link;immersivepetroleum:cokerunit;코크스화 설비>에 넣어 석유 코크스를 만드세요.
+<&petroleum_gas>
+§l석유 가스§r
+나프타를 분해해 얻는 기체입니다. 액체 연료용 발전기에 넣을 수 없습니다. 페놀 수지 같은 화학 제품을 만드는 데 쓰입니다.
+<&benzol>
+§l벤졸§r
+등유를 다시 증류하면 나오는 가벼운 성분입니다. 나프타와 함께 <link;immersivepetroleum:fluids;휘발유;gasoline>를 만드는 데 쓰입니다.
+<&gasoline>
+§l휘발유§r
+IE 정제기에 나프타와 벤졸을 넣어 만듭니다. 세스나 152의 O-235 엔진에 맞는 항공 연료입니다.
+
+휘발유는 <link;immersivepetroleum:portable_generator;휴대용 발전기>와 휘발유 엔진을 단 지상 차량에도 쓸 수 있습니다.
+<&napalm>
+§l네이팜§r
+불이 붙으면 표면을 따라 불길이 빠르게 번집니다. 화학 투척기의 연료로 쓸 수 있습니다.
+<&paraffin>
+§l파라핀§r
+윤활유를 고압 정제기에서 가공할 때 얻는 고체입니다. 양초를 만들거나 구리의 산화를 막는 데 씁니다.
+<&petroleum_coke>
+§l석유 코크스§r
+역청을 코크스화 설비에서 가열해 얻습니다. 가루로 만들면 아크 화로에서 철을 강철로 바꾸거나 압착기에서 HOP 흑연 가루를 만드는 데 쓸 수 있습니다.

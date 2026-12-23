@@ -1,15 +1,17 @@
 {
   "name": "retn0-minecraft-modpack",
   "private": true,
-  "type": "module",
-  "dependencies": {
-    "es-toolkit": "1.39.10",
-    "fast-glob": "3.3.2",
-    "ftbq-nbt": "1.4.1"
+  "packageManager": "pnpm@11.23.0",
+  "engines": {
+    "node": ">=22.13.0"
+  },
+  "scripts": {
+    "export": "uv run --locked python scripts/export_client.py",
+    "lint": "pnpm run lint:compose",
+    "lint:compose": "composelint stacks/1.16.5/server/compose.yaml stacks/1.21.1/server/compose.yaml --preset strict --max-warnings 0",
+    "lint:compose:fix": "pnpm run lint:compose --fix"
   },
   "devDependencies": {
-    "@retn0/eslint-config": "1.1.0",
-    "eslint": "9.33.0"
-  },
-  "packageManager": "bun@1.2.17"
+    "composelint": "0.2.0"
+  }
 }

@@ -1,0 +1,13 @@
+name = "Galmuri Hangul"
+filename = "galmurihangul-0.1.1.jar"
+side = "client"
+
+[download]
+hash-format = "sha1"
+hash = "fc22014b0da091b314e7b16379c1c42f7ce08730"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 9358934
+project-id = 1771680

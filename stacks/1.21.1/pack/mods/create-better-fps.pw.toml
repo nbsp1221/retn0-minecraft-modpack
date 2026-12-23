@@ -1,0 +1,13 @@
+name = "Create Better FPS"
+filename = "createbetterfps-1.21.1-1.1.6.jar"
+side = "both"
+
+[download]
+hash-format = "sha1"
+hash = "7e3a3d09e96f79c010b4ab168b2f95c5739f4a68"
+mode = "metadata:curseforge"
+
+[update]
+[update.curseforge]
+file-id = 10136007
+project-id = 1217518
